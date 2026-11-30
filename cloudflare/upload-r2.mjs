@@ -1,7 +1,7 @@
 // Authenticated exact-diff maintenance; probe and dry-run never write.
-import {readFile} from "node:fs/promises";
+import {readFile,appendFile} from "node:fs/promises";
 import {join} from "node:path";
-import {prepare,apply,modelKey,versionPattern} from "./maintenance-core.mjs";
+import {prepare,apply,validateSpec,describePlan,planMarkdown,versionPattern} from "./maintenance-core.mjs";
 const origin="https://livdar-atlas-staging.reee4603.workers.dev";
 if(process.env.ATLAS_INGEST_URL&&process.env.ATLAS_INGEST_URL.replace(/\/$/,"")!==origin)throw Error("Unexpected ingest origin");
 const token=process.env.ATLAS_INGEST_TOKEN;
@@ -23,17 +23,14 @@ const listing=await api.list();
 if(!listing.objects["atlas/manifest.json"])throw Error("Manifest missing");
 if(probe){console.log(JSON.stringify({probe:"PASS",version:health.version,objects:listing.count}));process.exit(0)}
 const spec=arg("expect");if(spec!=="data/atlas/r2-maintenance/release.json")throw Error("Reviewed release specification required");
-const expect=JSON.parse(await readFile(spec,"utf8"));
-if(!versionPattern.test(expect.baseVersion||"")||expect.baseVersion!==health.version||!Array.isArray(expect.upload)||expect.upload.some(k=>!modelKey.test(k)))throw Error("Invalid or stale release specification");
-const dir=arg("dir")||".atlas-cloudflare-export",backupDir=join("data/atlas/r2-maintenance/backups",expect.baseVersion);
-const index=JSON.parse(await readFile(join(dir,"upload-index.json"),"utf8"));
-const exportManifest=JSON.parse(await readFile(join(dir,"manifest.json"),"utf8"));
-const exported=[];
-for(const e of Object.values(index.objects)){if(typeof e.key!=="string"||!(/^(pages\/[a-z]{2}\/(?:[A-Za-z0-9_-]+\/)+model\.json|sitemaps\/[A-Za-z0-9_-]+\.xml)$/.test(e.key)))throw Error("Unexpected export object key");exported.push({key:"atlas/"+e.key,body:await readFile(join(dir,e.key),"utf8")})}
-const backups={};for(const key of expect.upload)backups[key]=await readFile(join(backupDir,key),"utf8");
-const previousManifest=await readFile(join(backupDir,"atlas/manifest.json"),"utf8");
-const plan=prepare({expect,listing,exported,backups,previousManifest,exportManifest});
-if(dry){console.log(JSON.stringify({dryRun:"PASS",objects:plan.pairs.length,deletes:0,version:health.version}));process.exit(0)}
+// Public-only run record for the GitHub step summary, written on success AND failure so a
+// failed or INCOMPLETE run can be recovered from the logged keys and hashes.
+let desc=null,requested=null;
+async function summary(status,error){
+ const md=planMarkdown(desc,{status,error:error?.message,requested});
+ if(process.env.GITHUB_STEP_SUMMARY)try{await appendFile(process.env.GITHUB_STEP_SUMMARY,md+"\n")}catch{}
+ if(desc)console.log(JSON.stringify({status,plan:desc}));
+}
 const decode=s=>String(s||"").replace(/&(?:amp|quot|apos|lt|gt|#39|#x27|#34|#x22|#x26);/gi,x=>({"&amp;":"&","&quot;":'"',"&apos;":"'","&lt;":"<","&gt;":">","&#39;":"'","&#x27;":"'","&#34;":'"',"&#x22;":'"',"&#x26;":"&"})[x.toLowerCase()]||x).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).trim();
 async function verifyLive(p){
  // Manifest is cached for up to one minute at the edge.
@@ -45,4 +42,22 @@ async function verifyLive(p){
  }
  throw Error("Public HTML did not match expected release");
 }
-const result=await apply(plan,api,{verifyLive});console.log(JSON.stringify(result));
+async function run(){
+ const raw=JSON.parse(await readFile(spec,"utf8"));if(Array.isArray(raw?.upload))requested=raw.upload;
+ const expect=validateSpec(raw);
+ if(expect.baseVersion!==health.version)throw Error("Stale release specification: baseVersion is not the live version");
+ const dir=arg("dir")||".atlas-cloudflare-export",backupDir=join("data/atlas/r2-maintenance/backups",expect.baseVersion);
+ const index=JSON.parse(await readFile(join(dir,"upload-index.json"),"utf8"));
+ const exportManifest=JSON.parse(await readFile(join(dir,"manifest.json"),"utf8"));
+ const exported=[];
+ for(const e of Object.values(index.objects)){if(typeof e.key!=="string"||!(/^(pages\/[a-z]{2}\/(?:[A-Za-z0-9_-]+\/)+model\.json|sitemaps\/[A-Za-z0-9_-]+\.xml)$/.test(e.key)))throw Error("Unexpected export object key");exported.push({key:"atlas/"+e.key,body:await readFile(join(dir,e.key),"utf8")})}
+ const backups={};for(const key of expect.upload)backups[key]=await readFile(join(backupDir,key),"utf8");
+ const previousManifest=await readFile(join(backupDir,"atlas/manifest.json"),"utf8");
+ const plan=prepare({expect,listing,exported,backups,previousManifest,exportManifest});
+ desc=describePlan(plan);
+ if(dry){await summary("DRY RUN PASS (next version is recomputed at apply time)");return}
+ console.log(JSON.stringify({status:"APPLYING",plan:desc}));
+ const result=await apply(plan,api,{verifyLive});
+ await summary("APPLIED AND VERIFIED LIVE");console.log(JSON.stringify(result));
+}
+try{await run()}catch(e){await summary(/INCOMPLETE/.test(e.message)?"FAILED - ROLLBACK INCOMPLETE":"FAILED",e);console.error(e.message);process.exit(1)}

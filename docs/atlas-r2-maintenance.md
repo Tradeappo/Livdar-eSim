@@ -1,3 +1,77 @@
 # Atlas R2 maintenance
 
-The existing staging Worker ingest credential is used only against its exact HTTPS origin. Main tooling changes run a read-only authenticated probe, no page writes. On a reviewed change to data/atlas/r2-maintenance/release.json, or an explicit manual apply, the workflow exports, compares all current page/sitemap keys, requires an exact scope of 1-500 existing models and refuses adds/deletes. The spec contains baseVersion, upload (full R2 keys), delete: []. Exact old PUBLIC page model bytes and manifest must be saved in data/atlas/r2-maintenance/backups/<baseVersion>/atlas/... by the authorized agent. Do not copy private metrics, secrets or customer data. Every backup must match the current bucket ETag; an inexact reconstruction is refused. No write can occur on a PR or tooling-only merge. The new manifest preserves inventory, flips last, and the uploader checks public HTML and current version. Rollback restores original bytes after a write/readback or live verification failure where no concurrent change occurred. It is not a transactional storage protocol; a runner crash or concurrent writer can require manual recovery from backups. A verified real release and credential probe are still necessary before declaring autonomous release complete. No new credentials, paid services, Worker deploy, DNS, retirement or cohort expansion.
+Scoped maintenance of existing Atlas page models in R2: metadata corrections to pages that are
+already published. No cohort expansion, additions, deletions, retirement, Worker deploy or DNS change.
+
+## Read this before adding a release specification
+
+- **Staging and production share one bucket.** On `migrate/atlas-cloudflare`, `cloudflare/wrangler.toml`
+  binds `ATLAS_R2` to the same bucket `livdar-atlas-data` in both `env.staging` (`livdar-atlas-staging`)
+  and `env.production` (`livdar-atlas`). The uploader writes through the *staging* Worker ingest
+  endpoint, but every "staging" write is a **production data write**: the production Worker serves the
+  same objects as soon as `atlas/manifest.json` flips. Treat any apply as a production release. The
+  bindings are intentionally not changed by this tooling.
+- **A push of `data/atlas/r2-maintenance/release.json` to `main` applies automatically.** The workflow
+  `atlas-r2-maintenance.yml` runs the dry run and then the apply in the same job when that file changes
+  in a push to `main`. Merging a PR that adds or edits it is the release decision. A manual
+  `workflow_dispatch` compares only, unless `apply` is set to true.
+- **The `atlas-cloudflare-staging` GitHub environment must require reviewers.** The release job uses it
+  so the ingest secrets are only released after an explicit approval. Configure *Required reviewers*
+  (and prevent self-review) in the repository's environment settings; without it, a merge applies
+  with no second human gate.
+
+## Release specification
+
+`data/atlas/r2-maintenance/release.json` (only keys below are accepted, anything else is refused):
+
+```json
+{
+  "baseVersion": "20261130T145536Z",
+  "upload": ["atlas/pages/en/cost-of-living/example/model.json"],
+  "delete": [],
+  "fields": ["head.title", "head.og.title", "head.twitter.title", "jsonld.WebPage.name", "model.title"],
+  "note": "optional free text"
+}
+```
+
+- `baseVersion`: the live manifest version; anything else is refused as stale.
+- `upload`: 1-500 unique existing model keys matching
+  `atlas/pages/<ll>/<segment>/.../model.json` (segments `[A-Za-z0-9_-]`). The export must differ from the
+  live bucket in exactly these keys.
+- `delete`: must be `[]`.
+- `fields`: required field allowlist, a non-empty subset of
+  `head.title`, `head.description`, `head.og.title`, `head.og.description`, `head.twitter.title`,
+  `head.twitter.description`, `jsonld.WebPage.name`, `jsonld.WebPage.description` (the WebPage node of
+  `jsonld["@graph"]`), `model.title`, `model.description`.
+
+For every in-scope model the old (backup) and new JSON are compared field by field. After removing
+the allowlisted fields, the rest of the model must be identical (deep, key order included); any other
+difference, a field appearing or disappearing, a non-string or empty value, or at least one
+changed field missing, is refused before any write. Derived fields present in the model (OG, Twitter,
+WebPage JSON-LD, `model.*`) must equal the new `head.title` / `head.description` whenever the derived
+field or its source is allowlisted. Path, kind and
+canonical must also be unchanged.
+
+## Backups
+
+Exact old PUBLIC page model bytes and the live manifest must be saved in
+`data/atlas/r2-maintenance/backups/<baseVersion>/atlas/...` by the authorized agent. Every backup must
+match the current bucket ETag; an inexact reconstruction is refused. Do not copy private metrics,
+secrets or customer data into this public repository.
+
+## Run flow
+
+The existing staging Worker ingest credential is used only against its exact HTTPS origin. Tooling
+changes on `main` run a read-only authenticated probe, no page writes. No write can occur on a PR or a
+tooling-only merge. On a release the workflow exports, compares all current page/sitemap keys and
+prints a deterministic plan (dry run): keys sorted, old/new md5, live manifest etag, base and next
+version (the next version is recomputed at apply time) and, per key, the changed allowlisted fields
+with old and new public values. The same plan is written to the job's step summary on success and on
+failure, including `FAILED - ROLLBACK INCOMPLETE`, with recovery instructions.
+
+The apply writes models, then the versioned manifest, then `atlas/manifest.json` last, and checks the
+public HTML and current version. Rollback restores original bytes after a write/readback or live
+verification failure where no concurrent change occurred. It is not a transactional storage protocol:
+a runner crash or concurrent writer can require manual recovery from the backups and the step summary.
+A verified real release and credential probe are still necessary before declaring autonomous release
+complete. No new credentials, paid services, Worker deploy, DNS, retirement or cohort expansion.
