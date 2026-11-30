@@ -72,11 +72,6 @@ jobs:
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
-      - name: Probe existing authorized ingest access (no writes)
-        env:
-          ATLAS_INGEST_URL: ${{ secrets.ATLAS_INGEST_URL }}
-          ATLAS_INGEST_TOKEN: ${{ secrets.ATLAS_INGEST_TOKEN }}
-        run: node cloudflare/upload-r2.mjs --probe
       - id: scope
         env:
           BEFORE: ${{ github.event.before }}
@@ -92,6 +87,16 @@ jobs:
             echo "compare=true" >> "$GITHUB_OUTPUT"
             if [ "$APPLY" = "true" ]; then echo "release=true" >> "$GITHUB_OUTPUT"; fi
           fi
+      - name: Nothing in scope
+        if: steps.scope.outputs.compare != 'true'
+        run: echo "::notice::No maintenance release in scope; ingest probe skipped"
+      # Fail-closed: when a release/compare is pending, the probe must pass before anything runs.
+      - name: Probe existing authorized ingest access (no writes)
+        if: steps.scope.outputs.compare == 'true'
+        env:
+          ATLAS_INGEST_URL: ${{ secrets.ATLAS_INGEST_URL }}
+          ATLAS_INGEST_TOKEN: ${{ secrets.ATLAS_INGEST_TOKEN }}
+        run: node cloudflare/upload-r2.mjs --probe
       - if: steps.scope.outputs.compare == 'true'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
