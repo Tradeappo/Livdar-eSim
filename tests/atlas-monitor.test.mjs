@@ -8,10 +8,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { build, DEMAND_PROVEN, UTILITY_PROVEN, COHORT_SPECS } from '../scripts/atlas/atlas-monitor.mjs';
+import { build, newestImport, DEMAND_PROVEN, UTILITY_PROVEN, COHORT_SPECS } from '../scripts/atlas/atlas-monitor.mjs';
 import { report as internalLinks, graph } from '../scripts/atlas/internal-links.mjs';
 import { MANIFESTS } from '../lib/atlas/serve-pages.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const ROOT = new URL('../', import.meta.url);
 const pages = MANIFESTS.flatMap((m) => JSON.parse(readFileSync(new URL(m, ROOT), 'utf8')).pages || []);
@@ -56,29 +58,53 @@ test('no import at all reads as unknown, never as zero', () => {
   assert.match(r.gsc_source, /not found/);
 });
 
+// Search Console measurements are kept out of this public repository (#65), so
+// the window tests run on synthetic imports written to a temporary directory.
+// They hold only zeros and dates; no measured number is involved.
+function syntheticImport(endDate) {
+  const dir = mkdtempSync(join(tmpdir(), 'atlas-gsc-'));
+  const file = join(dir, 'pages-' + endDate + '.json');
+  writeFileSync(file, JSON.stringify({
+    property: 'sc-domain:example.test',
+    window: { startDate: '2020-01-01', endDate },
+    pages: pages.map((p) => ({ key: p.path, impressions: 0, clicks: 0 })),
+  }));
+  return file;
+}
+
 test('a window that predates the pages reads as out_of_window, never as zero', () => {
   // The most expensive mistake available here. The import reports 0 impressions
   // for every page and attaches the note "shown to nobody", which is true of
   // the window and false of the pages. Reading it as a real zero would turn
   // "not measured yet" into "this failed".
-  const r = build({});
+  const r = build({ gscPath: syntheticImport('2020-01-31') });
   assert.ok(r.gsc_window, 'an import was found');
-  if (!r.gsc_window_covers_launch) {
-    assert.equal(r.signal_counts.out_of_window, pages.length);
-    assert.equal(r.signal_counts.none, 0);
-    assert.match(r.gsc_reading, /window ends/);
-    assert.match(r.high_demand_without_impressions_label, /not yet measured/);
-  } else {
-    // Once a window reaches the pages, a zero is a real zero and must read so.
-    assert.equal(r.signal_counts.out_of_window, 0);
-    assert.match(r.gsc_reading, /real zero/);
-  }
+  assert.equal(r.gsc_window_covers_launch, false);
+  assert.equal(r.signal_counts.out_of_window, pages.length);
+  assert.equal(r.signal_counts.none, 0);
+  assert.match(r.gsc_reading, /window ends/);
+  assert.match(r.high_demand_without_impressions_label, /not yet measured/);
 });
 
-test('the import that is read is the newest one', () => {
+test('once a window reaches the pages, a zero is a real zero', () => {
+  const r = build({ gscPath: syntheticImport('2099-12-31') });
+  assert.equal(r.gsc_window_covers_launch, true);
+  assert.equal(r.signal_counts.out_of_window, 0);
+  assert.match(r.gsc_reading, /real zero/);
+});
+
+test('the default import is the newest one in data/atlas/gsc, or none', () => {
+  // The directory is gitignored since #65; a local checkout may still hold
+  // imports. Without one, the source must say so and nothing reads as zero.
+  const newest = newestImport();
   const r = build({});
-  assert.match(r.gsc_source, /data\/atlas\/gsc\//);
-  assert.match(r.gsc_source, /sc-domain:livdar\.com/);
+  if (newest) {
+    assert.ok(r.gsc_source.startsWith(newest), r.gsc_source);
+  } else {
+    assert.match(r.gsc_source, /^no import in data\/atlas\/gsc\//);
+    assert.equal(r.signal_counts.none, 0);
+    assert.equal(r.signal_counts.unknown, pages.length);
+  }
 });
 
 test('every row carries the dimensions a decision needs', () => {
