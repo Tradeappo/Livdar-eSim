@@ -5,10 +5,12 @@ name: atlas-publish
 on:
   workflow_dispatch:
     inputs:
-      lot: { description: 'lot id', required: true }
+      lot: { description: 'lot id (data/atlas/lots/<id>.json)', required: true, type: string }
       action:
-        description: 'publish or retire'
+        description: 'publish (requires GO) or retire (rollback, no GO needed)'
         required: true
+        type: choice
+        options: [publish, retire]
         default: 'publish'
 permissions: { contents: write, pull-requests: write }
 concurrency: { group: atlas-publish, cancel-in-progress: false }
@@ -16,7 +18,20 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      ATLAS_ACTION: ${{ inputs.action }}
+      ATLAS_LOT: ${{ inputs.lot }}
     steps:
+      - name: Validate inputs (fail closed)
+        shell: bash
+        run: |
+          case "$ATLAS_ACTION" in
+            publish|retire) ;;
+            *) echo "Refusing unknown action: '$ATLAS_ACTION' (allowed: publish, retire)" >&2; exit 1 ;;
+          esac
+          if ! [[ "$ATLAS_LOT" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]]; then
+            echo "Refusing invalid lot id: '$ATLAS_LOT'" >&2; exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
@@ -24,12 +39,25 @@ jobs:
       - run: node scripts/quality-gate.mjs
       - run: node scripts/atlas/qa.mjs --ci
       - run: node scripts/dash-check.mjs
+      # Fail closed: every action except exactly 'retire' must pass the gate,
+      # and the gate runs before any registry mutation.
       - name: Require GO before publishing a new lot
-        if: inputs.action == 'publish'
+        if: inputs.action != 'retire'
         run: |
           node scripts/atlas/cohort-report.mjs --write >/dev/null
-          node --input-type=module -e "import {readFileSync} from 'node:fs'; const r=JSON.parse(readFileSync('reports/atlas/cohorts.json','utf8')); if(r.gate?.verdict !== 'GO'){console.error('Atlas scale gate did not authorize publication');process.exit(1)}"
-      - run: node scripts/atlas/registry.mjs ${{ inputs.action }}-lot ${{ inputs.lot }}
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            const r = JSON.parse(readFileSync('reports/atlas/cohorts.json', 'utf8'));
+            const g = r.gate || {};
+            if (g.verdict !== 'GO') {
+              console.error('Atlas scale gate did not authorize publication');
+              console.error('verdict: ' + (g.verdict ?? 'missing'));
+              console.error('reasons: ' + JSON.stringify(g.reasons ?? []));
+              process.exit(1);
+            }
+            console.log('Atlas scale gate: GO');"
+      - name: Apply registry change
+        run: node scripts/atlas/registry.mjs "${ATLAS_ACTION}-lot" "$ATLAS_LOT"
       - run: node scripts/atlas/links.mjs --ci
       - name: Recompute cohort report after registry change
         run: node scripts/atlas/cohort-report.mjs --write
