@@ -60,7 +60,7 @@ test("non-allowlisted field change inside an in-scope model is refused (deep dif
   assert.throws(()=>prepare(f.params),/Non-allowlisted|Derived|added or removed/,String(mod));assert.deepEqual(f.writes,[]);
  }
 });
-test("allowlisted field outside the spec allowlist is refused",()=>{const f=fx();f.params.expect.fields=["head.description"];assert.throws(()=>prepare(f.params),/Non-allowlisted model change: .* at \$\.head\.title/)});
+test("allowlisted field outside the spec allowlist is refused",()=>{const m=t=>JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:t,description:"D"}});assert.throws(()=>diffModel(m("Old"),m("New"),["head.description"]),/Non-allowlisted model change: .* at \$\.head\.title/);const f=fx();f.params.expect.fields=["head.description"];assert.throws(()=>prepare(f.params),/Source field missing/)});
 test("allowlisted field must stay non-empty plain text",()=>{for(const t of ["",{x:1},"a\nb",null]){const f=fx();f.params.exported[0].body=JSON.stringify({kind:"data",path:paths[0],head:{canonical:"https://livdar.com"+paths[0],title:t}});assert.throws(()=>prepare(f.params),/plain text|added or removed/)}});
 test("derived OG/Twitter/JSON-LD fields must change with the source field",()=>{
  const mod=(t,og)=>JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:t,og:{title:og},twitter:{title:t}},jsonld:{"@graph":[{"@type":"WebPage",name:t}]}});
@@ -85,10 +85,41 @@ test("allowlisted values refuse markup, invisible, bidi and separator characters
  const mod=t=>JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:t},jsonld:{"@graph":[{"@type":"WebPage",name:t}]}});
  const bad=["</script><script>alert(1)</script>","a<b","a>b","\u0000","\u0085","ok\u0000",...["200b","200c","200d","200e","200f","202a","202b","202c","202d","202e","2066","2067","2068","2069","2028","2029","feff"].map(h=>"x"+String.fromCharCode(parseInt(h,16))+"y")];
  for(const t of bad){assert.ok(unsafeText.test(t),JSON.stringify(t));assert.throws(()=>diffModel(mod("Old"),mod(t),["head.title","jsonld.WebPage.name"]),/plain text/,JSON.stringify(t))}
- for(const t of ["Cost of living in Zürich & Genève: 2026 budget","Lebenshaltungskosten — Oslo","Coût d'la vie \"Athènes\""])assert.deepEqual(diffModel(mod("Old"),mod(t),["head.title","jsonld.WebPage.name"]).length,2);
+ for(const t of ["Cost of living in Zürich & Genève: 2026 budget","Lebenshaltungskosten \u2014 Oslo","Coût d'la vie \"Athènes\""])assert.deepEqual(diffModel(mod("Old"),mod(t),["head.title","jsonld.WebPage.name"]).length,2);
 });
 test("release note must be a short string",()=>{
  const base={baseVersion:"20261130T145536Z",upload:["atlas/pages/en/a/model.json"],delete:[],fields:["head.title"]};
  assert.ok(validateSpec({...base,note:"PR #71 metadata"}));
  for(const note of [1,null,{},["x"],"x".repeat(501)])assert.throws(()=>validateSpec({...base,note}),/note/);
+});
+
+// Adversarial follow-ups: unicode classes, canonical bytes, size, missing source, deadline.
+test("format, private-use, unassigned and surrogate characters are refused; diacritics accepted",()=>{
+ const mod=t=>JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:t}});
+ for(const cp of [0xad,0x61c,0x2060,0x2061,0x2064,0x180e,0xe0001,0xe0041,0xe000,0xf8ff,0x378,0xd800,0xdc00,0x85,0x2028,0x2029,0x202e,0x2066])
+  {const t="a"+String.fromCodePoint(cp)+"b";assert.ok(unsafeText.test(t),cp.toString(16));assert.throws(()=>diffModel(mod("Old"),mod(t),["head.title"]),/plain text/,cp.toString(16))}
+ for(const t of ["Zürich, Genève, Kraków, São Paulo","東京の生活費 2026","Coût de la vie à « Athènes » \u2014 l'été","Cost of living: \"budget\" & rent","ﬁ ligature ½"])assert.equal(unsafeText.test(t),false,t);
+});
+test("non-canonical, duplicate-key, padded or oversized model bytes are refused",()=>{
+ const good=JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:"New"}}),old0=JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:"Old"}});
+ for(const after of [good+" ",good+"\n"," "+good,JSON.stringify(JSON.parse(good),null,1),good.replace('"kind":"data"','"kind":"data","kind":"data"'),good.replace('{"kind"','{"kind":"x","kind"'),good.replace("New","N\\u0065w")])
+  assert.throws(()=>diffModel(old0,after,["head.title"]),/canonical|not JSON/,after);
+ assert.throws(()=>diffModel(old0+" ",good,["head.title"]),/canonical/);
+ const big=JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:"New"},pad:"x".repeat(270000)}),bigOld=JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:"Old"},pad:"x".repeat(270000)});
+ assert.throws(()=>diffModel(bigOld,big,["head.title"]),/too large/);
+ assert.equal(diffModel(old0,good,["head.title"]).length,1);
+});
+test("derived check refuses when the source field is missing",()=>{
+ const m=(og)=>JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",og:{title:og}}});
+ assert.throws(()=>diffModel(m("Old"),m("New"),["head.og.title"]),/Source field missing/);
+});
+test("deadline exceeded during writes rolls back without flipping the manifest",async()=>{
+ const f=fx();const p=prepare(f.params);let t=0;const clock=()=>t;const put=f.api.put;f.api.put=async(k,v)=>{await put(k,v);t+=1000};
+ await assert.rejects(apply(p,f.api,{deadlineMs:1500,clock}),/deadline exceeded.*rollback verified/);
+ for(const q of paths)assert.equal(f.objects[keyOf(q)],mk(q,"Old"));assert.equal(f.objects[M],prev);assert.ok(!f.writes.includes(M));
+});
+test("slow live verification hits the global deadline and rolls back",async()=>{
+ const f=fx();const p=prepare(f.params);let seen;
+ await assert.rejects(apply(p,f.api,{deadlineMs:50,verifyLive:async(_,o)=>{seen=o;await new Promise(()=>{})}}),/deadline exceeded during live verification; rollback verified/);
+ assert.ok(Number.isFinite(seen.until));for(const q of paths)assert.equal(f.objects[keyOf(q)],mk(q,"Old"));assert.equal(f.objects[M],prev);
 });

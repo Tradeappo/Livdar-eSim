@@ -30,11 +30,13 @@ jobs:
   export:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Builds the export without any secret in scope; the release job only consumes the artifact.
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm test
       - run: node scripts/quality-gate.mjs
       - run: node scripts/atlas/qa.mjs --preview --ci
@@ -49,6 +51,14 @@ jobs:
           const m=JSON.parse(readFileSync('.atlas-cloudflare-export/manifest.json','utf8'));
           if(m.schema!==2||!m.counts.total||m.counts.total>10000) throw Error('Unsupported maintenance inventory');
           console.log(JSON.stringify(m.counts));"
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: atlas-cloudflare-export
+          path: .atlas-cloudflare-export/
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: error
   release:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: export
@@ -56,9 +66,11 @@ jobs:
     timeout-minutes: 45
     environment: atlas-cloudflare-staging
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
+      # No dependency install in this job: the uploader uses Node built-ins only, so no package
+      # code runs while the ingest secrets are in scope.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - name: Probe existing authorized ingest access (no writes)
         env:
@@ -81,7 +93,10 @@ jobs:
             if [ "$APPLY" = "true" ]; then echo "release=true" >> "$GITHUB_OUTPUT"; fi
           fi
       - if: steps.scope.outputs.compare == 'true'
-        run: npm ci && node scripts/atlas/shard-manifests.mjs && node scripts/atlas/export-cloudflare.mjs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: atlas-cloudflare-export
+          path: .atlas-cloudflare-export/
       - name: Compare exact release scope and backup hashes without writing
         if: steps.scope.outputs.compare == 'true'
         env:

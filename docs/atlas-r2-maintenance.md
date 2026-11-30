@@ -47,11 +47,14 @@ already published. No cohort expansion, additions, deletions, retirement, Worker
 For every in-scope model the old (backup) and new JSON are compared field by field. After removing
 the allowlisted fields, the rest of the model must be identical (deep, key order included); any other
 difference, a field appearing or disappearing, a non-string or empty value, a value containing
-control characters, `<`, `>`, zero-width/bidi controls (U+200B-U+200F, U+202A-U+202E, U+2066-U+2069,
-U+FEFF) or U+2028/U+2029, or at least one
+`<`, `>` or any character of the Unicode classes Cc, Cf, Cs, Co, Cn, Zl or Zp (controls, zero-width,
+bidi and TAG characters, soft hyphen, lone surrogates, private use, unassigned, line/paragraph
+separators), or at least one
 changed field missing, is refused before any write. Derived fields present in the model (OG, Twitter,
 WebPage JSON-LD, `model.*`) must equal the new `head.title` / `head.description` whenever the derived
-field or its source is allowlisted. Path, kind and
+field or its source is allowlisted, and the source field must exist. Backup and export bytes must be
+the exporter's canonical compact JSON (`JSON.stringify(JSON.parse(body)) === body`, no duplicate keys
+or padding) and at most 256 KiB per model. Path, kind and
 canonical must also be unchanged.
 
 ## Backups
@@ -71,8 +74,15 @@ version (the next version is recomputed at apply time) and, per key, the changed
 with old and new public values. The same plan is written to the job's step summary on success and on
 failure, including `FAILED - ROLLBACK INCOMPLETE`, with recovery instructions.
 
+The export is built in the `export` job, which has no secrets and installs with
+`npm ci --ignore-scripts`; the release job installs nothing, downloads that export as an artifact and
+runs the uploader (Node built-ins only) with the ingest secrets. Actions are pinned to commit SHAs and
+checkouts do not persist credentials.
+
 The apply writes models, then the versioned manifest, then `atlas/manifest.json` last, and checks the
-public HTML and current version. Rollback restores original bytes after a write/readback or live
+public HTML and current version. Writes plus live verification are bounded by a 20-minute deadline,
+well under the 45-minute job timeout; on expiry the release rolls back and writes the summary.
+Ingest error responses are never echoed. Rollback restores original bytes after a write/readback or live
 verification failure where no concurrent change occurred. It is not a transactional storage protocol:
 a runner crash or concurrent writer can require manual recovery from the backups and the step summary.
 A verified real release and credential probe are still necessary before declaring autonomous release

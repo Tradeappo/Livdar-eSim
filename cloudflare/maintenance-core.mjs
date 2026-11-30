@@ -13,7 +13,18 @@ export const FIELD_VOCABULARY=Object.freeze(["head.title","head.description","he
 const DERIVED={"head.og.title":"head.title","head.twitter.title":"head.title","jsonld.WebPage.name":"head.title","model.title":"head.title","head.og.description":"head.description","head.twitter.description":"head.description","jsonld.WebPage.description":"head.description","model.description":"head.description"};
 // Allowlisted values are printed in HTML (title, meta) and inside JSON-LD script elements:
 // refuse control characters, angle brackets, zero-width/bidi controls and line/paragraph separators.
-export const unsafeText=/[\u0000-\u001f\u007f-\u009f<>\u200b-\u200f\u202a-\u202e\u2066-\u2069\u2028\u2029\ufeff]/;
+// Cc control, Cf format (zero-width, bidi, soft hyphen, TAG), Cs lone surrogates, Co private use,
+// Cn unassigned, Zl/Zp line and paragraph separators.
+export const unsafeText=/[<>\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Zl}\p{Zp}]/u;
+// Page models are stored as compact JSON.stringify output; anything else (duplicate keys,
+// padding, reordering by hand) would make reviewed bytes differ from parsed content.
+export const MAX_MODEL_BYTES=262144;
+function canonicalModel(body,key,label){
+ if(typeof body!=="string"||Buffer.byteLength(body)>MAX_MODEL_BYTES)throw Error("Model too large or not text: "+label+" "+key);
+ let parsed;try{parsed=JSON.parse(body)}catch{throw Error("Model is not JSON: "+label+" "+key)}
+ if(JSON.stringify(parsed)!==body)throw Error("Model is not canonical JSON: "+label+" "+key);
+ return parsed;
+}
 // Returns [{holder,prop}] for every place a field lives in a model.
 function locate(model,field){
  if(field.startsWith("jsonld.WebPage.")){const prop=field.slice(15);const g=model?.jsonld?.["@graph"];return Array.isArray(g)?g.filter(n=>isObj(n)&&n["@type"]==="WebPage"&&Object.hasOwn(n,prop)).map(holder=>({holder,prop})):[]}
@@ -32,7 +43,7 @@ function firstDiff(a,b,path="$"){
 // Compares two page models: only the allowlisted fields may differ, they must stay strings in
 // the same places, and derived fields must equal their source. Returns the changed fields.
 export function diffModel(beforeBody,afterBody,fields,key="model"){
- const a=JSON.parse(beforeBody),b=JSON.parse(afterBody);
+ const a=canonicalModel(beforeBody,key,"backup"),b=canonicalModel(afterBody,key,"export");
  if(!isObj(a)||!isObj(b))throw Error("Model is not an object: "+key);
  const changed=[];
  for(const f of fields){
@@ -41,7 +52,7 @@ export function diffModel(beforeBody,afterBody,fields,key="model"){
   if(vb.some(v=>typeof v!=="string"||!v.trim()||v.length>1000||unsafeText.test(v)))throw Error("Allowlisted field is not plain text: "+key+" "+f);
   if(!same(va,vb))changed.push({field:f,before:va.length===1?va[0]:va,after:vb.length===1?vb[0]:vb});
  }
- for(const [f,src] of Object.entries(DERIVED)){if(!fields.includes(f)&&!fields.includes(src))continue;const s=values(b,src);if(s.length!==1)continue;if(values(b,f).some(v=>v!==s[0]))throw Error("Derived field does not match "+src+": "+key+" "+f)}
+ for(const [f,src] of Object.entries(DERIVED)){if(!fields.includes(f)&&!fields.includes(src))continue;const s=values(b,src);if(s.length!==1)throw Error("Source field missing for derived check: "+key+" "+src);if(values(b,f).some(v=>v!==s[0]))throw Error("Derived field does not match "+src+": "+key+" "+f)}
  const strip=m=>{for(const f of fields)for(const {holder,prop} of locate(m,f))holder[prop]=null;return m};
  const d=firstDiff(strip(a),strip(b));
  if(d)throw Error("Non-allowlisted model change: "+key+" at "+d);
@@ -68,7 +79,7 @@ export function prepare({expect,listing,exported,backups,previousManifest,export
  if(!same(changed.map(p=>p.key).sort(),[...expect.upload].sort()))throw Error("Export differs from exact reviewed scope");
  const pairs=changed.map(p=>{
   const before=backups[p.key];if(typeof before!=="string"||digest(before)!==listing.objects[p.key].etag)throw Error("Missing or stale exact backup: "+p.key);
-  const a=JSON.parse(before),b=JSON.parse(p.body);
+  const a=canonicalModel(before,p.key,"backup"),b=canonicalModel(p.body,p.key,"export");
   if(a.path!==b.path||p.key!=="atlas/pages"+b.path+"model.json"||a.kind!==b.kind||a.head?.canonical!==b.head?.canonical||b.head?.canonical!=="https://livdar.com"+b.path)throw Error("Unsafe page identity change: "+p.key);
   const fields=diffModel(before,p.body,expect.fields,p.key);
   return {...p,before,oldHash:digest(before),newHash:digest(p.body),fields};
@@ -97,7 +108,11 @@ export function planMarkdown(desc,{status,error,requested}={}){
 }
 // Only overwrite an object if its current hash is the expected old or new hash.
 // A concurrent release is a refusal, not permission to overwrite someone else's changes.
-export async function apply(plan,api,{verifyLive=async()=>{}}={}){
+// deadlineMs bounds writes plus live verification so that a slow release rolls back and
+// reports inside the job instead of being killed by the runner timeout with no rollback.
+export async function apply(plan,api,{verifyLive=async()=>{},deadlineMs=20*60*1000,clock=Date.now}={}){
+ const until=clock()+deadlineMs;
+ const inTime=()=>{if(clock()>until)throw Error("Release deadline exceeded")};
  const hash=async key=>(await api.list(key)).objects[key]?.etag;
  const oldManifestHash=digest(plan.previousManifest),newManifestHash=digest(plan.nextBody);
  const attempted=[];let versioned=false,flipped=false;
@@ -106,10 +121,12 @@ export async function apply(plan,api,{verifyLive=async()=>{}}={}){
  await requireManifest();
  for(const p of plan.pairs)if(await hash(p.key)!==p.oldHash)throw Error("Model drift before release: "+p.key);
  try{
-  for(const p of plan.pairs){await requireManifest();if(await hash(p.key)!==p.oldHash)throw Error("Concurrent model change");attempted.push(p);await write(p.key,p.body)}
-  await requireManifest();if(await hash(plan.versionKey))throw Error("Concurrent version collision");await write(plan.versionKey,plan.nextBody);versioned=true;
-  await requireManifest();await write("atlas/manifest.json",plan.nextBody);flipped=true;
-  await verifyLive(plan);
+  for(const p of plan.pairs){inTime();await requireManifest();if(await hash(p.key)!==p.oldHash)throw Error("Concurrent model change");attempted.push(p);await write(p.key,p.body)}
+  inTime();await requireManifest();if(await hash(plan.versionKey))throw Error("Concurrent version collision");await write(plan.versionKey,plan.nextBody);versioned=true;
+  inTime();await requireManifest();await write("atlas/manifest.json",plan.nextBody);flipped=true;
+  let timer;
+  try{await Promise.race([verifyLive(plan,{until}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Release deadline exceeded during live verification")),Math.max(0,until-clock()))})])}
+  finally{clearTimeout(timer)}
   return {ok:true,version:plan.next.version,models:attempted.length};
  }catch(e){
   const failed=[];let manifest;
