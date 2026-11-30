@@ -141,6 +141,16 @@ function liveRows() {
   }).filter(Boolean);
 }
 
+// The request language is ALWAYS en-US, whatever the page's own locale. languageCode only
+// sets the language of Google's human-readable strings (coverageState and friends); sending the
+// page locale made a de page come back as German labels and a ja page as Japanese, so states
+// could not be aggregated across languages and the reporting layer's English label sets missed
+// them. The page language is still kept on every row as `market`.
+export const INSPECTION_LANGUAGE = 'en-US';
+export function inspectionRequestBody(url, site) {
+  return { inspectionUrl: url, siteUrl: site, languageCode: INSPECTION_LANGUAGE };
+}
+
 // Flatten WITHOUT renaming. Every value is Google's own string or number, or null when the
 // field is absent, and `null` means "the API did not return this field" rather than "no".
 function flatten(url, meta, result) {
@@ -295,13 +305,12 @@ async function main() {
     nextSlot = at + Math.round(1000 / QPS);
     await sleep(at - Date.now());
   };
-  const inspect = async (url, meta) => {
+  const inspect = async (url) => {
     await pace();
     return fetch(ENDPOINT, {
       method: 'POST',
       headers: { authorization: 'Bearer ' + (await tokens.get()), 'content-type': 'application/json' },
-      body: JSON.stringify({ inspectionUrl: url, siteUrl: site,
-                             languageCode: meta.locale || 'en-US' }),
+      body: JSON.stringify(inspectionRequestBody(url, site)),
     });
   };
   let cursor = 0;
@@ -310,11 +319,11 @@ async function main() {
     while (!stopped && cursor < todo.length) {
       const meta = todo[cursor++];
       const url = 'https://livdar.com' + meta.path;
-      let res = await inspect(url, meta);
+      let res = await inspect(url);
       // An expired token is the one 401 a retry fixes: re-mint once and ask again.
       if (res.status === 401) {
         await tokens.refresh();
-        res = await inspect(url, meta);
+        res = await inspect(url);
       }
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {

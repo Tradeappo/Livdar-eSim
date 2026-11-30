@@ -7,7 +7,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createTokenSource } from '../scripts/lib/google-search-console.mjs';
-import { stratify, readPathsFile } from '../scripts/atlas/gsc-url-inspection.mjs';
+import { readFileSync } from 'node:fs';
+import { stratify, readPathsFile, inspectionRequestBody, INSPECTION_LANGUAGE } from '../scripts/atlas/gsc-url-inspection.mjs';
 
 const MIN = 60 * 1000;
 
@@ -62,4 +63,17 @@ test('a paths file accepts lines, comments, URLs and JSON, and normalises to pat
   assert.deepEqual(readPathsFile(lines), ['/en/a/', '/en/b/', '/en/c/']);
   assert.deepEqual(readPathsFile('["/de/x", "https://livdar.com/de/y/"]'), ['/de/x/', '/de/y/']);
   assert.deepEqual(readPathsFile('{"paths": ["/fr/z/"]}'), ['/fr/z/']);
+});
+
+test('the inspection request is always en-US, whatever the page locale', () => {
+  assert.equal(INSPECTION_LANGUAGE, 'en-US');
+  for (const l of ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pl', 'pt', '', undefined]) {
+    const body = inspectionRequestBody(`https://livdar.com/${l || 'x'}/a/`, 'sc-domain:livdar.com');
+    assert.deepEqual(body, { inspectionUrl: `https://livdar.com/${l || 'x'}/a/`,
+                             siteUrl: 'sc-domain:livdar.com', languageCode: 'en-US' });
+  }
+  // The live request must go through the builder, never a per-page locale.
+  const src = readFileSync(new URL('../scripts/atlas/gsc-url-inspection.mjs', import.meta.url), 'utf8');
+  assert.match(src, /JSON\.stringify\(inspectionRequestBody\(url, site\)\)/);
+  assert.doesNotMatch(src, /languageCode:\s*meta\./);
 });
