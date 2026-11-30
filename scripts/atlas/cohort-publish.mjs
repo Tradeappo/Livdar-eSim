@@ -23,6 +23,7 @@
 // three different numbers rather than three names for the same optimism.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { requireExpansion } from './private-publication-gate.mjs';
 import { run as qa } from './cohort-qa.mjs';
 import { getEntry, writeEntries, countByState } from '../../lib/atlas/registry-store.js';
 import { transition, canTransition } from '../../lib/atlas/states.js';
@@ -99,12 +100,15 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     return i >= 0 ? process.argv[i + 1] : null;
   };
   const to = process.argv.includes('--live') ? 'live' : 'published';
+  const cohort = arg('cohort') || '002';
+  if (!/^\d{3,8}$/.test(cohort)) throw Error('invalid cohort id');
   const evidenceFile = arg('evidence');
   const evidence = evidenceFile ? JSON.parse(readFileSync(new URL(evidenceFile, ROOT), 'utf8')) : null;
-  const r = run({ cohort: arg('cohort') || '002', to, evidence });
+  const r = run({ cohort, to, evidence });
   if (!r.ok) { console.log(JSON.stringify({ ...r, updates: undefined }, null, 1)); process.exit(1); }
   let written = null;
   if (process.argv.includes('--write')) {
+    if (to === 'published') await requireExpansion({ kind: 'cohort', id: 'cohort-' + cohort, pages: r.toMove });
     written = writeEntries(r.updates);
     // The launch record. A timestamp in a report is a sentence; a timestamp in
     // the repository is a fact the next session can read.
