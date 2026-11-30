@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/atlas/export-cloudflare.mjs'
       - 'cloudflare/expectation.mjs'
+      - 'cloudflare/maintenance-core.mjs'
+      - 'tests/atlas-r2-maintenance.test.mjs'
       - 'cloudflare/upload-r2.mjs'
       - '.github/workflows/atlas-r2-maintenance.yml'
       - 'data/atlas/cohorts/**'
@@ -14,6 +16,9 @@ on:
     branches: [main]
     paths:
       - 'data/atlas/r2-maintenance/release.json'
+      - '.github/workflows/atlas-r2-maintenance.yml'
+      - 'cloudflare/maintenance-core.mjs'
+      - 'cloudflare/upload-r2.mjs'
   workflow_dispatch:
     inputs:
       apply:
@@ -49,36 +54,44 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: export
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment: atlas-cloudflare-staging
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: npm ci
-      - run: node scripts/atlas/shard-manifests.mjs
-      - run: node scripts/atlas/export-cloudflare.mjs
-      - name: Compare exact release scope without writing
+      - name: Probe existing authorized ingest access (no writes)
+        env:
+          ATLAS_INGEST_URL: ${{ secrets.ATLAS_INGEST_URL }}
+          ATLAS_INGEST_TOKEN: ${{ secrets.ATLAS_INGEST_TOKEN }}
+        run: node cloudflare/upload-r2.mjs --probe
+      - id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          echo "release=false" >> "$GITHUB_OUTPUT"
+          echo "compare=false" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" = "push" ] && [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -Fxq 'data/atlas/r2-maintenance/release.json'; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "compare=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ -f data/atlas/r2-maintenance/release.json ]; then
+            echo "compare=true" >> "$GITHUB_OUTPUT"
+            if [ "$APPLY" = "true" ]; then echo "release=true" >> "$GITHUB_OUTPUT"; fi
+          fi
+      - if: steps.scope.outputs.compare == 'true'
+        run: npm ci && node scripts/atlas/shard-manifests.mjs && node scripts/atlas/export-cloudflare.mjs
+      - name: Compare exact release scope and backup hashes without writing
+        if: steps.scope.outputs.compare == 'true'
         env:
           ATLAS_INGEST_URL: ${{ secrets.ATLAS_INGEST_URL }}
           ATLAS_INGEST_TOKEN: ${{ secrets.ATLAS_INGEST_TOKEN }}
         run: node cloudflare/upload-r2.mjs --dry-run --expect data/atlas/r2-maintenance/release.json
-      - name: Apply exact reviewed maintenance scope
-        if: github.event_name == 'push' || inputs.apply == true
+      - name: Apply exact reviewed maintenance scope, verify production and roll back on failure
+        if: steps.scope.outputs.release == 'true'
         env:
           ATLAS_INGEST_URL: ${{ secrets.ATLAS_INGEST_URL }}
           ATLAS_INGEST_TOKEN: ${{ secrets.ATLAS_INGEST_TOKEN }}
         run: node cloudflare/upload-r2.mjs --expect data/atlas/r2-maintenance/release.json
-      - name: Check Worker health and manifest version
-        if: github.event_name == 'push' || inputs.apply == true
-        env:
-          ATLAS_INGEST_URL: ${{ secrets.ATLAS_INGEST_URL }}
-        run: |
-          node --input-type=module -e "
-          import {readFileSync} from 'node:fs';
-          const m=JSON.parse(readFileSync('.atlas-cloudflare-export/manifest.json','utf8'));
-          const r=await fetch(process.env.ATLAS_INGEST_URL.replace(/\/$/,'')+'/__health');
-          if(!r.ok) throw Error('Health request failed');
-          const h=await r.json();
-          if(!h.dataReady||h.version!==m.version) throw Error('Worker did not confirm the release');
-          console.log('Expected dataset confirmed');"

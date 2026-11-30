@@ -1,223 +1,48 @@
-// Import the exported Atlas dataset into the livdar-atlas-data R2 bucket.
-//
-// WHY IT GOES THROUGH THE WORKER. R2's S3 endpoint needs an access key pair, and minting
-// one is an account-level change with a credential that then has to live somewhere. The
-// staging Worker already holds the only thing required - the ATLAS_R2 binding - so the
-// import is pushed through its /__ingest route behind a bearer token kept as a Worker
-// secret. No new credentials, nothing to rotate afterwards beyond deleting one secret,
-// and the write path disappears when the secret does.
-//
-// IDEMPOTENT AND RESUMABLE WITHOUT LOCAL STATE. The uploader first asks the Worker what
-// the bucket already holds (GET /__ingest returns each key's R2 etag, which for a
-// single-part put is the md5 of the body). Anything whose md5 already matches is skipped.
-// A re-run after a finished import therefore uploads nothing, and a run interrupted
-// halfway resumes from wherever it stopped even in a fresh container.
-//
-// ORDERING MATTERS. manifest.json is written LAST, on purpose: the Worker treats a
-// missing manifest as "dataset not installed" and answers 503 for everything, so until
-// every page object is in place the Worker never advertises a partial Atlas. On a
-// re-import of an existing dataset the manifest is also re-written last, so the version
-// flip - which is what invalidates the edge cache - happens only once the new pages are
-// all readable.
-//
-// Touches nothing outside the bucket: no Vercel, no DNS, no production sitemap.
-//
-// Usage:
-//   ATLAS_INGEST_URL=https://livdar-atlas-staging.<subdomain>.workers.dev \
-//   ATLAS_INGEST_TOKEN=... node cloudflare/upload-r2.mjs [--dir DIR] [--dry-run] [--expect FILE]
-//
-// --expect FILE   the publication guard (cloudflare/expectation.mjs). After listing the
-//                 bucket and before the first write, the planned uploads and deletions must
-//                 be exactly the ones the file names, or the run exits 3 having written
-//                 nothing. ATLAS_RETIRE_PATHS (the workflow's retire input) counts as
-//                 deletions.
-// --dry-run       requires a token and exact expectation; lists the bucket and writes nothing.
-// This port is maintenance-only; existing page models only, no additions, deletes or Worker deployment.
-
-import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { join } from 'node:path';
-import { compareWithExpectation, retireKeys } from './expectation.mjs';
-
-const argOf = (name, fallback) => {
-  const i = process.argv.indexOf('--' + name);
-  return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
+// Authenticated exact-diff maintenance; probe and dry-run never write.
+import {readFile} from "node:fs/promises";
+import {join} from "node:path";
+import {prepare,apply,modelKey,versionPattern} from "./maintenance-core.mjs";
+const origin="https://livdar-atlas-staging.reee4603.workers.dev";
+if(process.env.ATLAS_INGEST_URL&&process.env.ATLAS_INGEST_URL.replace(/\/$/,"")!==origin)throw Error("Unexpected ingest origin");
+const token=process.env.ATLAS_INGEST_TOKEN;
+if(!token)throw Error("ATLAS_INGEST_TOKEN missing in GitHub environment");
+const arg=n=>{const i=process.argv.indexOf("--"+n);return i>=0?process.argv[i+1]:null};
+const probe=process.argv.includes("--probe"),dry=process.argv.includes("--dry-run");
+async function request(path,init={}){
+ const r=await fetch(origin+path,{...init,redirect:"error",signal:AbortSignal.timeout(20000),headers:{...(init.headers||{}),authorization:"Bearer "+token}});
+ if(!r.ok)throw Error("Ingest HTTP "+r.status);
+ return r.json();
+}
+const api={
+ async list(prefix="atlas/"){const r=await request("/__ingest?prefix="+encodeURIComponent(prefix));if(!r.complete||!r.objects)throw Error("Incomplete ingest listing");return r},
+ async put(key,body){const r=await request("/__ingest",{method:"POST",headers:{"content-type":"application/x-ndjson"},body:JSON.stringify({key,body,contentType:"application/json; charset=utf-8"})});if(r.written!==1||r.errors?.length)throw Error("Ingest rejected object")}
 };
-const flag = (name) => process.argv.includes('--' + name);
-
-const DIR = argOf('dir', '.atlas-cloudflare-export');
-const ORIGIN = (process.env.ATLAS_INGEST_URL || '').replace(/\/$/, '');
-const TOKEN = process.env.ATLAS_INGEST_TOKEN || '';
-const DRY = flag('dry-run');
-const EXPECT = argOf('expect', '');
-// Objects per request. The cap is the Worker's own request-body limit (100 MB on paid,
-// but an isolate also has to hold the parsed batch), and the p95 page model is ~13 KB,
-// so 60 objects is roughly a 1 MB body: large enough that 6,889 objects take ~115
-// requests, small enough that a failed batch is cheap to retry.
-const BATCH = Number(process.env.ATLAS_UPLOAD_BATCH || 60);
-const PARALLEL = Number(process.env.ATLAS_UPLOAD_PARALLEL || 4);
-const PREFIX = 'atlas/';
-
-if (!ORIGIN) throw new Error('ATLAS_INGEST_URL is required (the Worker origin)');
-if (!TOKEN) throw new Error('ATLAS_INGEST_TOKEN is required for a real bucket comparison');
-if (!EXPECT) throw new Error('--expect is required for all maintenance releases');
-if (process.env.ATLAS_RETIRE_PATHS || process.env.ATLAS_ALLOW_RETIRE) throw new Error('Retirement is not supported by this maintenance uploader');
-
-const index = JSON.parse(await readFile(join(DIR, 'upload-index.json'), 'utf8'));
-const manifestBody = await readFile(join(DIR, 'manifest.json'), 'utf8');
-
-// Every object this import is responsible for, page models and sitemaps alike, keyed by
-// its final R2 key. The export already recorded a sha256 per object; the md5 computed
-// here is only for comparing against R2's etag.
-const planned = [];
-for (const entry of Object.values(index.objects)) {
-  const body = await readFile(join(DIR, entry.key), 'utf8');
-  planned.push({
-    key: PREFIX + entry.key,
-    body,
-    md5: createHash('md5').update(body).digest('hex'),
-    contentType: entry.key.endsWith('.xml') ? 'application/xml; charset=utf-8' : 'application/json; charset=utf-8',
-  });
+const health=await request("/__health");
+if(health.environment!=="staging"||health.indexable!==false||!health.ingestEnabled||!health.dataReady||!versionPattern.test(health.version))throw Error("Staging ingest not ready");
+const listing=await api.list();
+if(!listing.objects["atlas/manifest.json"])throw Error("Manifest missing");
+if(probe){console.log(JSON.stringify({probe:"PASS",version:health.version,objects:listing.count}));process.exit(0)}
+const spec=arg("expect");if(spec!=="data/atlas/r2-maintenance/release.json")throw Error("Reviewed release specification required");
+const expect=JSON.parse(await readFile(spec,"utf8"));
+if(!versionPattern.test(expect.baseVersion||"")||expect.baseVersion!==health.version||!Array.isArray(expect.upload)||expect.upload.some(k=>!modelKey.test(k)))throw Error("Invalid or stale release specification");
+const dir=arg("dir")||".atlas-cloudflare-export",backupDir=join("data/atlas/r2-maintenance/backups",expect.baseVersion);
+const index=JSON.parse(await readFile(join(dir,"upload-index.json"),"utf8"));
+const exportManifest=JSON.parse(await readFile(join(dir,"manifest.json"),"utf8"));
+const exported=[];
+for(const e of Object.values(index.objects)){if(typeof e.key!=="string"||!(/^(pages\/[a-z]{2}\/(?:[A-Za-z0-9_-]+\/)+model\.json|sitemaps\/[A-Za-z0-9_-]+\.xml)$/.test(e.key)))throw Error("Unexpected export object key");exported.push({key:"atlas/"+e.key,body:await readFile(join(dir,e.key),"utf8")})}
+const backups={};for(const key of expect.upload)backups[key]=await readFile(join(backupDir,key),"utf8");
+const previousManifest=await readFile(join(backupDir,"atlas/manifest.json"),"utf8");
+const plan=prepare({expect,listing,exported,backups,previousManifest,exportManifest});
+if(dry){console.log(JSON.stringify({dryRun:"PASS",objects:plan.pairs.length,deletes:0,version:health.version}));process.exit(0)}
+const decode=s=>String(s||"").replace(/&(?:amp|quot|apos|lt|gt|#39|#x27|#34|#x22|#x26);/gi,x=>({"&amp;":"&","&quot;":'"',"&apos;":"'","&lt;":"<","&gt;":">","&#39;":"'","&#x27;":"'","&#34;":'"',"&#x22;":'"',"&#x26;":"&"})[x.toLowerCase()]||x).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).trim();
+async function verifyLive(p){
+ // Manifest is cached for up to one minute at the edge.
+ for(let attempt=0;attempt<4;attempt++){
+  if(attempt)await new Promise(r=>setTimeout(r,25000));
+  let valid=true;
+  for(const item of p.pairs){const m=JSON.parse(item.body);const r=await fetch(m.head.canonical,{redirect:"error",signal:AbortSignal.timeout(15000),headers:{"user-agent":"PortfolioSEOAudit/1.0"}});const html=await r.text();const title=decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);const tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>x[0]);const desc=tags.find(t=>/\bname=["']description["']/i.test(t))?.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);const robots=tags.find(t=>/\bname=["']robots["']/i.test(t))||"";const canon=[...html.matchAll(/<link\b[^>]*>/gi)].map(x=>x[0]).find(t=>/\brel=["']canonical["']/i.test(t))?.match(/\bhref=(?:"([^"]*)"|'([^']*)')/i);if(r.status!==200||r.headers.get("x-atlas-version")!==p.next.version||title!==m.head.title||decode(desc?.[1]??desc?.[2])!==m.head.description||decode(canon?.[1]??canon?.[2])!==m.head.canonical||/\bnoindex\b/i.test(robots+" "+(r.headers.get("x-robots-tag")||""))){valid=false;break}}
+  if(valid)return;
+ }
+ throw Error("Public HTML did not match expected release");
 }
-planned.push({
-  key: PREFIX + 'manifest.json',
-  body: manifestBody,
-  md5: createHash('md5').update(manifestBody).digest('hex'),
-  contentType: 'application/json; charset=utf-8',
-  last: true,
-});
-
-const totalBytes = planned.reduce((n, p) => n + Buffer.byteLength(p.body), 0);
-console.log(JSON.stringify({ dir: DIR, objects: planned.length, megabytes: +(totalBytes / 1048576).toFixed(1), origin: ORIGIN, dryRun: DRY }));
-
-if (DRY && !TOKEN) {
-  if (EXPECT) throw new Error('--expect needs ATLAS_INGEST_TOKEN: the bucket has to be listed to compare');
-  console.log(JSON.stringify({ dryRun: true, wouldUpload: planned.length }, null, 1));
-  process.exit(0);
-}
-
-const auth = { authorization: 'Bearer ' + TOKEN };
-
-/** One HTTP attempt with bounded retries: a 5xx or a dropped socket is transient. */
-async function send(path, init, attempts = 5) {
-  let lastError;
-  for (let i = 0; i < attempts; i += 1) {
-    try {
-      const response = await fetch(ORIGIN + path, init);
-      if (response.ok) return response;
-      if (response.status < 500 && response.status !== 429) {
-        throw new Error('HTTP ' + response.status + ' ' + (await response.text()).slice(0, 300));
-      }
-      lastError = new Error('HTTP ' + response.status);
-    } catch (error) {
-      lastError = error;
-    }
-    await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
-  }
-  throw lastError;
-}
-
-// What is already there.
-const existing = {};
-const listing = await (await send('/__ingest?prefix=' + encodeURIComponent(PREFIX), { headers: auth })).json();
-Object.assign(existing, listing.objects);
-console.log(JSON.stringify({ alreadyInBucket: listing.count, complete: listing.complete }));
-
-const unchanged = planned.filter((p) => !p.last && existing[p.key]?.etag === p.md5);
-const queue = planned.filter((p) => !p.last && existing[p.key]?.etag !== p.md5);
-const manifest = planned.find((p) => p.last);
-console.log(JSON.stringify({ skippedIdentical: unchanged.length, toUpload: queue.length }));
-
-// THE PLAN, computed before any write: the same uploads and the same retirement the rest
-// of this script would perform, plus the keys the workflow's retire input deletes.
-const plannedKeySet = new Set(planned.map((p) => p.key));
-const plannedStale = Object.keys(existing).filter((key) =>
-  (key.startsWith(PREFIX + 'pages/') || key.startsWith(PREFIX + 'sitemaps/')) && !plannedKeySet.has(key));
-const plan = {
-  upload: queue.map((p) => p.key).sort(),
-  delete: [...new Set([...plannedStale, ...retireKeys(process.env.ATLAS_RETIRE_PATHS)])].sort(),
-  alsoWritten: [PREFIX + 'manifest.json', PREFIX + 'manifests/' + JSON.parse(manifestBody).version + '.json'],
-  listingComplete: listing.complete,
-};
-console.log(JSON.stringify({ plan: { upload: plan.upload.slice(0, 50), uploadCount: plan.upload.length, delete: plan.delete.slice(0, 50), deleteCount: plan.delete.length, alsoWritten: plan.alsoWritten, listingComplete: plan.listingComplete } }, null, 1));
-
-if (EXPECT) {
-  const expect = JSON.parse(await readFile(EXPECT, 'utf8'));
-  if (!Array.isArray(expect.upload) || !Array.isArray(expect.delete) || expect.delete.length || expect.upload.length > 500 || !expect.upload.length || new Set(expect.upload).size !== expect.upload.length || expect.upload.some(k => typeof k !== 'string' || !/^atlas\/pages\/[a-z]{2}\/(?:[A-Za-z0-9_-]+\/)+model\.json$/.test(k))) throw new Error('Invalid bounded maintenance expectation');
-  if (!expect.baseVersion || !/^\d{8}T\d{6}Z$/.test(expect.baseVersion)) throw new Error('Expected base manifest version is required');
-  const liveHealth = await (await send('/__health', {})).json();
-  if (!liveHealth.dataReady || liveHealth.version !== expect.baseVersion) throw new Error('Live version changed or is not ready');
-  if (plan.delete.length || queue.some(p => !existing[p.key])) throw new Error('Maintenance must not add or remove objects');
-  const verdict = compareWithExpectation({ upload: plan.upload, remove: plan.delete, expect });
-  if (!listing.complete) {
-    verdict.ok = false;
-    verdict.reason = 'the bucket listing was truncated, so the plan cannot be proven';
-  }
-  console.log(JSON.stringify({ expectation: EXPECT, ...verdict }, null, 1));
-  if (!verdict.ok) {
-    console.error('REFUSED: the plan differs from ' + EXPECT + '. Nothing was written.');
-    process.exit(3);
-  }
-}
-if (DRY) {
-  console.log(JSON.stringify({ dryRun: true, wrote: 0 }));
-  process.exit(0);
-}
-
-if (!queue.length) throw new Error('No maintenance changes to publish');
-const batches = [];
-for (let i = 0; i < queue.length; i += BATCH) batches.push(queue.slice(i, i + BATCH));
-
-let done = 0;
-let cursor = 0;
-async function worker() {
-  while (cursor < batches.length) {
-    const batch = batches[cursor];
-    cursor += 1;
-    const ndjson = batch.map((p) => JSON.stringify({ key: p.key, body: p.body, contentType: p.contentType })).join('\n');
-    const result = await (await send('/__ingest', { method: 'POST', headers: { ...auth, 'content-type': 'application/x-ndjson' }, body: ndjson })).json();
-    if (result.errors?.length) throw new Error('ingest rejected objects: ' + JSON.stringify(result.errors.slice(0, 5)));
-    if (result.written !== batch.length) throw new Error('ingest wrote ' + result.written + ' of ' + batch.length);
-    done += result.written;
-    if (done % 600 < BATCH) console.log('uploaded', done, 'of', queue.length);
-  }
-}
-await Promise.all(Array.from({ length: Math.max(1, Math.min(PARALLEL, 8)) }, worker));
-
-// A copy of this manifest under its own version, so every dataset that was ever live can
-// be named, and its sourceCommit checked out to rebuild it. Small, and never overwritten.
-const versionedKey = PREFIX + 'manifests/' + JSON.parse(manifestBody).version + '.json';
-await send('/__ingest', { method: 'POST', headers: { ...auth, 'content-type': 'application/x-ndjson' }, body: JSON.stringify({ key: versionedKey, body: manifest.body, contentType: manifest.contentType }) });
-
-// The manifest last, so the Worker only ever advertises a complete dataset.
-await send('/__ingest', { method: 'POST', headers: { ...auth, 'content-type': 'application/x-ndjson' }, body: JSON.stringify({ key: manifest.key, body: manifest.body, contentType: manifest.contentType }) });
-
-// Maintenance never deletes objects. New cohorts require a separate validated scale gate.
-const plannedKeys = new Set(planned.map(p => p.key));
-const retired = 0;
-
-// Verify from the bucket's own listing rather than from what this process believes it
-// sent: an import is finished when R2 says the objects are there with the right hashes.
-const after = await (await send('/__ingest?prefix=' + encodeURIComponent(PREFIX), { headers: auth })).json();
-const missing = planned.filter((p) => !after.objects[p.key]);
-const wrong = planned.filter((p) => after.objects[p.key] && after.objects[p.key].etag !== p.md5);
-const leftover = Object.keys(after.objects).filter((key) =>
-  (key.startsWith(PREFIX + 'pages/') || key.startsWith(PREFIX + 'sitemaps/')) && !plannedKeys.has(key));
-const report = {
-  uploaded: done + 2,
-  skippedIdentical: unchanged.length,
-  retired,
-  objectsInBucket: after.count,
-  datasetObjectsExpected: planned.length,
-  missing: missing.length,
-  checksumMismatch: wrong.length,
-  staleRemaining: leftover.length,
-  bytes: totalBytes,
-  version: JSON.parse(manifestBody).version,
-  sourceCommit: JSON.parse(manifestBody).sourceCommit || null,
-};
-console.log(JSON.stringify(report, null, 1));
-if (!after.complete || missing.length || wrong.length || leftover.length) {
-  console.error('INCOMPLETE IMPORT', JSON.stringify({ missing: missing.slice(0, 10).map((p) => p.key), wrong: wrong.slice(0, 10).map((p) => p.key) }, null, 1));
-  process.exit(1);
-}
+const result=await apply(plan,api,{verifyLive});console.log(JSON.stringify(result));
