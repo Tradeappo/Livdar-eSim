@@ -3,7 +3,7 @@ import '../shop.css';
 import Script from 'next/script';
 import { contentLocales, ui } from '../../lib/content/index.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
-import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
+import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID, CONSENT_COOKIE, CONSENT_VERSION } from '../../lib/analytics.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
 
@@ -71,8 +71,12 @@ export default async function LangLayout({ children, params }) {
           </Script>
         ) : null}
         {CLARITY_ID ? (
+          // Clarity is loaded only after the visitor grants statistics consent (now or on an
+          // earlier visit), and receives that choice through its ConsentV2 API. Before a choice,
+          // or after a refusal, no Clarity script is requested at all. Withdrawing consent stops
+          // the running session (clarity("stop")), sends consentv2 denied and deletes Clarity cookies.
           <Script id="livdar-clarity" strategy="afterInteractive">
-            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
+            {`(function(){var id="${CLARITY_ID}",loaded=false;function sig(c){window.clarity&&window.clarity("consentv2",{ad_Storage:c&&c.marketing?"granted":"denied",analytics_Storage:"granted"});}function load(c){if(loaded)return;loaded=true;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);sig(c);}var stopped=false;window.__livdarClarity=function(c){if(c&&c.statistics){if(stopped&&window.clarity){window.clarity("start");stopped=false;}load(c);sig(c);}else{stop();}};function stop(){if(window.clarity){stopped=true;window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});window.clarity("stop");}purge();setTimeout(purge,1000);setTimeout(purge,3000);}function purge(){var h=location.hostname.split("."),ds=["",location.hostname];if(h.length>1)ds.push("."+h.slice(-2).join("."));["_clck","_clsk","CLID","ANONCHK","MR","MUID","SM"].forEach(function(n){ds.forEach(function(d){document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"");});});}try{var m=document.cookie.split("; ").find(function(r){return r.indexOf("${CONSENT_COOKIE}=")===0});if(m){var v=JSON.parse(decodeURIComponent(m.split("=").slice(1).join("=")));if(v&&v.v===${CONSENT_VERSION}&&v.statistics)load(v);}}catch(e){}})();`}
           </Script>
         ) : null}
       </body>
