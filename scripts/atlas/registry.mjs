@@ -12,6 +12,7 @@
 // is reported with its reasons and stays out.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { requireExpansion } from './private-publication-gate.mjs';
 import { loadDataset } from '../../lib/atlas/data.js';
 import { evaluate } from '../../lib/atlas/eligibility.js';
 import { pageKey } from '../../lib/atlas/taxonomy.js';
@@ -99,6 +100,11 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   } else if (cmd === 'approve-lot' || cmd === 'publish-lot') {
     const lot = readLot(arg);
     const pages = lotCandidates(lot);
+    if (cmd === 'publish-lot') {
+      const keys = new Set(pages.map(pageKey));
+      const count = [...keys].filter(key => reg.entries[key]?.state === 'approved' && reg.entries[key]?.lot === lot.id).length;
+      await requireExpansion({ kind: 'registry', id: lot.id, pages: count });
+    }
     const isLive = (k) => reg.entries[k] && reg.entries[k].state === 'published';
     const report = { approved: [], published: [], held: {} };
     pages.forEach((p) => {
@@ -112,7 +118,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
           report.approved.push(key);
         } else report.held[key] = r.stage + ': ' + r.reasons.join(', ');
       } else {
-        if (!e || e.state !== 'approved') return;
+        if (!e || e.state !== 'approved' || e.lot !== lot.id) return;
         setState(reg, key, 'published', { publishedOn: today(), lastmod: today() });
         report.published.push(key);
       }
