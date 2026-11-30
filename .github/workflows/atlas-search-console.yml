@@ -20,8 +20,11 @@ name: atlas-search-console
 # gated behind a dispatch input and is OFF on the daily schedule, so the import that works
 # today keeps working exactly as it does and nothing new can fail it unattended. When it is
 # asked for, it fails loudly like every other step here.
+# The daily scheduled import moved to the PRIVATE repository Tradeappo/seo-data
+# (data/livdar-atlas/), which runs this repository's own importer unchanged, so
+# measured Search Console data is no longer committed to this public repository.
+# Manual runs (URL Inspection, sitemap submission) stay available here.
 on:
-  schedule: [{ cron: '30 5 * * *' }]
   workflow_dispatch:
     inputs:
       inspect_urls:
