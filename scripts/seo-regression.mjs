@@ -55,6 +55,12 @@ export const ALLOWED_DRIFT = [
     reason:
       'Greece now has an English page (lot P1-3), so the Romanian page joins a two language cluster and x-default moves to the English page, the same rule every other destination cluster follows.',
   },
+  {
+    fields: ['title', 'description'],
+    paths: ['/en/', '/de/', '/ro/'],
+    reason:
+      'Brand repositioning (PR #58): LIVDAR is an Urban Life OS (Walking Tour, Pulse, Atlas, Travel, Relocation), not an eSIM shop. The three home pages now say so in their title and description; H1, canonical, hreflang and robots are unchanged.',
+  },
 ];
 
 const COMPARED = [
