@@ -106,7 +106,7 @@ export async function generateMetadata({ params }) {
   }
   if (node.type === 'regionsHub') {
     return buildMetadata({
-      title: t.nav.regions + ' | Livdar eSIM',
+      title: t.nav.regions + ' | LIVDAR',
       description: t.hubMeta.regions,
       path: routes.regionsHub(lang),
       locale: lang,
@@ -115,7 +115,7 @@ export async function generateMetadata({ params }) {
   }
   if (node.type === 'guidesHub') {
     return buildMetadata({
-      title: t.nav.guides + ' | Livdar eSIM',
+      title: t.nav.guides + ' | LIVDAR',
       description: t.hubMeta.guides,
       path: routes.guidesHub(lang),
       locale: lang,
@@ -142,7 +142,7 @@ export async function generateMetadata({ params }) {
     });
   }
   return buildMetadata({
-    title: t.nav.esim + ' | Livdar eSIM',
+    title: t.nav.esim + ' | LIVDAR',
     description: t.hubMeta.esim,
     path: routes.esimHub(lang),
     locale: lang,

@@ -81,7 +81,8 @@ export default function Footer({ locale }) {
           ) : null}
         </div>
         <p className="footer-note">
-          Livdar eSIM is in an early phase. Plans are not on sale yet and nothing on this site takes
+          LIVDAR is an Urban Life OS: Atlas, Travel, Relocation, Walking Tour and Pulse. The eSIM
+          pages are a retired legacy reference: nothing is on sale and nothing on this site takes
           payment. Coverage notes describe the networks that operate in each country, not the
           coverage of any particular plan.
         </p>
