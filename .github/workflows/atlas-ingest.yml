@@ -14,13 +14,18 @@ jobs:
   ingest:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      ATLAS_LOT: ${{ inputs.lot }}
     steps:
+      - name: Validate optional lot id
+        run: |
+          if [ -n "$ATLAS_LOT" ] && ! [[ "$ATLAS_LOT" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]]; then exit 1; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: node scripts/atlas/ingest/run.mjs
       - if: ${{ inputs.lot != '' }}
-        run: node scripts/atlas/ingest/nasa-power.mjs --lot ${{ inputs.lot }}
+        run: node scripts/atlas/ingest/nasa-power.mjs --lot "$ATLAS_LOT"
       - run: node scripts/atlas/assign-slugs.mjs
       - run: npm test && node scripts/atlas/qa.mjs --preview --ci && node scripts/atlas/funnel.mjs && node scripts/atlas/reconcile.mjs --check
       - name: open pull request
