@@ -24,9 +24,14 @@ jobs:
       - run: node scripts/quality-gate.mjs
       - run: node scripts/atlas/qa.mjs --ci
       - run: node scripts/dash-check.mjs
+      - name: Require GO before publishing a new lot
+        if: inputs.action == 'publish'
+        run: |
+          node scripts/atlas/cohort-report.mjs --write >/dev/null
+          node --input-type=module -e "import {readFileSync} from 'node:fs'; const r=JSON.parse(readFileSync('reports/atlas/cohorts.json','utf8')); if(r.gate?.verdict !== 'GO'){console.error('Atlas scale gate did not authorize publication');process.exit(1)}"
       - run: node scripts/atlas/registry.mjs ${{ inputs.action }}-lot ${{ inputs.lot }}
       - run: node scripts/atlas/links.mjs --ci
-      - name: Scale gate, which must return GO before a lot is published
+      - name: Recompute cohort report after registry change
         run: node scripts/atlas/cohort-report.mjs --write
       - run: node scripts/atlas/reconcile.mjs --check
       - run: node scripts/atlas/inventory.mjs --write
