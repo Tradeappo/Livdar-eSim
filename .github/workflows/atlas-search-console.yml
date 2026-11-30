@@ -112,7 +112,9 @@ jobs:
           node scripts/atlas/gsc-submit-sitemap.mjs --submit | tee "$RUNNER_TEMP/sitemap-submit.json"
           { echo '### Sitemap submission'; echo '```json'; cat "$RUNNER_TEMP/sitemap-submit.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - run: node scripts/gsc-report.mjs
+      # Written to RUNNER_TEMP, never to stdout: this repository is PUBLIC, so anything printed
+      # here (top queries, clicks, impressions) would be readable by anyone in the Actions log.
+      - run: node scripts/gsc-report.mjs --out "$RUNNER_TEMP/gsc-report.json"
 
       - run: node scripts/atlas/gsc-import.mjs --write --ci
 
