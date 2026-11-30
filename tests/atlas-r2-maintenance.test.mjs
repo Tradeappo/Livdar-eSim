@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {prepare,apply,digest} from "../cloudflare/maintenance-core.mjs";
+const key="atlas/pages/en/cost-of-living/example/model.json",manifest="atlas/manifest.json",path="/en/cost-of-living/example/";
+const old={schema:2,version:"20261130T145536Z",counts:{total:1},locales:["en"],kinds:["data"],sitemaps:[],origin:"https://livdar.com",bytes:300};
+const previousManifest=JSON.stringify(old);
+const before=JSON.stringify({kind:"data",path,head:{canonical:"https://livdar.com"+path,title:"Old"}});
+const body=JSON.stringify({kind:"data",path,head:{canonical:"https://livdar.com"+path,title:"New"}});
+function fixture(){const objects={[manifest]:previousManifest,[key]:before};const list=prefix=>({complete:true,objects:Object.fromEntries(Object.entries(objects).filter(([k])=>k.startsWith(prefix)).map(([k,v])=>[k,{etag:digest(v)}]))});const params={expect:{baseVersion:old.version,upload:[key],delete:[]},listing:list("atlas/"),exported:[{key,body}],backups:{[key]:before},previousManifest,exportManifest:{...old,sourceCommit:"abc"},now:new Date("2026-11-30T15:00:00Z")};const writes=[];const api={list:async p=>list(p),put:async(k,v)=>{writes.push(k);objects[k]=v}};return {objects,params,writes,api}}
+test("exact maintenance, manifest last",async()=>{const f=fixture(),p=prepare(f.params);const r=await apply(p,f.api);assert.equal(r.models,1);assert.deepEqual(f.writes,[key,p.versionKey,manifest]);assert.equal(f.objects[key],body);assert.equal(JSON.parse(f.objects[manifest]).version,p.next.version)});
+test("stale backup, additions, deletion, incomplete listing and scope drift fail closed",()=>{for(const modify of [p=>p.backups[key]="bad",p=>p.expect.delete=[key],p=>p.listing.complete=false,p=>p.expect.upload=[],p=>p.exported.push({key:"atlas/pages/en/new/model.json",body}),p=>p.exportManifest.counts={total:2},p=>p.expect.baseVersion="20261129T145536Z"]){const f=fixture();modify(f.params);assert.throws(()=>prepare(f.params));assert.deepEqual(f.writes,[])}});
+test("failed live verification restores exact objects and previous manifest",async()=>{const f=fixture(),p=prepare(f.params);await assert.rejects(apply(p,f.api,{verifyLive:async()=>{throw Error("live fail")}}),/rollback verified/);assert.equal(f.objects[key],before);assert.equal(f.objects[manifest],previousManifest)});
+test("failed write that committed remotely still rolls back",async()=>{const f=fixture(),p=prepare(f.params);const put=f.api.put;let once=true;f.api.put=async(k,v)=>{await put(k,v);if(once){once=false;throw Error("connection lost")}};await assert.rejects(apply(p,f.api),/rollback verified/);assert.equal(f.objects[key],before);assert.equal(f.objects[manifest],previousManifest)});
+test("concurrent change refuses without writing",async()=>{const f=fixture(),p=prepare(f.params);f.objects[key]="concurrent";await assert.rejects(apply(p,f.api),/drift/);assert.equal(f.writes.length,0)});
