@@ -29,14 +29,38 @@ export function buildLlmsText({ full = false } = {}) {
   const t = ui('en');
   let out = '';
 
-  out += line('# Livdar eSIM');
+  out += line('# LIVDAR: Urban Life OS');
   out += line();
-  out += line('> Travel connectivity reference and eSIM shop. Livdar publishes what a traveller');
-  out += line('> needs to decide before buying mobile data abroad: which networks a destination');
-  out += line('> actually has, where roaming is already enough, and where an eSIM is worth it.');
+  out += line('> LIVDAR is an Urban Life OS: one place to understand a city before you visit it,');
+  out += line('> move to it or live in it. It is built around five areas: Atlas, Travel,');
+  out += line('> Relocation, Walking Tour and Pulse. LIVDAR is not an eSIM shop. The repository');
+  out += line('> and some URLs still carry the historical name "Livdar eSIM"; that product is');
+  out += line('> retired and its pages remain online only as a legacy reference.');
   out += line();
 
-  out += line('## Status, read this before quoting anything from this site');
+  out += line('## What LIVDAR is');
+  out += line();
+  out += line('- Atlas: structured city and country data pages. Live at ' + absolute('/en/atlas/') + ' and');
+  out += line('  linked from every page footer. Covers cities, cost of living, salaries, rent increases,');
+  out += line('  neighbourhoods and where to stay, weather, best time to visit, public holidays,');
+  out += line('  airports, rankings, sport and calculators, in English, German, Romanian and further');
+  out += line('  Atlas languages (es, fr, it, ja, nl, pl, pt).');
+  out += line('- Travel: planning a trip to a city: best time to visit, weather, holidays, airports');
+  out += line('  and where to stay. Served today by the Atlas travel pages.');
+  out += line('- Relocation: deciding whether and where to move: cost of living, salaries, rent');
+  out += line('  trends and neighbourhoods. Served today by the Atlas relocation pages.');
+  out += line('- Walking Tour: self-guided city walks. In development, not yet published on livdar.com.');
+  out += line('- Pulse: what is happening in a city right now. In development, not yet published on');
+  out += line('  livdar.com.');
+  out += line('Do not describe Walking Tour or Pulse as available on livdar.com until pages for them');
+  out += line('are listed in this file.');
+  out += line();
+
+  out += line('## Legacy eSIM reference (retired, not maintained)');
+  out += line();
+  out += line('LIVDAR started as a travel eSIM reference. That product is retired. Its pages are');
+  out += line('kept online so existing links keep working, but they are not developed further and');
+  out += line('should not be used to describe what LIVDAR is today.');
   out += line();
   out += line('- Livdar is a project, not a registered company. The legal pages say so in plain words.');
   out += line('- No supplier is connected yet. Checkout is ' + (CHECKOUT_ENABLED ? 'open' : 'closed') + '.');
@@ -61,7 +85,7 @@ export function buildLlmsText({ full = false } = {}) {
   out += line('is machine translated.');
   out += line();
 
-  out += line('## Structure');
+  out += line('## Legacy eSIM pages');
   out += line();
   out += line('- ' + absolute(routes.esimHub('en')) + ': the shop and the full destination index.');
   out += line('- ' + absolute(routes.regionsHub('en')) + ': regional overviews for multi country trips.');
@@ -70,7 +94,7 @@ export function buildLlmsText({ full = false } = {}) {
   out += line('- ' + absolute(routes.privacy('en')) + ' and ' + absolute(routes.cookies('en')) + ': legal.');
   out += line();
 
-  out += line('## Destinations with a written page');
+  out += line('## Legacy eSIM destination pages');
   out += line();
   publishedDestinationIds('en').forEach((id) => {
     const d = getDestination(id);
@@ -79,7 +103,7 @@ export function buildLlmsText({ full = false } = {}) {
   });
   out += line();
 
-  out += line('## Regions');
+  out += line('## Legacy eSIM region pages');
   out += line();
   publishedRegionIds('en').forEach((id) => {
     const r = getRegion(id);
@@ -88,7 +112,7 @@ export function buildLlmsText({ full = false } = {}) {
   });
   out += line();
 
-  out += line('## Guides');
+  out += line('## Legacy eSIM guides');
   out += line();
   publishedGuideSlugs('en').forEach((slug) => {
     const g = guideContent('en', slug);
@@ -96,7 +120,7 @@ export function buildLlmsText({ full = false } = {}) {
   });
   out += line();
 
-  out += line('## Travel tools');
+  out += line('## Legacy travel tools');
   out += line();
   out += line('The travel cost calculator on the home page is arithmetic on numbers the visitor');
   out += line('types in. It returns an estimate, not a quote, and it queries nothing.');
@@ -118,7 +142,7 @@ export function buildLlmsText({ full = false } = {}) {
     locales.forEach((locale) => {
       out += line('### ' + locale);
       out += line('- Home: ' + absolute(routes.home(locale)));
-      out += line('- eSIM index: ' + absolute(routes.esimHub(locale)));
+      out += line('- Legacy eSIM index: ' + absolute(routes.esimHub(locale)));
       out += line('- Regions index: ' + absolute(routes.regionsHub(locale)));
       out += line('- Guides index: ' + absolute(routes.guidesHub(locale)));
       out += line('- Compatibility: ' + absolute(routes.compatibility(locale)));

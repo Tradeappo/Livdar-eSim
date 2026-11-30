@@ -19,8 +19,8 @@ export function generateStaticParams() {
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Livdar eSIM', template: '%s' },
-  applicationName: 'Livdar',
+  title: { default: 'LIVDAR: Urban Life OS', template: '%s' },
+  applicationName: 'LIVDAR',
   formatDetection: { telephone: false },
 };
 

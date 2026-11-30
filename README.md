@@ -1,8 +1,14 @@
-# Livdar eSIM
+# LIVDAR (repository: Livdar-eSim)
 
-The first vertical of the Livdar ecosystem: a multi-market travel eSIM site built on
-Next.js 15 (App Router), plain JavaScript, plain CSS, and no dependencies beyond
-`next`, `react` and `react-dom`.
+LIVDAR is an **Urban Life OS**, centred on Walking Tour, Pulse, Atlas, Travel and
+Relocation. This repository serves livdar.com and builds SEO Atlas (served by the
+`livdar-atlas` Cloudflare Worker). The repository name `Livdar-eSim` is historical:
+the eSIM product is retired, its pages stay online only as a legacy reference, and
+they must not be optimised or promoted further. Positioning for search and answer
+engines lives in `app/llms.txt/route.js`, `lib/seo.js` and `app/[lang]/layout.jsx`.
+
+Built on Next.js 15 (App Router), plain JavaScript, plain CSS, and no dependencies
+beyond `next`, `react` and `react-dom`.
 
 ## Why it is built this way
 
