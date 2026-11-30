@@ -30,7 +30,7 @@ already published. No cohort expansion, additions, deletions, retirement, Worker
   "upload": ["atlas/pages/en/cost-of-living/example/model.json"],
   "delete": [],
   "fields": ["head.title", "head.og.title", "head.twitter.title", "jsonld.WebPage.name", "model.title"],
-  "note": "optional free text"
+  "note": "optional string, at most 500 characters"
 }
 ```
 
@@ -46,7 +46,9 @@ already published. No cohort expansion, additions, deletions, retirement, Worker
 
 For every in-scope model the old (backup) and new JSON are compared field by field. After removing
 the allowlisted fields, the rest of the model must be identical (deep, key order included); any other
-difference, a field appearing or disappearing, a non-string or empty value, or at least one
+difference, a field appearing or disappearing, a non-string or empty value, a value containing
+control characters, `<`, `>`, zero-width/bidi controls (U+200B-U+200F, U+202A-U+202E, U+2066-U+2069,
+U+FEFF) or U+2028/U+2029, or at least one
 changed field missing, is refused before any write. Derived fields present in the model (OG, Twitter,
 WebPage JSON-LD, `model.*`) must equal the new `head.title` / `head.description` whenever the derived
 field or its source is allowlisted. Path, kind and

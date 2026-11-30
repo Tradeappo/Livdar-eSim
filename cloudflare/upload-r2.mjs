@@ -17,10 +17,18 @@ const api={
  async list(prefix="atlas/"){const r=await request("/__ingest?prefix="+encodeURIComponent(prefix));if(!r.complete||!r.objects)throw Error("Incomplete ingest listing");return r},
  async put(key,body){const r=await request("/__ingest",{method:"POST",headers:{"content-type":"application/x-ndjson"},body:JSON.stringify({key,body,contentType:"application/json; charset=utf-8"})});if(r.written!==1||r.errors?.length)throw Error("Ingest rejected object")}
 };
-const health=await request("/__health");
-if(health.environment!=="staging"||health.indexable!==false||!health.ingestEnabled||!health.dataReady||!versionPattern.test(health.version))throw Error("Staging ingest not ready");
-const listing=await api.list();
-if(!listing.objects["atlas/manifest.json"])throw Error("Manifest missing");
+// Preflight failures (health, listing) are recorded in the step summary too; no plan exists yet.
+let health,listing;
+try{
+ health=await request("/__health");
+ if(health.environment!=="staging"||health.indexable!==false||!health.ingestEnabled||!health.dataReady||!versionPattern.test(health.version))throw Error("Staging ingest not ready");
+ listing=await api.list();
+ if(!listing.objects["atlas/manifest.json"])throw Error("Manifest missing");
+}catch(e){
+ const md=planMarkdown(null,{status:"FAILED (preflight, no writes)",error:e.message});
+ if(process.env.GITHUB_STEP_SUMMARY)try{await appendFile(process.env.GITHUB_STEP_SUMMARY,md+"\n")}catch{}
+ console.error(e.message);process.exit(1);
+}
 if(probe){console.log(JSON.stringify({probe:"PASS",version:health.version,objects:listing.count}));process.exit(0)}
 const spec=arg("expect");if(spec!=="data/atlas/r2-maintenance/release.json")throw Error("Reviewed release specification required");
 // Public-only run record for the GitHub step summary, written on success AND failure so a

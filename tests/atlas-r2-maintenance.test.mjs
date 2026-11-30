@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {prepare,apply,digest,modelKey,validateSpec,diffModel,describePlan,planMarkdown,FIELD_VOCABULARY} from "../cloudflare/maintenance-core.mjs";
+import {prepare,apply,digest,modelKey,validateSpec,unsafeText,diffModel,describePlan,planMarkdown,FIELD_VOCABULARY} from "../cloudflare/maintenance-core.mjs";
 const key="atlas/pages/en/cost-of-living/example/model.json",manifest="atlas/manifest.json",path="/en/cost-of-living/example/";
 const old={schema:2,version:"20261130T145536Z",counts:{total:1},locales:["en"],kinds:["data"],sitemaps:[],origin:"https://livdar.com",bytes:300};
 const previousManifest=JSON.stringify(old);
@@ -79,4 +79,16 @@ test("plan description is deterministic, sorted and public-only",()=>{
  const md=planMarkdown(d,{status:"FAILED - ROLLBACK INCOMPLETE",error:"Maintenance failed: x; rollback INCOMPLETE (k)"});
  for(const s of [old3.version,"20261130T160000Z",keyOf(paths[0]),digest(mk(paths[0],"Old")),"INCOMPLETE","Recovery"])assert.ok(md.includes(s),s);
  assert.match(planMarkdown(null,{status:"FAILED",error:"Invalid maintenance scope",requested:["b","a"]}),/Requested keys:\n- `a`\n- `b`/);
+});
+
+test("allowlisted values refuse markup, invisible, bidi and separator characters",()=>{
+ const mod=t=>JSON.stringify({kind:"data",path:"/en/x/",head:{canonical:"c",title:t},jsonld:{"@graph":[{"@type":"WebPage",name:t}]}});
+ const bad=["</script><script>alert(1)</script>","a<b","a>b","\u0000","\u0085","ok\u0000",...["200b","200c","200d","200e","200f","202a","202b","202c","202d","202e","2066","2067","2068","2069","2028","2029","feff"].map(h=>"x"+String.fromCharCode(parseInt(h,16))+"y")];
+ for(const t of bad){assert.ok(unsafeText.test(t),JSON.stringify(t));assert.throws(()=>diffModel(mod("Old"),mod(t),["head.title","jsonld.WebPage.name"]),/plain text/,JSON.stringify(t))}
+ for(const t of ["Cost of living in Zürich & Genève: 2026 budget","Lebenshaltungskosten — Oslo","Coût d'la vie \"Athènes\""])assert.deepEqual(diffModel(mod("Old"),mod(t),["head.title","jsonld.WebPage.name"]).length,2);
+});
+test("release note must be a short string",()=>{
+ const base={baseVersion:"20261130T145536Z",upload:["atlas/pages/en/a/model.json"],delete:[],fields:["head.title"]};
+ assert.ok(validateSpec({...base,note:"PR #71 metadata"}));
+ for(const note of [1,null,{},["x"],"x".repeat(501)])assert.throws(()=>validateSpec({...base,note}),/note/);
 });

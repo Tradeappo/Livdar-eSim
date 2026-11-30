@@ -11,6 +11,9 @@ const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 export const FIELD_VOCABULARY=Object.freeze(["head.title","head.description","head.og.title","head.og.description","head.twitter.title","head.twitter.description","jsonld.WebPage.name","jsonld.WebPage.description","model.title","model.description"]);
 // Derived fields must carry exactly the value of their source field after the change.
 const DERIVED={"head.og.title":"head.title","head.twitter.title":"head.title","jsonld.WebPage.name":"head.title","model.title":"head.title","head.og.description":"head.description","head.twitter.description":"head.description","jsonld.WebPage.description":"head.description","model.description":"head.description"};
+// Allowlisted values are printed in HTML (title, meta) and inside JSON-LD script elements:
+// refuse control characters, angle brackets, zero-width/bidi controls and line/paragraph separators.
+export const unsafeText=/[\u0000-\u001f\u007f-\u009f<>\u200b-\u200f\u202a-\u202e\u2066-\u2069\u2028\u2029\ufeff]/;
 // Returns [{holder,prop}] for every place a field lives in a model.
 function locate(model,field){
  if(field.startsWith("jsonld.WebPage.")){const prop=field.slice(15);const g=model?.jsonld?.["@graph"];return Array.isArray(g)?g.filter(n=>isObj(n)&&n["@type"]==="WebPage"&&Object.hasOwn(n,prop)).map(holder=>({holder,prop})):[]}
@@ -35,7 +38,7 @@ export function diffModel(beforeBody,afterBody,fields,key="model"){
  for(const f of fields){
   const va=values(a,f),vb=values(b,f);
   if(va.length!==vb.length)throw Error("Allowlisted field added or removed: "+key+" "+f);
-  if(vb.some(v=>typeof v!=="string"||!v.trim()||v.length>1000||/[\u0000-\u001f\u007f]/.test(v)))throw Error("Allowlisted field is not plain text: "+key+" "+f);
+  if(vb.some(v=>typeof v!=="string"||!v.trim()||v.length>1000||unsafeText.test(v)))throw Error("Allowlisted field is not plain text: "+key+" "+f);
   if(!same(va,vb))changed.push({field:f,before:va.length===1?va[0]:va,after:vb.length===1?vb[0]:vb});
  }
  for(const [f,src] of Object.entries(DERIVED)){if(!fields.includes(f)&&!fields.includes(src))continue;const s=values(b,src);if(s.length!==1)continue;if(values(b,f).some(v=>v!==s[0]))throw Error("Derived field does not match "+src+": "+key+" "+f)}
@@ -48,6 +51,7 @@ export function diffModel(beforeBody,afterBody,fields,key="model"){
 export function validateSpec(expect){
  if(!isObj(expect)||!versionPattern.test(expect.baseVersion||"")||!Array.isArray(expect.upload)||expect.upload.length<1||expect.upload.length>500||expect.upload.some(k=>typeof k!=="string"||!modelKey.test(k))||new Set(expect.upload).size!==expect.upload.length||!Array.isArray(expect.delete)||expect.delete.length)throw Error("Invalid maintenance scope");
  if(!Array.isArray(expect.fields)||expect.fields.length<1||new Set(expect.fields).size!==expect.fields.length||expect.fields.some(f=>!FIELD_VOCABULARY.includes(f)))throw Error("Invalid maintenance field allowlist");
+ if(Object.hasOwn(expect,"note")&&(typeof expect.note!=="string"||expect.note.length>500))throw Error("Invalid release note");
  const extra=Object.keys(expect).filter(k=>!["baseVersion","upload","delete","fields","note"].includes(k));
  if(extra.length)throw Error("Unknown release specification keys: "+extra.join(","));
  return expect;
