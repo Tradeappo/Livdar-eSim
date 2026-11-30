@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { retireLot, assertLotId, lotCandidates } from '../scripts/atlas/registry.mjs';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { retireLot, assertLotId, lotCandidates, checkRegistryLot } from '../scripts/atlas/registry.mjs';
+
+const cli = (...args) => execFileSync(process.execPath, ['scripts/atlas/registry.mjs', ...args], { stdio: 'pipe' });
+const registryText = () => readFileSync('data/atlas/registry.json', 'utf8');
 
 // Synthetic lot and registry: nothing here reads or writes data/atlas/registry.json.
 const lot = { id: 'lot-test', families: ['city-month'], locales: ['en'], cities: [111], airports: [] };
@@ -45,4 +49,43 @@ test('registry CLI refuses an invalid lot id for retire-lot and publish-lot', ()
   for (const cmd of ['retire-lot', 'publish-lot']) {
     assert.throws(() => execFileSync(process.execPath, ['scripts/atlas/registry.mjs', cmd, '../registry'], { stdio: 'pipe' }), /invalid lot id/);
   }
+});
+
+test('retireLot refuses a lot without a valid string id', () => {
+  const reg = { entries: { 'city-month:en:111:01': { state: 'published', history: [] } } };
+  for (const bad of [{ ...lot, id: undefined }, { ...lot, id: 5 }, { ...lot, id: '../x' }, null]) {
+    assert.throws(() => retireLot(reg, bad), /not a registry lot/);
+  }
+  // an entry with no lot field is never matched
+  assert.equal(reg.entries['city-month:en:111:01'].state, 'published');
+});
+
+test('only registry lots whose id matches the file name are accepted', () => {
+  assert.equal(checkRegistryLot(lot, 'lot-test'), lot);
+  assert.throws(() => checkRegistryLot({ lot: 'lot-005', pages: ['/x/'] }, 'lot-005'), /not a registry lot/);
+  assert.throws(() => checkRegistryLot({ ...lot, families: undefined }, 'lot-test'), /not a registry lot/);
+  assert.throws(() => checkRegistryLot(lot, 'lot-other'), /lot id mismatch/);
+  assert.throws(() => checkRegistryLot({ ...lot, id: undefined }, 'lot-test'), /lot id mismatch/);
+});
+
+test('registry CLI refuses cohort-format lots for approve, publish and retire', () => {
+  const before = registryText();
+  // lot-005 is a cohort lot ({ lot, pages }); its rollback is the R2 export path.
+  for (const cmd of ['retire-lot', 'publish-lot', 'approve-lot']) {
+    assert.throws(() => cli(cmd, 'lot-005'), /not a registry lot/);
+  }
+  assert.equal(registryText(), before, 'registry must not change');
+});
+
+test('registry CLI refuses a lot whose id does not match its file name', () => {
+  const name = 'zz-test-mismatch-' + process.pid;
+  const file = 'data/atlas/lots/' + name + '.json';
+  const before = registryText();
+  writeFileSync(file, JSON.stringify({ id: 'lot-001', families: ['city-month'], locales: ['en'], cities: [], airports: [] }));
+  try {
+    assert.throws(() => cli('retire-lot', name), /lot id mismatch/);
+  } finally {
+    rmSync(file, { force: true });
+  }
+  assert.equal(registryText(), before, 'registry must not change');
 });

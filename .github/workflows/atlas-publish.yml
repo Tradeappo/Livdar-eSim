@@ -2,10 +2,14 @@ name: atlas-publish
 # Publishes an approved lot, or rolls one back. The registry is the only gate:
 # this workflow moves states and rebuilds the sitemap index, and it refuses to
 # run if any check that guards publication is failing.
+# Scope: registry lots only (data/atlas/lots/lot-001, lot-002 format with id
+# and families). Cohort lots (lot-003..006, cohorts 001-004) are released and
+# rolled back through the R2 export path, not this workflow; registry.mjs
+# refuses them so a rollback can never pass while doing nothing.
 on:
   workflow_dispatch:
     inputs:
-      lot: { description: 'lot id (data/atlas/lots/<id>.json)', required: true, type: string }
+      lot: { description: 'registry lot id (data/atlas/lots/<id>.json with id + families; cohort lots 003-006 roll back via the R2 export path)', required: true, type: string }
       action:
         description: 'publish (requires GO) or retire (rollback, no GO needed)'
         required: true

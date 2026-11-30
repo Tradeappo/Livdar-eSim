@@ -46,6 +46,7 @@ export function assertLotId(id) {
 // lot owns is never retired by mistake. Already retired or unknown pages are
 // left alone. Needs no scale-gate report: retiring must always be possible.
 export function retireLot(reg, lot) {
+  if (!lot || typeof lot.id !== 'string' || !LOT_ID.test(lot.id)) throw new Error('not a registry lot: missing or invalid id');
   const retired = [];
   lotCandidates(lot).forEach((p) => {
     const key = pageKey(p);
@@ -57,10 +58,22 @@ export function retireLot(reg, lot) {
   return retired;
 }
 
+// Only registry lots ({ id, families, locales, cities, airports }) can be
+// approved, published or retired here. Cohort lots ({ lot, pages }, e.g.
+// lot-003..006) are released and rolled back through the R2 export path; they
+// are refused so that a rollback can never succeed silently while doing nothing.
+export function checkRegistryLot(lot, id) {
+  if (!lot || typeof lot !== 'object' || !Array.isArray(lot.families)) {
+    throw new Error('not a registry lot: ' + id + ' (cohort lots are rolled back through the R2 export path)');
+  }
+  if (lot.id !== id) throw new Error('lot id mismatch: file ' + id + ' declares ' + JSON.stringify(lot.id));
+  return lot;
+}
+
 function readLot(id) {
   const lotFile = new URL('../../data/atlas/lots/' + assertLotId(id) + '.json', import.meta.url);
   if (!existsSync(lotFile)) throw new Error('no lot ' + id);
-  return JSON.parse(readFileSync(lotFile, 'utf8'));
+  return checkRegistryLot(JSON.parse(readFileSync(lotFile, 'utf8')), id);
 }
 
 function save(reg) {
