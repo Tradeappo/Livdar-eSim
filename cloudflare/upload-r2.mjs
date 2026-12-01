@@ -1,7 +1,7 @@
 // Authenticated exact-diff maintenance; probe and dry-run never write.
 import {readFile,appendFile} from "node:fs/promises";
 import {join} from "node:path";
-import {prepare,apply,validateSpec,describePlan,planMarkdown,versionPattern} from "./maintenance-core.mjs";
+import {prepare,apply,validateSpec,describePlan,planMarkdown,versionPattern,relatedLinksMatch} from "./maintenance-core.mjs";
 import {classifyRelease,authorizeRelease} from "./release-policy.mjs";
 const origin="https://livdar-atlas-staging.reee4603.workers.dev";
 if(process.env.ATLAS_INGEST_URL&&process.env.ATLAS_INGEST_URL.replace(/\/$/,"")!==origin)throw Error("Unexpected ingest origin");
@@ -49,9 +49,10 @@ async function verifyLive(p,{until=Infinity}={}){
   if(Date.now()>until)throw Error("Release deadline exceeded during live verification");
   let valid=true;
   for(const item of p.pairs){if(Date.now()>until)throw Error("Release deadline exceeded during live verification");const m=JSON.parse(item.body);const r=await fetch(m.head.canonical,{redirect:"error",signal:AbortSignal.timeout(15000),headers:{"user-agent":"PortfolioSEOAudit/1.0"}});const html=await r.text();const title=decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);const tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>x[0]);const desc=tags.find(t=>/\bname=["']description["']/i.test(t))?.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);const robots=tags.find(t=>/\bname=["']robots["']/i.test(t))||"";const canon=[...html.matchAll(/<link\b[^>]*>/gi)].map(x=>x[0]).find(t=>/\brel=["']canonical["']/i.test(t))?.match(/\bhref=(?:"([^"]*)"|'([^']*)')/i);if(r.status!==200||r.headers.get("x-atlas-version")!==p.next.version||title!==m.head.title||decode(desc?.[1]??desc?.[2])!==m.head.description||decode(canon?.[1]??canon?.[2])!==m.head.canonical||/\bnoindex\b/i.test(robots+" "+(r.headers.get("x-robots-tag")||""))){valid=false;break}
-   // Swapped internal links must be present in the served HTML (relative or absolute href).
-   const hrefs=new Set([...html.matchAll(/<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')/gi)].map(x=>decode(x[1]??x[2])));
-   if(item.fields.some(c=>c.field==="model.links"&&c.swaps.some(s=>!hrefs.has(s.to)&&!hrefs.has("https://livdar.com"+s.to)))){valid=false;break}}
+   // Swapped internal links: checked only inside the rendered related-links list (ul.atlas-links);
+   // each new href present and each replaced href absent there (see relatedLinksMatch).
+   const after=Array.isArray(m.model?.links)?m.model.links.map(x=>x?.href):[];
+   if(item.fields.some(c=>c.field==="model.links"&&!relatedLinksMatch(html,c.swaps,after))){valid=false;break}}
   if(valid)return;
  }
  throw Error("Public HTML did not match expected release");

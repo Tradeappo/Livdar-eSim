@@ -46,7 +46,10 @@ already published. No cohort expansion, additions, deletions, retirement, Worker
 - `links`: required when `fields` contains `model.links`, refused otherwise. Maps upload keys to the
   exact internal-link swaps of that page: `{"<upload key>": [{"from": "/ll/old/", "to": "/ll/new/"}]}`
   (synthetic example), 1 to `MAX_LINK_SWAPS_PER_PAGE` (2) pairs per page, keys must be in `upload`,
-  each pair exactly `{from,to}`, `from !== to`, no repeated `from` or `to`.
+  each pair exactly `{from,to}`, `from !== to`, no repeated `from` or `to`, and at most
+  `MAX_LINK_SWAPS_PER_RELEASE` (30) pairs in the whole release, summed over all pages. Upload allows
+  500 keys, so without the release-wide cap one maintenance release could carry up to 1,000 swaps;
+  a larger internal-link programme belongs in a reviewed export/registry change, not in maintenance.
 
 ### Internal-link swaps (`model.links`)
 
@@ -61,11 +64,37 @@ A swap replaces an entry of the page's `model.links`; it never adds or removes o
   dot segments, whitespace or percent-encoding), uses the source page's language prefix, is not the
   page itself, appears once in the page's list after the swap, and is an existing page in the complete
   live listing that the export also contains (no target that is being added or removed);
+- the target is **indexable by the export's own data** (`isIndexableRecord`): its exported record has
+  that exact path, kind `data`, `hub` or `directory`, a self canonical `https://livdar.com<path>`, no
+  `noindex`/`none` robots (string or `{index:false}` on the record, head or model, or a `noindex` flag),
+  no redirect field (`redirect`, `redirectTo`, `redirect_to`, `location`) or non-200 `status`, and it is
+  listed as a `<loc>` in an exported sitemap. Unknown or unparseable records are refused;
+- **eSIM is retired**: a swap may not target an `/<ll>/esim/` or `/<ll>/esims/` path, and a link entry
+  that carries an `esim` key (any value) may not be swapped at all, because `esim` is a non-mutable key
+  and would otherwise carry over to a non-eSIM target;
 - the new `text`, when present, is non-empty plain text of at most 300 characters under the same
   character rules as the head fields.
 
-After apply, live verification also requires each new `href` (relative or `https://livdar.com` absolute)
-on an `<a>` of the served page, otherwise the release rolls back.
+After apply, live verification checks the swaps **inside the rendered related-links list only**
+(`<ul class="atlas-links">`, rendered by `components/atlas/AtlasPage.jsx`; `relatedLinksMatch`):
+exactly one such list must exist, each new `href` (relative or `https://livdar.com` absolute) must be in
+it and each replaced `href` must be absent from it (unless the reviewed model still lists that href in
+another entry). Matching hrefs in the header, CTA, breadcrumb, table or body do not count. Otherwise
+the release rolls back.
+
+Link text language: the target is forced to the source page's language prefix; the label itself is
+reviewed plain text and is not machine-checked for language.
+
+#### Link swaps do not change `lastmod`
+
+A maintenance release never changes `lastmod`: the record's `lastmod` is outside the field vocabulary
+(a changed value is refused as a non-allowlisted change) and sitemaps are not in the maintenance upload
+scope, so their `<lastmod>` stays as published. This is deliberate and matches the existing policy for
+metadata maintenance (`docs/seo-scale-runbook.md`: lastmod only after a material edit or review, never
+a build time). Replacing at most two related-links entries is navigation maintenance, not a material
+change of the page's own content, so bumping `lastmod` would be a fake freshness signal. A change that
+does warrant a new `lastmod` (rewritten content or data) goes through the regular export and sitemap
+release path, not through maintenance.
 
 For every in-scope model the old (backup) and new JSON are compared field by field. After removing
 the allowlisted fields, the rest of the model must be identical (deep, key order included); any other
