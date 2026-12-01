@@ -82,7 +82,8 @@ for (const [iso2, path] of Object.entries(TARGETS)) {
     assert.ok(burden.includes('ilc_lvho07a') && burden.includes('owners as well as tenants'), burden);
     assert.ok(level.includes(fmt(col.countries[iso2].measures.A0104.value, 1)) && level.includes('prc_ppp_ind'), level);
     assert.ok(noLevel.includes('measure how rents move and are published only for') && noLevel.includes('they give no rent amount'), noLevel);
-    assert.ok(noLevel.includes('as an upper bound'), noLevel);
+    assert.ok(noLevel.includes('look at current rent offers in the city you are considering') && noLevel.includes('which can differ from the rents sitting tenants pay'), noLevel);
+    assert.ok(!noLevel.includes('upper bound'), noLevel);
 
     // One source row per dataset, each with its own period.
     const rows = Object.fromEntries(m.sources.map((x) => [x.dataset, x.observedAt]));
