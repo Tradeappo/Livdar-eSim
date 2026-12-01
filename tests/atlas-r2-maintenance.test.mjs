@@ -48,7 +48,8 @@ test("spec field allowlist is required, known and unique; unknown spec keys refu
  for(const fields of [undefined,[],["head.robots"],["body"],["head.title","head.title"],"head.title",["head.canonical"],["path"]])assert.throws(()=>validateSpec({...base,fields}),/allowlist/);
  assert.throws(()=>validateSpec({...base,fields:["head.title"],retire:["x"]}),/Unknown/);
  assert.throws(()=>validateSpec({...base,fields:["head.title"],upload:[7]}),/Invalid maintenance scope/);
- assert.ok(validateSpec({...base,fields:[...FIELD_VOCABULARY]}));
+ assert.throws(()=>validateSpec({...base,fields:[...FIELD_VOCABULARY]}),/Invalid link swap/);
+ assert.ok(validateSpec({...base,fields:[...FIELD_VOCABULARY],links:{"atlas/pages/en/a/model.json":[{from:"/en/b/",to:"/en/c/"}]}}));
 });
 test("non-allowlisted field change inside an in-scope model is refused (deep diff)",()=>{
  const mods=[m=>m.head.robots="noindex",m=>m.head.hreflang={de:"https://evil.example/"},m=>m.body=[{p:"injected"}],m=>m.cohort="999",m=>m.head.title2="x",m=>{m.lastmod="2030-01-01"},m=>{delete m.locale},m=>{m.jsonld["@graph"][1].name="X"},m=>{m.jsonld["@graph"][0].url="https://evil.example/"}];

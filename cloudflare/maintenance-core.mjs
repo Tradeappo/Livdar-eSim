@@ -8,7 +8,68 @@ const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 // The only model fields a maintenance release may change. The release spec names a subset in
 // `fields`; every other byte of the model (after JSON parsing) must be identical, fail closed.
 // jsonld.WebPage.* means the name/description of the @graph node(s) whose @type is "WebPage".
-export const FIELD_VOCABULARY=Object.freeze(["head.title","head.description","head.og.title","head.og.description","head.twitter.title","head.twitter.description","jsonld.WebPage.name","jsonld.WebPage.description","model.title","model.description"]);
+// model.links is the in-body related-links list; it is never a free-form field: see diffLinks().
+export const FIELD_VOCABULARY=Object.freeze(["head.title","head.description","head.og.title","head.og.description","head.twitter.title","head.twitter.description","jsonld.WebPage.name","jsonld.WebPage.description","model.title","model.description","model.links"]);
+// Internal-link swaps. A maintenance release may replace at most MAX_LINK_SWAPS_PER_PAGE entries of
+// a page's model.links, and only the exact {from,to} href pairs the reviewed spec lists for that
+// key. The list length, every entry's key set and every key other than href/text stay identical
+// (so family/reason, i.e. the relation, is preserved). New hrefs are same-origin Atlas page paths
+// in the source page's language that exist in the complete live inventory.
+export const MAX_LINK_SWAPS_PER_PAGE=2;
+const LINK_MUTABLE=Object.freeze(["href","text"]);
+// Relative Atlas page path: /xx/segment/.../ only. No scheme, no //, no query or fragment,
+// no dot segments, no whitespace, control or percent-encoded characters; trailing slash required.
+export const linkPath=/^\/[a-z]{2}\/(?:[A-Za-z0-9_-]+\/)+$/;
+const MAX_HREF=512,MAX_LINK_TEXT=300;
+const langOf=p=>p.slice(1,3);
+const pathOfKey=k=>k.slice("atlas/pages".length,-"model.json".length);
+// Validates the spec's `links` map: {uploadKey:[{from,to},...]}; throws on anything else.
+function validateLinkSpec(links,upload){
+ if(!isObj(links)||!Object.keys(links).length)throw Error("Invalid link swap specification");
+ for(const [k,pairs] of Object.entries(links)){
+  if(!upload.includes(k))throw Error("Link swap key is not in the reviewed upload scope: "+k);
+  if(!Array.isArray(pairs)||pairs.length<1||pairs.length>MAX_LINK_SWAPS_PER_PAGE)throw Error("Link swaps per page must be 1.."+MAX_LINK_SWAPS_PER_PAGE+": "+k);
+  const page=pathOfKey(k);
+  for(const q of pairs){
+   if(!isObj(q)||!same(Object.keys(q).sort(),["from","to"]))throw Error("Link swap must be exactly {from,to}: "+k);
+   for(const h of [q.from,q.to])if(typeof h!=="string"||h.length>MAX_HREF||!linkPath.test(h))throw Error("Link swap href is not a relative Atlas page path: "+k);
+   if(q.from===q.to)throw Error("Link swap does not change the href: "+k);
+   if(langOf(q.to)!==langOf(page))throw Error("Link swap crosses languages: "+k);
+   if(q.to===page)throw Error("Link swap is a self-link: "+k);
+  }
+  if(new Set(pairs.map(q=>q.from)).size!==pairs.length||new Set(pairs.map(q=>q.to)).size!==pairs.length)throw Error("Duplicate link swap: "+k);
+ }
+}
+// Compares model.links before/after against the exact listed pairs. Returns the change record or null.
+function diffLinks(a,b,pairs,{pagePath,inventory},key){
+ const la=values(a,"model.links"),lb=values(b,"model.links");
+ if(la.length!==lb.length)throw Error("Link list added or removed: "+key);
+ if(!la.length){if(pairs.length)throw Error("Link swap listed for a page without links: "+key);return null}
+ const A=la[0],B=lb[0];
+ if(!Array.isArray(A)||!Array.isArray(B))throw Error("Link list is not an array: "+key);
+ if(A.length!==B.length)throw Error("Link list length changed: "+key);
+ const used=new Set(),swaps=[];
+ for(let i=0;i<A.length;i++){
+  const o=A[i],n=B[i];
+  if(same(o,n))continue;
+  if(!isObj(o)||!isObj(n)||!same(Object.keys(o),Object.keys(n))||!Object.hasOwn(o,"href"))throw Error("Link entry shape changed: "+key+" at links["+i+"]");
+  for(const k of Object.keys(o))if(!LINK_MUTABLE.includes(k)&&!same(o[k],n[k]))throw Error("Link entry field other than href/text changed: "+key+" at links["+i+"]."+k);
+  const j=pairs.findIndex((q,x)=>!used.has(x)&&q.from===o.href&&q.to===n.href);
+  if(j<0)throw Error("Unlisted link change: "+key+" at links["+i+"]");
+  used.add(j);
+  const h=n.href;
+  if(typeof h!=="string"||h.length>MAX_HREF||!linkPath.test(h))throw Error("New link href is not a relative Atlas page path: "+key);
+  if(langOf(h)!==langOf(pagePath))throw Error("New link href crosses languages: "+key);
+  if(h===pagePath)throw Error("New link href is a self-link: "+key);
+  if(!inventory.has(h))throw Error("New link target is not an existing Atlas page: "+key);
+  if(B.filter(x=>isObj(x)&&x.href===h).length!==1)throw Error("Duplicate link href after swap: "+key);
+  if(Object.hasOwn(n,"text")&&(typeof n.text!=="string"||!n.text.trim()||n.text.length>MAX_LINK_TEXT||unsafeText.test(n.text)))throw Error("Link text is not plain text: "+key);
+  swaps.push({index:i,from:o.href,to:h,text:Object.hasOwn(n,"text")?n.text:null});
+ }
+ if(swaps.length>MAX_LINK_SWAPS_PER_PAGE)throw Error("Too many link swaps: "+key);
+ if(used.size!==pairs.length)throw Error("Listed link swap not applied exactly: "+key);
+ return swaps.length?{field:"model.links",before:swaps.map(s=>s.from),after:swaps.map(s=>s.to+(s.text===null?"":" ("+s.text+")")),swaps}:null;
+}
 // Derived fields must carry exactly the value of their source field after the change.
 const DERIVED={"head.og.title":"head.title","head.twitter.title":"head.title","jsonld.WebPage.name":"head.title","model.title":"head.title","head.og.description":"head.description","head.twitter.description":"head.description","jsonld.WebPage.description":"head.description","model.description":"head.description"};
 // Allowlisted values are printed in HTML (title, meta) and inside JSON-LD script elements:
@@ -42,11 +103,16 @@ function firstDiff(a,b,path="$"){
 }
 // Compares two page models: only the allowlisted fields may differ, they must stay strings in
 // the same places, and derived fields must equal their source. Returns the changed fields.
-export function diffModel(beforeBody,afterBody,fields,key="model"){
+// links ({pairs,pagePath,inventory}) is required when fields includes model.links.
+export function diffModel(beforeBody,afterBody,fields,key="model",links){
  const a=canonicalModel(beforeBody,key,"backup"),b=canonicalModel(afterBody,key,"export");
  if(!isObj(a)||!isObj(b))throw Error("Model is not an object: "+key);
  const changed=[];
  for(const f of fields){
+  if(f==="model.links"){
+   if(!Array.isArray(links?.pairs)||typeof links.pagePath!=="string"||!(links.inventory instanceof Set))throw Error("Link swap context required: "+key);
+   const c=diffLinks(a,b,links.pairs,links,key);if(c)changed.push(c);continue;
+  }
   const va=values(a,f),vb=values(b,f);
   if(va.length!==vb.length)throw Error("Allowlisted field added or removed: "+key+" "+f);
   if(vb.some(v=>typeof v!=="string"||!v.trim()||v.length>1000||unsafeText.test(v)))throw Error("Allowlisted field is not plain text: "+key+" "+f);
@@ -63,25 +129,29 @@ export function validateSpec(expect){
  if(!isObj(expect)||!versionPattern.test(expect.baseVersion||"")||!Array.isArray(expect.upload)||expect.upload.length<1||expect.upload.length>500||expect.upload.some(k=>typeof k!=="string"||!modelKey.test(k))||new Set(expect.upload).size!==expect.upload.length||!Array.isArray(expect.delete)||expect.delete.length)throw Error("Invalid maintenance scope");
  if(!Array.isArray(expect.fields)||expect.fields.length<1||new Set(expect.fields).size!==expect.fields.length||expect.fields.some(f=>!FIELD_VOCABULARY.includes(f)))throw Error("Invalid maintenance field allowlist");
  if(Object.hasOwn(expect,"note")&&(typeof expect.note!=="string"||expect.note.length>500))throw Error("Invalid release note");
- const extra=Object.keys(expect).filter(k=>!["baseVersion","upload","delete","fields","note"].includes(k));
+ if(expect.fields.includes("model.links"))validateLinkSpec(expect.links,expect.upload);
+ else if(Object.hasOwn(expect,"links"))throw Error("Link swaps require model.links in the field allowlist");
+ const extra=Object.keys(expect).filter(k=>!["baseVersion","upload","delete","fields","note","links"].includes(k));
  if(extra.length)throw Error("Unknown release specification keys: "+extra.join(","));
  return expect;
 }
 export function prepare({expect,listing,exported,backups,previousManifest,exportManifest,now=new Date()}){
  validateSpec(expect);
- if(!listing?.complete||!listing.objects)throw Error("Incomplete bucket listing");
+ if(listing?.complete!==true||!isObj(listing.objects))throw Error("Incomplete bucket listing");
  const old=JSON.parse(previousManifest);
  if(old.schema!==2||old.version!==expect.baseVersion||digest(previousManifest)!==listing.objects["atlas/manifest.json"]?.etag)throw Error("Manifest backup does not match live");
  const exportedKeys=new Set(exported.map(p=>p.key));
  if(exportedKeys.size!==exported.length||exported.some(p=>!listing.objects[p.key]))throw Error("Export adds or duplicates objects");
  if(Object.keys(listing.objects).some(k=>(k.startsWith("atlas/pages/")||k.startsWith("atlas/sitemaps/"))&&!exportedKeys.has(k)))throw Error("Export omits live objects");
  const changed=exported.filter(p=>digest(p.body)!==listing.objects[p.key].etag);
+ // Every live page that is also exported (live and export pages are equal sets at this point).
+ const inventory=new Set(exported.map(p=>p.key).filter(k=>modelKey.test(k)&&Object.hasOwn(listing.objects,k)).map(pathOfKey));
  if(!same(changed.map(p=>p.key).sort(),[...expect.upload].sort()))throw Error("Export differs from exact reviewed scope");
  const pairs=changed.map(p=>{
   const before=backups[p.key];if(typeof before!=="string"||digest(before)!==listing.objects[p.key].etag)throw Error("Missing or stale exact backup: "+p.key);
   const a=canonicalModel(before,p.key,"backup"),b=canonicalModel(p.body,p.key,"export");
   if(a.path!==b.path||p.key!=="atlas/pages"+b.path+"model.json"||a.kind!==b.kind||a.head?.canonical!==b.head?.canonical||b.head?.canonical!=="https://livdar.com"+b.path)throw Error("Unsafe page identity change: "+p.key);
-  const fields=diffModel(before,p.body,expect.fields,p.key);
+  const fields=diffModel(before,p.body,expect.fields,p.key,expect.fields.includes("model.links")?{pairs:expect.links[p.key]||[],pagePath:b.path,inventory}:undefined);
   return {...p,before,oldHash:digest(before),newHash:digest(p.body),fields};
  }).sort((x,y)=>x.key<y.key?-1:x.key>y.key?1:0);
  for(const k of ["counts","locales","kinds","sitemaps","origin"])if(!same(old[k],exportManifest[k]))throw Error("Maintenance changes manifest inventory: "+k);
