@@ -1,12 +1,16 @@
 name: atlas-r2-maintenance
 # Main-branch maintenance only. Reviewed release specification + exact live diff.
-# No cohort expansion, deletion, DNS change or Worker deployment.
+# No cohort expansion, deletion, DNS change or Worker deployment. Additions are classified
+# as expansion at the write boundary (cloudflare/release-policy.mjs) and need the private GO.
 on:
   pull_request:
     paths:
       - 'scripts/atlas/export-cloudflare.mjs'
       - 'cloudflare/maintenance-core.mjs'
+      - 'cloudflare/release-policy.mjs'
+      - 'scripts/atlas/private-publication-gate.mjs'
       - 'tests/atlas-r2-maintenance.test.mjs'
+      - 'tests/atlas-r2-release-policy.test.mjs'
       - 'cloudflare/upload-r2.mjs'
       - '.github/workflows/atlas-r2-maintenance.yml'
       - 'data/atlas/cohorts/**'
@@ -17,6 +21,8 @@ on:
       - 'data/atlas/r2-maintenance/release.json'
       - '.github/workflows/atlas-r2-maintenance.yml'
       - 'cloudflare/maintenance-core.mjs'
+      - 'cloudflare/release-policy.mjs'
+      - 'scripts/atlas/private-publication-gate.mjs'
       - 'cloudflare/upload-r2.mjs'
   workflow_dispatch:
     inputs:
