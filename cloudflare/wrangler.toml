@@ -1,7 +1,8 @@
 # The Atlas Worker (livdar-atlas), production configuration only.
 #
 #   node cloudflare/build.mjs
-#   npx wrangler deploy --dry-run --config cloudflare/wrangler.toml --env production
+#   npm ci --prefix cloudflare   # wrangler, exact version locked in cloudflare/package-lock.json
+#   cloudflare/node_modules/.bin/wrangler deploy --dry-run --config cloudflare/wrangler.toml --env production
 #
 # Releases go through .github/workflows/atlas-worker-release.yml (manual dispatch,
 # protected environment): `wrangler versions upload --env production` uploads a version
@@ -35,7 +36,10 @@ bucket_name = "livdar-atlas-data"
 
 [env.production]
 name = "livdar-atlas"
-workers_dev = true
+# No workers.dev host for production: the Worker is served only on livdar.com routes.
+# `workers_dev` is applied by `wrangler deploy` / `wrangler triggers deploy`, not by
+# `wrangler versions upload|deploy`, so the release workflow does not change it by itself.
+workers_dev = false
 # Routes are NOT declared here. They are managed on the zone, outside this config.
 # Declaring them here would let any `wrangler deploy --env production` re-apply them,
 # including after a rollback removed them on purpose.

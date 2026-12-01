@@ -1,0 +1,9 @@
+{
+  "name": "livdar-atlas-worker-tooling",
+  "private": true,
+  "description": "Pinned release tooling for the Atlas Worker. Kept out of the root package so the Vercel site build does not install wrangler.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "wrangler": "4.40.0"
+  }
+}

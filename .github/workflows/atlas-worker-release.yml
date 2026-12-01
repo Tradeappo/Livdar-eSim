@@ -9,11 +9,17 @@
 #   upload      the above, then `wrangler versions upload` of the EXACT tested bundle.
 #               Creates a new version; it receives no traffic.
 #   promote     `wrangler versions deploy <version_id>@100%`: moves traffic to a version.
-#   rollback    the same command with the previous version id.
+#               Refused unless `wrangler versions view` shows that version carries the tag
+#               and message the upload job wrote for expected_commit and
+#               expected_bundle_sha256, and expected_commit is on main.
+#   rollback    the same command with the previous version id (which must exist; the
+#               expected commit/digest are enforced too when given).
 #
-# upload, promote and rollback run only in the protected `atlas-worker-production`
-# environment, which holds CLOUDFLARE_API_TOKEN (Workers Scripts only) and
-# CLOUDFLARE_ACCOUNT_ID. Staging deploys are disabled from this config.
+# upload, promote and rollback run only from refs/heads/main and only in the protected
+# `atlas-worker-production` environment, which holds CLOUDFLARE_API_TOKEN (Workers Scripts
+# only) and CLOUDFLARE_ACCOUNT_ID. Staging deploys are disabled from this config.
+# wrangler is the exact version locked in cloudflare/package-lock.json (npm ci --prefix
+# cloudflare); it is never fetched ad hoc with npx.
 name: atlas-worker-release
 
 on:
@@ -30,6 +36,16 @@ on:
         required: false
         default: ''
         type: string
+      expected_commit:
+        description: 'Full commit sha the version was uploaded from (required for promote)'
+        required: false
+        default: ''
+        type: string
+      expected_bundle_sha256:
+        description: 'worker.js sha256 printed by the upload run (required for promote)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -39,7 +55,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WRANGLER: wrangler@4.40.0
+  # Locked by cloudflare/package-lock.json; installed with `npm ci --prefix cloudflare`.
+  WRANGLER: cloudflare/node_modules/.bin/wrangler
   WRANGLER_SEND_METRICS: 'false'
 
 jobs:
@@ -55,6 +72,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: npm ci --no-audit --no-fund
+      - name: Install the locked wrangler
+        run: npm ci --prefix cloudflare --no-audit --no-fund
       - run: node scripts/atlas/shard-manifests.mjs
       - name: Build the Worker bundle
         run: node cloudflare/build.mjs
@@ -65,7 +84,8 @@ jobs:
       - name: Dry-run deploy (no credentials, nothing is sent)
         env:
           CLOUDFLARE_API_TOKEN: ''
-        run: npx --yes "$WRANGLER" deploy --dry-run --config cloudflare/wrangler.toml --env production
+        run: |
+          "$WRANGLER" deploy --dry-run --config cloudflare/wrangler.toml --env production
       - id: hash
         name: Bundle digest
         run: |
@@ -80,7 +100,7 @@ jobs:
           retention-days: 30
 
   upload:
-    if: inputs.mode == 'upload'
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'upload'
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -95,6 +115,8 @@ jobs:
         with:
           name: atlas-worker-dist
           path: cloudflare/dist
+      - name: Install the locked wrangler
+        run: npm ci --prefix cloudflare --no-audit --no-fund
       - name: Refuse a bundle that is not the tested one
         env:
           EXPECTED: ${{ needs.verify.outputs.bundle_sha256 }}
@@ -109,30 +131,59 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DIGEST: ${{ needs.verify.outputs.bundle_sha256 }}
         run: |
-          npx --yes "$WRANGLER" versions upload --config cloudflare/wrangler.toml --env production \
+          "$WRANGLER" versions upload --config cloudflare/wrangler.toml --env production \
             --tag "${GITHUB_SHA:0:12}" --message "commit $GITHUB_SHA bundle ${DIGEST:0:16}" | tee upload.log
           grep -E 'Worker Version ID' upload.log >> "$GITHUB_STEP_SUMMARY" || true
 
   traffic:
-    if: inputs.mode == 'promote' || inputs.mode == 'rollback'
+    if: github.ref == 'refs/heads/main' && (inputs.mode == 'promote' || inputs.mode == 'rollback')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: atlas-worker-production
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
-      - name: Validate the version id
+      - name: Install the locked wrangler
+        run: npm ci --prefix cloudflare --no-audit --no-fund
+      - name: Validate the inputs
         env:
           VERSION_ID: ${{ inputs.version_id }}
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          MODE: ${{ inputs.mode }}
         run: |
           if ! printf '%s' "$VERSION_ID" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
             echo "version_id must be a Worker version UUID"; exit 1
           fi
+          if [ "$MODE" = promote ] || [ -n "$EXPECTED_COMMIT" ]; then
+            if ! printf '%s' "$EXPECTED_COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "expected_commit must be a full 40-character commit sha"; exit 1
+            fi
+            if ! git merge-base --is-ancestor "$EXPECTED_COMMIT" "$GITHUB_SHA"; then
+              echo "expected_commit is not on main"; exit 1
+            fi
+          fi
+      - name: Confirm the version exists and matches the expected build
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_ID: ${{ inputs.version_id }}
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          EXPECTED_BUNDLE_SHA256: ${{ inputs.expected_bundle_sha256 }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -o pipefail
+          "$WRANGLER" versions view "$VERSION_ID" --name livdar-atlas --json > "$RUNNER_TEMP/version.json"
+          node cloudflare/version-check.mjs "$MODE" "$RUNNER_TEMP/version.json"
       - name: Current deployment (before)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes "$WRANGLER" deployments status --name livdar-atlas
+        run: |
+          "$WRANGLER" deployments status --name livdar-atlas
       - name: Move 100% of traffic to the version (${{ inputs.mode }})
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -140,10 +191,11 @@ jobs:
           VERSION_ID: ${{ inputs.version_id }}
           MODE: ${{ inputs.mode }}
         run: |
-          npx --yes "$WRANGLER" versions deploy "${VERSION_ID}@100%" --name livdar-atlas -y \
+          "$WRANGLER" versions deploy "${VERSION_ID}@100%" --name livdar-atlas -y \
             --message "$MODE via atlas-worker-release run $GITHUB_RUN_ID"
       - name: Current deployment (after)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes "$WRANGLER" deployments status --name livdar-atlas
+        run: |
+          "$WRANGLER" deployments status --name livdar-atlas
