@@ -2,8 +2,9 @@
 // expansion decision as the registry and cohort CLIs (scripts/atlas/private-publication-gate.mjs).
 //
 //   maintenance  existing objects only: no page/sitemap key added or removed, unchanged
-//                manifest inventory, empty delete list. Allowed under HOLD (no GO needed);
-//                maintenance-core.prepare() still enforces the exact field allowlist.
+//                page count; full inventory verified by prepare(), empty delete list. Allowed
+//                under HOLD (no GO needed); maintenance-core.prepare() still enforces the exact
+//                field allowlist and the model.links swap rules.
 //   expansion    any new page or sitemap object, or a larger manifest page count. Requires the
 //                authoritative private GO for an explicit {kind,id} proposal with the exact
 //                number of new pages; missing, stale, HOLD, STOP or malformed -> refused.
@@ -16,13 +17,14 @@
 // expansion uploader must call authorizeRelease() before its first write.
 import {requireExpansion as defaultRequireExpansion} from "../scripts/atlas/private-publication-gate.mjs";
 
-const PAGE=/^atlas\/pages\/.+\/model\.json$/;
-const SITEMAP=/^atlas\/sitemaps\/[^/]+$/;
-const served=k=>PAGE.test(k)||SITEMAP.test(k);
+// Same plain prefixes maintenance-core.prepare() uses for "Export omits live objects", so an
+// odd key under either prefix is classified as a removal here exactly as prepare() refuses it.
+const isPage=k=>k.startsWith("atlas/pages/");
+const served=k=>isPage(k)||k.startsWith("atlas/sitemaps/");
 const total=m=>m?.counts?.total;
 
 export function classifyRelease({listing,exported,previousManifest,exportManifest,expect}){
- if(!listing?.complete||!listing.objects||typeof listing.objects!=="object")throw Error("Release refused: incomplete bucket listing");
+ if(listing?.complete!==true||!listing.objects||typeof listing.objects!=="object"||Array.isArray(listing.objects))throw Error("Release refused: incomplete bucket listing");
  if(!Array.isArray(exported)||exported.some(p=>typeof p?.key!=="string"))throw Error("Release refused: malformed export");
  let old;try{old=typeof previousManifest==="string"?JSON.parse(previousManifest):previousManifest}catch{old=null}
  const before=total(old),after=total(exportManifest);
@@ -32,7 +34,7 @@ export function classifyRelease({listing,exported,previousManifest,exportManifes
  const added=[...exportedKeys].filter(k=>!Object.hasOwn(listing.objects,k)).sort();
  const removed=live.filter(k=>!exportedKeys.has(k)).sort();
  const declaredDeletes=Array.isArray(expect?.delete)?expect.delete:(expect&&Object.hasOwn(expect,"delete")?["<malformed>"]:[]);
- const addedPages=added.filter(k=>PAGE.test(k)).length;
+ const addedPages=added.filter(isPage).length;
  const grows=addedPages>0||added.length>0||after>before;
  const shrinks=removed.length>0||declaredDeletes.length>0||after<before;
  const kind=grows&&shrinks?"mixed":grows?"expansion":shrinks?"deletion":"maintenance";
@@ -47,6 +49,7 @@ export async function authorizeRelease(classification,{proposal,requireExpansion
  if(c?.kind!=="expansion")throw Error("Release refused: mixed or unknown release kind");
  if(!proposal||!["cohort","registry"].includes(proposal.kind)||typeof proposal.id!=="string"||!proposal.id)
   throw Error("Atlas expansion refused: explicit cohort/registry proposal required");
- await requireExpansion({kind:proposal.kind,id:proposal.id,pages:c.addedPages},gateDeps);
+ // Only an explicit `true` authorizes; any other resolved value (undefined, "GO", {}) is a refusal.
+ if(await requireExpansion({kind:proposal.kind,id:proposal.id,pages:c.addedPages},gateDeps)!==true)throw Error("Atlas expansion refused: private gate did not return an explicit authorization");
  return {kind:"expansion",go:true};
 }

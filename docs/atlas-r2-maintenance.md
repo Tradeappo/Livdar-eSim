@@ -42,7 +42,30 @@ already published. No cohort expansion, additions, deletions, retirement, Worker
 - `fields`: required field allowlist, a non-empty subset of
   `head.title`, `head.description`, `head.og.title`, `head.og.description`, `head.twitter.title`,
   `head.twitter.description`, `jsonld.WebPage.name`, `jsonld.WebPage.description` (the WebPage node of
-  `jsonld["@graph"]`), `model.title`, `model.description`.
+  `jsonld["@graph"]`), `model.title`, `model.description`, `model.links`.
+- `links`: required when `fields` contains `model.links`, refused otherwise. Maps upload keys to the
+  exact internal-link swaps of that page: `{"<upload key>": [{"from": "/ll/old/", "to": "/ll/new/"}]}`
+  (synthetic example), 1 to `MAX_LINK_SWAPS_PER_PAGE` (2) pairs per page, keys must be in `upload`,
+  each pair exactly `{from,to}`, `from !== to`, no repeated `from` or `to`.
+
+### Internal-link swaps (`model.links`)
+
+A swap replaces an entry of the page's `model.links`; it never adds or removes one. Enforced in
+`cloudflare/maintenance-core.mjs` (`validateLinkSpec`, `diffLinks`) before any write:
+
+- the list length is unchanged and at most 2 entries differ; every differing entry must match one
+  listed `{from,to}` pair by value, and every listed pair must be applied exactly once;
+- each changed entry keeps the same key set in the same order, and every key other than `href` and
+  `text` (for example `family`, `reason`) is identical, so the link relation is preserved;
+- the new `href` matches `^/[a-z]{2}/([A-Za-z0-9_-]+/)+$` (relative, no scheme, `//`, query, fragment,
+  dot segments, whitespace or percent-encoding), uses the source page's language prefix, is not the
+  page itself, appears once in the page's list after the swap, and is an existing page in the complete
+  live listing that the export also contains (no target that is being added or removed);
+- the new `text`, when present, is non-empty plain text of at most 300 characters under the same
+  character rules as the head fields.
+
+After apply, live verification also requires each new `href` (relative or `https://livdar.com` absolute)
+on an `<a>` of the served page, otherwise the release rolls back.
 
 For every in-scope model the old (backup) and new JSON are compared field by field. After removing
 the allowlisted fields, the rest of the model must be identical (deep, key order included); any other

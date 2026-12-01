@@ -81,3 +81,22 @@ test("uploader authorizes before prepare and before any write; spec still declar
  assert.ok(a>0);assert.ok(a<u.indexOf("const plan=prepare("));assert.ok(a<u.indexOf("await apply("));
  assert.doesNotMatch(u,/authorizeRelease\([^)]*proposal/);
 });
+
+// #78 security-qa LOW follow-ups.
+test("removal classification uses the same plain prefixes as prepare()",()=>{
+ for(const odd of ["atlas/pages/en/x/other.json","atlas/pages/readme","atlas/sitemaps/nested/x.xml"]){
+  const f=fx();f.listing.objects[odd]={etag:"x"};
+  const c=classifyRelease(f);assert.equal(c.kind,"deletion",odd);assert.deepEqual(c.removed,[odd]);
+ }
+ const f=fx();f.listing.objects["atlas/manifests/x.json"]={etag:"x"};assert.equal(classifyRelease(f).kind,"maintenance");
+});
+test("listing.complete must be exactly true",()=>{
+ for(const c of [1,"true",{},[1],"yes"]){const f=fx();f.listing.complete=c;assert.throws(()=>classifyRelease(f),/incomplete bucket listing/,String(c))}
+ {const f=fx();f.listing.objects=[];assert.throws(()=>classifyRelease(f),/incomplete bucket listing/)}
+});
+test("expansion authorized only when the private gate returns exactly true",async()=>{
+ const c=classifyRelease(grow(fx()));
+ for(const v of [undefined,null,"GO",1,{},{go:true},"true"])
+  await assert.rejects(authorizeRelease(c,{proposal,requireExpansion:async()=>v}),/did not return an explicit authorization/,String(v));
+ assert.deepEqual(await authorizeRelease(c,{proposal,requireExpansion:async()=>true}),{kind:"expansion",go:true});
+});
