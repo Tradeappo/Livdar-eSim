@@ -36,8 +36,8 @@ jobs:
           if ! [[ "$ATLAS_LOT" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]]; then
             echo "Refusing invalid lot id: '$ATLAS_LOT'" >&2; exit 1
           fi
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: npm test
       - run: node scripts/quality-gate.mjs
@@ -67,7 +67,7 @@ jobs:
         run: node scripts/atlas/cohort-report.mjs --write
       - run: node scripts/atlas/reconcile.mjs --check
       - run: node scripts/atlas/inventory.mjs --write
-      - uses: peter-evans/create-pull-request@v6
+      - uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6.1.0
         with:
           branch: atlas/${{ inputs.action }}-${{ inputs.lot }}
           title: 'Atlas lot ${{ inputs.lot }}: ${{ inputs.action }}'
