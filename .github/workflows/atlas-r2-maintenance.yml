@@ -86,7 +86,7 @@ jobs:
         run: |
           echo "release=false" >> "$GITHUB_OUTPUT"
           echo "compare=false" >> "$GITHUB_OUTPUT"
-          if [ "$EVENT" = "push" ] && [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -Fxq 'data/atlas/r2-maintenance/release.json'; then
+          if [ "$EVENT" = "push" ] && [ -f data/atlas/r2-maintenance/release.json ] && [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -Fxq 'data/atlas/r2-maintenance/release.json'; then
             echo "release=true" >> "$GITHUB_OUTPUT"
             echo "compare=true" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = "workflow_dispatch" ] && [ -f data/atlas/r2-maintenance/release.json ]; then
