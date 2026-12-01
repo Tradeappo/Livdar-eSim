@@ -16,6 +16,13 @@ export const FIELD_VOCABULARY=Object.freeze(["head.title","head.description","he
 // (so family/reason, i.e. the relation, is preserved). New hrefs are same-origin Atlas page paths
 // in the source page's language that exist in the complete live inventory.
 export const MAX_LINK_SWAPS_PER_PAGE=2;
+// Release-wide cap: the total number of {from,to} pairs in one maintenance release (all pages).
+// Upload allows up to 500 keys, so without this a release could carry up to 1,000 swaps with no
+// expansion GO. Larger link programmes belong in a reviewed export/registry change, not maintenance.
+export const MAX_LINK_SWAPS_PER_RELEASE=30;
+// eSIM is a retired product: a swap may neither target an eSIM path nor touch a link flagged
+// `esim` (the flag is a non-mutable key, so it would carry over to a non-eSIM target).
+const esimPath=/^\/[a-z]{2}\/esims?\//;
 const LINK_MUTABLE=Object.freeze(["href","text"]);
 // Relative Atlas page path: /xx/segment/.../ only. No scheme, no //, no query or fragment,
 // no dot segments, no whitespace, control or percent-encoded characters; trailing slash required.
@@ -26,6 +33,8 @@ const pathOfKey=k=>k.slice("atlas/pages".length,-"model.json".length);
 // Validates the spec's `links` map: {uploadKey:[{from,to},...]}; throws on anything else.
 function validateLinkSpec(links,upload){
  if(!isObj(links)||!Object.keys(links).length)throw Error("Invalid link swap specification");
+ const total=Object.values(links).reduce((n,p)=>n+(Array.isArray(p)?p.length:0),0);
+ if(total>MAX_LINK_SWAPS_PER_RELEASE)throw Error("Link swaps per release exceed "+MAX_LINK_SWAPS_PER_RELEASE+": "+total);
  for(const [k,pairs] of Object.entries(links)){
   if(!upload.includes(k))throw Error("Link swap key is not in the reviewed upload scope: "+k);
   if(!Array.isArray(pairs)||pairs.length<1||pairs.length>MAX_LINK_SWAPS_PER_PAGE)throw Error("Link swaps per page must be 1.."+MAX_LINK_SWAPS_PER_PAGE+": "+k);
@@ -36,12 +45,13 @@ function validateLinkSpec(links,upload){
    if(q.from===q.to)throw Error("Link swap does not change the href: "+k);
    if(langOf(q.to)!==langOf(page))throw Error("Link swap crosses languages: "+k);
    if(q.to===page)throw Error("Link swap is a self-link: "+k);
+   if(esimPath.test(q.to))throw Error("Link swap targets a retired eSIM page: "+k);
   }
   if(new Set(pairs.map(q=>q.from)).size!==pairs.length||new Set(pairs.map(q=>q.to)).size!==pairs.length)throw Error("Duplicate link swap: "+k);
  }
 }
 // Compares model.links before/after against the exact listed pairs. Returns the change record or null.
-function diffLinks(a,b,pairs,{pagePath,inventory},key){
+function diffLinks(a,b,pairs,{pagePath,inventory,indexable},key){
  const la=values(a,"model.links"),lb=values(b,"model.links");
  if(la.length!==lb.length)throw Error("Link list added or removed: "+key);
  if(!la.length){if(pairs.length)throw Error("Link swap listed for a page without links: "+key);return null}
@@ -54,6 +64,7 @@ function diffLinks(a,b,pairs,{pagePath,inventory},key){
   if(same(o,n))continue;
   if(!isObj(o)||!isObj(n)||!same(Object.keys(o),Object.keys(n))||!Object.hasOwn(o,"href"))throw Error("Link entry shape changed: "+key+" at links["+i+"]");
   for(const k of Object.keys(o))if(!LINK_MUTABLE.includes(k)&&!same(o[k],n[k]))throw Error("Link entry field other than href/text changed: "+key+" at links["+i+"]."+k);
+  if(Object.hasOwn(o,"esim")||Object.hasOwn(n,"esim"))throw Error("Link swap on an eSIM-flagged link is refused: "+key+" at links["+i+"]");
   const j=pairs.findIndex((q,x)=>!used.has(x)&&q.from===o.href&&q.to===n.href);
   if(j<0)throw Error("Unlisted link change: "+key+" at links["+i+"]");
   used.add(j);
@@ -61,7 +72,9 @@ function diffLinks(a,b,pairs,{pagePath,inventory},key){
   if(typeof h!=="string"||h.length>MAX_HREF||!linkPath.test(h))throw Error("New link href is not a relative Atlas page path: "+key);
   if(langOf(h)!==langOf(pagePath))throw Error("New link href crosses languages: "+key);
   if(h===pagePath)throw Error("New link href is a self-link: "+key);
+  if(esimPath.test(h))throw Error("New link href targets a retired eSIM page: "+key);
   if(!inventory.has(h))throw Error("New link target is not an existing Atlas page: "+key);
+  if(!indexable.has(h))throw Error("New link target is not an indexable Atlas page: "+key);
   if(B.filter(x=>isObj(x)&&x.href===h).length!==1)throw Error("Duplicate link href after swap: "+key);
   if(Object.hasOwn(n,"text")&&(typeof n.text!=="string"||!n.text.trim()||n.text.length>MAX_LINK_TEXT||unsafeText.test(n.text)))throw Error("Link text is not plain text: "+key);
   swaps.push({index:i,from:o.href,to:h,text:Object.hasOwn(n,"text")?n.text:null});
@@ -69,6 +82,40 @@ function diffLinks(a,b,pairs,{pagePath,inventory},key){
  if(swaps.length>MAX_LINK_SWAPS_PER_PAGE)throw Error("Too many link swaps: "+key);
  if(used.size!==pairs.length)throw Error("Listed link swap not applied exactly: "+key);
  return swaps.length?{field:"model.links",before:swaps.map(s=>s.from),after:swaps.map(s=>s.to+(s.text===null?"":" ("+s.text+")")),swaps}:null;
+}
+// A link target must be an indexable page by the export's own data: a page model whose path is
+// the target, with kind data/hub/directory, a self canonical on https://livdar.com, no noindex
+// (string or object robots on the record, head or model; noindex flags), no redirect fields or
+// non-200 status, and listed as a <loc> in an exported sitemap. Anything unknown is refused.
+const SITE="https://livdar.com";
+const noindexIn=v=>typeof v==="string"?/\b(?:noindex|none)\b/i.test(v):isObj(v)?(v.index===false||v.noindex===true||noindexIn(v.googleBot)||noindexIn(v.content)):false;
+export function isIndexableRecord(rec,path,sitemapLocs){
+ if(!isObj(rec)||rec.path!==path||!["data","hub","directory"].includes(rec.kind))return false;
+ if(!isObj(rec.head)||rec.head.canonical!==SITE+path)return false;
+ for(const o of [rec,rec.head,isObj(rec.model)?rec.model:{}]){
+  if(noindexIn(o.robots)||o.noindex===true||o.index===false)return false;
+  for(const k of ["redirect","redirectTo","redirect_to","location"])if(o[k]!==undefined&&o[k]!==null)return false;
+  if(o.status!==undefined&&o.status!==200)return false;
+ }
+ return sitemapLocs instanceof Set&&sitemapLocs.has(SITE+path);
+}
+// Live verification of swapped links, scoped to the rendered related-links list
+// (components/atlas/AtlasPage.jsx: <ul className="atlas-links">). Navigation, CTA, breadcrumb
+// or table links elsewhere on the page cannot satisfy it. Exactly one list must exist; every new
+// href must be in it and every replaced href must be absent from it (unless the reviewed model
+// still lists that href in another entry). Hrefs may be relative or https://livdar.com absolute.
+const decodeHref=s=>String(s||"").replace(/&(?:amp|quot|apos|#39|#x27|#34|#x22|#x26);/gi,x=>({"&amp;":"&","&quot;":'"',"&apos;":"'","&#39;":"'","&#x27;":"'","&#34;":'"',"&#x22;":'"',"&#x26;":"&"})[x.toLowerCase()]).trim();
+export function relatedLinkHrefs(html){
+ const opens=[...String(html).matchAll(/<ul\b[^>]*\bclass=(?:"([^"]*)"|'([^']*)')[^>]*>/gi)].filter(m=>(m[1]??m[2]).split(/\s+/).includes("atlas-links"));
+ if(opens.length!==1)return null;
+ const start=opens[0].index+opens[0][0].length,end=html.indexOf("</ul>",start);
+ if(end<0)return null;
+ return [...html.slice(start,end).matchAll(/<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')/gi)].map(x=>{const h=decodeHref(x[1]??x[2]);return h.startsWith(SITE+"/")?h.slice(SITE.length):h});
+}
+export function relatedLinksMatch(html,swaps,afterHrefs){
+ const got=relatedLinkHrefs(html);if(!got)return false;
+ const have=new Set(got),keep=new Set(afterHrefs||[]);
+ return swaps.every(s=>have.has(s.to)&&(keep.has(s.from)||!have.has(s.from)));
 }
 // Derived fields must carry exactly the value of their source field after the change.
 const DERIVED={"head.og.title":"head.title","head.twitter.title":"head.title","jsonld.WebPage.name":"head.title","model.title":"head.title","head.og.description":"head.description","head.twitter.description":"head.description","jsonld.WebPage.description":"head.description","model.description":"head.description"};
@@ -103,14 +150,14 @@ function firstDiff(a,b,path="$"){
 }
 // Compares two page models: only the allowlisted fields may differ, they must stay strings in
 // the same places, and derived fields must equal their source. Returns the changed fields.
-// links ({pairs,pagePath,inventory}) is required when fields includes model.links.
+// links ({pairs,pagePath,inventory,indexable}) is required when fields includes model.links.
 export function diffModel(beforeBody,afterBody,fields,key="model",links){
  const a=canonicalModel(beforeBody,key,"backup"),b=canonicalModel(afterBody,key,"export");
  if(!isObj(a)||!isObj(b))throw Error("Model is not an object: "+key);
  const changed=[];
  for(const f of fields){
   if(f==="model.links"){
-   if(!Array.isArray(links?.pairs)||typeof links.pagePath!=="string"||!(links.inventory instanceof Set))throw Error("Link swap context required: "+key);
+   if(!Array.isArray(links?.pairs)||typeof links.pagePath!=="string"||!(links.inventory instanceof Set)||!(links.indexable instanceof Set))throw Error("Link swap context required: "+key);
    const c=diffLinks(a,b,links.pairs,links,key);if(c)changed.push(c);continue;
   }
   const va=values(a,f),vb=values(b,f);
@@ -146,14 +193,28 @@ export function prepare({expect,listing,exported,backups,previousManifest,export
  const changed=exported.filter(p=>digest(p.body)!==listing.objects[p.key].etag);
  // Every live page that is also exported (live and export pages are equal sets at this point).
  const inventory=new Set(exported.map(p=>p.key).filter(k=>modelKey.test(k)&&Object.hasOwn(listing.objects,k)).map(pathOfKey));
+ // Indexable link targets, judged from the exported records and sitemaps (only listed targets are parsed).
+ const indexable=new Set();
+ if(expect.fields.includes("model.links")){
+  const byKey=new Map(exported.map(p=>[p.key,p.body]));
+  const locs=new Set();
+  for(const p of exported)if(p.key.startsWith("atlas/sitemaps/")&&typeof p.body==="string")for(const m of p.body.matchAll(/<loc>([^<]+)<\/loc>/g))locs.add(m[1].trim());
+  for(const t of new Set(Object.values(expect.links).flat().map(q=>q.to))){
+   const body=byKey.get("atlas/pages"+t+"model.json");if(typeof body!=="string")continue;
+   let rec;try{rec=JSON.parse(body)}catch{continue}
+   if(isIndexableRecord(rec,t,locs))indexable.add(t);
+  }
+ }
  if(!same(changed.map(p=>p.key).sort(),[...expect.upload].sort()))throw Error("Export differs from exact reviewed scope");
  const pairs=changed.map(p=>{
   const before=backups[p.key];if(typeof before!=="string"||digest(before)!==listing.objects[p.key].etag)throw Error("Missing or stale exact backup: "+p.key);
   const a=canonicalModel(before,p.key,"backup"),b=canonicalModel(p.body,p.key,"export");
   if(a.path!==b.path||p.key!=="atlas/pages"+b.path+"model.json"||a.kind!==b.kind||a.head?.canonical!==b.head?.canonical||b.head?.canonical!=="https://livdar.com"+b.path)throw Error("Unsafe page identity change: "+p.key);
-  const fields=diffModel(before,p.body,expect.fields,p.key,expect.fields.includes("model.links")?{pairs:expect.links[p.key]||[],pagePath:b.path,inventory}:undefined);
+  const fields=diffModel(before,p.body,expect.fields,p.key,expect.fields.includes("model.links")?{pairs:expect.links[p.key]||[],pagePath:b.path,inventory,indexable}:undefined);
   return {...p,before,oldHash:digest(before),newHash:digest(p.body),fields};
  }).sort((x,y)=>x.key<y.key?-1:x.key>y.key?1:0);
+ const swapTotal=pairs.reduce((n,p)=>n+p.fields.filter(c=>c.field==="model.links").reduce((m,c)=>m+c.swaps.length,0),0);
+ if(swapTotal>MAX_LINK_SWAPS_PER_RELEASE)throw Error("Link swaps per release exceed "+MAX_LINK_SWAPS_PER_RELEASE+": "+swapTotal);
  for(const k of ["counts","locales","kinds","sitemaps","origin"])if(!same(old[k],exportManifest[k]))throw Error("Maintenance changes manifest inventory: "+k);
  const version=now.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
  if(version===old.version||listing.objects["atlas/manifests/"+version+".json"])throw Error("Manifest version collision");
