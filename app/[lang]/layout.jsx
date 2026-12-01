@@ -2,6 +2,7 @@ import '../globals.css';
 import '../shop.css';
 import Script from 'next/script';
 import { contentLocales, ui } from '../../lib/content/index.js';
+import { consentStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
 import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID, CONSENT_COOKIE, CONSENT_VERSION } from '../../lib/analytics.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
@@ -64,7 +65,7 @@ export default async function LangLayout({ children, params }) {
       <body>
         <a className="skip" href="#main">{t.skipToContent}</a>
         {children}
-        <ConsentBanner strings={t} />
+        <ConsentBanner strings={consentStrings(locale)} />
         {GTM_ID ? (
           <Script id="livdar-gtm" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}

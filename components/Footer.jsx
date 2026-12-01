@@ -1,7 +1,6 @@
 import { ui, legalContent } from '../lib/content/index.js';
-import { routes } from '../lib/routes.js';
-import { DESTINATION_COUNT } from '../lib/destinations.js';
-import { publishedMarkets, isPublished } from '../lib/markets.js';
+import { routes, WALKING_TOUR_PATH } from '../lib/routes.js';
+import { isPublished } from '../lib/markets.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
 
 // Every link here is conditional on the surface existing in this locale, and that rule was
@@ -12,9 +11,13 @@ import { languagesServed } from '../lib/atlas/serve-pages.js';
 // and /es/compatibilidad/ from all 328 Atlas pages in those languages, every one a 307; and
 // ro publishes the eSIM site and no Atlas pages, so the Atlas link was a 404 on all 32 of
 // them. Those are 2,656 link instances a crawler had to follow to learn nothing.
+//
+// The eSIM product is retired, so the footer no longer promotes it: no "eSIM" brand suffix,
+// no destination count, no eSIM product or guide columns. The eSIM pages stay published (no
+// delete, noindex or redirect) and are reached from ONE quiet legacy link to the eSIM hub,
+// shown only where the eSIM site exists in this language, so they are not orphaned.
 export default function Footer({ locale }) {
   const t = ui(locale);
-  const langs = publishedMarkets().length;
   const esim = isPublished(locale);
   const atlas = languagesServed().includes(locale);
   const root = esim ? routes.home(locale) : atlas ? '/' + locale + '/atlas/' : null;
@@ -28,7 +31,6 @@ export default function Footer({ locale }) {
               <a className="brand" href={root}>
                 <span className="brand-mark" aria-hidden="true" />
                 <span>Livdar</span>
-                {esim ? <span className="brand-sub">eSIM</span> : null}
               </a>
             ) : (
               <span className="brand">
@@ -38,31 +40,17 @@ export default function Footer({ locale }) {
             )}
             {esim ? (
               <p className="footer-note" style={{ marginTop: 12 }}>
-                {DESTINATION_COUNT} {t.destinationsCount}, {langs} {t.languagesCount}.
+                <a href={routes.esimHub(locale)} data-legacy="esim">{t.legacyEsim}</a>
               </p>
             ) : null}
           </div>
-          {esim || atlas ? (
-            <div>
-              <h4>{t.footerProduct}</h4>
-              <ul>
-                {esim ? <li><a href={routes.esimHub(locale)}>{t.nav.esim}</a></li> : null}
-                {esim ? <li><a href={routes.regionsHub(locale)}>{t.nav.regions}</a></li> : null}
-                {esim ? <li><a href={routes.compatibility(locale)}>{t.nav.compatibility}</a></li> : null}
-                {atlas ? <li><a href={'/' + locale + '/atlas/'}>Atlas</a></li> : null}
-              </ul>
-            </div>
-          ) : null}
-          {esim ? (
-            <div>
-              <h4>{t.nav.guides}</h4>
-              <ul>
-                <li><a href={routes.guidesHub(locale)}>{t.nav.guides}</a></li>
-                <li><a href={routes.guide(locale, 'how-esim-works')}>{t.howItWorks}</a></li>
-                <li><a href={routes.guide(locale, 'esim-vs-roaming')}>{t.compareOptions}</a></li>
-              </ul>
-            </div>
-          ) : null}
+          <div>
+            <h4>{t.footerProduct}</h4>
+            <ul>
+              <li><a href={WALKING_TOUR_PATH}>Walking Tour</a></li>
+              {atlas ? <li><a href={'/' + locale + '/atlas/'}>Atlas</a></li> : null}
+            </ul>
+          </div>
           {/* Linked only where the page exists. The footer used to point at
               /privacy/ and /cookies/ unconditionally, which put two links to a
               404 on all eighty five pages. */}
