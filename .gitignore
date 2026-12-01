@@ -80,3 +80,9 @@ public/img/v41/
 # Search Console measurements are private: they live in Tradeappo/seo-data, never here.
 /data/atlas/gsc/
 /data/atlas/measurements/gsc/
+
+# Atlas Worker build outputs, reproducible with `node cloudflare/build.mjs`, and the
+# local export the Worker tests can read (`node scripts/atlas/export-cloudflare.mjs`).
+.atlas-cloudflare-export/
+cloudflare/dist/
+cloudflare/src/assets.generated.js

@@ -1,0 +1,48 @@
+# The Atlas Worker (livdar-atlas), production configuration only.
+#
+#   node cloudflare/build.mjs
+#   npx wrangler deploy --dry-run --config cloudflare/wrangler.toml --env production
+#
+# Releases go through .github/workflows/atlas-worker-release.yml (manual dispatch,
+# protected environment): `wrangler versions upload --env production` uploads a version
+# without moving traffic, and `wrangler versions deploy <id>@100%` promotes or rolls back.
+# This config only changes the Worker code. It declares no routes, no ingest secret and
+# no staging environment: staging deploys are disabled from this config.
+#
+# The Worker makes a page indexable only when ATLAS_ENV is "production" AND the request
+# arrived on ATLAS_HOSTS, so the Worker is noindex on its own workers.dev host. It has no
+# ATLAS_INGEST_TOKEN and therefore no write path to the bucket.
+#
+# The build is not run by wrangler (no [build] command) on purpose: build.mjs also emits
+# the render harness the tests use, and deploying something that was not the tested
+# build is the failure this setup exists to prevent.
+
+# Top level is intentionally not a deploy target: always pass --env production.
+name = "livdar-atlas-local"
+main = "dist/worker.js"
+compatibility_date = "2026-11-01"
+no_bundle = true
+workers_dev = false
+account_id = "6399a10eac8a470f6a2d98a589e767c4"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[[env.production.r2_buckets]]
+binding = "ATLAS_R2"
+bucket_name = "livdar-atlas-data"
+
+[env.production]
+name = "livdar-atlas"
+workers_dev = true
+# Routes are NOT declared here. They are managed on the zone, outside this config.
+# Declaring them here would let any `wrangler deploy --env production` re-apply them,
+# including after a rollback removed them on purpose.
+
+[env.production.vars]
+ATLAS_ENV = "production"
+ATLAS_HOSTS = "livdar.com"
+ATLAS_GTM_ID = "GTM-WKGXHXWC"
+# Not in the repository; set from Vercel's NEXT_PUBLIC_CLARITY_ID before enabling.
+ATLAS_CLARITY_ID = ""
