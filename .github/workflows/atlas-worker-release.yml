@@ -1,0 +1,149 @@
+# Release the Atlas Worker (livdar-atlas) CODE only.
+#
+# Manual dispatch only. This workflow never exports pages, never writes to R2, never
+# calls an ingest endpoint and never changes routes or DNS: the Worker reads its data
+# from R2 at request time, so a chrome or renderer change is a Worker version change.
+#
+# Modes
+#   build-only  build, test and `wrangler deploy --dry-run`. No credentials.
+#   upload      the above, then `wrangler versions upload` of the EXACT tested bundle.
+#               Creates a new version; it receives no traffic.
+#   promote     `wrangler versions deploy <version_id>@100%`: moves traffic to a version.
+#   rollback    the same command with the previous version id.
+#
+# upload, promote and rollback run only in the protected `atlas-worker-production`
+# environment, which holds CLOUDFLARE_API_TOKEN (Workers Scripts only) and
+# CLOUDFLARE_ACCOUNT_ID. Staging deploys are disabled from this config.
+name: atlas-worker-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'build-only | upload | promote | rollback'
+        required: true
+        default: build-only
+        type: choice
+        options: [build-only, upload, promote, rollback]
+      version_id:
+        description: 'Worker version id (required for promote and rollback)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-worker-release
+  cancel-in-progress: false
+
+env:
+  WRANGLER: wrangler@4.40.0
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      bundle_sha256: ${{ steps.hash.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/atlas/shard-manifests.mjs
+      - name: Build the Worker bundle
+        run: node cloudflare/build.mjs
+      - name: Local render fixture (written to the runner only, never uploaded)
+        run: node scripts/atlas/export-cloudflare.mjs > /dev/null
+      - name: Worker tests
+        run: node --test tests/atlas-cloudflare.test.mjs tests/atlas-cloudflare-routes.test.mjs
+      - name: Dry-run deploy (no credentials, nothing is sent)
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+        run: npx --yes "$WRANGLER" deploy --dry-run --config cloudflare/wrangler.toml --env production
+      - id: hash
+        name: Bundle digest
+        run: |
+          sum=$(sha256sum cloudflare/dist/worker.js | cut -d' ' -f1)
+          echo "sha256=$sum" >> "$GITHUB_OUTPUT"
+          echo "worker.js sha256 $sum (commit $GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: atlas-worker-dist
+          path: cloudflare/dist/worker.js
+          if-no-files-found: error
+          retention-days: 30
+
+  upload:
+    if: inputs.mode == 'upload'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: atlas-worker-production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: atlas-worker-dist
+          path: cloudflare/dist
+      - name: Refuse a bundle that is not the tested one
+        env:
+          EXPECTED: ${{ needs.verify.outputs.bundle_sha256 }}
+        run: |
+          actual=$(sha256sum cloudflare/dist/worker.js | cut -d' ' -f1)
+          if [ -z "$EXPECTED" ] || [ "$actual" != "$EXPECTED" ]; then
+            echo "bundle digest $actual does not match the verified $EXPECTED"; exit 1
+          fi
+      - name: Upload a new version (no traffic change)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DIGEST: ${{ needs.verify.outputs.bundle_sha256 }}
+        run: |
+          npx --yes "$WRANGLER" versions upload --config cloudflare/wrangler.toml --env production \
+            --tag "${GITHUB_SHA:0:12}" --message "commit $GITHUB_SHA bundle ${DIGEST:0:16}" | tee upload.log
+          grep -E 'Worker Version ID' upload.log >> "$GITHUB_STEP_SUMMARY" || true
+
+  traffic:
+    if: inputs.mode == 'promote' || inputs.mode == 'rollback'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: atlas-worker-production
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - name: Validate the version id
+        env:
+          VERSION_ID: ${{ inputs.version_id }}
+        run: |
+          if ! printf '%s' "$VERSION_ID" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
+            echo "version_id must be a Worker version UUID"; exit 1
+          fi
+      - name: Current deployment (before)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes "$WRANGLER" deployments status --name livdar-atlas
+      - name: Move 100% of traffic to the version (${{ inputs.mode }})
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_ID: ${{ inputs.version_id }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          npx --yes "$WRANGLER" versions deploy "${VERSION_ID}@100%" --name livdar-atlas -y \
+            --message "$MODE via atlas-worker-release run $GITHUB_RUN_ID"
+      - name: Current deployment (after)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes "$WRANGLER" deployments status --name livdar-atlas
