@@ -66,8 +66,8 @@ jobs:
     # larger ceiling; a ceiling only bites the step that needs the time.
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
 
       # Named rather than discovered, so a missing variable fails here with its
@@ -86,7 +86,7 @@ jobs:
       # Writes an external_account credentials file and points
       # GOOGLE_APPLICATION_CREDENTIALS at it. No key is created.
       - id: auth
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
