@@ -22,9 +22,12 @@ const EXPECTED = { '001': 20, '002': 10 };
 // English cost of living pages blanked. Any change to another page, or to any
 // other field of these pages, changes the hash. Regenerate deliberately when a
 // reviewed rebuild of the cohort is intended.
+// Re-pinned for the reviewed internal-link maintenance in
+// data/atlas/r2-maintenance/release.json: only `links` entries (href/text) of
+// the listed source pages changed (scripts/atlas/crawl-push-links.mjs --check).
 const FROZEN = {
-  '001': 'ebbb9a7a9fcd7f39a71c68d2aab73bca127bfd47b3dbfd6a09e9dc30801ce5f7',
-  '002': '8c7b6518de2c60b57c98dd9bde18c427858cb448a73c5ada29c89351def72cb7',
+  '001': 'a9ccde347132854b00e67a7b048f8238b3fa6fc0a7d99da859dc40484dcade34',
+  '002': '2e9c4840c8f4e836b9ccd5da4dd471634ac652d74671b9334ef7e402cc27c925',
 };
 
 for (const c of COHORTS) {

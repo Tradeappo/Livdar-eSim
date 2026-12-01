@@ -1,0 +1,89 @@
+{
+ "baseVersion": "20261130T145536Z",
+ "upload": [
+  "atlas/pages/de/lebenshaltungskosten/bulgarien/model.json",
+  "atlas/pages/de/lebenshaltungskosten/daenemark/model.json",
+  "atlas/pages/en/cost-of-living/china/model.json",
+  "atlas/pages/en/cost-of-living/denmark/model.json",
+  "atlas/pages/en/salaries/france/model.json",
+  "atlas/pages/es/coste-de-vida/bulgaria/model.json",
+  "atlas/pages/es/coste-de-vida/chipre/model.json",
+  "atlas/pages/fr/cout-de-la-vie/maurice/model.json",
+  "atlas/pages/fr/cout-de-la-vie/norvege/model.json",
+  "atlas/pages/pl/koszty-zycia/irlandia/model.json",
+  "atlas/pages/pl/koszty-zycia/japonia/model.json"
+ ],
+ "delete": [],
+ "fields": [
+  "model.links"
+ ],
+ "links": {
+  "atlas/pages/de/lebenshaltungskosten/bulgarien/model.json": [
+   {
+    "from": "/de/lebenshaltungskosten/vereinigte-staaten/",
+    "to": "/de/lebenshaltungskosten/australien/"
+   }
+  ],
+  "atlas/pages/de/lebenshaltungskosten/daenemark/model.json": [
+   {
+    "from": "/de/lebenshaltungskosten/thailand/",
+    "to": "/de/lebenshaltungskosten/australien/"
+   }
+  ],
+  "atlas/pages/en/cost-of-living/china/model.json": [
+   {
+    "from": "/en/cost-of-living/new-zealand/",
+    "to": "/en/cost-of-living/croatia/"
+   }
+  ],
+  "atlas/pages/en/cost-of-living/denmark/model.json": [
+   {
+    "from": "/en/cost-of-living/iceland/",
+    "to": "/en/cost-of-living/croatia/"
+   }
+  ],
+  "atlas/pages/en/salaries/france/model.json": [
+   {
+    "from": "/en/salaries/ireland/",
+    "to": "/en/salaries/bulgaria/"
+   }
+  ],
+  "atlas/pages/es/coste-de-vida/bulgaria/model.json": [
+   {
+    "from": "/es/coste-de-vida/dinamarca/",
+    "to": "/es/coste-de-vida/australia/"
+   }
+  ],
+  "atlas/pages/es/coste-de-vida/chipre/model.json": [
+   {
+    "from": "/es/coste-de-vida/francia/",
+    "to": "/es/coste-de-vida/australia/"
+   }
+  ],
+  "atlas/pages/fr/cout-de-la-vie/maurice/model.json": [
+   {
+    "from": "/fr/cout-de-la-vie/albanie/",
+    "to": "/fr/cout-de-la-vie/autriche/"
+   }
+  ],
+  "atlas/pages/fr/cout-de-la-vie/norvege/model.json": [
+   {
+    "from": "/fr/cout-de-la-vie/portugal/",
+    "to": "/fr/cout-de-la-vie/autriche/"
+   }
+  ],
+  "atlas/pages/pl/koszty-zycia/irlandia/model.json": [
+   {
+    "from": "/pl/koszty-zycia/japonia/",
+    "to": "/pl/koszty-zycia/tajlandia/"
+   }
+  ],
+  "atlas/pages/pl/koszty-zycia/japonia/model.json": [
+   {
+    "from": "/pl/koszty-zycia/malta/",
+    "to": "/pl/koszty-zycia/tajlandia/"
+   }
+  ]
+ },
+ "note": "Internal-link maintenance: relation-preserving related-links swaps on existing pages; links only, no lastmod or sitemap change."
+}
