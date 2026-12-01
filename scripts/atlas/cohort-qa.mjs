@@ -104,14 +104,14 @@ export function run({ cohortFile = 'data/atlas/cohorts/cohort-001.json', now = n
 
   // ---- internal links ----------------------------------------------------
   const rev = reverseNames();
-  const linkReport = wire(models, (n, l) => rev[l]?.[n] || null);
+  const otherPages = otherCohortPages(cohortFile);
+  const linkReport = wire(models, (n, l) => rev[l]?.[n] || null, { alsoPublished: otherPages });
 
   // ---- calls to action ---------------------------------------------------
   // After the links, because the last resort in the chain is the page's own
   // first internal link, and that is what makes a broken call to action
   // impossible rather than merely unlikely: every target was resolved against
   // this same set of published models.
-  const otherPages = otherCohortPages(cohortFile);
   const ctaReport = wireCta(models, { registry: esimRegistry(), alsoPublished: otherPages });
   for (const p of ctaReport.without) fail('cta present', { path: p, why: 'no call to action could be resolved for this page' });
   {
@@ -135,9 +135,11 @@ export function run({ cohortFile = 'data/atlas/cohorts/cohort-001.json', now = n
   }
   for (const p of linkReport.orphans) fail('no orphans', { path: p, why: 'nothing in the cohort links to it' });
   for (const p of linkReport.noOutbound) fail('links out', { path: p, why: 'the page links nowhere' });
-  const known = new Set(models.map((m) => m.path));
+  // A link resolves to a page of this cohort or of another published cohort
+  // (only section links reach the latter; see wire in lib/atlas/atlas-links.js).
+  const known = new Set([...models.map((m) => m.path), ...otherPages.map((p) => p.path)]);
   for (const m of models) {
-    for (const l of m.links) if (!known.has(l.href)) fail('links resolve', { path: m.path, why: 'links to ' + l.href + ', which is not in the cohort' });
+    for (const l of m.links) if (!known.has(l.href)) fail('links resolve', { path: m.path, why: 'links to ' + l.href + ', which is not a published cohort page' });
   }
 
   // ---- uniqueness --------------------------------------------------------

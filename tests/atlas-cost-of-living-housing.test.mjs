@@ -9,8 +9,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { build } from '../lib/atlas/atlas-model.js';
-import { housingFor, periodOf, RENT_FILES } from '../lib/atlas/rent.js';
+import { build, housingSection, PACKS } from '../lib/atlas/atlas-model.js';
+import { housingFor, periodOf, RENT_FILES, HOUSING_MEASURES } from '../lib/atlas/rent.js';
+import { forCountry as colFor } from '../lib/atlas/cost-of-living.js';
+import { wire, withSectionLinks } from '../lib/atlas/atlas-links.js';
 import { atlasSchema, modelText } from '../lib/atlas/schema.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -70,16 +72,28 @@ for (const [iso2, path] of Object.entries(TARGETS)) {
     assert.ok(answer.includes('prc_hicp_aind'), answer);
     // The index is a December 2025 value against 2015 = 100, not a level.
     assert.equal(capture.series.rentIndex.period, '2025-12');
-    assert.ok(index.includes(fmt(r.rentIndex.value, 2) + ' in December 2025'), index);
-    assert.ok(index.includes('2015 average is 100'), index);
-    assert.ok(index.includes(fmt(Math.round((r.rentIndex.value - 100) * 10) / 10, 1) + ' percent higher than in 2015'), index);
-    assert.ok(index.includes('prc_hicp_midx') && index.includes('not a rent level'), index);
+    assert.ok(index.startsWith('In December 2025 rents paid in '), index);
+    assert.ok(index.includes(fmt(Math.round((r.rentIndex.value - 100) * 10) / 10, 1) + ' percent higher than their 2015 average'), index);
+    assert.ok(index.includes('index ' + fmt(r.rentIndex.value, 2) + ' where 2015 = 100'), index);
+    assert.ok(index.includes('prc_hicp_midx') && index.includes('gives no rent amount'), index);
     // The overburden definition, inline.
     assert.ok(burden.includes(fmt(r.housingCostOverburden.value, 1) + ' percent of the population'), burden);
     assert.ok(burden.includes('total housing costs exceeded 40 percent of disposable income'), burden);
     assert.ok(burden.includes('ilc_lvho07a') && burden.includes('owners as well as tenants'), burden);
     assert.ok(level.includes(fmt(col.countries[iso2].measures.A0104.value, 1)) && level.includes('prc_ppp_ind'), level);
-    assert.ok(noLevel.includes('no monthly rent figure'), noLevel);
+    assert.ok(noLevel.includes('measure how rents move and are published only for') && noLevel.includes('they give no rent amount'), noLevel);
+    assert.ok(noLevel.includes('as an upper bound'), noLevel);
+
+    // One source row per dataset, each with its own period.
+    const rows = Object.fromEntries(m.sources.map((x) => [x.dataset, x.observedAt]));
+    assert.deepEqual(
+      { aind: rows.prc_hicp_aind, midx: rows.prc_hicp_midx, ilc: rows.ilc_lvho07a, ppp: rows.prc_ppp_ind },
+      { aind: '2025', midx: '2025-12', ilc: '2025', ppp: String(col.countries[iso2].measures.A0104.observedAt) },
+    );
+    assert.equal(m.sources.filter((x) => x.dataset === 'prc_ppp_ind').length, 1);
+    for (const x of m.sources) assert.ok(!String(x.dataset).includes(','), 'one dataset per row: ' + x.dataset);
+    assert.ok(m.sources.find((x) => x.dataset === 'prc_hicp_midx').attribution.startsWith('Eurostat, prc_hicp_midx, December 2025 ('));
+    assert.ok(m.sources.find((x) => x.dataset === 'prc_hicp_aind').attribution.startsWith('Eurostat, prc_hicp_aind, 2025 ('));
   });
 
   test(iso2 + ': no euro amount, rent range or city figure anywhere in the section or its questions', () => {
@@ -88,6 +102,9 @@ for (const [iso2, path] of Object.entries(TARGETS)) {
     const text = [s.heading, ...s.paragraphs, ...m.faq.map((q) => q.q + ' ' + q.a)].join(' ');
     assert.doesNotMatch(text, /€|\bEUR\b|\d[\d.,]*\s*euros?\b|euros?\s*\d/i);
     assert.doesNotMatch(text, /\d+\s*(?:to|-)\s*\d+\s*(?:a|per)\s*month/i);
+    // Norway pays rent in kroner: the copy never frames the missing figure as a euro one,
+    // and never claims more about Eurostat than the series used here.
+    assert.doesNotMatch(text, /in euros|no comparable (?:national |city )?rent level|nothing below the country/i);
   });
 
   test(iso2 + ': title, H1, description, canonical and alternates are unchanged', () => {
@@ -157,4 +174,63 @@ test('the housing copy exists only in English; other languages render their page
     assert.equal(housingOf(m), null, path);
     assert.deepEqual(m.faq, storedByPath.get(path).faq, path);
   }
+});
+
+test('a period of the wrong kind omits the section (index must be a month, the rest years)', () => {
+  assert.deepEqual(Object.fromEntries(Object.entries(HOUSING_MEASURES).map(([k, v]) => [k, v.period])), { rentInflation: 'year', rentIndex: 'month', housingCostOverburden: 'year' });
+  const withPeriod = (measure, period) => {
+    const raw = JSON.parse(JSON.stringify(capture));
+    raw.series[measure].period = period;
+    return housingFor('GR', { normalized, raw });
+  };
+  assert.equal(withPeriod('rentIndex', '2025'), null);
+  assert.equal(withPeriod('rentInflation', '2025-12'), null);
+  assert.equal(withPeriod('housingCostOverburden', '2025-06'), null);
+  assert.ok(withPeriod('rentIndex', '2025-11'));
+});
+
+test('the housing, water and energy price level guard: missing, other unit, non-finite or non-annual omits the section', () => {
+  const p = page(TARGETS.GR);
+  const data = colFor('GR');
+  const c = build(p).entityName;
+  assert.ok(housingSection(p, PACKS.en, { c, data }), 'baseline has a section');
+  const variant = (patch) => ({ ...data, basket: { ...data.basket, A0104: patch === null ? undefined : { ...data.basket.A0104, ...patch } } });
+  assert.equal(housingSection(p, PACKS.en, { c, data: variant(null) }), null);
+  assert.equal(housingSection(p, PACKS.en, { c, data: variant({ unit: 'ratio-us-1' }) }), null);
+  assert.equal(housingSection(p, PACKS.en, { c, data: variant({ value: '70.5' }) }), null);
+  assert.equal(housingSection(p, PACKS.en, { c, data: variant({ value: NaN }) }), null);
+  assert.equal(housingSection(p, PACKS.en, { c, data: variant({ observedAt: '2024-06' }) }), null);
+});
+
+test('section links: the moving cost tool first on every page, Spain also to the Spanish rent increase page, labelled as Spanish', () => {
+  const models = [];
+  for (const path of Object.values(TARGETS)) models.push(build(page(path)));
+  const tool = storedByPath.get('/en/tools/cost-of-moving-abroad/');
+  const esRent = storedByPath.get('/es/subida-del-alquiler/espana/');
+  assert.ok(tool && esRent, 'targets exist as published pages');
+  wire(models, () => null, { alsoPublished: [tool, esRent] });
+  for (const m of models) {
+    assert.equal(m.links[0].href, '/en/tools/cost-of-moving-abroad/', m.path);
+    assert.equal(m.links[0].text, tool.h1);
+    assert.ok(m.links.length <= 8);
+    assert.equal(new Set(m.links.map((l) => l.href)).size, m.links.length, 'no duplicate links');
+  }
+  const es = models.find((m) => m.path === TARGETS.ES);
+  const toEs = es.links.find((l) => l.href === '/es/subida-del-alquiler/espana/');
+  assert.ok(toEs, 'Spain links to the Spanish rent increase page');
+  assert.equal(toEs.lang, 'es');
+  assert.equal(toEs.text, esRent.h1 + ' (in Spanish)');
+  for (const m of models.filter((x) => x !== es)) assert.ok(!m.links.some((l) => l.href.startsWith('/es/')), m.path);
+  // The section itself does not answer the rent cap question.
+  const text = housingOf(es).paragraphs.join(' ');
+  assert.doesNotMatch(text, /cap|limit|tope|IRAV|update of the rent|actualizaci/i);
+});
+
+test('section links that point to no published page are dropped, not linked', () => {
+  const m = build(page(TARGETS.ES));
+  const out = withSectionLinks(m, [{ href: '/en/salaries/spain/', text: 'x' }], new Map());
+  assert.deepEqual(out.map((l) => l.href), ['/en/salaries/spain/']);
+  const plain = { path: '/x/', locale: 'en', sections: [{ heading: null, paragraphs: [] }] };
+  const links = [{ href: '/a/' }];
+  assert.equal(withSectionLinks(plain, links, new Map()), links);
 });
