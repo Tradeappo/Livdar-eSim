@@ -2,6 +2,7 @@
 import {readFile,appendFile} from "node:fs/promises";
 import {join} from "node:path";
 import {prepare,apply,validateSpec,describePlan,planMarkdown,versionPattern} from "./maintenance-core.mjs";
+import {classifyRelease,authorizeRelease} from "./release-policy.mjs";
 const origin="https://livdar-atlas-staging.reee4603.workers.dev";
 if(process.env.ATLAS_INGEST_URL&&process.env.ATLAS_INGEST_URL.replace(/\/$/,"")!==origin)throw Error("Unexpected ingest origin");
 const token=process.env.ATLAS_INGEST_TOKEN;
@@ -63,6 +64,9 @@ async function run(){
  for(const e of Object.values(index.objects)){if(typeof e.key!=="string"||!(/^(pages\/[a-z]{2}\/(?:[A-Za-z0-9_-]+\/)+model\.json|sitemaps\/[A-Za-z0-9_-]+\.xml)$/.test(e.key)))throw Error("Unexpected export object key");exported.push({key:"atlas/"+e.key,body:await readFile(join(dir,e.key),"utf8")})}
  const backups={};for(const key of expect.upload)backups[key]=await readFile(join(backupDir,key),"utf8");
  const previousManifest=await readFile(join(backupDir,"atlas/manifest.json"),"utf8");
+ // Write-boundary policy: page additions need the private GO (none is declared by a
+ // maintenance spec, so expansion is refused here); deletions stay on the retire path.
+ await authorizeRelease(classifyRelease({listing,exported,previousManifest,exportManifest,expect}));
  const plan=prepare({expect,listing,exported,backups,previousManifest,exportManifest});
  desc=describePlan(plan);
  if(dry){await summary("DRY RUN PASS (next version is recomputed at apply time)");return}
