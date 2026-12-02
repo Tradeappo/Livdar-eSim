@@ -3,6 +3,12 @@ import { routes } from '../lib/routes.js';
 import { V41_FOOTER, V41_MARKETPLACE_MARKUP, V41_VERSION, enhanceV41Markup } from '../lib/v41-source.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
 
+// Exact pinned file and its SRI hash. The hash was computed from dist/jsQR.js in the
+// npm tarball jsqr@1.4.0 (registry integrity sha512-dxLob7q6...) and is byte-identical
+// to the jsDelivr copy. Changing the version requires recomputing the hash.
+export const JSQR_SRC = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+export const JSQR_INTEGRITY = 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx';
+
 const V41_PRIMARY_IMAGE = 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=86';
 
 // The supplied V41 file is the visual source of truth. It is intentionally
@@ -42,7 +48,16 @@ export default function V41Marketplace({ locale, h1, children }) {
         {children}
       </main>
       {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: localize(V41_FOOTER, locale) }} /> : null}
-      <Script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" strategy="afterInteractive" />
+      {/* jsQR is the V41 scanner's decoding fallback (window.jsQR) where BarcodeDetector
+          is unavailable (Safari, Firefox). It is a third-party script on an origin that
+          shares storage with the app, so it is pinned with Subresource Integrity: a changed
+          or tampered CDN file is refused by the browser instead of executed. */}
+      <Script
+        src={JSQR_SRC}
+        integrity={JSQR_INTEGRITY}
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
       <Script id={`v41-runtime-${locale}`} src={`/v41-runtime.js?v=${V41_VERSION}`} data-locale={locale} strategy="afterInteractive" />
     </>
   );
