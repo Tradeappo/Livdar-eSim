@@ -29,6 +29,7 @@ import { ui } from '../../lib/content/index.js';
 import { consentStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
 import { CONSENT_DEFAULT } from '../../lib/analytics.js';
+import { clarityConsentLoader } from '../../lib/clarity-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { island, beginIslands, islandsReferencedModel } from './islands/server.jsx';
 import { ASSETS } from './assets.generated.js';
@@ -50,12 +51,16 @@ const jsonForScript = (value) => JSON.stringify(value).replace(/</g, '\\u003c').
 export const STYLESHEETS = [ASSETS.css.path];
 export const ISLANDS_SCRIPT = ASSETS.islands.path;
 
-// The tag container and Clarity snippets, verbatim from app/[lang]/layout.jsx, where
+// The tag container and Clarity snippets, the same as app/[lang]/layout.jsx, where
 // next/script prints them with strategy="afterInteractive". They are printed only when an
 // id is passed, and the Worker passes ids only in production on livdar.com, so a staging
 // page cannot report into production analytics.
+//
+// Clarity is the consent-GATED loader from lib/clarity-consent.js, the single source the
+// layout uses as well: no clarity.ms request until statistics consent at the current
+// version, and stop + cookie purge on withdrawal. The ConsentBanner island drives it
+// through applyConsent() -> window.__livdarClarity, exactly as on the Next.js pages.
 const gtmSnippet = (id) => `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(id)});`;
-const claritySnippet = (id) => `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(id)});`;
 
 function headHtml(record, { noindex }) {
   const h = record.head;
@@ -149,7 +154,7 @@ export function renderDocument(record, { locales, noindex = true, gtmId = '', cl
     ? '<script type="application/json" id="atlas-model">' + jsonForScript(record.model) + '</script>'
     : '';
   const analytics = (gtmId ? '<script id="livdar-gtm">' + gtmSnippet(gtmId) + '</script>' : '')
-    + (clarityId ? '<script id="livdar-clarity">' + claritySnippet(clarityId) + '</script>' : '');
+    + (clarityId ? '<script id="livdar-clarity">' + clarityConsentLoader(clarityId) + '</script>' : '');
   return '<!DOCTYPE html><html lang="' + esc(record.locale) + '" dir="' + esc(localeDir(locale)) + '">'
     + '<head>' + headHtml(record, { noindex }) + '</head>'
     + '<body><a class="skip" href="#main">' + esc(t.skipToContent) + '</a>'

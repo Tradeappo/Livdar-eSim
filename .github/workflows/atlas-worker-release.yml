@@ -80,7 +80,7 @@ jobs:
       - name: Local render fixture (written to the runner only, never uploaded)
         run: node scripts/atlas/export-cloudflare.mjs > /dev/null
       - name: Worker tests
-        run: node --test tests/atlas-cloudflare.test.mjs tests/atlas-cloudflare-routes.test.mjs
+        run: node --test tests/atlas-cloudflare.test.mjs tests/atlas-cloudflare-routes.test.mjs tests/atlas-clarity-consent.test.mjs
       - name: Dry-run deploy (no credentials, nothing is sent)
         env:
           CLOUDFLARE_API_TOKEN: ''
