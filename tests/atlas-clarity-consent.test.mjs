@@ -73,6 +73,32 @@ test('stored statistics consent at the current version loads Clarity exactly onc
   assert.equal(clarityScripts(r).length, 1, 'a second grant must not insert a second tag');
 });
 
+test('only the boolean true counts as stored statistics consent (hand-edited cookies do not)', () => {
+  for (const statistics of ['true', 1, 'yes', {}, [1]]) {
+    const r = runLoader('abc123', consentCookie({ v: CONSENT_VERSION, statistics, marketing: true }));
+    assert.equal(clarityScripts(r).length, 0, 'loaded for statistics=' + JSON.stringify(statistics));
+  }
+  const ok = runLoader('abc123', consentCookie({ v: CONSENT_VERSION, statistics: true, marketing: false }));
+  assert.equal(clarityScripts(ok).length, 1, 'statistics:true must still load');
+});
+
+test('only the boolean true counts as consent through the hook; marketing must be true for ad_Storage', () => {
+  for (const statistics of ['true', 1]) {
+    const r = runLoader('abc123');
+    r.sandbox.__livdarClarity({ statistics, marketing: true });
+    assert.equal(clarityScripts(r).length, 0, 'hook loaded for statistics=' + JSON.stringify(statistics));
+  }
+  const r = runLoader('abc123');
+  r.sandbox.__livdarClarity({ statistics: true, marketing: 'true' });
+  assert.equal(clarityScripts(r).length, 1, 'statistics:true must load');
+  const signals = r.queued().filter((a) => a[0] === 'consentv2').map((a) => JSON.parse(JSON.stringify(a[1])));
+  assert.ok(signals.length > 0);
+  assert.ok(signals.every((s) => s.ad_Storage === 'denied'), 'a string marketing value must not grant ad_Storage');
+  const m = runLoader('abc123');
+  m.sandbox.__livdarClarity({ statistics: true, marketing: true });
+  assert.ok(m.queued().some((a) => a[0] === 'consentv2' && a[1].ad_Storage === 'granted'), 'marketing:true must grant ad_Storage');
+});
+
 test('grant through the consent hook loads; withdrawal stops, denies and purges cookies', () => {
   const r = runLoader('abc123');
   r.sandbox.__livdarClarity({ statistics: false, marketing: false });
