@@ -25,9 +25,12 @@ const EXPECTED = { '001': 20, '002': 10 };
 // Re-pinned for the reviewed internal-link maintenance in
 // data/atlas/r2-maintenance/release.json: only `links` entries (href/text) of
 // the listed source pages changed (scripts/atlas/crawl-push-links.mjs --check).
+// Re-pinned for cohort 002 when the five Spanish salary titles (#93) were
+// materialised: only `title` of /es/salarios/{espana,alemania,francia,italia,
+// polonia}/ changed (tests/atlas-es-salary-stored.test.mjs pins the rest).
 const FROZEN = {
   '001': 'a9ccde347132854b00e67a7b048f8238b3fa6fc0a7d99da859dc40484dcade34',
-  '002': '2e9c4840c8f4e836b9ccd5da4dd471634ac652d74671b9334ef7e402cc27c925',
+  '002': '79d6b16ff4f37ad0788422854b1d4463447bad5bd9ca59cbfcabd953c6b74950',
 };
 
 for (const c of COHORTS) {
