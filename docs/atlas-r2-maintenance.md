@@ -96,6 +96,16 @@ change of the page's own content, so bumping `lastmod` would be a fake freshness
 does warrant a new `lastmod` (rewritten content or data) goes through the regular export and sitemap
 release path, not through maintenance.
 
+#### Title and description maintenance does not change `lastmod`
+
+The same rule covers metadata-only maintenance: a release that changes only `title` and/or
+`description` (and the OG, Twitter and WebPage JSON-LD fields derived from them) keeps the record's
+`lastmod` and the sitemap `<lastmod>` unchanged. Precedents: #71 (30 English cost of living titles and
+descriptions), #94 (five Spanish salary titles) and the salary description accuracy fix that stopped
+claiming a statutory minimum wage for countries without one in the data. A snippet correction is not a
+change of the page's content. A change to the body (paragraphs, facts, tables, FAQ) or to the underlying
+data is a material edit: it updates `lastmod` and goes through the regular export and sitemap release.
+
 For every in-scope model the old (backup) and new JSON are compared field by field. After removing
 the allowlisted fields, the rest of the model must be identical (deep, key order included); any other
 difference, a field appearing or disappearing, a non-string or empty value, a value containing
