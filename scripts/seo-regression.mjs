@@ -61,6 +61,12 @@ export const ALLOWED_DRIFT = [
     reason:
       'Brand repositioning (PR #58): LIVDAR is an Urban Life OS (Walking Tour, Pulse, Atlas, Travel, Relocation), not an eSIM shop. The three home pages now say so in their title and description; H1, canonical, hreflang and robots are unchanged.',
   },
+  {
+    fields: ['title'],
+    paths: ['/es/salarios/alemania/', '/es/salarios/espana/', '/es/salarios/francia/', '/es/salarios/italia/', '/es/salarios/polonia/'],
+    reason:
+      'Spanish Atlas salary titles now state that the figures are in euros and give the earnings year (Eurostat gross and net), e.g. "Salario medio en Polonia en euros (2025): bruto y neto". The minimum wage is no longer named in the title because it is measured for a different year and Italy has none by law. H1, canonical, description and body are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+  },
 ];
 
 const COMPARED = [
