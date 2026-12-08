@@ -28,9 +28,13 @@ const EXPECTED = { '001': 20, '002': 10 };
 // Re-pinned for cohort 002 when the five Spanish salary titles (#93) were
 // materialised: only `title` of /es/salarios/{espana,alemania,francia,italia,
 // polonia}/ changed (tests/atlas-es-salary-stored.test.mjs pins the rest).
+// Re-pinned for cohorts 001 and 002 when salary descriptions stopped claiming
+// a statutory minimum wage for countries without one in the data: only
+// `description` of the 14 pages listed in
+// tests/atlas-salary-minimum-wage.test.mjs changed (that test pins the rest).
 const FROZEN = {
-  '001': 'a9ccde347132854b00e67a7b048f8238b3fa6fc0a7d99da859dc40484dcade34',
-  '002': '79d6b16ff4f37ad0788422854b1d4463447bad5bd9ca59cbfcabd953c6b74950',
+  '001': 'ccb3d352fbb2c76d31802428ff40549d18b863d3145adbdebe203461dbf21d01',
+  '002': '689185032b60231c11fb933b9f41f8ef36787a41d81a7dd07257fee3f1c0b99f',
 };
 
 for (const c of COHORTS) {

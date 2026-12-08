@@ -18,7 +18,11 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // sha256 over every stored cohort 002 page in order, with only the title of
 // the five Spanish salary pages blanked. Equal before and after the
 // materialisation, so any other change to the file changes the hash.
-const FROZEN = '9f54163dd5294065a1cf2652a858675a820c25151bdbd4ac0e461a911795a992';
+// Re-pinned when salary descriptions stopped claiming a statutory minimum wage
+// for countries without one in the data: only `description` of nine cohort 002
+// salary pages changed, /es/salarios/italia/ among them
+// (tests/atlas-salary-minimum-wage.test.mjs pins the rest).
+const FROZEN = 'ec7e325ef5510c459b16240fefc9b6c862679d5a275477aad48bf49a78836db5';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
