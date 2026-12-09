@@ -89,8 +89,12 @@ const CHANGED = {
 // Re-pinned for cohort 002 when the German salary titles started to carry the
 // year and the net and gross pay: only `title` of the five /de/gehaelter/ pages
 // changed (tests/atlas-de-salary-title-figures.test.mjs pins the rest).
+// Re-pinned for cohort 001 when three tool snippets were corrected for
+// truthfulness: only `title` and `description` of /en/tools/compare-cities/,
+// /de/rechner/staedte-vergleich/ and /de/rechner/reisekosten-rechner/ changed
+// (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
 const FROZEN = {
-  '001': 'ee977f4f5198dc6813a58bd2c4a6c62dbf95530fe4e19de6443f85d2a75f5483',
+  '001': '63b7e55b851ccdb6f5bd6311db0d697b4d5d9b8d129579b47d1bb20eabd39c3b',
   '002': '7cee94a59cb1bdc6331731f7f78cc770069e9900790902c3b21a84bee872fbef',
 };
 
