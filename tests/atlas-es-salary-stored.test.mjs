@@ -29,7 +29,9 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for cohort 002 when the German salary titles started to carry the
 // year and the net and gross pay: only `title` of the five /de/gehaelter/ pages
 // changed (tests/atlas-de-salary-title-figures.test.mjs pins the rest).
-const FROZEN = '4b38409b111fde550170e0edecef93f732b9ef01f7e3a13dcc4074e1ca55e47c';
+// Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
+// title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
+const FROZEN = '9d8a893b347262af35e7930070d61534346a40027c95a82b0c99e3eac981c941';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

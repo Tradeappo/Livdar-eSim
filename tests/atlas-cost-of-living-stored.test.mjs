@@ -46,9 +46,11 @@ const EXPECTED = { '001': 20, '002': 10 };
 // Re-pinned for cohort 001 when the Portugal cost of living snippet became
 // answer-led: only `title` and `description` of /pt/custo-de-vida/portugal/
 // changed (tests/atlas-col-answer-titles.test.mjs pins the rest).
+// Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
+// title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
 const FROZEN = {
-  '001': 'c9e86fa0382de438e76b522ff3de6790f311989e516b79fcdff603154bbcf012',
-  '002': '622cfa533f1a37a9cafbdf9e86d7648b2ff13c02b861b24f5f1f9f65fdc7092f',
+  '001': '6fe1d4ccfd626b90ff023fc1136d1a17e3e86ab12446d7748bf51f924534bc4e',
+  '002': '03a903a681684218331b684b4eb481ee51eed5c303df0820a56724da3b52a572',
 };
 
 for (const c of COHORTS) {

@@ -108,7 +108,9 @@ description and first paragraph already show), and the truthfulness snippets of 
 (`/en/tools/compare-cities/` and `/de/rechner/staedte-vergleich/` show national price levels, not
 city prices; `/de/rechner/reisekosten-rechner/` is a holiday budget estimate, not a business-travel
 expense calculator), and the answer-led title and description of `/pt/custo-de-vida/portugal/` (the gap
-to the EU average on the Eurostat index the page shows). A snippet correction is not a
+to the EU average on the Eurostat index the page shows), and the travel budget tool snippets in
+English, French, Japanese, Spanish and Portuguese (an indicative trip budget on national price levels,
+not city prices, as on the German page). A snippet correction is not a
 change of the page's content. A change to the body (paragraphs, facts, tables, FAQ) or to the underlying
 data is a material edit: it updates `lastmod` and goes through the regular export and sitemap release.
 

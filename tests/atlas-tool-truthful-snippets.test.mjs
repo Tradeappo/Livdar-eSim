@@ -13,8 +13,12 @@
 //   and the description says it is not a business-travel expense statement. The
 //   widget runs on the Eurostat index alone, so the snippet names Eurostat only.
 //
+// - The travel budget page in en, fr, ja, es and pt (same widget) said "built on
+//   measured data" and "Eurostat + World Bank"; it now says indicative trip budget
+//   on national price levels (Eurostat), not city prices.
+//
 // Only title and description change. H1, body, facts, sources and every other
-// tool page (including /en/tools/travel-budget-calculator/) stay as generated.
+// tool page stay as generated.
 // The pages are served from the stored models in
 // data/atlas/cohorts/cohort-001-pages.json, so the stored snippets are checked
 // against the generator and the rest of the cohort file is pinned.
@@ -51,6 +55,7 @@ const assertEurostatYear = (m) => {
 };
 
 const CHANGED = ['/de/rechner/reisekosten-rechner/', '/de/rechner/staedte-vergleich/', '/en/tools/compare-cities/'];
+const CHANGED_001 = [...CHANGED, '/en/tools/travel-budget-calculator/', '/fr/outils/budget-voyage/', '/ja/tool/travel-budget/'];
 
 test('city comparison snippets describe the page: national price levels, not city prices', () => {
   const en = model('/en/tools/compare-cities/');
@@ -92,16 +97,76 @@ test('snippets fit a search result and the H1 and body are untouched', () => {
     assert.deepEqual(s.paragraphs, m.paragraphs, path + ' paragraphs');
     assert.deepEqual(s.facts, m.facts, path + ' facts');
   }
-  // The English travel budget page keeps its generic snippet.
-  const tb = model('/en/tools/travel-budget-calculator/');
-  assert.equal(tb.title, 'Travel budget calculator: built on measured data');
-  assert.equal(byPath.get('/en/tools/travel-budget-calculator/').title, tb.title);
 });
 
-test('cohort 001: only the title and description of the three tool pages changed', () => {
+// The travel budget page in the other languages renders the same two-country
+// ratio widget on the Eurostat index. Its generic snippet said "built on
+// measured data" and named "Eurostat + World Bank"; it now says what the page
+// does: an indicative trip budget on national price levels, not city prices.
+// The source named is the one the widget runs on: the Eurostat index, or for
+// the pt-BR market the World Bank ratio alongside the Eurostat preview table.
+// Cohort 001 holds en, fr and ja; cohort 002 holds es and pt.
+const stored2 = read('data/atlas/cohorts/cohort-002-pages.json').pages;
+const cohort2 = read('data/atlas/cohorts/cohort-002.json');
+const byPath2 = new Map(stored2.map((p) => [p.path, p]));
+const model2 = (path) => {
+  const page = cohort2.pages.find((p) => p.path === path);
+  assert.ok(page, path + ' is not in cohort 002');
+  const m = build({ ...page, cohort: page.cohort || '002' }, { now: new Date() });
+  assert.ok(!m.refused, path + ' refused: ' + m.refused);
+  return m;
+};
+
+const TRAVEL = {
+  '/en/tools/travel-budget-calculator/': ['001', 'Travel budget calculator: what your money buys abroad',
+    'An indicative holiday budget: what an amount buys in another country, estimated from national price levels (Eurostat, 2024), not city prices.'],
+  '/fr/outils/budget-voyage/': ['001', "Budget voyage : ce que vaut votre argent à l'étranger",
+    "Estimation indicative pour un voyage : ce qu'une somme achète dans un autre pays, selon les niveaux de prix nationaux Eurostat 2024, pas les prix des villes."],
+  '/ja/tool/travel-budget/': ['001', '旅行費用計算：国の物価水準でみる予算の目安',
+    '旅行予算のおおまかな目安。ある金額がほかの国でどれだけの買い物になるかを、Eurostat の2024年の国別物価水準で見積もる。都市やホテルの価格ではない。'],
+  '/es/herramientas/calcular-presupuesto-de-viaje/': ['002', 'Calcular presupuesto de viaje: cuánto rinde tu dinero fuera',
+    'Estimación orientativa para un viaje: lo que compra una cantidad en otro país según los niveles de precios nacionales de Eurostat 2024, no precios de ciudades.'],
+  '/pt/ferramentas/quanto-custa-viajar/': ['002', 'Quanto custa viajar: estimativa pelo nível de preços do país',
+    'Estimativa indicativa de viagem: o que um valor compra em outro país, segundo os níveis de preços nacionais (Eurostat e Banco Mundial), não preços de cidades.'],
+};
+
+test('travel budget snippets in every other language: indicative trip budget on national price levels', () => {
+  for (const [path, [n, title, description]] of Object.entries(TRAVEL)) {
+    const m = n === '001' ? model(path) : model2(path);
+    assert.equal(m.title, title, path);
+    assert.equal(m.description, description, path);
+    assert.doesNotMatch(m.title + ' ' + m.description, /measured data|données mesurées|datos medidos|dados medidos|測定データ| \+ /, path);
+    if (m.tool.unit === 'index-eu27-100') {
+      // Widget, preview table and worked example all run on the Eurostat index:
+      // the snippet names Eurostat and its year, and no World Bank.
+      assert.doesNotMatch(m.description, /World Bank|Banque mondiale|Banco Mundial|世界銀行/, path);
+      assertEurostatYear(m);
+    } else {
+      // pt-BR: Brazil is not in the Eurostat index, so the widget runs on the
+      // World Bank ratio (US = 1) with another year than the Eurostat preview
+      // table. The snippet names both sources and no single year.
+      assert.equal(path, '/pt/ferramentas/quanto-custa-viajar/');
+      assert.equal(m.tool.unit, 'ratio-us-1', path);
+      assert.match(m.description, /Eurostat e Banco Mundial/, path);
+      assert.doesNotMatch(m.description, /\b20\d\d\b/, path);
+    }
+    assert.equal(m.tool.mode, 'ratio', path);
+    assert.equal(m.tool.interactive, true, path);
+    assert.ok(m.title.length <= 60, path + ' title is ' + m.title.length + ' characters');
+    assert.ok(m.description.length >= 70 && m.description.length <= 160, path + ' description is ' + m.description.length + ' characters');
+    const s = (n === '001' ? byPath : byPath2).get(path);
+    assert.equal(s.title, m.title, path + ' stored title');
+    assert.equal(s.description, m.description, path + ' stored description');
+    assert.equal(s.h1, m.h1, path + ' h1');
+    assert.deepEqual(s.paragraphs, m.paragraphs, path + ' paragraphs');
+    assert.deepEqual(s.facts, m.facts, path + ' facts');
+  }
+});
+
+test('cohort 001: only the title and description of the six tool pages changed', () => {
   const h = createHash('sha256');
   for (const p of stored) {
-    h.update(JSON.stringify(CHANGED.includes(p.path) ? { ...p, title: null, description: null } : p));
+    h.update(JSON.stringify(CHANGED_001.includes(p.path) ? { ...p, title: null, description: null } : p));
     h.update('\n');
   }
   assert.equal(stored.length, 250);
@@ -109,5 +174,20 @@ test('cohort 001: only the title and description of the three tool pages changed
   // Re-pinned when the Portugal cost of living snippet became answer-led: only
   // `title` and `description` of /pt/custo-de-vida/portugal/ changed
   // (tests/atlas-col-answer-titles.test.mjs pins the rest).
-  assert.equal(h.digest('hex'), 'e403d1e4d1b4639b8c1e3037e2f05007cf6290b00b107b8e61c05efa80a9c05d');
+  // Re-pinned for the travel budget snippets in en, fr and ja: the digest with
+  // the six pages' title and description blanked is the same on the base
+  // (e8bd3c3) and on this change.
+  assert.equal(h.digest('hex'), 'a2126ee389cdfad1605c5fd5f2077f99355cdc76d5e871914efacb73e78549b5');
+});
+
+test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
+  const blank = ['/es/herramientas/calcular-presupuesto-de-viaje/', '/pt/ferramentas/quanto-custa-viajar/'];
+  const h = createHash('sha256');
+  for (const p of stored2) {
+    h.update(JSON.stringify(blank.includes(p.path) ? { ...p, title: null, description: null } : p));
+    h.update('\n');
+  }
+  assert.equal(stored2.length, 250);
+  // Same digest on the base (e8bd3c3) and on this change.
+  assert.equal(h.digest('hex'), 'efd03cf3e1b05b660d94314c3c8ac88be3ce3263b76d9dbb78cc7414baa3cc9b');
 });
