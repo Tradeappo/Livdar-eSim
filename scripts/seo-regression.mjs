@@ -95,6 +95,12 @@ export const ALLOWED_DRIFT = [
     reason:
       'German Atlas salary titles state the year and the net and gross monthly pay from the page model, e.g. "Durchschnittsgehalt Tschechien 2025: 1.742 € netto, 2.231 € brutto" instead of "Durchschnittsgehalt Tschechien: brutto, netto und Mindestlohn". The figures are the same formatted values the description and the first paragraph already show. Other languages are byte-identical. Description, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
+  {
+    fields: ['title', 'description'],
+    paths: ['/en/tools/compare-cities/', '/de/rechner/staedte-vergleich/', '/de/rechner/reisekosten-rechner/'],
+    reason:
+      'Truthfulness of three Atlas tool snippets. The city comparison runs on national price levels only, so its title and description now say it compares the countries the cities are in, not city prices, and name each institution once (the old description repeated Eurostat). The German travel budget tool compares what an amount buys in another country; its title and description now say holiday budget estimate and that it is not a business-travel expense calculator. H1, body, facts, canonical, hreflang, sitemaps and lastmod are unchanged; /en/tools/travel-budget-calculator/ and the other languages are byte-identical. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+  },
 ];
 
 const COMPARED = [
