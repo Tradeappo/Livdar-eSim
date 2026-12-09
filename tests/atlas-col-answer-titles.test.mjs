@@ -108,5 +108,7 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   }
   assert.equal(stored.length, 250);
   // Same digest on the base (b5143ba) and on this change.
-  assert.equal(h.digest('hex'), 'cbcbdba9fa8ed8aade1b94d68f1384e3b3a6dc1585ff9a465fb10366c21c9b95');
+  // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
+  // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
+  assert.equal(h.digest('hex'), '30a70f482125282d5c1e3f090f1bbf4369ae372165296c8420a121eecfee069b');
 });

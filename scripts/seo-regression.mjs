@@ -107,6 +107,15 @@ export const ALLOWED_DRIFT = [
     reason:
       'The Portuguese Atlas cost of living page for Portugal states the gap to the EU average in its title and description, as the English titles do: "Custo de vida em Portugal: 15% abaixo da média da UE (2024)". The figure is computed by the model from the Eurostat price level index the page already shows; no monthly budget and no comparison with Brazil. Other Portuguese cost of living pages are byte-identical. H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
+  {
+    fields: ['title', 'description'],
+    paths: [
+      '/en/tools/travel-budget-calculator/', '/fr/outils/budget-voyage/', '/ja/tool/travel-budget/',
+      '/es/herramientas/calcular-presupuesto-de-viaje/', '/pt/ferramentas/quanto-custa-viajar/',
+    ],
+    reason:
+      'Truthfulness of the travel budget tool snippets outside German (the German page was corrected in #98). The page compares what an amount buys in another country on the Eurostat national price level index; the old snippets said "built on measured data" and named "Eurostat + World Bank". Title and description now say indicative trip budget on national price levels (Eurostat, with the year of the index the page shows), not city prices. H1, body, facts, canonical, hreflang, sitemaps and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+  },
 ];
 
 const COMPARED = [

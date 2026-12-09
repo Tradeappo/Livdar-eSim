@@ -85,8 +85,12 @@ const CHANGED = {
 // answer-led: only `title` and `description` of /pt/custo-de-vida/portugal/
 // changed (tests/atlas-col-answer-titles.test.mjs pins the rest).
 const FROZEN = {
-  '001': '2b97a9bfb336ed91964244511b3a03d5ec5c8c3d435394d541174bb514284043',
-  '002': 'ec191f2b27cd0d4559137bd1b9c73f59310414a8a1d8c1c1934b331806a7f87a',
+  // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
+  // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
+  '001': '68039df184601e459d38d795714a38b7422ca191f84c1449f3c70af4aacae14e',
+  // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
+  // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
+  '002': 'ff4bc58bfdfda5bcbc24b6d8265c3f5beb9d289862748eb3106a65af57412158',
 };
 
 for (const c of ['001', '002']) {

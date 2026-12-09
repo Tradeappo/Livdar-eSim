@@ -72,7 +72,9 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // sha256 over every stored page of cohort 002 in order, with only the title of
 // the five pages above blanked. Identical before and after this change, so
 // nothing but those five titles moved (other languages included).
-const FROZEN = '9481cc3e4c3666ab0980d348cbe2e2ab3a5c2617188b06605a9d8eba5ea4d089';
+// Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
+// title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
+const FROZEN = 'e40c72a6a67d3c7382067dcf1d8c9b3cccc00ccab348724cc38c5f9850d9fabc';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);
