@@ -1,27 +1,22 @@
-// Answer-led cost of living snippets for a short, explicit list of pages
-// (COL_ANSWER_SNIPPETS in lib/atlas/atlas-model.js).
+// Answer-led cost of living snippets for an explicit list of pages
+// (COL_ANSWER_SNIPPETS in lib/atlas/atlas-model.js). For now that is one page:
+// /pt/custo-de-vida/portugal/ states the gap to the EU average in its title and
+// description, as the English titles do. The figure is the Eurostat price level
+// index the page already shows (its first paragraph states the same gap). No
+// monthly budget and no comparison with Brazil (a World Bank ratio page, on
+// another scale).
 //
-// - Polish: /pl/koszty-zycia/{czechy,malta,grecja}/ answer "is life there
-//   expensive" against Poland, because that is what a Polish reader compares
-//   with. The percentage is computed by the model from the Eurostat price level
-//   index (prc_ppp_ind, A01) of both countries for the same year, never typed.
-//   Countries without a value on that same index and year (the World Bank ratio
-//   pages such as Australia) get no comparison with Poland.
-// - Portuguese: /pt/custo-de-vida/portugal/ states the gap to the EU average in
-//   its title and description, as the English titles do. No monthly budget and
-//   no comparison with Brazil (a World Bank ratio page, another scale).
-//
-// Only title (and, for Portugal, description) changes. H1, body, facts, links
-// and every other cost of living page stay as generated. The pages are served
-// from the stored models in data/atlas/cohorts/cohort-001-pages.json, so the
-// stored snippets are checked against the generator and the rest of the cohort
-// file is pinned.
+// Only title and description change. H1, body, facts, links and every other
+// cost of living page stay as generated. The page is served from the stored
+// models in data/atlas/cohorts/cohort-001-pages.json, so the stored snippet is
+// checked against the generator and the rest of the cohort file is pinned.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { build, colVsHome, COL_ANSWER_SNIPPETS } from '../lib/atlas/atlas-model.js';
+import { build, colGap, COL_ANSWER_SNIPPETS, PACKS } from '../lib/atlas/atlas-model.js';
 import { store as colStore } from '../lib/atlas/cost-of-living.js';
+import pt from '../lib/atlas/content/lang/pt.js';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
@@ -40,122 +35,78 @@ const model = (path) => {
   assert.fail(path + ' is not in cohort 001 or 002');
 };
 
-const CHANGED = {
-  '/pl/koszty-zycia/czechy/': ['title'],
-  '/pl/koszty-zycia/malta/': ['title'],
-  '/pl/koszty-zycia/grecja/': ['title'],
-  '/pt/custo-de-vida/portugal/': ['title', 'description'],
-};
+const PATH = '/pt/custo-de-vida/portugal/';
 
-// The headline measure of a country straight from the store.
-const a01 = (iso2) => {
-  const x = colStore().countries[iso2];
-  return x.measures[x.headlineMeasure];
-};
-
-test('the answer list is exactly the reviewed pages', () => {
-  assert.deepEqual(Object.keys(COL_ANSWER_SNIPPETS).sort(), ['pl', 'pt']);
-  assert.deepEqual([...COL_ANSWER_SNIPPETS.pl].sort(), ['CZ', 'GR', 'MT']);
+test('the answer list is exactly the reviewed page, and only Portuguese has the pack', () => {
+  assert.deepEqual(Object.keys(COL_ANSWER_SNIPPETS), ['pt']);
   assert.deepEqual([...COL_ANSWER_SNIPPETS.pt], ['PT']);
-});
-
-test('the gap to Poland is computed from the same Eurostat index and year', () => {
-  const pl = a01('PL');
-  for (const iso2 of ['CZ', 'MT', 'GR']) {
-    const x = a01(iso2);
-    assert.equal(x.unit, 'index-eu27-100', iso2);
-    assert.equal(pl.unit, 'index-eu27-100');
-    assert.equal(x.source, 'Eurostat', iso2);
-    assert.equal(x.source, pl.source, iso2);
-    assert.equal(x.measure, pl.measure, iso2);
-    assert.equal(String(x.observedAt), String(pl.observedAt), iso2 + ' year');
-    const v = colVsHome(iso2, 'PL');
-    assert.deepEqual(v, { pct: Math.round((x.value / pl.value - 1) * 100), year: String(x.observedAt) }, iso2);
-  }
-  // Nothing is compared across scales, with itself, or without a home.
-  assert.equal(a01('AU').unit, 'ratio-us-1');
-  assert.equal(colVsHome('AU', 'PL'), null);
-  assert.equal(colVsHome('TH', 'PL'), null);
-  assert.equal(colVsHome('PL', 'PL'), null);
-  assert.equal(colVsHome('CZ', undefined), null);
-});
-
-test('Polish titles answer "is it expensive" against Poland, with the computed figure', () => {
-  const pl = a01('PL');
-  const names = { CZ: 'w Czechach', MT: 'na Malcie', GR: 'w Grecji' };
-  const paths = { CZ: '/pl/koszty-zycia/czechy/', MT: '/pl/koszty-zycia/malta/', GR: '/pl/koszty-zycia/grecja/' };
-  for (const iso2 of ['CZ', 'MT', 'GR']) {
-    const pct = Math.round((a01(iso2).value / pl.value - 1) * 100);
-    assert.ok(pct > 0, iso2 + ' is dearer than Poland in the data');
-    const m = model(paths[iso2]);
-    assert.equal(m.title, 'Czy życie ' + names[iso2] + ' jest drogie? O ' + pct + '% drożej niż w Polsce (' + pl.observedAt + ')');
-    assert.equal(m.h1, 'Koszty życia ' + names[iso2], paths[iso2] + ' h1');
-  }
-  // The figures as they stand in the 2024 data, so a data refresh that moves
-  // them is a reviewed change and not a silent one.
-  assert.equal(model('/pl/koszty-zycia/czechy/').title, 'Czy życie w Czechach jest drogie? O 14% drożej niż w Polsce (2024)');
-  assert.equal(model('/pl/koszty-zycia/malta/').title, 'Czy życie na Malcie jest drogie? O 33% drożej niż w Polsce (2024)');
-  assert.equal(model('/pl/koszty-zycia/grecja/').title, 'Czy życie w Grecji jest drogie? O 18% drożej niż w Polsce (2024)');
+  for (const [l, p] of Object.entries(PACKS)) assert.equal(Boolean(p.colAnswer), l === 'pt', l);
 });
 
 test('Portugal states the gap to the EU average, with no budget and no Brazil', () => {
-  const pt = a01('PT');
-  assert.equal(pt.unit, 'index-eu27-100');
-  assert.equal(pt.source, 'Eurostat');
-  const pct = Math.round(pt.value - 100);
-  const m = model('/pt/custo-de-vida/portugal/');
-  assert.equal(m.title, 'Custo de vida em Portugal: ' + Math.abs(pct) + '% ' + (pct > 0 ? 'acima' : 'abaixo') + ' da média da UE (' + pt.observedAt + ')');
+  const x = colStore().countries.PT;
+  const a01 = x.measures[x.headlineMeasure];
+  assert.equal(a01.unit, 'index-eu27-100');
+  assert.equal(a01.source, 'Eurostat');
+  const pct = Math.round(a01.value - 100);
+  const m = model(PATH);
+  assert.equal(m.title, 'Custo de vida em Portugal: ' + Math.abs(pct) + '% ' + (pct > 0 ? 'acima' : 'abaixo') + ' da média da UE (' + a01.observedAt + ')');
+  // As the 2024 data stands, so a data refresh that moves it is reviewed.
   assert.equal(m.title, 'Custo de vida em Portugal: 15% abaixo da média da UE (2024)');
   assert.equal(m.description, 'Os preços em Portugal estão 15% abaixo da média da União Europeia: nível de preços 85 (UE = 100) em 2024, segundo o Eurostat, com a fonte de cada número.');
   assert.equal(m.h1, 'Custo de vida em Portugal');
   assert.doesNotMatch(m.title + ' ' + m.description, /€|euros?\b|por mês|mensal|Brasil|cabaz/i);
+  // The body already states the same gap and year.
+  assert.match(m.paragraphs[0], /85/);
+  assert.match(m.paragraphs[0], /15 por cento a menos/);
+  assert.match(m.paragraphs[0], /2024/);
 });
 
-test('other Polish and Portuguese cost of living pages keep their regular snippets', () => {
+// Synthetic inputs: the Portuguese answer only speaks on the Eurostat EU = 100
+// index. A World Bank ratio gap, a missing gap or a heading it cannot read the
+// place from gives null, and the model falls back to the regular snippet.
+test('the Portuguese answer pack refuses anything but a gap on the EU index', () => {
+  const h = 'Custo de vida em Exemplo';
+  assert.equal(pt.colAnswer.title(h, colGap(0.8, 'ratio-us-1', '2025')), null);
+  assert.equal(pt.colAnswer.description(h, { value: '0,8', ...colGap(0.8, 'ratio-us-1', '2025') }), null);
+  assert.equal(pt.colAnswer.title(h, {}), null);
+  assert.equal(pt.colAnswer.description(h, { value: '90' }), null);
+  assert.equal(pt.colAnswer.description('Exemplo: preços', { value: '90', ...colGap(90, 'index-eu27-100', '2024') }), null);
+  assert.equal(pt.colAnswer.title(h, colGap(100, 'index-eu27-100', '2024')), h + ': na média da UE (2024)');
+  assert.equal(pt.colAnswer.title(h, colGap(112.4, 'index-eu27-100', '2024')), h + ': 12% acima da média da UE (2024)');
+  assert.deepEqual(colGap(85, 'index-eu27-100', '2024'), { ref: 'eu', pct: -15, year: '2024' });
+  assert.deepEqual(colGap(0.9014, 'ratio-us-1', '2025'), { ref: 'us', pct: -10, year: '2025' });
+});
+
+test('every other Polish and Portuguese cost of living page keeps its regular snippet', () => {
   const pages = [...cohorts['001'].pages, ...cohorts['002'].pages]
-    .filter((p) => /^\/(pl\/koszty-zycia|pt\/custo-de-vida)\//.test(p.path) && !CHANGED[p.path]);
+    .filter((p) => /^\/(pl\/koszty-zycia|pt\/custo-de-vida)\//.test(p.path) && p.path !== PATH);
   assert.ok(pages.length >= 30, 'found ' + pages.length);
   for (const p of pages) {
     const m = model(p.path);
-    if (p.path.startsWith('/pl/')) {
-      assert.equal(m.title, m.h1 + ': co naprawdę mówi poziom cen', p.path);
-      assert.doesNotMatch(m.title + ' ' + m.description, /niż w Polsce|drożej|taniej|drogie\?/, p.path);
-    } else {
-      assert.equal(m.title, m.h1 + ': o que o nível de preços diz de facto', p.path);
-    }
-  }
-  // Australia (World Bank ratio) and Japan (headline only) in particular.
-  for (const path of ['/pl/koszty-zycia/australia/', '/pl/koszty-zycia/japonia/', '/pt/custo-de-vida/brasil/']) {
-    assert.doesNotMatch(model(path).title, /drogie\?|%/, path);
+    const regular = p.path.startsWith('/pl/') ? ': co naprawdę mówi poziom cen' : ': o que o nível de preços diz de facto';
+    assert.equal(m.title, m.h1 + regular, p.path);
+    assert.equal(byPath.get(p.path)?.title ?? m.title, m.title, p.path + ' stored');
   }
 });
 
-test('stored snippets match the generator and fit a search result; H1 and body are untouched', () => {
-  for (const [path, fields] of Object.entries(CHANGED)) {
-    const m = model(path);
-    const s = byPath.get(path);
-    assert.ok(s, path + ' missing from the stored models');
-    for (const f of ['title', 'description', 'h1']) assert.equal(s[f], m[f], path + ' ' + f);
-    assert.deepEqual(s.paragraphs, m.paragraphs, path + ' paragraphs');
-    assert.deepEqual(s.facts, m.facts, path + ' facts');
-    assert.ok(m.title.length <= 70, path + ' title is ' + m.title.length + ' characters');
-    assert.ok(m.description.length >= 70 && m.description.length <= 160, path + ' description is ' + m.description.length + ' characters');
-    assert.ok(fields.includes('title'));
-  }
+test('stored snippet matches the generator and fits a search result; H1 and body are untouched', () => {
+  const m = model(PATH);
+  const s = byPath.get(PATH);
+  for (const f of ['title', 'description', 'h1']) assert.equal(s[f], m[f], f);
+  assert.deepEqual(s.paragraphs, m.paragraphs);
+  assert.deepEqual(s.facts, m.facts);
+  assert.ok(m.title.length <= 70, 'title is ' + m.title.length + ' characters');
+  assert.ok(m.description.length >= 70 && m.description.length <= 160, 'description is ' + m.description.length + ' characters');
 });
 
-test('cohort 001: only the title (and the Portugal description) of the four pages changed', () => {
+test('cohort 001: only the title and description of the Portugal page changed', () => {
   const h = createHash('sha256');
   for (const p of stored) {
-    let q = p;
-    if (CHANGED[p.path]) {
-      q = { ...p };
-      for (const f of CHANGED[p.path]) q[f] = null;
-    }
-    h.update(JSON.stringify(q));
+    h.update(JSON.stringify(p.path === PATH ? { ...p, title: null, description: null } : p));
     h.update('\n');
   }
   assert.equal(stored.length, 250);
   // Same digest on the base (b5143ba) and on this change.
-  assert.equal(h.digest('hex'), '8c9b17ca8078e880577f4d4dfdb7fb49598532c7a76811da321d5b8ec3fca663');
+  assert.equal(h.digest('hex'), 'cbcbdba9fa8ed8aade1b94d68f1384e3b3a6dc1585ff9a465fb10366c21c9b95');
 });

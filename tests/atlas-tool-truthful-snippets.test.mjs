@@ -106,9 +106,8 @@ test('cohort 001: only the title and description of the three tool pages changed
   }
   assert.equal(stored.length, 250);
   // Same digest on the base (0e705b7) and on this change.
-  // Re-pinned when four cost of living snippets became answer-led: only `title`
-  // of /pl/koszty-zycia/{czechy,malta,grecja}/ and `title` and `description` of
-  // /pt/custo-de-vida/portugal/ changed (tests/atlas-col-answer-titles.test.mjs
-  // pins the rest).
-  assert.equal(h.digest('hex'), '9ad46b4521a40a325a7bd3ab735a96d2c667650a5a53398f84990a98f511603b');
+  // Re-pinned when the Portugal cost of living snippet became answer-led: only
+  // `title` and `description` of /pt/custo-de-vida/portugal/ changed
+  // (tests/atlas-col-answer-titles.test.mjs pins the rest).
+  assert.equal(h.digest('hex'), 'e403d1e4d1b4639b8c1e3037e2f05007cf6290b00b107b8e61c05efa80a9c05d');
 });

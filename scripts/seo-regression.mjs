@@ -102,12 +102,6 @@ export const ALLOWED_DRIFT = [
       'Truthfulness of three Atlas tool snippets. The city comparison has national price data only and no inputs, so its title and description now say the page shows national price levels (Eurostat, with their year) and a worked country comparison instead of city prices; the old description listed "Eurostat + World Bank + Eurostat". The German travel budget tool compares what an amount buys in another country on the Eurostat index; its title and description now say holiday budget estimate, not a business-travel expense calculator, and name Eurostat only. H1, body, facts, canonical, hreflang, sitemaps and lastmod are unchanged; /en/tools/travel-budget-calculator/ and the other languages are byte-identical. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
   {
-    fields: ['title'],
-    paths: ['/pl/koszty-zycia/czechy/', '/pl/koszty-zycia/malta/', '/pl/koszty-zycia/grecja/'],
-    reason:
-      'Three Polish Atlas cost of living titles answer whether life there is expensive compared with Poland, e.g. "Czy życie w Czechach jest drogie? O 14% drożej niż w Polsce (2024)" instead of "Koszty życia w Czechach: co naprawdę mówi poziom cen". The percentage is computed by the model from the Eurostat price level index (prc_ppp_ind, A01) of both countries for the same year; it is never typed. Other Polish cost of living pages (including the World Bank ratio pages such as Australia) are byte-identical. Description, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
-  },
-  {
     fields: ['title', 'description'],
     paths: ['/pt/custo-de-vida/portugal/'],
     reason:
