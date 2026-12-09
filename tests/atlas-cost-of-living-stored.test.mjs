@@ -44,7 +44,7 @@ const EXPECTED = { '001': 20, '002': 10 };
 // /de/rechner/staedte-vergleich/ and /de/rechner/reisekosten-rechner/ changed
 // (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
 const FROZEN = {
-  '001': 'ef1a6c763225dffbc676407d190a51e953b93aa4e61c06d8a38d0c243b1c6a3c',
+  '001': '3433be5cdfddc50bb2f5c99b0d005d1851329ca84d80568ba4e425f83ea4fa4d',
   '002': '622cfa533f1a37a9cafbdf9e86d7648b2ff13c02b861b24f5f1f9f65fdc7092f',
 };
 

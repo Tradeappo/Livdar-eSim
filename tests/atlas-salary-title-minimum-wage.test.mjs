@@ -82,7 +82,7 @@ const CHANGED = {
 // /de/rechner/staedte-vergleich/ and /de/rechner/reisekosten-rechner/ changed
 // (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
 const FROZEN = {
-  '001': 'ec29eeaa7950e44ceb2834e791c03f0dc07666e0423d2e8b0e34193dd34b287b',
+  '001': 'a83c015ba61bc5e11ad3b7444117b57a7dfe8a22061c9c64dab5b276fe1552fd',
   '002': 'ec191f2b27cd0d4559137bd1b9c73f59310414a8a1d8c1c1934b331806a7f87a',
 };
 

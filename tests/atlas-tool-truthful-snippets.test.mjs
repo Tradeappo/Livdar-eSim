@@ -1,14 +1,17 @@
 // Three Atlas tool snippets promised more than the pages do.
 //
 // - The city comparison (/en/tools/compare-cities/, /de/rechner/staedte-vergleich/)
-//   asks for two cities, but the only price data in the store is national. Its
-//   title and description now say it compares the countries the cities are in,
-//   not city prices, and they name each institution once (the generic
-//   description printed "Eurostat + World Bank + Eurostat").
+//   asks for two cities, but the only price data in the store is national and
+//   the page has no inputs: it shows a table of national price levels and one
+//   worked country example. Its title and description now say that, instead of
+//   city prices. The generic description printed "Eurostat + World Bank +
+//   Eurostat"; everything the page shows is the Eurostat index, so the snippet
+//   names Eurostat and its year only (the World Bank series carries other years).
 // - The German travel budget tool (/de/rechner/reisekosten-rechner/) compares
 //   what an amount buys in another country on national price levels. It is not a
 //   business-travel expense calculator, so the title says holiday budget estimate
-//   and the description says it is not a business-travel expense statement.
+//   and the description says it is not a business-travel expense statement. The
+//   widget runs on the Eurostat index alone, so the snippet names Eurostat only.
 //
 // Only title and description change. H1, body, facts, sources and every other
 // tool page (including /en/tools/travel-budget-calculator/) stay as generated.
@@ -20,6 +23,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { build } from '../lib/atlas/atlas-model.js';
+import { store as colStore } from '../lib/atlas/cost-of-living.js';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
@@ -35,30 +39,40 @@ const model = (path) => {
   return m;
 };
 
+// The year in a snippet is the year of the Eurostat price level index the page
+// shows (preview table, worked example and widget), not of the World Bank series.
+const assertEurostatYear = (m) => {
+  const a01 = colStore().countries.CH.measures.A01;
+  assert.equal(a01.source, 'Eurostat');
+  assert.equal(a01.unit, 'index-eu27-100');
+  assert.equal(m.table.rows[0].cells[2], String(a01.observedAt), m.path + ' table year');
+  assert.ok(m.description.includes(String(a01.observedAt)), m.path + ' year');
+  if (m.tool.interactive) assert.equal(m.tool.unit, 'index-eu27-100', m.path + ' widget scale');
+};
+
 const CHANGED = ['/de/rechner/reisekosten-rechner/', '/de/rechner/staedte-vergleich/', '/en/tools/compare-cities/'];
 
-test('city comparison snippets say national price levels, not city prices', () => {
+test('city comparison snippets describe the page: national price levels, not city prices', () => {
   const en = model('/en/tools/compare-cities/');
   assert.equal(en.title, 'Compare cities: national price levels, not city prices');
-  assert.equal(en.description, 'Livdar holds no city price data, so this compares the countries the two cities are in: Eurostat and World Bank price levels for 2024, as national figures.');
+  assert.equal(en.description, 'Livdar holds no city price data. This page shows national price levels (Eurostat, 2024) and a worked country comparison instead of city prices.');
   const de = model('/de/rechner/staedte-vergleich/');
-  assert.equal(de.title, 'Städte vergleich: nationale Preisniveaus, keine Stadtpreise');
-  assert.equal(de.description, 'Livdar hat keine Preisdaten für Städte. Verglichen werden die Länder der beiden Städte: Preisniveaus 2024 von Eurostat und World Bank, als nationale Werte.');
+  assert.equal(de.title, 'Städtevergleich: nationale Preisniveaus, keine Stadtpreise');
+  assert.equal(de.description, 'Livdar hat keine Preisdaten für Städte. Diese Seite zeigt stattdessen nationale Preisniveaus (Eurostat, 2024) und einen Ländervergleich als Rechenbeispiel.');
   for (const m of [en, de]) {
-    // Each institution once; the generic description repeated Eurostat.
-    assert.equal(m.description.split('Eurostat').length - 1, 1, m.path);
-    assert.ok(!m.description.includes(' + '), m.path);
-    // The year is the store's, the same one the page's table and refresh line show.
-    assert.ok(m.description.includes(String(m.table.rows[0].cells[2])), m.path + ' year');
-    // The city comparison has no country picker, and the spec still says why.
+    // The page has no inputs, so the snippet must not say it compares two cities.
     assert.equal(m.tool.interactive, false, m.path);
+    assert.doesNotMatch(m.description, /compares the countries|Verglichen werden|World Bank| \+ /, m.path);
+    assertEurostatYear(m);
   }
 });
 
 test('German travel budget snippet is a holiday estimate, not business-travel expenses', () => {
   const m = model('/de/rechner/reisekosten-rechner/');
   assert.equal(m.title, 'Urlaubsbudget-Rechner: Was Ihr Reisegeld im Zielland kauft (Schätzung)');
-  assert.equal(m.description, 'Für den Urlaub, keine Dienstreise-Abrechnung: was ein Betrag in einem anderen Land kauft, geschätzt aus den Preisniveaus 2024 von Eurostat und World Bank.');
+  assert.equal(m.description, 'Für den Urlaub, keine Dienstreise-Abrechnung: was ein Betrag in einem anderen Land kauft, geschätzt aus den Eurostat-Preisniveaus 2024.');
+  assert.doesNotMatch(m.description, /World Bank/);
+  assertEurostatYear(m);
   assert.doesNotMatch(m.title + ' ' + m.description, /Pauschale|Verpflegung|Kilometer|steuerfrei|Spesen/i);
   // What the snippet describes is what the page renders: a two-country ratio
   // of price levels for an amount (components/atlas/AtlasTool.jsx, Ratio).

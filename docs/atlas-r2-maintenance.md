@@ -105,7 +105,7 @@ descriptions), #94 (five Spanish salary titles), #95 (salary descriptions), #96 
 fix that stopped claiming a statutory minimum wage for countries without one in the data) and the five
 German salary titles that now state the year and the model's net and gross pay (the same figures the
 description and first paragraph already show), and the truthfulness snippets of three tool pages
-(`/en/tools/compare-cities/` and `/de/rechner/staedte-vergleich/` compare national price levels, not
+(`/en/tools/compare-cities/` and `/de/rechner/staedte-vergleich/` show national price levels, not
 city prices; `/de/rechner/reisekosten-rechner/` is a holiday budget estimate, not a business-travel
 expense calculator). A snippet correction is not a
 change of the page's content. A change to the body (paragraphs, facts, tables, FAQ) or to the underlying

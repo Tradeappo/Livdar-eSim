@@ -9225,7 +9225,7 @@
   {
    "h1": "Compare cities",
    "title": "Compare cities: national price levels, not city prices",
-   "description": "Livdar holds no city price data, so this compares the countries the two cities are in: Eurostat and World Bank price levels for 2024, as national figures.",
+   "description": "Livdar holds no city price data. This page shows national price levels (Eurostat, 2024) and a worked country comparison instead of city prices.",
    "facts": [
     {
      "label": "What it asks for",
@@ -41884,7 +41884,7 @@
   {
    "h1": "Reisekosten rechner",
    "title": "Urlaubsbudget-Rechner: Was Ihr Reisegeld im Zielland kauft (Schätzung)",
-   "description": "Für den Urlaub, keine Dienstreise-Abrechnung: was ein Betrag in einem anderen Land kauft, geschätzt aus den Preisniveaus 2024 von Eurostat und World Bank.",
+   "description": "Für den Urlaub, keine Dienstreise-Abrechnung: was ein Betrag in einem anderen Land kauft, geschätzt aus den Eurostat-Preisniveaus 2024.",
    "facts": [
     {
      "label": "Was abgefragt wird",
@@ -86304,8 +86304,8 @@
   },
   {
    "h1": "Städte vergleich",
-   "title": "Städte vergleich: nationale Preisniveaus, keine Stadtpreise",
-   "description": "Livdar hat keine Preisdaten für Städte. Verglichen werden die Länder der beiden Städte: Preisniveaus 2024 von Eurostat und World Bank, als nationale Werte.",
+   "title": "Städtevergleich: nationale Preisniveaus, keine Stadtpreise",
+   "description": "Livdar hat keine Preisdaten für Städte. Diese Seite zeigt stattdessen nationale Preisniveaus (Eurostat, 2024) und einen Ländervergleich als Rechenbeispiel.",
    "facts": [
     {
      "label": "Was abgefragt wird",
