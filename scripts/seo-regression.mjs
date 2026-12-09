@@ -87,6 +87,14 @@ export const ALLOWED_DRIFT = [
     reason:
       'Atlas salary titles no longer name the minimum wage for countries whose salary data has none (Austria, Denmark, Finland, Italy, Sweden), e.g. "Average salary in Italy: gross and net pay" instead of "...: gross, net and the minimum wage". Titles of countries with a minimum wage are byte-identical; the Spanish titles (#93) already omit it. Description, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
+  {
+    fields: ['title'],
+    paths: [
+      '/de/gehaelter/deutschland/', '/de/gehaelter/polen/', '/de/gehaelter/spanien/', '/de/gehaelter/tschechien/', '/de/gehaelter/daenemark/',
+    ],
+    reason:
+      'German Atlas salary titles state the year and the net and gross monthly pay from the page model, e.g. "Durchschnittsgehalt Tschechien 2025: 1.742 € netto, 2.231 € brutto" instead of "Durchschnittsgehalt Tschechien: brutto, netto und Mindestlohn". The figures are the same formatted values the description and the first paragraph already show. Other languages are byte-identical. Description, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+  },
 ];
 
 const COMPARED = [

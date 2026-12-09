@@ -74,9 +74,12 @@ const CHANGED = {
 
 // sha256 over every stored page in order, with only the title of the pages
 // above blanked. Identical before and after this change.
+// Re-pinned for cohort 002 when the German salary titles started to carry the
+// year and the net and gross pay: only `title` of the five /de/gehaelter/ pages
+// changed (tests/atlas-de-salary-title-figures.test.mjs pins the rest).
 const FROZEN = {
   '001': '09afd6c5f6aff6f268dc67332eeb36511e352f97a497d68ba8a27e1d67eacdf6',
-  '002': '5e345abb18e5ceda203853483a21db9ce65028cddb54fc42b81675bf536e05aa',
+  '002': 'ec191f2b27cd0d4559137bd1b9c73f59310414a8a1d8c1c1934b331806a7f87a',
 };
 
 for (const c of ['001', '002']) {
@@ -99,8 +102,11 @@ for (const c of ['001', '002']) {
       assert.equal(s.h1, m.h1, page.path + ' h1');
       const lang = page.path.split('/')[1];
       if (!forCountry(page.entity).hasMinimumWage) assert.doesNotMatch(s.title, MARKER[lang], page.path);
-      else if (lang !== 'es') assert.match(s.title, MARKER[lang], page.path);
-      if (changed.has(page.path)) assert.ok(s.title.length <= 60, page.path + ' title is ' + s.title.length + ' characters');
+      // German titles state the net and gross figures instead of naming the
+      // minimum wage (tests/atlas-de-salary-title-figures.test.mjs, which also
+      // bounds their length).
+      else if (lang !== 'es' && lang !== 'de') assert.match(s.title, MARKER[lang], page.path);
+      if (changed.has(page.path) && lang !== 'de') assert.ok(s.title.length <= 60, page.path + ' title is ' + s.title.length + ' characters');
     }
   });
 
