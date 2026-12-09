@@ -77,6 +77,16 @@ export const ALLOWED_DRIFT = [
     reason:
       'Atlas salary descriptions no longer say the page shows a statutory minimum wage for countries whose salary data has none (Austria, Denmark, Finland, Italy, Sweden); the clause is dropped, the rest of the sentence is unchanged. Title, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
+  {
+    fields: ['title'],
+    paths: [
+      '/en/salaries/austria/', '/en/salaries/denmark/', '/en/salaries/finland/', '/en/salaries/italy/', '/en/salaries/sweden/',
+      '/de/gehaelter/daenemark/', '/fr/salaires/danemark/', '/fr/salaires/italie/', '/it/stipendi/austria/',
+      '/it/stipendi/danimarca/', '/it/stipendi/italia/', '/pl/wynagrodzenia/dania/', '/pl/wynagrodzenia/szwecja/',
+    ],
+    reason:
+      'Atlas salary titles no longer name the minimum wage for countries whose salary data has none (Austria, Denmark, Finland, Italy, Sweden), e.g. "Average salary in Italy: gross and net pay" instead of "...: gross, net and the minimum wage". Titles of countries with a minimum wage are byte-identical; the Spanish titles (#93) already omit it. Description, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+  },
 ];
 
 const COMPARED = [

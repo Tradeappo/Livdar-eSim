@@ -32,9 +32,13 @@ const EXPECTED = { '001': 20, '002': 10 };
 // a statutory minimum wage for countries without one in the data: only
 // `description` of the 14 pages listed in
 // tests/atlas-salary-minimum-wage.test.mjs changed (that test pins the rest).
+// Re-pinned for cohorts 001 and 002 when salary titles stopped naming the
+// minimum wage for countries without one in the data: only `title` of the 13
+// pages listed in tests/atlas-salary-title-minimum-wage.test.mjs changed (that
+// test pins the rest).
 const FROZEN = {
-  '001': 'ccb3d352fbb2c76d31802428ff40549d18b863d3145adbdebe203461dbf21d01',
-  '002': '689185032b60231c11fb933b9f41f8ef36787a41d81a7dd07257fee3f1c0b99f',
+  '001': '20979d450daca4cbbfe7dc807da4a18cf60abc5204e79c83ca74333535e2b8e7',
+  '002': 'b1536b18a8b3dcc6dbd9151f04c714187285fa13dcbadd6af1829cec48dc1ed3',
 };
 
 for (const c of COHORTS) {
