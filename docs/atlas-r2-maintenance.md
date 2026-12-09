@@ -107,7 +107,9 @@ German salary titles that now state the year and the model's net and gross pay (
 description and first paragraph already show), and the truthfulness snippets of three tool pages
 (`/en/tools/compare-cities/` and `/de/rechner/staedte-vergleich/` show national price levels, not
 city prices; `/de/rechner/reisekosten-rechner/` is a holiday budget estimate, not a business-travel
-expense calculator). A snippet correction is not a
+expense calculator), and the answer-led cost of living titles for three Polish pages (`/pl/koszty-zycia/czechy/`,
+`malta/`, `grecja/`: the gap to Poland, computed from the same Eurostat index and year) and for
+`/pt/custo-de-vida/portugal/` (title and description: the gap to the EU average). A snippet correction is not a
 change of the page's content. A change to the body (paragraphs, facts, tables, FAQ) or to the underlying
 data is a material edit: it updates `lastmod` and goes through the regular export and sitemap release.
 

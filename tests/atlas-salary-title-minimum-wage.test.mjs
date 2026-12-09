@@ -81,8 +81,12 @@ const CHANGED = {
 // truthfulness: only `title` and `description` of /en/tools/compare-cities/,
 // /de/rechner/staedte-vergleich/ and /de/rechner/reisekosten-rechner/ changed
 // (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
+// Re-pinned for cohort 001 when four cost of living snippets became
+// answer-led: only `title` of /pl/koszty-zycia/{czechy,malta,grecja}/ and
+// `title` and `description` of /pt/custo-de-vida/portugal/ changed
+// (tests/atlas-col-answer-titles.test.mjs pins the rest).
 const FROZEN = {
-  '001': 'a83c015ba61bc5e11ad3b7444117b57a7dfe8a22061c9c64dab5b276fe1552fd',
+  '001': '947b5ef9607b69f89d707f878ae1f38e4e6c07f4317bf8e872fc04ba199948dd',
   '002': 'ec191f2b27cd0d4559137bd1b9c73f59310414a8a1d8c1c1934b331806a7f87a',
 };
 
