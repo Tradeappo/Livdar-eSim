@@ -1,0 +1,116 @@
+// A salary page title may name the statutory minimum wage only when the salary
+// store actually holds one for that country. Austria, Denmark, Finland, Italy
+// and Sweden have no minimum wage series in
+// data/atlas/sources/salary/normalized.json. Their descriptions stopped
+// promising one in tests/atlas-salary-minimum-wage.test.mjs (#95); their
+// titles still did ("…: gross, net and the minimum wage").
+//
+// The pages are served from the stored models in
+// data/atlas/cohorts/cohort-00N-pages.json, so the stored titles of the
+// published pages are checked against the generator as well, and the rest of
+// both cohort files is pinned so the materialisation carries nothing else.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { build } from '../lib/atlas/atlas-model.js';
+import { PACKS } from '../lib/atlas/content/lang/index.js';
+import { forCountry } from '../lib/atlas/salary.js';
+
+const ROOT = new URL('../', import.meta.url);
+const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
+
+// The words each language uses for the minimum wage in the title.
+// Spanish titles have not named it since #93, with or without a minimum.
+const MARKER = {
+  en: /minimum wage/,
+  de: /Mindestlohn/,
+  es: /mínimo/,
+  fr: /salaire minimum/,
+  it: /salario minimo/,
+  ja: /最低賃金/,
+  nl: /minimumloon/,
+  pl: /płaca minimalna/,
+  pt: /salário mínimo/,
+};
+
+// Titles of countries with a minimum wage must not change.
+const WITH_MINIMUM = {
+  en: 'X: gross, net and the minimum wage',
+  de: 'X: brutto, netto und Mindestlohn',
+  fr: 'X : brut, net et salaire minimum',
+  it: 'X: lordo, netto e salario minimo',
+  pl: 'X: brutto, netto i płaca minimalna',
+  nl: 'X: bruto, netto en het minimumloon',
+  pt: 'X: bruto, líquido e salário mínimo',
+  ja: 'X：総支給、手取り、最低賃金',
+};
+
+test('every language has a title variant without the minimum wage, and the variant with it is unchanged', () => {
+  assert.deepEqual(Object.keys(MARKER).sort(), Object.keys(PACKS).sort());
+  for (const [l, p] of Object.entries(PACKS)) {
+    const args = { c: 'X', year: 2025 };
+    const withMin = p.salaryPage.title('X', { ...args, minimum: true });
+    const without = p.salaryPage.title('X', { ...args, minimum: false });
+    if (l === 'es') assert.doesNotMatch(withMin, MARKER[l], 'es never names it');
+    else {
+      assert.equal(withMin, WITH_MINIMUM[l], l + ' with a minimum wage is byte-identical');
+      assert.match(withMin, MARKER[l], l + ' with a minimum wage');
+    }
+    assert.doesNotMatch(without, MARKER[l], l + ' without a minimum wage');
+    // Not stating it is the safe default when the caller does not say.
+    assert.doesNotMatch(p.salaryPage.title('X', args), MARKER[l], l + ' default');
+    assert.doesNotMatch(p.salaryPage.title('X'), MARKER[l], l + ' no options');
+  }
+});
+
+// The published pages whose stored title changes here. /es/salarios/italia/
+// is not among them: its title has not named the minimum wage since #93.
+const CHANGED = {
+  '001': ['/en/salaries/austria/', '/en/salaries/denmark/', '/en/salaries/finland/', '/en/salaries/italy/', '/en/salaries/sweden/'],
+  '002': ['/de/gehaelter/daenemark/', '/fr/salaires/danemark/', '/fr/salaires/italie/', '/it/stipendi/austria/',
+    '/it/stipendi/danimarca/', '/it/stipendi/italia/', '/pl/wynagrodzenia/dania/', '/pl/wynagrodzenia/szwecja/'],
+};
+
+// sha256 over every stored page in order, with only the title of the pages
+// above blanked. Identical before and after this change.
+const FROZEN = {
+  '001': '09afd6c5f6aff6f268dc67332eeb36511e352f97a497d68ba8a27e1d67eacdf6',
+  '002': '5e345abb18e5ceda203853483a21db9ce65028cddb54fc42b81675bf536e05aa',
+};
+
+for (const c of ['001', '002']) {
+  const cohort = read('data/atlas/cohorts/cohort-' + c + '.json');
+  const stored = read('data/atlas/cohorts/cohort-' + c + '-pages.json').pages;
+  const byPath = new Map(stored.map((p) => [p.path, p]));
+  const changed = new Set(CHANGED[c]);
+
+  test('cohort ' + c + ': stored salary titles match the generator and name a minimum wage only where the data has one', () => {
+    const salary = cohort.pages.filter((p) => p.family === 'work.country-salaries');
+    const without = salary.filter((p) => !forCountry(p.entity).hasMinimumWage && !p.path.startsWith('/es/')).map((p) => p.path).sort();
+    assert.deepEqual(without, [...changed].sort());
+    for (const page of salary) {
+      const m = build({ ...page, cohort: page.cohort || c }, { now: new Date() });
+      assert.ok(!m.refused, page.path + ' refused: ' + m.refused);
+      const s = byPath.get(page.path);
+      assert.ok(s, page.path + ' missing from the stored models');
+      assert.equal(s.title, m.title, page.path + ' title');
+      assert.equal(s.description, m.description, page.path + ' description');
+      assert.equal(s.h1, m.h1, page.path + ' h1');
+      const lang = page.path.split('/')[1];
+      if (!forCountry(page.entity).hasMinimumWage) assert.doesNotMatch(s.title, MARKER[lang], page.path);
+      else if (lang !== 'es') assert.match(s.title, MARKER[lang], page.path);
+      if (changed.has(page.path)) assert.ok(s.title.length <= 60, page.path + ' title is ' + s.title.length + ' characters');
+    }
+  });
+
+  test('cohort ' + c + ': nothing but those titles changed in the stored models', () => {
+    const h = createHash('sha256');
+    for (const p of stored) {
+      h.update(JSON.stringify(changed.has(p.path) ? { ...p, title: null } : p));
+      h.update('\n');
+    }
+    assert.equal(stored.length, 250);
+    assert.equal(h.digest('hex'), FROZEN[c]);
+  });
+}

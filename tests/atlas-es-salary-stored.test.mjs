@@ -22,7 +22,11 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // for countries without one in the data: only `description` of nine cohort 002
 // salary pages changed, /es/salarios/italia/ among them
 // (tests/atlas-salary-minimum-wage.test.mjs pins the rest).
-const FROZEN = 'ec7e325ef5510c459b16240fefc9b6c862679d5a275477aad48bf49a78836db5';
+// Re-pinned when salary titles stopped naming the minimum wage for countries
+// without one in the data: only `title` of eight cohort 002 salary pages
+// changed; /es/salarios/italia/ is not among them
+// (tests/atlas-salary-title-minimum-wage.test.mjs pins the rest).
+const FROZEN = '3b36ea72875fcfe3c13bd460ee882d47e8f460560150e0a457952983547ddb2d';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

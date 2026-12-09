@@ -82,9 +82,13 @@ const CHANGED = {
 
 // sha256 over every stored page in order, with only the description of the
 // pages above blanked. Identical before and after this change.
+// Re-pinned when salary titles stopped naming the minimum wage for countries
+// without one in the data: only `title` of the 13 pages listed in
+// tests/atlas-salary-title-minimum-wage.test.mjs changed (that test pins the
+// rest).
 const FROZEN = {
-  '001': '24eadd5a46a338374e09926e336c3e66c05145e2c5d45c5f03783311c5578022',
-  '002': 'ca543d8f7a418630c7f6d8835b4bdd6ee4e3f128785c10872e03dba01055b412',
+  '001': 'ee977f4f5198dc6813a58bd2c4a6c62dbf95530fe4e19de6443f85d2a75f5483',
+  '002': '13edfe83d0cd55dd312c46e1928f5b5a83028b9baed655be6991c8adfb0bc594',
 };
 
 for (const c of ['001', '002']) {
