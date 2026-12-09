@@ -101,8 +101,10 @@ release path, not through maintenance.
 The same rule covers metadata-only maintenance: a release that changes only `title` and/or
 `description` (and the OG, Twitter and WebPage JSON-LD fields derived from them) keeps the record's
 `lastmod` and the sitemap `<lastmod>` unchanged. Precedents: #71 (30 English cost of living titles and
-descriptions), #94 (five Spanish salary titles), #95 (salary descriptions) and the matching salary title
-fix that stopped claiming a statutory minimum wage for countries without one in the data. A snippet correction is not a
+descriptions), #94 (five Spanish salary titles), #95 (salary descriptions), #96 (the matching salary title
+fix that stopped claiming a statutory minimum wage for countries without one in the data) and the five
+German salary titles that now state the year and the model's net and gross pay (the same figures the
+description and first paragraph already show). A snippet correction is not a
 change of the page's content. A change to the body (paragraphs, facts, tables, FAQ) or to the underlying
 data is a material edit: it updates `lastmod` and goes through the regular export and sitemap release.
 

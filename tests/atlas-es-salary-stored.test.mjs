@@ -26,7 +26,10 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // without one in the data: only `title` of eight cohort 002 salary pages
 // changed; /es/salarios/italia/ is not among them
 // (tests/atlas-salary-title-minimum-wage.test.mjs pins the rest).
-const FROZEN = '3b36ea72875fcfe3c13bd460ee882d47e8f460560150e0a457952983547ddb2d';
+// Re-pinned for cohort 002 when the German salary titles started to carry the
+// year and the net and gross pay: only `title` of the five /de/gehaelter/ pages
+// changed (tests/atlas-de-salary-title-figures.test.mjs pins the rest).
+const FROZEN = '4b38409b111fde550170e0edecef93f732b9ef01f7e3a13dcc4074e1ca55e47c';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

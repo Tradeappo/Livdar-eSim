@@ -44,10 +44,12 @@ test('a Spanish heading that already says "en" is not doubled', () => {
   assert.ok(m.title.startsWith('Salario medio en Polonia en euros ('), m.title);
 });
 
+// German titles carry the year and the net and gross pay since
+// tests/atlas-de-salary-title-figures.test.mjs; the figures are pinned there.
 test('salary titles in other languages are unchanged', () => {
   const expected = {
     '/en/salaries/poland/': 'Average salary in Poland: gross, net and the minimum wage',
-    '/de/gehaelter/polen/': 'Durchschnittsgehalt Polen: brutto, netto und Mindestlohn',
+    '/de/gehaelter/polen/': 'Durchschnittsgehalt Polen ' + forCountry('PL').asOf + ': 1.591 € netto, 2.219 € brutto',
     '/fr/salaires/pologne/': 'Salaire moyen Pologne : brut, net et salaire minimum',
     '/it/stipendi/polonia/': 'Stipendio medio Polonia: lordo, netto e salario minimo',
     '/pl/wynagrodzenia/polska/': 'Średnie zarobki w Polsce: brutto, netto i płaca minimalna',
