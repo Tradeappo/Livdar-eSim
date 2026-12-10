@@ -174,14 +174,19 @@ existing list first; do not create a duplicate.
 **Also on that property, Admin, Events, Mark as key event:**
 
 ```
-tool_complete   notify_signup   select_plan   begin_checkout   checkout_intent
+tool_complete
 ```
+
+The retired eSIM interactions `notify_signup`, `select_plan`,
+`esim_archive_interest`, `begin_checkout` and `checkout_intent` are not key
+events; unmark any that are currently marked.
 
 **Leave as ordinary events** - this matters more than it looks:
 
 ```
 page_view   cta_click   internal_cta_click   outbound_click   tool_view   tool_start
 language_change   search   view_destination   view_plan   check_availability
+select_plan   notify_signup   esim_archive_interest
 ```
 
 A call to action click is what the experiment measures, not what it is trying to
