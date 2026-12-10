@@ -12,6 +12,8 @@ import {
   V41_MARKETPLACE_MARKUP,
   V41_RUNTIME_I18N_PATCH,
   V41_RUNTIME_LITERAL_FIXES,
+  V41_NOTIFY_CONFIRM,
+  V41_SOURCE,
   enhanceV41Markup,
   enhanceV41RuntimeSource,
 } from '../lib/v41-source.js';
@@ -129,4 +131,30 @@ test('plan modal copy is replaced in the server markup and in every switcher lan
   }
   // QA reproduced French on #103: none of its purchase wording survives in the modal.
   assert.ok(!/achat|acheter|prévenu/i.test([I18N.fr.notAvailable, I18N.fr.notifyText, I18N.fr.notifyMe].join(' ')));
+});
+
+test('plan modal collects no email and promises no contact (served runtime and markup)', () => {
+  // The artifact did collect one; the served page must not.
+  assert.ok(V41_SOURCE.includes('<input id="email"'), 'artifact changed: re-check the email removal');
+  for (const l of [...LOCALES, 'fr']) {
+    const html = enhanceV41Markup(V41_MARKETPLACE_MARKUP + V41_FOOTER, l);
+    assert.ok(!/<input[^>]*id="email"/.test(html), l + ' markup still renders the email input');
+    assert.ok(!/you@example\.com/.test(html), l + ' markup still asks for an email');
+    assert.match(html, /<div class="mail"><button data-i18n="notifyMe" onclick="notifyMe\(\)">/, l + ' modal button missing');
+  }
+  const runtime = V41_INLINE_SCRIPTS.map(enhanceV41RuntimeSource).join('\n');
+  const fn = (runtime.match(/function notifyMe\(\)\{[^\n]*\}/) || [])[0];
+  assert.ok(fn, 'served runtime has no notifyMe');
+  assert.ok(!/email\.value|getElementById\("email"\)/.test(fn), 'notifyMe still reads an email: ' + fn);
+  assert.ok(!runtime.includes('Enter an email address first'), 'served runtime still demands an email');
+  assert.ok(!/has_email:!!/.test(runtime), 'has_email is still derived from user input');
+  assert.match(fn, /has_email:false/);
+  for (const l of LOCALES) {
+    const msg = V41_NOTIFY_CONFIRM[l];
+    assert.ok(fn.includes(JSON.stringify(msg).slice(1, -1)), l + ' confirmation missing from runtime');
+    assert.match(msg, /email|E-Mail/, l + ' confirmation does not say no email is collected');
+    assert.ok(!LAUNCH[l].test(msg), l + ' confirmation implies a launch: ' + msg);
+  }
+  assert.ok(fn.includes('||' + JSON.stringify(V41_NOTIFY_CONFIRM.en)), 'other languages must fall back to English');
+  assert.ok(!/pick the best option/.test(runtime), 'How it works still says pick the best option');
 });
