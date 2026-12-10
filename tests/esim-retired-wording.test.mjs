@@ -63,6 +63,12 @@ test('privacy policy in every locale describes no notify-me or waitlist offer', 
     /If and when we start collecting an email/i,
     /Sobald dafür eine E.?Mail.?Adresse erhoben wird/i,
     /Dacă și când vom colecta o adresă de email/i,
+    // Analytics events are not consent-gated: GTM loads for everyone with Consent Mode
+    // defaults denied, so the click is sent cookieless without consent.
+    /only if you allowed statistics cookies/i,
+    /nur, wenn Sie Statistik-Cookies erlaubt haben/i,
+    /doar dacă ai acceptat cookie-urile de statistică/i,
+    /Analyse Ereignis/,
   ];
   const NO_CONTACT = {
     en: /collects no email address or other contact details/,
@@ -80,6 +86,7 @@ test('privacy policy in every locale describes no notify-me or waitlist offer', 
     }
     if (NO_CONTACT[l]) assert.match(text, NO_CONTACT[l], l + ' privacy policy must say no contact details are collected');
   }
+  assert.ok(!/consent-gated/i.test(PROCESSING.waitlist.state), 'PROCESSING.waitlist.state claims a consent gate');
   assert.ok(!/notify a visitor when plans/i.test(PROCESSING.waitlist.purpose),
     'PROCESSING.waitlist.purpose still describes a notification purpose');
 });
