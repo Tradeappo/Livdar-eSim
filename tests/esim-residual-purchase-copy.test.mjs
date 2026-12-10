@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { home } from '../lib/content/home.js';
 import { ui, shopStrings } from '../lib/content/ui.js';
 import { faqSchema } from '../lib/seo.js';
-import { EVENTS, KEY_EVENTS, ORDINARY_EVENTS } from '../lib/analytics.js';
+import { EVENTS, KEY_EVENTS, ORDINARY_EVENTS, RETIRED_ESIM_EVENTS } from '../lib/analytics.js';
 import { V41_RETIRED_COPY } from '../lib/content/v41-copy.js';
 import {
   V41_FOOTER,
@@ -14,6 +14,8 @@ import {
   V41_RUNTIME_LITERAL_FIXES,
   V41_NOTIFY_CONFIRM,
   V41_SOURCE,
+  V41_STYLES,
+  V41_ORPHAN_STYLE_RULES,
   enhanceV41Markup,
   enhanceV41RuntimeSource,
 } from '../lib/v41-source.js';
@@ -157,4 +159,31 @@ test('plan modal collects no email and promises no contact (served runtime and m
   }
   assert.ok(fn.includes('||' + JSON.stringify(V41_NOTIFY_CONFIRM.en)), 'other languages must fall back to English');
   assert.ok(!/pick the best option/.test(runtime), 'How it works still says pick the best option');
+});
+
+test('retired eSIM interactions are ordinary events, never key events', () => {
+  for (const e of [EVENTS.selectPlan, EVENTS.notifySignup, EVENTS.esimArchiveInterest]) {
+    assert.ok(RETIRED_ESIM_EVENTS.includes(e), e + ' is not listed as retired');
+    assert.ok(ORDINARY_EVENTS.includes(e), e + ' must stay an ordinary event');
+  }
+  for (const e of RETIRED_ESIM_EVENTS) {
+    assert.ok(!KEY_EVENTS.includes(e), e + ' is a retired eSIM interaction and must not be a key event');
+  }
+  for (const e of KEY_EVENTS) assert.ok(!ORDINARY_EVENTS.includes(e), e + ' is both key and ordinary');
+  // The historical names are kept so older GA4 rows stay comparable.
+  assert.equal(EVENTS.selectPlan, 'select_plan');
+  assert.equal(EVENTS.notifySignup, 'notify_signup');
+  assert.deepEqual(KEY_EVENTS, [EVENTS.toolComplete]);
+});
+
+test('served stylesheet drops the orphan plan-modal email input rule', () => {
+  const raw = [...V41_SOURCE.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  for (const rule of V41_ORPHAN_STYLE_RULES) {
+    assert.equal(raw.split(rule).length - 1, 1, 'orphan rule no longer matches the artifact exactly once: ' + rule);
+    assert.ok(!V41_STYLES.includes(rule), 'served stylesheet still ships ' + rule);
+  }
+  assert.ok(!/\.mail input\{/.test(V41_STYLES), 'served stylesheet still styles the removed email input');
+  // The modal button and its container keep their styling.
+  assert.ok(V41_STYLES.includes('.mail{display:grid;'), '.mail container rule lost');
+  assert.ok(V41_STYLES.includes('.mail button{'), '.mail button rule lost');
 });

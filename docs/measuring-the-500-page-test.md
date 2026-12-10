@@ -85,19 +85,18 @@ because they are in the container's trigger.
 
 | Measure | Event | Key event |
 | --- | --- | --- |
-| Signup intent | `notify_signup` | yes |
-| Plan selected | `select_plan` | yes |
-| Checkout started | `begin_checkout` | yes |
-| Checkout intent, where activation is not available | `checkout_intent` | yes |
+| Retired eSIM notify click | `notify_signup` | no |
+| Retired eSIM plan click | `select_plan` | no |
+| Checkout started (no longer pushed, historical only) | `begin_checkout` | no |
+| Checkout intent (no longer pushed, historical only) | `checkout_intent` | no |
 | A finished calculation | `tool_complete` | yes |
 | Availability checked | `check_availability` | no |
 | Outbound partner intent | `outbound_click` | no |
 
 `lib/analytics.js` holds `KEY_EVENTS` and `ORDINARY_EVENTS` as two explicit
-lists, and a test fails if a click event appears in the first one. The gap
-between `begin_checkout` and `checkout_intent` is the clearest number this site
-can produce while no supplier is connected: it is the point at which a real shop
-would have taken money.
+lists, and a test fails if a click event or a retired eSIM interaction appears
+in the first one. The eSIM product is retired and nothing is sold, so its clicks
+are recorded as ordinary events only and are not counted as conversions.
 
 ## What a verdict needs
 

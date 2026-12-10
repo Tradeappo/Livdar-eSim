@@ -69,12 +69,19 @@ container's existing mapping keeps working and nothing has to change at once.
 
 ## 3. Key events
 
-Mark as key events in GA4: `tool_complete`, `notify_signup`, `select_plan`,
-`begin_checkout`, `checkout_intent`.
+Mark as a key event in GA4: `tool_complete`.
 
 Leave as ordinary events: `cta_click`, `internal_cta_click`, `outbound_click`,
 `tool_view`, `tool_start`, `language_change`, `search`, `view_destination`,
-`view_plan`, `check_availability`.
+`view_plan`, `check_availability`, and the retired eSIM interactions
+`select_plan`, `notify_signup`, `esim_archive_interest`.
+
+The eSIM product is retired and sells nothing, so its clicks are not
+conversions. If `notify_signup`, `select_plan`, `begin_checkout` or
+`checkout_intent` are currently marked as key events in the GA4 property, unmark
+them (Admin, Events). `begin_checkout` and `checkout_intent` are no longer pushed
+at all. This repository cannot change the GA4 property or publish the GTM
+container; the export here only forwards events and marks no conversions.
 
 A call to action click is what the experiment measures, not what it is trying to
 achieve. Marking five hundred pages' worth of them as conversions would make the

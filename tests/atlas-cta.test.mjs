@@ -241,7 +241,9 @@ test('the events and the dimensions are the ones the report needs', () => {
   }
   // Finishing a calculation is the closest thing a data page has to intent.
   assert.ok(KEY_EVENTS.includes(EVENTS.toolComplete));
-  assert.ok(KEY_EVENTS.includes(EVENTS.notifySignup));
+  // The retired eSIM product sells nothing, so its clicks are not conversions.
+  assert.ok(!KEY_EVENTS.includes(EVENTS.notifySignup));
+  assert.ok(!KEY_EVENTS.includes(EVENTS.selectPlan));
 
   const p = pages.find((x) => x.family === 'cost-of-living.country');
   const dims = atlasParams(p);
