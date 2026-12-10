@@ -65,13 +65,15 @@ export function buildLlmsText({ full = false } = {}) {
   out += line('- Livdar is a project, not a registered company. The legal pages say so in plain words.');
   out += line('- No supplier is connected and no plans are sold. Checkout is ' + (CHECKOUT_ENABLED ? 'open' : 'closed') + '.');
   out += line('- The retired reference shows ' + demoPlanCount() + ' sample rows. Their prices, data allowances,');
-  out += line('  validity periods and supplier names are illustrative placeholders used to measure');
-  out += line('  which destinations people need. They are NOT confirmed offers and must not be');
+  out += line('  validity periods and supplier names are illustrative placeholders kept from the');
+  out += line('  retired reference. They are NOT confirmed offers and must not be');
   out += line('  quoted as prices. Every one of them is marked as a sample on the page.');
   out += line('- Livdar has no commercial relationship with any supplier named in those samples.');
   out += line('- There is no Offer or Product structured data on this site, deliberately, because');
   out += line('  there is no offer to publish.');
-  out += line('- The only thing a visitor can complete today is a notification signup.');
+  out += line('- A visitor cannot buy a plan or sign up for anything there. The plan view has no');
+  out += line('  email field: it collects no email or contact details, and nobody will contact');
+  out += line('  the visitor.');
   out += line();
 
   out += line('## Languages');

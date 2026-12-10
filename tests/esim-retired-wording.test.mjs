@@ -31,3 +31,15 @@ test('unavailable-plan title says plans are not sold, without implying a launch'
   }
   assert.equal(ui('en').notConnectedTitle, 'Plans are not sold');
 });
+
+// After PRs #104/#105 the retired plan view collects no email and its clicks are no
+// longer key events, so llms.txt must not claim a signup or active demand measurement.
+test('llms.txt does not claim a signup or active demand measurement for the retired eSIM', () => {
+  for (const text of [buildLlmsText(), buildLlmsText({ full: true })]) {
+    assert.ok(!/notification signup/i.test(text), 'llms.txt still offers a notification signup');
+    assert.ok(!/placeholders used to measure/i.test(text), 'llms.txt still says the samples measure demand');
+    assert.ok(!/only thing a visitor can complete/i.test(text), 'llms.txt still describes a completable action');
+    assert.match(text, /cannot buy a plan or sign up for anything/);
+    assert.match(text, /collects no email or contact details/);
+  }
+});
