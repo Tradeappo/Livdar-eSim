@@ -122,6 +122,12 @@ export const ALLOWED_DRIFT = [
     reason:
       'Accuracy of the retired eSIM hub snippets (product retired in PR #58). The old descriptions claimed mobile data for "over 120 destinations" and coverage notes "before you buy", while the sitemaps list far fewer destination pages and every destination page says plans are not on sale. The descriptions now call the hub the legacy eSIM reference, state no destination count and say LIVDAR does not sell eSIM plans. Title, H1, canonical, hreflang, robots, sitemap membership and priority are unchanged; no page is removed, redirected or noindexed.',
   },
+  {
+    fields: ['h1'],
+    paths: ['/en/', '/de/', '/ro/'],
+    reason:
+      'Accuracy of the home page H1 after the eSIM product was retired (PR #58). The visually hidden H1 said "Land connected, not looking for a counter" (and the de/ro equivalents), an eSIM purchase promise under the Urban Life OS title; LIVDAR sells no eSIM plans. The H1 now names LIVDAR as the Urban Life OS with Walking Tour, Pulse, Atlas, travel and relocation. Title, description, canonical, hreflang, robots, structured data shape and sitemap membership are unchanged; the WebPage schema name follows the H1 as before. No URL is removed, redirected or noindexed.',
+  },
 ];
 
 const COMPARED = [
