@@ -90,3 +90,44 @@ test('privacy policy in every locale describes no notify-me or waitlist offer', 
   assert.ok(!/notify a visitor when plans/i.test(PROCESSING.waitlist.purpose),
     'PROCESSING.waitlist.purpose still describes a notification purpose');
 });
+
+// EL-F1 / EL-F2: GTM loads for every visitor with Consent Mode v2 defaults denied and
+// pushEvent() has no consent check, so Google tags may send cookieless pings before
+// consent. The privacy policy must not claim that nothing measurement related runs
+// before the visitor's choice, and must say so truthfully. The eSIM shop is retired, so
+// neither policy may describe a future supplier, checkout or basket as coming.
+test('privacy and cookie policies describe cookieless pings and no future eSIM shop', async () => {
+  const legalOf = async (l) => (await import('../lib/content/' + l + '/legal.js')).legal;
+  const FALSE_CLAIMS = {
+    en: [/Nothing measurement related runs ahead of your choice/, /travel connectivity site/,
+      /When an eSIM supplier is connected/, /When checkout is built/, /There is no basket yet/,
+      /when we start selling/i, /notify me service/, /only if you allow statistics cookies\. This includes/,
+      /Rejecting only stops measurement/, /No analytics\. Consent Mode/],
+    de: [/Vor Ihrer Entscheidung läuft nichts/, /Reisekonnektivität/, /Sobald ein eSIM Anbieter angebunden ist/,
+      /Wenn der Checkout gebaut wird/, /noch keinen Warenkorb/, /Verkaufsstart/,
+      /und nur wenn Sie Statistik erlauben/, /stoppt nur die Messung/, /Keine Analyse\. Die Consent Mode/],
+    ro: [/Nimic legat de măsurare nu rulează înaintea alegerii tale/, /conectivitate pentru călătorii/,
+      /Când un furnizor de eSIM va fi conectat/, /Când se construiește checkout-ul/, /Nu există încă un coș/,
+      /când începem să vindem/, /și doar dacă permiți cookie-urile/, /oprește doar măsurarea/, /Nimic de analiză\./],
+  };
+  const REQUIRED = {
+    en: [/Google tags may send cookieless measurement pings/, /These pings set no cookies and store no identifier/,
+      /No analytics or advertising cookies are set before you consent/, /Livdar sells nothing\. The eSIM offer is retired/,
+      /If a paid feature is ever added, this policy will be updated before it goes live/, /There is no shop and no basket/,
+      /Urban Life OS/, /notification service or a waitlist/],
+    de: [/cookielose Mess-Pings senden/, /keine Cookies und speichern keine Kennung/,
+      /Vor Ihrer Einwilligung werden keine Analyse- oder Werbe-Cookies gesetzt/, /Livdar verkauft nichts\. Das eSIM-Angebot ist eingestellt/,
+      /Sollte jemals eine kostenpflichtige Funktion hinzukommen, wird diese Erklärung aktualisiert, bevor sie live geht/,
+      /keinen Shop und keinen Warenkorb/, /Urban Life OS/],
+    ro: [/ping-uri de măsurare fără cookie-uri/, /nu setează cookie-uri și nu stochează niciun identificator/,
+      /Înainte de acordul tău nu se setează niciun cookie de analiză sau de publicitate/, /Livdar nu vinde nimic\. Oferta eSIM a fost retrasă/,
+      /Dacă se va adăuga vreodată o funcție plătită, politica va fi actualizată înainte de lansarea ei/,
+      /Nu există magazin și nici coș/, /Urban Life OS/],
+  };
+  for (const l of ['en', 'de', 'ro']) {
+    const legal = await legalOf(l);
+    const text = JSON.stringify({ privacy: legal.privacy, cookies: legal.cookies });
+    for (const re of FALSE_CLAIMS[l]) assert.ok(!re.test(text), l + ' legal text still contains: ' + re);
+    for (const re of REQUIRED[l]) assert.match(text, re, l + ' legal text is missing: ' + re);
+  }
+});
