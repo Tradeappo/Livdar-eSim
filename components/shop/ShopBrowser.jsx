@@ -103,12 +103,11 @@ export default function ShopBrowser({ locale, strings, hrefs = {} }) {
     pushEvent(EVENTS.selectPlan, context({ destination: plan.id, plan_id: plan.id + ':' + plan.supplierKey, plan_type: 'sample' }));
   };
 
+  // The eSIM product is retired: nothing is sold, so this click is not an
+  // ecommerce checkout. It records interest in the legacy reference only.
   const continueToCheckout = (plan) => {
-    pushEvent(EVENTS.beginCheckout, context({ destination: plan.id, plan_id: plan.id + ':' + plan.supplierKey, plan_type: 'sample' }));
+    pushEvent(EVENTS.esimArchiveInterest, context({ destination: plan.id, plan_id: plan.id + ':' + plan.supplierKey, plan_type: 'sample' }));
     setStage('unavailable');
-    // The gap between these two is the number this site exists to produce right
-    // now: how many people asked to pay at a point where nothing can be sold.
-    pushEvent(EVENTS.checkoutIntent, context({ destination: plan.id, plan_id: plan.id + ':' + plan.supplierKey, plan_type: 'sample' }));
   };
 
   const notify = (plan) => {
