@@ -52,17 +52,14 @@ export default function PlanShop({
     fire(EVENTS.selectPlan, { plan_id: planId || null, supplier_connected: connected });
   };
 
+  // The eSIM product is retired: nothing is sold, so this click is not an
+  // ecommerce checkout. It records interest in the legacy reference only.
   const onCheckout = () => {
-    fire(EVENTS.beginCheckout, { plan_id: selected || null, supplier_connected: connected });
+    fire(EVENTS.esimArchiveInterest, { plan_id: selected || null, supplier_connected: connected });
     setStage(STAGE.checkout);
-    // The visitor asked to buy and we cannot sell. That is the measurement that
-    // matters most right now, so it is its own event rather than a parameter.
-    if (!connected) {
-      fire(EVENTS.checkoutIntent, { plan_id: selected || null, reason: 'no_supplier_connected' });
-    }
   };
 
-  const onNotify = () => fire(EVENTS.notifySignup, { plan_id: selected || null, position: 'checkout_intent' });
+  const onNotify = () => fire(EVENTS.notifySignup, { plan_id: selected || null, position: 'esim_archive' });
 
   const onBack = () => {
     setStage(STAGE.browse);
