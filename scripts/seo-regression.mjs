@@ -116,6 +116,12 @@ export const ALLOWED_DRIFT = [
     reason:
       'Truthfulness of the travel budget tool snippets outside German (the German page was corrected in #98). The page compares what an amount buys in another country on the Eurostat national price level index; the old snippets said "built on measured data" and named "Eurostat + World Bank". Title and description now say indicative trip budget on national price levels (Eurostat, with the year of the index the page shows), not city prices. H1, body, facts, canonical, hreflang, sitemaps and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
+  {
+    fields: ['description'],
+    paths: ['/en/esim/', '/de/esim/', '/ro/esim/'],
+    reason:
+      'Accuracy of the retired eSIM hub snippets (product retired in PR #58). The old descriptions claimed mobile data for "over 120 destinations" and coverage notes "before you buy", while the sitemaps list far fewer destination pages and every destination page says plans are not on sale. The descriptions now call the hub the legacy eSIM reference, state no destination count and say LIVDAR does not sell eSIM plans. Title, H1, canonical, hreflang, robots, sitemap membership and priority are unchanged; no page is removed, redirected or noindexed.',
+  },
 ];
 
 const COMPARED = [
