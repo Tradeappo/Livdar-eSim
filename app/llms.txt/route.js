@@ -63,14 +63,14 @@ export function buildLlmsText({ full = false } = {}) {
   out += line('should not be used to describe what LIVDAR is today.');
   out += line();
   out += line('- Livdar is a project, not a registered company. The legal pages say so in plain words.');
-  out += line('- No supplier is connected yet. Checkout is ' + (CHECKOUT_ENABLED ? 'open' : 'closed') + '.');
-  out += line('- The shop shows ' + demoPlanCount() + ' sample rows. Their prices, data allowances,');
+  out += line('- No supplier is connected and no plans are sold. Checkout is ' + (CHECKOUT_ENABLED ? 'open' : 'closed') + '.');
+  out += line('- The retired reference shows ' + demoPlanCount() + ' sample rows. Their prices, data allowances,');
   out += line('  validity periods and supplier names are illustrative placeholders used to measure');
   out += line('  which destinations people need. They are NOT confirmed offers and must not be');
   out += line('  quoted as prices. Every one of them is marked as a sample on the page.');
   out += line('- Livdar has no commercial relationship with any supplier named in those samples.');
   out += line('- There is no Offer or Product structured data on this site, deliberately, because');
-  out += line('  there is no offer to publish yet.');
+  out += line('  there is no offer to publish.');
   out += line('- The only thing a visitor can complete today is a notification signup.');
   out += line();
 
@@ -87,7 +87,7 @@ export function buildLlmsText({ full = false } = {}) {
 
   out += line('## Legacy eSIM pages');
   out += line();
-  out += line('- ' + absolute(routes.esimHub('en')) + ': the shop and the full destination index.');
+  out += line('- ' + absolute(routes.esimHub('en')) + ': retired legacy eSIM reference index of destinations; no plans are sold.');
   out += line('- ' + absolute(routes.regionsHub('en')) + ': regional overviews for multi country trips.');
   out += line('- ' + absolute(routes.guidesHub('en')) + ': how an eSIM works, installing one, and when not to bother.');
   out += line('- ' + absolute(routes.compatibility('en')) + ': which devices support an eSIM and how to check.');
