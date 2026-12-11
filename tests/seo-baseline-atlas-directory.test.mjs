@@ -3,8 +3,9 @@
 // Before this, reports/seo-baseline.json held only the eSIM router's pages, so the
 // ALLOWED_DRIFT entry for the nine directory heads (#109) declared a change nothing
 // compared, and an undeclared change to those heads would have passed the gate. These tests
-// pin that the directories are recorded from the same sources the page reads, that an
-// undeclared change to them now fails, and that the declared #109 change is clean.
+// pin that the directories are recorded from the same sources the page reads, and that an
+// undeclared change to them now fails. The #109 declaration was removed once the baseline
+// recorded the current heads, so no ALLOWED_DRIFT entry covers the directories any more.
 //
 // Nothing here writes to reports/ or the working tree: the comparison runs on in-memory
 // copies of the recorded baseline.
@@ -20,7 +21,6 @@ import { ALLOWED_DRIFT, compareBaselines, inertDeclarations, runRegression } fro
 const recorded = JSON.parse(readFileSync(new URL('../reports/seo-baseline.json', import.meta.url), 'utf8'));
 const DIRS = ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pl', 'pt'].map((l) => '/' + l + '/atlas/');
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const isDirectoryDrift = (d) => d.paths.includes('/en/atlas/');
 
 test('the recorded baseline holds the nine Atlas directories, heads equal to DIRECTORY_HEAD', () => {
   assert.deepEqual([...languagesServed()].sort().map((l) => '/' + l + '/atlas/'), DIRS);
@@ -52,27 +52,52 @@ test('the generator reproduces the recorded directory entries field for field', 
   }
 });
 
-test('an undeclared change to a directory title fails the comparison', () => {
-  const after = clone(recorded);
-  after.pages['/en/atlas/'].title = 'Livdar Atlas';
-  const withoutDeclaration = ALLOWED_DRIFT.filter((d) => !isDirectoryDrift(d));
-  const r = compareBaselines(recorded, after, { allowedDrift: withoutDeclaration });
-  assert.equal(r.ok, false);
-  assert.ok(r.failures.some((f) => f.startsWith('Changed /en/atlas/ title')), r.failures.join('\n'));
+test('no ALLOWED_DRIFT entry covers the directories: they are gated by the baseline alone', () => {
+  for (const path of DIRS) {
+    assert.ok(!ALLOWED_DRIFT.some((d) => d.paths.includes(path)), path + ' is declared in ALLOWED_DRIFT');
+  }
 });
 
-test('a declared directory title change is reported as allowed, an undeclared H1 change still fails', () => {
-  const titleOnly = clone(recorded);
-  titleOnly.pages['/de/atlas/'].title = 'Livdar Atlas';
-  const ok = compareBaselines(recorded, titleOnly);
-  assert.equal(ok.ok, true, ok.failures.join('\n'));
-  assert.ok(ok.drifted.some((d) => d.startsWith('allowed /de/atlas/ title')));
+test('an undeclared directory title change fails on the real ALLOWED_DRIFT', () => {
+  for (const path of DIRS) {
+    const after = clone(recorded);
+    after.pages[path].title = 'Livdar Atlas';
+    const r = compareBaselines(recorded, after);
+    assert.equal(r.ok, false, path);
+    assert.ok(r.failures.some((f) => f.startsWith('Changed ' + path + ' title')), r.failures.join('\n'));
+  }
+});
 
-  const h1 = clone(recorded);
-  h1.pages['/de/atlas/'].h1 = 'Atlas';
-  const bad = compareBaselines(recorded, h1);
+test('an undeclared directory description change fails on the real ALLOWED_DRIFT', () => {
+  for (const path of DIRS) {
+    const after = clone(recorded);
+    after.pages[path].description = 'Livdar Atlas';
+    const r = compareBaselines(recorded, after);
+    assert.equal(r.ok, false, path);
+    assert.ok(r.failures.some((f) => f.startsWith('Changed ' + path + ' description')), r.failures.join('\n'));
+  }
+});
+
+test('an undeclared directory H1 change fails', () => {
+  const after = clone(recorded);
+  after.pages['/de/atlas/'].h1 = 'Atlas';
+  const r = compareBaselines(recorded, after);
+  assert.equal(r.ok, false);
+  assert.ok(r.failures.some((f) => f.startsWith('Changed /de/atlas/ h1')));
+});
+
+test('a declared directory change (synthetic in-memory entry) is reported as allowed', () => {
+  const after = clone(recorded);
+  after.pages['/de/atlas/'].title = 'Livdar Atlas';
+  const synthetic = [...ALLOWED_DRIFT, { fields: ['title'], paths: ['/de/atlas/'], reason: 'test only' }];
+  const r = compareBaselines(recorded, after, { allowedDrift: synthetic });
+  assert.equal(r.ok, true, r.failures.join('\n'));
+  assert.ok(r.drifted.some((d) => d.startsWith('allowed /de/atlas/ title')));
+  // The declaration is scoped to its field: a description change on the same page still fails.
+  after.pages['/de/atlas/'].description = 'Livdar Atlas';
+  const bad = compareBaselines(recorded, after, { allowedDrift: synthetic });
   assert.equal(bad.ok, false);
-  assert.ok(bad.failures.some((f) => f.startsWith('Changed /de/atlas/ h1')));
+  assert.ok(bad.failures.some((f) => f.startsWith('Changed /de/atlas/ description')));
 });
 
 test('a directory that disappears is a failure', () => {
@@ -83,12 +108,9 @@ test('a directory that disappears is a failure', () => {
   assert.ok(r.failures.some((f) => f.startsWith('URL disappeared: /pt/atlas/')));
 });
 
-test('the declared #109 drift is gated now: the directories are no longer inert declarations', () => {
-  const declared = ALLOWED_DRIFT.find(isDirectoryDrift);
-  assert.ok(declared, 'the #109 declaration is missing');
-  assert.deepEqual([...declared.paths].sort(), DIRS);
+test('no directory is an inert declaration; the remaining inert paths are outside the baseline', () => {
   const inert = inertDeclarations(recorded.pages);
-  for (const path of DIRS) assert.ok(!inert.includes(path), path + ' is still inert');
+  for (const path of DIRS) assert.ok(!inert.includes(path), path + ' is inert');
   // The remaining inert declarations are R2 page models, outside this baseline by design.
   assert.ok(inert.length > 0);
   assert.ok(inert.every((p) => !recorded.pages[p]));
