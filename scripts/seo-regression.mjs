@@ -128,6 +128,12 @@ export const ALLOWED_DRIFT = [
     reason:
       'Accuracy of the home page H1 after the eSIM product was retired (PR #58). The visually hidden H1 said "Land connected, not looking for a counter" (and the de/ro equivalents), an eSIM purchase promise under the Urban Life OS title; LIVDAR sells no eSIM plans. The H1 now names LIVDAR as the Urban Life OS with Walking Tour, Pulse, Atlas, travel and relocation. Title, description, canonical, hreflang, robots, structured data shape and sitemap membership are unchanged; the WebPage schema name follows the H1 as before. No URL is removed, redirected or noindexed.',
   },
+  {
+    fields: ['title', 'description'],
+    paths: ['/de/atlas/', '/en/atlas/', '/es/atlas/', '/fr/atlas/', '/it/atlas/', '/ja/atlas/', '/nl/atlas/', '/pl/atlas/', '/pt/atlas/'],
+    reason:
+      'The Atlas crawl directories had the literal "Livdar Atlas" as both title and meta description in every language. They now carry a localized title and a description of what the page is: the list of published Atlas pages in that language, grouped by topic (cost of living, tools, rankings, public holidays, the sections every served language publishes). One map in lib/atlas/directory-head.js feeds both app/[lang]/atlas/page.jsx and scripts/atlas/export-cloudflare.mjs. H1, body, canonical, hreflang, robots and sitemap membership are unchanged. The directories are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+  },
 ];
 
 const COMPARED = [

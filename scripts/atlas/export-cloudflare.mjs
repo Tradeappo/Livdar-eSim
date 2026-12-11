@@ -30,6 +30,7 @@ import { pages as cohortPages, alternatesFor, hreflangMapFor, alternatePathsFor,
 import { atlasSchema } from '../../lib/atlas/schema.js';
 import { allHubs, hubsFor, hubAlternates, hubModel, TEXT as HUB_TEXT } from '../../lib/atlas/country-hubs.js';
 import { sectionOf, sectionHeading, sectionKeys } from '../../lib/atlas/sections.js';
+import { directoryHead } from '../../lib/atlas/directory-head.js';
 import { isPublished } from '../../lib/markets.js';
 import { getLocale } from '../../lib/i18n.js';
 import { SITE_URL } from '../../lib/routes.js';
@@ -252,7 +253,8 @@ for (const lang of langs) {
     cohort: 'directory',
     lastmod: null,
     // Same as the hub: app/[lang]/atlas/page.jsx passes no `type`, so it is 'website'.
-    head: head({ title: 'Livdar Atlas', description: 'Livdar Atlas', path, locale: lang, hreflang, type: 'website' }),
+    // Title and description come from lib/atlas/directory-head.js, which the page reads too.
+    head: head({ ...directoryHead(lang), path, locale: lang, hreflang, type: 'website' }),
     alternatePaths: Object.fromEntries(langs.map((l) => [l, '/' + l + '/atlas/'])),
     jsonld: null,
     model: {

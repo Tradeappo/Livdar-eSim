@@ -16,6 +16,7 @@ import { sectionOf, sectionHeading, sectionKeys } from '../../../lib/atlas/secti
 import { isPublished } from '../../../lib/markets.js';
 import { getLocale } from '../../../lib/i18n.js';
 import { hubsFor, TEXT as HUB_TEXT } from '../../../lib/atlas/country-hubs.js';
+import { directoryHead } from '../../../lib/atlas/directory-head.js';
 
 export const dynamicParams = false;
 export const revalidate = 86400;
@@ -45,9 +46,11 @@ export async function generateMetadata({ params }) {
   if (!languagesServed().includes(lang)) {
     return { title: 'Not found', robots: { index: false, follow: false } };
   }
+  // Shared with scripts/atlas/export-cloudflare.mjs so the R2 model cannot drift from this.
+  const { title, description } = directoryHead(lang);
   return buildMetadata({
-    title: 'Livdar Atlas',
-    description: 'Livdar Atlas',
+    title,
+    description,
     path: pathFor(lang),
     locale: lang,
     alternates: metadataAlternates(),
