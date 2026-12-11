@@ -150,8 +150,18 @@ const COMPARED = [
   'inSitemap',
 ];
 
-function allowed(path, field) {
-  return ALLOWED_DRIFT.some((d) => d.fields.includes(field) && (d.paths.includes('*') || d.paths.includes(path)));
+function allowedBy(drift, path, field) {
+  return drift.some((d) => d.fields.includes(field) && (d.paths.includes('*') || d.paths.includes(path)));
+}
+
+// Declared paths the baseline does not record. A declaration for such a path gates nothing:
+// the comparison only walks recorded pages, so a change there passes whether it is declared
+// or not. Reported as information, not as a failure, because most of them are Atlas pages
+// served from R2 page models, which are deliberately outside this baseline.
+export function inertDeclarations(baselinePages, drift = ALLOWED_DRIFT) {
+  const out = new Set();
+  for (const d of drift) for (const p of d.paths) if (p !== '*' && !baselinePages[p]) out.add(p);
+  return [...out].sort();
 }
 
 function compareClusters(a, b) {
@@ -176,7 +186,13 @@ export function runRegression({ allowIndexingMismatch = false } = {}) {
     return { ok: false, failures: ['No baseline at reports/seo-baseline.json. Run node scripts/seo-baseline.mjs > reports/seo-baseline.json before changing templates.'], checked: 0 };
   }
   const before = JSON.parse(readFileSync(BASELINE_PATH, 'utf8'));
-  const after = buildBaseline();
+  return compareBaselines(before, buildBaseline(), { allowIndexingMismatch });
+}
+
+// The comparison itself, on two baseline objects, so it can be exercised without touching
+// reports/ or the working tree.
+export function compareBaselines(before, after, { allowIndexingMismatch = false, allowedDrift = ALLOWED_DRIFT } = {}) {
+  const allowed = (path, field) => allowedBy(allowedDrift, path, field);
   const failures = [];
   const drifted = [];
 
@@ -186,7 +202,7 @@ export function runRegression({ allowIndexingMismatch = false } = {}) {
       'Baseline was taken with indexing ' + (before.indexable ? 'on' : 'off') + ' and this tree has it ' +
         (after.indexable ? 'on' : 'off') + '. Comparing the two would report every robots directive as a regression. Re-take the baseline in the same environment.'
     );
-    return { ok: false, failures, checked: 0 };
+    return { ok: false, failures, checked: 0, inert: inertDeclarations(before.pages, allowedDrift) };
   }
 
   // URLs are the part a redesign is most likely to break and the part that is
@@ -231,6 +247,7 @@ export function runRegression({ allowIndexingMismatch = false } = {}) {
     failures,
     drifted,
     environmentNotes: indexingDiffers ? ['Indexability differs by deployment environment; robots and indexable fields were intentionally excluded from this preview comparison.'] : [],
+    inert: inertDeclarations(before.pages, allowedDrift),
     baselineTakenAt: before.generatedAt,
   };
 }
@@ -242,6 +259,14 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     console.log('');
     console.log('Declared changes (' + r.drifted.length + '):');
     r.drifted.forEach((d) => console.log('  ' + d));
+  }
+  if (r.inert && r.inert.length) {
+    console.log('');
+    console.log(
+      'Inert declarations: ' + r.inert.length + ' ALLOWED_DRIFT path(s) are not in the baseline, so changes there are not gated by this check' +
+        ' (Atlas pages served from R2 page models are outside this baseline). Information only:'
+    );
+    r.inert.forEach((p) => console.log('  ' + p));
   }
   if (!r.ok) {
     console.log('');

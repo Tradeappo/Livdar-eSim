@@ -14,8 +14,11 @@
 // working tree and compared field by field. That makes it a regression test
 // rather than a souvenir.
 //
-// Run:  node scripts/seo-baseline.mjs > reports/seo-baseline.json
-// Diff: node scripts/seo-regression.mjs
+// Run:    node scripts/seo-baseline.mjs > reports/seo-baseline.json
+// Extend: node scripts/seo-baseline.mjs --extend atlasDirectory
+//         adds the pages of that type that the recorded baseline lacks and leaves every
+//         recorded page byte-identical (see extendBaseline below).
+// Diff:   node scripts/seo-regression.mjs
 
 import {
   publishedDestinationIds,
@@ -43,6 +46,10 @@ import {
   legalAlternates,
 } from '../lib/seo.js';
 import { indexingAllowed } from '../lib/indexing.js';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { languagesServed } from '../lib/atlas/serve-pages.js';
+import { directoryHead } from '../lib/atlas/directory-head.js';
+import { directoryEntries } from '../lib/atlas/sitemap-pages.js';
 
 // Indexability is an environment decision, recorded so a baseline taken on a
 // preview is never silently compared against one taken on production.
@@ -171,6 +178,57 @@ function schemaShapeFor(node, meta) {
   }
 }
 
+// The Atlas crawl directories, /{lang}/atlas/. They are not in the eSIM router that
+// enumeratePages walks (they generate for languagesServed(), the nine Atlas languages, not
+// for contentLocales()), so they are read from the same sources app/[lang]/atlas/page.jsx
+// uses:
+//   title, description  lib/atlas/directory-head.js (generateMetadata reads it)
+//   h1                  the literal <h1>Livdar Atlas</h1> the page renders (a test pins it)
+//   canonical           buildMetadata({ path: '/{lang}/atlas/' }) -> absolute(path)
+//   hreflang            metadataAlternates(): every served language, x-default = en
+//   ogType              buildMetadata default 'website' (the page passes no type)
+//   robots              buildMetadata: index, follow when indexing is allowed
+//   schema              none: the page and app/[lang]/layout.jsx render no JSON-LD
+//   inSitemap           membership in directoryEntries(), the sitemap child that lists them
+// Other Atlas pages (cost of living, salaries, tools...) are R2 page models and are not
+// recorded here.
+const ATLAS_DIRECTORY_H1 = 'Livdar Atlas';
+export const atlasDirectoryPath = (lang) => '/' + lang + '/atlas/';
+
+export function atlasDirectoryPages() {
+  const langs = languagesServed();
+  const hreflang = {};
+  for (const l of langs) hreflang[l] = absolute(atlasDirectoryPath(l));
+  if (hreflang.en) hreflang['x-default'] = hreflang.en;
+  const inSitemap = new Set(directoryEntries({ absolute }).map((e) => e.url));
+  const out = {};
+  for (const lang of langs) {
+    const path = atlasDirectoryPath(lang);
+    const { title, description } = directoryHead(lang);
+    out[path] = {
+      locale: lang,
+      type: 'atlasDirectory',
+      canonical: absolute(path),
+      title,
+      titleLength: title.length,
+      description,
+      descriptionLength: description.length,
+      h1: ATLAS_DIRECTORY_H1,
+      ogType: 'website',
+      robots: INDEXABLE ? 'index, follow' : 'noindex, nofollow',
+      indexable: INDEXABLE,
+      hreflang: { ...hreflang },
+      hreflangLangs: Object.keys(hreflang).sort(),
+      xDefault: hreflang['x-default'] || null,
+      faqEntries: 0,
+      editorialWords: null,
+      schema: [],
+      inSitemap: inSitemap.has(absolute(path)),
+    };
+  }
+  return out;
+}
+
 export function buildBaseline() {
   const pages = enumeratePages().filter((p) => p.type !== 'unresolved');
   const out = {};
@@ -199,6 +257,10 @@ export function buildBaseline() {
       inSitemap: true,
     };
   });
+
+  const directories = atlasDirectoryPages();
+  Object.assign(out, directories);
+  const types = pages.map((p) => p.type).concat(Object.values(directories).map((d) => d.type));
 
   // Known issues recorded with the baseline rather than discovered again later.
   // A baseline that only says "everything matched" hides the things that were
@@ -230,13 +292,56 @@ export function buildBaseline() {
     indexable: INDEXABLE,
     locales: contentLocales(),
     pageCount: Object.keys(out).length,
-    byType: pages.reduce((acc, p) => ((acc[p.type] = (acc[p.type] || 0) + 1), acc), {}),
+    byType: types.reduce((acc, t) => ((acc[t] = (acc[t] || 0) + 1), acc), {}),
     knownIssues: known,
     pages: out,
   };
 }
 
+// Adds the pages of the given types that `recorded` lacks, taken from `fresh`, and changes
+// nothing else: every recorded page, the known issues, siteUrl and locales stay as they
+// were; only pageCount, byType and generatedAt are recomputed. This is how a page type
+// that was never gated joins the baseline without silently re-baselining the pages that
+// are gated (a full regeneration would absorb every drift since the baseline was taken,
+// declared or not, and add URLs of other types that nobody reviewed).
+export function extendBaseline(recorded, fresh, types, now = new Date()) {
+  const wanted = new Set(types);
+  if (!wanted.size) throw new Error('extendBaseline: name at least one page type');
+  if (recorded.indexable !== fresh.indexable) {
+    throw new Error(
+      'extendBaseline: the recorded baseline has indexable=' + recorded.indexable + ' and this environment has ' +
+        fresh.indexable + '. Extend it in the same indexing environment.'
+    );
+  }
+  const pages = { ...recorded.pages };
+  const added = [];
+  for (const [path, page] of Object.entries(fresh.pages)) {
+    if (!wanted.has(page.type) || pages[path]) continue;
+    pages[path] = page;
+    added.push(path);
+  }
+  if (!added.length) return { baseline: recorded, added };
+  const byType = {};
+  for (const p of Object.values(pages)) byType[p.type] = (byType[p.type] || 0) + 1;
+  return {
+    baseline: { ...recorded, generatedAt: now.toISOString(), pageCount: Object.keys(pages).length, byType, pages },
+    added,
+  };
+}
+
+const BASELINE_FILE = new URL('../reports/seo-baseline.json', import.meta.url);
+
 if (import.meta.url === 'file://' + process.argv[1]) {
+  const ext = process.argv.indexOf('--extend');
+  if (ext !== -1) {
+    const types = String(process.argv[ext + 1] || '').split(',').filter(Boolean);
+    const recorded = JSON.parse(readFileSync(BASELINE_FILE, 'utf8'));
+    const { baseline, added } = extendBaseline(recorded, buildBaseline(), types);
+    writeFileSync(BASELINE_FILE, JSON.stringify(baseline, null, 2) + '\n');
+    console.log('SEO baseline extended with ' + added.length + ' page(s) of type ' + types.join(', ') + ':');
+    added.forEach((p) => console.log('  ' + p));
+    process.exit(0);
+  }
   const baseline = buildBaseline();
   if (process.argv.includes('--summary')) {
     console.log('SEO baseline: ' + baseline.pageCount + ' pages, ' + baseline.locales.join(', '));
