@@ -35,7 +35,6 @@ import {
 } from '../lib/content/index.js';
 import { enumeratePages } from './page-audit.mjs';
 import { routes, absolute } from '../lib/routes.js';
-import { ui } from '../lib/content/ui.js';
 import {
   homeAlternates,
   hubAlternates,
@@ -44,6 +43,7 @@ import {
   regionAlternates,
   compatibilityAlternates,
   legalAlternates,
+  hubHead,
 } from '../lib/seo.js';
 import { indexingAllowed } from '../lib/indexing.js';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -82,7 +82,6 @@ function clusterFor(node, locale) {
 // rather than from a content document, so the baseline has to reproduce that
 // same shape or it would record a hub as having no title at all.
 function metaFor(node, locale) {
-  const t = ui(locale);
   switch (node.type) {
     case 'destination': {
       const c = destinationContent(locale, node.destination.id);
@@ -110,27 +109,21 @@ function metaFor(node, locale) {
     }
     case 'esimHub':
       return {
-        title: t.nav.esim + ' | Livdar eSIM',
-        description: t.hubMeta.esim,
-        h1: t.nav.esim,
+        ...hubHead(locale, 'esim'),
         faq: 0,
         words: null,
         ogType: 'website',
       };
     case 'regionsHub':
       return {
-        title: t.nav.regions + ' | Livdar eSIM',
-        description: t.hubMeta.regions,
-        h1: t.nav.regions,
+        ...hubHead(locale, 'regions'),
         faq: 0,
         words: null,
         ogType: 'website',
       };
     case 'guidesHub':
       return {
-        title: t.nav.guides + ' | Livdar eSIM',
-        description: t.hubMeta.guides,
-        h1: t.nav.guides,
+        ...hubHead(locale, 'guides'),
         faq: 0,
         words: null,
         ogType: 'website',
