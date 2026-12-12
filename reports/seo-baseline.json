@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T19:16:16.005Z",
+  "generatedAt": "2026-12-12T01:11:39.559Z",
   "siteUrl": "https://livdar.com",
   "indexable": true,
   "locales": [
@@ -7,15 +7,15 @@
     "de",
     "ro"
   ],
-  "pageCount": 100,
+  "pageCount": 124,
   "byType": {
     "home": 3,
     "esimHub": 3,
-    "destination": 24,
+    "destination": 45,
     "regionsHub": 3,
     "region": 33,
     "guidesHub": 3,
-    "guide": 13,
+    "guide": 16,
     "compatibility": 3,
     "legal": 6,
     "atlasDirectory": 9
@@ -3800,6 +3800,948 @@
       "faqEntries": 0,
       "editorialWords": null,
       "schema": [],
+      "inSitemap": true
+    },
+    "/en/esim/morocco/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/morocco/",
+      "title": "eSIM for Morocco: medinas, the Atlas and the Strait of Gibraltar",
+      "titleLength": 64,
+      "description": "Morocco sits outside every European roaming deal, and phones on the Spanish side of the Strait can latch onto Moroccan networks. What a travel eSIM changes.",
+      "descriptionLength": 156,
+      "h1": "eSIM for Morocco",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/morocco/",
+        "de": "https://livdar.com/de/esim/marokko/",
+        "ro": "https://livdar.com/ro/esim/maroc/",
+        "x-default": "https://livdar.com/en/esim/morocco/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/morocco/",
+      "faqEntries": 3,
+      "editorialWords": 541,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/egypt/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/egypt/",
+      "title": "eSIM for Egypt: Cairo, the Nile and the Red Sea without roaming bills",
+      "titleLength": 69,
+      "description": "Egypt is a premium roaming zone on most plans. Coverage is strong in Cairo and the Red Sea resorts and patchy on Nile cruises and desert trips. Plan data around that.",
+      "descriptionLength": 166,
+      "h1": "eSIM for Egypt",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/egypt/",
+        "de": "https://livdar.com/de/esim/aegypten/",
+        "ro": "https://livdar.com/ro/esim/egipt/",
+        "x-default": "https://livdar.com/en/esim/egypt/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/egypt/",
+      "faqEntries": 3,
+      "editorialWords": 467,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/albania/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/albania/",
+      "title": "eSIM for Albania: the Riviera, the Alps and the Corfu surprise",
+      "titleLength": 62,
+      "description": "Albania is not in the EU roaming area. Its networks also reach across to Corfu, where European phones can end up roaming in Albania. How a travel eSIM helps.",
+      "descriptionLength": 157,
+      "h1": "eSIM for Albania",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/albania/",
+        "de": "https://livdar.com/de/esim/albanien/",
+        "ro": "https://livdar.com/ro/esim/albania/",
+        "x-default": "https://livdar.com/en/esim/albania/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/albania/",
+      "faqEntries": 3,
+      "editorialWords": 436,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/canada/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/canada/",
+      "title": "eSIM for Canada: cities, national parks and the long gaps between them",
+      "titleLength": 70,
+      "description": "Canadian coverage is excellent in the cities and absent across huge stretches of road and park. What a travel eSIM for Canada covers, and when a US plan already does.",
+      "descriptionLength": 166,
+      "h1": "eSIM for Canada",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/canada/",
+        "de": "https://livdar.com/de/esim/kanada/",
+        "x-default": "https://livdar.com/en/esim/canada/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/canada/",
+      "faqEntries": 3,
+      "editorialWords": 441,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/vietnam/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/vietnam/",
+      "title": "eSIM for Vietnam: Grab, the Ha Giang loop and a border crossing or two",
+      "titleLength": 70,
+      "description": "Vietnamese networks are fast and local SIMs are cheap. A travel eSIM earns its place on arrival, on multi country routes and when you would rather skip the passport queue.",
+      "descriptionLength": 171,
+      "h1": "eSIM for Vietnam",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/vietnam/",
+        "de": "https://livdar.com/de/esim/vietnam/",
+        "x-default": "https://livdar.com/en/esim/vietnam/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/vietnam/",
+      "faqEntries": 3,
+      "editorialWords": 412,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/mexico/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/mexico/",
+      "title": "eSIM for Mexico: data without the new line registration",
+      "titleLength": 55,
+      "description": "Since 2026 Mexican phone lines must be registered to their user, foreigners with a passport. A travel eSIM roams on Mexican networks instead. Coverage, Cancun to Oaxaca.",
+      "descriptionLength": 169,
+      "h1": "eSIM for Mexico",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/mexico/",
+        "de": "https://livdar.com/de/esim/mexiko/",
+        "x-default": "https://livdar.com/en/esim/mexico/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/mexico/",
+      "faqEntries": 3,
+      "editorialWords": 369,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/india/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/india/",
+      "title": "eSIM for India: skip the SIM paperwork on arrival",
+      "titleLength": 49,
+      "description": "A local SIM in India needs your passport, visa, a photo and a local address, and can take up to a day to activate. A travel eSIM works as soon as you land.",
+      "descriptionLength": 155,
+      "h1": "eSIM for India",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/india/",
+        "de": "https://livdar.com/de/esim/indien/",
+        "x-default": "https://livdar.com/en/esim/india/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/india/",
+      "faqEntries": 3,
+      "editorialWords": 435,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/indonesia/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/indonesia/",
+      "title": "eSIM for Indonesia: Java, Lombok, Komodo and the islands in between",
+      "titleLength": 67,
+      "description": "Outside Bali, Indonesian coverage varies island by island. Local SIMs tie your phone to an IMEI rule after 90 days. What a travel eSIM covers from Jakarta to Labuan Bajo.",
+      "descriptionLength": 170,
+      "h1": "eSIM for Indonesia",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/indonesia/",
+        "de": "https://livdar.com/de/esim/indonesien/",
+        "x-default": "https://livdar.com/en/esim/indonesia/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/indonesia/",
+      "faqEntries": 3,
+      "editorialWords": 389,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/spain/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/spain/",
+      "title": "eSIM for Spain: what US and UK travellers need to check",
+      "titleLength": 55,
+      "description": "EU phone plans already work in Spain. US and UK plans vary. What a travel eSIM for Spain covers, and the borders where your phone can switch networks.",
+      "descriptionLength": 150,
+      "h1": "eSIM for Spain",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/spain/",
+        "x-default": "https://livdar.com/en/esim/spain/"
+      },
+      "hreflangLangs": [
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/spain/",
+      "faqEntries": 3,
+      "editorialWords": 549,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/greece/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/greece/",
+      "title": "eSIM for Greece: islands, ferries and the Turkish coast",
+      "titleLength": 55,
+      "description": "Mainland Greece and the big islands are well covered. Ferries and islands near Turkey are where phones run up bills. What a travel eSIM for Greece covers.",
+      "descriptionLength": 154,
+      "h1": "eSIM for Greece",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/greece/",
+        "ro": "https://livdar.com/ro/esim/grecia/",
+        "x-default": "https://livdar.com/en/esim/greece/"
+      },
+      "hreflangLangs": [
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/greece/",
+      "faqEntries": 3,
+      "editorialWords": 477,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/esim/italy/": {
+      "locale": "en",
+      "type": "destination",
+      "canonical": "https://livdar.com/en/esim/italy/",
+      "title": "eSIM for Italy: Rome, Florence, the lakes and the borders",
+      "titleLength": 57,
+      "description": "Italy has good coverage in its cities and on the main rail lines. What a travel eSIM for Italy covers for US and UK travellers, and where Swiss networks can take over.",
+      "descriptionLength": 167,
+      "h1": "eSIM for Italy",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/italy/",
+        "x-default": "https://livdar.com/en/esim/italy/"
+      },
+      "hreflangLangs": [
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/italy/",
+      "faqEntries": 3,
+      "editorialWords": 433,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/guides/what-is-data-roaming/": {
+      "locale": "en",
+      "type": "guide",
+      "canonical": "https://livdar.com/en/guides/what-is-data-roaming/",
+      "title": "What is data roaming, and should it be on or off?",
+      "titleLength": 49,
+      "description": "Data roaming lets your phone use mobile data on a foreign network. When to turn it on or off, where the setting is on iPhone and Android, and why a travel eSIM needs it on.",
+      "descriptionLength": 172,
+      "h1": "What is data roaming?",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/guides/what-is-data-roaming/",
+        "x-default": "https://livdar.com/en/guides/what-is-data-roaming/"
+      },
+      "hreflangLangs": [
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/guides/what-is-data-roaming/",
+      "faqEntries": 3,
+      "editorialWords": 574,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/guides/pocket-wifi-vs-esim/": {
+      "locale": "en",
+      "type": "guide",
+      "canonical": "https://livdar.com/en/guides/pocket-wifi-vs-esim/",
+      "title": "Pocket wifi or eSIM: which one fits your trip",
+      "titleLength": 45,
+      "description": "A pocket wifi router shares one connection with a group; an eSIM puts data straight into your phone. How each works, where each wins, and what to check before renting one.",
+      "descriptionLength": 171,
+      "h1": "Pocket wifi or eSIM for travel",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/guides/pocket-wifi-vs-esim/",
+        "x-default": "https://livdar.com/en/guides/pocket-wifi-vs-esim/"
+      },
+      "hreflangLangs": [
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/guides/pocket-wifi-vs-esim/",
+      "faqEntries": 3,
+      "editorialWords": 507,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/en/guides/international-sim-card/": {
+      "locale": "en",
+      "type": "guide",
+      "canonical": "https://livdar.com/en/guides/international-sim-card/",
+      "title": "International SIM card or travel eSIM: what the difference is",
+      "titleLength": 61,
+      "description": "An international SIM card is a physical SIM that works in many countries, sometimes with a number. A travel eSIM is data only and installs in minutes. Which one you need.",
+      "descriptionLength": 170,
+      "h1": "International SIM card or travel eSIM",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/guides/international-sim-card/",
+        "x-default": "https://livdar.com/en/guides/international-sim-card/"
+      },
+      "hreflangLangs": [
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/guides/international-sim-card/",
+      "faqEntries": 3,
+      "editorialWords": 441,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/marokko/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/marokko/",
+      "title": "eSIM Marokko: Medina, Atlas und die Falle an der Meerenge",
+      "titleLength": 57,
+      "description": "Marokko liegt außerhalb der EU-Roaming-Zone. Schon an der spanischen Küste bei Tarifa bucht sich das Handy oft ins marokkanische Netz ein. So planst du die Daten.",
+      "descriptionLength": 162,
+      "h1": "eSIM für Marokko",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/morocco/",
+        "de": "https://livdar.com/de/esim/marokko/",
+        "ro": "https://livdar.com/ro/esim/maroc/",
+        "x-default": "https://livdar.com/en/esim/morocco/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/morocco/",
+      "faqEntries": 3,
+      "editorialWords": 414,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/aegypten/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/aegypten/",
+      "title": "eSIM Ägypten: Hurghada, Tauchboot und Nilkreuzfahrt",
+      "titleLength": 51,
+      "description": "Ägypten liegt außerhalb der EU-Roaming-Zone. Am Roten Meer ist das Netz gut, auf dem Nil und in der Wüste lückenhaft. Wann sich ein Reise-eSIM lohnt und wann nicht.",
+      "descriptionLength": 164,
+      "h1": "eSIM für Ägypten",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/egypt/",
+        "de": "https://livdar.com/de/esim/aegypten/",
+        "ro": "https://livdar.com/ro/esim/egipt/",
+        "x-default": "https://livdar.com/en/esim/egypt/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/egypt/",
+      "faqEntries": 3,
+      "editorialWords": 349,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/albanien/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/albanien/",
+      "title": "eSIM Albanien: Riviera, Alpen und die Korfu-Falle",
+      "titleLength": 49,
+      "description": "Albanien gehört nicht zur EU-Roaming-Zone. Auf Korfu buchen sich deutsche Handys oft ins albanische Netz ein. Was ein Reise-eSIM für Albanien und die Balkanroute bringt.",
+      "descriptionLength": 169,
+      "h1": "eSIM für Albanien",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/albania/",
+        "de": "https://livdar.com/de/esim/albanien/",
+        "ro": "https://livdar.com/ro/esim/albania/",
+        "x-default": "https://livdar.com/en/esim/albania/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/albania/",
+      "faqEntries": 3,
+      "editorialWords": 350,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/kanada/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/kanada/",
+      "title": "eSIM Kanada: Rockies, Roadtrip und die Funklöcher dazwischen",
+      "titleLength": 60,
+      "description": "Kanada gehört für deutsche Tarife zur teuren Weltzone. In Städten ist das Netz sehr gut, auf dem Icefields Parkway und in Nationalparks oft gar nicht. So planst du.",
+      "descriptionLength": 164,
+      "h1": "eSIM für Kanada",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/canada/",
+        "de": "https://livdar.com/de/esim/kanada/",
+        "x-default": "https://livdar.com/en/esim/canada/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/canada/",
+      "faqEntries": 3,
+      "editorialWords": 337,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/vietnam/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/vietnam/",
+      "title": "eSIM Vietnam: Rundreise von Hanoi bis Saigon",
+      "titleLength": 44,
+      "description": "Die vietnamesischen Netze sind schnell, lokale SIM-Karten günstig. Ein Reise-eSIM lohnt sich bei kurzen Reisen, direkt bei der Ankunft und auf Routen mit Kambodscha oder Laos.",
+      "descriptionLength": 175,
+      "h1": "eSIM für Vietnam",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/vietnam/",
+        "de": "https://livdar.com/de/esim/vietnam/",
+        "x-default": "https://livdar.com/en/esim/vietnam/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/vietnam/",
+      "faqEntries": 3,
+      "editorialWords": 332,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/mexiko/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/mexiko/",
+      "title": "eSIM Mexiko: Yucatán, Mexiko-Stadt und die neue Registrierungspflicht",
+      "titleLength": 69,
+      "description": "Mexiko liegt für deutsche Tarife in der teuren Weltzone. Mexikanische SIM-Karten müssen seit 2026 mit dem Pass registriert werden. Ein Reise-eSIM roamt stattdessen im Land.",
+      "descriptionLength": 172,
+      "h1": "eSIM für Mexiko",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/mexico/",
+        "de": "https://livdar.com/de/esim/mexiko/",
+        "x-default": "https://livdar.com/en/esim/mexico/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/mexico/",
+      "faqEntries": 3,
+      "editorialWords": 328,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/indien/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/indien/",
+      "title": "eSIM Indien: online ab der Landung, ohne SIM-Formulare",
+      "titleLength": 54,
+      "description": "Eine indische SIM verlangt Pass, Visum, Foto und eine lokale Adresse, die Aktivierung kann bis zu einem Tag dauern. Ein Reise-eSIM ist bei der Landung aktiv.",
+      "descriptionLength": 157,
+      "h1": "eSIM für Indien",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/india/",
+        "de": "https://livdar.com/de/esim/indien/",
+        "x-default": "https://livdar.com/en/esim/india/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/india/",
+      "faqEntries": 3,
+      "editorialWords": 336,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/de/esim/indonesien/": {
+      "locale": "de",
+      "type": "destination",
+      "canonical": "https://livdar.com/de/esim/indonesien/",
+      "title": "eSIM Indonesien: Java, Lombok und Komodo statt nur Bali",
+      "titleLength": 55,
+      "description": "Außerhalb Balis schwankt das Netz von Insel zu Insel. Lokale SIM-Karten verlangen nach 90 Tagen eine IMEI-Registrierung. Was ein Reise-eSIM auf Java, Lombok und Flores bringt.",
+      "descriptionLength": 175,
+      "h1": "eSIM für Indonesien",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/indonesia/",
+        "de": "https://livdar.com/de/esim/indonesien/",
+        "x-default": "https://livdar.com/en/esim/indonesia/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/indonesia/",
+      "faqEntries": 3,
+      "editorialWords": 325,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/ro/esim/maroc/": {
+      "locale": "ro",
+      "type": "destination",
+      "canonical": "https://livdar.com/ro/esim/maroc/",
+      "title": "eSIM Maroc: Marrakech, Fes și deșertul fără facturi de roaming",
+      "titleLength": 62,
+      "description": "Marocul nu este în roamingul UE. În medina din Marrakech și Fes internetul pe telefon ajută la orientare, în deșert dispare. Ce rezolvă un eSIM de date și ce nu.",
+      "descriptionLength": 161,
+      "h1": "eSIM pentru Maroc",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/morocco/",
+        "de": "https://livdar.com/de/esim/marokko/",
+        "ro": "https://livdar.com/ro/esim/maroc/",
+        "x-default": "https://livdar.com/en/esim/morocco/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/morocco/",
+      "faqEntries": 3,
+      "editorialWords": 392,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
+      "inSitemap": true
+    },
+    "/ro/esim/albania/": {
+      "locale": "ro",
+      "type": "destination",
+      "canonical": "https://livdar.com/ro/esim/albania/",
+      "title": "eSIM Albania: drumul prin Balcani și plajele din sud",
+      "titleLength": 52,
+      "description": "Albania nu este în roamingul UE, la fel ca Serbia, Muntenegru și Macedonia de Nord. Pentru un drum cu mașina prin Balcani, un eSIM regional este mai simplu.",
+      "descriptionLength": 156,
+      "h1": "eSIM pentru Albania",
+      "ogType": "article",
+      "robots": "index, follow",
+      "indexable": true,
+      "hreflang": {
+        "en": "https://livdar.com/en/esim/albania/",
+        "de": "https://livdar.com/de/esim/albanien/",
+        "ro": "https://livdar.com/ro/esim/albania/",
+        "x-default": "https://livdar.com/en/esim/albania/"
+      },
+      "hreflangLangs": [
+        "de",
+        "en",
+        "ro",
+        "x-default"
+      ],
+      "xDefault": "https://livdar.com/en/esim/albania/",
+      "faqEntries": 3,
+      "editorialWords": 355,
+      "schema": [
+        {
+          "type": "BreadcrumbList"
+        },
+        {
+          "type": "Article"
+        },
+        {
+          "type": "FAQPage",
+          "items": 3
+        }
+      ],
       "inSitemap": true
     }
   }
