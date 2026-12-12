@@ -38,6 +38,7 @@ import { routes } from '../../../lib/routes.js';
 import { resolvePath, allPathsForLocale } from '../../../lib/resolve.js';
 import {
   buildMetadata,
+  hubHead,
   destinationAlternates,
   guideAlternates,
   regionAlternates,
@@ -106,7 +107,7 @@ export async function generateMetadata({ params }) {
   }
   if (node.type === 'regionsHub') {
     return buildMetadata({
-      title: t.nav.regions + ' | LIVDAR',
+      title: hubHead(lang, 'regions').title,
       description: t.hubMeta.regions,
       path: routes.regionsHub(lang),
       locale: lang,
@@ -115,7 +116,7 @@ export async function generateMetadata({ params }) {
   }
   if (node.type === 'guidesHub') {
     return buildMetadata({
-      title: t.nav.guides + ' | LIVDAR',
+      title: hubHead(lang, 'guides').title,
       description: t.hubMeta.guides,
       path: routes.guidesHub(lang),
       locale: lang,
@@ -142,7 +143,7 @@ export async function generateMetadata({ params }) {
     });
   }
   return buildMetadata({
-    title: t.nav.esim + ' | LIVDAR',
+    title: hubHead(lang, 'esim').title,
     description: t.hubMeta.esim,
     path: routes.esimHub(lang),
     locale: lang,
