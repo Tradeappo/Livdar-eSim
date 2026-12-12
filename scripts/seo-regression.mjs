@@ -20,48 +20,6 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
-    fields: ['schema'],
-    paths: ['*'],
-    reason:
-      'Existing visible content now declares the matching WebPage or Article entity; the home page also declares its already-visible FAQ. No Product or Offer claims were added.',
-  },
-  {
-    fields: ['description'],
-    paths: ['/de/esim/', '/de/regionen/', '/de/ratgeber/', '/ro/esim/', '/ro/regiuni/', '/ro/ghiduri/'],
-    reason:
-      'The three hub descriptions were hard coded in English in generateMetadata, so the German and Romanian hubs shipped an English description. Recorded as a known issue in the baseline and corrected in the market language.',
-  },
-  {
-    fields: ['schema'],
-    paths: ['/en/esim/', '/de/esim/', '/ro/esim/', '/en/regions/', '/de/regionen/', '/ro/regiuni/', '/en/guides/', '/de/ratgeber/', '/ro/ghiduri/'],
-    reason:
-      'The three hub types carried only a BreadcrumbList. They are lists of pages, so they now also declare a CollectionPage with an ItemList of the pages they actually link to. Only published URLs are listed, and no price or availability is attached, because there is no Offer on this site while the catalogue is illustrative.',
-  },
-  {
-    fields: ['title', 'description'],
-    paths: ['/ro/esim/egipt/', '/ro/regiuni/balkans/', '/ro/ghiduri/esim-vs-roaming/'],
-    reason:
-      'Romanian grammar correction only: "în afară X" is the adverb and was wrong before a noun; the preposition is "în afara X". The diacritic table had forced the adverb everywhere. Wording and meaning are otherwise unchanged.',
-  },
-  {
-    fields: ['hreflang', 'xDefault'],
-    paths: ['/ro/esim/egipt/'],
-    reason:
-      'Egypt now has English and German pages, so the Romanian page joins a three language cluster and x-default moves to the English page, the same rule every other destination cluster follows.',
-  },
-  {
-    fields: ['hreflang', 'xDefault'],
-    paths: ['/ro/esim/grecia/'],
-    reason:
-      'Greece now has an English page (lot P1-3), so the Romanian page joins a two language cluster and x-default moves to the English page, the same rule every other destination cluster follows.',
-  },
-  {
-    fields: ['title', 'description'],
-    paths: ['/en/', '/de/', '/ro/'],
-    reason:
-      'Brand repositioning (PR #58): LIVDAR is an Urban Life OS (Walking Tour, Pulse, Atlas, Travel, Relocation), not an eSIM shop. The three home pages now say so in their title and description; H1, canonical, hreflang and robots are unchanged.',
-  },
-  {
     fields: ['title'],
     paths: ['/es/salarios/alemania/', '/es/salarios/espana/', '/es/salarios/francia/', '/es/salarios/italia/', '/es/salarios/polonia/'],
     reason:
@@ -116,21 +74,14 @@ export const ALLOWED_DRIFT = [
     reason:
       'Truthfulness of the travel budget tool snippets outside German (the German page was corrected in #98). The page compares what an amount buys in another country on the Eurostat national price level index; the old snippets said "built on measured data" and named "Eurostat + World Bank". Title and description now say indicative trip budget on national price levels (Eurostat, with the year of the index the page shows), not city prices. H1, body, facts, canonical, hreflang, sitemaps and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
-  {
-    fields: ['description'],
-    paths: ['/en/esim/', '/de/esim/', '/ro/esim/'],
-    reason:
-      'Accuracy of the retired eSIM hub snippets (product retired in PR #58). The old descriptions claimed mobile data for "over 120 destinations" and coverage notes "before you buy", while the sitemaps list far fewer destination pages and every destination page says plans are not on sale. The descriptions now call the hub the legacy eSIM reference, state no destination count and say LIVDAR does not sell eSIM plans. Title, H1, canonical, hreflang, robots, sitemap membership and priority are unchanged; no page is removed, redirected or noindexed.',
-  },
-  {
-    fields: ['h1'],
-    paths: ['/en/', '/de/', '/ro/'],
-    reason:
-      'Accuracy of the home page H1 after the eSIM product was retired (PR #58). The visually hidden H1 said "Land connected, not looking for a counter" (and the de/ro equivalents), an eSIM purchase promise under the Urban Life OS title; LIVDAR sells no eSIM plans. The H1 now names LIVDAR as the Urban Life OS with Walking Tour, Pulse, Atlas, travel and relocation. Title, description, canonical, hreflang, robots, structured data shape and sitemap membership are unchanged; the WebPage schema name follows the H1 as before. No URL is removed, redirected or noindexed.',
-  },
   // The #109 Atlas directory title/description change (/{lang}/atlas/) is no longer declared
   // here: the nine directories are recorded in the baseline with their current heads, so any
   // further change to them must be declared again.
+  // Likewise, the entries for recorded pages (site-wide schema, the eSIM/region/guide hubs,
+  // the Romanian grammar and hreflang fixes, and the home page title/description/H1) were
+  // removed after the baseline was re-taken in #112: it already records those heads, so any
+  // further change to those pages must be declared again. The entries above cover Atlas
+  // pages served from R2 page models, which this baseline does not record.
 ];
 
 const COMPARED = [
