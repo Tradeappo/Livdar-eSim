@@ -31,7 +31,15 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // changed (tests/atlas-de-salary-title-figures.test.mjs pins the rest).
 // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
 // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-const FROZEN = '9d8a893b347262af35e7930070d61534346a40027c95a82b0c99e3eac981c941';
+// Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/:
+// besides its title, only its description, h1, paragraphs, faq, sources,
+// sections and breadcrumbs changed, plus the text of links and calls to action
+// pointing at it (tests/atlas-es-salary-no-minimum.test.mjs
+// pins the rest).
+// Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
+// label of the /es/coste-de-vida/italia/ call to action pointing at it changed
+// (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+const FROZEN = '51376c3675eedf9bbf0e9574c2bcff96d63b247ae8fbc222a26e8eda7e92c95d';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
@@ -46,7 +54,11 @@ test('cohort 002: stored Spanish salary titles match the generator', () => {
     const s = byPath.get(page.path);
     assert.ok(s, page.path + ' missing from the stored models');
     assert.equal(s.title, m.title, page.path + ' title');
-    assert.match(s.title, /^Salario medio en .+ en euros \(\d{4}\): bruto y neto$/, page.path);
+    // A country without a statutory minimum wage (Italy here) answers that
+    // first (tests/atlas-es-salary-no-minimum.test.mjs).
+    assert.match(s.title, page.entity === 'IT'
+      ? /^Salario medio en .+ \(\d{4}\) y sin salario mínimo legal$/
+      : /^Salario medio en .+ en euros \(\d{4}\): bruto y neto$/, page.path);
     assert.ok(s.title.length <= 60, page.path + ' title is ' + s.title.length + ' characters');
     assert.equal(s.description, m.description, page.path + ' description');
     assert.equal(s.h1, m.h1, page.path + ' h1');

@@ -49,8 +49,15 @@ const EXPECTED = { '001': 20, '002': 10 };
 // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
 // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
 const FROZEN = {
-  '001': '6fe1d4ccfd626b90ff023fc1136d1a17e3e86ab12446d7748bf51f924534bc4e',
-  '002': '03a903a681684218331b684b4eb481ee51eed5c303df0820a56724da3b52a572',
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
+  // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
+  // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  '001': '2760e7480427f9c5c6561a25894ac83e3bb3340cea96b728ee0eab0243cfa16f',
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
+  // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
+  // plus the text of links and calls to action pointing at it
+  // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  '002': '34730b162e8d689a6c226ae32f7bbade098130015f8075611bd41904a3dbcfec',
 };
 
 for (const c of COHORTS) {

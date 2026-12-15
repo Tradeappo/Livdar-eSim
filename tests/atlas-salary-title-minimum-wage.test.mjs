@@ -87,10 +87,17 @@ const CHANGED = {
 const FROZEN = {
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-  '001': '68039df184601e459d38d795714a38b7422ca191f84c1449f3c70af4aacae14e',
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
+  // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
+  // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  '001': '768e64b31fdd0206d405b3cabf38daf4f0070211154c17c31da7a984c83e3958',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-  '002': 'ff4bc58bfdfda5bcbc24b6d8265c3f5beb9d289862748eb3106a65af57412158',
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
+  // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
+  // plus the text of links and calls to action pointing at it
+  // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  '002': '99ddfcd0252c63cb8ee95797cf29423eb8dec77c9a1416f7594c23f64bf593d9',
 };
 
 for (const c of ['001', '002']) {
@@ -112,7 +119,10 @@ for (const c of ['001', '002']) {
       assert.equal(s.description, m.description, page.path + ' description');
       assert.equal(s.h1, m.h1, page.path + ' h1');
       const lang = page.path.split('/')[1];
-      if (!forCountry(page.entity).hasMinimumWage) assert.doesNotMatch(s.title, MARKER[lang], page.path);
+      // The Spanish page of a country without one states the absence instead
+      // (tests/atlas-es-salary-no-minimum.test.mjs).
+      if (!forCountry(page.entity).hasMinimumWage && lang === 'es') assert.match(s.title, /sin salario mínimo legal$/, page.path);
+      else if (!forCountry(page.entity).hasMinimumWage) assert.doesNotMatch(s.title, MARKER[lang], page.path);
       // German titles state the net and gross figures instead of naming the
       // minimum wage (tests/atlas-de-salary-title-figures.test.mjs, which also
       // bounds their length).
