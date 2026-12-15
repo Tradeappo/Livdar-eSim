@@ -1,4 +1,8 @@
-# Sitemap and discovery: changes waiting for approval
+# Sitemap and discovery
+
+**Status, 2026-12-15:** items 1 and 2 were approved and are applied. Item 3 is not.
+
+# Original proposal
 
 Phase 1 adds files only. Three shared resources would help the tools get
 found, and each needs approval because it is shared by every surface of

@@ -77,7 +77,7 @@ export default function FuelTool() {
         ) : null}
         <NumberInput label="Consumption" value={consumption} onChange={(v) => { touch('consumption'); setConsumption(v); }} error={cons.error} suffix={electric ? (imperial ? 'kWh/100 mi' : 'kWh/100 km') : imperial ? 'mpg' : 'L/100 km'} name="consumption" />
         {!electric ? (
-          <Select label="Start from an EU average price" value={country} onChange={(v) => { touch('country'); applyCountry(v); }} options={COUNTRY_OPTIONS} hint={`European Commission Oil Bulletin, week of ${formatDate(fuel.asOf)}.`} name="country" />
+          <Select label="Start from an EU average price" value={country} onChange={(v) => { touch('country'); applyCountry(v); }} options={COUNTRY_OPTIONS} hint={`European Commission Weekly Oil Bulletin, week of ${formatDate(fuel.asOf)}. © European Union, CC BY 4.0; converted to EUR per litre.`} name="country" />
         ) : null}
         <NumberInput label={electric ? 'Price per kWh' : imperial ? 'Price per gallon' : 'Price per litre'} value={price} onChange={(v) => { touch('price'); setPrice(v); setCountry(''); }} error={pr.error} suffix={currency} name="price" />
         <Select label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
@@ -93,7 +93,7 @@ export default function FuelTool() {
               <Stat label={electric ? 'Energy used' : 'Fuel used'} value={`${formatNumber(quantity, 1)} ${quantityUnit}`} sub={`${formatNumber(imperial ? result.km / 1.609344 : result.km)} ${imperial ? 'mi' : 'km'}`} />
               <Stat label={imperial ? 'Cost per 100 miles' : 'Cost per 100 km'} value={money(imperial ? result.per100km * 1.609344 : result.per100km)} />
             </div>
-            {bulletin ? <p className="tk-explain">Price: {bulletin.name} national average for {kind === 'diesel' ? 'diesel' : kind === 'lpg' ? 'LPG' : 'Euro-super 95'} including taxes, week of {formatDate(fuel.asOf)}. Not a live pump price.</p> : null}
+            {bulletin ? <p className="tk-explain">Price: {bulletin.name} national average for {kind === 'diesel' ? 'diesel' : kind === 'lpg' ? 'LPG' : 'Euro-super 95'} including taxes, week of {formatDate(fuel.asOf)}, from the European Commission Weekly Oil Bulletin (© European Union, CC BY 4.0), converted from EUR per 1,000 litres to EUR per litre. Not a live pump price.</p> : null}
             {country && !electric && !(fuel.countries[country] || {})[kind] ? <Notice tone="warn">The bulletin has no {kind.toUpperCase()} price for this country. Enter your own.</Notice> : null}
           </>
         )}

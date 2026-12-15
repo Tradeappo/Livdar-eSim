@@ -27,9 +27,10 @@ for the one shared-file change that waits for approval.
 
 | Data | Source and licence | Refresh |
 |---|---|---|
-| Public holidays | OpenHolidays (ODbL 1.0) via the Atlas store; GOV.UK bank holidays (OGL v3); US federal holidays computed from 5 U.S.C. 6103 | `node scripts/toolkit/build-data.mjs` after the Atlas holiday store is updated; add the next year before December |
-| Climate normals | NASA POWER 2001 to 2020 via the Atlas store, only cities with a published Atlas weather page | same script |
-| Fuel prices | European Commission Weekly Oil Bulletin, prices with taxes (reuse authorised, Decision 2011/833/EU) | download the xlsx into `data/toolkit/captures/`, run `python3 -I scripts/toolkit/fuel-prices.py <file>`. Monthly is enough: the page always shows the bulletin date |
+| Public holidays | OpenHolidays (ODbL 1.0) via the Atlas store, so `lib/toolkit/data/holidays.json` is a derivative database also made available under the ODbL 1.0; GOV.UK bank holidays (OGL v3); US federal holidays computed from 5 U.S.C. 6103 | `node scripts/toolkit/build-data.mjs` after the Atlas holiday store is updated; add the next year before December |
+| Climate normals | NASA POWER 2001 to 2020 via the Atlas store, only cities with a published Atlas weather page; POWER's requested reference sentence is on the page | same script |
+| Travel advice | US Department of State advisories (public domain) and UK FCDO travel advice via the GOV.UK Content API (OGL v3.0). Countries at US Level 3 or 4, or under an FCDO whole-country warning, are left out of the weather finder; FCDO warnings for parts of a country are shown per city | `SSL_CERT_FILE=... python3 -I scripts/toolkit/travel-advice.py capture`, then `build`. Refresh at least monthly and after major events |
+| Fuel prices | European Commission Weekly Oil Bulletin, prices with taxes (© European Union, CC BY 4.0 under Decision 2011/833/EU; converted to EUR per litre) | download the xlsx into `data/toolkit/captures/`, run `python3 -I scripts/toolkit/fuel-prices.py <file>`. Monthly is enough: the page always shows the bulletin date |
 
 ## Adding a tool
 

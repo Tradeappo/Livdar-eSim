@@ -80,7 +80,7 @@ export default function LongWeekendTool() {
                 <ul className="tk-breaks">{result.bridges.map((x) => <BreakRow key={x.start + x.end} b={x} />)}</ul>
               </details>
             ) : null}
-            {source ? <p className="tk-explain">Holidays: {source.name} ({source.licence}){cal.regionalDaysExcluded ? '. Regional holidays are not included.' : '.'}</p> : null}
+            {source ? <p className="tk-explain">{source.notice ? 'Contains information from the OpenHolidays data set, which is made available here under the Open Database License (ODbL).' : `Holidays: ${source.name} (${source.licence}).`}{cal.regionalDaysExcluded ? ' Regional holidays are not included.' : ''}</p> : null}
           </>
         )}
       </Result>

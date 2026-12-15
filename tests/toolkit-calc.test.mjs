@@ -355,3 +355,41 @@ test('climate data: every city links to a published Atlas weather page', () => {
     assert.ok(c.p.every((x) => x >= 0 && x < 2000));
   }
 });
+
+// ---------- weather finder: official travel advice ----------
+
+import advice from '../lib/toolkit/data/travel-advice.json' with { type: 'json' };
+import { applyTravelAdvice } from '../lib/toolkit/calc/weather-finder.js';
+
+test('travel advice: snapshot is dated, licensed and covers both governments', () => {
+  assert.ok(isIsoDate(advice.asOf));
+  assert.match(advice.sources.us.licence, /Public domain/);
+  assert.match(advice.sources.uk.licence, /Open Government Licence/);
+  const ex = Object.values(advice.countries).filter((a) => a.action === 'exclude');
+  assert.ok(ex.length >= 10, 'severe advice exists for many countries');
+  for (const a of Object.values(advice.countries)) {
+    assert.ok(['exclude', 'partial'].includes(a.action));
+    assert.ok(a.reasons.length >= 1);
+    if (a.action === 'partial') assert.match(a.uk, /^https:\/\/www\.gov\.uk\/foreign-travel-advice\//);
+  }
+  // Countries under a US Level 4 advisory in the capture must be excluded.
+  for (const code of ['AF', 'SY', 'YE', 'SO', 'SD', 'UA', 'RU', 'KP', 'IR', 'IQ', 'LY', 'ML', 'HT', 'MM']) {
+    assert.equal(advice.countries[code]?.action, 'exclude', code);
+  }
+});
+
+test('weather finder never suggests a city in an excluded country, in any month or range', () => {
+  const safe = applyTravelAdvice(climate.cities, advice);
+  const banned = new Set(Object.entries(advice.countries).filter(([, a]) => a.action === 'exclude').map(([c]) => c));
+  assert.ok(safe.cities.every((c) => !banned.has(c.country)));
+  assert.equal(safe.cities.length + safe.excludedCities, climate.cities.length);
+  for (let month = 0; month < 12; month++) {
+    for (const [min, max] of [[-30, 45], [22, 30], [10, 18], [28, 40]]) {
+      const r = findDestinations(safe.cities, { month, min, max, limit: 50 });
+      for (const x of r.results) {
+        assert.ok(!banned.has(x.city.country), `${x.city.name} ${month}`);
+        if (advice.countries[x.city.country]?.action === 'partial') assert.ok(x.city.advice && x.city.advice.uk, x.city.name + ' carries its advice link');
+      }
+    }
+  }
+});

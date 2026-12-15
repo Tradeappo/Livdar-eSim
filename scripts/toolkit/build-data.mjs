@@ -75,7 +75,7 @@ function buildHolidays() {
     builtFrom: 'scripts/toolkit/build-data.mjs',
     years: YEARS,
     sources: {
-      openholidays: { name: 'OpenHolidays data set', url: 'https://www.openholidaysapi.org/', licence: 'ODbL 1.0', attribution: atlas.attribution, capturedOn: atlas.builtOn },
+      openholidays: { name: 'OpenHolidays data set', url: 'https://www.openholidaysapi.org/', licence: 'ODbL 1.0', notice: 'Contains information from the OpenHolidays data set, which is made available here under the Open Database License (ODbL). This file is a derivative database and is also made available under the ODbL 1.0.', attribution: atlas.attribution, capturedOn: atlas.builtOn },
       govuk: { name: 'GOV.UK bank holidays', url: 'https://www.gov.uk/bank-holidays', licence: 'Open Government Licence v3.0', capturedOn: '2026-12-15' },
       'us-federal': { name: 'U.S. federal holidays, 5 U.S.C. 6103', url: 'https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/', licence: 'Public domain (U.S. federal law)', capturedOn: '2026-12-15' },
     },

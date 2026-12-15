@@ -104,6 +104,8 @@
 .tk-cities a span { color: var(--muted); }
 .tk-cities a:hover strong { text-decoration: underline; }
 .tk-city-data { font-size: 0.84rem; color: var(--muted); }
+.tk-advice { font-size: 0.82rem; color: var(--warn); }
+.tk-advice a { color: inherit; text-decoration: underline; }
 .tk-notes li { font-size: 0.88rem; color: var(--muted); }
 .tk-more summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 

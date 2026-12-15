@@ -2,14 +2,18 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import climate from '../../../lib/toolkit/data/climate.json';
-import { findDestinations, MONTHS, CONTINENTS, toFahrenheit } from '../../../lib/toolkit/calc/weather-finder.js';
+import advice from '../../../lib/toolkit/data/travel-advice.json';
+import { findDestinations, applyTravelAdvice, MONTHS, CONTINENTS, toFahrenheit } from '../../../lib/toolkit/calc/weather-finder.js';
 import { readNumber } from '../../../lib/toolkit/validate.js';
 import { formatNumber } from '../../../lib/toolkit/money.js';
+import { formatDate } from '../../../lib/toolkit/dates.js';
 import { Select, NumberInput, Segmented, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
 
 const MONTH_OPTIONS = MONTHS.map((m, i) => ({ value: String(i), label: m }));
 const REGION_OPTIONS = [{ value: 'all', label: 'Anywhere' }, ...Object.entries(CONTINENTS).map(([value, label]) => ({ value, label }))];
 const toC = (f) => (f - 32) * 5 / 9;
+// Countries under severe official travel advice are never suggested.
+const SAFE = applyTravelAdvice(climate.cities, advice);
 
 export default function WeatherFinderTool() {
   const { box, touch, complete } = useToolAnalytics('where-to-go-by-weather');
@@ -29,7 +33,7 @@ export default function WeatherFinderTool() {
     if (lo.error || hi.error || r.error || rangeError) return null;
     const cMin = unit === 'c' ? lo.value : toC(lo.value);
     const cMax = unit === 'c' ? hi.value : toC(hi.value);
-    return findDestinations(climate.cities, { month: Number(month), min: cMin, max: cMax, maxRain: r.value === null ? Infinity : r.value, continent: region, limit: 20 });
+    return findDestinations(SAFE.cities, { month: Number(month), min: cMin, max: cMax, maxRain: r.value === null ? Infinity : r.value, continent: region, limit: 20 });
   }, [month, unit, lo.value, hi.value, r.value, region, lo.error, hi.error, r.error, rangeError]);
 
   useEffect(() => {
@@ -66,11 +70,12 @@ export default function WeatherFinderTool() {
                 <li key={x.city.id}>
                   <a href={x.city.path}><strong>{x.city.name}</strong> <span>{x.city.countryName}</span></a>
                   <span className="tk-city-data">mean {deg(x.t)} · {x.p} mm rain · match {x.score}%</span>
+                  {x.city.advice ? <small className="tk-advice">The UK FCDO advises against travel to parts of {x.city.countryName}. <a href={x.city.advice.uk} rel="noopener" target="_blank">Read the official advice</a> before you go.</small> : null}
                 </li>
               ))}
             </ol>
-            <p className="tk-explain">Monthly means for 2001 to 2020 from NASA POWER. A mean is not a daytime high. Each city links to its month-by-month weather page in the LIVDAR Atlas.</p>
-            <Notice>The match is on climate only. It says nothing about safety, visas or how easy a place is to visit: check your government&apos;s official travel advice before you plan a trip.</Notice>
+            <p className="tk-explain">Monthly means for 2001 to 2020. A mean is not a daytime high. Each city links to its month-by-month weather page in the LIVDAR Atlas. The data was obtained from the National Aeronautics and Space Administration (NASA) Langley Research Center&apos;s Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division; climatology 2001 to 2020, accessed 25 Sep 2026.</p>
+            <p className="tk-explain">Left out: {SAFE.excludedCities} cities in {SAFE.excludedCountries} countries where the US Department of State advises Level 3 (Reconsider travel) or Level 4 (Do not travel), or the UK FCDO advises against all or all but essential travel to the whole country. Advice as of {formatDate(advice.asOf)}; it changes, so check the current advice of your own government before you book.</p>
           </>
         )}
       </Result>

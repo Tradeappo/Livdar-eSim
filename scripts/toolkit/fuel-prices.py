@@ -67,7 +67,7 @@ def main(path):
     out = {
         'source': 'European Commission, Weekly Oil Bulletin, prices with taxes',
         'url': 'https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en',
-        'licence': 'Reuse authorised with acknowledgement (Commission Decision 2011/833/EU)',
+        'licence': 'CC BY 4.0, the Commission default under Decision 2011/833/EU (European Union). Changed: EUR per 1000 litres divided by 1000 to EUR per litre, rounded to 3 decimals',
         'asOf': as_of.date().isoformat(),
         'unit': 'EUR per litre, national average consumer price including taxes',
         'caution': 'A weekly national average. Pump prices vary by station, motorway and day; this is not a live price.',

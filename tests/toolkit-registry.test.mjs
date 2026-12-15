@@ -105,10 +105,17 @@ test('no live-data claims, no fake actions', () => {
   for (const bad of ['real-time', 'realtime', 'live price', 'book now', 'buy now', 'sign up', 'guaranteed']) assert.ok(!text.includes(bad), bad);
 });
 
-test('the shared app files that phase 1 must not touch still exist untouched by the toolkit', () => {
-  // The toolkit only adds files. These are the entry points it reuses.
-  for (const f of ['app/sitemap.js', 'components/Header.jsx', 'components/Footer.jsx', 'lib/seo.js', 'lib/analytics.js', 'middleware.js']) {
-    assert.ok(existsSync(new URL('../' + f, import.meta.url)), f);
-    assert.ok(!readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('toolkit'), f + ' does not reference the toolkit');
+test('approved shared-file changes: sitemap lists the toolkit, footer links it on English pages only', async () => {
+  const sm = await import('../app/sitemap.js');
+  const ids = (await sm.generateSitemaps()).map((x) => x.id);
+  assert.ok(ids.includes(TOOLKIT_SITEMAP_ID));
+  assert.equal(ids.filter((x) => x === TOOLKIT_SITEMAP_ID).length, 1);
+  const entries = await sm.default({ id: TOOLKIT_SITEMAP_ID });
+  assert.deepEqual(entries.map((e) => e.url), toolkitSitemapEntries().map((e) => e.url));
+  const footer = readFileSync(new URL('../components/Footer.jsx', import.meta.url), 'utf8');
+  assert.match(footer, /locale === 'en' \? <li><a href="\/en\/toolkit\/">Free tools<\/a><\/li> : null/);
+  // The rest of the shared plumbing is untouched by the toolkit.
+  for (const f of ['components/Header.jsx', 'lib/seo.js', 'lib/analytics.js', 'middleware.js', 'lib/routing.js']) {
+    assert.ok(!readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('toolkit'), f);
   }
 });
