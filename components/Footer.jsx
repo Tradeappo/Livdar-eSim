@@ -49,6 +49,8 @@ export default function Footer({ locale }) {
             <ul>
               <li><a href={WALKING_TOUR_PATH}>Walking Tour</a></li>
               {atlas ? <li><a href={'/' + locale + '/atlas/'}>Atlas</a></li> : null}
+              {/* LIVDAR Tools exist in English only (lib/toolkit/registry.js). */}
+              {locale === 'en' ? <li><a href="/en/toolkit/">Free tools</a></li> : null}
             </ul>
           </div>
           {/* Linked only where the page exists. The footer used to point at

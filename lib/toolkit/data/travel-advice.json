@@ -1,0 +1,552 @@
+{
+ "builtFrom": "scripts/toolkit/travel-advice.py",
+ "asOf": "2026-12-15",
+ "policy": "Countries are left out when the US Department of State advises Level 3 (Reconsider travel) or Level 4 (Do not travel), or when the UK FCDO advises against all or all but essential travel to the whole country. Where the FCDO advises against travel to parts of a country only, its cities are listed with a notice.",
+ "sources": {
+  "us": {
+   "name": "US Department of State travel advisories",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html",
+   "licence": "Public domain, work of the US federal government (17 U.S.C. 105)",
+   "capturedOn": "2026-12-15"
+  },
+  "uk": {
+   "name": "UK FCDO foreign travel advice (GOV.UK)",
+   "url": "https://www.gov.uk/foreign-travel-advice",
+   "licence": "Open Government Licence v3.0",
+   "capturedOn": "2026-12-15"
+  }
+ },
+ "countries": {
+  "AE": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+  },
+  "AF": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/afghanistan"
+  },
+  "AM": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.arm.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/armenia"
+  },
+  "AO": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ago.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/angola"
+  },
+  "AZ": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aze.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/azerbaijan"
+  },
+  "BD": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bgd.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/bangladesh"
+  },
+  "BF": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bfa.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/burkina-faso"
+  },
+  "BO": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bol.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/bolivia"
+  },
+  "BR": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bra.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/brazil"
+  },
+  "BY": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.blr.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/belarus"
+  },
+  "CD": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cod.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/democratic-republic-of-the-congo"
+  },
+  "CG": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cog.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/congo"
+  },
+  "CI": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.civ.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire"
+  },
+  "CM": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cmr.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/cameroon"
+  },
+  "CO": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.col.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/colombia"
+  },
+  "CU": {
+   "action": "exclude",
+   "reasons": [
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/cuba"
+  },
+  "DZ": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dza.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/algeria"
+  },
+  "EC": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ecu.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/ecuador"
+  },
+  "EG": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.egy.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/egypt"
+  },
+  "ET": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/ethiopia"
+  },
+  "GE": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.geo.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/georgia"
+  },
+  "GH": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gha.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/ghana"
+  },
+  "GT": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gtm.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/guatemala"
+  },
+  "GY": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.guy.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/guyana"
+  },
+  "HT": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hti.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/haiti"
+  },
+  "IL": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.isr.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/israel"
+  },
+  "IN": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ind.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/india"
+  },
+  "IQ": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irq.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/iraq"
+  },
+  "IR": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/iran"
+  },
+  "JO": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/jordan"
+  },
+  "KE": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/kenya"
+  },
+  "KH": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.khm.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/cambodia"
+  },
+  "KP": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.prk.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/north-korea"
+  },
+  "LB": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lbn.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/lebanon"
+  },
+  "LY": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lby.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/libya"
+  },
+  "MD": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mda.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/moldova"
+  },
+  "ML": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mli.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/mali"
+  },
+  "MM": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mmr.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/myanmar"
+  },
+  "MR": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mrt.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/mauritania"
+  },
+  "MX": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mex.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/mexico"
+  },
+  "MY": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mys.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/malaysia"
+  },
+  "MZ": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.moz.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/mozambique"
+  },
+  "NE": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ner.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/niger"
+  },
+  "NG": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nga.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/nigeria"
+  },
+  "OM": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/oman"
+  },
+  "PE": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.per.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/peru"
+  },
+  "PH": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.phl.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/philippines"
+  },
+  "PK": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/pakistan"
+  },
+  "QA": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/qatar"
+  },
+  "RU": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.rus.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/russia"
+  },
+  "RW": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.rwa.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/rwanda"
+  },
+  "SA": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/saudi-arabia"
+  },
+  "SD": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/sudan"
+  },
+  "SO": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.som.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/somalia"
+  },
+  "SY": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.syr.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/syria"
+  },
+  "TD": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tcd.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/chad"
+  },
+  "TG": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tgo.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/togo"
+  },
+  "TH": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tha.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/thailand"
+  },
+  "TN": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tun.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/tunisia"
+  },
+  "TR": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tur.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/turkey"
+  },
+  "TZ": {
+   "action": "partial",
+   "reasons": [
+    "fcdo-parts"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tza.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/tanzania"
+  },
+  "UA": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ukr.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/ukraine"
+  },
+  "UG": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.uga.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/uganda"
+  },
+  "VE": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-3"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ven.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/venezuela"
+  },
+  "YE": {
+   "action": "exclude",
+   "reasons": [
+    "us-level-4",
+    "fcdo-whole-country"
+   ],
+   "us": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.yem.html",
+   "uk": "https://www.gov.uk/foreign-travel-advice/yemen"
+  }
+ }
+}

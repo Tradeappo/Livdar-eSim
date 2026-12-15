@@ -23,6 +23,7 @@ import { atlasSitemapIds, atlasSitemapEntries } from '../lib/atlas/sitemap.js';
 import { atlasAlternates } from '../lib/atlas/serve.js';
 import { buildModel as buildAtlasModel } from '../lib/atlas/model.js';
 import { parseKey as parseAtlasKey } from '../lib/atlas/taxonomy.js';
+import { toolkitSitemapEntries, TOOLKIT_SITEMAP_ID } from '../lib/toolkit/sitemap.js';
 import { sitemapIds as atlasPageSitemapIds, sitemapEntries as atlasPageSitemapEntries, isPagesSitemap, isDirectorySitemap, directoryEntries, hubEntries } from '../lib/atlas/sitemap-pages.js';
 
 const REGION_IDS = REGIONS.filter((r) => r.id !== 'global').map((r) => r.id);
@@ -39,7 +40,8 @@ export async function generateSitemaps() {
   // Livdar Atlas: published pages only, one file per locale and page family.
   // The data page families are split by language and surface instead, so a
   // crawl log answers the surface question without a join.
-  return ids.concat(atlasSitemapIds(loadAtlas())).concat(atlasPageSitemapIds());
+  // LIVDAR Tools: the hub and its tools, English only, one file.
+  return ids.concat(atlasSitemapIds(loadAtlas())).concat(atlasPageSitemapIds()).concat([{ id: TOOLKIT_SITEMAP_ID }]);
 }
 
 function entry(path, alternates, priority, changeFrequency, family = 'core') {
@@ -83,6 +85,7 @@ function guideEntries(locale) {
 
 export default async function sitemap({ id }) {
   const raw = String(id || '');
+  if (raw === TOOLKIT_SITEMAP_ID) return toolkitSitemapEntries();
   // The Atlas crawl directories, one entry per language the manifest publishes in. This used
   // to be a line in coreEntries() below, which runs only for the three locales with an eSIM
   // market, so it declared /ro/atlas/ (which has no Atlas pages and answers 404) and omitted
