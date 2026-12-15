@@ -5,6 +5,7 @@ import Header from '../Header.jsx';
 import Footer from '../Footer.jsx';
 import JsonLd from '../JsonLd.jsx';
 import { atlasSchema } from '../../lib/atlas/schema.js';
+import { breadcrumbTrail } from '../../lib/atlas/crumb-root.js';
 import { AtlasCtaPair } from './AtlasCta.jsx';
 import AtlasTool from './AtlasTool.jsx';
 import { toolUi, inputTerm, cardUi, verdictLabel } from '../../lib/atlas/content/terms.js';
@@ -65,14 +66,17 @@ export default function AtlasPage({ model, alternatePaths }) {
               So the model's list is rendered on its own, and the root's href is resolved
               against what the locale actually publishes. The manifests are untouched: the
               500 pages' data is right, it was the rendering that was wrong. */}
+          {/* The trail comes from breadcrumbTrail() (lib/atlas/crumb-root.js), the same
+              function the BreadcrumbList JSON-LD uses. Only the root crumb takes crumbRoot;
+              before, crumb 0 took it on EVERY model, so on the legacy pages, whose first
+              crumb is their section hub, "Cities" linked to /{lang}/ instead of the hub. */}
           <nav className="atlas-crumbs" aria-label={t('crumbs')}>
-            {model.breadcrumbs.map((b, i) => {
-              const last = i === model.breadcrumbs.length - 1;
-              const href = i === 0 ? crumbRoot : b.href;
+            {breadcrumbTrail(model, crumbRoot).map((b, i, trail) => {
+              const last = i === trail.length - 1;
               return (
                 <span key={i}>
                   {i ? ' / ' : null}
-                  {href && !last ? <a href={href}>{b.name}</a> : <span>{b.name}</span>}
+                  {b.href && !last ? <a href={b.href}>{b.name}</a> : <span>{b.name}</span>}
                 </span>
               );
             })}
