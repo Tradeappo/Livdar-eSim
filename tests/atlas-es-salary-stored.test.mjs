@@ -39,7 +39,10 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
 // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
 // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-const FROZEN = '51376c3675eedf9bbf0e9574c2bcff96d63b247ae8fbc222a26e8eda7e92c95d';
+// Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+// inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+// tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+const FROZEN = 'fc8a4b7a94307b826fe6501a00050d998b3f792cfe532ab03605e881a575fe3d';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
