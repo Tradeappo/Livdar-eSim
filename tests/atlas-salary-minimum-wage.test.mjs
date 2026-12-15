@@ -45,6 +45,12 @@ test('every language has a minimum-wage marker and a description variant without
   }
 });
 
+// A Spanish page of a country without a minimum wage states the absence
+// ("no tiene salario mínimo legal", tests/atlas-es-salary-no-minimum.test.mjs).
+// That names no minimum wage figure, so it does not count as a claim of one.
+const STATES_ABSENCE = /no tiene salario mínimo legal/;
+const claimsMinimum = (lang, d) => MARKER[lang].test(d) && !STATES_ABSENCE.test(d);
+
 test('the generator names the minimum wage only for countries whose data has one', () => {
   const cases = [
     { path: '/en/salaries/spain/', entity: 'ES', language: 'en', has: true },
@@ -61,15 +67,14 @@ test('the generator names the minimum wage only for countries whose data has one
     assert.equal(forCountry(k.entity).hasMinimumWage, k.has, k.entity + ' minimum wage in the data');
     const m = build(page, { now: new Date() });
     assert.ok(!m.refused, k.path + ' refused: ' + m.refused);
-    if (k.has) assert.match(m.description, MARKER[k.language], k.path);
-    else assert.doesNotMatch(m.description, MARKER[k.language], k.path);
+    assert.equal(claimsMinimum(k.language, m.description), k.has, k.path);
   }
   // And across every salary page in the published cohorts.
   for (const page of all.filter((p) => p.family === 'work.country-salaries')) {
     const m = build(page, { now: new Date() });
     assert.ok(!m.refused, page.path + ' refused: ' + m.refused);
     const lang = page.path.split('/')[1];
-    assert.equal(MARKER[lang].test(m.description), forCountry(page.entity).hasMinimumWage, page.path);
+    assert.equal(claimsMinimum(lang, m.description), forCountry(page.entity).hasMinimumWage, page.path);
   }
 });
 
@@ -99,10 +104,17 @@ const CHANGED = {
 const FROZEN = {
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-  '001': '98896f92a15c90881e022cd4920b93a00d0a92ae4e22856c9bd531d442976097',
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
+  // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
+  // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  '001': '0f8aeb006cee0cb6d952bfe9e985a361f56e93f02b4a3ec2cef02ffe2b6c5900',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-  '002': '21449b35136e16914e63e77b79e6bb6332c9f3835f204672ba351123b5253c7d',
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
+  // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
+  // plus the text of links and calls to action pointing at it
+  // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  '002': '4012692576dd2b69ae9199b2931ed11e7bc6c2b282b50301965d754b7d5565b2',
 };
 
 for (const c of ['001', '002']) {

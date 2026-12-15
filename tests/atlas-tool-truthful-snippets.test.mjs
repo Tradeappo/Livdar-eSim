@@ -177,7 +177,10 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the travel budget snippets in en, fr and ja: the digest with
   // the six pages' title and description blanked is the same on the base
   // (e8bd3c3) and on this change.
-  assert.equal(h.digest('hex'), 'a2126ee389cdfad1605c5fd5f2077f99355cdc76d5e871914efacb73e78549b5');
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
+  // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
+  // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  assert.equal(h.digest('hex'), '1b1aac97fc023d155f38755c7b844d1d75971326e7d241c79f3a57915909d96f');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -189,5 +192,9 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   }
   assert.equal(stored2.length, 250);
   // Same digest on the base (e8bd3c3) and on this change.
-  assert.equal(h.digest('hex'), 'efd03cf3e1b05b660d94314c3c8ac88be3ce3263b76d9dbb78cc7414baa3cc9b');
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
+  // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
+  // plus the text of links and calls to action pointing at it
+  // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  assert.equal(h.digest('hex'), '056905fc942406e658e31991296199314690bf24161221f1938ce034d939a983');
 });

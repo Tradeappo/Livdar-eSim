@@ -110,5 +110,8 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Same digest on the base (b5143ba) and on this change.
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-  assert.equal(h.digest('hex'), '30a70f482125282d5c1e3f090f1bbf4369ae372165296c8420a121eecfee069b');
+  // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
+  // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
+  // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+  assert.equal(h.digest('hex'), 'bed0dda0a0df1c43447901698e61e87bd1ca9853afb31d18040613feee5bfa91');
 });

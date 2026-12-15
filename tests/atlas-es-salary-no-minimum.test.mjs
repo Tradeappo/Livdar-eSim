@@ -1,0 +1,168 @@
+// The Spanish salary page of a country without a statutory minimum wage
+// answers that first. Searchers on /es/salarios/italia/ ask whether Italy has
+// a minimum wage at all; the page used to say so only in its third paragraph.
+//
+// The branch is data-driven: it is taken only when Eurostat lists the country
+// without a national statutory minimum wage (NO_STATUTORY_MINIMUM in
+// lib/atlas/salary.js: DK, IT, AT, FI, SE as of 1 July 2026) AND the salary
+// store holds no minimum wage series for it, and only for the Spanish copy.
+// "CCNL" is the Italian term and is used for Italy only.
+//
+// The page is served from the stored model in cohort-002-pages.json, so the
+// stored model is checked against the generator, and the rest of the cohort
+// file is pinned so this change carries nothing else.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { build } from '../lib/atlas/atlas-model.js';
+import { PACKS } from '../lib/atlas/content/lang/index.js';
+import { forCountry, NO_STATUTORY_MINIMUM } from '../lib/atlas/salary.js';
+
+const ROOT = new URL('../', import.meta.url);
+const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
+const NOW = new Date('2026-12-15T00:00:00Z');
+const PATH = '/es/salarios/italia/';
+
+// The approved copy (seo-qa review 2, "Approved final", and Revision 1 for
+// intro, questions and source).
+const APPROVED = {
+  title: 'Salario medio en Italia (2025) y sin salario mínimo legal',
+  description: 'Italia no tiene salario mínimo legal: los suelos se pactan por sector en convenios (CCNL). Salario medio 2025: 3338 euros brutos y 2316 netos al mes.',
+  h1: 'Salario medio y salario mínimo en Italia',
+  intro: 'Italia no tiene un salario mínimo fijado por ley: según Eurostat, a julio de 2026 era uno de los cinco países de la UE sin salario mínimo nacional, y los suelos salariales se pactan sector por sector en los convenios colectivos (los CCNL). Como referencia, en 2025 una persona sola sin hijos con el salario medio del país cobraba 3338 euros brutos y 2316 netos al mes, con datos de Eurostat.',
+  faq: [
+    { q: '¿Hay salario mínimo en Italia?', a: 'No. Según Eurostat, a 1 de julio de 2026 Italia era, junto a Dinamarca, Austria, Finlandia y Suecia, uno de los cinco países de la UE sin salario mínimo nacional.' },
+    { q: '¿Cómo se fija entonces el sueldo mínimo en Italia?', a: 'En los convenios colectivos nacionales de sector (CCNL), que fijan sus propios mínimos sector por sector. Por eso no hay una cifra única para todo el país.' },
+    { q: '¿Es antes o después de impuestos?', a: 'Están las dos cifras. El bruto es antes del impuesto sobre la renta y las cotizaciones sociales, el neto después, y la distancia entre ambas es la retención que aparece en esta página.' },
+    { q: '¿Cobra todo el mundo 2316 euros al mes?', a: 'No. Es la media de una persona sola con salario medio en 2025. Lo que cobra cada uno depende del oficio, del sector, de la región y de la empresa, y esta serie no separa nada de eso.' },
+  ],
+  source: {
+    source: 'Eurostat',
+    dataset: 'Minimum wage statistics (Statistics Explained, data extracted July 2026)',
+    licence: 'Eurostat reuse policy, commercial reuse permitted with attribution',
+    observedAt: '2026-07-01',
+    confidence: 'official',
+    derivation: null,
+    attribution: 'Eurostat, Minimum wage statistics (Eurostat reuse policy, commercial reuse permitted with attribution)',
+  },
+};
+const OLD_NO_MINIMUM = 'Italia no tiene salario mínimo fijado por ley.';
+
+const cohort = read('data/atlas/cohorts/cohort-002.json');
+const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
+const italy = cohort.pages.find((p) => p.path === PATH);
+
+test('the no-minimum list is Eurostat\'s and agrees with the salary store', () => {
+  assert.deepEqual(NO_STATUTORY_MINIMUM.countries, ['DK', 'IT', 'AT', 'FI', 'SE']);
+  assert.equal(NO_STATUTORY_MINIMUM.asOf, '2026-07-01');
+  for (const c of NO_STATUTORY_MINIMUM.countries) assert.equal(forCountry(c).hasMinimumWage, false, c);
+});
+
+test('/es/salarios/italia/ is generated answer-first with the approved copy', () => {
+  const m = build({ ...italy, cohort: '002' }, { now: NOW });
+  assert.ok(!m.refused, m.refused);
+  assert.equal(m.title, APPROVED.title);
+  assert.equal(m.description, APPROVED.description);
+  assert.equal(m.h1, APPROVED.h1);
+  assert.ok(m.title.length <= 60 && m.description.length <= 155);
+  assert.equal(m.paragraphs[0], APPROVED.intro);
+  assert.ok(!m.paragraphs.some((p) => p.startsWith(OLD_NO_MINIMUM)), 'the separate no-minimum paragraph is dropped');
+  assert.equal(m.paragraphs.join(' ').split('salario mínimo fijado por ley').length - 1, 1);
+  assert.deepEqual(m.faq, APPROVED.faq);
+  assert.equal(m.sources.length, 2);
+  assert.equal(m.sources[0].dataset, 'salary-data-verified');
+  assert.deepEqual(m.sources[1], APPROVED.source);
+  assert.deepEqual(Object.keys(m.sources[1]), Object.keys(m.sources[0]), 'same schema keys as the existing entry');
+  assert.equal(m.path, PATH);
+  assert.equal(m.canonical, 'https://livdar.com' + PATH);
+  assert.deepEqual(m.alternates, italy.alternates);
+});
+
+test('the stored model of /es/salarios/italia/ equals the generator', () => {
+  const m = build({ ...italy, cohort: '002' }, { now: NOW });
+  const s = stored.find((p) => p.path === PATH);
+  for (const f of ['title', 'description', 'h1', 'paragraphs', 'faq', 'sources', 'sections', 'breadcrumbs', 'facts', 'table', 'alternates', 'canonical']) {
+    assert.deepEqual(s[f], m[f], f);
+  }
+});
+
+test('the other no-minimum countries never get the Italian term CCNL', () => {
+  for (const c of ['DK', 'AT', 'FI', 'SE']) {
+    const m = build({ ...italy, entity: c, keyword: 'salario medio x', path: undefined, cohort: '002' }, { now: NOW });
+    assert.ok(!m.refused, c + ' ' + m.refused);
+    const text = [m.title, m.description, m.h1, ...m.paragraphs, ...m.faq.flatMap((q) => [q.q, q.a])].join(' ');
+    assert.doesNotMatch(text, /CCNL|nacionales de sector/, c);
+    assert.match(m.title, /sin salario mínimo legal$/, c);
+    assert.match(m.faq[0].a, /uno de los cinco países de la UE/, c);
+  }
+});
+
+test('countries with a minimum wage and other languages keep the old copy', () => {
+  const es = PACKS.es.salaryPage;
+  const args = { c: 'Polonia', year: 2025 };
+  assert.equal(es.title('Salario medio Polonia', args), 'Salario medio en Polonia en euros (2025): bruto y neto');
+  assert.equal(es.h1('Salario medio Polonia'), 'Salario medio Polonia');
+  assert.equal(es.description({ c: 'Polonia', net: '1', year: 2025, minimum: true }), 'Polonia: lo que se paga, según la estadística oficial europea de ingresos: 1 euros netos al mes de media para 2025, junto al bruto y al mínimo legal.');
+  assert.equal(es.faq({ c: 'Polonia', net: '1', year: 2025 }).length, 2);
+  // No other Spanish salary page in the cohorts takes the branch.
+  for (const page of cohort.pages.filter((p) => p.family === 'work.country-salaries' && p.path !== PATH)) {
+    const m = build({ ...page, cohort: '002' }, { now: NOW });
+    assert.doesNotMatch(m.title, /sin salario mínimo|sans salaire minimum/, page.path);
+    assert.ok(!m.sources.some((s) => s.dataset === APPROVED.source.dataset), page.path + ' cites the minimum wage record');
+  }
+});
+
+// The new H1 is also the text other pages use for their link to this page
+// (related links, atlas-links.js) and for a call to action pointing at it
+// (atlas-cta.js). Those derived labels are materialised too: seven related
+// links in cohort 002 and one call to action in cohort 001.
+const DERIVED = {
+  '001': { cta: ['/es/coste-de-vida/italia/'], links: [] },
+  '002': {
+    cta: [],
+    links: ['/es/salarios/espana/', '/es/salarios/alemania/', '/es/salarios/francia/', '/es/salarios/polonia/',
+      '/es/herramientas/donde-alojarse/', '/es/herramientas/donde-emigrar/', '/es/herramientas/calcular-presupuesto-de-viaje/'],
+  },
+};
+
+test('every stored link and call to action into /es/salarios/italia/ uses its current heading', () => {
+  for (const c of ['001', '002', '003', '004']) {
+    const pages = read('data/atlas/cohorts/cohort-' + c + '-pages.json').pages;
+    const links = pages.filter((p) => (p.links || []).some((l) => l.href === PATH));
+    const ctas = pages.filter((p) => Object.values(p.cta || {}).some((x) => x && x.href === PATH));
+    assert.deepEqual(links.map((p) => p.path), (DERIVED[c] || { links: [] }).links, c + ' links');
+    assert.deepEqual(ctas.map((p) => p.path), (DERIVED[c] || { cta: [] }).cta, c + ' cta');
+    for (const p of links) for (const l of p.links) if (l.href === PATH) assert.equal(l.text, APPROVED.h1, p.path);
+    for (const p of ctas) for (const x of Object.values(p.cta)) if (x && x.href === PATH) assert.equal(x.label, APPROVED.h1, p.path);
+  }
+});
+
+// sha256 over every stored page of cohorts 001 and 002 in order, with only the
+// fields this change materialises blanked: the listed fields of
+// /es/salarios/italia/ and the text of links and calls to action pointing at
+// it. Equal on the base commit and after the change, so nothing else moved.
+const CHANGED_FIELDS = ['title', 'description', 'h1', 'paragraphs', 'faq', 'sources', 'sections', 'breadcrumbs'];
+const blank = (p) => {
+  if (p.path === PATH) return { ...p, ...Object.fromEntries(CHANGED_FIELDS.map((f) => [f, null])) };
+  const links = (p.links || []).map((l) => (l.href === PATH ? { ...l, text: null } : l));
+  const cta = p.cta && Object.fromEntries(Object.entries(p.cta).map(([k, x]) => [k, x && x.href === PATH ? { ...x, label: null } : x]));
+  return { ...p, ...(p.links ? { links } : {}), ...(p.cta ? { cta } : {}) };
+};
+const FROZEN = {
+  '001': '6e01a5a9a2f62860f39dbb2d3cb9d058760a2f0ea9930e74b234aa25d839fbe2',
+  '002': '75c0bbbb96787912091aa714f881ee8abdcebe57fa12011b3e6f57e161c5fa3d',
+};
+
+for (const c of ['001', '002']) {
+  test('cohort ' + c + ': nothing but the materialised fields changed in the stored models', () => {
+    const pages = read('data/atlas/cohorts/cohort-' + c + '-pages.json').pages;
+    const h = createHash('sha256');
+    for (const p of pages) {
+      h.update(JSON.stringify(blank(p)));
+      h.update('\n');
+    }
+    assert.equal(pages.length, 250);
+    assert.equal(h.digest('hex'), FROZEN[c]);
+  });
+}

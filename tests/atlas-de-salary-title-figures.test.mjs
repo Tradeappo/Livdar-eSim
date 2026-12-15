@@ -74,7 +74,11 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // nothing but those five titles moved (other languages included).
 // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
 // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
-const FROZEN = 'e40c72a6a67d3c7382067dcf1d8c9b3cccc00ccab348724cc38c5f9850d9fabc';
+// Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
+// title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
+// plus the text of links and calls to action pointing at it
+// (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
+const FROZEN = 'd3032f46f2f02082538ad86ce2ee2d9186b24326228d69172d1f938cb30c8f8e';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

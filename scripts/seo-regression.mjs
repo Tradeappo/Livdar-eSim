@@ -20,18 +20,26 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
-    fields: ['title'],
-    paths: ['/es/salarios/alemania/', '/es/salarios/espana/', '/es/salarios/francia/', '/es/salarios/italia/', '/es/salarios/polonia/'],
+    fields: ['title', 'description', 'h1'],
+    paths: ['/es/salarios/italia/'],
     reason:
-      'Spanish Atlas salary titles now state that the figures are in euros and give the earnings year (Eurostat gross and net), e.g. "Salario medio en Polonia en euros (2025): bruto y neto". The minimum wage is no longer named in the title because it is measured for a different year and Italy has none by law. H1, canonical, description and body are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
+      'Answer-first copy for a country without a statutory minimum wage. Title "Salario medio en Italia (2025) y sin salario mínimo legal", H1 "Salario medio y salario mínimo en Italia" and the description now say first that Italy has no statutory minimum wage and that wage floors are set by sector in collective agreements (CCNL), followed by the Eurostat 2025 gross and net figures. The claim is sourced to Eurostat, Minimum wage statistics (no national minimum wage in Denmark, Italy, Austria, Finland and Sweden as of 1 July 2026), which is added to the page sources. Body: the first paragraph carries the dated answer, the separate no-minimum paragraph is dropped, and two questions are prepended to the FAQ. The new H1 is also the derived text of the seven related links and one call to action that point at this page. Supersedes the earlier title and description declarations for this path. URL, canonical, hreflang and sitemap membership are unchanged, and the generator leaves lastmod unchanged (it is the cohort live date). Atlas pages are served from R2 models, so this drift reaches production only through an R2 release; because the body changes, docs/atlas-r2-maintenance.md treats it as a material edit whose release sets lastmod on the actual release day.',
+  },
+  {
+    fields: ['title'],
+    // /es/salarios/italia/ moved to its own entry above (answer-first no-minimum-wage copy).
+    paths: ['/es/salarios/alemania/', '/es/salarios/espana/', '/es/salarios/francia/', '/es/salarios/polonia/'],
+    reason:
+      'Spanish Atlas salary titles now state that the figures are in euros and give the earnings year (Eurostat gross and net), e.g. "Salario medio en Polonia en euros (2025): bruto y neto". The minimum wage is not named in these titles because it is measured for a different year than the earnings. H1, canonical, description and body are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },
   {
     fields: ['description'],
     paths: [
       '/en/salaries/austria/', '/en/salaries/denmark/', '/en/salaries/finland/', '/en/salaries/italy/', '/en/salaries/sweden/',
-      '/de/gehaelter/daenemark/', '/es/salarios/italia/', '/fr/salaires/danemark/', '/fr/salaires/italie/', '/it/stipendi/austria/',
+      '/de/gehaelter/daenemark/', '/fr/salaires/danemark/', '/fr/salaires/italie/', '/it/stipendi/austria/',
       '/it/stipendi/danimarca/', '/it/stipendi/italia/', '/pl/wynagrodzenia/dania/', '/pl/wynagrodzenia/szwecja/',
     ],
+    // /es/salarios/italia/ moved to its own entry above (answer-first no-minimum-wage copy).
     reason:
       'Atlas salary descriptions no longer say the page shows a statutory minimum wage for countries whose salary data has none (Austria, Denmark, Finland, Italy, Sweden); the clause is dropped, the rest of the sentence is unchanged. Title, H1, canonical, hreflang, body and lastmod are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through a scoped R2 maintenance release.',
   },

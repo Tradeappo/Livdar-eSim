@@ -31,6 +31,13 @@ test('Spanish salary titles state euros and the earnings year, not the minimum w
     const d = forCountry(p.entity);
     // The year in the title is the gross/net year, never the minimum wage year.
     const earnings = (d.measures.grossMonthly || d.measures.netMonthly).observedAt;
+    // A country without a statutory minimum wage answers that first instead
+    // (tests/atlas-es-salary-no-minimum.test.mjs); it names no minimum figure.
+    if (!d.hasMinimumWage) {
+      assert.ok(m.title.endsWith(' (' + earnings + ') y sin salario mínimo legal'), p.path + ': ' + m.title);
+      assert.ok(m.title.length <= 60, p.path + ' title is ' + m.title.length + ' characters');
+      continue;
+    }
     assert.ok(m.title.includes('en euros (' + earnings + ')'), p.path + ': ' + m.title);
     assert.ok(!/m[ií]nimo/i.test(m.title), p.path + ' still names the minimum wage: ' + m.title);
     assert.ok(m.title.length <= 65, p.path + ' title is ' + m.title.length + ' characters');

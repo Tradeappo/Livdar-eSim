@@ -4990,7 +4990,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "sibling-entities"
     },
@@ -49355,7 +49355,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "sibling-entities"
     },
@@ -59499,7 +59499,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "sibling-entities"
     },
@@ -67098,9 +67098,9 @@
    }
   },
   {
-   "h1": "Salario medio Italia",
-   "title": "Salario medio en Italia en euros (2025): bruto y neto",
-   "description": "Italia: lo que se paga, según la estadística oficial europea de ingresos: 2316 euros netos al mes de media para 2025, junto al bruto.",
+   "h1": "Salario medio y salario mínimo en Italia",
+   "title": "Salario medio en Italia (2025) y sin salario mínimo legal",
+   "description": "Italia no tiene salario mínimo legal: los suelos se pactan por sector en convenios (CCNL). Salario medio 2025: 3338 euros brutos y 2316 netos al mes.",
    "facts": [
     {
      "label": "Salario bruto medio mensual",
@@ -67116,9 +67116,8 @@
     }
    ],
    "paragraphs": [
-    "Italia paga de media 3338 euros al mes en bruto y 2316 en neto, medido para 2025. Las dos cifras describen a una persona sola sin hijos con salario medio, que es el caso que publica la fuente.",
+    "Italia no tiene un salario mínimo fijado por ley: según Eurostat, a julio de 2026 era uno de los cinco países de la UE sin salario mínimo nacional, y los suelos salariales se pactan sector por sector en los convenios colectivos (los CCNL). Como referencia, en 2025 una persona sola sin hijos con el salario medio del país cobraba 3338 euros brutos y 2316 netos al mes, con datos de Eurostat.",
     "Italia se queda alrededor de un 30,6 por ciento del salario bruto en impuestos y cotizaciones, que es la distancia entre las dos cifras de arriba y no un tipo que se cobre a nadie.",
-    "Italia no tiene salario mínimo fijado por ley. Allí los suelos salariales se pactan por convenio colectivo en cada sector, así que no hay una cifra nacional única que citar.",
     "Italia ocupa el puesto 12 de 27 países de la serie en salario neto, y el país que queda en medio está en 2106 euros al mes.",
     "Eso deja a Italia alrededor de un 10 por ciento por encima de la mediana de estos 27 países, que es de 2106 al mes.",
     "En la misma serie Italia queda entre Chipre con 2362 y España con 2253, que es lo que un puesto por sí solo no dice.",
@@ -67154,6 +67153,14 @@
    },
    "faq": [
     {
+     "q": "¿Hay salario mínimo en Italia?",
+     "a": "No. Según Eurostat, a 1 de julio de 2026 Italia era, junto a Dinamarca, Austria, Finlandia y Suecia, uno de los cinco países de la UE sin salario mínimo nacional."
+    },
+    {
+     "q": "¿Cómo se fija entonces el sueldo mínimo en Italia?",
+     "a": "En los convenios colectivos nacionales de sector (CCNL), que fijan sus propios mínimos sector por sector. Por eso no hay una cifra única para todo el país."
+    },
+    {
      "q": "¿Es antes o después de impuestos?",
      "a": "Están las dos cifras. El bruto es antes del impuesto sobre la renta y las cotizaciones sociales, el neto después, y la distancia entre ambas es la retención que aparece en esta página."
     },
@@ -67171,6 +67178,15 @@
      "confidence": "official",
      "derivation": null,
      "attribution": "Eurostat, salary-data-verified (Eurostat reuse policy, commercial reuse permitted with attribution)"
+    },
+    {
+     "source": "Eurostat",
+     "dataset": "Minimum wage statistics (Statistics Explained, data extracted July 2026)",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "observedAt": "2026-07-01",
+     "confidence": "official",
+     "derivation": null,
+     "attribution": "Eurostat, Minimum wage statistics (Eurostat reuse policy, commercial reuse permitted with attribution)"
     }
    ],
    "schemaType": "Dataset",
@@ -67205,7 +67221,7 @@
      "href": "/es/"
     },
     {
-     "name": "Salario medio Italia"
+     "name": "Salario medio y salario mínimo en Italia"
     }
    ],
    "labels": {
@@ -67271,9 +67287,8 @@
     {
      "heading": null,
      "paragraphs": [
-      "Italia paga de media 3338 euros al mes en bruto y 2316 en neto, medido para 2025. Las dos cifras describen a una persona sola sin hijos con salario medio, que es el caso que publica la fuente.",
+      "Italia no tiene un salario mínimo fijado por ley: según Eurostat, a julio de 2026 era uno de los cinco países de la UE sin salario mínimo nacional, y los suelos salariales se pactan sector por sector en los convenios colectivos (los CCNL). Como referencia, en 2025 una persona sola sin hijos con el salario medio del país cobraba 3338 euros brutos y 2316 netos al mes, con datos de Eurostat.",
       "Italia se queda alrededor de un 30,6 por ciento del salario bruto en impuestos y cotizaciones, que es la distancia entre las dos cifras de arriba y no un tipo que se cobre a nadie.",
-      "Italia no tiene salario mínimo fijado por ley. Allí los suelos salariales se pactan por convenio colectivo en cada sector, así que no hay una cifra nacional única que citar.",
       "Italia ocupa el puesto 12 de 27 países de la serie en salario neto, y el país que queda en medio está en 2106 euros al mes.",
       "Eso deja a Italia alrededor de un 10 por ciento por encima de la mediana de estos 27 países, que es de 2106 al mes.",
       "En la misma serie Italia queda entre Chipre con 2362 y España con 2253, que es lo que un puesto por sí solo no dice.",
@@ -67470,7 +67485,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "sibling-entities"
     },
@@ -79023,7 +79038,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "fill"
     },
@@ -96730,7 +96745,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "fill"
     },
@@ -103143,7 +103158,7 @@
     },
     {
      "href": "/es/salarios/italia/",
-     "text": "Salario medio Italia",
+     "text": "Salario medio y salario mínimo en Italia",
      "family": "work.country-salaries",
      "reason": "fill"
     },
