@@ -102,10 +102,12 @@ export const worldBankRatio = defineAdapter({
   mapEntity: (iso3) => ISO3_TO_ISO2[iso3] || null,
 });
 
-export function run({ now = new Date() } = {}) {
-  const eu = read('data/atlas/sources/cost-of-living/eurostat-prc-ppp-ind-1-2025.json');
-  const wb = read('data/atlas/sources/cost-of-living/worldbank-price-level-2025.json');
-  const hicp = read('data/atlas/sources/cost-of-living/eurostat-hicp-2025.json');
+// `payloads` lets a test hand in a captured payload in place of a stored file
+// (for example an HICP payload without a period); the CLI never passes it.
+export function run({ now = new Date(), payloads = {} } = {}) {
+  const eu = payloads.eurostat ?? read('data/atlas/sources/cost-of-living/eurostat-prc-ppp-ind-1-2025.json');
+  const wb = payloads.worldBank ?? read('data/atlas/sources/cost-of-living/worldbank-price-level-2025.json');
+  const hicp = payloads.hicp ?? read('data/atlas/sources/cost-of-living/eurostat-hicp-2025.json');
 
   const a = ingest(eurostatPli, eu, { now });
   const b = ingest(worldBankRatio, wb, { now });

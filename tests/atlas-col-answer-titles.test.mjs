@@ -116,5 +116,9 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  assert.equal(h.digest('hex'), 'b20b32e0408535b470b2c5ef350af13882b73f4f52b0750247316f9535c4211b');
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  assert.equal(h.digest('hex'), '3dc7324e039d72edd9f02db13d586462104e2ee27eead20c02a7717d10681652');
 });

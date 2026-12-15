@@ -81,7 +81,11 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
 // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
 // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-const FROZEN = 'c6c9778408801a5fea93ff5b0c9e5b3f4e6a54a77e8d961e7002332fa8943373';
+// Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+// A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+// table and the basket spread sentence of the country cost of living pages changed
+// (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+const FROZEN = '5284134253f1da95fdb75f168c7e225a5403388bd130ff9dec1770a3cf3870c0';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

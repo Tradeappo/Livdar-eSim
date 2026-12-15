@@ -93,7 +93,11 @@ const FROZEN = {
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  '001': '00a15f6bbe98d3f70d58d76300fc45d6a2bac9f74419221e419b381c2b301d72',
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  '001': '35950cf154c044c2d6ada37d0c90333b8256690a4496f9a92a9486a0967b6314',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
@@ -103,7 +107,11 @@ const FROZEN = {
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  '002': 'ffd56313ecc6e3c125821ecb21c5c27bc2e12cdeb22d45d711dafad6ed445462',
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  '002': 'b634a3543dcda2517118fd5dff4fd38a07f39ccbbc8c4cc45a1ae6b913f18f95',
 };
 
 for (const c of ['001', '002']) {

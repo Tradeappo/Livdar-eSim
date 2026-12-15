@@ -55,7 +55,11 @@ const FROZEN = {
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  '001': '74995b873bb2cc217e79a1230558943608652d2dbab981654907d23199764d69',
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  '001': '28c96ab9a027e9390c52fed9f6893460ecc4ada80208b0d96eb44a039ecb1386',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -63,7 +67,11 @@ const FROZEN = {
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  '002': '20d5f9ca6bdf39c937cc46f2948c843cb2a6054de0015924ee2055cee569f8b6',
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  '002': '663d3211375b43f9a98a1e1ecf2979b6b5a105da8e075fd914c75af1c12f2e22',
 };
 
 for (const c of COHORTS) {

@@ -183,7 +183,11 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  assert.equal(h.digest('hex'), 'dcee3cf1e01bd921d0bdf4cbe415b8015a98b3bf098ffcce2ce0e353b89e960d');
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  assert.equal(h.digest('hex'), '0460fb1e0ed3e05e0a0d08db0b18a9dbdd81790d45fcf1aa419916dd1d101aab');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -202,5 +206,9 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  assert.equal(h.digest('hex'), 'e6080009b4956bc9ee690ac9f5869ea803f0cca5fe9ac3babb632034df10770d');
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  assert.equal(h.digest('hex'), '9bc37b7b88b6cac29683664dc1933f419c5d289f654a4ffae414111ce9dc2eaa');
 });
