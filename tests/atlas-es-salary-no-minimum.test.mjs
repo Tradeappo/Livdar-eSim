@@ -153,11 +153,19 @@ const FROZEN = {
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  '001': 'bcf4849450f5840eaa239528a9c6a8a0c5e5286d26e03dfede23b4851ac53aa1',
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  '001': 'b2c3a8ca3036610f349d4565fe034087e656be156162680f9e797148b768e3ca',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-  '002': 'e34c2033b38146f6bd2c72f563ad89eda9672ab483a1d64d5b86ca06a037f73e',
+  // Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+  // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+  // table and the basket spread sentence of the country cost of living pages changed
+  // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+  '002': '22ee5b62863ea8ed4708adac749e74d0bb41861afce68c2474f80a30fc47f665',
 };
 
 for (const c of ['001', '002']) {

@@ -42,7 +42,11 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
 // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
 // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
-const FROZEN = 'fc8a4b7a94307b826fe6501a00050d998b3f792cfe532ab03605e881a575fe3d';
+// Re-pinned for the COICOP 2018 category labels (A0108 information and communication,
+// A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
+// table and the basket spread sentence of the country cost of living pages changed
+// (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
+const FROZEN = 'f1a85e88686a7dfa68e9953b22c5f20fbf19f88028f15bcdbc8d6bcb3f6a0ec3';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
