@@ -51,15 +51,15 @@ test('Portugal states the gap to the EU average, with no budget and no Brazil', 
   const pct = Math.round(a01.value - 100);
   const m = model(PATH);
   assert.equal(m.title, 'Custo de vida em Portugal: ' + Math.abs(pct) + '% ' + (pct > 0 ? 'acima' : 'abaixo') + ' da média da UE (' + a01.observedAt + ')');
-  // As the 2024 data stands, so a data refresh that moves it is reviewed.
-  assert.equal(m.title, 'Custo de vida em Portugal: 15% abaixo da média da UE (2024)');
-  assert.equal(m.description, 'Os preços em Portugal estão 15% abaixo da média da União Europeia: nível de preços 85 (UE = 100) em 2024, segundo o Eurostat, com a fonte de cada número.');
+  // As the 2025 data (Eurostat prc_ppp_ind_1) stands, so a data refresh that moves it is reviewed.
+  assert.equal(m.title, 'Custo de vida em Portugal: 15% abaixo da média da UE (2025)');
+  assert.equal(m.description, 'Os preços em Portugal estão 15% abaixo da média da União Europeia: nível de preços 85,3 (UE = 100) em 2025, segundo o Eurostat, com a fonte de cada número.');
   assert.equal(m.h1, 'Custo de vida em Portugal');
   assert.doesNotMatch(m.title + ' ' + m.description, /€|euros?\b|por mês|mensal|Brasil|cabaz/i);
   // The body already states the same gap and year.
   assert.match(m.paragraphs[0], /85/);
   assert.match(m.paragraphs[0], /15 por cento a menos/);
-  assert.match(m.paragraphs[0], /2024/);
+  assert.match(m.paragraphs[0], /2025/);
 });
 
 // Synthetic inputs: the Portuguese answer only speaks on the Eurostat EU = 100
@@ -113,5 +113,8 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
   // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
   // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  assert.equal(h.digest('hex'), 'bed0dda0a0df1c43447901698e61e87bd1ca9853afb31d18040613feee5bfa91');
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  assert.equal(h.digest('hex'), 'b20b32e0408535b470b2c5ef350af13882b73f4f52b0750247316f9535c4211b');
 });

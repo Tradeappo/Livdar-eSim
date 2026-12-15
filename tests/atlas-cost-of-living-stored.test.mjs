@@ -52,12 +52,18 @@ const FROZEN = {
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
   // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
   // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  '001': '2760e7480427f9c5c6561a25894ac83e3bb3340cea96b728ee0eab0243cfa16f',
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  '001': '74995b873bb2cc217e79a1230558943608652d2dbab981654907d23199764d69',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
   // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  '002': '34730b162e8d689a6c226ae32f7bbade098130015f8075611bd41904a3dbcfec',
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  '002': '20d5f9ca6bdf39c937cc46f2948c843cb2a6054de0015924ee2055cee569f8b6',
 };
 
 for (const c of COHORTS) {

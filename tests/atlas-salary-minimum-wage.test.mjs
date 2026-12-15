@@ -107,14 +107,20 @@ const FROZEN = {
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
   // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
   // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  '001': '0f8aeb006cee0cb6d952bfe9e985a361f56e93f02b4a3ec2cef02ffe2b6c5900',
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  '001': 'd0c3669b2701a10fcc10fe5a929ff3ce04604859eb584997117c414527a543be',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
   // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  '002': '4012692576dd2b69ae9199b2931ed11e7bc6c2b282b50301965d754b7d5565b2',
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  '002': 'dda1b738fcc3428a4f449472c2d6ce9fbc3c4d88754ab0939747c89b3f9f8b2f',
 };
 
 for (const c of ['001', '002']) {

@@ -150,8 +150,14 @@ const blank = (p) => {
   return { ...p, ...(p.links ? { links } : {}), ...(p.cta ? { cta } : {}) };
 };
 const FROZEN = {
-  '001': '6e01a5a9a2f62860f39dbb2d3cb9d058760a2f0ea9930e74b234aa25d839fbe2',
-  '002': '75c0bbbb96787912091aa714f881ee8abdcebe57fa12011b3e6f57e161c5fa3d',
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  '001': 'bcf4849450f5840eaa239528a9c6a8a0c5e5286d26e03dfede23b4851ac53aa1',
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  '002': 'e34c2033b38146f6bd2c72f563ad89eda9672ab483a1d64d5b86ca06a037f73e',
 };
 
 for (const c of ['001', '002']) {

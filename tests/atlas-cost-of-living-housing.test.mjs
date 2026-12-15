@@ -80,7 +80,7 @@ for (const [iso2, path] of Object.entries(TARGETS)) {
     assert.ok(burden.includes(fmt(r.housingCostOverburden.value, 1) + ' percent of the population'), burden);
     assert.ok(burden.includes('total housing costs exceeded 40 percent of disposable income'), burden);
     assert.ok(burden.includes('ilc_lvho07a') && burden.includes('owners as well as tenants'), burden);
-    assert.ok(level.includes(fmt(col.countries[iso2].measures.A0104.value, 1)) && level.includes('prc_ppp_ind'), level);
+    assert.ok(level.includes(fmt(col.countries[iso2].measures.A0104.value, 1)) && level.includes('prc_ppp_ind_1'), level);
     assert.ok(noLevel.includes('measure how rents move and are published only for') && noLevel.includes('they give no rent amount'), noLevel);
     assert.ok(noLevel.includes('look at current rent offers in the city you are considering') && noLevel.includes('which can differ from the rents sitting tenants pay'), noLevel);
     assert.ok(!noLevel.includes('upper bound'), noLevel);
@@ -88,10 +88,10 @@ for (const [iso2, path] of Object.entries(TARGETS)) {
     // One source row per dataset, each with its own period.
     const rows = Object.fromEntries(m.sources.map((x) => [x.dataset, x.observedAt]));
     assert.deepEqual(
-      { aind: rows.prc_hicp_aind, midx: rows.prc_hicp_midx, ilc: rows.ilc_lvho07a, ppp: rows.prc_ppp_ind },
+      { aind: rows.prc_hicp_aind, midx: rows.prc_hicp_midx, ilc: rows.ilc_lvho07a, ppp: rows.prc_ppp_ind_1 },
       { aind: '2025', midx: '2025-12', ilc: '2025', ppp: String(col.countries[iso2].measures.A0104.observedAt) },
     );
-    assert.equal(m.sources.filter((x) => x.dataset === 'prc_ppp_ind').length, 1);
+    assert.equal(m.sources.filter((x) => x.dataset === 'prc_ppp_ind_1').length, 1);
     for (const x of m.sources) assert.ok(!String(x.dataset).includes(','), 'one dataset per row: ' + x.dataset);
     assert.ok(m.sources.find((x) => x.dataset === 'prc_hicp_midx').attribution.startsWith('Eurostat, prc_hicp_midx, December 2025 ('));
     assert.ok(m.sources.find((x) => x.dataset === 'prc_hicp_aind').attribution.startsWith('Eurostat, prc_hicp_aind, 2025 ('));

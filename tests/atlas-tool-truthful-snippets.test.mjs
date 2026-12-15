@@ -60,10 +60,10 @@ const CHANGED_001 = [...CHANGED, '/en/tools/travel-budget-calculator/', '/fr/out
 test('city comparison snippets describe the page: national price levels, not city prices', () => {
   const en = model('/en/tools/compare-cities/');
   assert.equal(en.title, 'Compare cities: national price levels, not city prices');
-  assert.equal(en.description, 'Livdar holds no city price data. This page shows national price levels (Eurostat, 2024) and a worked country comparison instead of city prices.');
+  assert.equal(en.description, 'Livdar holds no city price data. This page shows national price levels (Eurostat, 2025) and a worked country comparison instead of city prices.');
   const de = model('/de/rechner/staedte-vergleich/');
   assert.equal(de.title, 'Städtevergleich: nationale Preisniveaus, keine Stadtpreise');
-  assert.equal(de.description, 'Livdar hat keine Preisdaten für Städte. Diese Seite zeigt stattdessen nationale Preisniveaus (Eurostat, 2024) und einen Ländervergleich als Rechenbeispiel.');
+  assert.equal(de.description, 'Livdar hat keine Preisdaten für Städte. Diese Seite zeigt stattdessen nationale Preisniveaus (Eurostat, 2025) und einen Ländervergleich als Rechenbeispiel.');
   for (const m of [en, de]) {
     // The page has no inputs, so the snippet must not say it compares two cities.
     assert.equal(m.tool.interactive, false, m.path);
@@ -75,7 +75,7 @@ test('city comparison snippets describe the page: national price levels, not cit
 test('German travel budget snippet is a holiday estimate, not business-travel expenses', () => {
   const m = model('/de/rechner/reisekosten-rechner/');
   assert.equal(m.title, 'Urlaubsbudget-Rechner: Was Ihr Reisegeld im Zielland kauft (Schätzung)');
-  assert.equal(m.description, 'Für den Urlaub, keine Dienstreise-Abrechnung: was ein Betrag in einem anderen Land kauft, geschätzt aus den Eurostat-Preisniveaus 2024.');
+  assert.equal(m.description, 'Für den Urlaub, keine Dienstreise-Abrechnung: was ein Betrag in einem anderen Land kauft, geschätzt aus den Eurostat-Preisniveaus 2025.');
   assert.doesNotMatch(m.description, /World Bank/);
   assertEurostatYear(m);
   assert.doesNotMatch(m.title + ' ' + m.description, /Pauschale|Verpflegung|Kilometer|steuerfrei|Spesen/i);
@@ -119,13 +119,13 @@ const model2 = (path) => {
 
 const TRAVEL = {
   '/en/tools/travel-budget-calculator/': ['001', 'Travel budget calculator: what your money buys abroad',
-    'An indicative holiday budget: what an amount buys in another country, estimated from national price levels (Eurostat, 2024), not city prices.'],
+    'An indicative holiday budget: what an amount buys in another country, estimated from national price levels (Eurostat, 2025), not city prices.'],
   '/fr/outils/budget-voyage/': ['001', "Budget voyage : ce que vaut votre argent à l'étranger",
-    "Estimation indicative pour un voyage : ce qu'une somme achète dans un autre pays, selon les niveaux de prix nationaux Eurostat 2024, pas les prix des villes."],
+    "Estimation indicative pour un voyage : ce qu'une somme achète dans un autre pays, selon les niveaux de prix nationaux Eurostat 2025, pas les prix des villes."],
   '/ja/tool/travel-budget/': ['001', '旅行費用計算：国の物価水準でみる予算の目安',
-    '旅行予算のおおまかな目安。ある金額がほかの国でどれだけの買い物になるかを、Eurostat の2024年の国別物価水準で見積もる。都市やホテルの価格ではない。'],
+    '旅行予算のおおまかな目安。ある金額がほかの国でどれだけの買い物になるかを、Eurostat の2025年の国別物価水準で見積もる。都市やホテルの価格ではない。'],
   '/es/herramientas/calcular-presupuesto-de-viaje/': ['002', 'Calcular presupuesto de viaje: cuánto rinde tu dinero fuera',
-    'Estimación orientativa para un viaje: lo que compra una cantidad en otro país según los niveles de precios nacionales de Eurostat 2024, no precios de ciudades.'],
+    'Estimación orientativa para un viaje: lo que compra una cantidad en otro país según los niveles de precios nacionales de Eurostat 2025, no precios de ciudades.'],
   '/pt/ferramentas/quanto-custa-viajar/': ['002', 'Quanto custa viajar: estimativa pelo nível de preços do país',
     'Estimativa indicativa de viagem: o que um valor compra em outro país, segundo os níveis de preços nacionais (Eurostat e Banco Mundial), não preços de cidades.'],
 };
@@ -180,7 +180,10 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only the
   // label of the /es/coste-de-vida/italia/ call to action pointing at it changed
   // (its new H1; tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  assert.equal(h.digest('hex'), '1b1aac97fc023d155f38755c7b844d1d75971326e7d241c79f3a57915909d96f');
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  assert.equal(h.digest('hex'), 'dcee3cf1e01bd921d0bdf4cbe415b8015a98b3bf098ffcce2ce0e353b89e960d');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -196,5 +199,8 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
   // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-  assert.equal(h.digest('hex'), '056905fc942406e658e31991296199314690bf24161221f1938ce034d939a983');
+  // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+  // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+  // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+  assert.equal(h.digest('hex'), 'e6080009b4956bc9ee690ac9f5869ea803f0cca5fe9ac3babb632034df10770d');
 });

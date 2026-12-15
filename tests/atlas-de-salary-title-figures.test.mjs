@@ -78,7 +78,10 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
 // plus the text of links and calls to action pointing at it
 // (tests/atlas-es-salary-no-minimum.test.mjs pins the rest).
-const FROZEN = 'd3032f46f2f02082538ad86ce2ee2d9186b24326228d69172d1f938cb30c8f8e';
+// Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
+// inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
+// tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
+const FROZEN = 'c6c9778408801a5fea93ff5b0c9e5b3f4e6a54a77e8d961e7002332fa8943373';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

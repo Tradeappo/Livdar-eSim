@@ -15,6 +15,16 @@
 // the endpoint and the capture method recorded in each file. This script is
 // the part that would be unchanged if the network were open: the adapters
 // read a payload and do not care how it arrived.
+//
+// Eurostat discontinued prc_ppp_ind (last reference year 2024). Its successor
+// is prc_ppp_ind_1, the same price level indices on analytical categories based
+// on COICOP 2018; the codes this pipeline reads (GDP, A01, A0101 to A0112) are
+// unchanged. The 2025 snapshot was fetched directly from the public
+// dissemination API; the 2024 snapshot of the old dataset is kept as history.
+//
+// The inflation series (HICP) is a different dataset with its own reference
+// period. That period is stored per country next to the rate, so a page never
+// dates an inflation figure with the price level year.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { defineAdapter, ingest, coverageOf } from '../../../lib/atlas/sources/adapter.js';
@@ -54,11 +64,11 @@ const ISO3_TO_ISO2 = {
 };
 
 export const eurostatPli = defineAdapter({
-  id: 'eurostat-prc-ppp-ind',
+  id: 'eurostat-prc-ppp-ind-1',
   provider: 'Eurostat',
-  dataset: 'prc_ppp_ind',
+  dataset: 'prc_ppp_ind_1',
   licence: 'Eurostat reuse policy, commercial reuse permitted with attribution',
-  attribution: 'Source: Eurostat, prc_ppp_ind',
+  attribution: 'Source: Eurostat, prc_ppp_ind_1',
   freshnessClass: 'prices',
   confidence: 'official',
   unlocks: ['cost-of-living-verified'],
@@ -93,7 +103,7 @@ export const worldBankRatio = defineAdapter({
 });
 
 export function run({ now = new Date() } = {}) {
-  const eu = read('data/atlas/sources/cost-of-living/eurostat-prc-ppp-ind-2024.json');
+  const eu = read('data/atlas/sources/cost-of-living/eurostat-prc-ppp-ind-1-2025.json');
   const wb = read('data/atlas/sources/cost-of-living/worldbank-price-level-2025.json');
   const hicp = read('data/atlas/sources/cost-of-living/eurostat-hicp-2025.json');
 
@@ -106,6 +116,11 @@ export function run({ now = new Date() } = {}) {
     const iso = EUROSTAT_TO_ISO2[geo] || geo;
     if (/^[A-Z]{2}$/.test(iso)) inflation[iso] = v;
   }
+  // The reference period of the inflation series, taken from the captured
+  // payload and from nowhere else. A payload without one yields null, and a
+  // page then says nothing about inflation rather than borrowing a year.
+  const inflationPeriod = /^\d{4}$/.test(String(hicp.period ?? '')) ? String(hicp.period) : null;
+  const inflationSource = { dataset: hicp.dataset || null, unit: hicp.unit || null, period: inflationPeriod, providerUpdated: hicp.providerUpdated || null };
 
   // One row per country, with Eurostat winning where it reaches. `pick`
   // decides on confidence and then recency, so nothing here special cases
@@ -133,6 +148,8 @@ export function run({ now = new Date() } = {}) {
       headlineMeasure: measures.A01 ? 'A01' : measures.PRICE_LEVEL ? 'PRICE_LEVEL' : null,
       basketDepth: Object.keys(measures).filter((m) => /^A01\d/.test(m)).length,
       annualInflationPercent: inflation[iso2] ?? null,
+      annualInflationPeriod: inflation[iso2] == null ? null : inflationPeriod,
+      annualInflationDataset: inflation[iso2] == null ? null : inflationSource.dataset,
       drift,
       // Coverage is per country and honest about it: a country with the full
       // Eurostat basket can answer twelve spending categories, and a country
@@ -170,6 +187,7 @@ export function run({ now = new Date() } = {}) {
       cityLevelWhy: 'No openly licensed city level consumer price index exists across the priority destinations. Eurostat is national. The city families stay blocked on this source until a licensed city series exists, and no value is invented to fill the gap.',
     },
     inflation,
+    inflationSource,
     countries,
   };
 }
