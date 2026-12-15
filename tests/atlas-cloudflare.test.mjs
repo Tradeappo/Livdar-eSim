@@ -36,6 +36,7 @@ test('the Atlas render chain has exactly one filesystem dependency, and it is sh
     'components/Footer.jsx',
     'components/JsonLd.jsx',
     'lib/atlas/schema.js',
+    'lib/atlas/crumb-root.js',
     'lib/atlas/content/terms.js',
     'lib/atlas/tool-verdict.js',
     'lib/analytics.js',
