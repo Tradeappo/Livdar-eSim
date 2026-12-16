@@ -192,3 +192,22 @@ test('eSIM hub renders no category chip row (its chips would have nothing to fil
   assert.ok(!/getElementById\(['"]cats['"]\)\./.test(runtime));
   assert.ok(!/getElementById\(['"]filterFab['"]\)\.(?!\?)/.test(runtime.replace(/getElementById\(['"]filterFab['"]\)\?\./g, '')), 'unguarded #filterFab access');
 });
+
+test('eSIM hub renders no provider carousel; home keeps it; runtime .story access is null-safe; hub drops "View sample plans"', () => {
+  const providers = ['all', 'holafly', 'maya', 'airalo', 'saily', 'nomad'];
+  for (const l of LOCALES) {
+    const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    assert.ok(!/id="stories"|class="story[ "]|data-provider=|provider-carousel/.test(html), l + ' hub still renders the provider carousel');
+    assert.ok(!/class="story-(ring|core)"/.test(html), l + ' hub still renders carousel provider tiles');
+    const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    assert.ok(home.includes('<div class="stories provider-carousel" id="stories">'), l + ' home lost the carousel');
+    assert.deepEqual([...home.matchAll(/<div class="story[^"]*" data-provider="([a-z]+)"/g)].map((m) => m[1]), providers, l + ' home carousel changed');
+  }
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  assert.ok(!/getElementById\(["']stories["']\)\.|querySelector\(["'][^"']*\.story\b[^"']*["']\)\./.test(runtime), 'unguarded #stories/.story access');
+  assert.match(runtime, /const storiesEl=document\.getElementById\("stories"\);\nif\(storiesEl\)/);
+  assert.match(runtime, /if\(hiwGo&&document\.querySelector\('\[data-v41-hub-plans\]'\)\)hiwGo\.remove\(\);else hiwGo\?\.addEventListener/);
+  assert.ok(!/sheet\.querySelector\('#hiwGoPlans'\)\.addEventListener/.test(runtime));
+  // English tile names (e.g. "Greece") find localized links ("Grecia") by flag.
+  assert.match(runtime, /a\.querySelector\("\.seo-link-flag"\)\?\.textContent===f/);
+});
