@@ -13,7 +13,8 @@ Status on 2026-12-16. Confirmed results, estimates and goals are kept apart.
 3. **New**: validation core, 9 implemented engine groups, engine registry for
    all 14 groups, declarative tool registry, place index, data source registry,
    quality gate, URL manifest, preview routing, schema-driven tool page and
-   form, preview index, tracker generator, 36 new tests.
+   form, preview index, tracker generator, geographic variant engine, the
+   link from a tool's city to the LIVDAR app destination, 40 new tests.
 4. **Fixed**: house style dash violations in the new code (caught by the gate);
    the engine was moved out of the shared route chunk so published pages do not
    download it.
@@ -22,7 +23,7 @@ Status on 2026-12-16. Confirmed results, estimates and goals are kept apart.
    (CLIMATE, CHECKLIST, MATCH). 2 blocked (RULES, LIVE).
 6. **Tools working**: 26 engine tools on the preview (22 pass the gate, 2
    regulated need a review, 2 health tools blocked), plus the 10 published.
-7. **Geographic variants validated**: 0 (none generated on purpose).
+7. **Geographic variants**: engine with 3 declared families; 56 variants from explicit seeds, 36 candidates and 20 blocked (Atlas owns the city to nearest airport intent). Validated for publication: 0. Routed: 0.
 8. **URLs generated**: 26 tool URLs plus the lab index, on previews only.
 9. **Passed the gate**: 22.
 10. **Ready for indexing**: 0 (no approval yet).
@@ -46,7 +47,7 @@ Status on 2026-12-16. Confirmed results, estimates and goals are kept apart.
     partial, 239 candidates unvalidated and no new index approvals. No new paid
     research was run.
 19. Branch `feature/livdar-universal-tools-seo`.
-20. Draft pull request: see the branch on GitHub.
+20. Draft pull request: https://github.com/Tradeappo/Livdar-eSim/pull/136
 21. Approval needed: which tools to publish, the regulated and health reviews,
     illustrations for new tools, hub placement.
 22. Rollback: see `ROLLBACK_PLAN.md`.

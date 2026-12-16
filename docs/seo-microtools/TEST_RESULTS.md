@@ -4,13 +4,13 @@
 
 | Check | Result |
 |---|---|
-| `npm test` (whole repository) | 829 tests: 822 pass, 0 fail, 7 skipped (skips pre-existing) |
+| `npm test` (whole repository) | 833 tests: 826 pass, 0 fail, 7 skipped (skips pre-existing) |
 | `tests/tools-engine.test.mjs` | 24 pass: 37 geo reference fixtures within 0.1 km, poles, antimeridian, DST gap and overlap (Berlin), New York and Tokyo across seasons, Kolkata +05:30, Kiritimati day shift, date and business day edge cases, pay, housing, mobility, budget and compare values, validation, registry contract |
-| `tests/tools-engine-gate.test.mjs` | 12 pass: registry consistency, gate per tool, broken tool detection, approval plus gate, manifest (no URL indexable or in sitemap), routing (production routes none), sitemap unchanged at 11 URLs, formatting, messages for every error code, worked examples, tracker files and place index up to date |
+| `tests/tools-engine-gate.test.mjs` | 16 pass: geographic variants (symmetric folding, blocked seeds, directional pairs, Atlas-owned family, manifest), LIVDAR destination matching, registry consistency, gate per tool, broken tool detection, approval plus gate, manifest (no URL indexable or in sitemap), routing (production routes none), sitemap unchanged at 11 URLs, formatting, messages for every error code, worked examples, tracker files and place index up to date |
 | `npm run qa` | Quality gate passed |
 | `npm run regression` | No undeclared change in titles, descriptions, H1, canonical, hreflang, robots, structured data |
 | `npm run dashcheck` | 0 forbidden dashes |
-| `next build` (preview mode) | Success; 26 engine pages and `/en/toolkit/lab/` generated; route chunk for the 10 published tools 5 KB (engine in its own chunk) |
+| `next build` (preview mode) | Success; 26 engine pages and `/en/toolkit/lab/` generated; route chunk for the 10 published tools 1.69 kB (engine and the LIVDAR button in their own chunks) |
 | `next build` with `VERCEL_ENV=production` | Success; only the 10 published tools under `/en/toolkit/`; `/en/toolkit/lab/` prerendered as 404 |
 
 ## Vercel preview (sample: all 26 engine pages, iPhone 13)
@@ -28,3 +28,10 @@ Deployment dpl_F5fBu7M4TbSR6NwjrwNmCBWUVyJQ (livdar-site-rhoj0slmj-3-business.ve
 Not tested individually: every input combination of every tool; the tests
 cover the engines, the preview check covers each page on its defaults plus the
 interactions above.
+
+## Production check of the app link (read only, 2026-12-16)
+
+With `livdar:pulse-destination` set to `Tokyo` on livdar.com, `https://livdar.com/#stay`
+opens Stay on Tokyo (60 mentions of Tokyo, 0 of Miami, a real Tokyo stay listed).
+This is the app's own shared destination mechanism; the Toolkit only sets the key
+when the reader clicks the button on livdar.com.

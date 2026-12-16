@@ -122,3 +122,51 @@ test('generated tracker files and the place index are up to date', () => {
   execFileSync(process.execPath, ['scripts/tools-engine/build-docs.mjs', '--check'], { cwd: root, stdio: 'pipe' });
   execFileSync(process.execPath, ['scripts/tools-engine/build-places.mjs', '--check'], { cwd: root, stdio: 'pipe' });
 });
+
+// ---- Geographic variants and the link to the LIVDAR app destination -------
+
+import { generateVariants, VARIANT_FAMILIES } from '../lib/tools-engine/variants.js';
+import { appDestinationFor, APP_DESTINATIONS } from '../lib/tools-engine/destinations.js';
+
+test('variants: symmetric pairs fold to one canonical URL; bad seeds are blocked', () => {
+  const r = generateVariants('airport-to-airport', [['LHR', 'JFK'], ['JFK', 'LHR'], ['JFK', 'JFK'], ['LGW', 'LHR'], ['XXX', 'JFK']], places);
+  const ok = r.filter((x) => x.state === 'candidate');
+  assert.equal(ok.length, 1);
+  assert.equal(ok[0].url, '/en/toolkit/flight-distance-calculator/jfk-to-lhr/');
+  assert.equal(ok[0].canonical, ok[0].url);
+  assert.deepEqual(r.filter((x) => x.state === 'blocked').map((x) => x.reason), ['same entity twice', 'under 100 km', 'entity not in the index']);
+});
+
+test('variants: directional family keeps both orders; Atlas-owned family is blocked', () => {
+  const t = generateVariants('city-to-city-time', [['Tokyo', 'London'], ['London', 'Tokyo']], places);
+  assert.equal(t.length, 2);
+  assert.notEqual(t[0].url, t[1].url);
+  const n = generateVariants('city-to-nearest-airport', [['Barcelona']], places);
+  assert.equal(n[0].state, 'blocked');
+});
+
+test('variants: the manifest holds no indexable or routed variant', () => {
+  const v = buildManifest(ctx).filter((r) => r.kind === 'geo-variant');
+  assert.ok(v.length > 0);
+  for (const r of v) {
+    assert.ok(['candidate', 'blocked'].includes(r.state), r.id);
+    assert.equal(r.sitemap, false);
+    assert.equal(r.productionRoute, false);
+  }
+  assert.equal(new Set(v.filter((r) => r.url).map((r) => r.url)).size, v.filter((r) => r.url).length, 'no duplicate variant URL');
+  for (const f of Object.values(VARIANT_FAMILIES)) assert.ok(f.eligibility.length && f.canonical && f.quality.length, f.tool);
+});
+
+test('app destinations: places map to the 25 LIVDAR destinations, others to none', () => {
+  assert.equal(APP_DESTINATIONS.length, 25);
+  assert.equal(appDestinationFor(places.get('HND')).name, 'Tokyo');
+  assert.equal(appDestinationFor(places.get('LHR')).name, 'London');
+  assert.equal(appDestinationFor(searchCity('München')).name, 'Munich');
+  assert.equal(appDestinationFor(places.get('SYD')), null);
+  assert.equal(appDestinationFor({ kind: 'point', name: 'Your location', lat: 41.39, lon: 2.17 }).name, 'Barcelona');
+  assert.equal(appDestinationFor(null), null);
+});
+
+function searchCity(q) {
+  return places.cities.find((c) => c.name === q) || { kind: 'city', name: q, lat: 48.137, lon: 11.575 };
+}

@@ -16,6 +16,10 @@ import { runTool, resolveDefaults } from '../../../lib/tools-engine/run.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
+import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
+
+// Tells the page's LIVDAR button which app destination this result is about.
+export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const TOOL_ERROR = 'tool_error';
@@ -259,6 +263,9 @@ export default function EngineTool({ slug }) {
     if (!result) return;
     if (result.ok) {
       lastError.current = '';
+      const placeField = [...tool.inputs].reverse().find((f) => f.type === 'place');
+      const dest = placeField ? appDestinationFor(state[placeField.name]) : null;
+      window.dispatchEvent(new CustomEvent(TOOL_DESTINATION_EVENT, { detail: { destination: dest ? dest.name : null } }));
       complete(JSON.stringify(result.values).slice(0, 200));
     } else if (lastError.current !== result.errorCode + result.field) {
       lastError.current = result.errorCode + result.field;

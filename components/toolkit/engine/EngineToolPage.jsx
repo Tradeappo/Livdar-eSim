@@ -12,11 +12,10 @@ import path from 'node:path';
 import JsonLd from '../../JsonLd.jsx';
 import QuickLinks from '../QuickLinks.jsx';
 import AppDock from '../AppDock.jsx';
-import AppLink from '../AppLink.jsx';
 import ToolCard from '../ToolCard.jsx';
 import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
-import EngineIsland from './EngineIsland.jsx';
+import EngineIsland, { EngineCtaIsland } from './EngineIsland.jsx';
 import { TOOLKIT_BASE, getTool, toolPath } from '../../../lib/toolkit/registry.js';
 import { engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../../../lib/tools-engine/tools.js';
 import { isRoutedEngineSlug } from '../../../lib/tools-engine/routing.js';
@@ -28,8 +27,8 @@ import { formatDate } from '../../../lib/toolkit/dates.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
-  areas: { path: '/#areas', label: 'Explore Areas', line: 'Neighbourhoods and what they are like to live in.' },
-  work: { path: '/#work', label: 'Find work in LIVDAR', line: 'Live job listings by city.' },
+  areas: { path: '/#areas', label: 'Explore areas', line: 'Neighbourhoods and what they are like to live in.' },
+  work: { path: '/#work', label: 'Find work', line: 'Live job listings by city.' },
   stay: { path: '/#stay', label: 'Find a stay', line: 'Places to stay, by neighbourhood.' },
   move: { path: '/#move', label: 'Plan getting around', line: 'Airports, rail and metro, with line status.' },
   walkingTour: { path: '/walking-tour', label: 'Watch walking tours', line: 'Street-level video of the cities in LIVDAR.' },
@@ -86,12 +85,7 @@ export default function EngineToolPage({ slug }) {
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">Continue in LIVDAR</h2>
-            {cta ? (
-              <p className="tk-engine-cta">
-                <AppLink slug={slug} path={cta.path} label={cta.label} className="tk-btn">{cta.label}</AppLink>
-                <span className="tk-hint">{cta.line}</span>
-              </p>
-            ) : null}
+            {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} /> : null}
             <QuickLinks slug={slug} />
           </section>
 

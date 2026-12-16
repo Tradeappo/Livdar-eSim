@@ -47,3 +47,59 @@ T0293,/en/toolkit/where-to-go-by-weather/,existing-owner,EXISTING,published,,fal
 T0181,/en/toolkit/long-weekend-planner/,existing-owner,EXISTING,published,,false,false,,
 T0305,/en/public-holidays/{country}/,held,HOLD_ATLAS_COLLISION,blocked,,false,false,,"The Atlas holiday pages (for example /en/public-holidays/germany/, 200 on 2026-12-16) own this intent; a Toolkit page would compete with them."
 T0001,"Atlas airport segment (lib/atlas/segments.js, not in a published cohort)",held,HOLD_ATLAS_COLLISION,blocked,,false,false,,Airport identity belongs to the Atlas entity pages; the place search in the geographic tools resolves codes without a new URL.
+airport-to-airport:JFK LHR,/en/toolkit/flight-distance-calculator/jfk-to-lhr/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:JFK CDG,/en/toolkit/flight-distance-calculator/cdg-to-jfk/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:LAX SYD,/en/toolkit/flight-distance-calculator/lax-to-syd/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:JFK HND,/en/toolkit/flight-distance-calculator/hnd-to-jfk/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:DFW LAS,/en/toolkit/flight-distance-calculator/dfw-to-las/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:LAX MEL,/en/toolkit/flight-distance-calculator/lax-to-mel/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:LAX HNL,/en/toolkit/flight-distance-calculator/hnl-to-lax/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:SEA ANC,/en/toolkit/flight-distance-calculator/anc-to-sea/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:JFK DXB,/en/toolkit/flight-distance-calculator/dxb-to-jfk/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:JFK SIN,/en/toolkit/flight-distance-calculator/jfk-to-sin/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:JFK ORD,/en/toolkit/flight-distance-calculator/jfk-to-ord/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:BOS ORD,/en/toolkit/flight-distance-calculator/bos-to-ord/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:JFK MIA,/en/toolkit/flight-distance-calculator/jfk-to-mia/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:DFW IAH,/en/toolkit/flight-distance-calculator/dfw-to-iah/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:BOS JFK,/en/toolkit/flight-distance-calculator/bos-to-jfk/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:IAH LAS,/en/toolkit/flight-distance-calculator/iah-to-las/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:LAX MIA,/en/toolkit/flight-distance-calculator/lax-to-mia/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:DFW MIA,/en/toolkit/flight-distance-calculator/dfw-to-mia/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:JFK YYZ,/en/toolkit/flight-distance-calculator/jfk-to-yyz/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:ORD CUN,/en/toolkit/flight-distance-calculator/cun-to-ord/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:LHR CDG,/en/toolkit/flight-distance-calculator/cdg-to-lhr/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:DXB LHR,/en/toolkit/flight-distance-calculator/dxb-to-lhr/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:SIN DPS,/en/toolkit/flight-distance-calculator/dps-to-sin/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:ORD IAD,/en/toolkit/flight-distance-calculator/iad-to-ord/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:ORD YYZ,/en/toolkit/flight-distance-calculator/ord-to-yyz/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:ATL IAH,/en/toolkit/flight-distance-calculator/atl-to-iah/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:FRA CMB,/en/toolkit/flight-distance-calculator/cmb-to-fra/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:HAM DPS,/en/toolkit/flight-distance-calculator/dps-to-ham/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:DUS SEZ,/en/toolkit/flight-distance-calculator/dus-to-sez/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:FRA PMI,/en/toolkit/flight-distance-calculator/fra-to-pmi/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:FRA CUR,/en/toolkit/flight-distance-calculator/cur-to-fra/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:FRA MRU,/en/toolkit/flight-distance-calculator/fra-to-mru/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:MUC HAM,/en/toolkit/flight-distance-calculator/ham-to-muc/,geo-variant,HOLD,candidate,,false,false,,reverse order folded into the canonical pair; awaiting a demand and utility review
+airport-to-airport:DUS HER,/en/toolkit/flight-distance-calculator/dus-to-her/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:DUS LHR,/en/toolkit/flight-distance-calculator/dus-to-lhr/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+airport-to-airport:BER ZNZ,/en/toolkit/flight-distance-calculator/ber-to-znz/,geo-variant,HOLD,candidate,,false,false,,awaiting a demand and utility review
+city-to-nearest-airport:Miami,/en/toolkit/nearest-airport-finder/miami-us/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Barcelona,/en/toolkit/nearest-airport-finder/barcelona-es/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Dubai,/en/toolkit/nearest-airport-finder/dubai-ae/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Lisbon,/en/toolkit/nearest-airport-finder/lisbon-pt/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Singapore,/en/toolkit/nearest-airport-finder/singapore-sg/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:New York,/en/toolkit/nearest-airport-finder/new-york-city-us/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:London,/en/toolkit/nearest-airport-finder/london-gb/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Paris,/en/toolkit/nearest-airport-finder/paris-fr/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Berlin,/en/toolkit/nearest-airport-finder/berlin-de/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Tokyo,/en/toolkit/nearest-airport-finder/tokyo-jp/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Amsterdam,/en/toolkit/nearest-airport-finder/amsterdam-nl/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Buenos Aires,/en/toolkit/nearest-airport-finder/buenos-aires-ar/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Rio de Janeiro,/en/toolkit/nearest-airport-finder/rio-de-janeiro-br/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Hamburg,/en/toolkit/nearest-airport-finder/hamburg-de/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Madrid,/en/toolkit/nearest-airport-finder/madrid-es/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Zurich,/en/toolkit/nearest-airport-finder/zurich-ch/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Munich,/en/toolkit/nearest-airport-finder/munich-de/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Vienna,/en/toolkit/nearest-airport-finder/vienna-at/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).
+city-to-nearest-airport:Monaco,,geo-variant,BLOCKED,blocked,,false,false,,entity not in the index
+city-to-nearest-airport:Abu Dhabi,/en/toolkit/nearest-airport-finder/abu-dhabi-ae/,geo-variant,BLOCKED,blocked,,false,false,,Atlas city and airport pages own this intent (HOLD_ATLAS_COLLISION).

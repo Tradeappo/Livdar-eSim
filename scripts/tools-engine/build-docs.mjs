@@ -11,6 +11,8 @@ import { ENGINE_SOURCES, MISSING_SOURCES } from '../../lib/tools-engine/sources.
 import { runGate } from '../../lib/tools-engine/quality-gate.js';
 import { buildManifest } from '../../lib/tools-engine/manifest.js';
 import { placeIndex } from '../../lib/tools-engine/places.js';
+import { VARIANT_FAMILIES } from '../../lib/tools-engine/variants.js';
+import { APP_DESTINATIONS } from '../../lib/tools-engine/destinations.js';
 
 const root = new URL('../../', import.meta.url);
 const places = placeIndex(JSON.parse(readFileSync(new URL('public/toolkit/data/places.json', root), 'utf8')));
@@ -57,6 +59,7 @@ const files = {
   'TOOL_REGISTRY.json': JSON.stringify(toolRegistry, null, 2) + '\n',
   'ENGINE_REGISTRY.json': JSON.stringify(engineRegistry, null, 2) + '\n',
   'DATA_SOURCES_REGISTRY.json': JSON.stringify(sourcesRegistry, null, 2) + '\n',
+  'GEO_VARIANT_FAMILIES.json': JSON.stringify({ note: 'Generated from lib/tools-engine/variants.js. Seeds: data/tools-engine/variant-seeds.json. No family is approved for publication.', families: VARIANT_FAMILIES, appDestinations: APP_DESTINATIONS.map((d) => d.name) }, null, 2) + '\n',
   'URL_MANIFEST.csv': csv(manifest, ['id', 'url', 'kind', 'status', 'state', 'robots', 'sitemap', 'productionRoute', 'gateFailed', 'blocker']),
   'VALIDATED_TOOLS_INVENTORY.csv': csv(inventory, ['id', 'slug', 'name', 'engine', 'function', 'status', 'riskClass', 'gatePassed', 'gateFailed', 'indexable', 'sources']),
 };

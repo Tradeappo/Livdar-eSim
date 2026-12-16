@@ -22,3 +22,12 @@
   time, method, limits, sources, all in the HTML (folds, closed by default).
 - **Hreflang**: not added. The Toolkit is English only; hreflang will come with
   real localized pages.
+- **Geographic variants** (`lib/tools-engine/variants.js`): three families
+  (airport to airport, symmetric; city to city time, directional; city to
+  nearest airport, blocked because Atlas owns it). Candidates come only from
+  `data/tools-engine/variant-seeds.json`; a symmetric pair has one canonical
+  URL (codes in alphabetical order); duplicates, identical entities, pairs under
+  100 km and unknown entities are blocked. No variant is routed or listed.
+- **Context into the app**: a tool's city, when it is one of the 25 LIVDAR
+  destinations, is handed to the app through its shared destination key on
+  livdar.com, so "Find a stay in Tokyo" opens Stay on Tokyo.
