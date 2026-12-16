@@ -4,7 +4,7 @@
     {
       "id": "GEO",
       "status": "IMPLEMENTED",
-      "scope": "Great-circle distance, bearing, nearest airports",
+      "scope": "Great-circle distance, bearing, nearest airports; sunrise, sunset and daylight (lib/tools-engine/engines/sun.js)",
       "module": "lib/tools-engine/engines/geo.js",
       "also": [
         "lib/atlas/geo.js"
@@ -15,7 +15,8 @@
       ],
       "functions": [
         "placeDistance",
-        "nearestAirports"
+        "nearestAirports",
+        "sunTimes"
       ]
     },
     {
@@ -25,7 +26,9 @@
       "module": "lib/tools-engine/engines/geo.js",
       "sources": [],
       "functions": [
-        "walkingDuration"
+        "walkingDuration",
+        "drivingTime",
+        "hikingTime"
       ]
     },
     {
@@ -57,7 +60,8 @@
       "sources": [],
       "functions": [
         "dateDifference",
-        "businessDays"
+        "businessDays",
+        "dateAdd"
       ]
     },
     {
@@ -72,7 +76,13 @@
       "functions": [
         "payConversion",
         "payRaise",
-        "overtimePay"
+        "overtimePay",
+        "freelanceRate",
+        "vesting",
+        "bonusProration",
+        "leaveAccrual",
+        "retirementRunway",
+        "fireTarget"
       ]
     },
     {
@@ -87,7 +97,9 @@
       "sources": [],
       "functions": [
         "rentIncrease",
-        "moveInCash"
+        "moveInCash",
+        "mortgage",
+        "rentalYield"
       ]
     },
     {
@@ -105,7 +117,13 @@
         "evVsFuel",
         "fuelRange",
         "carpool",
-        "mileage"
+        "mileage",
+        "carCostPerKm",
+        "carRental",
+        "parkingCost",
+        "evCharging",
+        "evRange",
+        "taxiFare"
       ]
     },
     {
@@ -123,7 +141,10 @@
         "lineBudget",
         "tipSplit",
         "perDiem",
-        "electricityCost"
+        "electricityCost",
+        "hotelCost",
+        "powerBank",
+        "bagSize"
       ]
     },
     {
@@ -140,7 +161,10 @@
         "pointsValue",
         "weightedAverage",
         "breakEven",
-        "compareQuotes"
+        "compareQuotes",
+        "passBreakEven",
+        "fxMarkup",
+        "transferCompare"
       ]
     },
     {

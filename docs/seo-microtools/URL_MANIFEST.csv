@@ -25,12 +25,55 @@ T0253,/en/toolkit/treatment-quote-comparison/,tool,BLOCKED,blocked,"noindex,foll
 T0022,/en/toolkit/points-value-calculator/,tool,APPROVED,indexable,"index,follow",true,true,,
 T0337,/en/toolkit/cruise-drink-package-calculator/,tool,APPROVED,indexable,"index,follow",true,true,,
 T0270,/en/toolkit/gpa-calculator/,tool,APPROVED,indexable,"index,follow",true,true,,
+T0297,/en/toolkit/sunrise-sunset-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0315,/en/toolkit/hiking-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0077,/en/toolkit/cycling-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0043,/en/toolkit/driving-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0040,/en/toolkit/car-cost-per-km-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0046,/en/toolkit/car-rental-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0052,/en/toolkit/parking-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0057,/en/toolkit/ev-charging-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0058,/en/toolkit/ev-range-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0080,/en/toolkit/taxi-fare-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0095,/en/toolkit/hotel-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0066,/en/toolkit/pass-break-even-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0119,/en/toolkit/currency-exchange-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0186,/en/toolkit/money-transfer-comparison/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0141,/en/toolkit/mortgage-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0139,/en/toolkit/rental-yield-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0168,/en/toolkit/freelance-rate-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0173,/en/toolkit/equity-vesting-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0174,/en/toolkit/bonus-proration-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0180,/en/toolkit/leave-accrual-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0196,/en/toolkit/retirement-runway-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0199,/en/toolkit/fire-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0302,/en/toolkit/date-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0031,/en/toolkit/power-bank-wh-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0028,/en/toolkit/baggage-size-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 T0018,,mode,MODE,candidate,,false,false,,mode of T0017
 T0165,,mode,MODE,candidate,,false,false,,mode of T0166
 T0056,,mode,MODE,candidate,,false,false,,mode of T0060
 T0037,,mode,MODE,candidate,,false,false,,mode of T0038
 T0233,,mode,MODE,candidate,,false,false,,mode of T0231
 T0338,,mode,MODE,candidate,,false,false,,mode of T0337
+T0299,,mode,MODE,candidate,,false,false,,mode of T0297
+T0326,,mode,MODE,candidate,,false,false,,mode of T0297
+T0047,,mode,MODE,candidate,,false,false,,mode of T0046
+T0053,,mode,MODE,candidate,,false,false,,mode of T0052
+T0012,,mode,MODE,candidate,,false,false,,mode of T0052
+T0341,,mode,MODE,candidate,,false,false,,mode of T0052
+T0096,,mode,MODE,candidate,,false,false,,mode of T0095
+T0100,,mode,MODE,candidate,,false,false,,mode of T0095
+T0069,,mode,MODE,candidate,,false,false,,mode of T0066
+T0320,,mode,MODE,candidate,,false,false,,mode of T0066
+T0322,,mode,MODE,candidate,,false,false,,mode of T0066
+T0117,,mode,MODE,candidate,,false,false,,mode of T0119
+T0118,,mode,MODE,candidate,,false,false,,mode of T0119
+T0167,,mode,MODE,candidate,,false,false,,mode of T0168
+T0179,,mode,MODE,candidate,,false,false,,mode of T0180
+T0198,,mode,MODE,candidate,,false,false,,mode of T0196
+T0158,,mode,MODE,candidate,,false,false,,mode of T0302
+T0027,,mode,MODE,candidate,,false,false,,mode of T0028
 T0134,/en/tools/how-much-rent-can-i-afford/,existing-owner,EXISTING,published,,false,false,,
 T0036,/en/toolkit/road-trip-fuel-cost-calculator/,existing-owner,EXISTING,published,,false,false,,
 T0150,/en/tools/cost-of-living-comparison/,existing-owner,EXISTING,published,,false,false,,

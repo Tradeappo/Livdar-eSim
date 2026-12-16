@@ -1383,6 +1383,1584 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "T0297",
+      "slug": "sunrise-sunset-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "GEO",
+      "function": "sunTimes",
+      "riskClass": "low",
+      "name": "Sunrise & Sunset",
+      "title": "Sunrise and Sunset Calculator: Any City, Any Date | LIVDAR",
+      "inputs": [
+        {
+          "name": "place",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "noaaSolar",
+        "geonames",
+        "iana-tz"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "time-zone-converter",
+        "walking-time-calculator",
+        "hiking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0315",
+      "slug": "hiking-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "DURATION",
+      "function": "hikingTime",
+      "riskClass": "low",
+      "name": "Hiking Time",
+      "title": "Hiking Time Calculator: Naismith's Rule with Climb | LIVDAR",
+      "inputs": [
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ascent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "descent",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "pace",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "breakPct",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "walking-time-calculator",
+        "sunrise-sunset-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0077",
+      "slug": "cycling-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "mobility",
+      "engine": "DURATION",
+      "function": "walkingDuration",
+      "riskClass": "low",
+      "name": "Cycling Time",
+      "title": "Cycling Time Calculator: How Long to Ride a Distance | LIVDAR",
+      "inputs": [
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "walking-time-calculator",
+        "commute-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0043",
+      "slug": "driving-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "DURATION",
+      "function": "drivingTime",
+      "riskClass": "low",
+      "name": "Driving Time",
+      "title": "Driving Time Calculator: Distance, Speed and Breaks | LIVDAR",
+      "inputs": [
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "breakEveryHours",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "breakMinutes",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "road-trip-fuel-cost-calculator",
+        "car-cost-per-km-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0040",
+      "slug": "car-cost-per-km-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "carCostPerKm",
+      "riskClass": "low",
+      "name": "Car Cost per km",
+      "title": "Car Cost per km Calculator: True Cost of Driving | LIVDAR",
+      "inputs": [
+        {
+          "name": "kmPerYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "l100km",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuelPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insuranceYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "maintenanceYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxYear",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "depreciationYear",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "parkingYear",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "ev-vs-petrol-cost-calculator",
+        "commute-cost-calculator",
+        "carpool-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0046",
+      "slug": "car-rental-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "carRental",
+      "riskClass": "low",
+      "name": "Car Rental Cost",
+      "title": "Car Rental Cost Calculator: Total Price and Deposit | LIVDAR",
+      "inputs": [
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "dailyRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "coverPerDay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extrasPerDay",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "oneOffFees",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "fuel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "road-trip-fuel-cost-calculator",
+        "driving-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0052",
+      "slug": "parking-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "parkingCost",
+      "riskClass": "low",
+      "name": "Parking Cost",
+      "title": "Parking Cost Calculator: Hourly Rate and Daily Cap | LIVDAR",
+      "inputs": [
+        {
+          "name": "start",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "end",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "hourlyRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dailyCap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rounding",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "car-rental-cost-calculator",
+        "commute-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0057",
+      "slug": "ev-charging-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "evCharging",
+      "riskClass": "low",
+      "name": "EV Charging Time",
+      "title": "EV Charging Time Calculator: Hours and Cost to Charge | LIVDAR",
+      "inputs": [
+        {
+          "name": "batteryKwh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fromPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "toPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "chargerKw",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tariff",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lossPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "ev-range-calculator",
+        "ev-vs-petrol-cost-calculator",
+        "electricity-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0058",
+      "slug": "ev-range-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "evRange",
+      "riskClass": "low",
+      "name": "EV Range",
+      "title": "EV Range Calculator: How Far Can My Electric Car Go | LIVDAR",
+      "inputs": [
+        {
+          "name": "batteryKwh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "socPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kwhPer100km",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "ev-charging-time-calculator",
+        "fuel-range-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0080",
+      "slug": "taxi-fare-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "taxiFare",
+      "riskClass": "low",
+      "name": "Taxi Fare",
+      "title": "Taxi Fare Calculator: Estimate a Fare from the Tariff | LIVDAR",
+      "inputs": [
+        {
+          "name": "km",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "base",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perKm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perMinute",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "surchargePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "minimumFare",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "tipPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "tip-calculator",
+        "commute-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0095",
+      "slug": "hotel-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "BUDGET",
+      "function": "hotelCost",
+      "riskClass": "low",
+      "name": "Hotel Cost",
+      "title": "Hotel Cost Calculator: Total with Taxes, per Guest | LIVDAR",
+      "inputs": [
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rooms",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "guests",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perNightFee",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "oneOffFees",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "tip-calculator",
+        "pass-break-even-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0066",
+      "slug": "pass-break-even-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "COMPARE",
+      "function": "passBreakEven",
+      "riskClass": "low",
+      "name": "Pass Break-even",
+      "title": "Pass Break-even Calculator: Is a Travel Pass Worth It? | LIVDAR",
+      "inputs": [
+        {
+          "name": "passPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "singlePrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "uses",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "commute-cost-calculator",
+        "hotel-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0119",
+      "slug": "currency-exchange-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "COMPARE",
+      "function": "fxMarkup",
+      "riskClass": "low",
+      "name": "Exchange Cost",
+      "title": "Currency Exchange Cost Calculator: Find the Markup | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "midRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "offeredRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fee",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "money-transfer-comparison",
+        "tip-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0186",
+      "slug": "money-transfer-comparison",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPARE",
+      "function": "transferCompare",
+      "riskClass": "low",
+      "name": "Money Transfer Comparison",
+      "title": "Money Transfer Comparison: Fees and Rates Side by Side | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "offers",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0141",
+      "slug": "mortgage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "HOUSING",
+      "function": "mortgage",
+      "riskClass": "low",
+      "name": "Mortgage",
+      "title": "Mortgage Calculator: Monthly Payment and Total Interest | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "downPayment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "rental-yield-calculator",
+        "rent-increase-calculator",
+        "move-in-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0139",
+      "slug": "rental-yield-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "HOUSING",
+      "function": "rentalYield",
+      "riskClass": "low",
+      "name": "Rental Yield",
+      "title": "Rental Yield Calculator: Gross and Net Yield | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlyRent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "annualCosts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vacancyPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "mortgage-calculator",
+        "rent-increase-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0168",
+      "slug": "freelance-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "freelanceRate",
+      "riskClass": "low",
+      "name": "Freelance Rate",
+      "title": "Freelance Rate Calculator: Day Rate and Hourly Rate | LIVDAR",
+      "inputs": [
+        {
+          "name": "targetIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "annualCosts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "billableDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "hoursPerDay",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "pay-raise-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0173",
+      "slug": "equity-vesting-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "vesting",
+      "riskClass": "low",
+      "name": "Equity Vesting",
+      "title": "Equity Vesting Calculator: Shares Vested with a Cliff | LIVDAR",
+      "inputs": [
+        {
+          "name": "shares",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cliffMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "monthsElapsed",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "bonus-proration-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0174",
+      "slug": "bonus-proration-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "bonusProration",
+      "riskClass": "low",
+      "name": "Bonus Proration",
+      "title": "Bonus Proration Calculator: Pro Rata Bonus by Days | LIVDAR",
+      "inputs": [
+        {
+          "name": "bonus",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "periodStart",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "periodEnd",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "end",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "pay-raise-calculator",
+        "leave-accrual-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0180",
+      "slug": "leave-accrual-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "leaveAccrual",
+      "riskClass": "low",
+      "name": "Leave Accrual",
+      "title": "Leave Accrual Calculator: Holiday Earned So Far | LIVDAR",
+      "inputs": [
+        {
+          "name": "daysPerYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthsWorked",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taken",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "carried",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "long-weekend-planner",
+        "business-days-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0196",
+      "slug": "retirement-runway-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "retirementRunway",
+      "riskClass": "low",
+      "name": "Savings Runway",
+      "title": "Retirement Runway Calculator: How Long Savings Last | LIVDAR",
+      "inputs": [
+        {
+          "name": "savings",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlySpend",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlyIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "realReturnPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "fire-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0199",
+      "slug": "fire-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "fireTarget",
+      "riskClass": "low",
+      "name": "FIRE Number",
+      "title": "FIRE Calculator: Your Number and Years to Get There | LIVDAR",
+      "inputs": [
+        {
+          "name": "annualSpend",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "savings",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "annualContribution",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "withdrawalPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "realReturnPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "retirement-runway-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0302",
+      "slug": "date-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "time",
+      "engine": "CALENDAR",
+      "function": "dateAdd",
+      "riskClass": "low",
+      "name": "Add to a Date",
+      "title": "Date Calculator: Add or Subtract Days, Weeks, Months | LIVDAR",
+      "inputs": [
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "direction",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "days-between-dates-calculator",
+        "business-days-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0031",
+      "slug": "power-bank-wh-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "BUDGET",
+      "function": "powerBank",
+      "riskClass": "low",
+      "name": "Power Bank Wh",
+      "title": "Power Bank mAh to Wh Calculator for Flights | LIVDAR",
+      "inputs": [
+        {
+          "name": "mah",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "volts",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "iataLithium"
+      ],
+      "cta": "pulse",
+      "related": [
+        "baggage-size-calculator",
+        "packing-list-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0028",
+      "slug": "baggage-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "BUDGET",
+      "function": "bagSize",
+      "riskClass": "low",
+      "name": "Baggage Size",
+      "title": "Baggage Size Calculator: Linear cm and Cabin Fit | LIVDAR",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "linearLimit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "maxWidth",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "maxHeight",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "power-bank-wh-calculator",
+        "packing-list-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0299",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0297",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Daylight duration",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The daylight figure of the sunrise and sunset calculator."
+    },
+    {
+      "id": "T0326",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0297",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Photo location daylight planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Golden hour and first and last light are shown by the sunrise and sunset calculator."
+    },
+    {
+      "id": "T0047",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0046",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Rental deposit budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The deposit and card limit lines of the car rental cost calculator."
+    },
+    {
+      "id": "T0053",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0052",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Parking duration",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The time parked line of the parking cost calculator."
+    },
+    {
+      "id": "T0012",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0052",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport parking budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Airport parking is the same calculation with the car park's tariff."
+    },
+    {
+      "id": "T0341",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0052",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise parking budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Cruise port parking is the same calculation with the port's tariff."
+    },
+    {
+      "id": "T0096",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0095",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Hotel cost per guest",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The per guest line of the hotel cost calculator."
+    },
+    {
+      "id": "T0100",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0095",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Hotel occupancy tax estimator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Percentage taxes and city tax are inputs of the hotel cost calculator; rates are entered by the reader."
+    },
+    {
+      "id": "T0069",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Transit day pass optimizer",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A day ticket against single fares is the pass break-even calculation."
+    },
+    {
+      "id": "T0320",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Museum pass break-even",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A museum pass against single entries is the pass break-even calculation."
+    },
+    {
+      "id": "T0322",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Attraction pass optimizer",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "An attraction pass against single entries is the pass break-even calculation."
+    },
+    {
+      "id": "T0117",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0119",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Foreign card fee comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A card's foreign fee and rate are compared the same way as an exchange offer."
+    },
+    {
+      "id": "T0118",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0119",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cash vs card cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Each payment method is an offered rate and fee against the mid-market rate."
+    },
+    {
+      "id": "T0167",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0168",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Daily contractor rate",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The day rate is the headline of the freelance rate calculator."
+    },
+    {
+      "id": "T0179",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0180",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Leave balance tracker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The balance is the headline of the leave accrual calculator."
+    },
+    {
+      "id": "T0198",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0196",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Retirement inflation stress test",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Lowering the real return in the runway calculator is the stress test."
+    },
+    {
+      "id": "T0158",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0302",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Lease notice date",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A notice date is a start date plus the notice period in the date calculator."
+    },
+    {
+      "id": "T0027",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0028",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cabin bag dimension checker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The cabin box check of the baggage size calculator."
     }
   ],
   "reusedOrHeld": [
