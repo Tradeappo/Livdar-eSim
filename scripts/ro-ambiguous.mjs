@@ -221,6 +221,8 @@ export const INFINITIVE_OF = {
   păstrează: 'păstra', consumă: 'consuma', cumpără: 'cumpăra', ajută: 'ajuta',
   durează: 'dura', instalează: 'instala', setează: 'seta', rulează: 'rula',
   oprește: 'opri', pornește: 'porni', rămâne: 'rămâne',
+  // "ca și cum l-ar rezolva": infinitive after the conditional "ar".
+  rezolvă: 'rezolva',
 };
 
 // Identifiers are never prose. A sectionOrder entry such as 'analiza' is a
