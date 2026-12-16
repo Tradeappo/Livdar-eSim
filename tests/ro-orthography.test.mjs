@@ -14,6 +14,7 @@ import { destinations } from '../lib/content/ro/destinations.js';
 import { guides } from '../lib/content/ro/guides.js';
 import { legal } from '../lib/content/ro/legal.js';
 import { regions } from '../lib/content/ro/regions.js';
+import { home } from '../lib/content/home.js';
 
 // Letter-aware word boundaries: JavaScript \b treats ă, â, î, ș, ț as non-word.
 const B = '(?<!\\p{L})';
@@ -37,25 +38,40 @@ export const DENYLIST = [
   { name: 'în fața at end of clause (în față)', re: /(?<!\p{L})în fața(?=[,.])/u },
   { name: 'coadă where the definite article is required', re: rx('(?:merită coadă|iar coadă)') },
   { name: 'cartelă where the definite article is required', re: rx('(?:pe cartelă obișnuită|înlocuiește cartelă ta|(?:Aici|unde|bine|decât|oraș,|călătorie:) cartelă locală|Când cartelă thailandeză|^Cartelă locală este)') },
-  // Second pass. Rules marked bodyOnly also match a title, metaDescription or
-  // h1 that is still wrong on purpose: those fields are corrected separately,
-  // with their own SEO drift declaration, so this guard covers the body copy.
+  // Second pass. These rules once skipped title, metaDescription and h1 because
+  // a few indexed head fields were still wrong; those were corrected with their
+  // own SEO drift declaration, so every rule now covers head fields as well.
   { name: 'țară where the definite article is required (țara)', re: rx('(?:(?:în|din|pentru) țară (?:în care|aceea|respectivă)|acoperă(?: bine)? țară|cu țară de origine|ai schimbat țară|că țară este)') },
   { name: 'o săptămâna (indefinite: săptămână)', re: rx('[oO] (?:singură )?săptămâna') },
   { name: 'sta as third person (stă)', re: rx('(?:sau|nu) sta (?:un|săptămâni|în)') },
-  { name: 'insula after fiecare/o (insulă)', re: rx('(?:[fF]iecare|[oO]) insula'), bodyOnly: true },
+  { name: 'insula after fiecare/o (insulă)', re: rx('(?:[fF]iecare|[oO]) insula') },
   { name: 'check-în (English loan: check-in)', re: /check-în/u },
   { name: 'afară as preposition (afara)', re: rx('(?:din|prin) afară (?:UE|zonei|ei)') },
   { name: 'că where the comparison or purpose ca is meant', re: rx('(?:că să|regulă că în|tehnic că zeci|Și că peste tot)') },
   { name: 'Balcanii after prin/din (Balcani)', re: rx('(?:(?:prin|din) Balcanii(?! de)|Turcia și Balcanii în)') },
   { name: 'definite -a after o where the indefinite -ă is required', re: rx('o (?:perioada|cifra|bariera|escapada|broșura|mașina|tableta|caracteristica|politica|persoana)') },
-  { name: 'definite -a where the indefinite -ă is required', re: rx('(?:la limita(?=\\.)|pe tableta|cea mai (?:importanța|mare suprafața)|mai puțină concurența|are legătura cu|de legătura|zi întreaga|scurtă durata|nu o scuza|altă socoteala|factura surpriza|fiecare seara|obișnuite de vara|pași de casa|pe autostrada|wifi la vila|Variabila,|(?:informația|una) (?:critica|tehnica)|în zona, |pentru statistica și)'), bodyOnly: true },
+  { name: 'definite -a where the indefinite -ă is required', re: rx('(?:la limita(?=\\.)|pe tableta|cea mai (?:importanța|mare suprafața)|mai puțină concurența|are legătura cu|de legătura|zi întreaga|scurtă durata|nu o scuza|altă socoteala|factura surpriza|fiecare seara|obișnuite de vara|pași de casa|pe autostrada|wifi la vila|Variabila,|(?:informația|una) (?:critica|tehnica)|în zona, |pentru statistica și)') },
   { name: 'indefinite -ă where the definite -a is required', re: rx('(?:de piață pe care|s-a produs problemă|se termină vacanță|Greșeală pe care)') },
   { name: 'infinitive written as third person, or the reverse', re: rx('(?:a mută|a descarcă|putem identifică|Da-i un|care înșira|să între|ar reaparea|a trai)') },
-  { name: 'missing diacritics', re: rx('(?:afisa|improvizeaza|ambitios|teapa|sosea|Timisoara|Bucuresti|Pasul asta)'), bodyOnly: true },
+  { name: 'missing diacritics', re: rx('(?:afisa|improvizeaza|ambitios|teapa|sosea|Timisoara|Bucuresti|Pasul asta)') },
 ];
 
 const HEAD_FIELD = /\.(?:title|metaDescription|h1)$/;
+
+// Exact wrong forms that were live in indexed head fields (title, meta
+// description, H1) and in the home page cards. Checked separately so a
+// regression in a head field is named as such.
+export const HEAD_WRONG = [
+  'pentru vacanță ta',
+  'nu este la limita.',
+  'și greșeală pe care',
+  'fiecare insula',
+  'pe sosea',
+  'eSIM pentru Balcanii',
+  'eSIM Balcanii',
+  'acoperă țară',
+  'nu reclama',
+];
 
 function strings(value, path, out) {
   if (typeof value === 'string') out.push({ path, text: value });
@@ -70,8 +86,7 @@ export function violations(modules) {
   const found = [];
   for (const [name, mod] of Object.entries(modules)) {
     for (const { path, text } of strings(mod, name, [])) {
-      for (const { name: rule, re, bodyOnly } of DENYLIST) {
-        if (bodyOnly && HEAD_FIELD.test(path)) continue;
+      for (const { name: rule, re } of DENYLIST) {
         const m = text.match(re);
         if (m) found.push(`${path}: ${rule}: "${m[0]}"`);
       }
@@ -83,6 +98,20 @@ export function violations(modules) {
 test('RO content has no confirmed-wrong orthography forms', () => {
   const found = violations({ compatibility, destinations, guides, legal, regions });
   assert.deepEqual(found, []);
+});
+
+test('RO head fields and home cards carry none of the corrected wrong forms', () => {
+  const found = [];
+  const heads = strings({ compatibility, destinations, guides, legal, regions }, 'ro', []).filter(({ path }) => HEAD_FIELD.test(path));
+  const cards = strings(home.ro, 'home.ro', []);
+  for (const { path, text } of [...heads, ...cards]) {
+    for (const wrong of HEAD_WRONG) if (text.includes(wrong)) found.push(`${path}: "${wrong}"`);
+  }
+  assert.ok(heads.length > 0);
+  assert.deepEqual(found, []);
+  assert.equal(regions.balkans.h1, 'eSIM pentru Balcani');
+  assert.equal(regions.caribbean.title, 'eSIM Caraibe: fiecare insulă, altă rețea');
+  assert.equal(guides['esim-vs-roaming'].title, 'eSIM sau roaming: socoteala care decide pentru vacanța ta');
 });
 
 test('denylist catches each wrong form and leaves the corrected forms alone', () => {

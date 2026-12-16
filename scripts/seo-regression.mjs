@@ -181,6 +181,15 @@ export const ALLOWED_DRIFT = [
     reason:
       'Same Eurostat prc_ppp_ind_1 (2025) refresh: these descriptions quote the price level value and its year (and, for the travel budget, city comparison and ranking pages, the Eurostat year), which move with the data. Titles, H1, canonical, hreflang and sitemap membership are unchanged. Atlas pages are served from R2 models, so this drift reaches production only through an R2 release.',
   },
+  {
+    fields: ['title', 'description', 'h1'],
+    paths: [
+      '/ro/ghiduri/esim-vs-roaming/', '/ro/ghiduri/how-esim-works/', '/ro/regiuni/caribbean/',
+      '/ro/regiuni/central-america/', '/ro/regiuni/balkans/',
+    ],
+    reason:
+      'Romanian orthography in head fields that the body-copy passes (#131, #132) deferred because they are indexed. esim-vs-roaming: title "vacanță ta" -> "vacanța ta" (definite after the possessive) and description "nu este la limita" -> "nu este la limită" (the adverbial phrase "at the limit"). how-esim-works: description "și greșeală pe care" -> "și greșeala pe care" (definite before the relative clause). caribbean: title "fiecare insula" -> "fiecare insulă" (indefinite after "fiecare"). central-america: description "pe sosea" -> "pe șosea" (missing diacritic). balkans: H1 "eSIM pentru Balcanii" -> "eSIM pentru Balcani" (indefinite after a preposition) and title "eSIM Balcanii:" -> "eSIM Balcani:", the same bare-noun label the sibling titles use ("eSIM Caraibe:"). Meaning, wording and length are otherwise unchanged; OpenGraph/Twitter and the WebPage JSON-LD name follow the title/H1. URL, canonical, hreflang, robots, sitemap membership and lastmod are unchanged.',
+  },
   // The #109 Atlas directory title/description change (/{lang}/atlas/) is no longer declared
   // here: the nine directories are recorded in the baseline with their current heads, so any
   // further change to them must be declared again.
