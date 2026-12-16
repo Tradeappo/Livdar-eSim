@@ -1,20 +1,36 @@
-// Server-rendered page for one LIVDAR tool. Everything a search engine or an
-// answer engine needs is in the HTML: the H1, a direct answer, worked examples
-// computed by the same code as the tool, the method, the limits, the sources
-// and the FAQ. The interactive part is a client island in the middle.
+// Server-rendered page for one LIVDAR tool, in the approved Toolkit design:
+// top bar, a compact title with the tool's illustration and one sentence, the
+// tool itself, the two cards into the LIVDAR app, and the app's own bottom
+// navigation. Everything a search engine or answer engine needs (the
+// direct answer, worked examples computed by the same code as the tool, the
+// method, the limits, the FAQ and the sources) follows in accordions, closed
+// by default but in the HTML for readers and crawlers alike.
 
-import Header from '../Header.jsx';
-import Footer from '../Footer.jsx';
 import JsonLd from '../JsonLd.jsx';
-import LivdarLinks from './LivdarLinks.jsx';
+import QuickLinks from './QuickLinks.jsx';
+import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
-import { TOOLKIT_BASE, TOOLKIT_LOCALE, toolPath, getTool, LIVDAR, CATEGORIES, REVIEWED } from '../../lib/toolkit/registry.js';
+import ToolCard from './ToolCard.jsx';
+import ToolkitHeader from './ToolkitHeader.jsx';
+import ToolkitFooter from './ToolkitFooter.jsx';
+import { TOOL_UI, ART } from './catalog.js';
+import { TOOLKIT_BASE, toolPath, getTool, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
 import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
 import { formatDate } from '../../lib/toolkit/dates.js';
 
+function Fold({ id, title, children }) {
+  return (
+    <details className="tk-fold">
+      <summary><h2 id={id}>{title}</h2></summary>
+      <div className="tk-fold-body">{children}</div>
+    </details>
+  );
+}
+
 export default function ToolPage({ slug }) {
   const tool = getTool(slug);
+  const ui = TOOL_UI[slug] || {};
   const examples = examplesFor(tool);
   const path = toolPath(slug);
   const crumbs = [
@@ -23,101 +39,93 @@ export default function ToolPage({ slug }) {
     { name: tool.name, path },
   ];
   const related = tool.related.map(getTool).filter(Boolean);
-  const links = tool.livdar.map((k) => LIVDAR[k]).filter(Boolean);
+  const art = ART[slug];
 
   return (
     <>
-      <Header locale={TOOLKIT_LOCALE} />
-      <main className="tk" id="main">
-        <div className="wrap">
-          <nav className="tk-crumbs" aria-label="Breadcrumb">
-            <ol>
-              {crumbs.map((c, i) => (
-                <li key={c.path}>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
-              ))}
-            </ol>
-          </nav>
-          <header className="tk-head">
-            <p className="tk-kicker">{CATEGORIES[tool.category]} · Free, no account</p>
-            <h1>{tool.h1}</h1>
-            <p className="tk-lead">{tool.lead}</p>
+      <main className="tk tk-page" id="main" style={{ '--tc': ui.color }}>
+        <ToolkitHeader slug={slug} />
+        <div>
+          <a className="tk-back" href={TOOLKIT_BASE}>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            All tools
+          </a>
+          <header className="tk-tool-hero">
+            {art ? <img className="tk-art" src={art.src} width={art.w} height={art.h} alt="" fetchPriority="high" decoding="async" /> : null}
+            <div>
+              <h1>{tool.h1}</h1>
+              <p className="tk-intro">{ui.intro || tool.answer}</p>
+            </div>
           </header>
-
-          <section className="tk-answer" aria-labelledby="tk-answer">
-            <h2 id="tk-answer">The short answer</h2>
-            <p>{tool.answer}</p>
-          </section>
 
           <section className="tk-app" aria-label={tool.name}>
             <ToolIsland slug={slug} />
-            <p className="tk-privacy">{tool.data}</p>
           </section>
 
-          {examples.length ? (
-            <section className="tk-section" aria-labelledby="tk-examples">
-              <h2 id="tk-examples">Worked examples</h2>
-              <div className="tk-examples">
-                {examples.map((ex) => (
-                  <article key={ex.id} className="tk-example">
-                    <h3>{ex.title}</h3>
-                    <p><strong>Input.</strong> {ex.input}</p>
-                    <p><strong>Result.</strong> {ex.result}</p>
-                  </article>
+          <section className="tk-continue" aria-labelledby="tk-continue">
+            <h2 id="tk-continue">Continue in LIVDAR</h2>
+            <QuickLinks slug={slug} />
+          </section>
+
+          <div className="tk-folds">
+            <Fold id="tk-answer" title="The short answer">
+              <p>{tool.answer}</p>
+              <p>{tool.lead}</p>
+            </Fold>
+            {examples.length ? (
+              <Fold id="tk-examples" title="Worked examples">
+                <div className="tk-examples">
+                  {examples.map((ex) => (
+                    <article key={ex.id} className="tk-example">
+                      <h3>{ex.title}</h3>
+                      <p><strong>Input.</strong> {ex.input}</p>
+                      <p><strong>Result.</strong> {ex.result}</p>
+                    </article>
+                  ))}
+                </div>
+              </Fold>
+            ) : null}
+            <Fold id="tk-method" title="How it works">
+              <ol className="tk-prose-list">{tool.method.map((m, i) => <li key={i}>{m}</li>)}</ol>
+            </Fold>
+            <Fold id="tk-limits" title="Limits and assumptions">
+              <ul className="tk-prose-list">{tool.limits.map((m, i) => <li key={i}>{m}</li>)}</ul>
+            </Fold>
+            <Fold id="tk-faq" title="Questions">
+              <div className="tk-faq">
+                {tool.faq.map((f, i) => (
+                  <details key={i}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
                 ))}
               </div>
-            </section>
-          ) : null}
-
-          <section className="tk-section" aria-labelledby="tk-method">
-            <h2 id="tk-method">How it works</h2>
-            <ol className="tk-prose-list">{tool.method.map((m, i) => <li key={i}>{m}</li>)}</ol>
-          </section>
-
-          <section className="tk-section" aria-labelledby="tk-limits">
-            <h2 id="tk-limits">Limits and assumptions</h2>
-            <ul className="tk-prose-list">{tool.limits.map((m, i) => <li key={i}>{m}</li>)}</ul>
-          </section>
-
-          <section className="tk-section" aria-labelledby="tk-faq">
-            <h2 id="tk-faq">Questions</h2>
-            <div className="tk-faq">
-              {tool.faq.map((f, i) => (
-                <details key={i} open={i === 0}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-
-          <section className="tk-section" aria-labelledby="tk-sources">
-            <h2 id="tk-sources">Sources and review</h2>
-            {tool.sources.length ? (
-              <ul className="tk-sources">
-                {tool.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}
-              </ul>
-            ) : (
-              <p>This tool uses no outside data: it is arithmetic on the values you enter, done as described under How it works.</p>
-            )}
-            <p className="tk-reviewed">Rules and sources checked on <time dateTime={REVIEWED}>{formatDate(REVIEWED)}</time>.</p>
-          </section>
-
-          <LivdarLinks slug={slug} links={links} />
+            </Fold>
+            <Fold id="tk-sources" title="Sources and review">
+              {tool.sources.length ? (
+                <ul className="tk-sources">
+                  {tool.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}
+                </ul>
+              ) : (
+                <p>This tool uses no outside data: it is arithmetic on the values you enter, done as described under How it works.</p>
+              )}
+              <p>{tool.data}</p>
+              <p className="tk-reviewed">Rules and sources checked on <time dateTime={REVIEWED}>{formatDate(REVIEWED)}</time>.</p>
+            </Fold>
+          </div>
 
           {related.length ? (
-            <section className="tk-section" aria-labelledby="tk-related">
+            <section className="tk-related" aria-labelledby="tk-related">
               <h2 id="tk-related">Related tools</h2>
               <ul className="tk-cards">
-                {related.map((r) => (
-                  <li key={r.slug}><a href={toolPath(r.slug)}><strong>{r.name}</strong><span>{r.description}</span></a></li>
-                ))}
+                {related.map((r) => <ToolCard key={r.slug} tool={r} />)}
               </ul>
-              <p><a href={TOOLKIT_BASE}>All LIVDAR tools</a></p>
             </section>
           ) : null}
         </div>
+        <ToolkitFooter slug={slug} />
       </main>
-      <Footer locale={TOOLKIT_LOCALE} />
+      <AppDock slug={slug} />
       <JsonLd data={toolPageJsonLd(tool, crumbs)} />
     </>
   );

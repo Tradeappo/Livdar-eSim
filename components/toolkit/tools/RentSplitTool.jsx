@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { splitRent } from '../../../lib/toolkit/calc/rent-split.js';
 import { readNumber, clampText } from '../../../lib/toolkit/validate.js';
 import { formatMoney, toMinor, fromMinor, CURRENCIES } from '../../../lib/toolkit/money.js';
-import { NumberInput, TextInput, Select, Segmented, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
+import { NumberInput, TextInput, Select, Segmented, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const ROOM = (n) => ({ name: `Room ${n}`, area: '', people: '1', extra: '' });
+const COLORS = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6', '#ef4444', '#64748b', '#84cc16'];
 
 export default function RentSplitTool() {
   const { box, touch, complete } = useToolAnalytics('rent-split-calculator');
@@ -50,42 +51,52 @@ export default function RentSplitTool() {
 
   return (
     <div className="tk-tool" ref={box}>
-      <div className="tk-inputs tk-grid-2">
-        <NumberInput label="Monthly rent" value={rent} onChange={(v) => { touch('rent'); setRent(v); }} error={r.error} suffix={currency} name="rent" />
-        <Select label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
-        <Segmented label="Split method" value={method} onChange={(v) => { touch('method'); setMethod(v); }} options={[{ value: 'area', label: 'By room size' }, { value: 'equal', label: 'Equally' }]} name="method" />
+      <div className="tk-inputs">
+        <div className="tk-grid-2 tk-keep-2">
+          <NumberInput label="Monthly rent" value={rent} onChange={(v) => { touch('rent'); setRent(v); }} error={r.error} suffix={currency} name="rent" />
+          <Select label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
+        </div>
+        <Segmented label="Split" value={method} onChange={(v) => { touch('method'); setMethod(v); }} options={[{ value: 'area', label: 'By room size' }, { value: 'equal', label: 'Equally' }]} name="method" />
         {method === 'area' ? (
-          <>
-            <NumberInput label="Total floor area of the home (optional)" value={total} onChange={(v) => { touch('total'); setTotal(v); }} error={t.error} hint="With it, shared space is measured. Without it, set its share below." suffix="m2 or ft2" name="total" />
-            {!t.value ? <NumberInput label="Share of rent for shared space" value={shared} onChange={(v) => { touch('shared'); setShared(v); }} error={s.error} suffix="%" name="shared" /> : null}
-          </>
-        ) : null}
-      </div>
-      <fieldset className="tk-list">
-        <legend>Bedrooms</legend>
-        {rooms.map((x, i) => (
-          <div className="tk-card" key={i}>
-            <div className="tk-grid-4">
-              <TextInput label="Name" value={x.name} onChange={(v) => setRoom(i, 'name', v)} maxLength={30} name={`room-${i}`} />
-              {method === 'area' ? <NumberInput label="Area" value={x.area} onChange={(v) => setRoom(i, 'area', v)} error={parsed[i].area.error} suffix="m2 / ft2" name={`area-${i}`} /> : null}
-              <NumberInput label="People in it" value={x.people} onChange={(v) => setRoom(i, 'people', v)} error={parsed[i].people.error} inputMode="numeric" name={`people-${i}`} />
-              <NumberInput label="Monthly extra (bathroom, balcony)" value={x.extra} onChange={(v) => setRoom(i, 'extra', v)} error={parsed[i].extra.error} suffix={currency} name={`extra-${i}`} />
-            </div>
-            <button type="button" className="tk-icon-btn" onClick={() => { touch('remove'); setRooms((all) => (all.length <= 1 ? all : all.filter((_, j) => j !== i))); }} disabled={rooms.length <= 1} aria-label={`Remove ${x.name || 'room'}`}>Remove room</button>
+          <div className="tk-grid-2">
+            <NumberInput label="Whole home area (optional)" value={total} onChange={(v) => { touch('total'); setTotal(v); }} error={t.error} hint="With it, shared space is measured." suffix="m2 / ft2" name="total" />
+            {!t.value ? <NumberInput label="Shared space share" value={shared} onChange={(v) => { touch('shared'); setShared(v); }} error={s.error} hint="Part of the rent for kitchen, living room." suffix="%" name="shared" /> : null}
           </div>
-        ))}
-        <button type="button" className="tk-btn tk-btn-ghost" onClick={() => { touch('add'); setRooms((all) => (all.length >= 10 ? all : [...all, ROOM(all.length + 1)])); }} disabled={rooms.length >= 10}>Add a bedroom</button>
-      </fieldset>
+        ) : null}
+        <fieldset className="tk-list">
+          <legend>Bedrooms</legend>
+          {rooms.map((x, i) => (
+            <div className="tk-card" key={i}>
+              <div className="tk-card-top">
+                <span className="tk-dot" style={{ background: COLORS[i % COLORS.length] }} aria-hidden="true" />
+                <TextInput label="Name" value={x.name} onChange={(v) => setRoom(i, 'name', v)} maxLength={30} name={`room-${i}`} />
+                <RemoveButton onClick={() => { touch('remove'); setRooms((all) => (all.length <= 1 ? all : all.filter((_, j) => j !== i))); }} disabled={rooms.length <= 1} label={`Remove ${x.name || 'room'}`} />
+              </div>
+              <div className="tk-grid-3 tk-room-grid">
+                {method === 'area' ? <NumberInput label="Area" value={x.area} onChange={(v) => setRoom(i, 'area', v)} error={parsed[i].area.error} suffix="m2 / ft2" name={`area-${i}`} /> : null}
+                <NumberInput label="People" value={x.people} onChange={(v) => setRoom(i, 'people', v)} error={parsed[i].people.error} inputMode="numeric" name={`people-${i}`} />
+                <NumberInput label="Extra / month" value={x.extra} onChange={(v) => setRoom(i, 'extra', v)} error={parsed[i].extra.error} hint="Own bathroom, balcony." suffix={currency} name={`extra-${i}`} />
+              </div>
+            </div>
+          ))}
+          <AddButton onClick={() => { touch('add'); setRooms((all) => (all.length >= 10 ? all : [...all, ROOM(all.length + 1)])); }} disabled={rooms.length >= 10}>Add a bedroom</AddButton>
+        </fieldset>
+      </div>
       <Result title="Rent shares">
         {!result ? <Notice tone="warn">Check the values marked above.</Notice> : !result.ok ? <Notice tone="warn">{result.error}</Notice> : (
           <>
-            <div className="tk-table">
-              <table>
-                <caption>Monthly rent by room</caption>
-                <thead><tr><th scope="col">Room</th><th scope="col">People</th><th scope="col">Room pays</th><th scope="col">Each person</th></tr></thead>
-                <tbody>{result.rooms.map((x, i) => <tr key={i}><td>{x.name}</td><td>{x.people}</td><td>{money(x.total)}</td><td>{x.perPerson.length > 1 && x.perPerson[0] !== x.perPerson[x.perPerson.length - 1] ? x.perPerson.map(money).join(' / ') : money(x.perPerson[0])}</td></tr>)}</tbody>
-              </table>
+            <div className="tk-stack-bar" aria-hidden="true">
+              {result.rooms.map((x, i) => <span key={i} style={{ width: (result.sum ? (x.total / result.sum) * 100 : 0) + '%', background: COLORS[i % COLORS.length] }} />)}
             </div>
+            <ul className="tk-rooms">
+              {result.rooms.map((x, i) => (
+                <li key={i}>
+                  <span className="tk-dot" style={{ background: COLORS[i % COLORS.length] }} aria-hidden="true" />
+                  <span className="tk-room-name"><strong>{x.name}</strong><small>{x.people} {x.people === 1 ? 'person' : 'people'}{x.people > 1 ? `, each ${x.perPerson.length > 1 && x.perPerson[0] !== x.perPerson[x.perPerson.length - 1] ? x.perPerson.map(money).join(' / ') : money(x.perPerson[0])}` : ''}</small></span>
+                  <strong className="tk-room-amount">{money(x.total)}</strong>
+                </li>
+              ))}
+            </ul>
             <div className="tk-stats"><Stat label="Total" value={money(result.sum)} sub="always equals the rent" tone="ok" /></div>
             {result.note ? <p className="tk-explain">{result.note}</p> : null}
           </>

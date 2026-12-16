@@ -1,9 +1,17 @@
-// The /en/toolkit/ hub: every tool, grouped, as plain crawlable links.
-import Header from '../Header.jsx';
-import Footer from '../Footer.jsx';
+// The /en/toolkit/ hub, as in the approved design: top bar, title with the
+// hero illustration, the two cards into the LIVDAR app, "Find a tool", then
+// the tools as illustrated cards by group, the footer and the app's own
+// bottom navigation. Every card is a plain crawlable link; the search only
+// hides cards in the browser.
 import JsonLd from '../JsonLd.jsx';
-import LivdarLinks from './LivdarLinks.jsx';
-import { TOOLKIT_BASE, TOOLKIT_LOCALE, TOOLS, CATEGORIES, LIVDAR, toolPath } from '../../lib/toolkit/registry.js';
+import ToolCard from './ToolCard.jsx';
+import ToolkitSearch from './ToolkitSearch.jsx';
+import ToolkitHeader from './ToolkitHeader.jsx';
+import ToolkitFooter from './ToolkitFooter.jsx';
+import QuickLinks from './QuickLinks.jsx';
+import AppDock from './AppDock.jsx';
+import { HUB_GROUPS, ART } from './catalog.js';
+import { TOOLKIT_BASE, getTool } from '../../lib/toolkit/registry.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
@@ -12,38 +20,42 @@ export const HUB = {
   h1: 'Free tools for travel, moving and remote work',
 };
 
+function Group({ g }) {
+  return (
+    <section className={'tk-group tk-group-' + g.layout} data-tk-group={g.key} aria-labelledby={'tk-cat-' + g.key}>
+      <h2 id={'tk-cat-' + g.key}>{g.label}</h2>
+      <ul className="tk-cards">
+        {g.tools.map(getTool).filter(Boolean).map((t) => <ToolCard key={t.slug} tool={t} />)}
+      </ul>
+    </section>
+  );
+}
+
 export default function ToolkitHub() {
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: 'Tools', path: TOOLKIT_BASE }];
-  const atlasTools = ['colCompare', 'movingCost', 'rentAfford', 'travelBudget'].map((k) => LIVDAR[k]);
+  const lower = HUB_GROUPS.filter((g) => g.layout === 'lower');
   return (
     <>
-      <Header locale={TOOLKIT_LOCALE} />
-      <main className="tk" id="main">
-        <div className="wrap">
-          <nav className="tk-crumbs" aria-label="Breadcrumb">
-            <ol><li><a href="/">LIVDAR</a></li><li><span aria-current="page">Tools</span></li></ol>
-          </nav>
-          <header className="tk-head">
-            <p className="tk-kicker">Free, no account, runs in your browser</p>
+      <main className="tk tk-hub" id="main">
+        <ToolkitHeader slug="hub" />
+        <section className="tk-hero">
+          <div>
             <h1>{HUB.h1}</h1>
-            <p className="tk-lead">Ten small tools that answer one question each. Every result is worked out on your device from published rules and open data, and every page explains the method, the limits and the sources.</p>
-          </header>
-          {Object.entries(CATEGORIES).map(([key, label]) => {
-            const list = TOOLS.filter((t) => t.category === key);
-            if (!list.length) return null;
-            return (
-              <section className="tk-section" key={key} aria-labelledby={'tk-cat-' + key}>
-                <h2 id={'tk-cat-' + key}>{label}</h2>
-                <ul className="tk-cards">
-                  {list.map((t) => <li key={t.slug}><a href={toolPath(t.slug)}><strong>{t.name}</strong><span>{t.description}</span></a></li>)}
-                </ul>
-              </section>
-            );
-          })}
-          <LivdarLinks slug="hub" links={atlasTools} heading="More calculators in the LIVDAR Atlas" />
+            <p>Travel, relocate and explore with LIVDAR.</p>
+          </div>
+          <img className="tk-art" src={ART.hero.src} width={ART.hero.w} height={ART.hero.h} alt="" fetchPriority="high" decoding="async" />
+        </section>
+        <QuickLinks slug="hub" eager />
+        <ToolkitSearch />
+        <div className="tk-catalog">
+          {HUB_GROUPS.filter((g) => g.layout !== 'lower').map((g) => <Group key={g.key} g={g} />)}
+          <div className="tk-lower" data-tk-pair>
+            {lower.map((g) => <Group key={g.key} g={g} />)}
+          </div>
         </div>
+        <ToolkitFooter slug="hub" />
       </main>
-      <Footer locale={TOOLKIT_LOCALE} />
+      <AppDock slug="hub" />
       <JsonLd data={hubJsonLd(HUB, crumbs)} />
     </>
   );
