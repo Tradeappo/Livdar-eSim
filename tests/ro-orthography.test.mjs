@@ -1,7 +1,9 @@
 // Romanian orthography guard for the visible RO copy in lib/content/ro.
 //
 // The patterns below are forms confirmed wrong in context and fixed in the
-// orthography pass (missing diacritics, wrong verb form, wrong article). Each one
+// orthography pass (missing diacritics, wrong verb form, wrong article). The
+// Romanian home page copy (home.ro in lib/content/home.js) is scanned too; the
+// other home locales are not Romanian and are left out. Each one
 // is written narrowly so it cannot match a correct sentence: for example
 // "a două" is only flagged before "este" or "țară" (the ordinal is "a doua"),
 // because "a două" is valid as a genitive ("a două numere"). Only string values
@@ -71,6 +73,8 @@ export const HEAD_WRONG = [
   'eSIM Balcanii',
   'acoperă țară',
   'nu reclama',
+  'gigabaiții cu ține',
+  'îți da internet',
 ];
 
 function strings(value, path, out) {
@@ -96,8 +100,17 @@ export function violations(modules) {
 }
 
 test('RO content has no confirmed-wrong orthography forms', () => {
-  const found = violations({ compatibility, destinations, guides, legal, regions });
+  const found = violations({ compatibility, destinations, guides, legal, regions, 'home.ro': home.ro });
   assert.deepEqual(found, []);
+});
+
+test('the home.ro scan reaches the card bodies', () => {
+  const texts = strings(home.ro, 'home.ro', []).map(({ text }) => text);
+  assert.ok(texts.some((t) => t.includes('gigabaiții cu tine')));
+  assert.ok(texts.some((t) => t.includes('Un eSIM de date îți dă internet')));
+  // The guard trips if either corrected form comes back in the home copy.
+  const regressed = { 'home.ro': texts.map((t) => t.replace('cu tine', 'cu ține').replace('îți dă internet', 'îți da internet')) };
+  assert.equal(violations(regressed).length, 2);
 });
 
 test('RO head fields and home cards carry none of the corrected wrong forms', () => {
@@ -117,6 +130,8 @@ test('RO head fields and home cards carry none of the corrected wrong forms', ()
 test('denylist catches each wrong form and leaves the corrected forms alone', () => {
   const wrong = [
     'Un eSIM de călătorie îți da internet.',
+    'Un eSIM de date îți da internet, nu un număr local.',
+    'îți iei gigabaiții cu ține.',
     'A două: ai depășit limita.',
     'ca și cum l-ar rezolvă.',
     'la urmatoarea călătorie',
@@ -167,6 +182,9 @@ test('denylist catches each wrong form and leaves the corrected forms alone', ()
   }
   const right = [
     'Un eSIM de călătorie îți dă internet.',
+    'Un eSIM de date îți dă internet, nu un număr local.',
+    'îți iei gigabaiții cu tine.',
+    'Îți ține locul.',
     'A doua: ai depășit limita.',
     'suma a două numere',
     'La două este discutabil.',
