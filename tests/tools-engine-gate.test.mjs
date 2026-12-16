@@ -1,0 +1,124 @@
+// Universal Tools Engine: quality gate, URL manifest, routing, formatting,
+// worked examples and the generated tracker files.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+import { PAGE_TOOLS, ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
+import { runGate, checkTool, checkRegistry } from '../lib/tools-engine/quality-gate.js';
+import { buildManifest, productionSlugs } from '../lib/tools-engine/manifest.js';
+import { routedEngineTools, engineRobots, isRoutedEngineSlug } from '../lib/tools-engine/routing.js';
+import { formatValue, pick, MESSAGES } from '../lib/tools-engine/format.js';
+import { exampleResults } from '../lib/tools-engine/examples.js';
+import { placeIndex } from '../lib/tools-engine/places.js';
+import { TOOL_SLUGS } from '../lib/toolkit/registry.js';
+import { toolkitSitemapEntries } from '../lib/toolkit/sitemap.js';
+
+const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
+const ctx = { places, today: '2026-12-16' };
+
+test('gate: registry is consistent', () => {
+  assert.deepEqual(checkRegistry(), []);
+});
+
+test('gate: every low-risk HOLD tool passes; regulated and health tools wait for review', () => {
+  for (const g of runGate(ctx)) {
+    const t = PAGE_TOOLS.find((x) => x.id === g.id);
+    if (t.riskClass === 'low' && t.status === 'HOLD') assert.equal(g.passed, true, `${t.slug}: ${g.failed}`);
+    if (t.riskClass !== 'low') assert.ok(g.failed.includes('risk.reviewed'), t.slug);
+    assert.equal(g.indexable, false, `${t.slug} must not be indexable without approval`);
+  }
+});
+
+test('gate: a broken tool fails the right checks', () => {
+  const t = { ...PAGE_TOOLS[0], title: 'x'.repeat(80), cta: 'nowhere', related: ['no-such-tool'], sourceIds: ['made-up'], slug: TOOL_SLUGS[0] };
+  const g = checkTool(t, ctx);
+  for (const id of ['metadata.title', 'cta.valid', 'links.related', 'sources.registered', 'slug.unique']) assert.ok(g.failed.includes(id), id);
+  assert.equal(g.indexable, false);
+});
+
+test('gate: approval alone is not enough, the checks must pass too', () => {
+  const ok = checkTool({ ...PAGE_TOOLS.find((t) => t.slug === 'tip-calculator'), status: 'APPROVED' }, ctx);
+  assert.equal(ok.indexable, true);
+  const bad = checkTool({ ...PAGE_TOOLS.find((t) => t.slug === 'per-diem-calculator'), status: 'APPROVED' }, ctx);
+  assert.equal(bad.indexable, false);
+});
+
+test('manifest: nothing new is indexable, in the sitemap or routed in production', () => {
+  const rows = buildManifest(ctx);
+  const tools = rows.filter((r) => r.kind === 'tool');
+  assert.equal(tools.length, PAGE_TOOLS.length);
+  for (const r of tools) {
+    assert.equal(r.sitemap, false, r.url);
+    assert.equal(r.robots, 'noindex,follow', r.url);
+    assert.equal(r.productionRoute, false, r.url);
+    assert.ok(['generated', 'qa_passed', 'blocked'].includes(r.state), `${r.url} ${r.state}`);
+  }
+  assert.deepEqual(productionSlugs(), []);
+  assert.equal(new Set(tools.map((r) => r.url)).size, tools.length, 'unique URLs');
+  // Blocked tools are blocked.
+  for (const t of PAGE_TOOLS.filter((x) => x.status === 'BLOCKED')) assert.equal(rows.find((r) => r.id === t.id).state, 'blocked');
+});
+
+test('routing: production routes no engine tool; previews route the held ones, noindex', () => {
+  assert.deepEqual(routedEngineTools({ VERCEL_ENV: 'production' }), []);
+  assert.equal(isRoutedEngineSlug('tip-calculator', { VERCEL_ENV: 'production' }), false);
+  assert.equal(routedEngineTools({ VERCEL_ENV: 'preview' }).length, PAGE_TOOLS.length);
+  assert.deepEqual(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }), []);
+  for (const t of PAGE_TOOLS) {
+    assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'preview' }), { index: false, follow: true });
+    assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'production' }), { index: false, follow: true });
+  }
+});
+
+test('routing: the production Toolkit sitemap is unchanged (10 tools + hub)', () => {
+  const urls = toolkitSitemapEntries().map((e) => e.url);
+  assert.equal(urls.length, 11);
+  for (const t of PAGE_TOOLS) assert.ok(!urls.some((u) => u.includes(`/${t.slug}/`)), t.slug);
+});
+
+test('format: values the pages print', () => {
+  assert.equal(formatValue('km', 5540.4), '5,540 km');
+  assert.equal(formatValue('duration', { h: 7, m: 5, minutes: 425 }), '7 h 05 min');
+  assert.equal(formatValue('minutesHM', 45), '45 min');
+  assert.equal(formatValue('offsetDiff', 330), '+5 h 30 min');
+  assert.equal(formatValue('offsetDiff', -480), '-8 h');
+  assert.equal(formatValue('dayShift', 1), 'Next day');
+  assert.equal(formatValue('money', 1234.5, { currency: 'EUR' }), '€1,234.50');
+  assert.equal(formatValue('pctSigned', 4), '+4.0%');
+  assert.equal(formatValue('weeksDays', [1, 0]), '1 week, 0 days');
+  assert.equal(formatValue('wall', { date: '2027-03-15', time: '22:00', weekday: 1, offset: 'UTC+09:00' }), '22:00 Mon 15 Mar 2027 (UTC+09:00)');
+  assert.deepEqual(pick({ a: { b: 2 }, c: 3 }, ['a.b', 'c']), [2, 3]);
+});
+
+test('format: every engine error and warning code has a message', () => {
+  const src = ['core.js', 'engines/geo.js', 'engines/time.js', 'engines/money.js'].map((f) => readFileSync(new URL(`../lib/tools-engine/${f}`, import.meta.url), 'utf8')).join('\n');
+  const codes = new Set([...src.matchAll(/EngineInputError\('([a-z_]+)'/g)].map((m) => m[1]));
+  for (const m of src.matchAll(/'([a-z_]+)'\]\s*:\s*\[\]/g)) codes.add(m[1]);
+  for (const w of ['same_place', 'ambiguous_local_time', 'fees_above_cash_price']) codes.add(w);
+  for (const c of codes) assert.ok(MESSAGES[c], `no message for ${c}`);
+});
+
+test('examples: every worked example computes, with a result line', () => {
+  for (const t of PAGE_TOOLS) {
+    const list = exampleResults(t, places);
+    if (t.status !== 'BLOCKED') assert.ok(list.length >= 1, `${t.slug} has no worked example`);
+    for (const ex of list) {
+      assert.equal(ex.ok, true, `${t.slug}/${ex.id}: ${ex.errorCode}`);
+      assert.ok(ex.resultText.length > 0, `${t.slug}/${ex.id}`);
+    }
+  }
+  const fd = exampleResults(PAGE_TOOLS.find((t) => t.slug === 'flight-distance-calculator'), places)[0];
+  assert.match(fd.resultText, /5,540 km/);
+});
+
+test('modes have no URL of their own', () => {
+  for (const t of ENGINE_TOOLS.filter((x) => x.status === 'MODE')) assert.equal(t.slug, null);
+});
+
+test('generated tracker files and the place index are up to date', () => {
+  const root = new URL('../', import.meta.url);
+  execFileSync(process.execPath, ['scripts/tools-engine/build-docs.mjs', '--check'], { cwd: root, stdio: 'pipe' });
+  execFileSync(process.execPath, ['scripts/tools-engine/build-places.mjs', '--check'], { cwd: root, stdio: 'pipe' });
+});

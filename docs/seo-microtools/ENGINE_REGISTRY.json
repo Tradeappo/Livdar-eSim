@@ -1,0 +1,207 @@
+{
+  "note": "Generated from lib/tools-engine/engines/index.js.",
+  "groups": [
+    {
+      "id": "GEO",
+      "status": "IMPLEMENTED",
+      "scope": "Great-circle distance, bearing, nearest airports",
+      "module": "lib/tools-engine/engines/geo.js",
+      "also": [
+        "lib/atlas/geo.js"
+      ],
+      "sources": [
+        "ourairports",
+        "geonames"
+      ],
+      "functions": [
+        "placeDistance",
+        "nearestAirports"
+      ]
+    },
+    {
+      "id": "DURATION",
+      "status": "IMPLEMENTED",
+      "scope": "Illustrative air time and walking time from a distance and a speed",
+      "module": "lib/tools-engine/engines/geo.js",
+      "sources": [],
+      "functions": [
+        "walkingDuration"
+      ]
+    },
+    {
+      "id": "TIME",
+      "status": "IMPLEMENTED",
+      "scope": "Time zone conversion with DST, arrival local time, work hours",
+      "module": "lib/tools-engine/engines/time.js",
+      "also": [
+        "lib/toolkit/calc/time-zones.js"
+      ],
+      "sources": [
+        "iana-tz"
+      ],
+      "functions": [
+        "convertTime",
+        "arrivalTime",
+        "workHours"
+      ]
+    },
+    {
+      "id": "CALENDAR",
+      "status": "IMPLEMENTED",
+      "scope": "Date difference, business days; Schengen and long weekends exist in the Toolkit",
+      "module": "lib/tools-engine/engines/time.js",
+      "also": [
+        "lib/toolkit/calc/schengen.js",
+        "lib/toolkit/calc/long-weekends.js"
+      ],
+      "sources": [],
+      "functions": [
+        "dateDifference",
+        "businessDays"
+      ]
+    },
+    {
+      "id": "COMPENSATION",
+      "status": "IMPLEMENTED",
+      "scope": "Gross pay conversion, raise, overtime (no tax)",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/atlas/tools/salary.js"
+      ],
+      "sources": [],
+      "functions": [
+        "payConversion",
+        "payRaise",
+        "overtimePay"
+      ]
+    },
+    {
+      "id": "HOUSING",
+      "status": "IMPLEMENTED",
+      "scope": "Rent increase, move-in cash; rent split and rent affordability exist",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/toolkit/calc/rent-split.js",
+        "lib/atlas/tools/rent-affordability.js"
+      ],
+      "sources": [],
+      "functions": [
+        "rentIncrease",
+        "moveInCash"
+      ]
+    },
+    {
+      "id": "MOBILITY_COST",
+      "status": "IMPLEMENTED",
+      "scope": "Fuel economy units, EV against fuel, range, carpool, mileage; fuel and commute exist",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/toolkit/calc/fuel.js",
+        "lib/toolkit/calc/commute.js"
+      ],
+      "sources": [],
+      "functions": [
+        "fuelEconomy",
+        "evVsFuel",
+        "fuelRange",
+        "carpool",
+        "mileage"
+      ]
+    },
+    {
+      "id": "BUDGET",
+      "status": "IMPLEMENTED",
+      "scope": "Line-item budgets with reserve, tip split, per diem, electricity; travel and moving budgets exist in the Atlas",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/atlas/tools/moving-cost.js",
+        "lib/atlas/tools/relocation-budget.js",
+        "lib/toolkit/calc/expense-split.js"
+      ],
+      "sources": [],
+      "functions": [
+        "lineBudget",
+        "tipSplit",
+        "perDiem",
+        "electricityCost"
+      ]
+    },
+    {
+      "id": "COMPARE",
+      "status": "IMPLEMENTED",
+      "scope": "Points value, weighted average, package break-even, user quote comparison; cost of living comparison exists in the Atlas",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/atlas/tools/cost-of-living.js",
+        "lib/atlas/tools/country-comparison.js"
+      ],
+      "sources": [],
+      "functions": [
+        "pointsValue",
+        "weightedAverage",
+        "breakEven",
+        "compareQuotes"
+      ]
+    },
+    {
+      "id": "CLIMATE",
+      "status": "EXISTING",
+      "scope": "Climate normals by month",
+      "module": "lib/toolkit/calc/weather-finder.js",
+      "also": [
+        "lib/atlas/climate.js"
+      ],
+      "sources": [
+        "climate-normals-verified"
+      ],
+      "functions": []
+    },
+    {
+      "id": "CHECKLIST",
+      "status": "EXISTING",
+      "scope": "Packing and moving checklists",
+      "module": "lib/toolkit/calc/packing.js",
+      "also": [
+        "lib/toolkit/calc/moving-checklist.js"
+      ],
+      "sources": [],
+      "functions": []
+    },
+    {
+      "id": "MATCH",
+      "status": "EXISTING",
+      "scope": "Destination and stay matchers on verified attributes",
+      "module": "lib/atlas/tools/matcher.js",
+      "also": [
+        "lib/atlas/tools/stay-matcher.js"
+      ],
+      "sources": [
+        "cost-of-living-verified",
+        "climate-normals-verified"
+      ],
+      "functions": []
+    },
+    {
+      "id": "RULES",
+      "status": "BLOCKED",
+      "scope": "Visa, tax, social security and statutory entitlement rules",
+      "module": null,
+      "blocker": "No verified, dated, jurisdiction-scoped rule set is ingested (lib/atlas/sources/registry.js: visa-rules-verified, tax-rules-verified and work-rules-verified are not built). Schengen 90/180 is the one rule implemented, from the European Commission text.",
+      "sources": [
+        "visa-rules-verified",
+        "tax-rules-verified",
+        "work-rules-verified"
+      ],
+      "functions": []
+    },
+    {
+      "id": "LIVE",
+      "status": "BLOCKED",
+      "scope": "Live prices, schedules and availability",
+      "module": null,
+      "blocker": "Needs a contracted provider; no simulated schedules or prices are allowed.",
+      "sources": [],
+      "functions": []
+    }
+  ]
+}

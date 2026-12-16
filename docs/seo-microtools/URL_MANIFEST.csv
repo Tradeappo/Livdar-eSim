@@ -1,0 +1,49 @@
+id,url,kind,status,state,robots,sitemap,productionRoute,gateFailed,blocker
+T0017,/en/toolkit/flight-distance-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0002,/en/toolkit/nearest-airport-finder/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0075,/en/toolkit/walking-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0300,/en/toolkit/time-zone-converter/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0019,/en/toolkit/flight-arrival-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0301,/en/toolkit/days-between-dates-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0178,/en/toolkit/business-days-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0177,/en/toolkit/work-hours-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0166,/en/toolkit/salary-converter/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0170,/en/toolkit/pay-raise-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0169,/en/toolkit/overtime-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0154,/en/toolkit/rent-increase-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0128,/en/toolkit/move-in-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0060,/en/toolkit/ev-vs-petrol-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0038,/en/toolkit/fuel-range-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0045,/en/toolkit/carpool-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0062,/en/toolkit/mileage-reimbursement-calculator/,tool,HOLD,generated,"noindex,follow",false,false,risk.reviewed,
+T0143,/en/toolkit/electricity-cost-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0121,/en/toolkit/tip-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0182,/en/toolkit/per-diem-calculator/,tool,HOLD,generated,"noindex,follow",false,false,risk.reviewed,
+T0264,/en/toolkit/study-abroad-budget-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0231,/en/toolkit/medical-travel-budget-planner/,tool,BLOCKED,blocked,"noindex,follow",false,false,content.examples risk.reviewed,Health-related: needs the independent domain review the research gate requires before publication. The tool itself only adds up quotes and trip costs the reader enters.
+T0253,/en/toolkit/treatment-quote-comparison/,tool,BLOCKED,blocked,"noindex,follow",false,false,content.examples risk.reviewed,Health-related: independent domain review required before publication. Compares only quotes the reader enters.
+T0022,/en/toolkit/points-value-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0337,/en/toolkit/cruise-drink-package-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0270,/en/toolkit/gpa-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+T0018,,mode,MODE,candidate,,false,false,,mode of T0017
+T0165,,mode,MODE,candidate,,false,false,,mode of T0166
+T0056,,mode,MODE,candidate,,false,false,,mode of T0060
+T0037,,mode,MODE,candidate,,false,false,,mode of T0038
+T0233,,mode,MODE,candidate,,false,false,,mode of T0231
+T0338,,mode,MODE,candidate,,false,false,,mode of T0337
+T0134,/en/tools/how-much-rent-can-i-afford/,existing-owner,EXISTING,published,,false,false,,
+T0036,/en/toolkit/road-trip-fuel-cost-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0150,/en/tools/cost-of-living-comparison/,existing-owner,EXISTING,published,,false,false,,
+T0327,/en/toolkit/packing-list-generator/,existing-owner,EXISTING,published,,false,false,,
+T0201,/en/toolkit/schengen-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0135,/en/toolkit/rent-split-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0074,/en/toolkit/commute-cost-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0090,/en/tools/travel-budget-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0125,/en/tools/moving-cost-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0092,/en/toolkit/trip-expense-splitter/,existing-owner,EXISTING,published,,false,false,,
+T0156,/en/toolkit/moving-checklist-generator/,existing-owner,EXISTING,published,,false,false,,
+T0175,/en/toolkit/time-zone-overlap-calculator/,existing-owner,EXISTING,published,,false,false,,
+T0293,/en/toolkit/where-to-go-by-weather/,existing-owner,EXISTING,published,,false,false,,
+T0181,/en/toolkit/long-weekend-planner/,existing-owner,EXISTING,published,,false,false,,
+T0305,/en/public-holidays/{country}/,held,HOLD_ATLAS_COLLISION,blocked,,false,false,,"The Atlas holiday pages (for example /en/public-holidays/germany/, 200 on 2026-12-16) own this intent; a Toolkit page would compete with them."
+T0001,"Atlas airport segment (lib/atlas/segments.js, not in a published cohort)",held,HOLD_ATLAS_COLLISION,blocked,,false,false,,Airport identity belongs to the Atlas entity pages; the place search in the geographic tools resolves codes without a new URL.

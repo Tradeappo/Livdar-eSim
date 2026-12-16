@@ -11,7 +11,8 @@ import * as money from '../lib/tools-engine/engines/money.js';
 import { ENGINE_TOOLS, PAGE_TOOLS, REUSED_OR_HELD, engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { ENGINE_GROUPS, ENGINE_FUNCTIONS } from '../lib/tools-engine/engines/index.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
-import { placeIndex, searchPlaces, compactPlaces } from '../lib/tools-engine/places.js';
+import { placeIndex, searchPlaces } from '../lib/tools-engine/places.js';
+import { compactPlaces } from '../lib/tools-engine/places-build.js';
 
 const fixtures = JSON.parse(readFileSync(new URL('./fixtures/geo-reference.json', import.meta.url), 'utf8')).rows;
 const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));

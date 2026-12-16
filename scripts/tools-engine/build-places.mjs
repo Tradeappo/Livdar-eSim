@@ -3,7 +3,7 @@
 // from the Atlas entity store. Deterministic: the same store gives the same
 // file and the same version. `--check` fails when the committed file is stale.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
-import { compactPlaces } from '../../lib/tools-engine/places.js';
+import { compactPlaces } from '../../lib/tools-engine/places-build.js';
 
 const root = new URL('../../', import.meta.url);
 const airports = JSON.parse(readFileSync(new URL('data/atlas/entities/airports.json', root), 'utf8'));
