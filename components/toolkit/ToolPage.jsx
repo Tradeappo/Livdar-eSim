@@ -1,18 +1,19 @@
-// Server-rendered page for one LIVDAR tool, app first: a compact title with
-// the tool's illustration and one sentence, then the tool itself, then the
-// way into LIVDAR. Everything a search engine or answer engine needs (the
+// Server-rendered page for one LIVDAR tool, in the approved Toolkit design:
+// top bar, a compact title with the tool's illustration and one sentence, the
+// tool itself, the two cards into the LIVDAR app, and the app's own bottom
+// navigation. Everything a search engine or answer engine needs (the
 // direct answer, worked examples computed by the same code as the tool, the
 // method, the limits, the FAQ and the sources) follows in accordions, closed
 // by default but in the HTML for readers and crawlers alike.
 
 import JsonLd from '../JsonLd.jsx';
-import LivdarLinks from './LivdarLinks.jsx';
+import QuickLinks from './QuickLinks.jsx';
+import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import ToolCard from './ToolCard.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
-import Illustration from './illustrations.jsx';
-import { TOOL_UI, APP_LINKS } from './catalog.js';
+import { TOOL_UI, ART } from './catalog.js';
 import { TOOLKIT_BASE, toolPath, getTool, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
 import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
@@ -27,14 +28,6 @@ function Fold({ id, title, children }) {
   );
 }
 
-// Walking Tour leads every tool's app links; the tool's own picks follow.
-function appKeysFor(tool) {
-  const own = tool.livdar.filter((k) => APP_LINKS[k]);
-  const keys = ['walkingTour', ...own.filter((k) => k !== 'walkingTour')];
-  for (const k of ['discover', 'neighbourhoods', 'move']) if (keys.length < 4 && !keys.includes(k)) keys.push(k);
-  return keys.slice(0, 4);
-}
-
 export default function ToolPage({ slug }) {
   const tool = getTool(slug);
   const ui = TOOL_UI[slug] || {};
@@ -46,18 +39,19 @@ export default function ToolPage({ slug }) {
     { name: tool.name, path },
   ];
   const related = tool.related.map(getTool).filter(Boolean);
+  const art = ART[slug];
 
   return (
     <>
-      <ToolkitHeader slug={slug} />
       <main className="tk tk-page" id="main" style={{ '--tc': ui.color }}>
-        <div className="wrap">
+        <ToolkitHeader slug={slug} />
+        <div>
           <a className="tk-back" href={TOOLKIT_BASE}>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             All tools
           </a>
-          <header className="tk-hero">
-            <span className="tk-hero-art"><Illustration name={slug} size={68} uid={'h' + slug} /></span>
+          <header className="tk-tool-hero">
+            {art ? <img className="tk-art" src={art.src} width={art.w} height={art.h} alt="" fetchPriority="high" decoding="async" /> : null}
             <div>
               <h1>{tool.h1}</h1>
               <p className="tk-intro">{ui.intro || tool.answer}</p>
@@ -68,7 +62,10 @@ export default function ToolPage({ slug }) {
             <ToolIsland slug={slug} />
           </section>
 
-          <LivdarLinks slug={slug} keys={appKeysFor(tool)} />
+          <section className="tk-continue" aria-labelledby="tk-continue">
+            <h2 id="tk-continue">Continue in LIVDAR</h2>
+            <QuickLinks slug={slug} />
+          </section>
 
           <div className="tk-folds">
             <Fold id="tk-answer" title="The short answer">
@@ -120,14 +117,15 @@ export default function ToolPage({ slug }) {
           {related.length ? (
             <section className="tk-related" aria-labelledby="tk-related">
               <h2 id="tk-related">Related tools</h2>
-              <ul className="tk-tiles">
-                {related.map((r) => <ToolCard key={r.slug} tool={r} uid={'r' + r.slug} />)}
+              <ul className="tk-cards">
+                {related.map((r) => <ToolCard key={r.slug} tool={r} />)}
               </ul>
             </section>
           ) : null}
         </div>
+        <ToolkitFooter slug={slug} />
       </main>
-      <ToolkitFooter slug={slug} />
+      <AppDock slug={slug} />
       <JsonLd data={toolPageJsonLd(tool, crumbs)} />
     </>
   );

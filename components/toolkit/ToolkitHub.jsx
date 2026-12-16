@@ -1,14 +1,17 @@
-// The /en/toolkit/ hub, laid out as an app home screen: compact header with
-// Walking Tour, title, search, one row into the LIVDAR app, then the tools as
-// illustrated tiles by category. Every tile is a plain crawlable link; the
-// search only hides tiles in the browser.
+// The /en/toolkit/ hub, as in the approved design: top bar, title with the
+// hero illustration, the two cards into the LIVDAR app, "Find a tool", then
+// the tools as illustrated cards by group, the footer and the app's own
+// bottom navigation. Every card is a plain crawlable link; the search only
+// hides cards in the browser.
 import JsonLd from '../JsonLd.jsx';
-import LivdarLinks from './LivdarLinks.jsx';
 import ToolCard from './ToolCard.jsx';
 import ToolkitSearch from './ToolkitSearch.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
-import { TOOLKIT_BASE, TOOLS, CATEGORIES } from '../../lib/toolkit/registry.js';
+import QuickLinks from './QuickLinks.jsx';
+import AppDock from './AppDock.jsx';
+import { HUB_GROUPS, ART } from './catalog.js';
+import { TOOLKIT_BASE, getTool } from '../../lib/toolkit/registry.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
@@ -17,33 +20,42 @@ export const HUB = {
   h1: 'Free tools for travel, moving and remote work',
 };
 
+function Group({ g }) {
+  return (
+    <section className={'tk-group tk-group-' + g.layout} data-tk-group={g.key} aria-labelledby={'tk-cat-' + g.key}>
+      <h2 id={'tk-cat-' + g.key}>{g.label}</h2>
+      <ul className="tk-cards">
+        {g.tools.map(getTool).filter(Boolean).map((t) => <ToolCard key={t.slug} tool={t} />)}
+      </ul>
+    </section>
+  );
+}
+
 export default function ToolkitHub() {
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: 'Tools', path: TOOLKIT_BASE }];
+  const lower = HUB_GROUPS.filter((g) => g.layout === 'lower');
   return (
     <>
-      <ToolkitHeader slug="hub" />
       <main className="tk tk-hub" id="main">
-        <div className="wrap">
-          <div className="tk-hub-head">
+        <ToolkitHeader slug="hub" />
+        <section className="tk-hero">
+          <div>
             <h1>{HUB.h1}</h1>
-            <ToolkitSearch />
+            <p>Travel, relocate and explore with LIVDAR.</p>
           </div>
-          <LivdarLinks slug="hub" variant="quick" />
-          {Object.entries(CATEGORIES).map(([key, label]) => {
-            const tools = TOOLS.filter((t) => t.category === key);
-            if (!tools.length) return null;
-            return (
-              <section className="tk-hub-group" data-tk-group={key} key={key} aria-labelledby={'tk-cat-' + key}>
-                <h2 id={'tk-cat-' + key}>{label}</h2>
-                <ul className="tk-tiles">
-                  {tools.map((t) => <ToolCard key={t.slug} tool={t} />)}
-                </ul>
-              </section>
-            );
-          })}
+          <img className="tk-art" src={ART.hero.src} width={ART.hero.w} height={ART.hero.h} alt="" fetchPriority="high" decoding="async" />
+        </section>
+        <QuickLinks slug="hub" eager />
+        <ToolkitSearch />
+        <div className="tk-catalog">
+          {HUB_GROUPS.filter((g) => g.layout !== 'lower').map((g) => <Group key={g.key} g={g} />)}
+          <div className="tk-lower" data-tk-pair>
+            {lower.map((g) => <Group key={g.key} g={g} />)}
+          </div>
         </div>
+        <ToolkitFooter slug="hub" />
       </main>
-      <ToolkitFooter slug="hub" />
+      <AppDock slug="hub" />
       <JsonLd data={hubJsonLd(HUB, crumbs)} />
     </>
   );
