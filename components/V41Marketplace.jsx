@@ -1,6 +1,6 @@
 import Script from 'next/script';
 import { routes } from '../lib/routes.js';
-import { V41_FOOTER, V41_MARKETPLACE_MARKUP, V41_VERSION, enhanceV41Markup } from '../lib/v41-source.js';
+import { V41_FOOTER, V41_MARKETPLACE_MARKUP, V41_VERSION, addV41FooterToolkitLink, enhanceV41Markup } from '../lib/v41-source.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
 
 // Exact pinned file and its SRI hash. The hash was computed from dist/jsQR.js in the
@@ -47,7 +47,7 @@ export default function V41Marketplace({ locale, h1, children }) {
         <div className="v41-marketplace" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: localize(V41_MARKETPLACE_MARKUP, locale) }} />
         {children}
       </main>
-      {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: localize(V41_FOOTER, locale) }} /> : null}
+      {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: addV41FooterToolkitLink(localize(V41_FOOTER, locale), locale) }} /> : null}
       {/* jsQR is the V41 scanner's decoding fallback (window.jsQR) where BarcodeDetector
           is unavailable (Safari, Firefox). It is a third-party script on an origin that
           shares storage with the app, so it is pinned with Subresource Integrity: a changed
