@@ -78,17 +78,24 @@ test('eSIM hub literal edits each still match the V41 artifact, so a changed art
   for (const l of LOCALES) {
     const base = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
     for (const { from, count } of v41.V41_HUB_LITERAL_EDITS) {
-      assert.equal(base.split(from).length - 1, count, l + ' hub literal no longer matches: ' + from.slice(0, 60));
+      assert.equal(base.split(from).length - 1, count, l + ' hub literal no longer matches: ' + String(from).slice(0, 60));
     }
     assert.equal(base.split('<small>Choose faster plans when possible.</small>').length - 1, 2, l + ' 5G hint literal changed');
   }
 });
 
-test('eSIM hub keeps every link of the marketplace', () => {
+test('eSIM hub keeps every link of the marketplace except the tile section\'s "All destinations" link to the hub itself', () => {
   const hrefs = (s) => [...s.matchAll(/href="([^"]*)"/g)].map((m) => m[1]).sort();
   for (const l of LOCALES) {
-    assert.deepEqual(hrefs(hubMarkup(l)), hrefs(v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l)), l + ' hub links changed');
+    const base = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    // That link is "#" here; V41Marketplace localize() points it at the hub, i.e. the page itself.
+    const self = base.match(/<a data-i18n="allDestinations" href="([^"]*)">/)[1];
+    const expected = hrefs(base);
+    expected.splice(expected.indexOf(self), 1);
+    assert.deepEqual(hrefs(hubMarkup(l)), expected, l + ' hub links changed');
   }
+  const component = read('../components/V41Marketplace.jsx');
+  assert.match(component, /'<a data-i18n="allDestinations" href="#">', `<a data-i18n="allDestinations" href="\$\{routes\.esimHub\(locale\)\}">`/);
 });
 
 test('the served runtime leaves a hidden plan counter empty; the home page counter is unchanged', () => {
@@ -109,4 +116,122 @@ test('only the eSIM hub renders the marketplace with the hub copy', () => {
   assert.equal((catchAll.match(/<V41Marketplace\b/g) || []).length, 1, 'catch-all renders the marketplace more than once');
   const home = read('../app/[lang]/page.jsx');
   assert.ok(!/<V41Marketplace[^>]*\bhub\b/.test(home), 'home page renders the hub copy');
+});
+
+// A-JJ1: the hubs still shipped the plan-shopping controls themselves: the
+// sample plan grid (runtime cards with € prices), the "Samples under €10" /
+// "10+ GB" / "30 days" chips, the sort pill, the filter sheet's price select
+// and its "Unlimited" / "5G" options, and a sample price in the data advisor.
+// The travel cost calculator and trip card keep their own budget fields.
+const TRAVEL_TOOL_BUDGETS = ['<b id="tripBudgetBadge">€1,240</b>', '<p id="tripCardMeta">7 days · €1,240 · 10 GB eSIM</p>'];
+const HUB_PLAN_SHOPPING = [
+  /€\s?\d/,
+  /<button[^>]*data-cat="(under10|10gb|30days)"/,
+  /Samples under|Beispiele unter|Exemple sub/,
+  /class="sort-pill"|id="sortSelect"|Sort by Popular|Sort plans|Price: low to high/,
+  /id="filterPrice"|data-final-i18n="price"/,
+  /<option[^>]*value="5G"/,
+  /<option[^>]*value="999"/,
+  /class="grid"|class="products-toolbar"|class="products-footer"|class="products-viewall"/,
+  /\bView all\b/,
+];
+
+test('eSIM hub renders no sample plan grid, price/size/duration chips, sort, price select or 5G/unlimited options', () => {
+  for (const l of LOCALES) {
+    // Inline <style> blocks of the artifact name these controls in selectors and comments only.
+    let html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    for (const keep of TRAVEL_TOOL_BUDGETS) html = html.split(keep).join('');
+    for (const re of HUB_PLAN_SHOPPING) assert.ok(!re.test(html), l + ' hub still renders ' + re);
+    // The runtime's id targets stay, empty, inside a hidden wrapper of the marked section.
+    const section = html.match(/<section class="wrap section products-section" data-v41-hub-plans="retired">\n<div hidden="">([\s\S]*?)<\/div>\n<div class="empty"[^>]*id="empty">/);
+    assert.ok(section, l + ' hub plan section is not the marked, hidden husk');
+    for (const id of ['gridTitle', 'gridSub', 'viewAll', 'grid', 'viewAllBottom']) {
+      assert.match(section[1], new RegExp('id="' + id + '"'), l + ' hub lost runtime target #' + id);
+    }
+    assert.ok(!/<(div|button|a)[^>]*id="(grid|viewAllBottom|viewAll)"[^>]*>[^<]+</.test(section[1]), l + ' hub husk has content');
+    // Destination search and browse stay.
+    for (const keep of ['id="searchInput"', 'id="searchBtn"', 'id="empty"']) {
+      assert.ok(html.includes(keep), l + ' hub lost ' + keep);
+    }
+  }
+  assert.equal(v41.V41_HUB_PLANS_MARKER, 'data-v41-hub-plans');
+});
+
+test('the home marketplace keeps its plan grid, chips, sort and filter sheet', () => {
+  const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, 'en');
+  assert.ok(!home.includes('data-v41-hub-plans'));
+  for (const keep of ['<div class="grid" id="grid"></div>', 'id="sortSelect"', 'data-cat="under10"', 'data-cat="10gb"', 'data-cat="30days"', 'id="filterPrice"', '<option value="5G">5G</option>', 'value="999">Unlimited</option>']) {
+    assert.ok(home.includes(keep), 'home lost ' + keep);
+  }
+});
+
+test('the served runtime draws no plan cards on the hub, survives the missing sort select and hides the advisor price there', () => {
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  // Both render functions bail out to the directory filter on the marked hub section.
+  assert.equal((runtime.match(/if\(grid\.closest\(["']\[data-v41-hub-plans\]["']\)\)\{v41HubFilter\(query\);return;\}/g) || []).length, 2);
+  assert.match(runtime, /function v41HubFilter\(q\)\{/);
+  assert.match(runtime, /querySelectorAll\("\.seo-directory-group"\)/);
+  // No unguarded write to a sort select the hub does not render.
+  assert.ok(!/document\.getElementById\('sortSelect'\)\.value=/.test(runtime), 'runtime writes to #sortSelect without a null check');
+  // The inline advisor's sample price cell is dropped on the hub.
+  assert.match(runtime, /\$\{document\.querySelector\('\[data-v41-hub-plans\]'\)\?'':`<div><small>\$\{t\('detailPrice'\)/);
+  // Every runtime script still parses.
+  for (const s of v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource)) assert.doesNotThrow(() => new Function(s));
+});
+
+test('the hub directory filter only shows or hides the server links (never changes them)', () => {
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  const fn = runtime.match(/function v41HubFilter\(q\)\{[\s\S]*?\}\nfunction render\(\)/)[0];
+  assert.ok(!/\.href\s*=|innerHTML|setAttribute\(['"]href|\.remove\(\)/.test(fn), 'hub filter mutates directory links');
+});
+
+test('eSIM hub renders no category chip row (its chips would have nothing to filter); home keeps all 9 chips', () => {
+  for (const l of LOCALES) {
+    const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    assert.ok(!/id="cats"|class="category-shell"|<button[^>]*class="cat[ "]|id="filterFab"/.test(html), l + ' hub still renders the #cats chip row');
+    const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    const chips = [...home.matchAll(/<button class="cat[^"]*" data-cat="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(chips, ['all', 'under10', '10gb', '30days', 'unlimited', '5g', 'europe', 'asia', 'americas'], l + ' home chips changed');
+    assert.ok(home.includes('id="filterFab"'), l + ' home lost the filter button');
+  }
+  // Runtime code that reaches the removed row only does so through null-safe lookups.
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  assert.ok(!/getElementById\(['"]cats['"]\)\./.test(runtime));
+  assert.ok(!/getElementById\(['"]filterFab['"]\)\.(?!\?)/.test(runtime.replace(/getElementById\(['"]filterFab['"]\)\?\./g, '')), 'unguarded #filterFab access');
+});
+
+test('eSIM hub renders no provider carousel; home keeps it; runtime .story access is null-safe; hub drops "View sample plans"', () => {
+  const providers = ['all', 'holafly', 'maya', 'airalo', 'saily', 'nomad'];
+  for (const l of LOCALES) {
+    const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    assert.ok(!/id="stories"|class="story[ "]|data-provider=|provider-carousel/.test(html), l + ' hub still renders the provider carousel');
+    assert.ok(!/class="story-(ring|core)"/.test(html), l + ' hub still renders carousel provider tiles');
+    const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    assert.ok(home.includes('<div class="stories provider-carousel" id="stories">'), l + ' home lost the carousel');
+    assert.deepEqual([...home.matchAll(/<div class="story[^"]*" data-provider="([a-z]+)"/g)].map((m) => m[1]), providers, l + ' home carousel changed');
+  }
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  assert.ok(!/getElementById\(["']stories["']\)\.|querySelector\(["'][^"']*\.story\b[^"']*["']\)\./.test(runtime), 'unguarded #stories/.story access');
+  assert.match(runtime, /const storiesEl=document\.getElementById\("stories"\);\nif\(storiesEl\)/);
+  assert.match(runtime, /if\(hiwGo&&document\.querySelector\('\[data-v41-hub-plans\]'\)\)hiwGo\.remove\(\);else hiwGo\?\.addEventListener/);
+  assert.ok(!/sheet\.querySelector\('#hiwGoPlans'\)\.addEventListener/.test(runtime));
+  // English tile names (e.g. "Greece") find localized links ("Grecia") by flag.
+  assert.match(runtime, /a\.querySelector\("\.seo-link-flag"\)\?\.textContent===f/);
+});
+
+test('eSIM hub renders no runtime "Browse by destination" tiles; the server directory carries the heading and anchor; home keeps the tiles', () => {
+  for (const l of LOCALES) {
+    const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    assert.ok(!/id="destinations"|class="collection-grid"|data-i18n="shopByDestination"|data-i18n="quickEntry"|data-i18n="allDestinations"/.test(html), l + ' hub still renders the tile section');
+    assert.equal((html.match(/id="destGrid"/g) || []).length, 1, l + ' hub lost the #destGrid placeholder');
+    assert.match(html, /<div hidden="" id="destGrid"><\/div>/, l + ' hub #destGrid is not an empty hidden placeholder');
+    const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    assert.match(home, /<section class="wrap section" id="destinations">\n<div class="section-head"><div><h2 data-i18n="shopByDestination">/, l + ' home lost the tile section');
+    assert.ok(home.includes('<div class="collection-grid" id="destGrid"></div>'), l + ' home lost #destGrid');
+  }
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  assert.match(runtime, /if\(!destGrid\|\|destGrid\.hidden\)return;\n  destGrid\.innerHTML="";/);
+  // The directory takes over the #destinations anchor on the hub only.
+  const seo = read('../components/V41SeoContent.jsx');
+  assert.match(seo, /<section className="wrap section" \{\.\.\.\(directory \? \{ id: 'destinations' \} : \{\}\)\} aria-labelledby="seo-destinations-heading">/);
 });

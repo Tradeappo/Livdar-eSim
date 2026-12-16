@@ -136,7 +136,11 @@ export default function V41SeoContent({ locale, includeEditorial = false, direct
         </>
       ) : null}
 
-      <section className="wrap section" aria-labelledby="seo-destinations-heading">
+      {/* On the hub this directory replaces the marketplace's runtime "Browse by
+          destination" tiles (lib/v41-source.js V41_HUB_LITERAL_EDITS), so it also
+          carries their #destinations anchor (V41 nav "Destinations" link). Spread,
+          not id={undefined}, so the home page's RSC payload stays unchanged. */}
+      <section className="wrap section" {...(directory ? { id: 'destinations' } : {})} aria-labelledby="seo-destinations-heading">
         <div className="section-head">
           <div>
             <h2 id="seo-destinations-heading">{t.shopByDestination.title}</h2>
