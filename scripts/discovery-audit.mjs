@@ -2,7 +2,7 @@ import { expectedPublishedUrls } from './publication.mjs';
 import { existsSync } from 'node:fs';
 import { enumeratePages } from './page-audit.mjs';
 import { buildLlmsText } from '../app/llms.txt/route.js';
-import { CONTENT_LAST_MODIFIED } from '../lib/content-freshness.js';
+import { CONTENT_LAST_MODIFIED, ROUTE_LAST_MODIFIED } from '../lib/content-freshness.js';
 
 const root = new URL('../', import.meta.url);
 const pages = enumeratePages().filter((page) => page.type !== 'unresolved');
@@ -24,12 +24,14 @@ const report = {
   publishedUrls: pages.length,
   llmsInventoryUrls: llmsUrls.size,
   freshnessFamilies: Object.keys(CONTENT_LAST_MODIFIED).sort(),
+  freshnessRouteOverrides: Object.keys(ROUTE_LAST_MODIFIED).sort(),
   operations: Object.fromEntries(requiredOperations.map((path) => [path, existsSync(new URL(path, root))])),
 };
 report.ok = report.publishedUrls === expected
   && report.llmsInventoryUrls === expected
   && Object.values(report.operations).every(Boolean)
-  && Object.values(CONTENT_LAST_MODIFIED).every((date) => Number.isFinite(Date.parse(date)));
+  && Object.values(CONTENT_LAST_MODIFIED).every((date) => Number.isFinite(Date.parse(date)))
+  && Object.values(ROUTE_LAST_MODIFIED).every((date) => Number.isFinite(Date.parse(date)));
 
 console.log(JSON.stringify(report, null, 2));
 if (!report.ok) process.exitCode = 1;

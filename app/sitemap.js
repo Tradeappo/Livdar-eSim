@@ -17,7 +17,7 @@ import {
   compatibilityAlternates,
   legalAlternates,
 } from '../lib/seo.js';
-import { lastModifiedFor } from '../lib/content-freshness.js';
+import { lastModifiedFor, lastModifiedForRoute } from '../lib/content-freshness.js';
 import { loadDataset as loadAtlas } from '../lib/atlas/data.js';
 import { atlasSitemapIds, atlasSitemapEntries } from '../lib/atlas/sitemap.js';
 import { atlasAlternates } from '../lib/atlas/serve.js';
@@ -44,10 +44,12 @@ export async function generateSitemaps() {
   return ids.concat(atlasSitemapIds(loadAtlas())).concat(atlasPageSitemapIds()).concat([{ id: TOOLKIT_SITEMAP_ID }]);
 }
 
-function entry(path, alternates, priority, changeFrequency, family = 'core') {
+// `routeKey` names the lib/routes.js route, so a page whose content changed after
+// its family date carries its own version-controlled date (lib/content-freshness.js).
+function entry(path, alternates, priority, changeFrequency, family = 'core', routeKey = null) {
   return {
     url: absolute(path),
-    lastModified: lastModifiedFor(family),
+    lastModified: lastModifiedForRoute(routeKey, family),
     changeFrequency,
     priority,
     alternates: alternates ? { languages: alternates } : undefined,
@@ -56,13 +58,13 @@ function entry(path, alternates, priority, changeFrequency, family = 'core') {
 
 function coreEntries(locale) {
   return [
-    entry(routes.home(locale), homeAlternates(), 1.0, 'weekly'),
-    entry(routes.esimHub(locale), hubAlternates('esim'), 0.9, 'weekly'),
-    entry(routes.regionsHub(locale), hubAlternates('regions'), 0.7, 'monthly'),
-    entry(routes.guidesHub(locale), hubAlternates('guides'), 0.7, 'monthly'),
-    entry(routes.compatibility(locale), compatibilityAlternates(), 0.6, 'monthly'),
+    entry(routes.home(locale), homeAlternates(), 1.0, 'weekly', 'core', 'home'),
+    entry(routes.esimHub(locale), hubAlternates('esim'), 0.9, 'weekly', 'core', 'esimHub'),
+    entry(routes.regionsHub(locale), hubAlternates('regions'), 0.7, 'monthly', 'core', 'regionsHub'),
+    entry(routes.guidesHub(locale), hubAlternates('guides'), 0.7, 'monthly', 'core', 'guidesHub'),
+    entry(routes.compatibility(locale), compatibilityAlternates(), 0.6, 'monthly', 'core', 'compatibility'),
     ...LEGAL_KINDS.filter((k) => legalContent(locale, k)).map((k) =>
-      entry(routes[k](locale), legalAlternates(k), 0.2, 'yearly')
+      entry(routes[k](locale), legalAlternates(k), 0.2, 'yearly', 'core', k)
     ),
   ];
 }
