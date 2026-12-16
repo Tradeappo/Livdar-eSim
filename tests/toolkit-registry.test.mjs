@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 import { TOOLS, TOOL_SLUGS, TOOLKIT_BASE, toolPath, getTool, LIVDAR, CATEGORIES, REVIEWED } from '../lib/toolkit/registry.js';
 import { examplesFor } from '../lib/toolkit/examples.js';
-import { toolkitSitemapEntries, TOOLKIT_SITEMAP_ID } from '../lib/toolkit/sitemap.js';
+import { toolkitSitemapEntries, TOOLKIT_SITEMAP_ID, approvedEngineTools } from '../lib/toolkit/sitemap.js';
 import { decide } from '../lib/routing.js';
 
 const COMPONENTS = readFileSync(new URL('../components/toolkit/ToolIsland.jsx', import.meta.url), 'utf8');
@@ -89,15 +89,14 @@ test('middleware passes /en/toolkit/ through to the Next app', () => {
   }
 });
 
-test('sitemap entries are ready: hub plus ten tools, absolute, unique', () => {
+test('sitemap entries are ready: hub, ten tools and the approved engine tools, absolute, unique', () => {
   const e = toolkitSitemapEntries();
+  const n = 11 + approvedEngineTools().length;
   assert.equal(TOOLKIT_SITEMAP_ID, 'en-toolkit');
-  assert.equal(e.length, 11);
-  assert.equal(new Set(e.map((x) => x.url)).size, 11);
-  for (const x of e) {
-    assert.match(x.url, /^https:\/\/[^/]+\/en\/toolkit\/([a-z0-9-]+\/)?$/);
-    assert.equal(x.lastModified.toISOString().slice(0, 10), REVIEWED);
-  }
+  assert.equal(e.length, n);
+  assert.equal(new Set(e.map((x) => x.url)).size, n);
+  for (const x of e) assert.match(x.url, /^https:\/\/[^/]+\/en\/toolkit\/([a-z0-9-]+\/)?$/);
+  for (const x of e.slice(0, 11)) assert.equal(x.lastModified.toISOString().slice(0, 10), REVIEWED);
 });
 
 test('no live-data claims, no fake actions', () => {

@@ -1,27 +1,27 @@
 id,slug,name,engine,function,status,riskClass,gatePassed,gateFailed,indexable,sources
-T0017,flight-distance-calculator,Flight Distance,GEO,placeDistance,HOLD,low,true,,false,ourairports geonames
-T0002,nearest-airport-finder,Nearest Airport,GEO,nearestAirports,HOLD,low,true,,false,ourairports geonames
-T0075,walking-time-calculator,Walking Time,DURATION,walkingDuration,HOLD,low,true,,false,
-T0300,time-zone-converter,Time Zone Converter,TIME,convertTime,HOLD,low,true,,false,iana-tz
-T0019,flight-arrival-time-calculator,Arrival Time,TIME,arrivalTime,HOLD,low,true,,false,iana-tz
-T0301,days-between-dates-calculator,Days Between Dates,CALENDAR,dateDifference,HOLD,low,true,,false,
-T0178,business-days-calculator,Business Days,CALENDAR,businessDays,HOLD,low,true,,false,
-T0177,work-hours-calculator,Work Hours,TIME,workHours,HOLD,low,true,,false,
-T0166,salary-converter,Salary Converter,COMPENSATION,payConversion,HOLD,low,true,,false,
-T0170,pay-raise-calculator,Pay Raise,COMPENSATION,payRaise,HOLD,low,true,,false,
-T0169,overtime-calculator,Overtime Pay,COMPENSATION,overtimePay,HOLD,low,true,,false,
-T0154,rent-increase-calculator,Rent Increase,HOUSING,rentIncrease,HOLD,low,true,,false,
-T0128,move-in-cost-calculator,Move-In Cost,HOUSING,moveInCash,HOLD,low,true,,false,
-T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,MOBILITY_COST,evVsFuel,HOLD,low,true,,false,
-T0038,fuel-range-calculator,Fuel Range,MOBILITY_COST,fuelRange,HOLD,low,true,,false,
-T0045,carpool-cost-calculator,Carpool Cost,MOBILITY_COST,carpool,HOLD,low,true,,false,
+T0017,flight-distance-calculator,Flight Distance,GEO,placeDistance,APPROVED,low,true,,true,ourairports geonames
+T0002,nearest-airport-finder,Nearest Airport,GEO,nearestAirports,APPROVED,low,true,,true,ourairports geonames
+T0075,walking-time-calculator,Walking Time,DURATION,walkingDuration,APPROVED,low,true,,true,
+T0300,time-zone-converter,Time Zone Converter,TIME,convertTime,APPROVED,low,true,,true,iana-tz
+T0019,flight-arrival-time-calculator,Arrival Time,TIME,arrivalTime,APPROVED,low,true,,true,iana-tz
+T0301,days-between-dates-calculator,Days Between Dates,CALENDAR,dateDifference,APPROVED,low,true,,true,
+T0178,business-days-calculator,Business Days,CALENDAR,businessDays,APPROVED,low,true,,true,
+T0177,work-hours-calculator,Work Hours,TIME,workHours,APPROVED,low,true,,true,
+T0166,salary-converter,Salary Converter,COMPENSATION,payConversion,APPROVED,low,true,,true,
+T0170,pay-raise-calculator,Pay Raise,COMPENSATION,payRaise,APPROVED,low,true,,true,
+T0169,overtime-calculator,Overtime Pay,COMPENSATION,overtimePay,APPROVED,low,true,,true,
+T0154,rent-increase-calculator,Rent Increase,HOUSING,rentIncrease,APPROVED,low,true,,true,
+T0128,move-in-cost-calculator,Move-In Cost,HOUSING,moveInCash,APPROVED,low,true,,true,
+T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,MOBILITY_COST,evVsFuel,APPROVED,low,true,,true,
+T0038,fuel-range-calculator,Fuel Range,MOBILITY_COST,fuelRange,APPROVED,low,true,,true,
+T0045,carpool-cost-calculator,Carpool Cost,MOBILITY_COST,carpool,APPROVED,low,true,,true,
 T0062,mileage-reimbursement-calculator,Mileage Claim,MOBILITY_COST,mileage,HOLD,regulated,false,risk.reviewed,false,
-T0143,electricity-cost-calculator,Electricity Cost,BUDGET,electricityCost,HOLD,low,true,,false,
-T0121,tip-calculator,Tip and Split,BUDGET,tipSplit,HOLD,low,true,,false,
+T0143,electricity-cost-calculator,Electricity Cost,BUDGET,electricityCost,APPROVED,low,true,,true,
+T0121,tip-calculator,Tip and Split,BUDGET,tipSplit,APPROVED,low,true,,true,
 T0182,per-diem-calculator,Per Diem,BUDGET,perDiem,HOLD,regulated,false,risk.reviewed,false,
-T0264,study-abroad-budget-calculator,Study Abroad Budget,BUDGET,lineBudget,HOLD,low,true,,false,
+T0264,study-abroad-budget-calculator,Study Abroad Budget,BUDGET,lineBudget,APPROVED,low,true,,true,
 T0231,medical-travel-budget-planner,Medical Trip Budget,BUDGET,lineBudget,BLOCKED,health,false,content.examples risk.reviewed,false,
 T0253,treatment-quote-comparison,Quote Comparison,COMPARE,compareQuotes,BLOCKED,health,false,content.examples risk.reviewed,false,
-T0022,points-value-calculator,Points Value,COMPARE,pointsValue,HOLD,low,true,,false,
-T0337,cruise-drink-package-calculator,Drink Package,COMPARE,breakEven,HOLD,low,true,,false,
-T0270,gpa-calculator,Weighted Grade,COMPARE,weightedAverage,HOLD,low,true,,false,
+T0022,points-value-calculator,Points Value,COMPARE,pointsValue,APPROVED,low,true,,true,
+T0337,cruise-drink-package-calculator,Drink Package,COMPARE,breakEven,APPROVED,low,true,,true,
+T0270,gpa-calculator,Weighted Grade,COMPARE,weightedAverage,APPROVED,low,true,,true,

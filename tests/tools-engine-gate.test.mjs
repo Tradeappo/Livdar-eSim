@@ -22,12 +22,20 @@ test('gate: registry is consistent', () => {
   assert.deepEqual(checkRegistry(), []);
 });
 
-test('gate: every low-risk HOLD tool passes; regulated and health tools wait for review', () => {
-  for (const g of runGate(ctx)) {
+test('gate: every approved tool passes and is indexable; regulated and health tools wait for review', () => {
+  const gate = runGate(ctx);
+  assert.equal(gate.filter((g) => g.indexable).length, 22);
+  for (const g of gate) {
     const t = PAGE_TOOLS.find((x) => x.id === g.id);
-    if (t.riskClass === 'low' && t.status === 'HOLD') assert.equal(g.passed, true, `${t.slug}: ${g.failed}`);
+    if (t.status === 'APPROVED') {
+      assert.equal(g.passed, true, `${t.slug}: ${g.failed}`);
+      assert.equal(g.indexable, true, t.slug);
+      assert.equal(t.riskClass, 'low', `${t.slug}: only low-risk tools are approved`);
+      assert.match(t.approvedOn || '', /^\d{4}-\d{2}-\d{2}$/);
+    } else {
+      assert.equal(g.indexable, false, `${t.slug} must not be indexable without approval`);
+    }
     if (t.riskClass !== 'low') assert.ok(g.failed.includes('risk.reviewed'), t.slug);
-    assert.equal(g.indexable, false, `${t.slug} must not be indexable without approval`);
   }
 });
 
@@ -45,37 +53,49 @@ test('gate: approval alone is not enough, the checks must pass too', () => {
   assert.equal(bad.indexable, false);
 });
 
-test('manifest: nothing new is indexable, in the sitemap or routed in production', () => {
+test('manifest: approved tools are indexable and routed; the others are not', () => {
   const rows = buildManifest(ctx);
   const tools = rows.filter((r) => r.kind === 'tool');
   assert.equal(tools.length, PAGE_TOOLS.length);
   for (const r of tools) {
-    assert.equal(r.sitemap, false, r.url);
-    assert.equal(r.robots, 'noindex,follow', r.url);
-    assert.equal(r.productionRoute, false, r.url);
-    assert.ok(['generated', 'qa_passed', 'blocked'].includes(r.state), `${r.url} ${r.state}`);
+    const approved = r.status === 'APPROVED';
+    assert.equal(r.sitemap, approved, r.url);
+    assert.equal(r.robots, approved ? 'index,follow' : 'noindex,follow', r.url);
+    assert.equal(r.productionRoute, approved, r.url);
+    assert.equal(r.state, approved ? 'indexable' : r.state, r.url);
+    if (!approved) assert.ok(['generated', 'qa_passed', 'blocked'].includes(r.state), `${r.url} ${r.state}`);
   }
-  assert.deepEqual(productionSlugs(), []);
+  assert.equal(productionSlugs().length, 22);
   assert.equal(new Set(tools.map((r) => r.url)).size, tools.length, 'unique URLs');
-  // Blocked tools are blocked.
   for (const t of PAGE_TOOLS.filter((x) => x.status === 'BLOCKED')) assert.equal(rows.find((r) => r.id === t.id).state, 'blocked');
 });
 
-test('routing: production routes no engine tool; previews route the held ones, noindex', () => {
-  assert.deepEqual(routedEngineTools({ VERCEL_ENV: 'production' }), []);
-  assert.equal(isRoutedEngineSlug('tip-calculator', { VERCEL_ENV: 'production' }), false);
+test('routing: production routes the approved tools only; previews add the held ones, noindex', () => {
+  const prod = routedEngineTools({ VERCEL_ENV: 'production' });
+  assert.equal(prod.length, 22);
+  assert.ok(prod.every((t) => t.status === 'APPROVED'));
+  assert.equal(isRoutedEngineSlug('per-diem-calculator', { VERCEL_ENV: 'production' }), false);
+  assert.equal(isRoutedEngineSlug('medical-travel-budget-planner', { VERCEL_ENV: 'production' }), false);
   assert.equal(routedEngineTools({ VERCEL_ENV: 'preview' }).length, PAGE_TOOLS.length);
-  assert.deepEqual(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }), []);
+  assert.equal(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 22);
   for (const t of PAGE_TOOLS) {
     assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'preview' }), { index: false, follow: true });
-    assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'production' }), { index: false, follow: true });
+    assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'production' }), t.status === 'APPROVED' ? { index: true, follow: true } : { index: false, follow: true });
   }
 });
 
-test('routing: the production Toolkit sitemap is unchanged (10 tools + hub)', () => {
+test('routing: the Toolkit sitemap lists the hub, the 10 tools and only the approved engine tools', () => {
   const urls = toolkitSitemapEntries().map((e) => e.url);
-  assert.equal(urls.length, 11);
-  for (const t of PAGE_TOOLS) assert.ok(!urls.some((u) => u.includes(`/${t.slug}/`)), t.slug);
+  assert.equal(urls.length, 33);
+  for (const t of PAGE_TOOLS) assert.equal(urls.some((u) => u.endsWith(`/${t.slug}/`)), t.status === 'APPROVED', t.slug);
+});
+
+test('hub: every approved engine tool is in a hub group, no held tool is', async () => {
+  const { HUB_GROUPS } = await import('../components/toolkit/catalog.js');
+  const listed = HUB_GROUPS.flatMap((g) => [...g.tools, ...(g.subgroups || []).flatMap((s) => s.tools)]);
+  assert.equal(new Set(listed).size, listed.length, 'no tool listed twice');
+  for (const t of PAGE_TOOLS) assert.equal(listed.includes(t.slug), t.status === 'APPROVED', t.slug);
+  for (const s of TOOL_SLUGS) assert.ok(listed.includes(s), s);
 });
 
 test('format: values the pages print', () => {
