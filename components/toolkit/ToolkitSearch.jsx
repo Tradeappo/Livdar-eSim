@@ -40,7 +40,7 @@ export default function ToolkitSearch() {
       <input
         id="tk-search-input"
         type="search"
-        placeholder="Search tools, e.g. visa, rent, weather"
+        placeholder="Search: visa, rent, weather"
         autoComplete="off"
         value={query}
         onChange={onChange}

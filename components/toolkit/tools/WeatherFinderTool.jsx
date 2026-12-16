@@ -7,13 +7,16 @@ import { findDestinations, applyTravelAdvice, MONTHS, CONTINENTS, toFahrenheit }
 import { readNumber } from '../../../lib/toolkit/validate.js';
 import { formatNumber } from '../../../lib/toolkit/money.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
-import { Select, NumberInput, Segmented, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
+import { Select, NumberInput, Segmented, Result, Stat, Meter, Notice, useToolAnalytics } from '../ui.jsx';
 
 const MONTH_OPTIONS = MONTHS.map((m, i) => ({ value: String(i), label: m }));
+const SHOWN = 8;
 const REGION_OPTIONS = [{ value: 'all', label: 'Anywhere' }, ...Object.entries(CONTINENTS).map(([value, label]) => ({ value, label }))];
 const toC = (f) => (f - 32) * 5 / 9;
 // Countries under severe official travel advice are never suggested.
 const SAFE = applyTravelAdvice(climate.cities, advice);
+// Badge colour by monthly mean (degrees C): cool blue to warm red.
+const tempClass = (c) => (c < 5 ? 'cold' : c < 15 ? 'cool' : c < 24 ? 'mild' : c < 30 ? 'warm' : 'hot');
 
 export default function WeatherFinderTool() {
   const { box, touch, complete } = useToolAnalytics('where-to-go-by-weather');
@@ -48,33 +51,51 @@ export default function WeatherFinderTool() {
     const conv = (v) => { const n = Number(v); if (!Number.isFinite(n)) return v; return String(Math.round(u === 'f' ? toFahrenheit(n) : toC(n))); };
     setMin(conv(min)); setMax(conv(max)); setUnit(u);
   };
+  const rainScale = result && result.results.length ? Math.max(50, ...result.results.map((x) => x.p)) : 100;
+
+  const cityItem = (x, i) => (
+    <li key={x.city.id}>
+      <span className="tk-rank" aria-hidden="true">{i + 1}</span>
+      <div className="tk-city-main">
+        <p className="tk-city-name"><strong>{x.city.name}</strong> <span>{x.city.countryName}</span></p>
+        <div className="tk-city-bars">
+          <Meter label="Rain" valueText={`${x.p} mm`} value={x.p} max={rainScale} color="#38bdf8" />
+          <Meter label="Match" valueText={`${x.score}%`} value={x.score} max={100} tone={x.score >= 100 ? 'ok' : 'brand'} />
+        </div>
+        {x.city.advice ? <small className="tk-advice">The UK FCDO advises against travel to parts of {x.city.countryName}. <a href={x.city.advice.uk} rel="noopener" target="_blank">Read the official advice</a> before you go.</small> : null}
+      </div>
+      <span className={'tk-temp tk-temp-' + tempClass(x.t)}>{deg(x.t)}</span>
+    </li>
+  );
 
   return (
     <div className="tk-tool" ref={box}>
       <div className="tk-inputs tk-grid-2">
-        <Select label="Month you travel" value={month} onChange={(v) => { touch('month'); setMonth(v); }} options={MONTH_OPTIONS} name="month" />
+        <Select label="Month" value={month} onChange={(v) => { touch('month'); setMonth(v); }} options={MONTH_OPTIONS} name="month" />
         <Select label="Region" value={region} onChange={(v) => { touch('region'); setRegion(v); }} options={REGION_OPTIONS} name="region" />
-        <NumberInput label="Lowest monthly mean" value={min} onChange={(v) => { touch('min'); setMin(v); }} error={lo.error || rangeError} suffix={unit === 'c' ? 'C' : 'F'} name="min" />
-        <NumberInput label="Highest monthly mean" value={max} onChange={(v) => { touch('max'); setMax(v); }} error={hi.error} suffix={unit === 'c' ? 'C' : 'F'} name="max" />
-        <NumberInput label="Most rain in the month" value={rain} onChange={(v) => { touch('rain'); setRain(v); }} error={r.error} suffix="mm" hint="Leave empty for any amount." name="rain" />
-        <Segmented label="Temperature unit" value={unit} onChange={switchUnit} options={[{ value: 'c', label: 'Celsius' }, { value: 'f', label: 'Fahrenheit' }]} name="unit" />
+        <NumberInput label="Lowest average" value={min} onChange={(v) => { touch('min'); setMin(v); }} error={lo.error || rangeError} suffix={unit === 'c' ? 'C' : 'F'} name="min" />
+        <NumberInput label="Highest average" value={max} onChange={(v) => { touch('max'); setMax(v); }} error={hi.error} suffix={unit === 'c' ? 'C' : 'F'} name="max" />
+        <NumberInput label="Most rain" value={rain} onChange={(v) => { touch('rain'); setRain(v); }} error={r.error} suffix="mm" hint="Empty for any amount." name="rain" />
+        <Segmented label="Unit" value={unit} onChange={switchUnit} options={[{ value: 'c', label: 'Celsius' }, { value: 'f', label: 'Fahrenheit' }]} name="unit" />
       </div>
       <Result title="Destinations">
         {!result ? <Notice tone="warn">Check the values marked above.</Notice> : (
           <>
             <div className="tk-stats">
-              <Stat label={`Full matches in ${MONTHS[Number(month)]}`} value={`${result.perfect} of ${result.considered}`} sub="cities considered" />
+              <Stat big label={`Full matches in ${MONTHS[Number(month)]}`} value={String(result.perfect)} sub={`of ${result.considered} cities considered`} tone="brand" />
             </div>
             <ol className="tk-cities">
-              {result.results.map((x) => (
-                <li key={x.city.id}>
-                  <a href={x.city.path}><strong>{x.city.name}</strong> <span>{x.city.countryName}</span></a>
-                  <span className="tk-city-data">mean {deg(x.t)} · {x.p} mm rain · match {x.score}%</span>
-                  {x.city.advice ? <small className="tk-advice">The UK FCDO advises against travel to parts of {x.city.countryName}. <a href={x.city.advice.uk} rel="noopener" target="_blank">Read the official advice</a> before you go.</small> : null}
-                </li>
-              ))}
+              {result.results.slice(0, SHOWN).map(cityItem)}
             </ol>
-            <p className="tk-explain">Monthly means for 2001 to 2020. A mean is not a daytime high. Each city links to its month-by-month weather page in the LIVDAR Atlas. The data was obtained from the National Aeronautics and Space Administration (NASA) Langley Research Center&apos;s Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division; climatology 2001 to 2020, accessed 25 Sep 2026.</p>
+            {result.results.length > SHOWN ? (
+              <details className="tk-more tk-cities-more">
+                <summary>Show {result.results.length - SHOWN} more</summary>
+                <ol className="tk-cities" start={SHOWN + 1}>
+                  {result.results.slice(SHOWN).map((x, i) => cityItem(x, i + SHOWN))}
+                </ol>
+              </details>
+            ) : null}
+            <p className="tk-explain">Monthly means for 2001 to 2020. A mean is not a daytime high. The data was obtained from the National Aeronautics and Space Administration (NASA) Langley Research Center&apos;s Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division; climatology 2001 to 2020, accessed 25 Sep 2026.</p>
             <p className="tk-explain">Left out: {SAFE.excludedCities} cities in {SAFE.excludedCountries} countries where the US Department of State advises Level 3 (Reconsider travel) or Level 4 (Do not travel), or the UK FCDO advises against all or all but essential travel to the whole country. Advice as of {formatDate(advice.asOf)}; it changes, so check the current advice of your own government before you book.</p>
           </>
         )}

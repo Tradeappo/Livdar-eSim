@@ -1,32 +1,42 @@
-'use client';
+// Where the tools lead inside LIVDAR. Every app link goes to the public site
+// and pushes internal_cta_click (see AppLink.jsx).
+//
+// variant="quick": one scrollable row of app sections, Walking Tour first
+// (hub, under the search). Default: illustrated tiles under a tool.
 
-// Where a tool leads inside LIVDAR. Plain links to routes that exist, each
-// click pushed as internal_cta_click (an ordinary event, not a key event) with
-// the tool and the destination, so a report can tell which tool sends readers
-// into the product.
+import AppLink from './AppLink.jsx';
+import Illustration from './illustrations.jsx';
+import { APP_LINKS, APP_ORDER } from './catalog.js';
 
-import { pushEvent, EVENTS } from '../../lib/analytics.js';
-import ToolIcon from './icons.jsx';
-
-// variant="compact" (the hub) shows the links as small secondary chips;
-// the default card list on tool pages is unchanged. Events are the same.
-export default function LivdarLinks({ slug, links, heading = 'Continue in LIVDAR', variant }) {
-  const compact = variant === 'compact';
-  if (!links || !links.length) return null;
+export default function LivdarLinks({ slug, keys = APP_ORDER, heading = 'Continue in LIVDAR', variant }) {
+  const items = keys.map((k) => APP_LINKS[k]).filter(Boolean);
+  if (!items.length) return null;
+  if (variant === 'quick') {
+    return (
+      <nav className="tk-quick" aria-label="LIVDAR app">
+        <ul>
+          {items.map((l, i) => (
+            <li key={l.path}>
+              <AppLink slug={slug} path={l.path} label={l.label} className={i === 0 ? 'tk-chip tk-chip-main' : 'tk-chip'}>
+                <Illustration name={l.art} size={26} uid={'q' + l.art} />
+                <span>{l.label}</span>
+              </AppLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    );
+  }
   return (
-    <section className={compact ? 'tk-livdar tk-livdar-compact' : 'tk-livdar'} aria-labelledby={'tk-livdar-' + slug}>
+    <section className="tk-livdar" aria-labelledby={'tk-livdar-' + slug}>
       <h2 id={'tk-livdar-' + slug}>{heading}</h2>
-      <ul>
-        {links.map((l) => (
-          <li key={l.href}>
-            <a
-              href={l.href}
-              onClick={() => pushEvent(EVENTS.internalCtaClick, { tool_id: slug, surface: 'toolkit', cta_target: l.href, cta_label: l.label, page_path: '/en/toolkit/' + slug + '/' })}
-            >
-              {compact ? <ToolIcon name="atlas" size={16} /> : null}
-              <strong>{l.label}</strong>
-              {compact ? <ToolIcon name="arrow" size={14} /> : <span>{l.note}</span>}
-            </a>
+      <ul className="tk-app-tiles">
+        {items.map((l) => (
+          <li key={l.path}>
+            <AppLink slug={slug} path={l.path} label={l.label} className="tk-app-tile">
+              <Illustration name={l.art} size={44} uid={'t' + l.art} />
+              <span><strong>{l.label}</strong><small>{l.line}</small></span>
+            </AppLink>
           </li>
         ))}
       </ul>

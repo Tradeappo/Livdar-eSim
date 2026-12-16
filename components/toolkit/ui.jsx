@@ -114,13 +114,65 @@ export function Check({ label, checked, onChange, name }) {
   );
 }
 
-export function Stat({ label, value, sub, tone }) {
+export function Stat({ label, value, sub, tone, big }) {
   return (
-    <div className={'tk-stat' + (tone ? ' tk-' + tone : '')}>
+    <div className={'tk-stat' + (tone ? ' tk-' + tone : '') + (big ? ' tk-stat-big' : '')}>
       <span className="tk-stat-label">{label}</span>
       <strong className="tk-stat-value">{value}</strong>
       {sub ? <span className="tk-stat-sub">{sub}</span> : null}
     </div>
+  );
+}
+
+const clamp01 = (x) => (Number.isFinite(x) ? Math.max(0, Math.min(1, x)) : 0);
+
+// A horizontal progress bar with an optional label and value. The bar is
+// decorative; the label and value carry the information as text.
+export function Meter({ value, max, label, valueText, tone, color }) {
+  const pct = max > 0 ? clamp01(value / max) * 100 : 0;
+  return (
+    <div className={'tk-meter' + (tone ? ' tk-' + tone : '')}>
+      {label || valueText ? (
+        <div className="tk-meter-head"><span>{label}</span>{valueText ? <strong>{valueText}</strong> : null}</div>
+      ) : null}
+      <div className="tk-meter-track" aria-hidden="true"><span style={{ width: pct + '%', background: color }} /></div>
+    </div>
+  );
+}
+
+// A ring gauge with the key figure in its centre. `label` is the text
+// alternative of the whole gauge.
+export function Ring({ value, max, size = 128, stroke = 13, tone, label, children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const part = max > 0 ? clamp01(value / max) : 0;
+  return (
+    <div className={'tk-ring' + (tone ? ' tk-' + tone : '')} style={{ width: size, height: size }} role="img" aria-label={label}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+        <circle cx={size / 2} cy={size / 2} r={r} className="tk-ring-track" strokeWidth={stroke} fill="none" />
+        {part > 0 ? <circle cx={size / 2} cy={size / 2} r={r} className="tk-ring-value" strokeWidth={stroke} fill="none" strokeDasharray={`${c * part} ${c}`} strokeLinecap="round" transform={`rotate(-90 ${size / 2} ${size / 2})`} /> : null}
+      </svg>
+      <div className="tk-ring-center" aria-hidden="true">{children}</div>
+    </div>
+  );
+}
+
+// The small round button that removes a row; its name says which row.
+export function RemoveButton({ onClick, label, disabled }) {
+  return (
+    <button type="button" className="tk-x" onClick={onClick} aria-label={label} disabled={disabled}>
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+    </button>
+  );
+}
+
+// The "add a row" button under a list.
+export function AddButton({ onClick, disabled, children }) {
+  return (
+    <button type="button" className="tk-add" onClick={onClick} disabled={disabled}>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+      {children}
+    </button>
   );
 }
 
@@ -203,7 +255,7 @@ export function SavedLocally({ onClear, label = 'Clear saved data' }) {
   return (
     <div className="tk-actions tk-saved">
       <p className="tk-hint">Saved only in this browser. Your entries are not sent anywhere.</p>
-      <button type="button" className="tk-btn tk-btn-ghost" onClick={onClear}>{label}</button>
+      <button type="button" className="tk-link-btn" onClick={onClear}>{label}</button>
     </div>
   );
 }
