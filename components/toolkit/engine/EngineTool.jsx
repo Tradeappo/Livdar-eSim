@@ -62,7 +62,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError }) {
   const [open, setOpen] = useState(false);
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState('');
-  const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q) : []), [places, q, open]);
+  const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q, field.kinds ? { kinds: field.kinds } : undefined) : []), [places, q, open]);
   const listId = 'pl-' + field.name;
 
   const choose = (p) => {
@@ -178,6 +178,12 @@ function Input({ field, value, onChange, error, ctx }) {
       return (
         <Field label={field.label} error={error}>
           {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type={field.type} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
+        </Field>
+      );
+    case 'text':
+      return (
+        <Field label={field.label} error={error}>
+          {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={field.maxLength || 80} placeholder={field.placeholder} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
         </Field>
       );
     case 'select':

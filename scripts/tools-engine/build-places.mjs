@@ -9,7 +9,8 @@ const root = new URL('../../', import.meta.url);
 const airports = JSON.parse(readFileSync(new URL('data/atlas/entities/airports.json', root), 'utf8'));
 const dir = new URL('data/atlas/entities/cities/', root);
 const cities = readdirSync(dir).sort().flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
-const out = compactPlaces(airports, cities);
+const runways = JSON.parse(readFileSync(new URL('data/tools-engine/runways-longest.json', root), 'utf8')).airports;
+const out = compactPlaces(airports, cities, runways);
 const target = new URL('public/toolkit/data/places.json', root);
 const text = JSON.stringify(out);
 if (process.argv.includes('--check')) {

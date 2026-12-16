@@ -2961,6 +2961,5112 @@
       "related": [],
       "blocked": null,
       "note": "The cabin box check of the baggage size calculator."
+    },
+    {
+      "id": "T0041",
+      "slug": "road-trip-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Road Trip Budget",
+      "title": "Road Trip Budget Calculator: Total and per Person | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "fuel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tolls",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "stay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "food",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "activities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "parking",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "extras",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "road-trip-fuel-cost-calculator",
+        "driving-time-calculator",
+        "trip-expense-splitter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0335",
+      "slug": "cruise-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "cruise",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Cruise Budget",
+      "title": "Cruise Budget Calculator: The Real Cost per Night | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "fare",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "portFees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gratuities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "drinks",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "excursions",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wifi",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "flights",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "transfers",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "hotel",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "cruise-drink-package-calculator",
+        "accommodation-cost-comparison"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0114",
+      "slug": "destination-wedding-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "events",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Destination Wedding Budget",
+      "title": "Destination Wedding Budget Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "venue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "catering",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "legal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "photo",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "decor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "couple",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "welcome",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "attire",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "trip-expense-splitter",
+        "accommodation-cost-comparison"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0126",
+      "slug": "relocation-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Relocation Budget",
+      "title": "Relocation Budget Calculator: First-Year Cost Abroad | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "visa",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "flights",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shipping",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "setup",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "utilities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "food",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "transport",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insurance",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "temporary",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "other",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "moving-checklist-generator",
+        "move-in-cost-calculator",
+        "moving-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0261",
+      "slug": "international-school-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "study",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "International School Cost",
+      "title": "International School Cost Calculator: Yearly Total | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "tuition",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "registration",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "levy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "books",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "transport",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "trips",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "lunch",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "study-abroad-budget-calculator",
+        "relocation-budget-calculator",
+        "payment-plan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0279",
+      "slug": "pet-travel-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "pets",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Pet Travel Cost",
+      "title": "Pet Travel Cost Calculator: Moving Abroad with a Pet | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "crate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vet",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "certificate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "airline",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "permit",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "boarding",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "agent",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "pet-crate-size-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0318",
+      "slug": "camping-trip-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Camping Budget",
+      "title": "Camping Trip Budget Calculator: Total and per Person | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "food",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "activities",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "firewood",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "hiking-time-calculator",
+        "pack-weight-calculator",
+        "sunrise-sunset-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0319",
+      "slug": "ski-trip-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Ski Trip Budget",
+      "title": "Ski Trip Budget Calculator: Lift Pass, Rental, Stay | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "lift",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rental",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lessons",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "stay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "food",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "travel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insurance",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "accommodation-cost-comparison",
+        "trip-expense-splitter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0321",
+      "slug": "theme-park-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Theme Park Budget",
+      "title": "Theme Park Trip Budget Calculator: Tickets to Hotel | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "tickets",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "express",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "food",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "parking",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hotel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "souvenirs",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "travel",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "pass-break-even-calculator",
+        "hotel-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0354",
+      "slug": "conference-trip-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Conference Trip Budget",
+      "title": "Conference Trip Budget Calculator: Cost per Attendee | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "ticket",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "flights",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hotel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "meals",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "local",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "visa",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "other",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "per-diem-calculator",
+        "team-retreat-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0357",
+      "slug": "team-retreat-budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Team Retreat Budget",
+      "title": "Team Retreat Budget Calculator: Cost per Person | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "venue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rooms",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "meals",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "activities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "travel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "facilitator",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "other",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "conference-trip-budget-calculator",
+        "accommodation-cost-comparison"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0021",
+      "slug": "flight-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "BUDGET",
+      "function": "presetBudget",
+      "riskClass": "low",
+      "name": "Flight Total Cost",
+      "title": "Flight Cost Calculator: Fare Plus Bags, Seats and Fees | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "fare",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bag",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cabinBag",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "seat",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "transfer",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "overweight",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reservePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "flight-distance-calculator",
+        "baggage-size-calculator",
+        "points-value-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0013",
+      "slug": "when-to-leave-for-the-airport-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "TIME",
+      "function": "leaveBy",
+      "riskClass": "low",
+      "name": "When to Leave for the Airport",
+      "title": "When to Leave for the Airport Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "departure",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "beforeDeparture",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "travelMinutes",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bufferMinutes",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "layover-calculator",
+        "flight-arrival-time-calculator",
+        "nearest-airport-finder"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0014",
+      "slug": "layover-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "TIME",
+      "function": "layover",
+      "riskClass": "low",
+      "name": "Layover Time",
+      "title": "Layover Calculator: Is My Connection Long Enough? | LIVDAR",
+      "inputs": [
+        {
+          "name": "arrival",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "departure",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "minConnection",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "when-to-leave-for-the-airport-calculator",
+        "flight-arrival-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0325",
+      "slug": "sightseeing-day-planner",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "DURATION",
+      "function": "dayPlan",
+      "riskClass": "low",
+      "name": "Sightseeing Day Planner",
+      "title": "Sightseeing Day Planner: How Much Fits in a Day | LIVDAR",
+      "inputs": [
+        {
+          "name": "start",
+          "type": "time",
+          "advanced": false
+        },
+        {
+          "name": "stops",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "walkSpeed",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "breakPct",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "walking-time-calculator",
+        "sunrise-sunset-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0216",
+      "slug": "days-abroad-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "time",
+      "engine": "CALENDAR",
+      "function": "daysAbroad",
+      "riskClass": "low",
+      "name": "Days Abroad",
+      "title": "Days Abroad Calculator: Absences in Any 12 Months | LIVDAR",
+      "inputs": [
+        {
+          "name": "trips",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "threshold",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "windowDays",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "counting",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "schengen-calculator",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0262",
+      "slug": "payment-plan-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "CALENDAR",
+      "function": "paymentPlan",
+      "riskClass": "low",
+      "name": "Payment Plan",
+      "title": "Payment Plan Calculator: Instalments and Due Dates | LIVDAR",
+      "inputs": [
+        {
+          "name": "total",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "installments",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "interval",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "international-school-cost-calculator",
+        "savings-goal-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0088",
+      "slug": "travel-mode-comparison",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "mobility",
+      "engine": "COMPARE",
+      "function": "generalizedCost",
+      "riskClass": "low",
+      "name": "Train, Bus or Plane",
+      "title": "Train vs Plane vs Bus: Door-to-Door Cost and Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "options",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "travellers",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "valuePerHour",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "flight-distance-calculator",
+        "driving-time-calculator",
+        "flight-emissions-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0146",
+      "slug": "rent-vs-commute-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "COMPARE",
+      "function": "generalizedCost",
+      "riskClass": "low",
+      "name": "Rent vs Commute",
+      "title": "Rent vs Commute Calculator: Is Cheaper Rent Worth It? | LIVDAR",
+      "inputs": [
+        {
+          "name": "homes",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "daysPerMonth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "valuePerHour",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "commute-cost-calculator",
+        "rent-increase-calculator",
+        "rent-vs-buy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0097",
+      "slug": "accommodation-cost-comparison",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "COMPARE",
+      "function": "stayCompare",
+      "riskClass": "low",
+      "name": "Hotel vs Apartment",
+      "title": "Hotel vs Apartment Cost Comparison for Your Stay | LIVDAR",
+      "inputs": [
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "guests",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "options",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "hotel-cost-calculator",
+        "refundable-vs-non-refundable-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0104",
+      "slug": "refundable-vs-non-refundable-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "COMPARE",
+      "function": "refundableBreakEven",
+      "riskClass": "low",
+      "name": "Refundable or Not",
+      "title": "Refundable vs Non-Refundable Rate: Which to Book | LIVDAR",
+      "inputs": [
+        {
+          "name": "refundable",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "nonRefundable",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cancelFee",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "hotel-cost-calculator",
+        "accommodation-cost-comparison"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0093",
+      "slug": "savings-goal-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "BUDGET",
+      "function": "savingsGoal",
+      "riskClass": "low",
+      "name": "Savings Goal",
+      "title": "Savings Goal Calculator: How Much to Save Each Month | LIVDAR",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "travel-budget-pace-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0124",
+      "slug": "travel-budget-pace-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "BUDGET",
+      "function": "budgetPace",
+      "riskClass": "low",
+      "name": "Budget Pace",
+      "title": "Travel Budget Tracker: Am I on Track? | LIVDAR",
+      "inputs": [
+        {
+          "name": "budget",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "daysElapsed",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "totalDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "savings-goal-calculator",
+        "trip-expense-splitter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0133",
+      "slug": "quote-comparison-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "COMPARE",
+      "function": "compareQuotes",
+      "riskClass": "low",
+      "name": "Quote Comparison",
+      "title": "Quote Comparison Calculator: Compare Quotes Fairly | LIVDAR",
+      "inputs": [
+        {
+          "name": "quotes",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "moving-volume-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0147",
+      "slug": "city-comparison-scorecard",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "COMPARE",
+      "function": "decisionMatrix",
+      "riskClass": "low",
+      "name": "City Scorecard",
+      "title": "City Comparison Scorecard: Rank Where to Live | LIVDAR",
+      "inputs": [
+        {
+          "name": "w1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "w2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "w3",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "w4",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "w5",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "options",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "where-to-go-by-weather",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0129",
+      "slug": "moving-volume-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "HOUSING",
+      "function": "movingVolume",
+      "riskClass": "low",
+      "name": "Moving Volume",
+      "title": "Moving Volume Calculator: Cubic Metres and Feet | LIVDAR",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "packingPct",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "quote-comparison-calculator",
+        "relocation-budget-calculator",
+        "moving-checklist-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0138",
+      "slug": "rent-vs-buy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "HOUSING",
+      "function": "rentVsBuy",
+      "riskClass": "low",
+      "name": "Rent vs Buy",
+      "title": "Rent vs Buy Calculator: Which Costs Less Over Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "downPayment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "termYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "horizonYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buyCostsPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "sellCostsPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "maintenancePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "appreciationPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "rentIncreasePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "investReturnPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "mortgage-calculator",
+        "rental-yield-calculator",
+        "rent-increase-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0144",
+      "slug": "heating-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "living",
+      "engine": "BUDGET",
+      "function": "heatingCost",
+      "riskClass": "low",
+      "name": "Heating Cost",
+      "title": "Heating Cost Calculator: Gas, Electric or Heat Pump | LIVDAR",
+      "inputs": [
+        {
+          "name": "demandKwh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiencyPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "standing",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "electricity-cost-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0153",
+      "slug": "inflation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "inflation",
+      "riskClass": "low",
+      "name": "Inflation",
+      "title": "Inflation Calculator: Future Cost and Real Value | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "direction",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "pay-raise-calculator",
+        "fire-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0171",
+      "slug": "job-offer-comparison",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "jobOffers",
+      "riskClass": "low",
+      "name": "Job Offer Comparison",
+      "title": "Job Offer Comparison: Total Pay Across Cities | LIVDAR",
+      "inputs": [
+        {
+          "name": "offers",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "equity-vesting-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0185",
+      "slug": "contractor-vs-employee-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "contractorVsEmployee",
+      "riskClass": "low",
+      "name": "Contractor vs Employee",
+      "title": "Contractor vs Employee Cost Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "oncostPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "benefits",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overheads",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "dayRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "freelance-rate-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0024",
+      "slug": "flight-emissions-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "GEO",
+      "function": "flightEmissions",
+      "riskClass": "low",
+      "name": "Flight Emissions",
+      "title": "Flight Emissions Calculator: CO2 per Passenger | LIVDAR",
+      "inputs": [
+        {
+          "name": "origin",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "destination",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "cabin",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "trip",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "passengers",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "rf",
+          "type": "boolean",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "ukGhg2026",
+        "ourairports",
+        "geonames"
+      ],
+      "cta": "move",
+      "related": [
+        "flight-distance-calculator",
+        "travel-mode-comparison"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0280",
+      "slug": "pet-crate-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "pets",
+      "engine": "BUDGET",
+      "function": "petCrate",
+      "riskClass": "low",
+      "name": "Pet Crate Size",
+      "title": "Pet Crate Size Calculator for Air Travel (IATA) | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "iataPets"
+      ],
+      "cta": "move",
+      "related": [
+        "pet-travel-cost-calculator",
+        "baggage-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0317",
+      "slug": "pack-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "BUDGET",
+      "function": "packWeight",
+      "riskClass": "low",
+      "name": "Pack Weight",
+      "title": "Backpack Base Weight Calculator: Base, Worn, Food | LIVDAR",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "hiking-time-calculator",
+        "camping-trip-budget-calculator",
+        "packing-list-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0329",
+      "slug": "travel-data-usage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "BUDGET",
+      "function": "dataUsage",
+      "riskClass": "low",
+      "name": "Travel Data Usage",
+      "title": "Travel Data Usage Calculator: How Many GB Do I Need | LIVDAR",
+      "inputs": [
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "maps",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "social",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "browsing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "music",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "videoSd",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "videoHd",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "calls",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mapsMb",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "socialMb",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "browsingMb",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "musicMb",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "videoSdMb",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "videoHdMb",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "callsMb",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "power-bank-wh-calculator",
+        "packing-list-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0003",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0002",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Alternative airport finder",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The nearest airport finder lists the alternatives around a place."
+    },
+    {
+      "id": "T0004",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0002",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport catchment radius",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The distances in the nearest airport finder show the airports within reach."
+    },
+    {
+      "id": "T0009",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0002",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Multi-airport city selector",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A city's airports are the nearest airports to it."
+    },
+    {
+      "id": "T0008",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0017",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport distance comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The flight distance calculator compares any two airports."
+    },
+    {
+      "id": "T0010",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0017",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport-to-hotel distance",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Straight-line distance from an airport to a city with the flight distance calculator."
+    },
+    {
+      "id": "T0011",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0080",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport transfer budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A taxi or transfer to the airport is the taxi fare calculation."
+    },
+    {
+      "id": "T0079",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0080",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Bike share cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Unlock fee plus price per minute is the taxi fare formula with no distance charge."
+    },
+    {
+      "id": "T0023",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0022",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Flight points cash comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The points value calculator compares an award ticket with the cash fare."
+    },
+    {
+      "id": "T0105",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0022",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Points vs cash hotel booking",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The same points value calculation for a hotel night."
+    },
+    {
+      "id": "T0039",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0038",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Fuel stops planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Range per tank from the fuel range calculator divides the route into stops."
+    },
+    {
+      "id": "T0048",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0046",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Rental fuel policy comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The fuel line of the car rental cost calculator."
+    },
+    {
+      "id": "T0049",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0046",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Rental insurance excess comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The extra cover line of the car rental cost calculator."
+    },
+    {
+      "id": "T0050",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0046",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Car hire age surcharge",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A daily add-on of the car rental cost calculator."
+    },
+    {
+      "id": "T0051",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0046",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "One-way rental fee comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The one-off fees line of the car rental cost calculator."
+    },
+    {
+      "id": "T0059",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0058",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "EV charging stop planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Range per charge from the EV range calculator divides the route into stops."
+    },
+    {
+      "id": "T0067",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Japan rail pass comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A national rail pass against single tickets is the pass break-even calculation."
+    },
+    {
+      "id": "T0098",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Hotel breakfast break-even",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Breakfast included against paying each morning is the pass break-even calculation."
+    },
+    {
+      "id": "T0273",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Student travel discount comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A discount card against full fares is the pass break-even calculation."
+    },
+    {
+      "id": "T0076",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0075",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Walking radius",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The walking time calculator read the other way: distance for the minutes you have."
+    },
+    {
+      "id": "T0101",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0128",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Accommodation deposit budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The deposit line of the move-in cost calculator."
+    },
+    {
+      "id": "T0103",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0302",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cancellation deadline tracker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A deadline is a booking date minus the notice in the date calculator."
+    },
+    {
+      "id": "T0157",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0302",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Move deadline planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Deadlines before a move date from the date calculator."
+    },
+    {
+      "id": "T0272",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0302",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Semester date planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Term dates from a start date with the date calculator."
+    },
+    {
+      "id": "T0120",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0119",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "ATM withdrawal fee comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A withdrawal is an offered rate and fee against the mid-market rate."
+    },
+    {
+      "id": "T0266",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0119",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Tuition currency comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Paying fees in another currency is the exchange cost calculation."
+    },
+    {
+      "id": "T0202",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0301",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Passport expiry countdown",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Days until a date from the days between dates calculator."
+    },
+    {
+      "id": "T0228",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0301",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Travel document expiry tracker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Days until each expiry date from the days between dates calculator."
+    },
+    {
+      "id": "T0303",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0301",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Vacation countdown",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Days until the trip from the days between dates calculator."
+    },
+    {
+      "id": "T0197",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0196",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Retirement abroad budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Spending at the destination in the savings runway calculator."
+    },
+    {
+      "id": "T0200",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0196",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Pension currency risk scenario",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A pension paid in another currency is lower or higher income in the runway calculator."
+    },
+    {
+      "id": "T0265",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0264",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Student accommodation budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The rent line of the study abroad budget calculator."
+    },
+    {
+      "id": "T0267",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0264",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Scholarship budget gap",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The grants line of the study abroad budget calculator."
+    },
+    {
+      "id": "T0298",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0297",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Golden hour planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Golden hour times are shown by the sunrise and sunset calculator."
+    },
+    {
+      "id": "T0316",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0315",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Hiking elevation gain estimator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The climb is an input of the hiking time calculator."
+    },
+    {
+      "id": "T0042",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0041",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Road trip overnight stop planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Nights and driving days are inputs of the road trip budget; driving time per day comes from the driving time calculator."
+    },
+    {
+      "id": "T0336",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0335",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise per-night cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The per day figure of the cruise budget calculator."
+    },
+    {
+      "id": "T0340",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0335",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise shore excursion budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The excursions line of the cruise budget calculator."
+    },
+    {
+      "id": "T0339",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0335",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise internet package comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The Wi-Fi line of the cruise budget; a package against daily pay is the pass break-even calculation."
+    },
+    {
+      "id": "T0344",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0335",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise port transfer budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The transfers line of the cruise budget calculator."
+    },
+    {
+      "id": "T0127",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Relocation monthly budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The monthly lines of the relocation budget calculator."
+    },
+    {
+      "id": "T0159",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Temporary housing budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The temporary housing line of the relocation budget calculator."
+    },
+    {
+      "id": "T0162",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Moving with dependents budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "People moving is an input of the relocation budget calculator."
+    },
+    {
+      "id": "T0160",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Language learning budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A monthly line of the relocation budget calculator."
+    },
+    {
+      "id": "T0142",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Housing utility budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The utilities line of the relocation budget calculator."
+    },
+    {
+      "id": "T0145",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Water bill budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Part of the utilities line of the relocation budget calculator."
+    },
+    {
+      "id": "T0155",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Household budget stress test",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Raising monthly lines and the reserve in the relocation budget calculator."
+    },
+    {
+      "id": "T0164",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Relocation scenario comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Two runs of the relocation budget calculator, one per destination."
+    },
+    {
+      "id": "T0131",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Storage cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A monthly line of the relocation budget calculator."
+    },
+    {
+      "id": "T0358",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0354",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "International event travel budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Ticket, travel, hotel and meals are the lines of the conference trip budget."
+    },
+    {
+      "id": "T0355",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0354",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Conference travel schedule",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Days and nights of the conference trip budget; times across zones with the time zone converter."
+    },
+    {
+      "id": "T0030",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0021",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Overweight bag cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The extra bag line of the flight cost calculator."
+    },
+    {
+      "id": "T0275",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0021",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Child airfare fee comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Per passenger lines of the flight cost calculator."
+    },
+    {
+      "id": "T0346",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0013",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise embarkation buffer",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Working back from boarding time is the same calculation."
+    },
+    {
+      "id": "T0015",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0014",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Self-transfer buffer",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A larger minimum connection time in the layover calculator."
+    },
+    {
+      "id": "T0082",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0014",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Transit transfer buffer",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A train or bus connection is the same layover calculation."
+    },
+    {
+      "id": "T0016",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0014",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Layover city excursion budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The spare time from the layover calculator tells whether there is time to go out."
+    },
+    {
+      "id": "T0277",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0325",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Family itinerary pace planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A slower pace and more breaks in the sightseeing day planner."
+    },
+    {
+      "id": "T0292",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0325",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Senior itinerary pace planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A slower pace and more breaks in the sightseeing day planner."
+    },
+    {
+      "id": "T0323",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0325",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "City sightseeing pace planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The sightseeing day planner."
+    },
+    {
+      "id": "T0324",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0325",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Walking tour duration",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Stops and walks of a tour in the sightseeing day planner."
+    },
+    {
+      "id": "T0347",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0325",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise port day planner",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A port day is a sightseeing day ending at all-aboard time."
+    },
+    {
+      "id": "T0070",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0088",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Bus vs train cost comparator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Two options in the travel mode comparison."
+    },
+    {
+      "id": "T0071",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0088",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Train vs flight door-to-door comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Door-to-door times in the travel mode comparison."
+    },
+    {
+      "id": "T0072",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0088",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Ferry vs flight comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Two options in the travel mode comparison."
+    },
+    {
+      "id": "T0089",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0088",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Multi-city transport budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Each leg's options in the travel mode comparison."
+    },
+    {
+      "id": "T0107",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Hostel vs hotel cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Two options in the accommodation cost comparison."
+    },
+    {
+      "id": "T0108",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Long-stay discount comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Weekly or monthly rates as options in the accommodation cost comparison."
+    },
+    {
+      "id": "T0099",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Resort fee comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The nightly fees input of the accommodation cost comparison."
+    },
+    {
+      "id": "T0102",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Early check-in cost comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The one-off fees input of the accommodation cost comparison."
+    },
+    {
+      "id": "T0106",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "All-inclusive break-even",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "All-inclusive against paying for meals in the accommodation cost comparison."
+    },
+    {
+      "id": "T0274",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Family room configuration cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Room options for a family in the accommodation cost comparison."
+    },
+    {
+      "id": "T0342",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise vs resort cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A cruise against a resort in the accommodation cost comparison."
+    },
+    {
+      "id": "T0343",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0097",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Cruise cabin occupancy comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Guests per cabin in the accommodation cost comparison."
+    },
+    {
+      "id": "T0094",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0093",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Vacation affordability",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The monthly saving for a trip from the savings goal calculator."
+    },
+    {
+      "id": "T0116",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0093",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Travel emergency reserve",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "An emergency fund goal in the savings goal calculator."
+    },
+    {
+      "id": "T0348",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Yacht charter quote comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Charter quotes in the quote comparison calculator."
+    },
+    {
+      "id": "T0350",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Private flight quote comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Charter flight quotes in the quote comparison calculator."
+    },
+    {
+      "id": "T0351",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Luxury hotel package comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Package quotes in the quote comparison calculator."
+    },
+    {
+      "id": "T0352",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Premium cabin upgrade value",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Upgrade offers in the quote comparison calculator."
+    },
+    {
+      "id": "T0256",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Spa package comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Spa and wellness quotes in the quote comparison calculator; no health claim is assessed."
+    },
+    {
+      "id": "T0349",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Private transfer budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Transfer quotes in the quote comparison calculator."
+    },
+    {
+      "id": "T0148",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0147",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Country shortlist ranking",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Countries as places in the city comparison scorecard."
+    },
+    {
+      "id": "T0130",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0129",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Moving truck volume",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The volume from the moving volume calculator sizes the van."
+    },
+    {
+      "id": "T0132",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0129",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Furniture replacement comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Volume and quotes for shipping against buying new."
+    },
+    {
+      "id": "T0172",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0171",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Total compensation comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Total yearly pay in the job offer comparison."
+    },
+    {
+      "id": "T0194",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0171",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Job relocation offer comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The relocation package and cost index in the job offer comparison."
+    },
+    {
+      "id": "T0191",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0171",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Currency salary comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Offers converted to one currency in the job offer comparison."
+    },
+    {
+      "id": "T0281",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0280",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Pet cabin carrier checker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Carrier size against the airline limit with the crate and baggage size calculators."
+    },
+    {
+      "id": "T0330",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0329",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Offline map storage estimator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Download maps on Wi-Fi; the maps rate of the data usage calculator shows what that saves."
+    },
+    {
+      "id": "T0005",
+      "slug": "airport-information-lookup",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "GEO",
+      "function": "airportInfo",
+      "riskClass": "low",
+      "name": "Airport Information",
+      "title": "Airport Information Lookup: Elevation, Runways, Time Zone | LIVDAR",
+      "inputs": [
+        {
+          "name": "airport",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "ourairports",
+        "geonames",
+        "iana-tz"
+      ],
+      "cta": "move",
+      "related": [
+        "nearest-airport-finder",
+        "flight-distance-calculator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0020",
+      "slug": "total-travel-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "TIME",
+      "function": "journeyTime",
+      "riskClass": "low",
+      "name": "Total Travel Time",
+      "title": "Total Travel Time Calculator: Flights and Layovers | LIVDAR",
+      "inputs": [
+        {
+          "name": "departure",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "legs",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "fold",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "layover-calculator",
+        "flight-arrival-time-calculator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0065",
+      "slug": "road-trip-planner",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "DURATION",
+      "function": "roadTripPlan",
+      "riskClass": "low",
+      "name": "Road Trip Planner",
+      "title": "Road Trip Planner: Split the Drive into Days | LIVDAR",
+      "inputs": [
+        {
+          "name": "legs",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "maxHours",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "driving-time-calculator",
+        "road-trip-budget-calculator",
+        "road-trip-fuel-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0078",
+      "slug": "bike-commute-savings-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "mobility",
+      "engine": "MOBILITY_COST",
+      "function": "bikeSavings",
+      "riskClass": "low",
+      "name": "Bike Commute Savings",
+      "title": "Bike Commute Savings Calculator: Payback of a Bike | LIVDAR",
+      "inputs": [
+        {
+          "name": "costPerDay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "daysPerWeek",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "weeksPerYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bikePrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "upkeepYear",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "cycling-time-calculator",
+        "commute-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0122",
+      "slug": "vat-refund-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "BUDGET",
+      "function": "vatRefund",
+      "riskClass": "low",
+      "name": "VAT Refund",
+      "title": "VAT Refund Calculator: Tax-Free Shopping Abroad | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vatPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "feePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fixedFee",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "travel-budget-pace-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0183",
+      "slug": "travel-expense-report-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "BUDGET",
+      "function": "expenseReport",
+      "riskClass": "low",
+      "name": "Travel Expense Report",
+      "title": "Travel Expense Report Calculator with Policy Limits | LIVDAR",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "nights",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "capLodging",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "capMeals",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "capTransport",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "capOther",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "per-diem-calculator",
+        "conference-trip-budget-calculator",
+        "trip-expense-splitter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0136",
+      "slug": "bill-split-by-income-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "HOUSING",
+      "function": "incomeSplit",
+      "riskClass": "low",
+      "name": "Split by Income",
+      "title": "Split Rent and Bills by Income Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "total",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "people",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "rent-split-calculator",
+        "trip-expense-splitter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0333",
+      "slug": "itinerary-overlap-checker",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "CALENDAR",
+      "function": "overlapCheck",
+      "riskClass": "low",
+      "name": "Itinerary Overlap Checker",
+      "title": "Itinerary Checker: Find Overlapping Bookings and Gaps | LIVDAR",
+      "inputs": [
+        {
+          "name": "bookings",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "layover-calculator",
+        "date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0227",
+      "slug": "emergency-contact-card-generator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "CHECKLIST_GEN",
+      "function": "emergencyCard",
+      "riskClass": "low",
+      "name": "Emergency Card",
+      "title": "Travel Emergency Contact Card Generator | LIVDAR",
+      "inputs": [
+        {
+          "name": "name",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "bloodType",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "allergies",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "medication",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "contactName",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "contactPhone",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "insurer",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "policy",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "insurerPhone",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "hotel",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "embassy",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "localNumber",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "packing-list-generator",
+        "accessible-travel-checklist"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0289",
+      "slug": "accessible-travel-checklist",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "CHECKLIST_GEN",
+      "function": "checklist",
+      "riskClass": "low",
+      "name": "Accessible Travel Checklist",
+      "title": "Accessible Travel Checklist: Room, Flight, Equipment | LIVDAR",
+      "inputs": [
+        {
+          "name": "wheelchair",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "powerChair",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "hearing",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "vision",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "medication",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "serviceAnimal",
+          "type": "boolean",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "packing-list-generator",
+        "emergency-contact-card-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0276",
+      "slug": "baby-travel-checklist",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "CHECKLIST_GEN",
+      "function": "checklist",
+      "riskClass": "low",
+      "name": "Baby Travel Checklist",
+      "title": "Travelling with a Baby Checklist: Plane, Stroller, Car | LIVDAR",
+      "inputs": [
+        {
+          "name": "flying",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "stroller",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "driving",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "sleeping",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "sunny",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "oneParent",
+          "type": "boolean",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "packing-list-generator",
+        "flight-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0025",
+      "slug": "flight-delay-compensation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "RULES_CITED",
+      "function": "flightCompensation",
+      "riskClass": "regulated",
+      "name": "Flight Delay Compensation",
+      "title": "Flight Delay Compensation Calculator: EU261 and UK261 | LIVDAR",
+      "inputs": [
+        {
+          "name": "origin",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "destination",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "regime",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "problem",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "delayHours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rerouteDelayHours",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "intraEu",
+          "type": "boolean",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "eu261",
+        "ourairports"
+      ],
+      "cta": "move",
+      "related": [
+        "flight-distance-calculator",
+        "baggage-claim-deadline-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0203",
+      "slug": "passport-validity-checker",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "RULES_CITED",
+      "function": "passportValidity",
+      "riskClass": "regulated",
+      "name": "Passport Validity Checker",
+      "title": "Passport Validity Checker: Schengen 3 Months, 6 Months | LIVDAR",
+      "inputs": [
+        {
+          "name": "rule",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "issued",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "expiry",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "departure",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "extraMonths",
+          "type": "integer",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "schengenCode"
+      ],
+      "cta": "move",
+      "related": [
+        "schengen-calculator",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0223",
+      "slug": "eu-duty-free-allowance-checker",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "RULES_CITED",
+      "function": "dutyFree",
+      "riskClass": "regulated",
+      "name": "EU Duty-Free Allowance",
+      "title": "EU Duty-Free Allowance Checker: Alcohol, Tobacco, Goods | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "goodsValue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cigarettes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cigarillos",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "cigars",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "tobaccoG",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "wine",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "beer",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spirits",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fortified",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "euAllowances"
+      ],
+      "cta": "move",
+      "related": [
+        "cash-declaration-checker",
+        "vat-refund-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0224",
+      "slug": "cash-declaration-checker",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "RULES_CITED",
+      "function": "cashDeclaration",
+      "riskClass": "regulated",
+      "name": "Cash Declaration Checker",
+      "title": "Cash Declaration Checker: EU, UK and US 10,000 Limits | LIVDAR",
+      "inputs": [
+        {
+          "name": "regime",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "cashRules"
+      ],
+      "cta": "move",
+      "related": [
+        "eu-duty-free-allowance-checker",
+        "currency-exchange-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0332",
+      "slug": "baggage-claim-deadline-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "flights",
+      "engine": "RULES_CITED",
+      "function": "baggageClaim",
+      "riskClass": "regulated",
+      "name": "Baggage Claim Deadlines",
+      "title": "Lost or Damaged Baggage Claim Deadline Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "problem",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "received",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "montreal1999"
+      ],
+      "cta": "pulse",
+      "related": [
+        "flight-delay-compensation-calculator",
+        "baggage-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0006",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0005",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport local time",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Time zone and UTC offset in the airport information lookup; times with the time zone converter."
+    },
+    {
+      "id": "T0007",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0005",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airport runway length lookup",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Longest runway in the airport information lookup."
+    },
+    {
+      "id": "T0026",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0025",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Flight refund deadline",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Refunds are due within seven days (EU261 Article 8), noted in the compensation calculator."
+    },
+    {
+      "id": "T0204",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0203",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Visa expiry countdown",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Validity dates against a departure date, as in the passport validity checker."
+    },
+    {
+      "id": "T0290",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0289",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Wheelchair baggage dimension checklist",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The wheelchair section of the accessible travel checklist."
+    },
+    {
+      "id": "T0331",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0332",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Trip cancellation checklist",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Claim steps and deadlines; cancellation rights in the compensation calculator."
+    },
+    {
+      "id": "T0356",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0183",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Corporate travel policy checker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Policy limits per category in the travel expense report calculator."
+    },
+    {
+      "id": "T0029",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0021",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Baggage fee comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Bag fees per passenger from each airline compared in the flight cost calculator."
+    },
+    {
+      "id": "T0032",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0280",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Airline pet carrier fit",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Pet crate size against the airline's limit."
+    },
+    {
+      "id": "T0055",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Vignette break-even calculator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A vignette against tolls per trip is the pass break-even calculation, with prices you enter."
+    },
+    {
+      "id": "T0061",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0088",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Vehicle ferry cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "A ferry crossing as an option in the travel mode comparison."
+    },
+    {
+      "id": "T0068",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0066",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Metro fare estimator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Single fares against day tickets in the pass break-even calculator; fares are entered by the reader."
+    },
+    {
+      "id": "T0073",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0013",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Last departure buffer",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Working back from the last train or ferry with the when to leave calculator."
+    },
+    {
+      "id": "T0081",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0080",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Ride-share fare comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Each app's base, per km and per minute rates in the taxi fare calculator."
+    },
+    {
+      "id": "T0140",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0138",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Property closing costs",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Buying and selling costs in percent in the rent vs buy calculator."
+    },
+    {
+      "id": "T0163",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0126",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Expat healthcare budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The health insurance line of the relocation budget; no medical assessment."
+    },
+    {
+      "id": "T0188",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0216",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Tax residency day counter",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Days counted in the days abroad calculator; residency rules are not applied."
+    },
+    {
+      "id": "T0215",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0216",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Tax residence day tracker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Days counted in the days abroad calculator; residency rules are not applied."
+    },
+    {
+      "id": "T0217",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0216",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Citizenship residence day tracker",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Absences counted in the days abroad calculator; the limit is the reader's."
+    },
+    {
+      "id": "T0205",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0203",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Visa stay allowance calculator",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The 90/180 day rule is the Schengen calculator; validity in the passport checker."
+    },
+    {
+      "id": "T0206",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0302",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Visa application timeline",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Working back from the travel date with processing times in the date calculator."
+    },
+    {
+      "id": "T0353",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0133",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Luxury travel concierge budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Concierge and planner quotes in the quote comparison calculator."
+    },
+    {
+      "id": "T0184",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0354",
+      "researchDecision": "MODE_IN_PARENT_NO_SEPARATE_URL",
+      "riskClass": null,
+      "name": "Business trip ROI estimate",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "The cost side comes from the conference trip budget; the value side is the reader's estimate."
+    },
+    {
+      "id": "T0232",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Dental trip budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0234",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0253",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Procedure quote comparison by line item",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0235",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical companion budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0236",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Multiple appointment trip cost",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0237",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Follow-up visit budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0238",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Travel cancellation financial exposure",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0239",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical travel contingency reserve",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0240",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Treatment payment schedule",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0241",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0253",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical quote currency comparison",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0242",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical trip accommodation budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0243",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical transport budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0244",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Accessible medical transport checklist",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0248",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical records translation budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0251",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Medical appointment calendar",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0254",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Dental treatment multi-visit logistics",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0255",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Wellness retreat budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "T0257",
+      "slug": null,
+      "status": "MODE",
+      "parent": "T0231",
+      "researchDecision": "FUNCTIONAL_SPEC_ONLY",
+      "riskClass": null,
+      "name": "Rehabilitation travel logistics budget",
+      "title": null,
+      "inputs": [],
+      "sourceIds": [],
+      "cta": null,
+      "related": [],
+      "blocked": null,
+      "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
     }
   ],
   "reusedOrHeld": [
@@ -3064,5 +8170,415 @@
       "owner": "Atlas airport segment (lib/atlas/segments.js, not in a published cohort)",
       "note": "Airport identity belongs to the Atlas entity pages; the place search in the geographic tools resolves codes without a new URL."
     }
-  ]
+  ],
+  "triage": {
+    "T0033": {
+      "status": "BLOCKED",
+      "reason": "No current, licensed route dataset is available free of charge.",
+      "unblock": "An approved route data provider."
+    },
+    "T0034": {
+      "status": "BLOCKED",
+      "reason": "Needs live prices, schedules or availability from a provider.",
+      "unblock": "An approved data provider (owner decision; may have a cost)."
+    },
+    "T0035": {
+      "status": "BLOCKED",
+      "reason": "No open dataset of terminal layouts and transfer times.",
+      "unblock": "Airport-published data per airport."
+    },
+    "T0044": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/trip-expense-splitter/"
+    },
+    "T0054": {
+      "status": "BLOCKED",
+      "reason": "Toll tariffs per road and vehicle class are not in an open, maintained dataset.",
+      "unblock": "Per-country operator data with a refresh owner."
+    },
+    "T0063": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0064": {
+      "status": "BLOCKED",
+      "reason": "No licensed, maintained source for the driving side per country in the repository.",
+      "unblock": "An official or open-licensed country dataset."
+    },
+    "T0083": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0084": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0085": {
+      "status": "BLOCKED",
+      "reason": "Needs accessible routing data per transit network.",
+      "unblock": "Operator GTFS with accessibility fields."
+    },
+    "T0086": {
+      "status": "BLOCKED",
+      "reason": "Needs a licensed rail station dataset.",
+      "unblock": "An open station dataset with a compatible licence."
+    },
+    "T0087": {
+      "status": "BLOCKED",
+      "reason": "Needs station and hotel data.",
+      "unblock": "Station data plus an approved accommodation provider."
+    },
+    "T0091": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0109": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0110": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0111": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0112": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0113": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0115": {
+      "status": "EXISTING",
+      "owner": "/en/tools/travel-budget-calculator/"
+    },
+    "T0123": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/trip-expense-splitter/"
+    },
+    "T0137": {
+      "status": "EXISTING",
+      "owner": "/en/tools/how-much-rent-can-i-afford/"
+    },
+    "T0149": {
+      "status": "EXISTING",
+      "owner": "LIVDAR Areas (/#areas)"
+    },
+    "T0151": {
+      "status": "EXISTING",
+      "owner": "/en/tools/cost-of-living-comparison/"
+    },
+    "T0152": {
+      "status": "EXISTING",
+      "owner": "/en/tools/cost-of-living-comparison/"
+    },
+    "T0161": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/moving-checklist-generator/"
+    },
+    "T0176": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/time-zone-overlap-calculator/"
+    },
+    "T0187": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0189": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0190": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0195": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0192": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/commute-cost-calculator/"
+    },
+    "T0193": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/commute-cost-calculator/"
+    },
+    "T0263": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/commute-cost-calculator/"
+    },
+    "T0207": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0208": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0209": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0210": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0211": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0212": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0213": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0214": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0218": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0219": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0220": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0221": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0222": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0225": {
+      "status": "BLOCKED",
+      "reason": "Advisories are issued by each government and change daily; linking them needs a maintained source list.",
+      "unblock": "An owner-approved list of official advisory sources."
+    },
+    "T0226": {
+      "status": "BLOCKED",
+      "reason": "No maintained embassy directory with a compatible licence.",
+      "unblock": "Official directories per country with a refresh owner."
+    },
+    "T0229": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0230": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0245": {
+      "status": "BLOCKED",
+      "reason": "Health documents: independent domain review required.",
+      "unblock": "Domain review (owner decision)."
+    },
+    "T0246": {
+      "status": "BLOCKED",
+      "reason": "Clinic accreditation: independent domain review required.",
+      "unblock": "Domain review and an official accreditation register."
+    },
+    "T0247": {
+      "status": "BLOCKED",
+      "reason": "Health content: independent domain review required.",
+      "unblock": "Domain review."
+    },
+    "T0249": {
+      "status": "BLOCKED",
+      "reason": "Insurance coverage interpretation: domain review required.",
+      "unblock": "Domain review."
+    },
+    "T0250": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0252": {
+      "status": "BLOCKED",
+      "reason": "Reimbursement rules differ per health system.",
+      "unblock": "Official sources and a domain review."
+    },
+    "T0258": {
+      "status": "BLOCKED",
+      "reason": "Needs verified healthcare prices per destination.",
+      "unblock": "A licensed price source and a domain review."
+    },
+    "T0259": {
+      "status": "BLOCKED",
+      "reason": "Verified clinic listings need an accreditation source.",
+      "unblock": "An official register and a domain review."
+    },
+    "T0260": {
+      "status": "BLOCKED",
+      "reason": "Procedure price benchmarks need verified data.",
+      "unblock": "A licensed price source and a domain review."
+    },
+    "T0268": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0269": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0271": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0278": {
+      "status": "BLOCKED",
+      "reason": "School holiday calendars per region are not in an open, maintained dataset.",
+      "unblock": "Official calendars per region with a refresh owner."
+    },
+    "T0282": {
+      "status": "BLOCKED",
+      "reason": "Needs live prices, schedules or availability from a provider.",
+      "unblock": "An approved data provider (owner decision; may have a cost)."
+    },
+    "T0283": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0284": {
+      "status": "BLOCKED",
+      "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
+      "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
+    },
+    "T0285": {
+      "status": "BLOCKED",
+      "reason": "Needs live prices, schedules or availability from a provider.",
+      "unblock": "An approved data provider (owner decision; may have a cost)."
+    },
+    "T0286": {
+      "status": "BLOCKED",
+      "reason": "No open dataset of dog-friendly beaches.",
+      "unblock": "Municipal open data with a refresh owner."
+    },
+    "T0287": {
+      "status": "BLOCKED",
+      "reason": "Needs live prices, schedules or availability from a provider.",
+      "unblock": "An approved data provider (owner decision; may have a cost)."
+    },
+    "T0288": {
+      "status": "BLOCKED",
+      "reason": "Needs step-free routing data.",
+      "unblock": "Operator accessibility data."
+    },
+    "T0291": {
+      "status": "BLOCKED",
+      "reason": "Needs verified accessibility data for attractions.",
+      "unblock": "An accessibility data source."
+    },
+    "T0294": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/where-to-go-by-weather/"
+    },
+    "T0295": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/where-to-go-by-weather/"
+    },
+    "T0296": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/where-to-go-by-weather/"
+    },
+    "T0308": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/where-to-go-by-weather/"
+    },
+    "T0304": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/long-weekend-planner/"
+    },
+    "T0306": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/long-weekend-planner/"
+    },
+    "T0307": {
+      "status": "BLOCKED",
+      "reason": "Needs school holiday calendars per region.",
+      "unblock": "Official calendars per region."
+    },
+    "T0309": {
+      "status": "REJECTED",
+      "reason": "Editorial suggestions, not a calculation or a check; better served by city content in LIVDAR Pulse."
+    },
+    "T0310": {
+      "status": "BLOCKED",
+      "reason": "Festival dates need a maintained events source.",
+      "unblock": "An approved events data provider."
+    },
+    "T0311": {
+      "status": "BLOCKED",
+      "reason": "Season dates per resort change yearly.",
+      "unblock": "Resort-published dates with a refresh owner."
+    },
+    "T0312": {
+      "status": "BLOCKED",
+      "reason": "Aurora visibility needs the live geomagnetic forecast.",
+      "unblock": "NOAA SWPC live data integration (no cost, but a live service; owner decision)."
+    },
+    "T0313": {
+      "status": "BLOCKED",
+      "reason": "Wildlife seasons need a verified source per species and region.",
+      "unblock": "A scientific or official source."
+    },
+    "T0314": {
+      "status": "BLOCKED",
+      "reason": "Needs live prices, schedules or availability from a provider.",
+      "unblock": "An approved data provider (owner decision; may have a cost)."
+    },
+    "T0328": {
+      "status": "BLOCKED",
+      "reason": "Plug and socket data per country: no source with a compatible licence in the repository.",
+      "unblock": "An official or open-licensed dataset."
+    },
+    "T0334": {
+      "status": "REJECTED",
+      "reason": "Content generation from personal trip data; no calculation and a privacy risk."
+    },
+    "T0345": {
+      "status": "EXISTING",
+      "owner": "/en/toolkit/packing-list-generator/"
+    }
+  }
 }

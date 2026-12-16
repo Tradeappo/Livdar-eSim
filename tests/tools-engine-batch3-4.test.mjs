@@ -1,0 +1,132 @@
+// Batches 3 and 4: the remaining distinct microtools of the research
+// inventory. Hand-checked worked examples, rule edge cases, and the triage
+// that accounts for every one of the 358 candidates.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as p2 from '../lib/tools-engine/engines/plan2.js';
+import { PAGE_TOOLS, ENGINE_TOOLS, REUSED_OR_HELD } from '../lib/tools-engine/tools.js';
+import { TRIAGE } from '../lib/tools-engine/tools-batch4.js';
+import { runGate, checkRegistry } from '../lib/tools-engine/quality-gate.js';
+import { placeIndex } from '../lib/tools-engine/places.js';
+import { exampleResults } from '../lib/tools-engine/examples.js';
+import { routedEngineTools } from '../lib/tools-engine/routing.js';
+import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
+
+const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url))));
+const NEW = PAGE_TOOLS.filter((t) => t.batch === 3 || t.batch === 4);
+const ex = (slug) => Object.fromEntries(exampleResults(PAGE_TOOLS.find((t) => t.slug === slug), places).map((e) => [e.title, e.ok ? e.resultText : 'ERR ' + e.errorCode]));
+
+test('batches 3 and 4: 51 new pages, all HOLD, unique slugs, never routed in production', () => {
+  assert.equal(NEW.length, 51);
+  for (const t of NEW) assert.equal(t.status, 'HOLD', t.slug);
+  assert.equal(new Set(PAGE_TOOLS.map((t) => t.slug)).size, PAGE_TOOLS.length);
+  const prod = new Set(routedEngineTools({ VERCEL_ENV: 'production' }).map((t) => t.slug));
+  for (const t of NEW) assert.ok(!prod.has(t.slug), t.slug);
+  assert.deepEqual(checkRegistry(), []);
+});
+
+test('quality gate: low-risk new tools pass; regulated ones fail only on the missing domain review', () => {
+  const gate = Object.fromEntries(runGate({ places }).map((r) => [r.slug, r]));
+  for (const t of NEW) {
+    const r = gate[t.slug];
+    if (t.riskClass === 'low') assert.ok(r.passed, `${t.slug}: ${r.failed}`);
+    else assert.deepEqual(r.failed, ['risk.reviewed'], t.slug);
+    for (const id of t.sourceIds) assert.ok(ENGINE_SOURCES[id]?.commercialReuse, `${t.slug} source ${id}`);
+  }
+});
+
+test('every new worked example runs', () => {
+  for (const t of NEW) for (const e of exampleResults(t, places)) assert.ok(e.ok, `${t.slug} ${e.title} ${e.errorCode}`);
+});
+
+test('hand-checked worked examples (batch 3)', () => {
+  assert.equal(ex('team-retreat-budget-calculator')['12 people, 2 nights'], 'Total budget: €13,090.00');
+  assert.equal(ex('days-abroad-calculator')['Two trips in 2026'], 'Most in any window: 57 days');
+  assert.equal(ex('sightseeing-day-planner')['Three stops from 09:30'], 'You finish at: 15:10');
+  assert.equal(ex('moving-volume-calculator')['A one-bedroom flat'], 'Volume: 9.12 m³');
+  assert.equal(ex('inflation-calculator')['1,000 over 10 years at 3%'], 'Result: €1,343.92');
+  assert.equal(ex('travel-data-usage-calculator')['10 days of light use'], 'Data to plan for: 7.5 GB');
+  assert.equal(ex('pet-crate-size-calculator')['A medium dog'], 'Minimum inside length: 87.5 cm');
+  assert.equal(ex('flight-emissions-calculator')['London Heathrow to New York JFK, return, economy'], 'Emissions: 1,209 kg CO2e');
+});
+
+test('hand-checked worked examples (batch 4)', () => {
+  assert.equal(ex('total-travel-time-calculator')['Two legs via a hub'], 'Total travel time: 16 h 00 min');
+  assert.equal(ex('road-trip-planner')['Three legs, 6 hours a day'], 'Driving days: 3 days');
+  assert.equal(ex('bike-commute-savings-calculator')['3 days a week instead of 6 a day'], 'Pays for itself in: 16.1 months');
+  assert.equal(ex('vat-refund-calculator')['500 at 20% VAT'], 'Estimated refund: €62.50');
+  assert.equal(ex('itinerary-overlap-checker')['A stay, a tour and a second stay'], 'Overlaps found: 1');
+  assert.equal(ex('airport-information-lookup')['Denver'], 'Elevation: 1,655 m');
+});
+
+test('EU261 and UK261: bands, 3 hour threshold, halving on a quick reroute', () => {
+  const LHR = places.get('LHR'), JFK = places.get('JFK'), CDG = places.get('CDG'), MAD = places.get('MAD'), BER = places.get('BER');
+  assert.equal(p2.flightCompensation({ origin: LHR, destination: JFK, regime: 'uk', problem: 'delay', delayHours: 4, rerouteDelayHours: 0, intraEu: false }).values.due, 520);
+  assert.equal(p2.flightCompensation({ origin: LHR, destination: JFK, regime: 'eu', problem: 'delay', delayHours: 2.9, rerouteDelayHours: 0, intraEu: false }).values.due, 0);
+  assert.equal(p2.flightCompensation({ origin: LHR, destination: CDG, regime: 'eu', problem: 'delay', delayHours: 3, rerouteDelayHours: 0, intraEu: false }).values.due, 250);
+  assert.equal(p2.flightCompensation({ origin: MAD, destination: BER, regime: 'eu', problem: 'cancelled', delayHours: 0, rerouteDelayHours: 2.5, intraEu: true }).values.due, 200);
+  assert.equal(p2.flightCompensation({ origin: MAD, destination: BER, regime: 'eu', problem: 'cancelled', delayHours: 0, rerouteDelayHours: 3.5, intraEu: true }).values.due, 400);
+});
+
+test('passport validity: Schengen 3 months after leaving and issued within 10 years', () => {
+  const ok = p2.passportValidity({ rule: 'schengen', issued: '2018-01-10', expiry: '2027-07-20', departure: '2027-04-20', extraMonths: 6 }).values;
+  assert.equal(ok.needed, '2027-07-20'); assert.equal(ok.ok, true); assert.equal(ok.marginDays, 0);
+  assert.equal(p2.passportValidity({ rule: 'schengen', issued: '2017-04-19', expiry: '2028-01-01', departure: '2027-04-20', extraMonths: 0 }).values.ok, false);
+  assert.equal(p2.passportValidity({ rule: 'custom', issued: '2017-04-19', expiry: '2027-10-20', departure: '2027-04-20', extraMonths: 6 }).values.ok, true);
+  assert.equal(p2.passportValidity({ rule: 'schengen', issued: '2020-01-01', expiry: '2027-05-30', departure: '2027-02-28', extraMonths: 0 }).values.needed, '2027-05-28');
+});
+
+test('duty-free allowances: limits, low tobacco countries, combined shares, under 17', () => {
+  const base = { mode: 'air', country: 'DE', age: 30, goodsValue: 430, cigarettes: 200, cigarillos: 0, cigars: 0, tobaccoG: 0, wine: 4, beer: 16, spirits: 1, fortified: 0 };
+  assert.equal(p2.dutyFree(base).values.ok, true);
+  assert.equal(p2.dutyFree({ ...base, goodsValue: 431 }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...base, mode: 'land', goodsValue: 300 }).values.ok, true);
+  assert.equal(p2.dutyFree({ ...base, cigarettes: 100, cigars: 25 }).values.ok, true);
+  assert.equal(p2.dutyFree({ ...base, spirits: 0.5, fortified: 1.2 }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...base, mode: 'land', goodsValue: 0, country: 'PL' }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...base, mode: 'air', country: 'PL' }).values.ok, true);
+  assert.equal(p2.dutyFree({ ...base, country: 'RO' }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...base, age: 16, goodsValue: 0 }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...base, age: 14, goodsValue: 151, cigarettes: 0, wine: 0, beer: 0, spirits: 0 }).values.ok, false);
+});
+
+test('cash declaration: EU and UK at 10,000 or more, US above 10,000', () => {
+  assert.equal(p2.cashDeclaration({ regime: 'eu', amount: 10000, rate: 1 }).values.must, true);
+  assert.equal(p2.cashDeclaration({ regime: 'eu', amount: 9999.99, rate: 1 }).values.must, false);
+  assert.equal(p2.cashDeclaration({ regime: 'uk', amount: 10000, rate: 1 }).values.must, true);
+  assert.equal(p2.cashDeclaration({ regime: 'us', amount: 10000, rate: 1 }).values.must, false);
+  assert.equal(p2.cashDeclaration({ regime: 'us', amount: 9300, rate: 1.08 }).values.must, true);
+});
+
+test('Montreal Convention baggage deadlines: 7 days, 21 days, 2 years', () => {
+  assert.equal(p2.baggageClaim({ problem: 'damaged', received: '2027-03-03' }).values.complaintBy, '2027-03-10');
+  const d = p2.baggageClaim({ problem: 'delayed', received: '2027-03-03' }).values;
+  assert.equal(d.complaintBy, '2027-03-24'); assert.equal(d.actionBy, '2029-03-03');
+  assert.equal(p2.baggageClaim({ problem: 'lost', received: '2028-02-29' }).values.actionBy, '2030-02-28');
+});
+
+test('planning engines: overlaps, income split to the cent, road trip days, checklist filter', () => {
+  const o = p2.overlapCheck({ bookings: [{ label: 'A', start: '2027-01-01T10:00', end: '2027-01-01T12:00' }, { label: 'B', start: '2027-01-01T12:00', end: '2027-01-01T13:00' }] }).values;
+  assert.equal(o.overlaps, 0);
+  const s = p2.incomeSplit({ total: 100, people: [{ label: 'A', income: 1 }, { label: 'B', income: 1 }, { label: 'C', income: 1 }] }).values.rows;
+  assert.equal(Math.round(s.reduce((a, r) => a + r.amount, 0) * 100), 10000);
+  assert.equal(p2.roadTripPlan({ legs: [{ label: 'X', km: 1000 }], speed: 100, maxHours: 5 }).values.days, 2);
+  const c = p2.checklist({ answers: { a: true }, sections: [{ title: 'S', items: [['one'], ['two', 'a'], ['three', 'b']] }] }).values;
+  assert.deepEqual(c.rows.map((r) => r.item), ['one', 'two']);
+});
+
+test('emergency card keeps only what the reader typed, and always a local number', () => {
+  const v = p2.emergencyCard({ name: 'A', allergies: undefined }).values;
+  assert.deepEqual(v.rows.map((r) => r.label), ['Name', 'Local emergency number']);
+});
+
+test('triage: every one of the 358 inventory candidates is accounted for exactly once', () => {
+  const owner = new Map();
+  const put = (id, where) => { assert.ok(!owner.has(id), `${id} in ${owner.get(id)} and ${where}`); owner.set(id, where); };
+  for (const t of ENGINE_TOOLS) put(t.id, t.slug ? 'page' : t.status);
+  for (const t of ENGINE_TOOLS) for (const m of t.modes || []) if (!owner.has(m)) owner.set(m, 'mode of ' + t.id);
+  for (const r of REUSED_OR_HELD) put(r.id, r.status);
+  for (const [id, r] of Object.entries(TRIAGE)) { put(id, r.status); assert.ok(r.reason || r.owner, id); if (r.status === 'BLOCKED') assert.ok(r.unblock, id); }
+  for (let i = 1; i <= 358; i++) { const id = 'T' + String(i).padStart(4, '0'); assert.ok(owner.has(id), `${id} not accounted for`); }
+});

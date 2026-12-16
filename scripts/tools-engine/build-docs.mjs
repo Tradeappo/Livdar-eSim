@@ -6,6 +6,7 @@
 // Engineering facts only: no search volumes, difficulty or traffic figures.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { ENGINE_TOOLS, REUSED_OR_HELD, ENGINE_TOOLKIT_REVIEWED } from '../../lib/tools-engine/tools.js';
+import { TRIAGE } from '../../lib/tools-engine/tools-batch4.js';
 import { ENGINE_GROUPS, ENGINE_FUNCTIONS } from '../../lib/tools-engine/engines/index.js';
 import { ENGINE_SOURCES, MISSING_SOURCES } from '../../lib/tools-engine/sources.js';
 import { runGate } from '../../lib/tools-engine/quality-gate.js';
@@ -36,6 +37,7 @@ const toolRegistry = {
     sourceIds: t.sourceIds || [], cta: t.cta || null, related: t.related || [], blocked: t.blocked || null, note: t.note || null,
   })),
   reusedOrHeld: REUSED_OR_HELD,
+  triage: TRIAGE,
 };
 
 const engineRegistry = {
@@ -55,7 +57,20 @@ const inventory = ENGINE_TOOLS.filter((t) => t.slug).map((t) => {
   return { id: t.id, slug: t.slug, name: t.name, engine: t.engineId, function: t.fn, status: t.status, riskClass: t.riskClass, gatePassed: g.passed, gateFailed: g.failed.join(' '), indexable: g.indexable, sources: (t.sourceIds || []).join(' ') };
 });
 
+// Where each of the 358 inventory candidates ended up: its own page, a mode
+// of another page, an existing tool, or blocked or rejected with the reason.
+const coverage = [];
+{
+  const byId = new Map();
+  for (const t of ENGINE_TOOLS) byId.set(t.id, t.slug ? { decision: 'PAGE', target: `/en/toolkit/${t.slug}/`, status: t.status, note: t.riskClass !== 'low' ? `riskClass ${t.riskClass}` : '' } : { decision: 'MODE', target: t.parent, status: t.status, note: t.note || '' });
+  for (const t of ENGINE_TOOLS) for (const m of t.modes || []) if (!byId.has(m)) byId.set(m, { decision: 'MODE', target: t.id, status: 'MODE', note: '' });
+  for (const r of REUSED_OR_HELD) byId.set(r.id, { decision: r.status, target: r.owner, status: r.status, note: r.note || '' });
+  for (const [id, r] of Object.entries(TRIAGE)) byId.set(id, { decision: r.status, target: r.owner || '', status: r.status, note: [r.reason, r.unblock && `Unblock: ${r.unblock}`].filter(Boolean).join(' ') });
+  for (let i = 1; i <= 358; i++) { const id = 'T' + String(i).padStart(4, '0'); coverage.push({ id, ...(byId.get(id) || { decision: 'MISSING' }) }); }
+}
+
 const files = {
+  'INVENTORY_COVERAGE.csv': csv(coverage, ['id', 'decision', 'status', 'target', 'note']),
   'TOOL_REGISTRY.json': JSON.stringify(toolRegistry, null, 2) + '\n',
   'ENGINE_REGISTRY.json': JSON.stringify(engineRegistry, null, 2) + '\n',
   'DATA_SOURCES_REGISTRY.json': JSON.stringify(sourcesRegistry, null, 2) + '\n',

@@ -14,9 +14,11 @@
         "geonames"
       ],
       "functions": [
+        "airportInfo",
         "placeDistance",
         "nearestAirports",
-        "sunTimes"
+        "sunTimes",
+        "flightEmissions"
       ]
     },
     {
@@ -28,7 +30,9 @@
       "functions": [
         "walkingDuration",
         "drivingTime",
-        "hikingTime"
+        "hikingTime",
+        "dayPlan",
+        "roadTripPlan"
       ]
     },
     {
@@ -45,7 +49,10 @@
       "functions": [
         "convertTime",
         "arrivalTime",
-        "workHours"
+        "workHours",
+        "leaveBy",
+        "layover",
+        "journeyTime"
       ]
     },
     {
@@ -61,7 +68,10 @@
       "functions": [
         "dateDifference",
         "businessDays",
-        "dateAdd"
+        "dateAdd",
+        "daysAbroad",
+        "paymentPlan",
+        "overlapCheck"
       ]
     },
     {
@@ -82,7 +92,10 @@
         "bonusProration",
         "leaveAccrual",
         "retirementRunway",
-        "fireTarget"
+        "fireTarget",
+        "inflation",
+        "jobOffers",
+        "contractorVsEmployee"
       ]
     },
     {
@@ -99,7 +112,10 @@
         "rentIncrease",
         "moveInCash",
         "mortgage",
-        "rentalYield"
+        "rentalYield",
+        "movingVolume",
+        "rentVsBuy",
+        "incomeSplit"
       ]
     },
     {
@@ -123,7 +139,8 @@
         "parkingCost",
         "evCharging",
         "evRange",
-        "taxiFare"
+        "taxiFare",
+        "bikeSavings"
       ]
     },
     {
@@ -144,7 +161,16 @@
         "electricityCost",
         "hotelCost",
         "powerBank",
-        "bagSize"
+        "bagSize",
+        "presetBudget",
+        "savingsGoal",
+        "budgetPace",
+        "heatingCost",
+        "petCrate",
+        "packWeight",
+        "dataUsage",
+        "vatRefund",
+        "expenseReport"
       ]
     },
     {
@@ -164,7 +190,11 @@
         "compareQuotes",
         "passBreakEven",
         "fxMarkup",
-        "transferCompare"
+        "transferCompare",
+        "generalizedCost",
+        "stayCompare",
+        "refundableBreakEven",
+        "decisionMatrix"
       ]
     },
     {
@@ -204,6 +234,37 @@
         "climate-normals-verified"
       ],
       "functions": []
+    },
+    {
+      "id": "RULES_CITED",
+      "status": "IMPLEMENTED",
+      "scope": "A small set of travel rules taken from one cited official text each: EU261/UK261 compensation amounts, Schengen passport validity, EU duty-free allowances, cash declaration thresholds, Montreal Convention baggage deadlines. Tools using them are riskClass regulated and stay HOLD until a domain review.",
+      "module": "lib/tools-engine/engines/plan2.js",
+      "sources": [
+        "eu261",
+        "schengenCode",
+        "euAllowances",
+        "cashRules",
+        "montreal1999"
+      ],
+      "functions": [
+        "flightCompensation",
+        "passportValidity",
+        "dutyFree",
+        "cashDeclaration",
+        "baggageClaim"
+      ]
+    },
+    {
+      "id": "CHECKLIST_GEN",
+      "status": "IMPLEMENTED",
+      "scope": "Declarative checklists filtered by the reader's answers, and cards built from the reader's own entries (kept in the page)",
+      "module": "lib/tools-engine/engines/plan2.js",
+      "sources": [],
+      "functions": [
+        "emergencyCard",
+        "checklist"
+      ]
     },
     {
       "id": "RULES",
