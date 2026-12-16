@@ -13,22 +13,22 @@
 # separately, in context, by scripts/ro-ambiguous.mjs.
 
 # ---- function words and very high frequency ----
-si:și in:în In:În Nu:Nu nu:nu numar:număr Daca:Dacă daca:dacă tara:țară tari:țări
-inainte:înainte iti:îți tau:tău il:îl cartela:cartelă calatorie:călătorie
-decat:decât exista:există doua:două fara:fără retea:rețea
+si:și in:în In:În Nu:Nu nu:nu numar:număr Daca:Dacă daca:dacă tari:țări
+inainte:înainte iti:îți tau:tău il:îl calatorie:călătorie
+decat:decât exista:există fara:fără retea:rețea
 cand:când inseamna:înseamnă romanesc:românesc dupa:după roamingul:roamingul
 schimba:schimbă retele:rețele acopera:acoperă buna:bună locala:locală
-vacanta:vacanță Cand:Când conteaza:contează functioneaza:funcționează
+Cand:Când conteaza:contează functioneaza:funcționează
 putin:puțin ramane:rămâne numarul:numărul granite:granițe pret:preț
-saptamani:săptămâni toata:toată Verifica:Verifică esti:ești granita:graniță
+saptamani:săptămâni toata:toată Verifica:Verifică esti:ești
 intampla:întâmplă reteaua:rețeaua tine:ține romani:români verifica:verifică
 Acoperirea:Acoperirea cat:cât cateva:câteva Doua:Două Europeana:Europeană
-insula:insula merita:merită europeana:europeană desert:deșert
-instalare:instalare orasele:orașele raspunsul:răspunsul saptamana:săptămâna
-acoperirea:acoperirea destinatie:destinație diferenta:diferență
-retelele:rețelele Romania:România pana:până catre:către coada:coadă
+merita:merită europeana:europeană desert:deșert
+instalare:instalare orasele:orașele raspunsul:răspunsul
+acoperirea:acoperirea destinatie:destinație
+retelele:rețelele Romania:România pana:până catre:către
 consimtamant:consimțământ cumparare:cumpărare difera:diferă
-inregistrare:înregistrare masina:mașina national:național Numarul:Numărul
+inregistrare:înregistrare national:național Numarul:Numărul
 pasaport:pașaport Planifica:Planifică Retelele:Rețelele vand:vând
 Zeelanda:Zeelandă adevarat:adevărat adresa:adresa ajunge:ajunge
 alegerea:alegerea americane:americane atat:atât Cat:Cât cinstit:cinstit
@@ -83,7 +83,7 @@ utilizare:utilizare vizitatori:vizitatori banner:banner
 Canada:Canada Cartelele:Cartelele conectare:conectare conectat:conectat
 continentului:continentului distante:distanțe drumul:drumul Dubai:Dubai
 Economic:Economic Egiptul:Egiptul Elvetia:Elveția email:email
-European:European fata:fața ghiseu:ghișeu goluri:goluri gratuit:gratuit
+European:European ghiseu:ghișeu goluri:goluri gratuit:gratuit
 ieftin:ieftin ieftina:ieftină limita:limita luni:luni majoritatea:majoritatea
 merg:merg meu:meu nationale:naționale Noua:Noua pasaportul:pașaportul
 Politica:Politica Primesc:Primesc simplu:simplu singur:singur
@@ -91,7 +91,7 @@ spunem:spunem unele:unele Unele:Unele Unii:Unii Uniune:Uniune unul:unul
 Vietnam:Vietnam Wifi:Wifi codul:codul conexiune:conexiune coduri:coduri
 cartele:cartele cererea:cererea Croatia:Croația datelor:datelor
 Denpasar:Denpasar desi:deși Distante:Distanțe drum:drum feriboturi:feriboturi
-Fiecare:Fiecare frecvent:frecvent frecventa:frecvența general:general
+Fiecare:Fiecare frecvent:frecvent general:general
 Golurile:Golurile granitele:granițele Guatemala:Guatemala harti:hărți
 hartie:hârtie Hertegovina:Herțegovina Hurghada:Hurghada Iar:Iar
 Imi:Îmi inapoi:înapoi inclusa:inclusă incluse:incluse
@@ -132,7 +132,7 @@ diferit:diferit dimineata:dimineața dinainte:dinainte drept:drept
 dual:dual durata:durata echivalent:echivalent esim:eSIM europene:europene
 FaceTime:FaceTime feribot:feribot Fiji:Fiji firma:firma furnizorul:furnizorul
 gazduire:găzduire geografice:geografice gigabaitii:gigabaiții Grab:Grab
-greseala:greșeală hartile:hărțile Honduras:Honduras identificator:identificator
+hartile:hărțile Honduras:Honduras identificator:identificator
 identitate:identitate Il:Îl Inainte:Înainte incat:încât
 indiferent:indiferent indoneziene:indoneziene Intre:Între
 intrebarea:întrebarea Italia:Italia Japonia:Japonia locului:locului
@@ -154,7 +154,7 @@ seara:seara sectiunea:secțiunea secunde:secunde sens:sens
 separate:separate servicii:servicii serviciul:serviciul
 
 # ---- remaining vocabulary ----
-capcana:capcana Cartela:Cartelă Cartele:Cartele cati:câți cautarea:căutarea
+capcana:capcana Cartele:Cartele cati:câți cautarea:căutarea
 Cauti:Cauți cazare:cazare cazul:cazul ceas:ceas cei:cei charter:charter
 cineva:cineva cip:cip citita:citită clasic:clasic Combinatia:Combinația
 comerciale:comerciale compatibilitate:compatibilitate componenta:componenta
@@ -189,10 +189,10 @@ Informatii:Informații infrastructura:infrastructura inregistrari:înregistrări
 inregistrata:înregistrată inregistrate:înregistrate inregistrez:înregistrez
 institutie:instituție insulitele:insulițele intelegere:înțelegere
 intens:intens Interesant:Interesant interior:interior Interiorul:Interiorul
-intern:intern interne:interne Intreaba:Întreabă intreaga:întreaga
+intern:intern interne:interne Intreaba:Întreabă
 intrebare:întrebare isi:își Istanbul:Istanbul jumatate:jumătate
 Jurnalele:Jurnalele jurul:jurul Kenya:Kenya Krabi:Krabi langa:lângă
-Laos:Laos lasa:lasă Le:Le legatura:legătura lent:lent Lima:Lima
+Laos:Laos lasa:lasă Le:Le lent:lent Lima:Lima
 limitate:limitate Lista:Lista livdarlive:livdarlive luat:luat
 lucrezi:lucrezi magazin:magazin managerul:managerul mancare:mâncare
 marketing:marketing marketingul:marketingul masurare:măsurare

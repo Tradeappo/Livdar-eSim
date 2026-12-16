@@ -221,10 +221,30 @@ export const INFINITIVE_OF = {
   păstrează: 'păstra', consumă: 'consuma', cumpără: 'cumpăra', ajută: 'ajuta',
   durează: 'dura', instalează: 'instala', setează: 'seta', rulează: 'rula',
   oprește: 'opri', pornește: 'porni', rămâne: 'rămâne',
+  // "ca și cum l-ar rezolva": infinitive after the conditional "ar".
+  rezolvă: 'rezolva',
+  // "a muta consumul", "nu te putem identifica", "de a descărca o cartelă":
+  // infinitives after "a" and "putem" that the tables turned into "a mută",
+  // "putem identifică" and "a descarcă".
+  mută: 'muta', identifică: 'identifica', descarcă: 'descărca',
 };
 
+// Identifiers are never prose. A sectionOrder entry such as 'analiza' is a
+// lookup key into the sections object, and this pass once turned it into
+// 'analiză' (the DEFAULTS entry), so the renderer found no matching section and
+// silently dropped it from the live page. Same two guards as the table script:
+// a literal followed by a colon is an object key, and a literal that is only
+// lowercase ASCII letters, digits and hyphens is a key or slug, not a sentence.
+// tests/content-section-order.test.mjs fails if a key and its order drift apart.
+const IDENTIFIER_LIKE = /^[a-z0-9][a-z0-9-]*$/;
+
 function rewriteStrings(source, fn) {
-  return source.replace(/'(?:[^'\\]|\\.)*'/g, (lit) => "'" + fn(lit.slice(1, -1)) + "'");
+  return source.replace(/'(?:[^'\\]|\\.)*'(\s*:)?/g, (lit, colon) => {
+    if (colon) return lit; // object key
+    const inner = lit.slice(1, -1);
+    if (IDENTIFIER_LIKE.test(inner)) return lit; // section key or slug
+    return "'" + fn(inner) + "'";
+  });
 }
 
 if (import.meta.url === 'file://' + process.argv[1]) {

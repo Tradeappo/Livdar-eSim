@@ -19,7 +19,7 @@
 
 import { readFileSync } from 'node:fs';
 import { MAP, NEVER_TOUCH } from './fix-german-umlauts.mjs';
-import { loadMap as loadRomanianMap, AMBIGUOUS, SCOPED_FILES, blockEnd } from './fix-romanian-diacritics.mjs';
+import { loadMap as loadRomanianMap, AMBIGUOUS, SCOPED_FILES, blockEnd, LOAN_COMPOUNDS } from './fix-romanian-diacritics.mjs';
 import { INFINITIVE_TRIGGERS, INFINITIVE_OF } from './ro-ambiguous.mjs';
 
 // The stripped form of a verb is correct when it is an infinitive after a
@@ -60,7 +60,8 @@ function romanianProse(text) {
     if (/\s*:$/.test(m.slice(-2))) return; // object key
     const inner = m.slice(1, -1);
     if (IDENTIFIER_LIKE.test(inner)) return;
-    out.push(inner);
+    // "check-in" is English: its "in" is not a missing "în".
+    out.push(inner.replace(LOAN_COMPOUNDS, ' '));
   });
   return out.join(' ');
 }
