@@ -70,6 +70,12 @@ export const AMBIGUOUS = new Set([
   // "prin Balcani" and "în Balcani" are the indefinite form, "Balcanii sunt"
   // the definite one. Both are correct in their place.
   'Balcani',
+  // Definite and indefinite noun forms, and the ordinal against the numeral:
+  // "pe cartela obișnuită" and "cartela locală este" are definite, "o cartelă"
+  // is not; "coada de la ghișeu" against "fără coadă"; "a doua țară" (ordinal)
+  // against "două săptămâni". The table forced the second form everywhere and
+  // produced "a două", "cartelă ta" and "merită coadă" in the Romanian copy.
+  'cartela', 'Cartela', 'doua', 'coada',
 ]);
 
 const FILES = [
