@@ -37,3 +37,12 @@ sitemap and the hub.
    the hub and to `lib/toolkit/sitemap.js` in the same change.
 3. Regulated tools (mileage, per diem) and health tools need `domainReview: true`
    recorded after a review before the gate passes.
+
+## Status on 2026-12-16 (batches 2 to 4, branch feature/livdar-tools-batch-2)
+
+- Engine tool pages: 102. APPROVED 22 (approved for production once the illustrations are in; not merged). HOLD 76 (preview only, noindex, not in the sitemap). BLOCKED 2 (medical planners, pending an independent domain review). Mileage and per diem stay HOLD (regulated rates).
+- Rule checkers with one cited official text each (EU261/UK261, Schengen passport validity, EU duty-free allowances, cash declaration, Montreal Convention baggage deadlines) are riskClass regulated: they pass every quality-gate check except risk.reviewed and stay HOLD until a domain review is recorded.
+- Inventory coverage: all 358 candidates are accounted for in `INVENTORY_COVERAGE.csv` (generated): 102 pages, 153 modes inside a page, 39 existing tools, 2 Atlas collisions, 60 blocked (with what unblocks each), 2 rejected (with the reason).
+- Geographic variant pages are not generated: each tool lets the reader pick any city, airport, country and parameter.
+- Illustrations: `ILLUSTRATION_MANIFEST.md` and `.csv` give one brief per tool (102 new, 13 existing kept); one image per tool serves every geographic and language variant.
+- Checks: npm test 863 tests (856 pass, 7 skipped, 0 fail), dashcheck 0, quality gate passed, SEO regression without undeclared change, production and preview builds pass, 51 new pages checked in a browser at 390 px (200, result shown, noindex, no overflow, no JS error), Vercel preview dpl_8knQpRZikbPzkzzyHbY5JXNCALxp READY.
