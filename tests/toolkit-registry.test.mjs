@@ -105,13 +105,28 @@ test('no live-data claims, no fake actions', () => {
   for (const bad of ['real-time', 'realtime', 'live price', 'book now', 'buy now', 'sign up', 'guaranteed']) assert.ok(!text.includes(bad), bad);
 });
 
-test('approved shared-file changes: sitemap lists the toolkit, footer links it on English pages only', async () => {
+// app/sitemap.js reads the Atlas group shards written by `npm run atlas:shard`
+// (the pretest and build step). Without them the import throws, so the sitemap
+// check is skipped, never weakened: when the shards exist it runs in full.
+const SHARD_DIR = new URL('../data/atlas/cohorts/by-group/', import.meta.url);
+function shardsReady() {
+  const index = new URL('segment-groups.json', SHARD_DIR);
+  if (!existsSync(index)) return false;
+  const { groups } = JSON.parse(readFileSync(index, 'utf8'));
+  return groups.every((g) => existsSync(new URL(g + '-pages.json', SHARD_DIR)));
+}
+const SHARDS_READY = shardsReady();
+
+test('approved shared-file change: sitemap index lists the toolkit once, with the hub and ten tools', { skip: !SHARDS_READY && 'Atlas group shards absent: run npm run atlas:shard (npm test does it in pretest)' }, async () => {
   const sm = await import('../app/sitemap.js');
   const ids = (await sm.generateSitemaps()).map((x) => x.id);
   assert.ok(ids.includes(TOOLKIT_SITEMAP_ID));
   assert.equal(ids.filter((x) => x === TOOLKIT_SITEMAP_ID).length, 1);
   const entries = await sm.default({ id: TOOLKIT_SITEMAP_ID });
   assert.deepEqual(entries.map((e) => e.url), toolkitSitemapEntries().map((e) => e.url));
+});
+
+test('approved shared-file change: footer links the toolkit on English pages only, other shared plumbing untouched', () => {
   const footer = readFileSync(new URL('../components/Footer.jsx', import.meta.url), 'utf8');
   assert.match(footer, /locale === 'en' \? <li><a href="\/en\/toolkit\/">Free tools<\/a><\/li> : null/);
   // The rest of the shared plumbing is untouched by the toolkit.

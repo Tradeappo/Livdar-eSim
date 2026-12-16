@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { packingList, countItems } from '../../../lib/toolkit/calc/packing.js';
 import { readNumber } from '../../../lib/toolkit/validate.js';
 import { NumberInput, Segmented, Check, Result, Stat, Notice, useToolAnalytics, loadLocal, saveLocal } from '../ui.jsx';
+import { restoreTicks, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const CLIMATE = [{ value: 'hot', label: 'Hot' }, { value: 'mild', label: 'Mild' }, { value: 'cold', label: 'Cold' }, { value: 'mixed', label: 'Changeable' }];
 const TYPE = [{ value: 'city', label: 'City' }, { value: 'beach', label: 'Beach' }, { value: 'business', label: 'Business' }, { value: 'outdoor', label: 'Outdoor' }, { value: 'ski', label: 'Ski' }];
@@ -16,7 +17,7 @@ export default function PackingTool() {
   const [flags, setFlags] = useState({ laundry: false, international: true, carryOnOnly: false, children: false, rain: false });
   const [ticked, setTicked] = useState({});
 
-  useEffect(() => { setTicked(loadLocal('packing-ticks', {})); }, []);
+  useEffect(() => { setTicked(restoreTicks(loadLocal(STORAGE_KEYS.packingTicks, null)) || {}); }, []);
 
   const d = readNumber(days, { label: 'Trip length', min: 1, max: 60, integer: true });
   const groups = useMemo(() => (d.error ? null : packingList({ days: d.value, climate, type, ...flags })), [d.value, d.error, climate, type, flags]);
@@ -27,7 +28,7 @@ export default function PackingTool() {
   }, [groups]);
 
   const flag = (k) => (v) => { touch(k); setFlags((f) => ({ ...f, [k]: v })); };
-  const toggle = (name) => { touch('tick'); setTicked((t) => { const n = { ...t, [name]: !t[name] }; saveLocal('packing-ticks', n); return n; }); };
+  const toggle = (name) => { touch('tick'); setTicked((t) => { const n = { ...t, [name]: !t[name] }; saveLocal(STORAGE_KEYS.packingTicks, n); return n; }); };
   const all = groups ? groups.flatMap((g) => g.items) : [];
   const done = all.filter((i) => ticked[i.name]).length;
 
@@ -69,7 +70,7 @@ export default function PackingTool() {
             ))}
             <div className="tk-actions">
               <button type="button" className="tk-btn tk-btn-ghost" onClick={() => window.print()}>Print the list</button>
-              <button type="button" className="tk-btn tk-btn-ghost" onClick={() => { setTicked({}); saveLocal('packing-ticks', {}); }}>Clear ticks</button>
+              <button type="button" className="tk-btn tk-btn-ghost" onClick={() => { setTicked({}); saveLocal(STORAGE_KEYS.packingTicks, {}); }}>Clear ticks</button>
             </div>
           </>
         )}
