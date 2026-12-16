@@ -315,17 +315,21 @@ async function renderDestination(locale, node) {
               </p>
             ))}
 
+            {/* The availability button has no target: it only implied a purchase.
+                The retired state (no plans) keeps the notice and drops the button. */}
             <div className="inline-cta">
               <p>{t.notConnectedTitle}</p>
-              <Cta
-                label={t.checkAvailability}
-                event="check_availability"
-                position="after_intro"
-                locale={locale}
-                destination={dest.id}
-                region={dest.region}
-                cluster="destination"
-              />
+              {plans.length ? (
+                <Cta
+                  label={t.checkAvailability}
+                  event="check_availability"
+                  position="after_intro"
+                  locale={locale}
+                  destination={dest.id}
+                  region={dest.region}
+                  cluster="destination"
+                />
+              ) : null}
             </div>
 
             {bodySections.slice(0, midpoint).map((key) => (
