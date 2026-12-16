@@ -125,8 +125,10 @@ test('ingest: an HICP payload without a period fails closed (no period anywhere,
 });
 
 test('ingest: without overrides run() reproduces the committed store', () => {
-  const r = run({ now: NOW });
+  // Run on the store's own ingest date, so the comparison does not depend on
+  // the day the suite runs (ingestedAt is stamped from the injected clock).
   const stored = read('data/atlas/sources/cost-of-living/normalized.json');
+  const r = run({ now: new Date(stored.generatedAt) });
   assert.deepEqual(r.inflationSource, stored.inflationSource);
   for (const [iso, c] of Object.entries(stored.countries)) {
     assert.equal(r.countries[iso].annualInflationPeriod, c.annualInflationPeriod, iso);
