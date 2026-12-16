@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { packingList, countItems } from '../../../lib/toolkit/calc/packing.js';
 import { readNumber } from '../../../lib/toolkit/validate.js';
-import { NumberInput, Segmented, Check, Result, Stat, Notice, useToolAnalytics, loadLocal, saveLocal } from '../ui.jsx';
+import { NumberInput, Segmented, Check, Result, Stat, Notice, SavedLocally, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
 import { restoreTicks, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const CLIMATE = [{ value: 'hot', label: 'Hot' }, { value: 'mild', label: 'Mild' }, { value: 'cold', label: 'Cold' }, { value: 'mixed', label: 'Changeable' }];
@@ -29,6 +29,7 @@ export default function PackingTool() {
 
   const flag = (k) => (v) => { touch(k); setFlags((f) => ({ ...f, [k]: v })); };
   const toggle = (name) => { touch('tick'); setTicked((t) => { const n = { ...t, [name]: !t[name] }; saveLocal(STORAGE_KEYS.packingTicks, n); return n; }); };
+  const clearSaved = () => { clearLocal(STORAGE_KEYS.packingTicks); setTicked({}); };
   const all = groups ? groups.flatMap((g) => g.items) : [];
   const done = all.filter((i) => ticked[i.name]).length;
 
@@ -68,10 +69,8 @@ export default function PackingTool() {
                 </ul>
               </fieldset>
             ))}
-            <div className="tk-actions">
-              <button type="button" className="tk-btn tk-btn-ghost" onClick={() => window.print()}>Print the list</button>
-              <button type="button" className="tk-btn tk-btn-ghost" onClick={() => { setTicked({}); saveLocal(STORAGE_KEYS.packingTicks, {}); }}>Clear ticks</button>
-            </div>
+            <div className="tk-actions"><button type="button" className="tk-btn tk-btn-ghost" onClick={() => window.print()}>Print the list</button></div>
+            <SavedLocally onClear={clearSaved} label="Clear ticks" />
           </>
         )}
       </Result>
