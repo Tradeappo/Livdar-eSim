@@ -4,10 +4,13 @@
 // and the FAQ. The interactive part is a client island in the middle.
 
 import Header from '../Header.jsx';
-import Footer from '../Footer.jsx';
 import JsonLd from '../JsonLd.jsx';
 import LivdarLinks from './LivdarLinks.jsx';
 import ToolIsland from './ToolIsland.jsx';
+import ToolIcon from './icons.jsx';
+import ToolCard from './ToolCard.jsx';
+import ToolkitFooter from './ToolkitFooter.jsx';
+import { TOOL_UI } from './catalog.js';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE, toolPath, getTool, LIVDAR, CATEGORIES, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
 import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
@@ -37,8 +40,11 @@ export default function ToolPage({ slug }) {
               ))}
             </ol>
           </nav>
-          <header className="tk-head">
-            <p className="tk-kicker">{CATEGORIES[tool.category]} · Free, no account</p>
+          <header className="tk-head" style={{ '--tc': TOOL_UI[slug]?.color }}>
+            <div className="tk-head-row">
+              <span className="tk-head-icon"><ToolIcon name={slug} size={26} /></span>
+              <p className="tk-kicker">{CATEGORIES[tool.category]} · Free, no account</p>
+            </div>
             <h1>{tool.h1}</h1>
             <p className="tk-lead">{tool.lead}</p>
           </header>
@@ -107,17 +113,15 @@ export default function ToolPage({ slug }) {
           {related.length ? (
             <section className="tk-section" aria-labelledby="tk-related">
               <h2 id="tk-related">Related tools</h2>
-              <ul className="tk-cards">
-                {related.map((r) => (
-                  <li key={r.slug}><a href={toolPath(r.slug)}><strong>{r.name}</strong><span>{r.description}</span></a></li>
-                ))}
+              <ul className="tk-grid-cards">
+                {related.map((r) => <ToolCard key={r.slug} tool={r} />)}
               </ul>
-              <p><a href={TOOLKIT_BASE}>All LIVDAR tools</a></p>
+              <p className="tk-all"><a href={TOOLKIT_BASE}>All LIVDAR tools<ToolIcon name="arrow" size={14} strokeWidth={2} /></a></p>
             </section>
           ) : null}
         </div>
       </main>
-      <Footer locale={TOOLKIT_LOCALE} />
+      <ToolkitFooter />
       <JsonLd data={toolPageJsonLd(tool, crumbs)} />
     </>
   );
