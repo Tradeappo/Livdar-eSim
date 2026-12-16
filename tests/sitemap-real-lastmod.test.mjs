@@ -1,0 +1,121 @@
+// Sitemap lastmod for the non-Atlas pages comes from version-controlled dates
+// (lib/content-freshness.js): a family date plus per-route overrides for pages
+// whose visible content changed later. These tests pin that the dates are real
+// ISO dates, never in the future, never earlier than their family, and that the
+// sitemap actually serves them for the listed routes.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import {
+  CONTENT_LAST_MODIFIED,
+  ROUTE_LAST_MODIFIED,
+  lastModifiedFor,
+  lastModifiedForRoute,
+} from '../lib/content-freshness.js';
+import { routes, absolute } from '../lib/routes.js';
+import { contentLocales, publishedDestinationIds, publishedRegionIds, publishedGuideSlugs } from '../lib/content/index.js';
+
+// Fixed reference: the newest date any override or family may carry. Raise it
+// only together with a new date, to the merge day of the PR that changed the page.
+const REFERENCE = Date.parse('2026-12-16T23:59:59.999Z');
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+
+// The dates this change derives from git history (merge commits on main).
+const EXPECTED_ROUTES = {
+  home: '2026-12-10T00:00:00.000Z', // #104 69aabc4
+  esimHub: '2026-12-10T00:00:00.000Z', // #104 69aabc4
+  regionsHub: '2026-11-30T00:00:00.000Z', // #58 f6afc57
+  guidesHub: '2026-11-30T00:00:00.000Z', // #58 f6afc57
+  privacy: '2026-12-10T00:00:00.000Z', // #108 4521612
+  cookies: '2026-12-10T00:00:00.000Z', // #108 4521612
+};
+
+test('family dates and route overrides are valid ISO dates, not in the future', () => {
+  for (const [key, value] of Object.entries({ ...CONTENT_LAST_MODIFIED, ...ROUTE_LAST_MODIFIED })) {
+    assert.match(value, ISO, key);
+    const t = Date.parse(value);
+    assert.ok(Number.isFinite(t), key);
+    assert.equal(new Date(t).toISOString(), value, key + ' round-trips');
+    assert.ok(t <= REFERENCE, key + ' is after the fixed reference');
+    assert.ok(t <= Date.now(), key + ' is in the future');
+  }
+});
+
+test('route overrides are known routes and never earlier than the core family', () => {
+  for (const [key, value] of Object.entries(ROUTE_LAST_MODIFIED)) {
+    assert.equal(typeof routes[key], 'function', key + ' is a lib/routes.js route key');
+    assert.ok(Date.parse(value) >= Date.parse(CONTENT_LAST_MODIFIED.core), key);
+  }
+  assert.deepEqual(ROUTE_LAST_MODIFIED, EXPECTED_ROUTES);
+});
+
+test('lastModifiedForRoute: override wins, family otherwise, never earlier than the family', () => {
+  for (const [key, value] of Object.entries(ROUTE_LAST_MODIFIED)) {
+    assert.equal(lastModifiedForRoute(key).toISOString(), value);
+  }
+  assert.equal(lastModifiedForRoute('compatibility').toISOString(), CONTENT_LAST_MODIFIED.core);
+  assert.equal(lastModifiedForRoute(null, 'destinations').toISOString(), CONTENT_LAST_MODIFIED.destinations);
+  assert.equal(lastModifiedForRoute(null, 'regions').toISOString(), CONTENT_LAST_MODIFIED.regions);
+  assert.equal(lastModifiedForRoute(null, 'guides').toISOString(), CONTENT_LAST_MODIFIED.guides);
+  // An override older than its family does not pull the page back.
+  assert.equal(lastModifiedForRoute('home', 'destinations').toISOString(), CONTENT_LAST_MODIFIED.destinations);
+  // Prototype keys are not overrides.
+  assert.equal(lastModifiedForRoute('constructor').toISOString(), CONTENT_LAST_MODIFIED.core);
+});
+
+test('the retired eSIM destination family carries the #123/#124 date; Atlas keeps the core date', () => {
+  assert.equal(CONTENT_LAST_MODIFIED.destinations, '2026-12-16T00:00:00.000Z');
+  assert.equal(CONTENT_LAST_MODIFIED.core, '2026-09-21T00:00:00.000Z');
+  // app/sitemap.js passes lastModifiedFor('atlas') to the Atlas page sitemaps; it must stay core.
+  assert.equal(lastModifiedFor('atlas').toISOString(), CONTENT_LAST_MODIFIED.core);
+  const src = readFileSync(new URL('../app/sitemap.js', import.meta.url), 'utf8');
+  assert.match(src, /lastModified: lastModifiedFor\('atlas'\)/);
+});
+
+// app/sitemap.js reads the Atlas group shards written by `npm run atlas:shard`
+// (the pretest and build step). Without them the import throws, so the check is
+// skipped, never weakened: when the shards exist it runs in full.
+const SHARD_DIR = new URL('../data/atlas/cohorts/by-group/', import.meta.url);
+function shardsReady() {
+  const index = new URL('segment-groups.json', SHARD_DIR);
+  if (!existsSync(index)) return false;
+  const { groups } = JSON.parse(readFileSync(index, 'utf8'));
+  return groups.every((g) => existsSync(new URL(g + '-pages.json', SHARD_DIR)));
+}
+const SHARDS_READY = shardsReady();
+const SKIP = !SHARDS_READY && 'Atlas group shards absent: run npm run atlas:shard (npm test does it in pretest)';
+
+const iso = (e) => new Date(e.lastModified).toISOString();
+
+test('sitemap serves the route overrides and family dates for every content locale', { skip: SKIP }, async () => {
+  const sm = await import('../app/sitemap.js');
+  const locales = contentLocales();
+  assert.ok(locales.length > 0);
+  for (const locale of locales) {
+    const core = new Map((await sm.default({ id: locale + '-core' })).map((e) => [e.url, iso(e)]));
+    for (const key of ['home', 'esimHub', 'regionsHub', 'guidesHub', 'privacy', 'cookies']) {
+      const url = absolute(routes[key](locale));
+      assert.ok(core.has(url), url + ' is in the core sitemap');
+      assert.equal(core.get(url), ROUTE_LAST_MODIFIED[key], url);
+    }
+    assert.equal(core.get(absolute(routes.compatibility(locale))), CONTENT_LAST_MODIFIED.core);
+
+    const dest = await sm.default({ id: locale + '-destinations' });
+    assert.equal(dest.length, publishedDestinationIds(locale).length);
+    dest.forEach((e) => assert.equal(iso(e), CONTENT_LAST_MODIFIED.destinations, e.url));
+
+    const regions = await sm.default({ id: locale + '-regions' });
+    assert.equal(regions.length, publishedRegionIds(locale).length);
+    regions.forEach((e) => assert.equal(iso(e), CONTENT_LAST_MODIFIED.regions, e.url));
+
+    const guides = await sm.default({ id: locale + '-guides' });
+    assert.equal(guides.length, publishedGuideSlugs(locale).length);
+    guides.forEach((e) => assert.equal(iso(e), CONTENT_LAST_MODIFIED.guides, e.url));
+
+    // Every non-Atlas lastmod is within [family date, reference].
+    for (const e of [...dest, ...regions, ...guides]) assert.ok(Date.parse(iso(e)) <= REFERENCE, e.url);
+    for (const value of core.values()) {
+      assert.ok(Date.parse(value) >= Date.parse(CONTENT_LAST_MODIFIED.core) && Date.parse(value) <= REFERENCE);
+    }
+  }
+});
