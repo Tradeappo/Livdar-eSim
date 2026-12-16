@@ -76,7 +76,39 @@ export const AMBIGUOUS = new Set([
   // against "două săptămâni". The table forced the second form everywhere and
   // produced "a două", "cartelă ta" and "merită coadă" in the Romanian copy.
   'cartela', 'Cartela', 'doua', 'coada',
+  // The same definite/indefinite split on feminine nouns and adjectives. Each
+  // one was forced to a single form by the tables and produced a wrong form in
+  // the Romanian copy: "acoperă țară" (the country: țara), "o săptămâna"
+  // (săptămână), "fiecare insula" (insulă), "o mașina", "se termină vacanță",
+  // "cea mai importanța informație" (importantă), "nu are legătura" (legătură),
+  // "o broșura", "o zi întreaga" (întreagă), "Greșeală pe care" (Greșeala),
+  // "cea mai frecvența" (frecventă), "fața de" (față de), "merită diferență"
+  // and "La graniță cu" (definite). Only the context decides.
+  'tara', 'Tara', 'saptamana', 'insula', 'masina', 'vacanta', 'importanta',
+  'suprafata', 'concurenta', 'legatura', 'brosura', 'intreaga', 'greseala',
+  'Greseala', 'frecventa', 'fata', 'diferenta', 'Diferenta', 'granita',
+  // Verb against preposition or infinitive against third person: "să intre"
+  // (subjunctive) against "între" (between); "un plan care înșiră" (third
+  // person) against "a înșira" (infinitive).
+  'intre', 'insira',
 ]);
+
+// English loan compounds written with a hyphen. The word pass splits on the
+// hyphen, so the "in" of "check-in" was rewritten to "în" by the in:în entry
+// and the copy said "check-în". These are masked before the word pass and by
+// the orthography check.
+export const LOAN_COMPOUNDS = /(?<!\p{L})(?:check-in|check-out|plug-in)(?!\p{L})/giu;
+
+// Apply fn to every run of letters in text except those inside a loan compound.
+export function replaceRomanianWords(text, fn) {
+  let out = '';
+  let last = 0;
+  for (const m of text.matchAll(LOAN_COMPOUNDS)) {
+    out += text.slice(last, m.index).replace(/\p{L}+/gu, fn) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + text.slice(last).replace(/\p{L}+/gu, fn);
+}
 
 const FILES = [
   '../lib/content/ro/compatibility.js',
@@ -166,7 +198,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     const seen = new Set();
 
     const after = rewriteStrings(before, (text) =>
-      text.replace(/\p{L}+/gu, (word) => {
+      replaceRomanianWords(text, (word) => {
         const to = map.get(word);
         if (!to) return word;
         changes += 1;
@@ -193,7 +225,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     let changes = 0;
     const seen = new Set();
     const rewritten = rewriteStrings(block, (text) =>
-      text.replace(/\p{L}+/gu, (word) => {
+      replaceRomanianWords(text, (word) => {
         const to = map.get(word);
         if (!to) return word;
         changes += 1;
