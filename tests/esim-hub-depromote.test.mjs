@@ -78,7 +78,7 @@ test('eSIM hub literal edits each still match the V41 artifact, so a changed art
   for (const l of LOCALES) {
     const base = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
     for (const { from, count } of v41.V41_HUB_LITERAL_EDITS) {
-      assert.equal(base.split(from).length - 1, count, l + ' hub literal no longer matches: ' + from.slice(0, 60));
+      assert.equal(base.split(from).length - 1, count, l + ' hub literal no longer matches: ' + String(from).slice(0, 60));
     }
     assert.equal(base.split('<small>Choose faster plans when possible.</small>').length - 1, 2, l + ' 5G hint literal changed');
   }
@@ -109,4 +109,71 @@ test('only the eSIM hub renders the marketplace with the hub copy', () => {
   assert.equal((catchAll.match(/<V41Marketplace\b/g) || []).length, 1, 'catch-all renders the marketplace more than once');
   const home = read('../app/[lang]/page.jsx');
   assert.ok(!/<V41Marketplace[^>]*\bhub\b/.test(home), 'home page renders the hub copy');
+});
+
+// A-JJ1: the hubs still shipped the plan-shopping controls themselves: the
+// sample plan grid (runtime cards with € prices), the "Samples under €10" /
+// "10+ GB" / "30 days" chips, the sort pill, the filter sheet's price select
+// and its "Unlimited" / "5G" options, and a sample price in the data advisor.
+// The travel cost calculator and trip card keep their own budget fields.
+const TRAVEL_TOOL_BUDGETS = ['<b id="tripBudgetBadge">€1,240</b>', '<p id="tripCardMeta">7 days · €1,240 · 10 GB eSIM</p>'];
+const HUB_PLAN_SHOPPING = [
+  /€\s?\d/,
+  /<button[^>]*data-cat="(under10|10gb|30days)"/,
+  /Samples under|Beispiele unter|Exemple sub/,
+  /class="sort-pill"|id="sortSelect"|Sort by Popular|Sort plans|Price: low to high/,
+  /id="filterPrice"|data-final-i18n="price"/,
+  /<option[^>]*value="5G"/,
+  /<option[^>]*value="999"/,
+  /class="grid"|class="products-toolbar"|class="products-footer"|class="products-viewall"/,
+  /\bView all\b/,
+];
+
+test('eSIM hub renders no sample plan grid, price/size/duration chips, sort, price select or 5G/unlimited options', () => {
+  for (const l of LOCALES) {
+    // Inline <style> blocks of the artifact name these controls in selectors and comments only.
+    let html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    for (const keep of TRAVEL_TOOL_BUDGETS) html = html.split(keep).join('');
+    for (const re of HUB_PLAN_SHOPPING) assert.ok(!re.test(html), l + ' hub still renders ' + re);
+    // The runtime's id targets stay, empty, inside a hidden wrapper of the marked section.
+    const section = html.match(/<section class="wrap section products-section" data-v41-hub-plans="retired">\n<div hidden="">([\s\S]*?)<\/div>\n<div class="empty"[^>]*id="empty">/);
+    assert.ok(section, l + ' hub plan section is not the marked, hidden husk');
+    for (const id of ['gridTitle', 'gridSub', 'viewAll', 'grid', 'viewAllBottom']) {
+      assert.match(section[1], new RegExp('id="' + id + '"'), l + ' hub lost runtime target #' + id);
+    }
+    assert.ok(!/<(div|button|a)[^>]*id="(grid|viewAllBottom|viewAll)"[^>]*>[^<]+</.test(section[1]), l + ' hub husk has content');
+    // Destination search and browse stay.
+    for (const keep of ['id="searchInput"', 'id="searchBtn"', 'id="destGrid"', 'data-cat="europe"', 'id="empty"']) {
+      assert.ok(html.includes(keep), l + ' hub lost ' + keep);
+    }
+  }
+  assert.equal(v41.V41_HUB_PLANS_MARKER, 'data-v41-hub-plans');
+});
+
+test('the home marketplace keeps its plan grid, chips, sort and filter sheet', () => {
+  const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, 'en');
+  assert.ok(!home.includes('data-v41-hub-plans'));
+  for (const keep of ['<div class="grid" id="grid"></div>', 'id="sortSelect"', 'data-cat="under10"', 'data-cat="10gb"', 'data-cat="30days"', 'id="filterPrice"', '<option value="5G">5G</option>', 'value="999">Unlimited</option>']) {
+    assert.ok(home.includes(keep), 'home lost ' + keep);
+  }
+});
+
+test('the served runtime draws no plan cards on the hub, survives the missing sort select and hides the advisor price there', () => {
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  // Both render functions bail out to the directory filter on the marked hub section.
+  assert.equal((runtime.match(/if\(grid\.closest\(["']\[data-v41-hub-plans\]["']\)\)\{v41HubFilter\(query\);return;\}/g) || []).length, 2);
+  assert.match(runtime, /function v41HubFilter\(q\)\{/);
+  assert.match(runtime, /querySelectorAll\("\.seo-directory-group"\)/);
+  // No unguarded write to a sort select the hub does not render.
+  assert.ok(!/document\.getElementById\('sortSelect'\)\.value=/.test(runtime), 'runtime writes to #sortSelect without a null check');
+  // The inline advisor's sample price cell is dropped on the hub.
+  assert.match(runtime, /\$\{document\.querySelector\('\[data-v41-hub-plans\]'\)\?'':`<div><small>\$\{t\('detailPrice'\)/);
+  // Every runtime script still parses.
+  for (const s of v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource)) assert.doesNotThrow(() => new Function(s));
+});
+
+test('the hub directory filter only shows or hides the server links (never changes them)', () => {
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  const fn = runtime.match(/function v41HubFilter\(q\)\{[\s\S]*?\}\nfunction render\(\)/)[0];
+  assert.ok(!/\.href\s*=|innerHTML|setAttribute\(['"]href|\.remove\(\)/.test(fn), 'hub filter mutates directory links');
 });
