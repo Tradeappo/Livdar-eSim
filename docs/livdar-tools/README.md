@@ -32,6 +32,34 @@ for the one shared-file change that waits for approval.
 | Travel advice | US Department of State advisories (public domain) and UK FCDO travel advice via the GOV.UK Content API (OGL v3.0). Countries at US Level 3 or 4, or under an FCDO whole-country warning, are left out of the weather finder; FCDO warnings for parts of a country are shown per city | `SSL_CERT_FILE=... python3 -I scripts/toolkit/travel-advice.py capture`, then `build`. Refresh at least monthly and after major events |
 | Fuel prices | European Commission Weekly Oil Bulletin, prices with taxes (© European Union, CC BY 4.0 under Decision 2011/833/EU; converted to EUR per litre) | download the xlsx into `data/toolkit/captures/`, run `python3 -I scripts/toolkit/fuel-prices.py <file>`. Monthly is enough: the page always shows the bulletin date |
 
+## Annual refresh
+
+Some pages name years or dated rules in visible text. Review them every
+December, and whenever the source changes:
+
+- **Long weekend planner.** The title, description and data note say
+  "2026 and 2027", and `lib/toolkit/data/holidays.json` holds those two years.
+  Before December 2027, add the next year's calendars with
+  `node scripts/toolkit/build-data.mjs`, check every calendar for that year,
+  then update the years in the registry entry. The title and description are
+  indexed: declare the change in `scripts/seo-regression.mjs` `ALLOWED_DRIFT`
+  in the same pull request, with the reason.
+- **Schengen calculator.** The limits cite the Entry/Exit System as fully
+  operational since 10 April 2026 and the Schengen area as 29 countries.
+  Recheck both against the European Commission pages listed as sources.
+- **`REVIEWED`** in `lib/toolkit/registry.js` is the date on every page and in
+  `dateModified`. Change it only after the content has actually been rechecked.
+
+## Local storage
+
+The Schengen calculator (stays), the trip expense splitter (people and
+expenses) and the packing and moving checklists (ticks) keep the reader's
+entries in this browser's `localStorage` under `livdar-tools:*`. Nothing is
+sent anywhere. The Schengen and expense tools show "Saved only in this
+browser" with a button that removes the stored key. Everything read back goes
+through a validator in `lib/toolkit/storage.js`; malformed, oversized or
+out-of-range state is discarded and the tool starts from its default.
+
 ## Adding a tool
 
 1. Write the calculator in `lib/toolkit/calc/` with tests.

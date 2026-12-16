@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { movingChecklist } from '../../../lib/toolkit/calc/moving-checklist.js';
 import { formatDate, todayIso, addDays, isIsoDate } from '../../../lib/toolkit/dates.js';
 import { DateInput, Segmented, Check, Result, Stat, Notice, useToolAnalytics, loadLocal, saveLocal } from '../ui.jsx';
+import { restoreTicks, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const LABEL = { overdue: 'Overdue', today: 'Today', upcoming: 'Upcoming', 'done-window': 'Past' };
 
@@ -18,7 +19,7 @@ export default function MovingChecklistTool() {
     const t = todayIso();
     setToday(t);
     setMoveDate(addDays(t, 70));
-    setTicked(loadLocal('moving-ticks', {}));
+    setTicked(restoreTicks(loadLocal(STORAGE_KEYS.movingTicks, null)) || {});
   }, []);
 
   const result = useMemo(() => (today ? movingChecklist({ moveDate, today, ...opts }) : null), [moveDate, today, opts]);
@@ -28,7 +29,7 @@ export default function MovingChecklistTool() {
   }, [result]);
 
   const set = (k) => (v) => { touch(k); setOpts((o) => ({ ...o, [k]: v })); };
-  const tick = (key) => { touch('tick'); setTicked((t) => { const n = { ...t, [key]: !t[key] }; saveLocal('moving-ticks', n); return n; }); };
+  const tick = (key) => { touch('tick'); setTicked((t) => { const n = { ...t, [key]: !t[key] }; saveLocal(STORAGE_KEYS.movingTicks, n); return n; }); };
   const phases = result && result.ok ? [...new Set(result.tasks.map((t) => t.phase))] : [];
   const done = result && result.ok ? result.tasks.filter((t) => ticked[t.text]).length : 0;
 

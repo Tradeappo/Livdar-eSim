@@ -68,6 +68,8 @@
 .tk-btn:disabled, .tk-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .tk-icon-btn { min-height: 40px; padding: 6px 12px; font: inherit; font-size: 0.86rem; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: var(--radius-sm); cursor: pointer; justify-self: start; }
 .tk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tk-saved { align-items: center; }
+.tk-saved .tk-hint { margin: 0; }
 
 .tk-result { display: grid; gap: 14px; align-content: start; padding: 16px; border-radius: var(--radius); background: var(--surface-2); min-width: 0; }
 .tk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }

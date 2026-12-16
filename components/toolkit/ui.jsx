@@ -192,29 +192,18 @@ export function useToolAnalytics(slug) {
   return { box, touch, complete };
 }
 
-// Local persistence for tools that keep a list (ticks, a trip). This browser
-// only; a storage failure (private mode, quota) is silent and harmless.
-export function loadLocal(key, fallback) {
-  try {
-    const raw = window.localStorage.getItem('livdar-tools:' + key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
+// Local persistence for tools that keep a list (ticks, stays, a trip). This
+// browser only; the helpers and the validators of restored state live in
+// lib/toolkit/storage.js so they are unit tested.
+export { loadLocal, saveLocal, clearLocal } from '../../lib/toolkit/storage.js';
 
-export function saveLocal(key, value) {
-  try {
-    window.localStorage.setItem('livdar-tools:' + key, JSON.stringify(value));
-  } catch {
-    /* storage unavailable */
-  }
-}
-
-export function clearLocal(key) {
-  try {
-    window.localStorage.removeItem('livdar-tools:' + key);
-  } catch {
-    /* storage unavailable */
-  }
+// The visible note beside every tool that keeps the reader's input in this
+// browser, with the button that removes it.
+export function SavedLocally({ onClear, label = 'Clear saved data' }) {
+  return (
+    <div className="tk-actions tk-saved">
+      <p className="tk-hint">Saved only in this browser. Your entries are not sent anywhere.</p>
+      <button type="button" className="tk-btn tk-btn-ghost" onClick={onClear}>{label}</button>
+    </div>
+  );
 }

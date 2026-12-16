@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { splitTrip, MAX_PEOPLE, MAX_EXPENSES } from '../../../lib/toolkit/calc/expense-split.js';
 import { readNumber, clampText } from '../../../lib/toolkit/validate.js';
 import { formatMoney, toMinor, fromMinor, CURRENCIES } from '../../../lib/toolkit/money.js';
-import { Select, TextInput, NumberInput, Result, Stat, Notice, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
+import { Select, TextInput, NumberInput, Result, Stat, Notice, SavedLocally, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
+import { restoreExpenseSplit, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const START = {
   currency: 'EUR',
@@ -18,11 +19,13 @@ export default function ExpenseSplitTool() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const saved = loadLocal('expense-split', null);
-    if (saved && Array.isArray(saved.people) && Array.isArray(saved.expenses)) setState(saved);
+    // Restored trips are validated; anything malformed means a fresh start.
+    const saved = restoreExpenseSplit(loadLocal(STORAGE_KEYS.expenseSplit, null));
+    if (saved) setState(saved);
     setLoaded(true);
   }, []);
-  useEffect(() => { if (loaded) saveLocal('expense-split', state); }, [state, loaded]);
+  // The untouched default is never written, so "Start a new trip" leaves nothing stored.
+  useEffect(() => { if (loaded && state !== START) saveLocal(STORAGE_KEYS.expenseSplit, state); }, [state, loaded]);
 
   const { currency, people, expenses } = state;
   const amounts = expenses.map((e) => readNumber(e.amount, { label: 'Amount', min: 0.01, max: 10000000 }));
@@ -111,9 +114,7 @@ export default function ExpenseSplitTool() {
             </div>
           </>
         )}
-        <div className="tk-actions">
-          <button type="button" className="tk-btn tk-btn-ghost" onClick={() => { clearLocal('expense-split'); setState(START); }}>Start a new trip</button>
-        </div>
+        <SavedLocally onClear={() => { clearLocal(STORAGE_KEYS.expenseSplit); setState(START); }} label="Start a new trip" />
       </Result>
     </div>
   );

@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { assess, staysInWindow, LIMIT, MAX_TRIPS } from '../../../lib/toolkit/calc/schengen.js';
 import { formatDate, todayIso } from '../../../lib/toolkit/dates.js';
-import { DateInput, Result, Stat, Notice, useToolAnalytics, loadLocal, saveLocal } from '../ui.jsx';
+import { DateInput, Result, Stat, Notice, SavedLocally, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
+import { restoreSchengen, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const EMPTY = { entry: '', exit: '' };
 
@@ -16,8 +17,9 @@ export default function SchengenTool() {
   // never carries a date that is wrong by the time it is read.
   useEffect(() => {
     setRef(todayIso());
-    const saved = loadLocal('schengen', null);
-    if (saved && Array.isArray(saved.trips) && saved.trips.length) setTrips(saved.trips.slice(0, MAX_TRIPS));
+    // Restored stays are validated; anything malformed means a fresh start.
+    const saved = restoreSchengen(loadLocal(STORAGE_KEYS.schengen, null));
+    if (saved) setTrips(saved);
   }, []);
 
   const filled = trips.filter((t) => t.entry || t.exit);
@@ -26,7 +28,7 @@ export default function SchengenTool() {
 
   useEffect(() => {
     if (result && result.ok && filled.length) {
-      saveLocal('schengen', { trips: filled });
+      saveLocal(STORAGE_KEYS.schengen, { trips: filled });
       complete(JSON.stringify([filled, ref]), { result_state: result.overstays.length ? 'overstay' : 'ok' });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -38,6 +40,7 @@ export default function SchengenTool() {
   };
   const add = () => { touch('add'); setTrips((all) => (all.length >= MAX_TRIPS ? all : [...all, { ...EMPTY }])); };
   const remove = (i) => { touch('remove'); setTrips((all) => (all.length === 1 ? [{ ...EMPTY }] : all.filter((_, k) => k !== i))); };
+  const clearSaved = () => { clearLocal(STORAGE_KEYS.schengen); setTrips([{ ...EMPTY }]); };
   const errorFor = (i, field) => result && !result.ok ? (result.errors.find((e) => e.index === i && e.field === field) || {}).message : undefined;
 
   return (
@@ -55,6 +58,7 @@ export default function SchengenTool() {
           ))}
           <button type="button" className="tk-btn tk-btn-ghost" onClick={add} disabled={trips.length >= MAX_TRIPS}>Add another stay</button>
         </fieldset>
+        <SavedLocally onClear={clearSaved} label="Clear saved stays" />
       </div>
 
       <Result title="Schengen result">

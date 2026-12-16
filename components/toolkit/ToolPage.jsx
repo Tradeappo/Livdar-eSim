@@ -10,25 +10,8 @@ import LivdarLinks from './LivdarLinks.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE, toolPath, getTool, LIVDAR, CATEGORIES, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
-import { breadcrumbSchema, faqSchema, webPageSchema } from '../../lib/seo.js';
-import { SITE_URL } from '../../lib/routes.js';
+import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
 import { formatDate } from '../../lib/toolkit/dates.js';
-
-export function toolSchema(tool) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: tool.name,
-    description: tool.description,
-    url: SITE_URL + toolPath(tool.slug),
-    applicationCategory: tool.category === 'work' ? 'BusinessApplication' : tool.category === 'travel' ? 'TravelApplication' : 'UtilitiesApplication',
-    operatingSystem: 'Any (runs in the browser)',
-    browserRequirements: 'Requires JavaScript',
-    isAccessibleForFree: true,
-    inLanguage: TOOLKIT_LOCALE,
-    publisher: { '@id': `${SITE_URL}/#organization` },
-  };
-}
 
 export default function ToolPage({ slug }) {
   const tool = getTool(slug);
@@ -135,12 +118,7 @@ export default function ToolPage({ slug }) {
         </div>
       </main>
       <Footer locale={TOOLKIT_LOCALE} />
-      <JsonLd data={[
-        toolSchema(tool),
-        webPageSchema({ name: tool.title, description: tool.description, path, locale: TOOLKIT_LOCALE, dateModified: REVIEWED }),
-        breadcrumbSchema(crumbs),
-        faqSchema(tool.faq),
-      ]} />
+      <JsonLd data={toolPageJsonLd(tool, crumbs)} />
     </>
   );
 }

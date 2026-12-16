@@ -4,7 +4,7 @@ import Footer from '../Footer.jsx';
 import JsonLd from '../JsonLd.jsx';
 import LivdarLinks from './LivdarLinks.jsx';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE, TOOLS, CATEGORIES, LIVDAR, toolPath } from '../../lib/toolkit/registry.js';
-import { breadcrumbSchema, collectionPageSchema } from '../../lib/seo.js';
+import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
   title: 'Free Travel, Relocation and Remote Work Tools | LIVDAR',
@@ -44,10 +44,7 @@ export default function ToolkitHub() {
         </div>
       </main>
       <Footer locale={TOOLKIT_LOCALE} />
-      <JsonLd data={[
-        collectionPageSchema({ name: HUB.title, description: HUB.description, path: TOOLKIT_BASE, locale: TOOLKIT_LOCALE, items: TOOLS.map((t) => ({ name: t.name, path: toolPath(t.slug) })) }),
-        breadcrumbSchema(crumbs),
-      ]} />
+      <JsonLd data={hubJsonLd(HUB, crumbs)} />
     </>
   );
 }
