@@ -37,7 +37,25 @@ export const DENYLIST = [
   { name: 'în fața at end of clause (în față)', re: /(?<!\p{L})în fața(?=[,.])/u },
   { name: 'coadă where the definite article is required', re: rx('(?:merită coadă|iar coadă)') },
   { name: 'cartelă where the definite article is required', re: rx('(?:pe cartelă obișnuită|înlocuiește cartelă ta|(?:Aici|unde|bine|decât|oraș,|călătorie:) cartelă locală|Când cartelă thailandeză|^Cartelă locală este)') },
+  // Second pass. Rules marked bodyOnly also match a title, metaDescription or
+  // h1 that is still wrong on purpose: those fields are corrected separately,
+  // with their own SEO drift declaration, so this guard covers the body copy.
+  { name: 'țară where the definite article is required (țara)', re: rx('(?:(?:în|din|pentru) țară (?:în care|aceea|respectivă)|acoperă(?: bine)? țară|cu țară de origine|ai schimbat țară|că țară este)') },
+  { name: 'o săptămâna (indefinite: săptămână)', re: rx('[oO] (?:singură )?săptămâna') },
+  { name: 'sta as third person (stă)', re: rx('(?:sau|nu) sta (?:un|săptămâni|în)') },
+  { name: 'insula after fiecare/o (insulă)', re: rx('(?:[fF]iecare|[oO]) insula'), bodyOnly: true },
+  { name: 'check-în (English loan: check-in)', re: /check-în/u },
+  { name: 'afară as preposition (afara)', re: rx('(?:din|prin) afară (?:UE|zonei|ei)') },
+  { name: 'că where the comparison or purpose ca is meant', re: rx('(?:că să|regulă că în|tehnic că zeci|Și că peste tot)') },
+  { name: 'Balcanii after prin/din (Balcani)', re: rx('(?:(?:prin|din) Balcanii(?! de)|Turcia și Balcanii în)') },
+  { name: 'definite -a after o where the indefinite -ă is required', re: rx('o (?:perioada|cifra|bariera|escapada|broșura|mașina|tableta|caracteristica|politica|persoana)') },
+  { name: 'definite -a where the indefinite -ă is required', re: rx('(?:la limita(?=\\.)|pe tableta|cea mai (?:importanța|mare suprafața)|mai puțină concurența|are legătura cu|de legătura|zi întreaga|scurtă durata|nu o scuza|altă socoteala|factura surpriza|fiecare seara|obișnuite de vara|pași de casa|pe autostrada|wifi la vila|Variabila,|(?:informația|una) (?:critica|tehnica)|în zona, |pentru statistica și)'), bodyOnly: true },
+  { name: 'indefinite -ă where the definite -a is required', re: rx('(?:de piață pe care|s-a produs problemă|se termină vacanță|Greșeală pe care)') },
+  { name: 'infinitive written as third person, or the reverse', re: rx('(?:a mută|a descarcă|putem identifică|Da-i un|care înșira|să între|ar reaparea|a trai)') },
+  { name: 'missing diacritics', re: rx('(?:afisa|improvizeaza|ambitios|teapa|sosea|Timisoara|Bucuresti|Pasul asta)'), bodyOnly: true },
 ];
+
+const HEAD_FIELD = /\.(?:title|metaDescription|h1)$/;
 
 function strings(value, path, out) {
   if (typeof value === 'string') out.push({ path, text: value });
@@ -52,7 +70,8 @@ export function violations(modules) {
   const found = [];
   for (const [name, mod] of Object.entries(modules)) {
     for (const { path, text } of strings(mod, name, [])) {
-      for (const { name: rule, re } of DENYLIST) {
+      for (const { name: rule, re, bodyOnly } of DENYLIST) {
+        if (bodyOnly && HEAD_FIELD.test(path)) continue;
         const m = text.match(re);
         if (m) found.push(`${path}: ${rule}: "${m[0]}"`);
       }
@@ -84,6 +103,35 @@ test('denylist catches each wrong form and leaves the corrected forms alone', ()
     'coadă la taxi în fața, nu',
     'iar coadă este',
     'rămâne pe cartelă obișnuită',
+    'internet în țară în care mergi',
+    'Trei rețele acoperă țară:',
+    'pentru țară aceea',
+    'ai schimbat țară.',
+    'pleci o săptămâna într-un hotel',
+    'O singură săptămâna poate',
+    'merge des sau sta săptămâni',
+    'nu sta în calea numărului',
+    'Fiecare insula înseamnă',
+    'de pe o insula pe alta',
+    'check-în la hotel',
+    'partea din afară UE',
+    'prin afară ei.',
+    'revine de unul nou, că să știm',
+    'o regulă că în Uniune',
+    'Și că peste tot:',
+    'o rută prin Balcanii,',
+    'Turcia și Balcanii în aceeași vacanță',
+    'pe o perioada lungă',
+    'o tableta doar cu wifi',
+    'cea mai importanța informație',
+    'nu este de obicei la limita.',
+    'se termină vacanță,',
+    's-a produs problemă.',
+    'și a mută consumul',
+    'nu te putem identifică',
+    'Da-i un nume',
+    'să între în funcțiune',
+    'merge pe sosea',
   ];
   for (const s of wrong) {
     assert.ok(DENYLIST.some(({ re }) => re.test(s)), `not caught: ${s}`);
@@ -110,6 +158,40 @@ test('denylist catches each wrong form and leaves the corrected forms alone', ()
     'fără coadă',
     'rămâne pe cartela obișnuită',
     'ia cartelă locală',
+    'internet în țara în care mergi',
+    'să ieși din țară.',
+    'Albania este țară candidată',
+    'paginile de țară respective',
+    'Depinde de țară și de rețea.',
+    'o schimbare de țară',
+    'O țară, două săptămâni',
+    'pleci o săptămână într-un hotel',
+    'Doar dacă săptămâna aceea trece granițe.',
+    'poți sta liniștit',
+    'pe toată insula',
+    'cumperi pentru insula aceea',
+    'check-in la hotel',
+    'Restul continentului este afară,',
+    'Dacă o singură țară este în afară, cumperi',
+    'în afara UE',
+    'ca să știm',
+    'Am aflat că în Uniune nu plătești.',
+    'arată ca o cutie',
+    'o rută prin Balcani,',
+    'Balcanii sunt exemplul cel mai clar',
+    'pachete pentru Balcanii de Vest',
+    'pe o perioadă lungă',
+    'perioada de garanție',
+    'cea mai importantă informație',
+    'la limită.',
+    'limita de utilizare',
+    'unde se termină vacanța,',
+    's-a produs problema.',
+    'și a muta consumul',
+    'Dă-i un nume',
+    'să intre în funcțiune',
+    'între țări',
+    'pe șosea',
   ];
   for (const s of right) {
     assert.ok(!DENYLIST.some(({ re }) => re.test(s)), `false positive: ${s}`);

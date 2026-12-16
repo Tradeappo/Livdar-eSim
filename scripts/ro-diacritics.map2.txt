@@ -10,7 +10,7 @@ indeplinirea:îndeplinirea indeplinite:îndeplinite inexistenta:inexistentă
 informatie:informație informatii:informații informatiile:informațiile
 inlocuieste:înlocuiește inmatriculare:înmatriculare
 Inregistrarea:Înregistrarea inregistrarile:înregistrările
-Inseamna:Înseamnă insemna:însemna insira:înșira insisti:insiști
+Inseamna:Înseamnă insemna:însemna insisti:insiști
 instalarea:instalarea instalata:instalată intamplatoare:întâmplătoare
 Intarzierile:Întârzierile intentionat:intenționat intoarcere:întoarcere
 intrare:intrare intrarea:intrarea intrebam:întrebăm intrebe:întrebe
@@ -36,7 +36,7 @@ tranzactia:tranzacția
 aceiasi:aceiași Aceleasi:Aceleași aceleiasi:aceleiași aceluiasi:aceluiași
 Asa:Așa astea:astea aterizeaza:aterizează gaseste:găsește gasim:găsim
 gandeste:gândește gandesti:gândești gandi:gândi gandit:gândit
-Greseala:Greșeală gresit:greșit ghiseul:ghișeul Ghiseul:Ghișeul
+gresit:greșit ghiseul:ghișeul Ghiseul:Ghișeul
 iesit:ieșit insusi:însuși linistite:liniștite misca:mișcă
 ocolesti:ocolești opresti:oprești porneasca:pornească pornesc:pornesc
 porneste:pornește pornestre:pornește porni:porni pornind:pornind
@@ -50,13 +50,13 @@ Accepta:Acceptă acceptarea:acceptarea afectat:afectat afectata:afectată
 afectezi:afectezi aferente:aferente banca:banca benzile:benzile
 comerciala:comercială competente:competente competitiva:competitivă
 consecinta:consecință constant:constant constrangere:constrângere
-consimtit:consimțit detinem:deținem importanta:importanța
+consimtit:consimțit detinem:deținem
 impotriva:împotriva impreuna:împreună incarcata:încărcată
 partajat:partajat permanenta:permanentă prelucrarea:prelucrarea
 Pretul:Prețul pretului:prețului preturi:prețuri retentie:retenție
-siguranta:siguranță suprafata:suprafața tarifarea:tarifarea
+siguranta:siguranță tarifarea:tarifarea
 tarifat:tarifat tarife:tarife taxata:taxată taxe:taxe taxeaza:taxează
-taxeze:taxeze Tara:Țara terte:terțe valabilitate:valabilitate
+taxeze:taxeze terte:terțe valabilitate:valabilitate
 
 # ---- a becoming a-breve, feminine and verb forms ----
 absente:absente acele:acele Acesta:Acesta Aceste:Aceste acestea:acestea
@@ -87,7 +87,7 @@ barca:barcă bataie:bătaie baterie:baterie bazinul:bazinul
 Belgradul:Belgradul benzinaria:benzinăria bilet:bilet bilete:bilete
 biletul:biletul blocare:blocare blochezi:blochezi bord:bord
 bordul:bordul braziliana:braziliană Brexitul:Brexitul
-britanic:britanic britanice:britanice brosura:broșura bucla:bucla
+britanic:britanic britanice:britanice bucla:bucla
 buget:buget Butonul:Butonul cade:cade cafea:cafea cafenele:cafenele
 Cairo:Cairo calatoresc:călătoresc calatori:călători
 Calatoriile:Călătoriile calatorii:călătorii calatorite:călătorite
@@ -113,7 +113,7 @@ comparabil:comparabil comparate:comparate Compatibilitate:Compatibilitate
 competente:competente completam:completăm complete:complete
 Complicatia:Complicația comportament:comportament
 Compromisul:Compromisul comunica:comunică concentrata:concentrată
-concret:concret concreta:concretă concurenta:concurența
+concret:concret concreta:concretă
 conectarea:conectarea configurat:configurat confirmarea:confirmarea
 conform:conform Conform:Conform consecinta:consecință
 consideri:consideri constant:constant construi:construi
@@ -138,7 +138,7 @@ descoperit:descoperit descris:descris descurca:descurcă
 destinatari:destinatari destinatia:destinația destinatiei:destinației
 Destinatii:Destinații destinatiile:destinațiile destul:destul
 destule:destule dezactivat:dezactivat dezamagi:dezamăgi
-dezamagit:dezamăgit dezvoltate:dezvoltate Diferenta:Diferența
+dezamagit:dezamăgit dezvoltate:dezvoltate
 diferita:diferită diferiti:diferiți digital:digital digitali:digitali
 dinspre:dinspre direct:direct discutabil:discutabil discutia:discuția
 discutie:discuție disponibilitate:disponibilitate dispozitiv:dispozitiv
@@ -318,7 +318,7 @@ ziua:ziua Zona:Zona Zonele:Zonele
 # Deliberately absent: asia, america, australia and any other word that also
 # appears as a region or destination identifier. See the IDENTIFIER_LIKE guard
 # in fix-romanian-diacritics.mjs for why that matters.
-acasa:acasă intre:între scurta:scurtă preplatita:preplătită preplatite:preplătite
+acasa:acasă scurta:scurtă preplatita:preplătită preplatite:preplătite
 poti:poți Si:Și aceeasi:aceeași aceleasi:aceleași acelasi:același altii:alții
 niciodata:niciodată aplicatie:aplicație aplicatii:aplicații aplicatiile:aplicațiile
 Dupa:După mica:mică situatia:situația situatii:situații setarile:setările
