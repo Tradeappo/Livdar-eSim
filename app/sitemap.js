@@ -17,7 +17,7 @@ import {
   compatibilityAlternates,
   legalAlternates,
 } from '../lib/seo.js';
-import { lastModifiedFor, lastModifiedForRoute } from '../lib/content-freshness.js';
+import { lastModifiedFor, lastModifiedForRoute, lastModifiedForPage } from '../lib/content-freshness.js';
 import { loadDataset as loadAtlas } from '../lib/atlas/data.js';
 import { atlasSitemapIds, atlasSitemapEntries } from '../lib/atlas/sitemap.js';
 import { atlasAlternates } from '../lib/atlas/serve.js';
@@ -75,8 +75,13 @@ function destinationEntries(locale) {
   );
 }
 
+// Region pages carry a per-locale page date where their visible text or tiles
+// changed after the family date (PAGE_LAST_MODIFIED in lib/content-freshness.js).
 function regionEntries(locale) {
-  return publishedRegionIds(locale).map((id) => entry(routes.region(locale, id), regionAlternates(id), 0.6, 'monthly', 'regions'));
+  return publishedRegionIds(locale).map((id) => ({
+    ...entry(routes.region(locale, id), regionAlternates(id), 0.6, 'monthly', 'regions'),
+    lastModified: lastModifiedForPage('regions', locale, id),
+  }));
 }
 
 function guideEntries(locale) {
