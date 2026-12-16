@@ -107,6 +107,13 @@ test('only retired eSIM destination heads differ from the recorded baseline, and
   }
   const expectedPaths = pages().map((p) => p.path).sort();
   assert.deepEqual(Object.keys(after.pages).sort(), Object.keys(before.pages).sort(), 'URL set changed');
+  // The Romanian head orthography fixes have their own declaration; those pages may
+  // differ only in the declared head fields and are left out of the check below.
+  const ortho = ALLOWED_DRIFT.find((d) => d.paths.includes('/ro/regiuni/balkans/'));
+  assert.ok(ortho, 'no ALLOWED_DRIFT entry for the Romanian head orthography fixes');
+  const orthoChanged = changed.filter((c) => ortho.paths.includes(c.split(' ')[0]));
+  orthoChanged.forEach((c) => assert.match(c, / (title|titleLength|description|descriptionLength|h1)$/, 'unexpected change: ' + c));
+  changed.splice(0, changed.length, ...changed.filter((c) => !ortho.paths.includes(c.split(' ')[0])));
   const changedPaths = [...new Set(changed.map((c) => c.split(' ')[0]))].sort();
   assert.deepEqual(changedPaths, expectedPaths, 'changed pages are not exactly the retired destination pages');
   changed.forEach((c) => assert.match(c, /^\/(en|de|ro)\/esim\/[^/]+\/ (title|titleLength|description|descriptionLength)$/, 'unexpected change: ' + c));
