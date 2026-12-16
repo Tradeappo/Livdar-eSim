@@ -20,6 +20,24 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
+    fields: ['title', 'description'],
+    paths: [
+      '/en/esim/turkey/', '/en/esim/japan/', '/en/esim/united-states/', '/en/esim/united-arab-emirates/',
+      '/en/esim/thailand/', '/en/esim/united-kingdom/', '/en/esim/switzerland/', '/en/esim/bali/',
+      '/en/esim/morocco/', '/en/esim/egypt/', '/en/esim/albania/', '/en/esim/canada/', '/en/esim/vietnam/',
+      '/en/esim/mexico/', '/en/esim/india/', '/en/esim/indonesia/', '/en/esim/spain/', '/en/esim/greece/',
+      '/en/esim/italy/', '/de/esim/tuerkei/', '/de/esim/japan/', '/de/esim/usa/',
+      '/de/esim/vereinigte-arabische-emirate/', '/de/esim/thailand/', '/de/esim/grossbritannien/',
+      '/de/esim/schweiz/', '/de/esim/bali/', '/de/esim/marokko/', '/de/esim/aegypten/', '/de/esim/albanien/',
+      '/de/esim/kanada/', '/de/esim/vietnam/', '/de/esim/mexiko/', '/de/esim/indien/', '/de/esim/indonesien/',
+      '/ro/esim/turcia/', '/ro/esim/grecia/', '/ro/esim/emiratele-arabe-unite/', '/ro/esim/marea-britanie/',
+      '/ro/esim/statele-unite/', '/ro/esim/egipt/', '/ro/esim/thailanda/', '/ro/esim/bali/',
+      '/ro/esim/maroc/', '/ro/esim/albania/',
+    ],
+    reason:
+      'The eSIM offer is retired (#123 and #124 removed plan slots and the availability button), but the 45 destination titles and descriptions still sold the product ("fast data, no paperwork", "A travel eSIM is the one that skips the paperwork"). Each page now has its own factual title and description, marked as a retired reference in the page language ("Japan: mobile data without a local line (retired eSIM)", "Türkei: Roaming-Kosten und IMEI-Regel (eSIM-Archiv)", "Turcia: roaming, regula IMEI și acoperire (arhivă eSIM)"), summarising topics the page body already covers (registration rules, roaming, coverage, networks from the fact bar) and ending "Nothing is sold here." / "Hier wird nichts verkauft." / "Aici nu se vinde nimic." No prices, volumes, new carriers or coverage claims. OpenGraph and Twitter title/description, the Article JSON-LD description and the eSIM hub directory cards derive from these fields and follow. URL, canonical, robots, hreflang, H1, body, sitemap membership and lastmod are unchanged.',
+  },
+  {
     fields: ['title', 'description', 'h1'],
     paths: ['/es/salarios/italia/'],
     reason:
