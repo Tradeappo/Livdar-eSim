@@ -143,7 +143,7 @@ test('eSIM hub renders no sample plan grid, price/size/duration chips, sort, pri
     }
     assert.ok(!/<(div|button|a)[^>]*id="(grid|viewAllBottom|viewAll)"[^>]*>[^<]+</.test(section[1]), l + ' hub husk has content');
     // Destination search and browse stay.
-    for (const keep of ['id="searchInput"', 'id="searchBtn"', 'id="destGrid"', 'data-cat="europe"', 'id="empty"']) {
+    for (const keep of ['id="searchInput"', 'id="searchBtn"', 'id="destGrid"', 'id="empty"']) {
       assert.ok(html.includes(keep), l + ' hub lost ' + keep);
     }
   }
@@ -176,4 +176,19 @@ test('the hub directory filter only shows or hides the server links (never chang
   const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
   const fn = runtime.match(/function v41HubFilter\(q\)\{[\s\S]*?\}\nfunction render\(\)/)[0];
   assert.ok(!/\.href\s*=|innerHTML|setAttribute\(['"]href|\.remove\(\)/.test(fn), 'hub filter mutates directory links');
+});
+
+test('eSIM hub renders no category chip row (its chips would have nothing to filter); home keeps all 9 chips', () => {
+  for (const l of LOCALES) {
+    const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    assert.ok(!/id="cats"|class="category-shell"|<button[^>]*class="cat[ "]|id="filterFab"/.test(html), l + ' hub still renders the #cats chip row');
+    const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    const chips = [...home.matchAll(/<button class="cat[^"]*" data-cat="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(chips, ['all', 'under10', '10gb', '30days', 'unlimited', '5g', 'europe', 'asia', 'americas'], l + ' home chips changed');
+    assert.ok(home.includes('id="filterFab"'), l + ' home lost the filter button');
+  }
+  // Runtime code that reaches the removed row only does so through null-safe lookups.
+  const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+  assert.ok(!/getElementById\(['"]cats['"]\)\./.test(runtime));
+  assert.ok(!/getElementById\(['"]filterFab['"]\)\.(?!\?)/.test(runtime.replace(/getElementById\(['"]filterFab['"]\)\?\./g, '')), 'unguarded #filterFab access');
 });
