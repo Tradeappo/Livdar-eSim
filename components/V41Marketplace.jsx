@@ -1,6 +1,6 @@
 import Script from 'next/script';
 import { routes } from '../lib/routes.js';
-import { V41_FOOTER, V41_MARKETPLACE_MARKUP, V41_VERSION, addV41FooterToolkitLink, enhanceV41Markup } from '../lib/v41-source.js';
+import { V41_FOOTER, V41_MARKETPLACE_MARKUP, V41_VERSION, addV41FooterToolkitLink, applyRetiredHubCopy, enhanceV41Markup } from '../lib/v41-source.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
 
 // Exact pinned file and its SRI hash. The hash was computed from dist/jsQR.js in the
@@ -37,14 +37,18 @@ function localize(markup, locale) {
     .replace('<a data-i18n="cookies" href="#">', `<a data-i18n="cookies" href="${routes.cookies(locale)}">`);
 }
 
-export default function V41Marketplace({ locale, h1, children }) {
+// `hub` is the eSIM hub (/{locale}/esim/): the same marketplace without its
+// plan-shopping wording (lib/v41-source.js applyRetiredHubCopy). The home page
+// renders without it and is unchanged.
+export default function V41Marketplace({ locale, h1, hub = false, children }) {
+  const marketplace = localize(V41_MARKETPLACE_MARKUP, locale);
   return (
     <>
       <link rel="stylesheet" href={`/v41.css?v=${V41_VERSION}`} />
       <link rel="preload" as="image" href={V41_PRIMARY_IMAGE} fetchPriority="high" />
       <main id="main">
         <h1 className="sr-only">{h1}</h1>
-        <div className="v41-marketplace" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: localize(V41_MARKETPLACE_MARKUP, locale) }} />
+        <div className="v41-marketplace" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: hub ? applyRetiredHubCopy(marketplace, locale) : marketplace }} />
         {children}
       </main>
       {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: addV41FooterToolkitLink(localize(V41_FOOTER, locale), locale) }} /> : null}
