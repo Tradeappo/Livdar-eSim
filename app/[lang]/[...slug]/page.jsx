@@ -332,11 +332,12 @@ async function renderDestination(locale, node) {
               <Section key={key} data={c.sections[key]} />
             ))}
 
-            <h2>{t.viewPlans}</h2>
+            {/* Only a heading over real plans; the retired state sells none. */}
+            {plans.length ? <h2>{t.viewPlans}</h2> : null}
             <ViewDestination locale={locale} destination={dest.id} region={dest.region} />
             <PlanShop
               plans={plans}
-              strings={t}
+              strings={plans.length ? t : { notConnectedTitle: t.notConnectedTitle, notConnectedBody: t.notConnectedBody }}
               locale={locale}
               destination={dest.id}
               region={dest.region}

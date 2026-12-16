@@ -71,7 +71,7 @@ test('eSIM hub plan and checkout strings make no purchase or launch claim', () =
     const s = shopStrings(l);
     assert.ok(!CHECKOUT[l].test(t.continueToCheckout), l + ' continueToCheckout: ' + t.continueToCheckout);
     assert.equal(s.continueToCheckout, t.continueToCheckout);
-    for (const key of ['notifyMe', 'notConnectedBody', 'checkoutUnavailableTitle', 'checkoutUnavailableBody', 'planSlotAria', 'planSlotNote', 'valueNotSet']) {
+    for (const key of ['notifyMe', 'notConnectedBody', 'checkoutUnavailableTitle', 'checkoutUnavailableBody', 'valueNotSet']) {
       assert.ok(!LAUNCH[l].test(t[key]), l + ' ' + key + ' implies a coming sale: ' + t[key]);
     }
     assert.ok(!LAUNCH[l].test(t.shop.demoNoticeBody), l + ' demo notice implies a coming sale: ' + t.shop.demoNoticeBody);

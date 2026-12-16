@@ -8,8 +8,8 @@ import { pushEvent, EVENTS, baseParams } from '../lib/analytics.js';
 // This component is built against the provider contract rather than against a
 // catalogue, which is what lets it be a real shop before there is anything to
 // sell. When a provider returns plans it renders them. When none is connected
-// it renders the same structure with every value marked as not yet set, and it
-// keeps the entire purchase path walkable so we can measure how far people go.
+// (the eSIM product is retired) it renders only the notice that no plans are
+// sold: no plan slots and no select button, so nothing implies a purchase.
 //
 // The rule it obeys, and the reason it is written this way: it never invents a
 // price, a data amount, a validity, an operator or a coverage claim. A shop
@@ -152,44 +152,15 @@ export default function PlanShop({
     );
   }
 
-  // The unavailable state. Same shape, no invented values, full path still
-  // walkable so the intent is measurable.
+  // The unavailable state. The eSIM product is retired and no plans are sold, so
+  // nothing here may look like a plan to choose: no plan slots, no empty fields
+  // and no select button. Only the plain notice that the offer is retired.
   return (
     <div data-stage="unavailable">
       <div className="plan-state">
         <h3>{strings.notConnectedTitle}</h3>
         <p>{strings.notConnectedBody}</p>
       </div>
-      <div className="grid grid-3" style={{ marginTop: 16 }}>
-        {[1, 2, 3].map((slot) => (
-          <div className="tile plan-card" key={slot} onMouseEnter={() => onView(null)}>
-            <h3>{strings.planSlotTitle}</h3>
-            <div className="plan-skeleton" aria-label={strings.planSlotAria}>
-              {PLAN_FIELDS.map((field) => (
-                <div className="plan-skeleton-row" key={field}>
-                  <span>{strings.planFields[field]}</span>
-                  <span>{strings.valueNotSet}</span>
-                </div>
-              ))}
-              <div className="plan-skeleton-row">
-                <span>{strings.planFields.price}</span>
-                <span>{strings.valueNotSet}</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="btn btn-primary btn-block"
-              style={{ marginTop: 12 }}
-              onClick={() => onSelect(null)}
-            >
-              {strings.selectPlan}
-            </button>
-          </div>
-        ))}
-      </div>
-      <p className="footer-note" style={{ marginTop: 12 }}>
-        {strings.planSlotNote}
-      </p>
     </div>
   );
 }
