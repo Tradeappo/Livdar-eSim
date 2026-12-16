@@ -106,13 +106,44 @@ test('Expense split: malformed, oversized, NaN or out-of-range state falls back 
 });
 
 test('Checklist ticks: booleans by item restored; anything else falls back', () => {
-  assert.deepEqual(restoreTicks({ Passport: true, Charger: false }), { Passport: true });
+  assert.deepEqual({ ...restoreTicks({ Passport: true, Charger: false }) }, { Passport: true });
   for (const b of [null, 'x', [], [true], { a: 'yes' }, { a: 1 }, { ['x'.repeat(301)]: true }]) assert.equal(restoreTicks(b), null, JSON.stringify(b)?.slice(0, 60));
   const many = Object.fromEntries(Array.from({ length: TICKS_MAX + 1 }, (_, i) => ['i' + i, true]));
   assert.equal(restoreTicks(many), null);
   const proto = restoreTicks(JSON.parse('{"__proto__": true, "ok": true}'));
   assert.deepEqual(Object.keys(proto), ['ok']);
-  assert.equal(Object.getPrototypeOf(proto), Object.prototype);
+  assert.equal(Object.getPrototypeOf(proto), null);
+});
+
+test('restoreTicks drops Object.prototype member names and never exposes inherited members', () => {
+  const r = restoreTicks(JSON.parse('{"toString": true, "constructor": true, "hasOwnProperty": true, "valueOf": true, "__proto__": true, "Passport": true}'));
+  assert.deepEqual(Object.keys(r), ['Passport']);
+  assert.equal(Object.getPrototypeOf(r), null);
+  // A lookup for any name that is not a saved tick is undefined, including prototype names.
+  for (const k of ['toString', 'constructor', 'hasOwnProperty', 'valueOf', '__proto__']) assert.equal(r[k], undefined, k);
+  assert.equal(r.Passport, true);
+  // Malformed input still falls back (null), so the tool starts from its defaults.
+  assert.equal(restoreTicks(JSON.parse('{"toString": "yes"}')), null);
+  assert.equal(restoreTicks(Object.create(null)), null);
+});
+
+test('the packing and moving checklists clear ticks by removing their key, not by writing {}', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL('../components/toolkit/' + f, import.meta.url), 'utf8');
+  for (const [f, key] of [['tools/PackingTool.jsx', 'packingTicks'], ['tools/MovingChecklistTool.jsx', 'movingTicks']]) {
+    const src = read(f);
+    assert.match(src, /<SavedLocally onClear=\{clearSaved\} label="Clear ticks" \/>/, f);
+    assert.match(src, new RegExp(`clearSaved = \\(\\) => \\{ clearLocal\\(STORAGE_KEYS\\.${key}\\); setTicked\\(\\{\\}\\); \\}`), f);
+    assert.doesNotMatch(src, /saveLocal\([^)]*,\s*\{\}\)/, f);
+  }
+  // Behaviour: clearing removes the stored key entirely.
+  const s = fakeStorage({ [STORAGE_PREFIX + STORAGE_KEYS.packingTicks]: '{"Passport":true}', [STORAGE_PREFIX + STORAGE_KEYS.movingTicks]: '{"Book movers":true}' });
+  withWindow(s, () => {
+    clearLocal(STORAGE_KEYS.packingTicks);
+    clearLocal(STORAGE_KEYS.movingTicks);
+  });
+  assert.equal(s.data.has(STORAGE_PREFIX + STORAGE_KEYS.packingTicks), false);
+  assert.equal(s.data.has(STORAGE_PREFIX + STORAGE_KEYS.movingTicks), false);
 });
 
 test('load, save and clear use the livdar-tools prefix; clear removes only that key', () => {

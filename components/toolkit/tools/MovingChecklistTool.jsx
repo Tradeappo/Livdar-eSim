@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { movingChecklist } from '../../../lib/toolkit/calc/moving-checklist.js';
 import { formatDate, todayIso, addDays, isIsoDate } from '../../../lib/toolkit/dates.js';
-import { DateInput, Segmented, Check, Result, Stat, Notice, useToolAnalytics, loadLocal, saveLocal } from '../ui.jsx';
+import { DateInput, Segmented, Check, Result, Stat, Notice, SavedLocally, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
 import { restoreTicks, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const LABEL = { overdue: 'Overdue', today: 'Today', upcoming: 'Upcoming', 'done-window': 'Past' };
@@ -30,6 +30,7 @@ export default function MovingChecklistTool() {
 
   const set = (k) => (v) => { touch(k); setOpts((o) => ({ ...o, [k]: v })); };
   const tick = (key) => { touch('tick'); setTicked((t) => { const n = { ...t, [key]: !t[key] }; saveLocal(STORAGE_KEYS.movingTicks, n); return n; }); };
+  const clearSaved = () => { clearLocal(STORAGE_KEYS.movingTicks); setTicked({}); };
   const phases = result && result.ok ? [...new Set(result.tasks.map((t) => t.phase))] : [];
   const done = result && result.ok ? result.tasks.filter((t) => ticked[t.text]).length : 0;
 
@@ -70,6 +71,7 @@ export default function MovingChecklistTool() {
               </fieldset>
             ))}
             <div className="tk-actions"><button type="button" className="tk-btn tk-btn-ghost" onClick={() => window.print()}>Print the checklist</button></div>
+            <SavedLocally onClear={clearSaved} label="Clear ticks" />
           </>
         )}
       </Result>
