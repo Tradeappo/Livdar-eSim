@@ -30,6 +30,19 @@ test('destination page renders the "View plans" heading only when plans exist', 
   assert.ok(!/<PlanShop[^>]*strings=\{t\}/.test(src), 'PlanShop still receives the full ui strings');
 });
 
+test('destination page renders the check_availability CTA only when plans exist', () => {
+  const src = read('app/[lang]/[...slug]/page.jsx');
+  // The Cta has no href there: it was a no-op primary button implying a purchase.
+  const ctas = src.split('event="check_availability"').length - 1;
+  assert.equal(ctas, 1, 'expected exactly one check_availability CTA in the destination template');
+  const block = src.slice(src.indexOf('<p>{t.notConnectedTitle}</p>'), src.indexOf('event="check_availability"'));
+  assert.ok(block.length > 0, 'retired notice no longer precedes the availability CTA');
+  assert.match(block, /\{plans\.length \? \(\s*<Cta\s+label=\{t\.checkAvailability\}\s*$/, 'check_availability CTA is not gated on plans.length');
+  assert.ok(!/<Cta[^>]*label=\{t\.checkAvailability\}[^>]*href=/.test(src), 'availability CTA unexpectedly gained an href');
+  // The notice itself stays on the retired page.
+  assert.equal(src.split('<p>{t.notConnectedTitle}</p>').length - 1, 1, 'retired notice lost from the inline CTA block');
+});
+
 test('PlanShop unavailable branch has no plan slots and no select button (source)', () => {
   const src = read('components/PlanShop.jsx');
   const branch = src.slice(src.lastIndexOf('data-stage="unavailable"'));
