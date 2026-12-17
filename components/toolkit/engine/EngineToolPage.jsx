@@ -23,7 +23,8 @@ import { exampleResults } from '../../../lib/tools-engine/examples.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
 import { autonym } from '../../../lib/tools-engine/i18n/locales.js';
 import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
-import { breadcrumbSchema, webPageSchema } from '../../../lib/seo.js';
+import { breadcrumbSchema, webPageSchema, faqSchema } from '../../../lib/seo.js';
+import { faqFor } from '../../../lib/tools-engine/faq.js';
 import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
@@ -59,7 +60,7 @@ const EN = {
   allTools: 'All tools', tools: 'Tools', previewHold: 'Preview: awaiting approval. Not indexed and not listed.', previewBlocked: 'Preview: blocked, not for publication. Not indexed and not listed.',
   continueIn: 'Continue in LIVDAR', shortAnswer: 'The short answer', examples: 'Worked examples', input: 'Input', result: 'Result', howItWorks: 'How it works',
   limits: 'Limits and assumptions', sources: 'Sources and review', noSources: 'This tool uses no outside data: it is arithmetic on the values you enter, done as described under How it works.',
-  reviewed: 'Method checked on', related: 'Related tools',
+  reviewed: 'Method checked on', related: 'Related tools', faq: 'Questions',
 };
 
 // Other tools in the same language: the localized versions of the related
@@ -76,6 +77,7 @@ export default function EngineToolPage({ slug, lang }) {
   const local = Boolean(lang && lang !== 'en');
   const tool = local ? localizeTool(base, lang) : base;
   const L = local ? { ...EN, ...UI[lang] } : EN;
+  const faq = faqFor(slug, local ? lang : 'en');
   const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
   const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
@@ -149,6 +151,18 @@ export default function EngineToolPage({ slug, lang }) {
               <ul className="tk-prose-list">{tool.limits.map((m, i) => <li key={i}>{m}</li>)}</ul>
               {tool.blocked && !local ? <p><strong>Why this is not published.</strong> {tool.blocked}</p> : null}
             </Fold>
+            {faq.length ? (
+              <Fold id="tk-faq" title={L.faq}>
+                <div className="tk-faq">
+                  {faq.map((f, i) => (
+                    <details key={i}>
+                      <summary>{f.q}</summary>
+                      <p>{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </Fold>
+            ) : null}
             <Fold id="tk-sources" title={L.sources}>
               {tool.sources.length ? (
                 <ul className="tk-sources">
@@ -191,7 +205,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: ENGINE_TOOLKIT_REVIEWED }), breadcrumbSchema(crumbs), ...siteNodes()]} />
+      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: ENGINE_TOOLKIT_REVIEWED }), breadcrumbSchema(crumbs), ...(faq.length ? [faqSchema(faq)] : []), ...siteNodes()]} />
     </>
   );
 }

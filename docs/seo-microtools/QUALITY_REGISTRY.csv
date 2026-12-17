@@ -1,110 +1,110 @@
-id,slug,status,risk,gate,edges,messages,duplicates,depth,links,cta,languages,domain_review,visual_review,automated
-T0017,flight-distance-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0002,nearest-airport-finder,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de es id ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0075,walking-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0300,time-zone-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en ja ko,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0019,flight-arrival-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0301,days-between-dates-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en es,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0178,business-days-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0177,work-hours-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0166,salary-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0170,pay-raise-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0169,overtime-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0154,rent-increase-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0128,move-in-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0060,ev-vs-petrol-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0038,fuel-range-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0045,carpool-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0062,mileage-reimbursement-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0143,electricity-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0121,tip-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0182,per-diem-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0264,study-abroad-budget-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0022,points-value-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0337,cruise-drink-package-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0270,gpa-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0297,sunrise-sunset-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0315,hiking-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0077,cycling-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0043,driving-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0040,car-cost-per-km-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0046,car-rental-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0052,parking-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0057,ev-charging-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0058,ev-range-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0080,taxi-fare-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0095,hotel-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0066,pass-break-even-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0119,currency-exchange-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0186,money-transfer-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0141,mortgage-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0139,rental-yield-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0168,freelance-rate-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0173,equity-vesting-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0174,bonus-proration-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0180,leave-accrual-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0196,retirement-runway-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0199,fire-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0302,date-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0031,power-bank-wh-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0028,baggage-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0041,road-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0335,cruise-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0114,destination-wedding-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0126,relocation-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0261,international-school-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0279,pet-travel-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0318,camping-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0319,ski-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0321,theme-park-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0354,conference-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0357,team-retreat-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0021,flight-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0013,when-to-leave-for-the-airport-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0014,layover-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0325,sightseeing-day-planner,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0216,days-abroad-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0262,payment-plan-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0088,travel-mode-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0146,rent-vs-commute-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0097,accommodation-cost-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0104,refundable-vs-non-refundable-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0093,savings-goal-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0124,travel-budget-pace-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0133,quote-comparison-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0147,city-comparison-scorecard,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0129,moving-volume-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0138,rent-vs-buy-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0144,heating-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0153,inflation-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0171,job-offer-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0185,contractor-vs-employee-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0024,flight-emissions-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0280,pet-crate-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0317,pack-weight-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0329,travel-data-usage-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0005,airport-information-lookup,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0020,total-travel-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0065,road-trip-planner,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0078,bike-commute-savings-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0122,vat-refund-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0183,travel-expense-report-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0136,bill-split-by-income-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0333,itinerary-overlap-checker,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0227,emergency-contact-card-generator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0289,accessible-travel-checklist,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0276,baby-travel-checklist,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0025,flight-delay-compensation-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0203,passport-validity-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0223,eu-duty-free-allowance-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0224,cash-declaration-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0332,baggage-claim-deadline-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0064,driving-side-by-country,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0328,travel-adapter-checker,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0001,celsius-to-fahrenheit,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0002,km-to-miles,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0003,cm-to-inches,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0004,kg-to-lbs,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0005,liters-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0006,kph-to-mph,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0007,psi-to-bar,HOLD,low,pass,pass,pass,pass,pass,pass,pass,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+id,slug,status,risk,gate,edges,messages,duplicates,depth,links,cta,faq,languages,domain_review,visual_review,automated
+T0017,flight-distance-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0002,nearest-airport-finder,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en de es id ja pl pt),en de es id ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0075,walking-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0300,time-zone-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en ja ko,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0019,flight-arrival-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0301,days-between-dates-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0178,business-days-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0177,work-hours-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0166,salary-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0170,pay-raise-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0169,overtime-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0154,rent-increase-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0128,move-in-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0060,ev-vs-petrol-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0038,fuel-range-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0045,carpool-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0062,mileage-reimbursement-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0143,electricity-cost-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0121,tip-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0182,per-diem-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0264,study-abroad-budget-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0022,points-value-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0337,cruise-drink-package-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0270,gpa-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0297,sunrise-sunset-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0315,hiking-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0077,cycling-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0043,driving-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0040,car-cost-per-km-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0046,car-rental-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0052,parking-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0057,ev-charging-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0058,ev-range-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0080,taxi-fare-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0095,hotel-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0066,pass-break-even-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0119,currency-exchange-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0186,money-transfer-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0141,mortgage-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0139,rental-yield-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0168,freelance-rate-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0173,equity-vesting-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0174,bonus-proration-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0180,leave-accrual-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0196,retirement-runway-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0199,fire-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0302,date-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0031,power-bank-wh-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0028,baggage-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en de es pl pt),en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0041,road-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0335,cruise-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0114,destination-wedding-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0126,relocation-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0261,international-school-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0279,pet-travel-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0318,camping-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0319,ski-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0321,theme-park-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0354,conference-trip-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0357,team-retreat-budget-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0021,flight-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0013,when-to-leave-for-the-airport-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0014,layover-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0325,sightseeing-day-planner,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0216,days-abroad-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0262,payment-plan-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0088,travel-mode-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0146,rent-vs-commute-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0097,accommodation-cost-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0104,refundable-vs-non-refundable-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0093,savings-goal-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0124,travel-budget-pace-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0133,quote-comparison-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0147,city-comparison-scorecard,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0129,moving-volume-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0138,rent-vs-buy-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0144,heating-cost-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0153,inflation-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0171,job-offer-comparison,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0185,contractor-vs-employee-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0024,flight-emissions-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0280,pet-crate-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0317,pack-weight-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0329,travel-data-usage-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0005,airport-information-lookup,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0020,total-travel-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0065,road-trip-planner,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0078,bike-commute-savings-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0122,vat-refund-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0183,travel-expense-report-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0136,bill-split-by-income-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0333,itinerary-overlap-checker,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0227,emergency-contact-card-generator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0289,accessible-travel-checklist,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0276,baby-travel-checklist,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0025,flight-delay-compensation-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0203,passport-validity-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0223,eu-duty-free-allowance-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0224,cash-declaration-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0332,baggage-claim-deadline-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0064,driving-side-by-country,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0328,travel-adapter-checker,HOLD,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0001,celsius-to-fahrenheit,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0002,km-to-miles,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0003,cm-to-inches,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0004,kg-to-lbs,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0005,liters-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0006,kph-to-mph,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0007,psi-to-bar,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass

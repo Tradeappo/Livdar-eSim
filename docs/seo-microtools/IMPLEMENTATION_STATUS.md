@@ -176,3 +176,19 @@ blocked tools are not built.
   109 of 109 pass. 22 short answers were extended with a worked example,
   each figure checked by hand. Domain review and owner visual review are
   separate columns and are not assumed.
+
+## Status on 2026-12-17, ninth pass (questions for AEO)
+
+- Engine pages can carry a visible Questions fold, rendered with FAQPage
+  structured data only when the questions are on the page
+  (`lib/tools-engine/faq.js`, `faq-l10n.js`). Each answer restates the tool's
+  own method, limits, sources or worked example; no new figure.
+- Written for the five tools the owner named first: Nearest Airport, Baggage
+  Size, Taxi Fare, Travel Adapter Checker and When to Leave for the Airport.
+  Localized for every localized page of those tools: Nearest Airport in de, es,
+  pl, pt, ja and id; Baggage Size in de, es, pl and pt.
+- Gate check `content.faq` and a `faq` column in QUALITY_REGISTRY; tests in
+  `tests/tools-engine-faq.test.mjs`.
+- Not done: questions for the other candidates. They need the same care (no
+  claim beyond the page), so they are added tool by tool, not generated.
+

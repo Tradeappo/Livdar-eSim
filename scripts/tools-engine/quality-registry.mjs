@@ -20,6 +20,7 @@
 // node scripts/tools-engine/quality-registry.mjs          writes docs/seo-microtools/QUALITY_REGISTRY.csv and .md
 // node scripts/tools-engine/quality-registry.mjs --check  fails if the files are stale or a candidate fails a check
 
+import { faqFor } from '../../lib/tools-engine/faq.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 import { runGate } from '../../lib/tools-engine/quality-gate.js';
@@ -122,6 +123,7 @@ const rows = cand.map((t) => {
     duplicates: dup.length ? 'FAIL: ' + dup.join(' ') : 'pass',
     depth: thin.length ? 'FAIL: ' + thin.join(', ') : 'pass',
     links: pass(links), cta: pass(cta),
+    faq: faqFor(t.slug).length ? `${faqFor(t.slug).length} questions (${['en', ...langs.filter((l) => faqFor(t.slug, l).length).sort()].join(' ')})` : 'none yet',
     languages: ['en', ...langs.sort()].join(' '),
     domain_review: t.riskClass === 'low' ? 'not needed' : 'REQUIRED, not recorded',
     visual_review: 'automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending',
@@ -140,7 +142,7 @@ const md = [
   '| Check | Passing |', '|---|---|',
   ...['gate', 'edges', 'messages', 'duplicates', 'depth', 'links', 'cta'].map((k) => `| ${k} | ${n(k)} of ${rows.length} |`),
   `| all automated checks | ${rows.length - failing.length} of ${rows.length} |`, '',
-  'What the checks cover is described at the top of the script. Checks a person makes are columns of their own: `domain_review` (7 regulated tools wait for it) and `visual_review` (the automated desktop and mobile audit runs on the preview in the validation session; an owner review is still pending). Passing every automated check does not make a tool finished.', '',
+  '`faq` counts the questions shown in the Questions fold (and given as FAQPage data) and the languages they exist in; a tool without them is not failed, the fold is simply absent. What the checks cover is described at the top of the script. Checks a person makes are columns of their own: `domain_review` (7 regulated tools wait for it) and `visual_review` (the automated desktop and mobile audit runs on the preview in the validation session; an owner review is still pending). Passing every automated check does not make a tool finished.', '',
   ...(failing.length ? ['## Failing', '', ...failing.map((r) => `- ${r.slug}: ` + cols.filter((c) => String(r[c]).startsWith('FAIL')).map((c) => `${c} ${r[c]}`).join('; ')), ''] : []),
 ].join('\n');
 
