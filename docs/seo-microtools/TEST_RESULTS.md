@@ -1,3 +1,21 @@
+# Test results (2026-12-17, validation of feature/livdar-tools-batch-2 at fa3abfb)
+
+Independent run in a separate checkout of fa3abfb. The Vercel preview reused is the READY deployment of that commit (`livdar-esim-lbvey4m9g-tradeappos-projects.vercel.app`, preview target, protected); no deployment was created.
+
+| Check | Result |
+|---|---|
+| `npm test`, no build in the checkout | 931 tests: 918 pass, 0 fail, 13 skipped |
+| `npm test` after `next build`, `node cloudflare/build.mjs` and `node scripts/atlas/export-cloudflare.mjs` (all local) | 931 tests: 930 pass, 0 fail, 1 skipped (`atlas-r2-release-spec`: no `data/atlas/r2-maintenance/release.json` in the repository) |
+| `npm run qa`, `regression`, `dashcheck` | quality gate passed, no undeclared change, 0 dash variants (4496 files) |
+| `node scripts/finops/export-toolkit.mjs` (local static export for Cloudflare) | exit 0; 33 pages (hub and 32 approved tools), every page noindex, `_headers` generated, no HOLD page (batch 5 absent) |
+| Atlas Worker bundle and R2 export | exit 0; export reports 0 failures |
+| MASTER register (188 rows, private research repo) against the code | every BUILT row exists in code with the same status, production routes exactly the APPROVED tools, all 121 code pages are in the register, no duplicate slug |
+| `reconcile_check.py` against fa3abfb | 29 of 29 |
+| `scripts/toolkit/ui-audit.mjs` on the preview, 152 pages at 390 and 1366 px | 304 of 304 pass; first input top median 281 px (mobile), 286 px (desktop); tool first, explanations below |
+| `scripts/toolkit/functional-check.mjs` on the preview | 17 of 17: kg/lb both ways, psi to bar, absolute zero error, minimum error in en, de and pl, `?country=JP` (left side), `?country=ZZ` ignored, `?city=lisbon` (LIS 6.6 km), canonical without query, JPY switch, de 62,82 EUR, pt R$ 250,00, ro 54,34 EUR and noindex, ja and ko `lang` |
+
+Note: on the unit converters the field minimum (0) answers before the engine, so a negative value shows the generic localized "too small" message rather than `negative_value`. Both reject the value; no change made.
+
 # Test results (2026-12-17, fourth pass: scaling architecture)
 
 - `npm test`: 890 tests, 883 pass, 0 fail, 7 skipped (13 new in
