@@ -97,6 +97,27 @@ privacy and cookie links to the legal pages of that site locale (English for
 hu, which is not a site locale). English pages show the same text as before:
 a test compares every English string with the previous literals.
 
+## Inputs, results, errors and explanations
+
+Everything a localized page shows is translated, not only the chrome:
+
+- Page fields, method, limits, FAQ, labels, placeholders, hints, suffixes,
+  options (except country and currency names, which come from `Intl`), item
+  labels and units, headline, stats, table columns, the empty-table text,
+  examples, run-time assumptions and warnings.
+- Every engine error message (`lib/tools-engine/i18n/messages.js`, 48 codes in
+  de, es, pl, pt, ja, id and ko; strings reviewed earlier in `ui.js` take
+  precedence over it).
+- Number, money, unit and temperature-feel formats per locale
+  (`lib/tools-engine/i18n/format.js`, including `qty` and `tempFeel` used by the
+  unit converters of batch 5).
+- The language list on each page shows every language in its own name
+  (`autonym`).
+
+`npm run i18n:audit` renders every localized page with its defaults and
+examples and fails on any English string left: 0 on 2026-12-17.
+`tests/tools-engine-i18n-audit.test.mjs` runs the same audit in the suite.
+
 ## Not localized (remaining work)
 
 - Regulated, medical and HOLD-only tools are not translated until approved in

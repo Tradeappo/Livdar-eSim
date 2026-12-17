@@ -110,3 +110,77 @@ each keyword to an existing tool or marks it as a new tool candidate or a
 geographic long tail (served by a prefill link, not a page), and writes a
 staging file for review. A new tool candidate becomes a draft here through
 `npm run tool:new` only after approval.
+
+## Measured scale: 500, 1,000, 5,000 and 10,000 tools
+
+`node scripts/tools-engine/scale-bench.mjs` builds synthetic registries by
+cloning the real page tools (same schema, same engines, unique slugs) and
+measures every shared layer. Measured on 2026-12-17 in the build container
+(one CPU core, Node 22); built page weight from the local build of 104 engine
+pages (68 KB per page: html, rsc payload and metadata, 3 files). Languages:
+upper bound of 10 (English + the 9 Toolkit languages).
+
+| Tools | Registry | Quality gate | Gate before (quadratic scan) | Search, per query | Compute, EN pages | Compute, all languages | HTML, EN | HTML, all languages | Export files, EN | Export files, all languages | Edge list (before) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 104 | 0.35 MB | 17 ms | 0 ms | 0.01 ms | 0 s | 0.8 s | 7 MB | 71 MB | 208 | 2,080 | 23 KB |
+| 500 | 1.7 MB | 34 ms | 5 ms | 0.02 ms | 0.2 s | 3.7 s | 34 MB | 340 MB | 1,000 | 10,000 | 110 KB |
+| 1,000 | 3.3 MB | 71 ms | 13 ms | 0.07 ms | 0.4 s | 7.4 s | 68 MB | 680 MB | 2,000 | 20,000 | 220 KB |
+| 5,000 | 16.7 MB | 284 ms | 309 ms | 0.31 ms | 1.8 s | 37 s | 340 MB | 3.4 GB | 10,000 | 100,000 | 1.1 MB |
+| 10,000 | 33.4 MB | 542 ms | 2,177 ms | 0.81 ms | 3.6 s | 74 s | 680 MB | 6.8 GB | 20,000 | 200,000 | 2.2 MB |
+
+What this shows:
+
+- **Code paths are linear.** The quality gate now builds one index
+  (`registryIndex`) instead of scanning the registry per tool: 542 ms at 10,000
+  tools against 2.2 s projected for the old scan. Search folds the text once per
+  catalog (`createCatalog`). Lookups are Map based.
+- **A page does not carry the registry.** The client receives the definition of
+  its own tool (about 3.3 KB), whatever the registry size.
+- **The edge check no longer grows.** Previews check the language only
+  (`TOOLKIT_LANGS`); unknown slugs 404 because every tool route has
+  `dynamicParams = false`. Production still uses an explicit approved list,
+  which is empty today.
+- **The limit is the number of prerendered files, not the code.** Prerendering
+  every tool in every language reaches 100,000 files at 5,000 tools and
+  6.8 GB at 10,000.
+
+### Limits of the hosting targets (checked 2026-12-17 in the Cloudflare docs)
+
+| Target | Files per deployment | Per file |
+|---|---|---|
+| Cloudflare Pages, Free | 20,000 | 25 MiB |
+| Cloudflare Pages, paid / Workers static assets (Wrangler 4.34.0 or later) | 100,000 | 25 MiB |
+| Sitemap protocol | 50,000 URLs per file | 50 MB |
+
+### Recommendations, in order
+
+1. Prerender only what is **approved and indexable**: today 32 English pages
+   (10 Toolkit + 22 approved engine pages). HOLD and BLOCKED pages are preview
+   only and are not in a production build or export.
+2. With 3 files per page, one static export fits the Free limit up to about
+   6,600 pages and the paid limit up to about 33,000 pages. Beyond that, split
+   the export per language (one deployment or one asset prefix per language).
+3. Beyond about 5,000 tools x languages, render on demand (ISR on Vercel, or a
+   Worker that renders from the registry) and prerender only the top pages.
+4. Sitemaps: one file per language is enough up to 50,000 tools; the segmented
+   sitemap code already splits by language.
+
+## Static export for the Cloudflare migration
+
+`node scripts/finops/export-toolkit.mjs` makes a local, isolated static export of
+the Toolkit (no deploy, refuses to run in CI, on Vercel or on Pages). On
+2026-12-17 it failed before writing anything, for three reasons, fixed in the
+script only (the main build is unchanged):
+
+- `data/publication-registry.json` (imported by `lib/content`) was not copied.
+- `app/[lang]/layout.jsx` declares `dynamicParams = true` for Atlas; a static
+  export refuses an open dynamic segment. The isolated copy closes it.
+- The lab (`/en/toolkit/lab/`) has no params on a production build, which a
+  static export refuses; it is preview only and is left out of the export.
+
+Result: 33 pages (hub, 10 Toolkit tools, 22 approved engine pages), 117 files,
+4.7 MB, `_headers` with `X-Robots-Tag: noindex, nofollow`. Served from a plain
+static server, every page loads with no JavaScript error and no missing asset,
+and URL prefill works without a server (`?city=tokyo` sets the target zone to
+Asia/Tokyo), because prefill runs in the browser. `artifacts/` and the
+temporary export folders are ignored by git.

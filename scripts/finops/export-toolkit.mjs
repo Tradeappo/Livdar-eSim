@@ -18,7 +18,14 @@ async function copy(src, dest = src) {
 }
 try {
   for (const dir of ['lib','components','public']) await copy(dir);
-  for (const file of ['package.json','app/globals.css','app/shop.css','app/toolkit.css','app/[lang]/layout.jsx','app/[lang]/toolkit']) await copy(file);
+  for (const file of ['package.json','app/globals.css','app/shop.css','app/toolkit.css','app/[lang]/layout.jsx','app/[lang]/toolkit','data/publication-registry.json']) await copy(file);
+  // Static export rules: every dynamic segment must be closed. The [lang] layout
+  // keeps dynamicParams = true for Atlas in the main build; only this isolated
+  // copy is closed. The lab is a preview-only route with no params on a
+  // production build, which output:'export' refuses, so it is left out.
+  const layout = join(temp, 'app/[lang]/layout.jsx');
+  await writeFile(layout, (await readFile(layout, 'utf8')).replace('export const dynamicParams = true;', 'export const dynamicParams = false;'));
+  await rm(join(temp, 'app/[lang]/toolkit/lab'), { recursive: true, force: true });
   await symlink(join(root,'node_modules'), join(temp,'node_modules'), 'dir');
   await writeFile(join(temp,'next.config.mjs'), `export default {output:'export', trailingSlash:true, images:{unoptimized:true}, assetPrefix:'/toolkit-assets', poweredByHeader:false};\n`);
   const result = spawnSync(process.execPath,[join(root,'node_modules/next/dist/bin/next'),'build'],{cwd:temp,env,stdio:'inherit'});

@@ -97,3 +97,30 @@ sitemap and the hub.
 - `FINOPS_COST_MODEL.md`: measured page weight and a cost model for 10k to 10M visits.
 - Owner decisions open: publication of batch 5; a page of its own for the fuel economy converter (T0037 is a MODE today); illustrations.
 - Nothing was merged or published.
+
+## Status on 2026-12-17, fifth pass (branch feature/livdar-tools-batch-2)
+
+Implemented and tested (preview only, nothing published, nothing merged):
+
+- Merged the other session's batch 5 (7 unit converters D0001..D0007, HOLD) and
+  its tool-first UI audit. The converters pass every shared layer without a
+  special case: catalog, search, quality gate, defaults, URL prefill,
+  localized errors and formats (`tests/tools-engine-batch5-arch.test.mjs`). The
+  two unit modules agree on every shared factor
+  (`tests/tools-engine-units-parity.test.mjs`).
+- Localization of inputs, results, errors and explanations: 0 English strings
+  left on the 31 localized pages (`npm run i18n:audit`). See LOCALIZATION.md.
+- UX: 302 of 302 page loads pass (UX_AUDIT.md); tap target of text buttons
+  raised to 43 px without moving the layout.
+- Scale: measured at 500, 1,000, 5,000 and 10,000 tools; static export for the
+  Cloudflare migration fixed and checked (SCALING_ARCHITECTURE.md).
+
+Counts: the Toolkit catalog has 121 entries (111 engine pages: 22 APPROVED, 87
+HOLD, 2 BLOCKED; plus the 10 live Toolkit tools). The private register counts
+188 distinct microtools, because it also holds tools that are live elsewhere on
+livdar.com, blocked before any build, rejected or covered by Atlas or the app.
+The reconciliation (29 of 29) is in the private seo-data repository.
+
+Architecture only, not tool implementation: the scale benchmark uses
+synthetic clones; no tool beyond the 111 engine pages exists, and the 58
+blocked tools are not built.

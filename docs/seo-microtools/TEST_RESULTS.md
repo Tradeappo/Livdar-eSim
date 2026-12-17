@@ -103,3 +103,11 @@ With `livdar:pulse-destination` set to `Tokyo` on livdar.com, `https://livdar.co
 opens Stay on Tokyo (60 mentions of Tokyo, 0 of Miami, a real Tokyo stay listed).
 This is the app's own shared destination mechanism; the Toolkit only sets the key
 when the reader clicks the button on livdar.com.
+
+## 2026-12-17, fifth pass (after the merge of batch 5)
+
+- `npm test`: 931 tests, 924 pass, 0 fail, 7 skipped (run on a production build, `VERCEL_ENV=production npx next build`).
+- `npm run qa`: quality gate passed. `npm run regression`: no undeclared change of title, description, H1, canonical, hreflang, robots or structured data. `npm run dashcheck`: 0 dash variants. `npm run i18n:audit`: 0 untranslated strings.
+- Browser, local preview build: 151 URLs x 2 viewports, 302 of 302 answered 200, no overflow, no console error, every input labelled and at least 16 px (UX_AUDIT.md).
+- Static export (`scripts/finops/export-toolkit.mjs`, local only): 33 pages, 117 files, 4.7 MB, no JavaScript error, no missing asset, URL prefill works without a server.
+- Private register (seo-data): `reconcile_check.py` 29 of 29 against this branch.
