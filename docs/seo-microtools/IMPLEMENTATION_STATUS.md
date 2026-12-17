@@ -134,3 +134,19 @@ blocked tools are not built.
   payments give the same figures as before; every version shows the initial
   repayment rate.
 - Tests: 936, 929 pass, 0 fail, 7 skipped; i18n audit 0; regression unchanged.
+
+## Status on 2026-12-17, seventh pass
+
+- Market defaults for localized pages (LOCALIZATION.md, "Market defaults"):
+  home city and airport per language, German grades, km/L and the 44 hour
+  week for Brazil, the Polish salary example. English place defaults aligned
+  with the place index (JFK name).
+- Quality gate over all 111 engine pages (`scripts/tools-engine/gate-report.mjs`):
+  every page passes every check except the recorded domain review, which only
+  the 7 regulated and 2 medical tools need; the 2 medical tools also have no
+  examples and stay BLOCKED.
+- Data sources: the 14 registered source URLs answer (EUR-Lex returns 202, its
+  automated-client check; the texts were verified earlier in
+  REGULATED_SOURCES_VERIFICATION.md and are not fetched again). Fuel bulletin
+  snapshot 2026-12-07, travel advice 2026-12-15.
+- No deployment was created for this pass.

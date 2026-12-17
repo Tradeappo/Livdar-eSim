@@ -150,6 +150,36 @@ run). Preview only, noindex, not in the sitemap, like every localized page.
 
 Total: 43 engine pages and 5 Toolkit pages localized on preview.
 
+## Market defaults (2026-12-17, seventh pass)
+
+A localized page opens on values a reader of that language would type, not on
+the London, Barcelona or 40 hour week of the English page. A pack sets them in
+`defaults` (by input name); `localizeTool` applies them, then the currency of
+the language. Home cities and airports come from one table,
+`lib/tools-engine/i18n/home-places.js`, whose entries are the place index's own
+records (ids, coordinates, time zones), so a default is always a place the
+search returns.
+
+| Page | Default now | Why |
+|---|---|---|
+| nearest airport, de, es, pl, pt, ja, id | Berlin, Madrid, Warsaw, São Paulo, Tokyo, Jakarta | reader's own city |
+| sunrise and sunset, pl | Warsaw | was London |
+| flight distance, de, pl, pt | FRA to JFK, WAW to LHR, GRU to LIS | reader's own airport first |
+| time zones, ja, ko | to New York | was Tokyo: a zero difference for most readers |
+| grade average, de | 1,7 / 2,3 / 1,3 | German scale, 1,0 is best |
+| fuel range, pt | 12 km/L | Brazil labels fuel economy in km/L (INMETRO); matches the 420 km of the answer |
+| salary, pt | 44 hours a week | legal standard (Constituição Federal, art. 7, XIII), as the answer says |
+| salary, pl | 40 zł an hour | the worked example of the answer (83 200 zł a year) |
+
+Interest rates and prices are not set per market: they would be a claim about
+current market levels, which the pages do not make.
+
+`tests/tools-engine-home-places.test.mjs` (8 tests): every home place and every
+place default of an English tool matches the place index exactly (this found
+and fixed "John F Kennedy" against the index's "John F. Kennedy"), localized
+pages open on the home place and compute, and the pt and pl defaults match
+their own worked examples.
+
 ## Not localized (remaining work)
 
 - Regulated, medical and HOLD-only tools are not translated until approved in

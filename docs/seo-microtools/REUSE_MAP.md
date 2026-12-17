@@ -74,6 +74,9 @@ Every engine tool renders with the same components; a new tool is data, not a ne
 - Tools with a place input: flight-distance-calculator, nearest-airport-finder, sunrise-sunset-calculator, flight-emissions-calculator, airport-information-lookup, flight-delay-compensation-calculator.
 - Tools with a country input: driving-side-by-country, travel-adapter-checker.
 - Languages in the registry: en, de, es, pl, pt, ja, id, ko, ro, hu.
+- `lib/tools-engine/i18n/home-places.js`: home city and main airport per language (records of the place index). A new localized tool with a place input sets `defaults: { place: HOME_PLACES[lang].city }` in its pack instead of copying coordinates.
+- Pack `defaults` (applied by `localizeTool`): market values per input (repayment system, fuel economy unit, legal working week). Currency defaults come from `LANGUAGES` in `i18n/locales.js` and need no pack entry.
+- `scripts/tools-engine/gate-report.mjs`: lists every engine page that fails a quality-gate check other than the domain review; exit code 1 if any. Use it before asking for approval of a new tool.
 
 ## Illustrations
 
