@@ -8,6 +8,7 @@
 // Usage:
 //   node scripts/cf-migrate/parity.mjs --ref https://origin.example --cand http://127.0.0.1:8799 \
 //     [--paths paths.txt] [--sitemap-sample 40] [--expect-noindex] [--json out.json]
+//     [--max-p95 ms] [--max-p95-vs-ref factor]   performance gate, exit 1 when exceeded
 // --expect-noindex: the candidate is a staging build, so it must carry noindex while the
 //   reference does not; that difference is then checked instead of reported.
 // Exit codes: 0 parity, 1 differences, 2 the check could not run.
@@ -31,6 +32,20 @@ const pathOf = (u, host) => {
   try { const x = new URL(u, host); return x.pathname + x.search; } catch { return u; }
 };
 
+// Two renderers may encode the same character differently (&#39; and &#x27; are
+// both an apostrophe), so text fields are compared after decoding.
+export function decodeEntities(s) {
+  if (s == null) return s;
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === '#') {
+      const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+    }
+    return named[e.toLowerCase()] ?? m;
+  });
+}
+
 export function extract(html, headers = {}, base = 'http://x') {
   const robotsMeta = first(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)/i, html);
   const hreflang = [...html.matchAll(/<link[^>]+rel=["']alternate["'][^>]*>/gi)]
@@ -43,12 +58,12 @@ export function extract(html, headers = {}, base = 'http://x') {
     .sort();
   const jsonLd = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].length;
   return {
-    title: first(/<title[^>]*>([\s\S]*?)<\/title>/i, html),
-    description: first(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)/i, html),
+    title: decodeEntities(first(/<title[^>]*>([\s\S]*?)<\/title>/i, html)),
+    description: decodeEntities(first(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)/i, html)),
     canonical: pathOf(first(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)/i, html), base),
     robots: [robotsMeta, headers['x-robots-tag'] || null].filter(Boolean).join(' | ') || null,
     hreflang: hreflang.join(' '),
-    h1: first(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html)?.replace(/<[^>]+>/g, '') ?? null,
+    h1: decodeEntities(first(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html)?.replace(/<[^>]+>/g, '') ?? null),
     jsonLd,
   };
 }
@@ -129,7 +144,14 @@ async function main() {
   console.log(`\n${paths.length - failed}/${paths.length} paths at parity; candidate p50 ${pct(0.5)} ms, p95 ${pct(0.95)} ms`);
   const out = arg('--json');
   if (out) writeFileSync(out, JSON.stringify({ ref, cand, at: new Date().toISOString(), results }, null, 2));
-  return failed ? 1 : 0;
+  // Performance gate: the candidate's p95 must stay under the budget, and, with
+  // --max-p95-vs-ref, no worse than that multiple of the reference's own p95.
+  const refMs = results.filter((x) => x.refMs != null).map((x) => x.refMs).sort((a, b) => a - b);
+  const refP95 = refMs[Math.min(refMs.length - 1, Math.floor(0.95 * refMs.length))];
+  let slow = false;
+  if (arg('--max-p95') && pct(0.95) > Number(arg('--max-p95'))) { slow = true; console.log(`PERF candidate p95 ${pct(0.95)} ms over budget ${arg('--max-p95')} ms`); }
+  if (arg('--max-p95-vs-ref') && refP95 && pct(0.95) > refP95 * Number(arg('--max-p95-vs-ref'))) { slow = true; console.log(`PERF candidate p95 ${pct(0.95)} ms over ${arg('--max-p95-vs-ref')}x reference p95 ${refP95} ms`); }
+  return failed || slow ? 1 : 0;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().then((c) => process.exit(c), (e) => { console.error(e); process.exit(2); });

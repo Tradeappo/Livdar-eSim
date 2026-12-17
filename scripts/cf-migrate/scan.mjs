@@ -55,15 +55,21 @@ export const DEP_RULES = {
 const SOURCE_RULES = [
   { key: 'fs-runtime', level: 'review', re: /\b(?:readFileSync|writeFileSync|readdirSync|createReadStream|createWriteStream)\s*\(/, note: 'Runtime file system access: in a Worker only bundled files are readable and nothing persists.' },
   { key: 'child-process', level: 'blocker', re: /from\s+['"](?:node:)?child_process['"]|require\(['"](?:node:)?child_process['"]\)/, note: 'Subprocesses are not available in Workers.' },
-  { key: 'stripe-sync-webhook', level: 'change', re: /\.webhooks\.constructEvent\s*\(/, note: 'Use constructEventAsync with Stripe.createSubtleCryptoProvider().' },
+  // Verified 2026-12-17 in an OpenNext pilot under workerd with nodejs_compat: the synchronous call
+// accepted a correctly signed event (200) and rejected a tampered signature (400). Only a Worker
+// without nodejs_compat needs constructEventAsync. Kept as a finding so the webhook is re-tested.
+  { key: 'stripe-sync-webhook', level: 'review', re: /\.webhooks\.constructEvent\s*\(/, note: 'Works under OpenNext with nodejs_compat (verified); re-test with a signed test event on staging.' },
   { key: 'edge-runtime', level: 'ok', re: /export\s+const\s+runtime\s*=\s*['"]edge['"]/, note: 'Edge runtime routes: OpenNext runs them in the main Worker.' },
   { key: 'max-duration', level: 'review', re: /export\s+const\s+maxDuration\s*=/, note: 'Long Vercel functions: Workers allow long wall time but CPU is capped (10 ms Free, 30 s default Paid).' },
-  { key: 'isr', level: 'review', re: /export\s+const\s+revalidate\s*=\s*\d|revalidatePath\(|revalidateTag\(|next:\s*\{\s*revalidate/, note: 'ISR: needs an incremental cache (R2 or KV) and a tag/queue setup in OpenNext.' },
+  { key: 'isr', level: 'review', re: /export\s+const\s+revalidate\s*=\s*\d|revalidatePath\(|revalidateTag\(|next:\s*\{\s*revalidate/, note: 'ISR: served from static assets plus the regional Cache API (no R2/KV); time-based revalidation happens per data center, on-demand revalidatePath/Tag needs a tag cache.' },
   { key: 'next-image', level: 'review', re: /from\s+['"]next\/image['"]/, note: 'next/image optimisation goes through Cloudflare Images (5,000 unique transformations a month free), or set unoptimized.' },
   { key: 'node-middleware', level: 'blocker', re: /export\s+const\s+config\s*=\s*\{[^}]*runtime\s*:\s*['"]nodejs['"]/s, note: 'Node.js middleware (Next 15.2+) is not supported by OpenNext.' },
 ];
 
-const ENV_RE = /process\.env\.([A-Z][A-Z0-9_]{1,80})|process\.env\[['"]([A-Z][A-Z0-9_]{1,80})['"]\]|import\.meta\.env\.([A-Z][A-Z0-9_]{1,80})/g;
+// Also `env.NAME` and `env['NAME']`, for code that receives process.env as a parameter
+// (a missed name here once hid a Stripe webhook secret). Names are a lower bound either way:
+// a name built at runtime is invisible, so migration copies every variable, not only these.
+const ENV_RE = /process\.env\.([A-Z][A-Z0-9_]{1,80})|process\.env\[['"]([A-Z][A-Z0-9_]{1,80})['"]\]|import\.meta\.env\.([A-Z][A-Z0-9_]{1,80})|\benv\.([A-Z][A-Z0-9_]{2,80})\b|\benv\[['"]([A-Z][A-Z0-9_]{2,80})['"]\]/g;
 const BUILTIN_ENV = new Set(['NODE_ENV', 'VERCEL', 'VERCEL_ENV', 'VERCEL_URL', 'VERCEL_REGION', 'CI', 'PORT', 'NEXT_RUNTIME', 'VERCEL_GIT_COMMIT_SHA', 'VERCEL_GIT_COMMIT_REF', 'VERCEL_PROJECT_PRODUCTION_URL', 'VERCEL_BRANCH_URL']);
 
 function walk(dir, root, out) {
@@ -168,7 +174,7 @@ export function scanProject(root) {
     if (/(?:^|\/)page\.[jt]sx?$/.test(f)) pages += 1;
     if (/^\s*['"]use server['"]/m.test(text)) serverActions += 1;
     for (const m of text.matchAll(ENV_RE)) {
-      const n = m[1] || m[2] || m[3];
+      const n = m[1] || m[2] || m[3] || m[4] || m[5];
       if (n && !BUILTIN_ENV.has(n)) envNames.add(n);
     }
     for (const rule of SOURCE_RULES) {

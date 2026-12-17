@@ -1,0 +1,115 @@
+# TEMPLATE, not active in this repository. Copy to .github/workflows/cloudflare.yml in an app
+# repository after its pilot passed locally (docs/finops/PORTFOLIO-CLOUDFLARE-MIGRATION.md).
+#
+# One pipeline for every OpenNext app in the portfolio:
+#   build -> staging Worker on workers.dev (noindex) -> parity + performance gate against the
+#   current production site -> manual approval -> upload a production VERSION -> deploy it.
+# Production routing (the custom domain route) is NOT changed here: that is a separate, approved
+# step, and until it happens the production Worker serves nothing public.
+# Rollback: the "rollback" input redeploys the previous Worker version (wrangler rollback).
+#
+# FinOps: manual trigger only (no build per push), one run at a time per app, timeouts, no
+# artifacts (a build can contain data the app reads), Node from the runner image.
+# GitHub minutes count against the account quota on private repositories; Workers Builds
+# (included minutes on Workers Paid) is the alternative once the owner connects it.
+#
+# Secrets (repository or environment secrets): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Variables: APP_PROD_URL (current production origin), PARITY_PATHS (file in the repo),
+# WORKER_NAME. Runtime secrets are set once with scripts/cf-migrate/secrets.mjs, not here.
+
+name: cloudflare
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'deploy or rollback'
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+
+concurrency:
+  group: cloudflare-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    if: inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: cloudflare-staging
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with:
+          repository: Tradeappo/Livdar-eSim
+          path: .cf-tools
+          fetch-depth: 1
+          sparse-checkout: scripts/cf-migrate
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build (staging, noindex)
+        env:
+          LIVDAR_DEPLOY_ENV: staging
+        run: npx opennextjs-cloudflare build
+      - name: Bundle files read at request time
+        run: node .cf-tools/scripts/cf-migrate/bundle-runtime-files.mjs --wrangler wrangler.jsonc --require-var LIVDAR_DEPLOY_ENV
+      - name: Deploy staging Worker (workers.dev only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --env staging
+      - name: Parity and performance gate against production
+        run: >
+          node .cf-tools/scripts/cf-migrate/parity.mjs
+          --ref "${{ vars.APP_PROD_URL }}"
+          --cand "https://${{ vars.WORKER_NAME }}-staging.${{ vars.WORKERS_SUBDOMAIN }}.workers.dev"
+          --paths "${{ vars.PARITY_PATHS }}" --sitemap-sample 40
+          --expect-noindex --max-p95 1500 --max-p95-vs-ref 1.5
+
+  production-version:
+    if: inputs.action == 'deploy'
+    needs: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: cloudflare-production   # required reviewers: the owner approves here
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with:
+          repository: Tradeappo/Livdar-eSim
+          path: .cf-tools
+          fetch-depth: 1
+          sparse-checkout: scripts/cf-migrate
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build (production)
+        env:
+          LIVDAR_DEPLOY_ENV: production
+        run: npx opennextjs-cloudflare build
+      - run: node .cf-tools/scripts/cf-migrate/bundle-runtime-files.mjs --wrangler wrangler.jsonc --require-var LIVDAR_DEPLOY_ENV
+      - name: Deploy production Worker (no route; previous version kept for rollback)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+  rollback:
+    if: inputs.action == 'rollback'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare-production
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: wrangler.jsonc, sparse-checkout-cone-mode: false }
+      - name: Redeploy the previous Worker version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 rollback --message "rollback from GitHub Actions" --yes

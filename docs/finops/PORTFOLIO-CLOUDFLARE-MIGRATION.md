@@ -1,6 +1,8 @@
 # Vercel to Cloudflare: portfolio migration runbook
 
-Status 2026-12-17: evaluation and tooling done, pilots run locally, nothing deployed.
+Status 2026-12-17: Workers Paid conditionally approved by the owner (target $5 to $8 a month in
+total at current traffic), not activated yet. Tooling done, both pilots at parity locally,
+nothing deployed.
 Per-project findings, costs and the owner checklist are in the private report (not in this
 public repository). This file is the reusable method and the evidence for this repository.
 
@@ -34,7 +36,12 @@ Consequences:
 | `scripts/cf-migrate/scan.mjs` | Reads a checkout (no install, no .env): framework, ISR, middleware, route handlers, Vercel-only packages, native modules, runtime file reads, Stripe sync webhooks, vercel.json crons/routing; env var names referenced in code. Verdict: target, plan, blockers. |
 | `scripts/cf-migrate/scaffold.mjs` | Writes the standard `wrangler.jsonc` (+ `open-next.config.ts`) with FinOps defaults: CPU cap, preview URLs off, sampled logs, staging env with `LIVDAR_DEPLOY_ENV=staging`, no routes, no crons. Dry run by default; never overwrites. |
 | `scripts/cf-migrate/parity.mjs` | Regression gate: compares a candidate (local workerd or staging) with production on status, redirect target, canonical, hreflang, robots, title, description, h1, JSON-LD; samples the sitemap; reports p50/p95 latency. `--expect-noindex` enforces noindex on staging. |
-| `scripts/cf-migrate/sync-env.mjs` | Copies a Vercel project's production variables to Worker secrets through the two APIs; values never printed or written. Lists write-only ("sensitive") names that must come from their source systems. Dry run by default. |
+| `scripts/cf-migrate/secrets.mjs` | The one secret migration utility. `plan` deduplicates names and values across the portfolio (values compared by HMAC under a per-run random key, never stored). `migrate` takes each value from the Vercel API when readable, else from the relay, else from an owner values file, and PUTs it to the Worker's secrets. Output is names and counts only. |
+| `scripts/cf-migrate/sync-env.mjs` | Single-project predecessor of `secrets.mjs` (kept for its classifier and values-file parser). |
+| `scripts/cf-migrate/bundle-runtime-files.mjs` | Copies the data files that server-rendered routes read at request time (from Next's `.nft.json` traces) into the Worker as Data modules, checks a size budget, the wrangler `rules` globs and the required runtime vars. Fails the build instead of shipping a Worker that 500s. |
+| `scripts/cf-migrate/db-move.mjs` | Copies one Postgres database to another (`pg_dump -Fc`, `pg_restore`) and proves the copy: schema fingerprint, extensions, sequences, per-table row count and content checksum, plus a check that the source did not change meanwhile. Connection strings only from env vars. |
+| `scripts/finops/cf-usage-monitor.mjs` | Rolling 30-day requests and CPU per Worker from the Analytics API, projected against the Paid inclusions and a monthly budget; alerts on budget, 60% of a quota and Worker error rate. Prints ratios only. |
+| `docs/finops/cf-app-deploy.workflow.yml` | Template for an app repository: manual dispatch, staging build and deploy, parity and performance gate, production version upload behind a required reviewer, one-command rollback. |
 | `cloudflare/cron-dispatcher/` | One Worker, one Cron Trigger, every scheduled job of every project (Vercel Cron semantics: GET with `Authorization: Bearer <CRON_SECRET>`), so the Free plan's 5-trigger limit is never the reason to upgrade. |
 
 ## Pilot: this repository (livdar-site), local workerd, 2026-12-17
@@ -50,34 +57,46 @@ dynamic routes.
 | Build | passes (full prebuild pipeline, quality gate, Atlas QA, `next build`, OpenNext bundle) |
 | Worker bundle | 19,987 KiB uncompressed / 1,965 KiB gzip (limit 64 MiB) |
 | Static assets incl. prerendered cache | 7,061 files (Free limit 20,000) |
-| Parity | 66/73 paths identical on every compared field |
-| Latency (local, prerendered pages) | p50 13 ms, p95 49 ms wall time |
-| Failures | 4 Atlas routes with `dynamicParams = true` (cities, airports and their localized segments): 500 |
+| Parity, first run | 66/73 paths identical; 4 Atlas routes returned 500 |
+| Parity, after the fixes below | 99/100 paths identical (80 sitemap samples), p50 19 ms, p95 42 ms |
 
-Root cause of the failures: 17 modules in `lib/atlas/` read about 64 MB of JSON shards with
-`readFileSync` at request time (`outputFileTracingIncludes` in `next.config.mjs`). A Worker has
-no file system for them and 64 MB of data cannot be bundled. The guard in `serve-pages.js`
-throws as designed instead of caching empty pages. Fix options, in order of preference:
+Root cause of the 500s: Atlas modules read JSON shards with `readFileSync` at request time and
+the Worker had no copy of them. Fix, with no change to application code: Workers expose bundled
+modules on a read-only file system under `/bundle`, which is the Worker's working directory, so
+`bundle-runtime-files.mjs` copies exactly the files traced for routes that still render at
+runtime into `.open-next/` and wrangler uploads them as `Data` modules
+(`find_additional_modules: true`, `rules: [{type: "Data", globs: ["data/**/*"]}]`). Routes
+whose every page is prerendered are skipped. Result: 151 files, 13.1 MiB, well under the limit.
+One 50 MiB shard is excluded because it is only reachable from fully prerendered child
+sitemaps; the remaining edge case is an invented sitemap id of that group, which returns 500
+instead of an empty sitemap.
 
-1. Prerender every eligible page of those routes (`dynamicParams = false`) so no request reads
-   data at runtime; asset count stays well under 100,000 (Paid) and likely under 20,000.
-2. Serve the shards as Worker static assets behind `run_worker_first` (not publicly listable)
-   and read them through the `ASSETS` binding with an async loader.
+Two more findings, both now enforced by the tooling:
 
-The remaining differences: the `/` redirect goes straight to `/en/` instead of `/en` then
-`/en/` (one hop fewer, same destination); content-type of empty redirect bodies (ignored now).
+- `LIVDAR_DEPLOY_ENV` must be a runtime var of the Worker (`vars`), not only a build variable.
+  Without it the indexing and publication gates read the build as unset: staging pages said
+  `index, follow` and unpublished Atlas pages could render. `scaffold.mjs` writes it for
+  production and staging and `bundle-runtime-files.mjs --require-var` fails the build if missing.
+- The default OpenNext incremental cache is read-only. The scaffold now wraps it in the regional
+  cache (Cache API, free, per data center): first render 578 ms, then 18 ms locally.
+
+The remaining difference: the `/` redirect goes straight to `/en/` instead of `/en` then
+`/en/` (one hop fewer, same destination). Not customer-facing: the public `/` is served by
+another app.
 
 Second pilot (another portfolio app, Next 15 with Postgres and Stripe): build passes with
 placeholder build-time values, 10.9 MB bundle, 41/41 sampled URLs at parity, server-rendered
 pages at p50 37 ms wall time locally, which confirms the Paid-plan requirement unless pages
-are served from the prerendered cache.
+are served from the prerendered cache. Its Stripe webhook verified a signed test event (200) and
+rejected a tampered one (400) with the synchronous `stripe.webhooks.constructEvent` under
+`nodejs_compat`: no code change needed.
 
 ## Migration gates for every app (no step skips the one before)
 
 1. `scan.mjs`: resolve blockers (native modules, headless browser, Node middleware).
 2. `scaffold.mjs --write` on a branch; build locally; `parity.mjs` against production: 100%.
-3. Staging on workers.dev (free): `--expect-noindex` parity, Stripe in test mode only, webhook
-   signature check with `constructEventAsync`, login, invoice generation against test data,
+3. Staging on workers.dev: `--expect-noindex` parity with `--max-p95 1500 --max-p95-vs-ref 1.5`,
+   Stripe in test mode only, signed test webhook events, login, invoice generation against test data,
    database read and write on a Neon branch, cron dispatch to staging URLs. No real payments.
 4. Cutover by route or DNS only after 3 passes; Vercel deployment stays live and unchanged.
    Rollback: remove the Worker route or revert DNS (TTL 60 s set a day before); nothing on
@@ -85,19 +104,54 @@ are served from the prerendered cache.
 5. Observe 14 days (errors, CPU ms per request, conversion events) before disabling the Vercel
    project's builds; cancel the Vercel plan only after every production app passed step 5.
 
-## Data and secrets that do not move by themselves
+## Secrets
 
-- The portfolio's Postgres databases are in Vercel-managed Neon organizations. Neon does not
-  allow transfers out of Vercel-managed organizations: each database must be copied to a project
-  in a Neon-managed organization (dump/restore with a write freeze; connection strings change).
-  This must happen before the Vercel team is cancelled.
-- Vercel Blob objects must be copied to R2 and stored URLs rewritten before cancellation.
-- Vercel "sensitive" variables cannot be read back by any API. `sync-env.mjs` copies the readable
-  ones and lists the rest; they come from their source systems (Stripe, Resend, Neon, providers).
-- `NEXT_PUBLIC_*` values are inlined at build time: they must be in the build environment too.
+`secrets.mjs` moves every production variable of every project; nobody re-enters them.
+
+1. Readable values come from the Vercel API.
+2. Write-only ("sensitive") values are read by the relay: a short build on the project's own
+   Vercel deployment pipeline, which receives the values as build environment, encrypts them to
+   a key pair generated in memory for that run (RSA-OAEP wrapping AES-256-GCM), prints only
+   ciphertext and then fails on purpose so nothing is ever aliased or served. The deployment is
+   deleted afterwards. Only the operator's process holds the private key.
+3. Anything still missing (a value that exists nowhere else) is listed by name for the owner.
+
+Nothing is regenerated: signing secrets already used in emailed links and salts used for stored
+hashes must keep their values. `NEXT_PUBLIC_*` values are written only to a local build env file
+(mode 600) because they are inlined at build time.
+
+## Databases
+
+Leaving Vercel does not require moving a database on day one. The apps keep their existing
+connection strings during the app migration, which moves no data. But databases created through
+the Vercel Marketplace live in Vercel-managed Neon organizations: Neon cannot transfer projects
+out of them, and removing the integration deletes them. So before the Vercel team is cancelled,
+each database is copied to a Neon-managed organization:
+
+1. Create the target project (same Postgres major or newer, same region).
+2. Start a write freeze (maintenance or read-only flag; pause scheduled jobs).
+3. `SRC_URL=... DST_URL=... node scripts/cf-migrate/db-move.mjs --from-env SRC_URL --to-env DST_URL --apply`
+   (the client must be at least the source's major version). It refuses a non-empty target,
+   deletes its temporary dump, and exits 1 if any table, sequence, extension or the schema
+   differs, or if the source changed during the copy.
+4. Put the new connection string in the Worker secret, redeploy, end the freeze.
+5. Rollback: put the old string back. The source is never modified or deleted by the tool.
+
+Vercel Blob objects are copied to R2 and stored URLs rewritten before cancellation (R2 writes
+need the owner's approval).
 
 ## FinOps protections that stay on during the migration
 
 Vercel ignored-build rules and disabled previews, the cost monitor, the GitHub Actions path
 filters and concurrency limits, and the export gate stay unchanged until each app is cut over.
 Workers Paid is not activated by any tool here; it needs the owner's explicit approval.
+
+Safeguards once Workers Paid is on (it has no hard spending cap):
+
+- CPU cap per request in every `wrangler.jsonc`: 300 ms for server-rendered Next.js (pilots
+  measured 40 to 90 ms uncached), 50 ms for everything else. A runaway request fails instead of
+  billing CPU.
+- Prerendered pages are static assets (free); rendered pages go through the regional cache.
+- `cf-usage-monitor.mjs` daily from a private repository: projected month against the budget
+  and against 60% of the included requests and CPU.
+- Preview URLs off, sampled logs, no Logpush, no Workers Builds (builds run in CI).

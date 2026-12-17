@@ -19,7 +19,18 @@ import { scanProject } from './scan.mjs';
 
 export const COMPAT_DATE = '2026-12-17';
 
-export function wranglerConfig({ name, target, cpuMs = 50 }) {
+// CPU caps. Server-rendered Next pages measured 40 to 90 ms per uncached render in the
+// pilots, so 50 ms would turn some pages into errors. CPU past the included 30M ms costs
+// $0.02 per million ms, so the cap guards against runaway loops, not against normal renders.
+export const CPU_MS = { 'opennext-worker': 300, default: 50 };
+
+// Every environment states its build kind at RUNTIME as well as at build time. Next inlines
+// only NEXT_PUBLIC_* variables; anything read from process.env while rendering comes from the
+// Worker's vars. Without it, code that falls back to "unset" may treat a staging Worker as
+// indexable or a production Worker as non-production (lib/deploy-env.js).
+export const DEPLOY_ENV_VAR = 'LIVDAR_DEPLOY_ENV';
+
+export function wranglerConfig({ name, target, cpuMs = CPU_MS[target] ?? CPU_MS.default }) {
   const base = {
     $schema: 'node_modules/wrangler/config-schema.json',
     name,
@@ -28,8 +39,9 @@ export function wranglerConfig({ name, target, cpuMs = 50 }) {
     preview_urls: false,
     limits: { cpu_ms: cpuMs },
     observability: { enabled: true, head_sampling_rate: 0.05 },
+    vars: { [DEPLOY_ENV_VAR]: 'production' },
     env: {
-      staging: { name: `${name}-staging`, workers_dev: true, vars: { LIVDAR_DEPLOY_ENV: 'staging' } },
+      staging: { name: `${name}-staging`, workers_dev: true, vars: { [DEPLOY_ENV_VAR]: 'staging' } },
     },
   };
   if (target === 'opennext-worker') {
@@ -38,6 +50,10 @@ export function wranglerConfig({ name, target, cpuMs = 50 }) {
       main: '.open-next/worker.js',
       compatibility_flags: ['nodejs_compat', 'global_fetch_strictly_public'],
       assets: { directory: '.open-next/assets', binding: 'ASSETS' },
+      // Files the app reads with fs at request time, copied by bundle-runtime-files.mjs to
+      // .open-next/<path> and readable at /bundle/<path> (process.cwd() is /bundle).
+      find_additional_modules: true,
+      rules: [{ type: 'Data', globs: ['data/**/*'], fallthrough: false }],
     };
   }
   const spa = target === 'workers-static-assets' || target === 'static-assets-plus-api-worker';
@@ -49,11 +65,15 @@ export function wranglerConfig({ name, target, cpuMs = 50 }) {
 
 export const OPEN_NEXT_CONFIG = `import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
+import { withRegionalCache } from "@opennextjs/cloudflare/overrides/incremental-cache/regional-cache";
 
 // Prerendered pages are served from Workers static assets: no R2, KV or Durable Object, so
-// nothing billable beyond Worker requests. ISR revalidation happens on the next deploy.
+// nothing billable beyond Worker requests. Pages rendered on request are kept in the Cache API
+// of each data center (free) for their revalidate period, so a page renders once per data
+// center per period instead of on every request. The static store is read-only, so its
+// "failed to set" log line on those renders is expected.
 export default defineCloudflareConfig({
-  incrementalCache: staticAssetsIncrementalCache,
+  incrementalCache: withRegionalCache(staticAssetsIncrementalCache, { mode: "long-lived" }),
   enableCacheInterception: true,
 });
 `;

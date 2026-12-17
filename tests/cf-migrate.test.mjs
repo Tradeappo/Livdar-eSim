@@ -63,11 +63,108 @@ test('scaffold: FinOps defaults are present in every generated config', async ()
   for (const target of ['opennext-worker', 'workers-static-assets', 'static-assets-plus-api-worker']) {
     const c = wranglerConfig({ name: 'x', target });
     assert.equal(c.preview_urls, false);
-    assert.ok(c.limits.cpu_ms <= 50);
+    assert.ok(c.limits.cpu_ms > 0 && c.limits.cpu_ms <= 300, 'a CPU cap is always set');
+    assert.equal(c.vars.LIVDAR_DEPLOY_ENV, 'production', 'runtime build kind is stated, not left unset');
     assert.equal(c.routes, undefined, 'production routes are never generated');
     assert.equal(c.triggers, undefined, 'crons go to the shared dispatcher');
     assert.equal(c.env.staging.vars.LIVDAR_DEPLOY_ENV, 'staging');
   }
   assert.equal(wranglerConfig({ name: 'x', target: 'opennext-worker' }).assets.binding, 'ASSETS');
   assert.equal(wranglerConfig({ name: 'x', target: 'workers-static-assets' }).assets.not_found_handling, 'single-page-application');
+  const on = wranglerConfig({ name: 'x', target: 'opennext-worker' });
+  assert.equal(on.find_additional_modules, true);
+  assert.deepEqual(on.rules[0].globs, ['data/**/*']);
+  assert.equal(wranglerConfig({ name: 'x', target: 'workers-static-assets' }).limits.cpu_ms, 50);
+});
+
+test('parity: entity spellings of the same character are not a difference', async () => {
+  const { decodeEntities } = await import('../scripts/cf-migrate/parity.mjs');
+  assert.equal(decodeEntities('l&#39;an'), decodeEntities('l&#x27;an'));
+  assert.equal(decodeEntities('a &amp; b'), 'a & b');
+  const a = extract('<title>L&#39;an</title>');
+  const b = extract('<title>L&#x27;an</title>');
+  assert.equal(a.title, b.title);
+});
+
+test('bundle-runtime-files: only routes that render on request carry their traced data', async () => {
+  const m = await import('../scripts/cf-migrate/bundle-runtime-files.mjs');
+  const manifest = {
+    routes: { '/en/esim': {}, '/robots.txt': {} },
+    dynamicRoutes: { '/[lang]/weather/[[...path]]': { fallback: false }, '/[lang]/cities/[[...path]]': { fallback: null } },
+  };
+  assert.equal(m.rendersAtRuntime('/[lang]/weather/[[...path]]', manifest), false);
+  assert.equal(m.rendersAtRuntime('/[lang]/cities/[[...path]]', manifest), true);
+  assert.equal(m.rendersAtRuntime('/robots.txt', manifest), false);
+  assert.equal(m.rendersAtRuntime('/api/runtime', manifest), true);
+  assert.equal(m.routeKeyFromNft('/p/.next/server/app', '/p/.next/server/app/[lang]/cities/[[...path]]/page.js.nft.json'), '/[lang]/cities/[[...path]]');
+
+  const root = mkdtempSync(join(tmpdir(), 'cfrt-'));
+  try {
+    const app = join(root, '.next', 'server', 'app');
+    for (const d of ['[lang]/cities/[[...path]]', '[lang]/weather/[[...path]]']) mkdirSync(join(app, d), { recursive: true });
+    mkdirSync(join(root, 'data'), { recursive: true });
+    writeFileSync(join(root, 'data', 'small.json'), '{}');
+    writeFileSync(join(root, 'data', 'huge.json'), 'x'.repeat(1000));
+    writeFileSync(join(root, '.next', 'prerender-manifest.json'), JSON.stringify(manifest));
+    const nft = (files) => JSON.stringify({ version: 1, files });
+    writeFileSync(join(app, '[lang]/cities/[[...path]]/page.js.nft.json'), nft(['../../../../../../data/small.json', '../../../../../../node_modules/x/index.js', '../../../../chunks/1.js']));
+    writeFileSync(join(app, '[lang]/weather/[[...path]]/page.js.nft.json'), nft(['../../../../../../data/huge.json']));
+    const p = m.plan({ projectRoot: root });
+    assert.deepEqual([...p.files.keys()], ['data/small.json'], 'prebuilt routes, node_modules and .next are left out');
+    assert.deepEqual(p.runtime, ['/[lang]/cities/[[...path]]']);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+
+  assert.ok(m.globCovers(['data/**/*'], 'data/atlas/cohorts/by-group/languages.json'));
+  assert.ok(!m.globCovers(['data/**/*'], 'lib/toolkit/data/x.json'));
+  const cfg = JSON.parse(m.stripJsonc('{\n // c\n "rules": [{ "type": "Data", "globs": ["data/**/*"] }], /* b */ "vars": {"A": "1"},\n "env": {"staging": {"vars": {}}},\n}'));
+  assert.deepEqual(cfg.rules[0].globs, ['data/**/*'], 'comment markers inside strings survive');
+  assert.deepEqual(m.missingVars(cfg, ['A']), ['staging: A']);
+});
+
+test('secrets relay: the build log carries ciphertext only and decrypts to the requested values', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const s = await import('../scripts/cf-migrate/secrets.mjs');
+  const { publicKey, privateKey } = s.newRelayKeys();
+  const dir = mkdtempSync(join(tmpdir(), 'relay-'));
+  try {
+    const files = s.relayFiles(['A_SECRET', 'B_SECRET', 'NOT_SET'], publicKey);
+    for (const f of files) writeFileSync(join(dir, f.file), Buffer.from(f.data, 'base64'));
+    const vj = JSON.parse(Buffer.from(files.find((f) => f.file === 'vercel.json').data, 'base64').toString());
+    assert.equal(vj.ignoreCommand, 'exit 1');
+    assert.equal(vj.buildCommand, 'node relay.mjs');
+    const fake = 'sk_test_' + 'x'.repeat(200);
+    let out = '';
+    try {
+      execFileSync(process.execPath, [join(dir, 'relay.mjs')], { env: { PATH: process.env.PATH, A_SECRET: fake, B_SECRET: 'b' }, encoding: 'utf8' });
+      assert.fail('the relay build must exit non-zero so the deployment is never served');
+    } catch (e) { out = e.stdout; assert.equal(e.status, 1); }
+    assert.ok(!out.includes(fake) && !out.includes('sk_test_'), 'no value in the log');
+    const r = s.openRelayLog(out.split('\n'), privateKey);
+    assert.equal(r.values.get('A_SECRET'), fake);
+    assert.equal(r.values.get('B_SECRET'), 'b');
+    assert.deepEqual(r.absent, ['NOT_SET']);
+    assert.throws(() => s.openRelayLog(out.split('\n').filter((l) => !l.startsWith('CFRELAY 0 ')), privateKey), /incomplete/);
+    const other = s.newRelayKeys();
+    assert.throws(() => s.openRelayLog(out.split('\n'), other.privateKey));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('secrets dedup: shared values are grouped without exposing them', async () => {
+  const s = await import('../scripts/cf-migrate/secrets.mjs');
+  const g = s.sharedValueGroups([
+    { project: 'a', name: 'STRIPE_SECRET_KEY', value: 'k1' },
+    { project: 'b', name: 'STRIPE_SECRET_KEY', value: 'k1' },
+    { project: 'b', name: 'RESEND_API_KEY', value: 'k2' },
+    { project: 'c', name: 'EMPTY', value: '' },
+    { project: 'd', name: 'EMPTY', value: '' },
+  ]);
+  assert.deepEqual(g, [['a:STRIPE_SECRET_KEY', 'b:STRIPE_SECRET_KEY']]);
+  assert.ok(!JSON.stringify(g).includes('k1'));
+  const p = s.planFromInventory({
+    x: [{ key: 'A', type: 'sensitive', target: 'production', branch: '' }, { key: 'VERCEL_URL', type: 'plain', target: 'production', branch: '' }, { key: 'B', type: 'encrypted', target: 'preview', branch: '' }],
+    y: [{ key: 'A', type: 'encrypted', target: 'preview+production', branch: '' }],
+  });
+  assert.equal(p.total, 2);
+  assert.equal(p.writeOnly, 1);
+  assert.deepEqual(p.sharedNames, [{ name: 'A', projects: 2 }]);
 });
