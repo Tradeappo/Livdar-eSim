@@ -14,11 +14,17 @@ import { PHRASINGS, phrasingsFor } from '../lib/atlas/keywords/phrasings.js';
 import { verdicts, patternOf, ENTITIES } from '../scripts/atlas/verdicts.mjs';
 import { planKeywords } from '../scripts/atlas/measure.mjs';
 
-const dir = new URL('../data/atlas/measurements/', import.meta.url);
-const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+import { hasResearch, NO_RESEARCH, researchUrl } from '../lib/atlas/research-store.js';
+
+// The measurement and probe stores are private research (Tradeappo/seo-data,
+// data-research/atlas-raw). Tests marked `research` run with SEO_DATA_DIR set
+// and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+const dir = researchUrl('data/atlas/measurements/');
+const files = dir ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
 const rows = files.flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).keywords);
 
-test('the measurement files are real provider output, with a cost recorded', () => {
+test('the measurement files are real provider output, with a cost recorded', research, () => {
   assert.ok(files.length >= 2, 'no measurement files');
   for (const f of files) {
     const j = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
@@ -38,8 +44,8 @@ test('the measurement files are real provider output, with a cost recorded', () 
 // test is the guard: it fails if a probe is ever dropped into the store, and
 // it fails if a probe stops saying what it cost or what it is not evidence
 // for.
-test('a probe is kept out of the measurement store and states its own limits', () => {
-  const probeDir = new URL('../data/atlas/probes/', import.meta.url);
+test('a probe is kept out of the measurement store and states its own limits', research, () => {
+  const probeDir = researchUrl('data/atlas/probes/');
   const probes = readdirSync(probeDir).filter((f) => f.endsWith('.json'));
   assert.ok(probes.length >= 1, 'no probes, so this test is not looking at anything');
   for (const f of probes) {
@@ -64,7 +70,7 @@ test('a probe is kept out of the measurement store and states its own limits', (
   for (const f of files) assert.ok(!/probe/.test(f), f + ' is a probe sitting in the measurement store');
 });
 
-test('a pattern is judged on its best entity, not its worst', () => {
+test('a pattern is judged on its best entity, not its worst', research, () => {
   const v = verdicts(rows);
   const byPattern = Object.fromEntries(v.map((x) => [x.pattern, x]));
   // The safety pattern is the strongest thing in the sample.
@@ -100,7 +106,9 @@ test('a corrected prior cites the measurement that corrected it', () => {
   for (const f of corrected) {
     const m = FAMILIES[f].measured;
     assert.ok(m.pattern && m.market && m.on, f + ' records a measurement without its source');
-    assert.ok(typeof m.bestVolume === 'number');
+    // The figures themselves are private research: the public record names
+    // where they are instead of carrying them.
+    assert.ok(typeof m.bestVolume === 'number' || /seo-data/.test(m.withheld || ''), f + ' neither carries nor locates its figures');
   }
   // The two families the data promoted now outrank the one it demoted on
   // opportunity, which is the component the measurement speaks to.

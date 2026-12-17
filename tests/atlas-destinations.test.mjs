@@ -18,9 +18,15 @@ import { aggregate, splitBy, cohortReport, indexationRate, importGaps, emptyRow,
 import { TOOLS, queue, buildable } from '../lib/atlas/tools-queue.js';
 import { MARKETS } from '../lib/atlas/markets.js';
 
-const od = JSON.parse(readFileSync(new URL('../data/atlas/probes/origin-destination-2026-09-24.json', import.meta.url), 'utf8'));
+import { hasResearch, NO_RESEARCH, researchUrl } from '../lib/atlas/research-store.js';
 
-test('a destination is not a market and the two are measured apart', () => {
+// The destination demand and the origin matrix are private research
+// (Tradeappo/seo-data). Those tests run with SEO_DATA_DIR and are reported as
+// skipped, with the reason, without it. The infrastructure tests below run always.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+const od = hasResearch() ? JSON.parse(readFileSync(researchUrl('data/atlas/probes/origin-destination-2026-09-24.json'), 'utf8')) : null;
+
+test('a destination is not a market and the two are measured apart', research, () => {
   const m = measured();
   const marketCountries = new Set(Object.keys(MARKETS).map((k) => k.split('-').pop().toLowerCase()));
   const destinations = Object.keys(m.countries);
@@ -38,8 +44,8 @@ test('a destination is not a market and the two are measured apart', () => {
 });
 
 test('demand gates the score, so an expensive click cannot buy a ranking', () => {
-  // The exact failure of the first version: 150 searches at six dollars a
-  // click beat 2,100 searches at forty cents, and put the Philippines above
+  // The exact failure of the first version: N searches at N
+  // click beat N searches at N, and put the Philippines above
   // Japan in the priority tier.
   const tiny = surfaceScore({ volume: 150, difficulty: 2, cpcUsd: 6 });
   const real = surfaceScore({ volume: 2100, difficulty: 0, cpcUsd: 0.4 });
@@ -53,7 +59,7 @@ test('demand gates the score, so an expensive click cannot buy a ranking', () =>
   assert.equal(surfaceScore({ volume: 0, difficulty: null, cpcUsd: null }), 0);
 });
 
-test('a destination strong on one surface is not a destination to skip', () => {
+test('a destination strong on one surface is not a destination to skip', research, () => {
   const scored = allCountries();
   const spread = scored.filter((s) => s.spread > 0.1);
   assert.ok(spread.length > 5, 'no destination varies by surface, which would mean the surfaces are not measuring different things');
@@ -65,7 +71,7 @@ test('a destination strong on one surface is not a destination to skip', () => {
   assert.equal(mx.strongestSurface, 'work');
 });
 
-test('tiers are derived from the scores and the fourth one is honest', () => {
+test('tiers are derived from the scores and the fourth one is honest', research, () => {
   const t = tiers(allCountries());
   const names = new Set(t.destinations.map((d) => d.tier));
   for (const n of names) assert.ok(TIER_NAMES.includes(n), 'unknown tier ' + n);
@@ -86,7 +92,7 @@ test('tiers are derived from the scores and the fourth one is honest', () => {
   assert.ok(venice && venice.overall > placedFloor, 'the unmeasured tier is just the bottom of the ranking');
 });
 
-test('every origin market ranks destinations differently', () => {
+test('every origin market ranks destinations differently', research, () => {
   const all = pairs(od);
   const tops = {};
   for (const origin of Object.keys(od.markets)) {
@@ -278,7 +284,7 @@ test('the tools queue puts shippable before impressive', () => {
   // which is the honest place for them.
   const tax = q.findIndex((t) => t.id === 'income-tax');
   const salary = q.findIndex((t) => t.id === 'salary-calculator');
-  assert.ok(tax > q.length / 2, 'the 351,000 a month term crept up the queue to position ' + tax);
+  assert.ok(tax > q.length / 2, 'the N a month term crept up the queue to position ' + tax);
   assert.ok(salary > 5);
   // Exactly one tool can be built today, and that is the finding.
   assert.deepEqual(buildable(blocked).map((t) => t.id), ['moving-cost']);

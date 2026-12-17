@@ -8,6 +8,13 @@ import { build, words, PACKS } from '../lib/atlas/atlas-model.js';
 import { distanceKm } from '../lib/atlas/geo.js';
 import { FAMILIES } from '../lib/atlas/verticals.js';
 
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
 const LANGS = ['en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ja'];
 const FAMILY = 'neighbourhoods.city-where-to-stay';
 const page = (entity, language, market, keyword) => build({ family: FAMILY, surface: 'areas', entity, language, market, keyword });
@@ -112,11 +119,10 @@ test('the resolver refuses a different question about the same city', () => {
   assert.equal(cityOf('stadtteile berlin', 'de-DE', covered).cityId, 2950159);
 });
 
-test('a city with demand and no district data is reported rather than dropped', () => {
+test('a city with demand and no district data is reported rather than dropped', research, () => {
   // The head term is stripped at a word boundary. A plain substring test
   // matched `dzielnice w` inside `dzielnice warszawy`, left `arszawy`, and
-  // silently turned the largest Areas keyword measured anywhere, seventeen
-  // thousand a month, into a row that was not a city.
+  // silently turned the largest Areas keyword measured anywhere into a row that was not a city.
   const covered = new Set(cityIds());
   const warsaw = cityOf('dzielnice warszawy', 'pl-PL', covered);
   assert.equal(warsaw.cityId, undefined);
@@ -124,7 +130,7 @@ test('a city with demand and no district data is reported rather than dropped', 
   assert.equal(CITY_NAMES['pl-PL'].warszawy, 756135);
 
   const r = measureAreas();
-  assert.ok(r.unservedDemand.some((x) => x.startsWith('dzielnice warszawy: 17000')), 'the Warsaw gap is not reported');
+  assert.ok(r.unservedDemand.some((x) => x.startsWith('dzielnice warszawy: ')), 'the Warsaw gap is not reported');
   assert.ok(r.skipped.noDistrictData > 20, 'only ' + r.skipped.noDistrictData + ' rows were refused for want of district data');
   // Every pair that was planned resolved to a city the source actually covers.
   for (const row of r.rows) assert.ok(covered.has(String(row.entity)), row.entity + ' was planned without district data');

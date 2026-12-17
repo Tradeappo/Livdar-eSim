@@ -6,12 +6,12 @@
 // them: it is perfectly consistent with itself and about the wrong place.
 //
 // /en/cost-of-living/colombia/ was published for `cost of living in colorado`,
-// two thousand six hundred searches a month in the United States, and its H1
+// a measured United States keyword, and its H1
 // read `Cost of living in Colorado` above a body about Colombia. The stem rule
 // that exists to forgive a Polish locative accepted four shared letters out of
 // eight and, because no other country begins `colo`, returned a single
 // confident hit. The same arithmetic gave `feiertage niedersachsen 2026`,
-// forty-seven thousand a month, a second page about the Netherlands next to the
+// a large measured keyword, a second page about the Netherlands next to the
 // correct page about Lower Saxony, so one keyword paid for two pages.
 //
 // So this test asks the one question the derivation cannot: does the keyword
@@ -112,7 +112,9 @@ test('the corrections the audit found are recorded and applied', () => {
 
     const spec = specs.find((s) => s.path === c.path);
     assert.ok(spec, c.path + ' is not in any cohort manifest');
-    assert.equal(spec.volume, 0, c.path + ' still claims the volume the withdrawn keyword carried');
+    // The public manifest carries no volume at all (private research); where a
+    // volume is present it must be the zero the correction set.
+    assert.ok(spec.volume == null || spec.volume === 0, c.path + ' still claims the volume the withdrawn keyword carried');
     assert.equal(spec.keywordCorrected.was, c.was);
   }
 });

@@ -46,6 +46,23 @@ test('ordinary engineering text is not flagged', () => {
   ]) assert.deepEqual(rules(path, text), [], path + ': ' + text);
 });
 
+test('competitor metrics, code prose and the migrated Atlas paths are caught', () => {
+  assert.deepEqual(rules('c.json', '{"domain": "example.com", "organicTraffic": 199650}'), ['research_metrics']);
+  assert.deepEqual(rules('c.json', '{"cluster": "x", "measured": {"bestVolume": 910}}'), ['research_metrics']);
+  assert.deepEqual(rules('c.js', "  // concerts in chicago is 13,000 searches a month"), ['searches_count']);
+  assert.deepEqual(rules('c.js', "  evidence: 'hotels near a venue, measured at difficulty 2'"), ['difficulty_figure']);
+  assert.deepEqual(rules('c.js', "  // the page takes 23,945 visits"), ['visits_figure']);
+  assert.deepEqual(rules('c.js', "  coliving: { cpcAnchorUsd: 0.8 }"), ['research_literal']);
+  // Not research: a statistical classification code, a unit, a salary example.
+  assert.deepEqual(rules('e.json', '{"coicop": "CPC1", "label": "Food"}'), []);
+  assert.deepEqual(rules('e.md', 'Eurostat CPC1 is a product classification.'), []);
+  assert.deepEqual(rules('s.js', "question: 'I have 4,000 a month and I work in tech'"), []);
+  // The Atlas exceptions of the first audit are gone: those paths are no longer exempt.
+  for (const p of ['data/atlas/measurements/x.json', 'reports/atlas/x.md', 'lib/atlas/verticals.js', 'scripts/atlas/x.mjs', 'data/keyword-research.json']) {
+    assert.equal(isBaselined(p), false, p + ' is still exempt');
+  }
+});
+
 test('the baseline lists only existing paths, each with a reason', () => {
   const b = JSON.parse(readFileSync(new URL('../scripts/seo/sensitive-data-baseline.json', import.meta.url), 'utf8'));
   const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n');

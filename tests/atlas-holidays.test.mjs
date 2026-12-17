@@ -7,6 +7,13 @@ import { forCountry, forSubdivision, subdivisions, countries, store, weekdayOf, 
 import { build, words, PACKS } from '../lib/atlas/atlas-model.js';
 import { FAMILIES } from '../lib/atlas/verticals.js';
 
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
 const LANGS = ['en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ja'];
 const country = (entity, language) => build({ family: 'events.country-holidays', surface: 'pulse', entity, language, market: 'en-US', keyword: 'x' });
 const region = (entity, language) => build({ family: 'events.subdivision-holidays', surface: 'pulse', entity, language, market: 'en-US', keyword: 'x' });
@@ -169,7 +176,7 @@ test('an unqualified head term means the market own country, and a region does n
   assert.equal(regionTable('en').get('bavaria'), 'DE-BY');
 });
 
-test('the demand the source cannot serve is measured rather than dropped', () => {
+test('the demand the source cannot serve is measured rather than dropped', research, () => {
   const r = measureCountries();
   assert.ok(r.pairs >= 8, 'only ' + r.pairs + ' country pages');
   // Brazil is the largest measured demand in the programme and none of it can

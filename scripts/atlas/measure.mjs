@@ -21,9 +21,9 @@ import { FAMILIES, priorityOf, familyPrior } from '../../lib/atlas/verticals.js'
 import { entityPools, scopeEntities } from '../../lib/atlas/inventory.js';
 import { phrasingsFor, expand } from '../../lib/atlas/keywords/phrasings.js';
 import { measurement, confidenceFor } from '../../lib/atlas/keywords/model.js';
+import { researchUrl, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const DATA = new URL('../../data/atlas/', import.meta.url);
-const STORE = new URL('measurements.json', DATA);
 const PLAN = new URL('measurement-plan.json', DATA);
 
 // Entities are taken in the order the inventory already ranks them: the
@@ -84,14 +84,16 @@ export function planKeywords({ market, limit = 600, families = null, entityCap =
 const REGION_NAMES = { US: 'the US', GB: 'the UK', DE: 'Germany', IT: 'Italy', ES: 'Spain', FR: 'France', NL: 'the Netherlands', PL: 'Poland', BR: 'Brazil', JP: 'Japan', TW: 'Taiwan' };
 const regionName = (m) => REGION_NAMES[m.region] || m.region;
 
+// The normalised measurement store is private research (Tradeappo/seo-data):
+// it is read from and written to SEO_DATA_DIR only, never to this tree.
 export function loadStore() {
-  if (!existsSync(STORE)) return { note: 'Normalised demand measurements. Every row names the provider, the date, the cost and the checksum of the response it came from.', rows: [] };
+  const STORE = researchUrl('data/atlas/measurements.json');
+  if (!STORE || !existsSync(STORE)) return { note: 'Normalised demand measurements. Every row names the provider, the date, the cost and the checksum of the response it came from.', rows: [] };
   return JSON.parse(readFileSync(STORE, 'utf8'));
 }
 
 export function saveStore(store) {
-  mkdirSync(DATA, { recursive: true });
-  writeFileSync(STORE, JSON.stringify(store, null, 1) + '\n');
+  writeFileSync(researchWriteUrl('data/atlas/measurements.json'), JSON.stringify(store, null, 1) + '\n');
 }
 
 // Ahrefs returns one object per keyword. Attribution back to the family and

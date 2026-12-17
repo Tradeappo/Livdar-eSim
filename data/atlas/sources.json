@@ -451,7 +451,7 @@
    "refresh": "yearly",
    "maxAgeDays": 200,
    "builtOn": "2026-09-24",
-   "coverage": "COUNTRY_READY for 36 countries in the 2026 and 2027 window. Brazil is in the data set and stops at 2025, so it is excluded: feriados 2026 is 705,000 searches a month and cannot be answered from this source.",
+   "coverage": "COUNTRY_READY for 36 countries in the 2026 and 2027 window. Brazil is in the data set and stops at 2025, so it is excluded: feriados 2026 is the largest holiday demand measured (figure in seo-data) and cannot be answered from this source.",
    "ingest": "scripts/atlas/ingest/public-holidays.mjs",
    "store": "data/atlas/sources/events/public-holidays.json",
    "freshnessClass": "reference"

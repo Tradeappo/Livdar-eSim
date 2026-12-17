@@ -7,6 +7,13 @@ import { neighbours, store as colStore } from '../lib/atlas/cost-of-living.js';
 import { build, PACKS } from '../lib/atlas/atlas-model.js';
 import { plain } from '../lib/atlas/content/country-forms.js';
 
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
 const LANGS = ['en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ja'];
 const isoList = () => { resetCaches(); return [...sourceCoverage()['cost-of-living-verified']]; };
 
@@ -53,7 +60,7 @@ test('a place inside a country is not demand for the country', () => {
 
 test('a name that is a country somewhere and a state here is refused here', () => {
   const iso = isoList();
-  // `cost of living in georgia` is 1,400 a month in the United States and is
+  // `cost of living in georgia` is N a month in the United States and is
   // about Atlanta, not Tbilisi. The identical remainder in Italian is the
   // country, so this has to be per market rather than global.
   assert.ok(AMBIGUOUS['en-US'].has('georgia'));
@@ -85,8 +92,8 @@ test('inflection and colloquial names resolve, and a shared first word does not'
   assert.equal(stemMatch('austrii', [{ iso: 'AT', name: 'austria' }, { iso: 'AU', name: 'australia' }]), 'AT');
   assert.equal(stemMatch('australii', [{ iso: 'AT', name: 'austria' }, { iso: 'AU', name: 'australia' }]), 'AU');
 
-  // What the rule must never do again. `cost of living in colorado` was two
-  // thousand six hundred searches a month and it built a page about Colombia,
+  // What the rule must never do again. `cost of living in colorado` had
+  // real measured demand and it built a page about Colombia,
   // because four shared letters out of eight cleared a fifty-five per cent bar.
   // `feiertage niedersachsen 2026` was forty-seven thousand and it built a
   // second page about the Netherlands, on the same arithmetic, next to the
@@ -100,7 +107,7 @@ test('inflection and colloquial names resolve, and a shared first word does not'
   assert.equal(countryOf('average salary in indiana', 'en-US', iso).iso2, undefined);
 });
 
-test('the measurement only plans pages the source and the language can carry', async () => {
+test('the measurement only plans pages the source and the language can carry', research, async () => {
   const r = measure();
   const { subject } = await import('../lib/atlas/content/country-forms.js');
   const covered = sourceCoverage()['cost-of-living-verified'];

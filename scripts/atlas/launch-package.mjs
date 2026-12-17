@@ -23,6 +23,7 @@ import { words } from '../../lib/atlas/atlas-model.js';
 import { byKeyword, analyse, byMarket } from '../../lib/atlas/serp.js';
 import { CONFIDENCE } from '../../lib/atlas/sources/provenance.js';
 import { rootFrom } from '../../lib/atlas/repo-root.js';
+import { researchUrl, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = rootFrom(import.meta.url);
 export const COHORTS = ['001', '002'];
@@ -87,7 +88,10 @@ export function build() {
     const manifestUrl = new URL('data/atlas/cohorts/cohort-' + cohort + '.json', ROOT);
     const modelsUrl = new URL('data/atlas/cohorts/cohort-' + cohort + '-pages.json', ROOT);
     if (!existsSync(manifestUrl) || !existsSync(modelsUrl)) { missing.push(cohort); continue; }
-    const manifest = read('data/atlas/cohorts/cohort-' + cohort + '.json');
+    // The public manifest has no volume, difficulty or expected value: those
+    // are private research. With SEO_DATA_DIR the original manifest is read.
+    const privateManifest = researchUrl('data/atlas/cohorts/cohort-' + cohort + '.json');
+    const manifest = privateManifest ? JSON.parse(readFileSync(privateManifest, 'utf8')) : read('data/atlas/cohorts/cohort-' + cohort + '.json');
     const models = new Map(read('data/atlas/cohorts/cohort-' + cohort + '-pages.json').pages.map((m) => [m.path, m]));
 
     for (const p of manifest.pages) {
@@ -156,8 +160,8 @@ export function build() {
 if (import.meta.url === 'file://' + process.argv[1]) {
   const r = build();
   if (process.argv.includes('--write')) {
-    mkdirSync(new URL('data/atlas/cohorts/', ROOT), { recursive: true });
-    writeFileSync(new URL('data/atlas/cohorts/launch-package.json', ROOT), JSON.stringify(r, null, 1) + '\n');
+    // The package carries demand and SERP figures: written to seo-data only.
+    writeFileSync(researchWriteUrl('data/atlas/cohorts/launch-package.json'), JSON.stringify(r, null, 1) + '\n');
   }
   const { rows, ...summary } = r;
   console.log(JSON.stringify(summary, null, 1));

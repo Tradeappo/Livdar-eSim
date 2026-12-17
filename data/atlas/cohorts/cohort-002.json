@@ -212,7 +212,6 @@
   },
   "entities": 124,
   "languages": 9,
-  "totalVolume": 1723300,
   "highShare": 78.8,
   "measurability": {
    "events.subdivision-holidays": {
@@ -300,15 +299,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage nrw 2026",
-   "volume": 202000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 199980,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -341,15 +336,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "jours fériés 2026",
-   "volume": 181000,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 175570,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -398,15 +389,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage bayern 2026",
-   "volume": 149000,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 146020,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -439,15 +426,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "feestdagen 2026",
-   "volume": 95000,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 92150,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -484,15 +467,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage 2026",
-   "volume": 90000,
-   "difficulty": 12,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 79200,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -545,15 +524,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage bw 2026",
-   "volume": 75000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 74250,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -586,15 +561,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage hessen 2026",
-   "volume": 70000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -627,15 +598,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "dni wolne od pracy 2026",
-   "volume": 67000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 67000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -668,16 +635,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit japan",
-   "volume": 51000,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 49470,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -724,15 +687,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos madrid 2026",
-   "volume": 48000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 47520,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -765,15 +724,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage niederlande",
-   "volume": 0,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 0,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -817,15 +772,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage niedersachsen 2026",
-   "volume": 47000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 47000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -858,15 +809,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage berlin 2026",
-   "volume": 44000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 43560,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -899,15 +846,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen france",
-   "volume": 32000,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 31040,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -948,15 +891,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "durchschnittsgehalt deutschland",
-   "volume": 29000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 29000,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1005,15 +944,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage sachsen 2026",
-   "volume": 26000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 26000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1046,15 +981,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio italia",
-   "volume": 19000,
-   "difficulty": 5,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 18050,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1095,15 +1026,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "salario medio españa",
-   "volume": 17000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 17000,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1152,15 +1079,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage brandenburg 2026",
-   "volume": 12000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 12000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1193,16 +1116,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit costa rica",
-   "volume": 13000,
-   "difficulty": 8,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 11960,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1249,16 +1168,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit iceland",
-   "volume": 12000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 11880,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1297,15 +1212,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "how much rent can i afford",
-   "volume": 18000,
-   "difficulty": 38,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 11160,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -1359,15 +1270,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "家賃 目安",
-   "volume": 9800,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 9800,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -1421,15 +1328,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos 2026",
-   "volume": 10000,
-   "difficulty": 6,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 9400,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1470,16 +1373,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit greece",
-   "volume": 9500,
-   "difficulty": 5,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 9025,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1518,15 +1417,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage thüringen 2026",
-   "volume": 8800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 8800,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1559,16 +1454,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "beste reisezeit thailand",
-   "volume": 8800,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 8712,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1615,15 +1506,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos galicia 2026",
-   "volume": 8700,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 8700,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1656,16 +1543,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "barrios de madrid",
-   "volume": 8300,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 8217,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -1704,16 +1587,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit thailand",
-   "volume": 8700,
-   "difficulty": 10,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 7830,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1760,15 +1639,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "gemiddeld salaris nederland",
-   "volume": 8400,
-   "difficulty": 9,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 7644,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1801,16 +1676,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit switzerland",
-   "volume": 7700,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 7546,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1849,16 +1720,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in tokyo",
-   "volume": 8100,
-   "difficulty": 7,
-   "cpcUsd": 0.3,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 7533,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -1893,16 +1760,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit italy",
-   "volume": 7600,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 7448,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1941,16 +1804,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "costa rica beste reisezeit",
-   "volume": 6600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 6600,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1997,16 +1856,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit portugal",
-   "volume": 6500,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 6370,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2045,16 +1900,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "quand partir en thailande",
-   "volume": 6400,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 6336,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2101,16 +1952,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit vietnam",
-   "volume": 6400,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 6208,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2161,16 +2008,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "beste reisezeit japan",
-   "volume": 6000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 5940,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2217,16 +2060,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "berlin stadtteile",
-   "volume": 6300,
-   "difficulty": 6,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 5922,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2257,15 +2096,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "giorni festivi 2026",
-   "volume": 5900,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 5841,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2302,16 +2137,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in paris",
-   "volume": 5800,
-   "difficulty": 6,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 5452,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2370,16 +2201,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "hamburg stadtteile",
-   "volume": 5300,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 5141,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2410,15 +2237,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos comunidad valenciana 2026",
-   "volume": 4800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 4800,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2451,16 +2274,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit spain",
-   "volume": 4800,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 4656,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2499,15 +2318,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage frankreich 2026",
-   "volume": 4600,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 4600,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2556,15 +2371,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "huurverhoging 2026",
-   "volume": 4400,
-   "difficulty": 0,
-   "cpcUsd": 0.08,
    "sources": [
     "rent-index-verified"
    ],
    "axis": "audience",
    "band": "winnable",
-   "expectedValue": 4400,
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -2594,15 +2405,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos cataluña 2026",
-   "volume": 7200,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 4320,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2635,16 +2442,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "quand partir au vietnam",
-   "volume": 4200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 4200,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2695,16 +2498,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "vietnam beste reisezeit",
-   "volume": 4100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 4100,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2755,16 +2554,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in london",
-   "volume": 3900,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3822,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2823,15 +2618,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage österreich 2026",
-   "volume": 3800,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3800,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -2864,15 +2655,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage saarland 2026",
-   "volume": 3800,
-   "difficulty": 0,
-   "cpcUsd": 0.05,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3800,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2905,16 +2692,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "costa rica quand partir",
-   "volume": 3800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3800,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2961,16 +2744,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in amsterdam",
-   "volume": 3700,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3626,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3009,16 +2788,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "quand partir au mexique",
-   "volume": 3600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3600,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3057,15 +2832,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "feestdagen duitsland",
-   "volume": 3700,
-   "difficulty": 4,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3552,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3118,15 +2889,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "irl 2026",
-   "volume": 4300,
-   "difficulty": 18,
-   "cpcUsd": 0.01,
    "sources": [
     "rent-index-verified"
    ],
    "axis": "audience",
    "band": "winnable",
-   "expectedValue": 3526,
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -3156,16 +2923,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "quand partir au japon",
-   "volume": 3500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3500,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3212,16 +2975,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit croatia",
-   "volume": 3500,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3430,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3260,16 +3019,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit peru",
-   "volume": 3400,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3366,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3308,16 +3063,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "beste reisezeit mexiko",
-   "volume": 3300,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3267,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3356,15 +3107,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos castilla la mancha 2026",
-   "volume": 3200,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3200,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3397,15 +3144,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos baleares 2026",
-   "volume": 3100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3100,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3438,16 +3181,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "vietnam quando andare",
-   "volume": 3100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3100,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3498,16 +3237,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "best time to visit turkey",
-   "volume": 3100,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3069,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3546,15 +3281,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "średnie zarobki w polsce",
-   "volume": 3500,
-   "difficulty": 13,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 3045,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -3603,16 +3334,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "barrios de barcelona",
-   "volume": 2900,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2842,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3659,16 +3386,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in barcelona",
-   "volume": 2900,
-   "difficulty": 8,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2668,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3715,15 +3438,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage italien 2026",
-   "volume": 2600,
-   "difficulty": 0,
-   "cpcUsd": 0.06,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2600,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -3760,15 +3479,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage schweiz 2026",
-   "volume": 2600,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2574,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -3805,15 +3520,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "quanto custa viajar",
-   "volume": 2600,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2574,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -3850,16 +3561,12 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "bairros de sao paulo",
-   "volume": 2500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2500,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3890,15 +3597,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos andalucia 2026",
-   "volume": 2500,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2475,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3931,15 +3634,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in thailand",
-   "volume": 2600,
-   "difficulty": 7,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2418,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -3981,15 +3680,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in new zealand",
-   "volume": 2400,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2400,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -4023,15 +3718,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos murcia 2026",
-   "volume": 2400,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2400,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -4064,15 +3755,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in colombia",
-   "volume": 0,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 0,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -4113,15 +3800,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in australia",
-   "volume": 2300,
-   "difficulty": 8,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2116,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4179,15 +3862,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos castilla y leon 2026",
-   "volume": 2100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2100,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -4220,15 +3899,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos navarra 2026",
-   "volume": 2100,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2100,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4261,16 +3936,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "quartieri di napoli",
-   "volume": 2000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2000,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4301,15 +3972,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in canada",
-   "volume": 2200,
-   "difficulty": 10,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1980,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4343,16 +4010,12 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "dzielnice wrocławia",
-   "volume": 2000,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1980,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4383,15 +4046,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in costa rica",
-   "volume": 2100,
-   "difficulty": 7,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1953,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4425,16 +4084,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in chicago",
-   "volume": 2200,
-   "difficulty": 12,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1936,
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4469,15 +4124,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos canarias 2026",
-   "volume": 1900,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1900,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4510,16 +4161,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in madrid",
-   "volume": 1900,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1900,
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4558,15 +4205,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen portugal",
-   "volume": 1900,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1900,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -4603,15 +4246,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in panama",
-   "volume": 1800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1800,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4645,16 +4284,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in montreal",
-   "volume": 1800,
-   "difficulty": 4,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1728,
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4689,15 +4324,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten deutschland",
-   "volume": 2200,
-   "difficulty": 23,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1694,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -4727,16 +4358,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in bangkok",
-   "volume": 1700,
-   "difficulty": 5,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1615,
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4771,15 +4398,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in puerto rico",
-   "volume": 1600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1600,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4813,16 +4436,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "quartieri new york",
-   "volume": 1600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1600,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4881,15 +4500,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in vietnam",
-   "volume": 1600,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1584,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4923,15 +4538,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos asturias 2026",
-   "volume": 1500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1500,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4964,15 +4575,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in china",
-   "volume": 1500,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1455,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -5010,16 +4617,12 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "dzielnice gdańska",
-   "volume": 1600,
-   "difficulty": 13,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1392,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5050,15 +4653,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos cantabria 2026",
-   "volume": 1300,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1300,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -5091,15 +4690,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "festivos extremadura 2026",
-   "volume": 1300,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1300,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -5132,16 +4727,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where to stay in new york",
-   "volume": 1700,
-   "difficulty": 24,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1292,
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -5200,15 +4791,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na argentina",
-   "volume": 1200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1200,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -5238,16 +4825,12 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "dzielnice nowego jorku",
-   "volume": 1200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1200,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5306,16 +4889,12 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "bairros de nova york",
-   "volume": 1200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1200,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5374,16 +4953,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "barrios de nueva york",
-   "volume": 1100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1100,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5442,16 +5017,12 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "dzielnice paryża",
-   "volume": 1100,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1089,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5510,15 +5081,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen allemagne",
-   "volume": 1100,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1089,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -5567,15 +5134,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ドイツ 祝日",
-   "volume": 1000,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -5628,15 +5191,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "dni wolne w niemczech 2026",
-   "volume": 1000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1000,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -5689,16 +5248,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "london stadtteile",
-   "volume": 1000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1000,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5757,15 +5312,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "wohin auswandern",
-   "volume": 1000,
-   "difficulty": 0,
-   "cpcUsd": 0.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1000,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -5830,15 +5381,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen espagne",
-   "volume": 1000,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1000,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -5887,15 +5434,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "feestdagen belgie",
-   "volume": 1400,
-   "difficulty": 30,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 980,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -5932,16 +5475,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "new york stadtteile",
-   "volume": 2300,
-   "difficulty": 58,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 966,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6000,16 +5539,12 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "köln stadtteile",
-   "volume": 1500,
-   "difficulty": 38,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 930,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6040,16 +5575,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "barrios de londres",
-   "volume": 900,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 900,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6108,15 +5639,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "melhor pais para morar",
-   "volume": 900,
-   "difficulty": 0,
-   "cpcUsd": 0.04,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 900,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -6181,15 +5708,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen luxembourg",
-   "volume": 900,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 900,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6222,15 +5745,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen pologne",
-   "volume": 900,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 900,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -6279,15 +5798,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida no brasil",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -6317,16 +5832,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "quartieri di londra",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6385,16 +5896,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "quartieri parigi",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6453,15 +5960,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "wie viel miete kann ich mir leisten",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": 0.45,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -6515,15 +6018,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen italie",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -6564,15 +6063,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio germania",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6621,15 +6116,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio polonia",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6678,15 +6169,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio romania",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6723,16 +6210,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "new york quartiers",
-   "volume": 800,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 792,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6791,16 +6274,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "wijken amsterdam",
-   "volume": 700,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 700,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6839,15 +6318,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "feiertage sachsen-anhalt 2026",
-   "volume": 1100,
-   "difficulty": null,
-   "cpcUsd": 0.04,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 660,
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -6880,15 +6355,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten thailand",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -6930,15 +6401,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "フランス 祝日",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -6987,15 +6454,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "durchschnittsgehalt polen",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7044,15 +6507,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen roumanie",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7089,15 +6548,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio spagna",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7146,15 +6601,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "zarobki w niemczech",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7203,15 +6654,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "south africa public holidays 2026",
-   "volume": 600,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 588,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -7248,16 +6695,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "barrios de paris",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7316,16 +6759,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "quartiers de londres",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7384,16 +6823,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "les quartiers de barcelone",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7440,16 +6875,12 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "東京 ハイキング",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -7480,15 +6911,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "salario medio alemania",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7537,16 +6964,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "paris quartiers",
-   "volume": 450,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 450,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7605,16 +7028,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "senderismo barcelona",
-   "volume": 450,
-   "difficulty": 0,
-   "cpcUsd": 0.06,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 450,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -7645,15 +7064,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "salaire moyen danemark",
-   "volume": 450,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 450,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7698,15 +7113,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio danimarca",
-   "volume": 450,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 450,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7751,16 +7162,12 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "bairros de londres",
-   "volume": 400,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 400,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7819,16 +7226,12 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "東京 サイクリング",
-   "volume": 400,
-   "difficulty": 0,
-   "cpcUsd": 0.04,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 400,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -7859,15 +7262,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio francia",
-   "volume": 400,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 400,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7908,15 +7307,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "onde ficar",
-   "volume": 400,
-   "difficulty": 2,
-   "cpcUsd": 0.2,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 392,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -7981,15 +7376,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida no uruguai",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8019,16 +7410,12 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "bairros de paris",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -8087,16 +7474,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "trekking vicino milano",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": 0.05,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -8127,15 +7510,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "stipendio medio austria",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -8168,15 +7547,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "zarobki w czechach",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8213,15 +7588,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "zarobki w szwecji",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8254,15 +7625,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "durchschnittsgehalt spanien",
-   "volume": 350,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 347,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8311,16 +7678,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "wijken londen",
-   "volume": 300,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 300,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -8379,15 +7742,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "durchschnittsgehalt tschechien",
-   "volume": 300,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 300,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8424,15 +7783,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "zarobki w danii",
-   "volume": 300,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 300,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8477,15 +7832,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "cout de la vie ile maurice",
-   "volume": 300,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 297,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8515,15 +7866,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten usa",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8557,15 +7904,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "cout de la vie albanie",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8603,15 +7946,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "cout de la vie en australie",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8669,15 +8008,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in australia",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8735,16 +8070,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "wijken parijs",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -8803,15 +8134,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "durchschnittsgehalt dänemark",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8856,15 +8183,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "salario medio francia",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8905,16 +8228,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "rutas de senderismo madrid",
-   "volume": 250,
-   "difficulty": 2,
-   "cpcUsd": 0.02,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 245,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -8945,15 +8264,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "feriados portugal 2026",
-   "volume": 350,
-   "difficulty": null,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 210,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -8986,15 +8301,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten australien",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9052,16 +8363,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "wijken barcelona",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -9108,16 +8415,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "escursioni vicino roma",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.25,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9148,15 +8451,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "dove alloggiare",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.4,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -9221,15 +8520,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "salario medio portugal",
-   "volume": 200,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 198,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -9266,16 +8561,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "hiking near san francisco",
-   "volume": 200,
-   "difficulty": 5,
-   "cpcUsd": 0.02,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 190,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9310,15 +8601,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in albania",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9356,15 +8643,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in cina",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9402,15 +8685,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "オーストラリア 生活費",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9468,15 +8747,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "マレーシア 生活費",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9506,15 +8781,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "フィリピン 生活費",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9544,15 +8815,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w tajlandii",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9594,15 +8861,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "subida del alquiler 2026",
-   "volume": 250,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "rent-index-verified"
    ],
    "axis": "audience",
    "band": "unknown",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -9632,15 +8895,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "adeguamento istat affitto",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "rent-index-verified"
    ],
    "axis": "audience",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -9670,15 +8929,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "salario medio italia",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -9719,15 +8974,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "salario medio polonia",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -9776,15 +9027,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "gemiddeld salaris spanje",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -9833,16 +9080,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "wandelen in amsterdam",
-   "volume": 150,
-   "difficulty": 2,
-   "cpcUsd": 0.15,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 147,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9873,15 +9116,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "mietpreisentwicklung",
-   "volume": 150,
-   "difficulty": 5,
-   "cpcUsd": 0.15,
    "sources": [
     "rent-index-verified"
    ],
    "axis": "audience",
    "band": "winnable",
-   "expectedValue": 143,
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -9911,15 +9150,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "hoeveel huur kan ik betalen",
-   "volume": 150,
-   "difficulty": 18,
-   "cpcUsd": 0.3,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 123,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -9973,15 +9208,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "giorni festivi svizzera 2026",
-   "volume": 200,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 120,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10018,15 +9249,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "feriados mexico 2026",
-   "volume": 200,
-   "difficulty": null,
-   "cpcUsd": 0,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 120,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10063,16 +9290,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "randonnee nice",
-   "volume": 150,
-   "difficulty": 31,
-   "cpcUsd": 0.15,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 103,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10103,15 +9326,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszt przeprowadzki",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10144,15 +9363,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "ou s'expatrier",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10217,15 +9432,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "which country should i move to",
-   "volume": 100,
-   "difficulty": 5,
-   "cpcUsd": 0.06,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 95,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10290,16 +9501,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "fietsen in amsterdam",
-   "volume": 100,
-   "difficulty": 6,
-   "cpcUsd": 0.35,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 94,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10330,15 +9537,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "public holidays in germany 2026",
-   "volume": 150,
-   "difficulty": 39,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 92,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10391,15 +9594,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "ou dormir",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": 0.45,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -10464,15 +9663,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en españa",
-   "volume": 90,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 88,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10502,16 +9697,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "courir a lyon",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10542,15 +9733,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "donde alojarse",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": 0.35,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -10615,16 +9802,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "running in new york",
-   "volume": 80,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 79,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10659,15 +9842,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w albanii",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10705,16 +9884,12 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "東京 ランニング",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": 0.04,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10745,15 +9920,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "ländervergleich",
-   "volume": 70,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 69,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -10785,15 +9956,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "public holidays in spain 2026",
-   "volume": 100,
-   "difficulty": 35,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 65,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10834,15 +10001,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w australii",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10900,15 +10063,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "dias festivos francia 2026",
-   "volume": 100,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 60,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10957,15 +10116,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "giorni festivi francia 2026",
-   "volume": 100,
-   "difficulty": null,
-   "cpcUsd": 0.01,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 60,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11014,15 +10169,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "jours feries geneve 2026",
-   "volume": 100,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 60,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11055,16 +10206,12 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "札幌 ハイキング",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11095,16 +10242,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "swimming in miami",
-   "volume": 90,
-   "difficulty": 36,
-   "cpcUsd": 0.25,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 58,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11139,16 +10282,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "velo a paris",
-   "volume": 100,
-   "difficulty": 45,
-   "cpcUsd": 0.45,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 55,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11179,15 +10318,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "jours feries luxembourg 2026",
-   "volume": 90,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 54,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11220,15 +10355,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en australia",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11286,15 +10417,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida estados unidos",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11328,16 +10455,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "randonnee pres de lyon",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": 0.15,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11368,16 +10491,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "correre a milano",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11408,15 +10527,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where should i stay",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -11481,15 +10596,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "jours feries belgique 2026",
-   "volume": 70,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 42,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11526,16 +10637,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "running in miami",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": 0.7,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11570,16 +10677,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "running in san francisco",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": 0.7,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11614,15 +10717,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "dove trasferirsi all'estero",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11687,15 +10786,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "calculer son loyer maximum",
-   "volume": 40,
-   "difficulty": 3,
-   "cpcUsd": 0.35,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 39,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -11749,16 +10844,12 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "大阪 ランニング",
-   "volume": 60,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 36,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11789,16 +10880,12 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "courir a paris",
-   "volume": 90,
-   "difficulty": 65,
-   "cpcUsd": 0.03,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "long-shot",
-   "expectedValue": 31,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11829,15 +10916,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "levensonderhoud curacao",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11867,16 +10950,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "correr en madrid",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": 0.35,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11907,16 +10986,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "correre a roma",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11947,16 +11022,12 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "bici a milano",
-   "volume": 30,
-   "difficulty": 7,
-   "cpcUsd": 0.1,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 28,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11987,15 +11058,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "wo übernachten",
-   "volume": 40,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 24,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -12060,15 +11127,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "naar welk land emigreren",
-   "volume": 30,
-   "difficulty": 19,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 24,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -12133,15 +11196,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "levensonderhoud denemarken",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -12171,15 +11230,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "kosten levensonderhoud griekenland",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -12209,15 +11264,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "paesi dove si vive con poco",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -12250,15 +11301,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "donde emigrar",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -12323,15 +11370,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "dias festivos mexico 2026",
-   "volume": 30,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 18,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -12368,16 +11411,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cycling in new york",
-   "volume": 20,
-   "difficulty": 21,
-   "cpcUsd": 0.5,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 16,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -12412,15 +11451,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "waar overnachten",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -12485,16 +11520,12 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "hardlopen in amsterdam",
-   "volume": 10,
-   "difficulty": 1,
-   "cpcUsd": 0.9,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -12525,15 +11556,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "海外移住 おすすめ 国",
-   "volume": 10,
-   "difficulty": 0,
-   "cpcUsd": 0.25,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -12598,16 +11625,12 @@
    "market": "en-US",
    "language": "en",
    "keyword": "hiking near new york",
-   "volume": 10,
-   "difficulty": 11,
-   "cpcUsd": 0.04,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 9,
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -12642,16 +11665,12 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "correr en barcelona",
-   "volume": 20,
-   "difficulty": 62,
-   "cpcUsd": null,
    "sources": [
     "geonames-cities",
     "climate-normals-verified"
    ],
    "axis": "language",
    "band": "long-shot",
-   "expectedValue": 8,
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -12682,15 +11701,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "jours feries guadeloupe 2026",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -12723,15 +11738,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "giorni festivi lombardia 2026",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "events-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -12764,15 +11775,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "calcular presupuesto de viaje",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -12809,15 +11816,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "quanto custa morar fora",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -12851,15 +11854,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "gdzie się zatrzymać",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",

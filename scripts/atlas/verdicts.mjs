@@ -15,6 +15,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { PHRASINGS } from '../../lib/atlas/keywords/phrasings.js';
+import { researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 // Turn a measured keyword back into the pattern that produced it by removing
 // the entity name. The entity list comes from the measured set itself, so
@@ -78,8 +79,6 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     units += j.unitsTotal || 0;
   }
   const v = verdicts(rows);
-  const dir = new URL('../../reports/atlas/', import.meta.url);
-  mkdirSync(dir, { recursive: true });
   const report = {
     generatedAt: new Date().toISOString(),
     provider: 'ahrefs',
@@ -96,6 +95,6 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     },
     verdicts: v,
   };
-  writeFileSync(new URL('phrasing-verdicts.json', dir), JSON.stringify(report, null, 1) + '\n');
+  writeFileSync(researchWriteUrl('reports/atlas/phrasing-verdicts.json'), JSON.stringify(report, null, 1) + '\n');
   console.log(JSON.stringify({ ...report, verdicts: v.map((x) => x.pattern + ' | med ' + x.medianVolume + ' | best ' + x.bestVolume + ' | ' + x.verdict.split(':')[0]) }, null, 1));
 }

@@ -21,8 +21,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { DESTINATIONS, REGIONS } from '../lib/destinations.js';
 import { authoredIds, contentLocales, publishedDestinationIds, publishedGuideSlugs, publishedRegionIds } from '../lib/content/index.js';
 import { loadRegistry } from './publication.mjs';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
-const plan = JSON.parse(readFileSync(new URL('../data/plan-report.json', import.meta.url), 'utf8'));
+const plan = JSON.parse(readFileSync(requireResearch('data/plan-report.json'), 'utf8'));
 
 export const MARKET_TO_LOCALE = {
   'en-us': 'en', 'en-gb': 'en', 'de-de': 'de', 'ro-ro': 'ro', 'ja-jp': 'ja', 'zh-Hant-tw': 'zh-Hant',
@@ -78,7 +79,7 @@ export function buildInventory() {
       seen.add(key);
       if (NEEDS_VERIFIED_DATA[type]) return add(type, locale, topic, 'blocked_data', NEEDS_VERIFIED_DATA[type]);
       if (!live.includes(locale)) return add(type, locale, topic, 'blocked_market', 'locale not open');
-      return add(type, locale, topic, 'eligible', 'topic above the 500 a month floor; check whether a live guide already covers it');
+      return add(type, locale, topic, 'eligible', 'topic above the N a month floor; check whether a live guide already covers it');
     });
   });
 
@@ -115,9 +116,9 @@ export function buildInventory() {
     reconciliation: {
       handoffDeclared: 1342,
       handoffRowSum: 1331,
-      handoffNote: 'The 16 September handoff declared 1,342 but its page plan rows add up to 1,331; its cluster table adds up to 1,334. None of the three is produced by a committed script. The gap of 11 equals one page per market for the 11 markets the handoff counted, the same size as its Homepage row, which points to that row being counted twice. It cannot be proven from the repo because the handoff figures were written by hand.',
+      handoffNote: 'The N September handoff declared N but its page plan rows add up to N; its cluster table adds up to N. None of the three is produced by a committed script. The gap of N equals one page per market for the N markets the handoff counted, the same size as its Homepage row, which points to that row being counted twice. It cannot be proven from the repo because the handoff figures were written by hand.',
       researchPlanNow: plan.plan.total,
-      researchPlanNote: 'scripts/plan-report.mjs recomputes the plan from data/ on every run: 1,285 pages over 12 research markets. It counts en-us and en-gb separately.',
+      researchPlanNote: 'scripts/plan-report.mjs recomputes the plan from data/ on every run: N pages over N research markets. It counts en-us and en-gb separately.',
       distinctUrls: rows.filter((r) => r.state !== 'rejected').length,
       distinctUrlsNote: 'The inventory converts research markets into site locales. English is one set of URLs, so en-us and en-gb pages that share a destination or a topic collapse into one URL.',
     },

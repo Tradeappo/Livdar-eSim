@@ -6,8 +6,10 @@
 // comes out of it was returned by Ahrefs with a real volume.
 
 import { readFileSync } from 'node:fs';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
-const load = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
+// The keyword files are private research (Tradeappo/seo-data, data-research/atlas-raw).
+const load = (p) => readResearchJson(p.replace(/^\.\.\//, ''));
 
 export const SOURCE_FILES = [
   ['../data/keyword-research.json', 1],

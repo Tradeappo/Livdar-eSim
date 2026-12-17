@@ -100,7 +100,6 @@
   },
   "entities": 43,
   "languages": 9,
-  "totalVolume": 675300,
   "highShare": 100,
   "measurability": {
    "tools.calculator": {
@@ -157,15 +156,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "kalkulator wynagrodzeń",
-   "volume": 254000,
-   "difficulty": 44,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 142240,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -233,15 +228,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "salary calculator",
-   "volume": 148000,
-   "difficulty": 69,
-   "cpcUsd": 0.4,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "long-shot",
-   "expectedValue": 45880,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -309,15 +300,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "gehaltsrechner",
-   "volume": 88000,
-   "difficulty": 49,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 44880,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -385,15 +372,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "給与計算",
-   "volume": 17000,
-   "difficulty": 4,
-   "cpcUsd": 1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 16320,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -461,15 +444,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living comparison",
-   "volume": 49000,
-   "difficulty": 81,
-   "cpcUsd": 0.45,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "long-shot",
-   "expectedValue": 9310,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -513,15 +492,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "calculadora de salario",
-   "volume": 9900,
-   "difficulty": 8,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 9108,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -589,15 +564,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living calculator",
-   "volume": 39000,
-   "difficulty": 78,
-   "cpcUsd": 0.45,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "long-shot",
-   "expectedValue": 8580,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -645,15 +616,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "where should i live",
-   "volume": 6200,
-   "difficulty": 9,
-   "cpcUsd": 0.3,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 5642,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -716,15 +683,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in japan",
-   "volume": 3100,
-   "difficulty": 14,
-   "cpcUsd": 0.08,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2666,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -780,15 +743,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida em portugal",
-   "volume": 2500,
-   "difficulty": 1,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2475,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -852,15 +811,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in switzerland",
-   "volume": 2300,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2300,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -920,15 +875,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in spain",
-   "volume": 2200,
-   "difficulty": 5,
-   "cpcUsd": 0.04,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2090,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -988,15 +939,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "calcolo stipendio",
-   "volume": 2200,
-   "difficulty": 6,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2068,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -1064,15 +1011,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in ireland",
-   "volume": 2000,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 2000,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1128,15 +1071,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in portugal",
-   "volume": 1900,
-   "difficulty": 8,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1748,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1200,15 +1139,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in italy",
-   "volume": 1700,
-   "difficulty": 0,
-   "cpcUsd": 0.05,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1700,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1268,15 +1203,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "moving cost calculator",
-   "volume": 2500,
-   "difficulty": 41,
-   "cpcUsd": 5,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 1475,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1335,15 +1266,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in italy",
-   "volume": 1400,
-   "difficulty": 4,
-   "cpcUsd": 0.15,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1344,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -1378,15 +1305,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in spain",
-   "volume": 1400,
-   "difficulty": 6,
-   "cpcUsd": 0.08,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1316,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -1421,15 +1344,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "most expensive countries to live in",
-   "volume": 1300,
-   "difficulty": 4,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1248,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1492,15 +1411,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "物価の安い国",
-   "volume": 1100,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1563,15 +1478,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in norway",
-   "volume": 1100,
-   "difficulty": 3,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1067,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1631,15 +1542,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in greece",
-   "volume": 1000,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 1000,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1695,15 +1602,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "compare cities",
-   "volume": 2100,
-   "difficulty": 57,
-   "cpcUsd": 0.4,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 903,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -1752,15 +1655,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "calculadora de salario",
-   "volume": 900,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 900,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -1828,15 +1727,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in france",
-   "volume": 900,
-   "difficulty": 1,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 891,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1888,15 +1783,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cheapest countries to live in",
-   "volume": 900,
-   "difficulty": 10,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 810,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1959,15 +1850,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida no japão",
-   "volume": 800,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 800,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2023,15 +1910,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in france",
-   "volume": 800,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 784,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -2066,15 +1949,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in germany",
-   "volume": 800,
-   "difficulty": 3,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 776,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2130,15 +2009,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in iceland",
-   "volume": 800,
-   "difficulty": 3,
-   "cpcUsd": 0.04,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 776,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2182,15 +2057,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in albania",
-   "volume": 700,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 700,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2222,15 +2093,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in croatia",
-   "volume": 700,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 700,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2282,15 +2149,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in malta",
-   "volume": 700,
-   "difficulty": 0,
-   "cpcUsd": 0.09,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 700,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2354,15 +2217,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in sweden",
-   "volume": 700,
-   "difficulty": 6,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 658,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2418,15 +2277,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "cout demenagement",
-   "volume": 700,
-   "difficulty": 6,
-   "cpcUsd": 1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 658,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2485,15 +2340,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in turkey",
-   "volume": 600,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 600,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2549,15 +2400,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "budget voyage",
-   "volume": 600,
-   "difficulty": 7,
-   "cpcUsd": 0.2,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 558,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2604,15 +2451,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cheapest countries in europe",
-   "volume": 600,
-   "difficulty": 13,
-   "cpcUsd": 0.07,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 522,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2675,15 +2518,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in germany",
-   "volume": 600,
-   "difficulty": 16,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 504,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -2718,15 +2557,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na espanha",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2786,15 +2621,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "paises mas baratos de europa",
-   "volume": 500,
-   "difficulty": 0,
-   "cpcUsd": 0.07,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 500,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2857,15 +2688,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in denmark",
-   "volume": 500,
-   "difficulty": 1,
-   "cpcUsd": 0.04,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 495,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2925,15 +2752,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten schweiz",
-   "volume": 500,
-   "difficulty": 8,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 460,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2993,15 +2816,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in cyprus",
-   "volume": 450,
-   "difficulty": 1,
-   "cpcUsd": 0.07,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 446,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3045,15 +2864,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in poland",
-   "volume": 400,
-   "difficulty": 0,
-   "cpcUsd": 0.2,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 400,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3109,15 +2924,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in greece",
-   "volume": 400,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 396,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3152,15 +2963,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in poland",
-   "volume": 400,
-   "difficulty": 3,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 388,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3195,15 +3002,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten portugal",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3267,15 +3070,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of living in the netherlands",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3327,15 +3126,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in italia",
-   "volume": 350,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 350,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3395,15 +3190,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na irlanda",
-   "volume": 350,
-   "difficulty": 1,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 347,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3459,15 +3250,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "paises mais baratos da europa",
-   "volume": 300,
-   "difficulty": 0,
-   "cpcUsd": 0.05,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 300,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3530,15 +3317,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "salaris calculator",
-   "volume": 300,
-   "difficulty": 0,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 300,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -3606,15 +3389,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in denmark",
-   "volume": 300,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 297,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3649,15 +3428,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in sweden",
-   "volume": 300,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 297,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3692,15 +3467,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten dänemark",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3760,15 +3531,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten schweden",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": 0.04,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3824,15 +3591,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in giappone",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3888,15 +3651,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "タイ 生活費",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3924,15 +3683,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ヨーロッパ 物価 安い国",
-   "volume": 250,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 250,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3995,15 +3750,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "preventivo trasloco",
-   "volume": 250,
-   "difficulty": 3,
-   "cpcUsd": 3,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 243,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4062,15 +3813,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in ireland",
-   "volume": 250,
-   "difficulty": 6,
-   "cpcUsd": 16,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 235,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -4105,15 +3852,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in portugal",
-   "volume": 250,
-   "difficulty": 7,
-   "cpcUsd": 0.45,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 232,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -4148,15 +3891,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten bulgarien",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.09,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4204,15 +3943,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten zypern",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.15,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4256,15 +3991,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten ungarn",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.15,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4304,15 +4035,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten italien",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4372,15 +4099,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten norwegen",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4440,15 +4163,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in svizzera",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4508,15 +4227,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita a malta",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4580,15 +4295,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na alemanha",
-   "volume": 200,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 200,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4644,15 +4355,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten japan",
-   "volume": 200,
-   "difficulty": 1,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 198,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4708,15 +4415,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in romania",
-   "volume": 200,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 198,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -4751,15 +4454,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten spanien",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4819,15 +4518,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten griechenland",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4883,15 +4578,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten kroatien",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4943,15 +4634,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten malta",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5015,15 +4702,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten polen",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5079,15 +4762,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten türkei",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5143,15 +4822,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie au japon",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5207,15 +4882,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en pologne",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5271,15 +4942,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in germania",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5335,15 +5002,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in danimarca",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5403,15 +5066,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in grecia",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5467,15 +5126,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in polonia",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5531,15 +5186,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in portogallo",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5603,15 +5254,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in turchia",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5667,15 +5314,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w szwajcarii",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5735,15 +5378,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na inglaterra",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5775,15 +5414,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na itália",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5843,15 +5478,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida em malta",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5915,15 +5546,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "teuerste länder der welt",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5986,15 +5613,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "paises mas caros del mundo",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6057,15 +5680,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "najtańsze kraje w europie",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 0.09,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6128,15 +5747,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "paises mais caros do mundo",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6199,15 +5814,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "umzugskosten rechner",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": 1.4,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6266,15 +5877,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in finland",
-   "volume": 150,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 150,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -6309,15 +5916,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in bulgaria",
-   "volume": 150,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 149,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -6352,15 +5955,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "物価の高い国",
-   "volume": 150,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 147,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6423,15 +6022,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "生活費 計算",
-   "volume": 150,
-   "difficulty": 2,
-   "cpcUsd": 0.4,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 147,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6479,15 +6074,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in croatia",
-   "volume": 150,
-   "difficulty": 5,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 143,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -6522,15 +6113,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "travel budget calculator",
-   "volume": 150,
-   "difficulty": 9,
-   "cpcUsd": 0.7,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 137,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6577,15 +6164,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "calculateur de salaire",
-   "volume": 300,
-   "difficulty": 57,
-   "cpcUsd": 0.35,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 129,
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -6653,15 +6236,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "ou vivre",
-   "volume": 150,
-   "difficulty": 15,
-   "cpcUsd": 0.5,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 128,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -6724,15 +6303,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in hungary",
-   "volume": 150,
-   "difficulty": 26,
-   "cpcUsd": 8,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 111,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -6767,15 +6342,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten rechner",
-   "volume": 200,
-   "difficulty": 45,
-   "cpcUsd": 1.2,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 110,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6823,15 +6394,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten irland",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6887,15 +6454,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten niederlande",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6947,15 +6510,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en suiza",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.08,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7015,15 +6574,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en islande",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7067,15 +6622,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in norvegia",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7135,15 +6686,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "スイス 生活費",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7203,15 +6750,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w polsce",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7267,15 +6810,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w portugalii",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7339,15 +6878,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na frança",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7399,15 +6934,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na holanda",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7459,15 +6990,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na turquia",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7523,15 +7050,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "paises mas baratos para vivir",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7594,15 +7117,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "auswandern kosten",
-   "volume": 100,
-   "difficulty": 0,
-   "cpcUsd": 0.25,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 100,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -7646,15 +7165,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en suisse",
-   "volume": 100,
-   "difficulty": 1,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 99,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7714,15 +7229,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "reisekosten rechner",
-   "volume": 100,
-   "difficulty": 1,
-   "cpcUsd": 1.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 99,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7769,15 +7280,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in luxembourg",
-   "volume": 100,
-   "difficulty": 4,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 96,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -7812,15 +7319,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en bulgarie",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7868,15 +7371,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en espagne",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7936,15 +7435,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in bulgaria",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7992,15 +7487,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in islanda",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8044,15 +7535,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in romania",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8088,15 +7575,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "calcular precio mudanza",
-   "volume": 150,
-   "difficulty": null,
-   "cpcUsd": 1.2,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8155,15 +7638,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "onde morar",
-   "volume": 90,
-   "difficulty": 0,
-   "cpcUsd": 0.08,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 90,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -8226,15 +7705,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten österreich",
-   "volume": 90,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 89,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8266,15 +7741,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten vergleich",
-   "volume": 100,
-   "difficulty": 18,
-   "cpcUsd": 0.6,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 82,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8318,15 +7789,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "lebenshaltungskosten tschechien",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8362,15 +7829,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en hongrie",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8410,15 +7873,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie au portugal",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8482,15 +7941,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in croazia",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8542,15 +7997,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in ungheria",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8590,15 +8041,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in svezia",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8654,15 +8101,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "カナダ 生活費",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": 0.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8694,15 +8137,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "pays les plus chers du monde",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8765,15 +8204,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "najtańsze kraje do życia",
-   "volume": 80,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 80,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8836,15 +8271,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida no canadá",
-   "volume": 80,
-   "difficulty": 1,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 79,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8876,15 +8307,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in the netherlands",
-   "volume": 80,
-   "difficulty": 6,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 75,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -8919,15 +8346,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en france",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8979,15 +8402,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en grèce",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9043,15 +8462,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en croatie",
-   "volume": 90,
-   "difficulty": 22,
-   "cpcUsd": 0.03,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9103,15 +8518,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita a cipro",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9155,15 +8566,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "costo della vita in spagna",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9223,15 +8630,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "イギリス 生活費",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9263,15 +8666,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "duurste landen ter wereld",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9334,15 +8733,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "verhuiskosten berekenen",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": 1.7,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9401,15 +8796,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in austria",
-   "volume": 70,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 70,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -9444,15 +8835,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in cyprus",
-   "volume": 70,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 69,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -9487,15 +8874,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in malta",
-   "volume": 70,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 69,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -9530,15 +8913,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in estonia",
-   "volume": 70,
-   "difficulty": 4,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 67,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -9573,15 +8952,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie à malte",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9645,15 +9020,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en norvège",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9713,15 +9084,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ドイツ 生活費",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9777,15 +9144,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w bułgarii",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9833,15 +9196,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w niemczech",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9897,15 +9256,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w hiszpanii",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9965,15 +9320,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na suíça",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10033,15 +9384,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na noruega",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10101,15 +9448,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "pays les moins chers d'europe",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": 0.02,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10172,15 +9515,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "donde vivir",
-   "volume": 60,
-   "difficulty": 0,
-   "cpcUsd": 0.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 60,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -10243,15 +9582,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en turquie",
-   "volume": 60,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 59,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10307,15 +9642,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w norwegii",
-   "volume": 60,
-   "difficulty": 7,
-   "cpcUsd": 0.1,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 56,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10375,15 +9706,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en autriche",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10415,15 +9742,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en irlande",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10479,15 +9802,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en italie",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10547,15 +9866,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en roumanie",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10591,15 +9906,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na dinamarca",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10659,15 +9970,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "najdroższe kraje świata",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10730,15 +10037,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "海外移住 費用",
-   "volume": 50,
-   "difficulty": 0,
-   "cpcUsd": 0.8,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 50,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -10782,15 +10085,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "goedkoopste landen in europa",
-   "volume": 50,
-   "difficulty": 9,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 46,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10853,15 +10152,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "引越し 費用 見積もり",
-   "volume": 90,
-   "difficulty": 49,
-   "cpcUsd": 0.25,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 46,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10920,15 +10215,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en irlanda",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10984,15 +10275,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie en allemagne",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11048,15 +10335,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "coût de la vie au danemark",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11116,15 +10399,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "フランス 生活費",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11176,15 +10455,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ポルトガル 生活費",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11248,15 +10523,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w danii",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11316,15 +10587,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia we włoszech",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11384,15 +10651,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w japonii",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11448,15 +10711,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w holandii",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11508,15 +10767,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na grécia",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11572,15 +10827,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na suécia",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": 0,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11636,15 +10887,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "dove vivere",
-   "volume": 40,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 40,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -11707,15 +10954,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in belgium",
-   "volume": 80,
-   "difficulty": 55,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 36,
    "dataSources": [
     "salary-data-verified"
    ],
@@ -11750,15 +10993,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en alemania",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11814,15 +11053,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en malta",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11886,15 +11121,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en noruega",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11954,15 +11185,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en portugal",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12026,15 +11253,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "オランダ 生活費",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12086,15 +11309,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ポーランド 生活費",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12150,15 +11369,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w czechach",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12194,15 +11409,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w szwecji",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12258,15 +11469,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w turcji",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12322,15 +11529,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "paises mais baratos para morar",
-   "volume": 30,
-   "difficulty": 0,
-   "cpcUsd": 0.01,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12393,15 +11596,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "cost of moving abroad",
-   "volume": 50,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 30,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -12445,15 +11644,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w grecji",
-   "volume": 40,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 24,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12509,15 +11704,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "どこに住むべきか",
-   "volume": 40,
-   "difficulty": null,
-   "cpcUsd": 0.8,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 24,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -12580,15 +11771,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en islandia",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12632,15 +11819,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ハンガリー 生活費",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12680,15 +11863,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "ノルウェー 生活費",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12748,15 +11927,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "スウェーデン 生活費",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12812,15 +11987,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "トルコ 生活費",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12876,15 +12047,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "levensonderhoud portugal",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12948,15 +12115,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w belgii",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12984,15 +12147,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia we francji",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13044,15 +12203,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia w irlandii",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13108,15 +12263,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na bulgária",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13164,15 +12315,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "custo de vida na croácia",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13224,15 +12371,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "goedkoopste landen om te wonen",
-   "volume": 20,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 20,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13295,15 +12438,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "levensonderhoud spanje",
-   "volume": 30,
-   "difficulty": 38,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "contested",
-   "expectedValue": 19,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13363,15 +12502,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "アイルランド 生活費",
-   "volume": 30,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 18,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13427,15 +12562,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "イタリア 生活費",
-   "volume": 30,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 18,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13495,15 +12626,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "koszty życia na malcie",
-   "volume": 30,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 18,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13567,15 +12694,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "旅行 費用 計算",
-   "volume": 30,
-   "difficulty": null,
-   "cpcUsd": 0.06,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 18,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13622,15 +12745,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "comparar cidades",
-   "volume": 20,
-   "difficulty": 10,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 18,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -13679,15 +12798,11 @@
    "market": "pt-BR",
    "language": "pt",
    "keyword": "calculadora custo de vida",
-   "volume": 20,
-   "difficulty": 15,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 17,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13735,15 +12850,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en holanda",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13795,15 +12906,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en polonia",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13859,15 +12966,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "チェコ 生活費",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13903,15 +13006,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "デンマーク 生活費",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13971,15 +13070,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "スペイン 生活費",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14039,15 +13134,11 @@
    "market": "ja-JP",
    "language": "ja",
    "keyword": "マルタ 生活費",
-   "volume": 20,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 12,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14111,15 +13202,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "günstigste länder zum leben",
-   "volume": 10,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14182,15 +13269,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "pays les moins chers pour vivre",
-   "volume": 10,
-   "difficulty": 2,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14253,15 +13336,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "comparar ciudades",
-   "volume": 10,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -14310,15 +13389,11 @@
    "market": "fr-FR",
    "language": "fr",
    "keyword": "comparateur cout de la vie",
-   "volume": 10,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14362,15 +13437,11 @@
    "market": "it-IT",
    "language": "it",
    "keyword": "confronto costo della vita",
-   "volume": 10,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14414,15 +13485,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "wo soll ich leben",
-   "volume": 10,
-   "difficulty": 1,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -14485,15 +13552,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "gdzie mieszkać",
-   "volume": 10,
-   "difficulty": 0,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "winnable",
-   "expectedValue": 10,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -14556,15 +13619,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en bulgaria",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14612,15 +13671,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en chipre",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14664,15 +13719,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en dinamarca",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14732,15 +13783,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en francia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14792,15 +13839,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en grecia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14856,15 +13899,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en croacia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14916,15 +13955,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en italia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14984,15 +14019,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en japon",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -15048,15 +14079,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en rumania",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -15092,15 +14119,11 @@
    "market": "es-ES",
    "language": "es",
    "keyword": "coste de vida en suecia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -15156,15 +14179,11 @@
    "market": "nl-NL",
    "language": "nl",
    "keyword": "kosten van levensonderhoud malta",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -15228,15 +14247,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "günstigste länder in europa",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -15299,15 +14314,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "kalkulator kosztów życia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -15355,15 +14366,11 @@
    "market": "de-DE",
    "language": "de",
    "keyword": "städte vergleich",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -15412,15 +14419,11 @@
    "market": "pl-PL",
    "language": "pl",
    "keyword": "porównanie miast",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "cost-of-living-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -15469,15 +14472,11 @@
    "market": "en-US",
    "language": "en",
    "keyword": "average salary in czechia",
-   "volume": 10,
-   "difficulty": null,
-   "cpcUsd": null,
    "sources": [
     "salary-data-verified"
    ],
    "axis": "language",
    "band": "unknown",
-   "expectedValue": 6,
    "dataSources": [
     "salary-data-verified"
    ],

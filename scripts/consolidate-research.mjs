@@ -8,6 +8,7 @@
 
 import { writeFileSync } from 'node:fs';
 import { loadUniverse, sum, group } from './research-core.mjs';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
 const universe = loadUniverse();
 const all = universe.all;
@@ -39,7 +40,7 @@ const out = {
   rawByCluster: group(all, (k) => k.cluster || 'unclassified'),
 };
 
-writeFileSync(new URL('../data/research-consolidated.json', import.meta.url), JSON.stringify(out, null, 2));
+writeFileSync(researchWriteUrl('data/research-consolidated.json'), JSON.stringify(out, null, 2));
 
 console.log('rows collected      ', out.totals.rowsCollected);
 console.log('null volume dropped ', out.totals.nullVolumeExcluded);

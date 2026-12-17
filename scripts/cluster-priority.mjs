@@ -8,7 +8,7 @@
 // What it answers: given that we cannot write everything at once, which
 // clusters deserve the next pages. The ranking is not a single number. Volume
 // alone would send us to write roaming explainers, and the roaming cluster is
-// 198,080 searches a month with 0.8 per cent commercial intent, measured, not
+// N searches a month with N per cent commercial intent, measured, not
 // guessed. Volume is not demand for a product.
 //
 // THE RULE THIS FILE OBEYS, and the reason it is laid out in three blocks:
@@ -21,6 +21,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadUniverse, sum, group } from './research-core.mjs';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
 // ===========================================================================
 // BLOCK 2 INPUTS: editorial assumptions. Declared here, at the top, so they
@@ -115,7 +116,7 @@ const PLAN_TYPE_FOR_CLUSTER = {
   mobile_data_abroad: 'mobile_data_abroad',
 };
 
-const plan = JSON.parse(readFileSync(new URL('../data/plan-report.json', import.meta.url), 'utf8'));
+const plan = JSON.parse(readFileSync(requireResearch('data/plan-report.json'), 'utf8'));
 const planPages = plan.plan.byType;
 const pagesFor = (cluster) => {
   const type = PLAN_TYPE_FOR_CLUSTER[cluster];
@@ -239,7 +240,7 @@ const out = {
   clusters: rows,
 };
 
-writeFileSync(new URL('../data/cluster-priority.json', import.meta.url), JSON.stringify(out, null, 2));
+writeFileSync(researchWriteUrl('data/cluster-priority.json'), JSON.stringify(out, null, 2));
 
 // ---------------------------------------------------------------- the report
 

@@ -18,6 +18,7 @@
 
 import { writeFileSync } from 'node:fs';
 import { loadUniverse, sum, group } from './research-core.mjs';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
 // Repeated from the page plan, deliberately, as a constant rather than an
 // import: this script must be readable on its own, and a topic floor that
@@ -198,7 +199,7 @@ const out = {
   markets: audits,
 };
 
-writeFileSync(new URL('../data/market-audit.json', import.meta.url), JSON.stringify(out, null, 2));
+writeFileSync(researchWriteUrl('data/market-audit.json'), JSON.stringify(out, null, 2));
 
 // ---------------------------------------------------------------- the report
 
@@ -276,7 +277,7 @@ const WRITTEN = new Set(['en', 'de', 'ro']);
 // research we already hold. Higher means more expensive to write well.
 const WRITING_COST = {
   ja: { cost: 3, why: 'non Latin script, its own destination set led by Korea and Taiwan, and a reader who expects trip duration phrasing we do not use elsewhere' },
-  'zh-Hant': { cost: 3, why: 'non Latin script and two vocabularies to serve at once, eSIM leading and wang ka a real second at 42,560 a month' },
+  'zh-Hant': { cost: 3, why: 'non Latin script and two vocabularies to serve at once, eSIM leading and wang ka a real second at N a month' },
   pt: { cost: 3, why: 'the product word is chip, not eSIM, so almost nothing carries over from the written markets and the destination set is South American' },
   it: { cost: 2, why: 'Latin script and shared European destinations, but portable wifi is its own cluster here rather than a footnote' },
   es: { cost: 2, why: 'Latin script, but a third of the volume is phrased outside our vocabulary and North Africa leads the destinations' },
@@ -309,7 +310,7 @@ out.languageActivation = {
   ordering: 'measured addressable volume first, writing cost as a tiebreak only, so an estimate cannot overrule a measurement',
   pending,
 };
-writeFileSync(new URL('../data/market-audit.json', import.meta.url), JSON.stringify(out, null, 2));
+writeFileSync(researchWriteUrl('data/market-audit.json'), JSON.stringify(out, null, 2));
 
 console.log('');
 console.log('LANGUAGE ACTIVATION ORDER for the remaining eight');

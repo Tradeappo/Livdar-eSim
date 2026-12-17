@@ -3,9 +3,9 @@
 //   node scripts/atlas/measure-subdivision-holidays.mjs            report only
 //   node scripts/atlas/measure-subdivision-holidays.mjs --write    write it
 //
-// This is where the demand is. `feiertage nrw 2026` is 202,000 searches a
-// month against 90,000 for the whole of Germany, and `festivos madrid 2026`
-// is 48,000 against 10,000 for Spain. Both markets ask by region first
+// This is where the demand is. `feiertage nrw 2026` is N searches a
+// month against N for the whole of Germany, and `festivos madrid 2026`
+// is N against N for Spain. Both markets ask by region first
 // because in both the days are set by the region, so the national answer is
 // the wrong one for most readers and they know it.
 //
@@ -34,6 +34,7 @@ import { rootFrom } from '../../lib/atlas/repo-root.js';
 import { fold, stripHead, MARKET_LANG, MARKET_COUNTRY } from '../../lib/atlas/keyword-country.js';
 import { store as holidayStore, forSubdivision, splitEntity } from '../../lib/atlas/holidays.js';
 import { HEADS, FILLERS } from './measure-holidays.mjs';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = rootFrom(import.meta.url);
 export const FAMILY = 'events.subdivision-holidays';
@@ -101,7 +102,7 @@ export function regionOf(keyword, market) {
 }
 
 export function run({ probe = PROBE } = {}) {
-  const j = JSON.parse(readFileSync(new URL(probe, ROOT), 'utf8'));
+  const j = JSON.parse(readFileSync(requireResearch(probe), 'utf8'));
   const files = {};
   const rows = [];
   const skipped = { notARegion: 0, duplicate: 0, zeroVolume: 0 };
@@ -186,7 +187,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const r = run();
   if (process.argv.includes('--write')) {
     for (const [market, f] of Object.entries(r.files)) {
-      writeMeasurement(new URL('data/atlas/measurements/ahrefs-region-holidays-' + market + '-2026-09-24.json', ROOT), f, { overwrite: process.argv.includes('--overwrite') });
+      writeMeasurement(researchWriteUrl('data/atlas/measurements/ahrefs-region-holidays-' + market + '-2026-09-24.json'), f, { overwrite: process.argv.includes('--overwrite') });
     }
     const planUrl = new URL('data/atlas/measurement-plan.json', ROOT);
     const plan = JSON.parse(readFileSync(planUrl, 'utf8'));

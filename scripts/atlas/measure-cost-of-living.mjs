@@ -45,6 +45,7 @@ import { rootFrom } from '../../lib/atlas/repo-root.js';
 import {
   fold, namesFor, stemMatch, countryFrom, ALIASES, AMBIGUOUS, MARKET_LANG, MARKET_COUNTRY,
 } from '../../lib/atlas/keyword-country.js';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = rootFrom(import.meta.url);
 export const FAMILY = 'cost-of-living.country';
@@ -89,7 +90,7 @@ export function run({ probe = 'data/atlas/probes/cost-of-living-2026-09-24.json'
   resetCaches();
   const covered = sourceCoverage()['cost-of-living-verified'];
   const isoList = [...covered];
-  const j = JSON.parse(readFileSync(new URL(probe, ROOT), 'utf8'));
+  const j = JSON.parse(readFileSync(requireResearch(probe), 'utf8'));
   const files = {};
   const rows = [];
   const skipped = { notACountry: 0, zeroVolume: 0, duplicate: 0, noSubjectForm: 0 };
@@ -152,7 +153,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const r = run();
   if (process.argv.includes('--write')) {
     for (const [market, f] of Object.entries(r.files)) {
-      writeFileSync(new URL('data/atlas/measurements/ahrefs-col-' + market + '-2026-09-24.json', ROOT), JSON.stringify(f, null, 1) + '\n');
+      writeFileSync(researchWriteUrl('data/atlas/measurements/ahrefs-col-' + market + '-2026-09-24.json'), JSON.stringify(f, null, 1) + '\n');
     }
     const planUrl = new URL('data/atlas/measurement-plan.json', ROOT);
     const plan = JSON.parse(readFileSync(planUrl, 'utf8'));

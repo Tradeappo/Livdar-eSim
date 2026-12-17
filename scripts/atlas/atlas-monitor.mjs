@@ -35,6 +35,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { MANIFESTS } from '../../lib/atlas/serve-pages.js';
 import { report as internalLinks } from './internal-links.mjs';
+import { researchUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = new URL('../../', import.meta.url);
 // The cohort files themselves: the spec (cohort-NNN.json, which declares each page's demand
@@ -75,8 +76,11 @@ const arg = (name, fallback = null) => {
 
 function demandTable(path) {
   const out = new Map();
-  if (!existsSync(new URL(path, ROOT))) return out;
-  for (const line of readFileSync(new URL(path, ROOT), 'utf8').trim().split('\n').slice(1)) {
+  // The default demand table is the Ahrefs export, private research read
+  // through SEO_DATA_DIR; an explicit --demand path is read as given.
+  const src = path === DEMAND ? researchUrl(path) : new URL(path, ROOT);
+  if (!src || !existsSync(src)) return out;
+  for (const line of readFileSync(src, 'utf8').trim().split('\n').slice(1)) {
     const f = line.split('\t');
     out.set(f[10], {
       keyword: f[0], country: f[1], volume: Number(f[3]) || 0,

@@ -5,6 +5,13 @@ import { signalScore, comparison, DIMENSIONS, UNKNOWN, IMPRESSION_REFERENCE, agg
 import { CONFIDENCE } from '../lib/atlas/sources/provenance.js';
 import { ledger } from '../scripts/atlas/apply-keyword-corrections.mjs';
 
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
 test('the launch package covers every URL in every approved cohort', () => {
   const p = launchPackage();
   const withdrawn = new Set(ledger().map((c) => c.path));
@@ -28,7 +35,9 @@ test('the launch package covers every URL in every approved cohort', () => {
     // ledger: a page quietly reading zero is a page whose demand nobody can
     // account for. Two pages are there, both because a stem rule attributed
     // someone else's keyword to them.
-    if (r.volume > 0) continue;
+    // Without the private research the public manifest carries no volume, so
+    // only a recorded zero has to be explained by a correction.
+    if (r.volume == null || r.volume > 0) continue;
     assert.ok(withdrawn.has(new URL(r.url).pathname), r.url + ' carries no measured volume and no correction explains it');
     assert.ok(r.words && r.words.count > 0, r.url + ' has no word count');
     assert.ok(r.opportunity && r.opportunity.basis, r.url + ' has no opportunity basis');
@@ -36,7 +45,7 @@ test('the launch package covers every URL in every approved cohort', () => {
   }
 });
 
-test('an unmeasured SERP is labelled as one rather than passed off as measured', () => {
+test('an unmeasured SERP is labelled as one rather than passed off as measured', research, () => {
   const p = launchPackage();
   const bases = new Set(p.rows.map((r) => r.opportunity.basis));
   for (const b of bases) {

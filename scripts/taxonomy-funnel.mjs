@@ -24,13 +24,14 @@ import { evaluateProgrammaticCandidate } from '../lib/programmatic/eligibility.j
 import { authoredContent, contentLocales } from '../lib/content/index.js';
 import { loadRegistry } from './publication.mjs';
 import { MARKET_TO_LOCALE } from './page-inventory.mjs';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const taxonomy = read('../data/programmatic-taxonomy.json');
-const plan = read('../data/plan-report.json');
-const clusters = read('../data/cluster-priority.json');
+const plan = readResearchJson('data/plan-report.json');
+const clusters = readResearchJson('data/cluster-priority.json');
 const RESEARCH_FILES = ['keyword-research', 'keyword-expansion-eu', 'keyword-expansion-asia', 'keyword-expansion-deep', 'keyword-expansion-connectivity', 'keyword-expansion-markets'];
-const researchDates = RESEARCH_FILES.map((f) => Date.parse(read('../data/' + f + '.json').generatedAt));
+const researchDates = RESEARCH_FILES.map((f) => Date.parse(readResearchJson('data/' + f + '.json').generatedAt));
 const oldestResearch = Math.min(...researchDates);
 
 const family = taxonomy.families.find((f) => f.key === 'connectivity-destination');
