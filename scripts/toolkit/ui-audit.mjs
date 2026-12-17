@@ -8,6 +8,8 @@
 // (they must come after the tool in the document and start below it).
 //
 // Usage: node scripts/toolkit/ui-audit.mjs <baseUrl> <outDir> [--shots slug,slug]
+// For a protected Vercel preview, set AUDIT_SHARE to the _vercel_share token: each
+// browser context opens the share link once so Vercel sets its access cookie.
 // Writes <outDir>/ui-audit.json and screenshots for the slugs listed.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -34,6 +36,11 @@ const browser = await chromium.launch();
 const results = [];
 for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  if (process.env.AUDIT_SHARE) {
+    const p0 = await ctx.newPage();
+    await p0.goto(`${base}/en/toolkit/?_vercel_share=${process.env.AUDIT_SHARE}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await p0.close();
+  }
   for (const u of urls) {
     const page = await ctx.newPage();
     const errors = [];
