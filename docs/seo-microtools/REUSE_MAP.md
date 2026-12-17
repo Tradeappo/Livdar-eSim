@@ -76,6 +76,8 @@ Every engine tool renders with the same components; a new tool is data, not a ne
 - Languages in the registry: en, de, es, pl, pt, ja, id, ko, ro, hu.
 - `lib/tools-engine/i18n/home-places.js`: home city and main airport per language (records of the place index). A new localized tool with a place input sets `defaults: { place: HOME_PLACES[lang].city }` in its pack instead of copying coordinates.
 - Pack `defaults` (applied by `localizeTool`): market values per input (repayment system, fuel economy unit, legal working week). Currency defaults come from `LANGUAGES` in `i18n/locales.js` and need no pack entry.
+- `lib/tools-engine/related.js`: related tools of an engine page: listed ones, then every tool that lists this one (symmetric links), then the same family; the page keeps the routed ones and shows 8. A new tool gets inbound links as soon as it lists one related tool.
+- `scripts/tools-engine/readiness.mjs`: publication readiness of every candidate (PUBLICATION_READINESS.md and .csv), checked in tests.
 - `scripts/tools-engine/gate-report.mjs`: lists every engine page that fails a quality-gate check other than the domain review; exit code 1 if any. Use it before asking for approval of a new tool.
 
 ## Illustrations

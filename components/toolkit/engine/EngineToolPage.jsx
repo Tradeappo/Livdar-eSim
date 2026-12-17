@@ -23,9 +23,10 @@ import { exampleResults } from '../../../lib/tools-engine/examples.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
 import { autonym } from '../../../lib/tools-engine/i18n/locales.js';
 import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
-import { breadcrumbSchema } from '../../../lib/seo.js';
+import { breadcrumbSchema, webPageSchema } from '../../../lib/seo.js';
 import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
+import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 
@@ -65,9 +66,9 @@ const EN = {
 // tools first, then the rest of that language's tools.
 function localizedRelated(lang, base) {
   const routed = routedLocalizedPages().filter((p) => p.lang === lang && p.enSlug !== base.slug);
-  const first = (base.related || []).map((s) => routed.find((p) => p.enSlug === s)).filter(Boolean);
+  const first = relatedSlugs(base).map((s) => routed.find((p) => p.enSlug === s)).filter(Boolean);
   const rest = routed.filter((p) => !first.includes(p));
-  return [...first, ...rest].slice(0, 6).map(localizedCard);
+  return [...first, ...rest].slice(0, RELATED_SHOWN).map(localizedCard);
 }
 
 export default function EngineToolPage({ slug, lang }) {
@@ -78,7 +79,7 @@ export default function EngineToolPage({ slug, lang }) {
   const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
   const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
-  const related = local ? [] : (tool.related || []).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean);
+  const related = local ? [] : relatedSlugs(base).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean).slice(0, RELATED_SHOWN);
   const relatedLocal = local ? localizedRelated(lang, base) : [];
   const versions = local ? [{ lang: 'en', href: toolPath(slug), name: 'English' }, ...localizedVersions(slug).filter((p) => p.lang !== lang && routedLocalizedPages().some((r) => r.lang === p.lang && r.slug === p.slug)).map((p) => ({ lang: p.lang, href: localizedPath(p.lang, p.slug) }))] : [];
   const ctaBase = CTA[tool.cta];
@@ -190,7 +191,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), breadcrumbSchema(crumbs), ...siteNodes()]} />
+      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: ENGINE_TOOLKIT_REVIEWED }), breadcrumbSchema(crumbs), ...siteNodes()]} />
     </>
   );
 }

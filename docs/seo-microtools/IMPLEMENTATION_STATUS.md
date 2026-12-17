@@ -152,3 +152,18 @@ blocked tools are not built.
 - Leave accrual localized in Polish and Portuguese (50 localized pages in
   all, preview only).
 - No deployment was created for this pass.
+
+## Status on 2026-12-17, eighth pass (readiness of the 109 candidates)
+
+- PUBLICATION_READINESS.md and .csv (generated, checked in tests): 109 of 109
+  candidates are ready in code; what remains for each is a person's step
+  (status approval, domain review for 7 regulated tools, an approved
+  illustration, the final preview check).
+- Internal linking: related tools are symmetric and filled from the family
+  (`lib/tools-engine/related.js`); 27 candidates had no inbound link from
+  another tool, now none. `tests/tools-engine-linking.test.mjs`.
+- GEO and AEO: engine pages add a WebPage node with dateModified (the method
+  review date) to their JSON-LD, next to WebApplication and BreadcrumbList.
+- Accessibility: tool errors are announced (role alert), other notices are a
+  polite status.
+- No deployment was created for this pass.

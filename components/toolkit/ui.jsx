@@ -185,7 +185,8 @@ export function Result({ children, title = 'Result' }) {
 }
 
 export function Notice({ tone = 'info', children }) {
-  return <p className={'tk-notice tk-' + tone}>{children}</p>;
+  // An error is announced to screen readers as soon as it appears; other notices politely.
+  return <p className={'tk-notice tk-' + tone} role={tone === 'bad' ? 'alert' : 'status'}>{children}</p>;
 }
 
 // Measurement, shared by every tool, with the same three events the Atlas
