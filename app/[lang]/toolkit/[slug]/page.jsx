@@ -22,7 +22,7 @@ import { getLocale } from '../../../../lib/i18n.js';
 import { absolute } from '../../../../lib/routes.js';
 
 const routedLocal = (lang, slug) => routedLocalizedPages().find((p) => p.lang === lang && p.slug === slug) || null;
-const hreflang = (pairs) => (pairs ? Object.fromEntries([...pairs.map(([l, path]) => [getLocale(l).hreflang, absolute(path)]), ['x-default', absolute(pairs[0][1])]]) : undefined);
+const hreflang = (pairs) => (pairs ? Object.fromEntries([...pairs.map(([l, path]) => [getLocale(l)?.hreflang ?? l, absolute(path)]), ['x-default', absolute(pairs[0][1])]]) : undefined);
 
 export const dynamicParams = false;
 

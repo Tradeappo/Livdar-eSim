@@ -1,3 +1,14 @@
+# Test results (2026-12-17, third pass: fuel pt, hu, ro)
+
+| Check | Result |
+|---|---|
+| `npm test` | 877 tests: 870 pass, 0 fail, 7 skipped (pre-existing) |
+| `tests/tools-engine-i18n.test.mjs` | 11 pass; fuel test covers de, pl, pt, hu, ro (strings, lengths, examples recomputed for pt in km/l and ro, hub strings, noindex, production routes nothing, preview alternates) |
+| `npm run qa`, `regression`, `dashcheck` | passed, no undeclared change, 0 dash variants |
+| `next build` (preview) | Success; 31 localized pages, 9 hubs |
+| `next build` with `VERCEL_ENV=production` | Success; no localized fuel page, no hu or ro hub |
+| Local preview, 390 px, the 5 new URLs only | 200, `lang` pt, hu, ro, noindex, no overflow, no console error; pt R$ 250,00 with km/l and own price, hu 50,93 EUR Magyarország, ro 54,34 EUR România; `/ro/` home unchanged (200) |
+
 # Test results (2026-12-17, second pass: fuel de and pl, Poland voltage)
 
 | Check | Result |

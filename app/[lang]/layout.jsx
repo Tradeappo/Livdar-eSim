@@ -8,6 +8,7 @@ import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
+import { LOCALIZED_TOOLKIT_TOOL_SLUGS } from '../../lib/tools-engine/i18n/edge-paths.js';
 
 // Child routes decide which paths they serve. Atlas uses dynamicParams so
 // approved preview pages and published pages beyond the static build cap can
@@ -39,6 +40,9 @@ export const viewport = {
 export default async function LangLayout({ children, params }) {
   const { lang } = await params;
   const locale = getLocale(lang) ? lang : 'en';
+  // A language with only localized toolkit pages (hu) is not a site locale:
+  // the chrome stays English, the document language is the page's own.
+  const htmlLang = getLocale(lang) || !LOCALIZED_TOOLKIT_TOOL_SLUGS[lang] ? locale : lang;
   const t = ui(locale);
 
   // Consent defaults are written synchronously, before anything else can run.
@@ -51,7 +55,7 @@ export default async function LangLayout({ children, params }) {
   ].join('');
 
   return (
-    <html lang={locale} dir={localeDir(locale)}>
+    <html lang={htmlLang} dir={localeDir(locale)}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

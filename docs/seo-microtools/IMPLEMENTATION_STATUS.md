@@ -65,3 +65,11 @@ sitemap and the hub.
 - Fuel cost calculator localized in German (`/de/toolkit/spritkostenrechner/`) and Polish (`/pl/toolkit/kalkulator-paliwa/`), preview only, noindex, no sitemap or hreflang change on production (`LOCALIZATION.md`). Localized pages: 28 (26 engine, 2 toolkit).
 - Travel adapter checker: Poland corrected to 230 V from IEC 60038; 12 countries still to check, the IEC site blocks automated access (`COUNTRY_DATA_REVIEW.md`). The tool stays HOLD.
 - Nothing was merged or published.
+
+## Status on 2026-12-17, third pass
+
+- Fuel cost calculator also in Portuguese for Brazil (`/pt/toolkit/calculadora-de-combustivel/`, km/l, BRL, example price marked as such), Hungarian (`/hu/toolkit/uzemanyag-kalkulator/`) and Romanian (`/ro/toolkit/calculator-combustibil/`). Localized pages: 31 (26 engine, 5 toolkit); hubs: 9 (hu and ro added). Preview only, noindex; production build has none of them.
+- Shared files touched, each by one line or guard: `app/[lang]/layout.jsx` (document `lang` for a toolkit only language), `lib/toolkit/sitemap.js` and `app/[lang]/toolkit/[slug]/page.jsx` (hreflang code for a language that is not a site locale), `FuelTool.jsx` (km/l unit when the language pack offers it; English unchanged).
+- Travel adapter: archived IEC pages could not be read (web.archive.org resets connections from this environment); Brazil and South Africa partly confirmed from official documents, no value changed; 12 countries still flagged (`COUNTRY_DATA_REVIEW.md`).
+- Illustration manifest lists the 31 localized pages and the image each reuses (no image per language).
+- Nothing was merged or published.

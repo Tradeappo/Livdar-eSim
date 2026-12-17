@@ -7,7 +7,7 @@ import ToolkitHub, { HUB } from '../../../components/toolkit/ToolkitHub.jsx';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE } from '../../../lib/toolkit/registry.js';
 import { buildMetadata } from '../../../lib/seo.js';
 import LocalizedHub from '../../../components/toolkit/engine/LocalizedHub.jsx';
-import { routedLocalizedLangs, publishedLocalizedLangs, localizedHubPath, UI } from '../../../lib/tools-engine/i18n/index.js';
+import { routedLocalizedLangs, publishedLocalizedLangs, localizedHubPath, hubUi } from '../../../lib/tools-engine/i18n/index.js';
 
 export const dynamicParams = false;
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   if (lang !== TOOLKIT_LOCALE) {
     if (!routedLocalizedLangs().includes(lang)) return {};
     const robots = publishedLocalizedLangs().includes(lang) ? { index: true, follow: true } : { index: false, follow: true };
-    return buildMetadata({ title: UI[lang].hubTitle, description: UI[lang].hubDescription, path: localizedHubPath(lang), locale: lang, robots });
+    return buildMetadata({ title: hubUi(lang).hubTitle, description: hubUi(lang).hubDescription, path: localizedHubPath(lang), locale: lang, robots });
   }
   return buildMetadata({ title: HUB.title, description: HUB.description, path: TOOLKIT_BASE, locale: TOOLKIT_LOCALE });
 }

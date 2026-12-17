@@ -5,6 +5,11 @@
 import { writeFileSync } from 'node:fs';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 import { ART } from '../../components/toolkit/catalog.js';
+import { LOCALIZED_PAGES, localizedPath } from '../../lib/tools-engine/i18n/index.js';
+
+// Localized pages reuse the image of their English tool, by English slug.
+const LOCAL = (slug) => LOCALIZED_PAGES.filter((p) => p.enSlug === slug).map((p) => localizedPath(p.lang, p.slug));
+const reuseNote = (slug, base) => (LOCAL(slug).length ? `${base}; reused by ${LOCAL(slug).join(' ')}` : base);
 
 const root = new URL('../../', import.meta.url);
 const STYLE = 'Glossy 3D clay-render icon in the style of the approved LIVDAR Toolkit art: soft rounded forms, matte-satin plastic, gentle studio light from the top left, soft contact shadow under the objects, LIVDAR green (#0E7A4F to #22C55E) as the accent colour with warm neutrals, three-quarter view, no text, letters or digits on any surface, no logos or brands, no people\'s faces, transparent background';
@@ -119,7 +124,7 @@ const C = {
 };
 
 const rows = [];
-for (const [slug, a] of Object.entries(ART)) if (!PAGE_TOOLS.some((t) => t.slug === slug)) rows.push({ id: '', slug, name: slug, status: 'EXISTING', concept: 'Approved illustration, keep as is', description: '', file: a.src.replace(/^\//, 'public/'), size: `${a.w}x${a.h} WebP (existing)`, display: `w: ${a.w}, h: ${a.h}`, integration: 'Already in ART (components/toolkit/catalog.js)', reuse: 'yes' });
+for (const [slug, a] of Object.entries(ART)) if (!PAGE_TOOLS.some((t) => t.slug === slug)) rows.push({ id: '', slug, name: slug, status: 'EXISTING', concept: 'Approved illustration, keep as is', description: '', file: a.src.replace(/^\//, 'public/'), size: `${a.w}x${a.h} WebP (existing)`, display: `w: ${a.w}, h: ${a.h}`, integration: 'Already in ART (components/toolkit/catalog.js)', reuse: reuseNote(slug, 'yes') });
 for (const t of PAGE_TOOLS) {
   const c = C[t.slug];
   if (!c) throw new Error(`no concept for ${t.slug}`);
@@ -128,7 +133,7 @@ for (const t of PAGE_TOOLS) {
     description: `${STYLE}. Subject: ${c[1]}. Compose the objects in a 4:3 frame, centred, filling about 80% of the width, with 8% clear margin.`,
     file: `public/toolkit/art/${t.slug}.webp`, size: `master ${SIZE.master}; web ${SIZE.web}`, display: SIZE.display,
     integration: `components/toolkit/catalog.js ART: '${t.slug}': { src: '/toolkit/art/${t.slug}.webp', w: 200, h: 150 } (used by ToolCard and ToolPage)`,
-    reuse: 'yes: one image for every geographic and language variant of the tool',
+    reuse: reuseNote(t.slug, 'yes: one image for every geographic and language variant of the tool'),
   });
 }
 const cols = ['id', 'slug', 'name', 'status', 'concept', 'description', 'file', 'size', 'display', 'integration', 'reuse'];
@@ -155,6 +160,14 @@ const md = [
   '| ID | Tool | Status | Concept | Subject (3D objects) | File |',
   '|---|---|---|---|---|---|',
   ...PAGE_TOOLS.map((t) => `| ${t.id} | ${t.name} | ${t.status} | ${C[t.slug][0]} | ${C[t.slug][1]} | \`public/toolkit/art/${t.slug}.webp\` |`),
+  '',
+  '## Localized pages (no new image)',
+  '',
+  `${LOCALIZED_PAGES.length} localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.`,
+  '',
+  '| Localized page | English tool | Image |',
+  '|---|---|---|',
+  ...LOCALIZED_PAGES.map((p) => `| \`${localizedPath(p.lang, p.slug)}\` | ${p.enSlug} | ${ART[p.enSlug] ? `\`${ART[p.enSlug].src.replace(/^\//, 'public/')}\` (existing)` : `\`public/toolkit/art/${p.enSlug}.webp\` (to be made)`} |`),
   '',
 ];
 writeFileSync(new URL('docs/seo-microtools/ILLUSTRATION_MANIFEST.md', root), md.join('\n'));

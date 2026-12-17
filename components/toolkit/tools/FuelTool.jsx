@@ -47,12 +47,12 @@ export default function FuelTool({ lang = 'en' }) {
   const COUNTRY_OPTIONS = [{ value: '', label: t.ownPrice }, ...Object.keys(fuel.countries).map((code) => ({ value: code, label: countryName(code) })).sort((a, b) => (pack ? a.label.localeCompare(b.label, locale) : 0))];
   const FUELS = ['petrol95', 'diesel', 'lpg', 'electric'].map((value) => ({ value, label: t.fuels[value] }));
   const startCountry = pack ? pack.defaults.country : '';
-  const startPrice = startCountry && fuel.countries[startCountry]?.petrol95 ? dec(fuel.countries[startCountry].petrol95.toFixed(3)) : '1.80';
+  const startPrice = startCountry && fuel.countries[startCountry]?.petrol95 ? dec(fuel.countries[startCountry].petrol95.toFixed(3)) : dec(pack?.defaults.price || '1.80');
 
   const { box, touch, complete } = useToolAnalytics('road-trip-fuel-cost-calculator', pack ? { lang, path: `/${lang}/toolkit/${pack.slug}/` } : {});
-  const [units, setUnits] = useState('metric');
+  const [units, setUnits] = useState(pack?.defaults.units || 'metric');
   const [distance, setDistance] = useState('500');
-  const [consumption, setConsumption] = useState(dec('6.5'));
+  const [consumption, setConsumption] = useState(dec(pack?.defaults.consumption || '6.5'));
   const [mpgKind, setMpgKind] = useState('mpg-us');
   const [kind, setKind] = useState('petrol95');
   const [country, setCountry] = useState(startCountry);
@@ -64,6 +64,8 @@ export default function FuelTool({ lang = 'en' }) {
 
   const electric = kind === 'electric';
   const imperial = units === 'imperial';
+  // km per litre, the unit used in Brazil (offered where the pack names it).
+  const kmpl = units === 'kmpl' && !electric;
 
   // Prefill from the Oil Bulletin when a country is chosen. The bulletin is in
   // EUR per litre, so prefilling switches the currency to EUR and the price
@@ -80,12 +82,12 @@ export default function FuelTool({ lang = 'en' }) {
 
   const rd = (raw, o) => { const r = readNumber(raw, o); return pack ? { ...r, error: localError(r.error, o.label, t) } : r; };
   const dist = rd(distance, { label: pack ? t.distance : 'Distance', min: 0, max: 100000 });
-  const cons = rd(consumption, { label: pack ? t.consumption : 'Consumption', min: 0.1, max: electric ? 100 : imperial ? 200 : 50 });
+  const cons = rd(consumption, { label: pack ? t.consumption : 'Consumption', min: 0.1, max: electric ? 100 : imperial ? 200 : kmpl ? 100 : 50 });
   const pr = rd(price, { label: pack ? t.pricePerLitre : 'Price', min: 0, max: 1000 });
   const ppl = rd(people, { label: pack ? t.people : 'People', min: 1, max: 60, integer: true });
   const ex = rd(extras, { label: t.extras, min: 0, max: 100000, required: false });
 
-  const consumptionUnit = electric ? (imperial ? 'kwh100mi' : 'kwh100km') : imperial ? mpgKind : 'l100km';
+  const consumptionUnit = electric ? (imperial ? 'kwh100mi' : 'kwh100km') : imperial ? mpgKind : kmpl ? 'kmpl' : 'l100km';
   const priceUnit = electric ? 'per-l' : imperial ? (mpgKind === 'mpg-uk' ? 'per-uk-gal' : 'per-us-gal') : 'per-l';
 
   const result = useMemo(() => {
@@ -112,7 +114,7 @@ export default function FuelTool({ lang = 'en' }) {
         <Segmented label={t.fuel} value={kind} onChange={(v) => { touch('fuel'); setKind(v); if (country) applyCountry(country, v); }} options={FUELS} name="fuel" />
         <div className="tk-grid-2">
           <NumberInput label={t.distance} value={distance} onChange={(v) => { touch('distance'); setDistance(v); }} error={dist.error} suffix={imperial ? 'mi' : 'km'} name="distance" />
-          <NumberInput label={t.consumption} value={consumption} onChange={(v) => { touch('consumption'); setConsumption(v); }} error={cons.error} suffix={electric ? (imperial ? 'kWh/100 mi' : 'kWh/100 km') : imperial ? 'mpg' : 'L/100 km'} name="consumption" />
+          <NumberInput label={t.consumption} value={consumption} onChange={(v) => { touch('consumption'); setConsumption(v); }} error={cons.error} suffix={electric ? (imperial ? 'kWh/100 mi' : 'kWh/100 km') : imperial ? 'mpg' : kmpl ? 'km/l' : 'L/100 km'} name="consumption" />
           {!electric ? (
             <Select label={t.priceIn} value={country} onChange={(v) => { touch('country'); applyCountry(v); }} options={COUNTRY_OPTIONS} name="country" />
           ) : null}
@@ -124,7 +126,7 @@ export default function FuelTool({ lang = 'en' }) {
         <details className="tk-more tk-options">
           <summary>{t.unitsAndCurrency}</summary>
           <div className="tk-grid-2">
-            <Segmented label={t.units} value={units} onChange={(v) => { touch('units'); setUnits(v); setCountry(''); }} options={[{ value: 'metric', label: t.metric }, { value: 'imperial', label: t.imperial }]} name="units" />
+            <Segmented label={t.units} value={units} onChange={(v) => { touch('units'); setUnits(v); setCountry(''); }} options={[{ value: 'metric', label: t.metric }, ...(t.kmpl ? [{ value: 'kmpl', label: t.kmpl }] : []), { value: 'imperial', label: t.imperial }]} name="units" />
             {imperial && !electric ? (
               <Select label={t.gallon} value={mpgKind} onChange={(v) => { touch('gallon'); setMpgKind(v); setCountry(''); }} options={[{ value: 'mpg-us', label: t.usGallon }, { value: 'mpg-uk', label: t.ukGallon }]} name="gallon" />
             ) : null}

@@ -120,3 +120,41 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | T0332 | Baggage Claim Deadlines | HOLD | Baggage claim deadline | a suitcase on a carousel with a calendar | `public/toolkit/art/baggage-claim-deadline-calculator.webp` |
 | T0064 | Driving Side by Country | HOLD | Driving side | a two-lane road seen from above with one car on the left lane and one on the right, split by a dashed line | `public/toolkit/art/driving-side-by-country.webp` |
 | T0328 | Travel Adapter Checker | HOLD | Travel adapter | a wall socket and a travel adapter with interchangeable plug pins | `public/toolkit/art/travel-adapter-checker.webp` |
+
+## Localized pages (no new image)
+
+31 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+
+| Localized page | English tool | Image |
+|---|---|---|
+| `/de/toolkit/stundenlohn-rechner/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
+| `/de/toolkit/flughafen-in-der-naehe/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/de/toolkit/arbeitstage-rechner/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
+| `/de/toolkit/stromkosten-rechner/` | electricity-cost-calculator | `public/toolkit/art/electricity-cost-calculator.webp` (to be made) |
+| `/de/toolkit/notendurchschnitt-rechner/` | gpa-calculator | `public/toolkit/art/gpa-calculator.webp` (to be made) |
+| `/de/toolkit/mieterhoehung-rechner/` | rent-increase-calculator | `public/toolkit/art/rent-increase-calculator.webp` (to be made) |
+| `/de/toolkit/flugentfernung-rechner/` | flight-distance-calculator | `public/toolkit/art/flight-distance-calculator.webp` (to be made) |
+| `/de/toolkit/mietkaution-rechner/` | move-in-cost-calculator | `public/toolkit/art/move-in-cost-calculator.webp` (to be made) |
+| `/de/toolkit/umzugsvolumen-rechner/` | moving-volume-calculator | `public/toolkit/art/moving-volume-calculator.webp` (to be made) |
+| `/de/toolkit/reichweite-rechner/` | fuel-range-calculator | `public/toolkit/art/fuel-range-calculator.webp` (to be made) |
+| `/de/toolkit/fahrgemeinschaft-kosten-rechner/` | carpool-cost-calculator | `public/toolkit/art/carpool-cost-calculator.webp` (to be made) |
+| `/es/toolkit/calculadora-dias-entre-fechas/` | days-between-dates-calculator | `public/toolkit/art/days-between-dates-calculator.webp` (to be made) |
+| `/es/toolkit/aeropuerto-mas-cercano/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/pl/toolkit/kalkulator-stawki-godzinowej/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
+| `/pl/toolkit/najblizsze-lotnisko/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/pl/toolkit/kalkulator-czasu-lotu/` | flight-distance-calculator | `public/toolkit/art/flight-distance-calculator.webp` (to be made) |
+| `/pt/toolkit/aeroporto-mais-proximo/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/pt/toolkit/calculadora-salario-por-hora/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
+| `/pt/toolkit/calculadora-distancia-entre-cidades/` | flight-distance-calculator | `public/toolkit/art/flight-distance-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-caucao-aluguel/` | move-in-cost-calculator | `public/toolkit/art/move-in-cost-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-autonomia-combustivel/` | fuel-range-calculator | `public/toolkit/art/fuel-range-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-milhas-aereas/` | points-value-calculator | `public/toolkit/art/points-value-calculator.webp` (to be made) |
+| `/ja/toolkit/jisa-keisan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
+| `/ja/toolkit/saiyori-no-kuko/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/id/toolkit/bandara-terdekat/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/ko/toolkit/sicha-gyesan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
+| `/de/toolkit/spritkostenrechner/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
+| `/pl/toolkit/kalkulator-paliwa/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
+| `/pt/toolkit/calculadora-de-combustivel/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
+| `/hu/toolkit/uzemanyag-kalkulator/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
+| `/ro/toolkit/calculator-combustibil/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |

@@ -6,12 +6,12 @@ import AppDock from '../AppDock.jsx';
 import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
 import JsonLd from '../../JsonLd.jsx';
-import { routedLocalizedPages, localizedCard, localizedHubPath, UI } from '../../../lib/tools-engine/i18n/index.js';
+import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi } from '../../../lib/tools-engine/i18n/index.js';
 import { TOOLKIT_BASE } from '../../../lib/toolkit/registry.js';
 import { breadcrumbSchema } from '../../../lib/seo.js';
 
 export default function LocalizedHub({ lang }) {
-  const L = UI[lang];
+  const L = hubUi(lang);
   const tools = routedLocalizedPages().filter((p) => p.lang === lang).map(localizedCard);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: localizedHubPath(lang) }];
   return (
