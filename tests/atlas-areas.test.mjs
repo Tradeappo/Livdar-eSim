@@ -86,13 +86,31 @@ test('the page names real districts and counts them correctly', () => {
   assert.equal(m.path, '/de/stadtteile/berlin/');
   // The table is the evidence for the prose, so its length and its first row
   // have to agree with the data rather than with each other.
-  assert.equal(m.table.rows.length, Math.min(50, d.count));
+  assert.equal(m.table.rows.length, d.count);
+  assert.equal(m.table.rows[m.table.rows.length - 1].cells[0], d.farthest.name);
   assert.equal(m.table.rows[0].cells[0], d.nearest.name);
   const names = new Set(d.byDistance.map((n) => n.name));
   for (const r of m.table.rows) assert.ok(names.has(r.cells[0]), r.cells[0] + ' is not a district of this city');
   // A district with no recorded population says so rather than printing a zero.
-  const noPop = d.byDistance.slice(0, 50).findIndex((n) => n.population == null);
+  const noPop = d.byDistance.findIndex((n) => n.population == null);
   if (noPop >= 0) assert.equal(m.table.rows[noPop].cells[3], PACKS.de.areas.table.unknown);
+});
+
+test('every city and language lists exactly as many places as the page states', () => {
+  // The count in the title, answer, method and FAQ is d.count; the table must
+  // carry the same number of rows, including for cities above fifty places.
+  let above50 = 0;
+  for (const id of cityIds()) {
+    const d = forCity(id);
+    if (d.count > 50) above50++;
+    for (const L of LANGS) {
+      const m = page(id, L, null, null);
+      if (m.refused) continue;
+      assert.equal(m.table.rows.length, d.count, d.cityName + ' in ' + L + ' states ' + d.count + ' places but lists ' + m.table.rows.length);
+      assert.ok(m.table.rows.some((r) => r.cells[0] === d.farthest.name), d.cityName + ' in ' + L + ' names ' + d.farthest.name + ' as farthest but omits it from the table');
+    }
+  }
+  assert.ok(above50 > 0, 'no city above fifty places, so this test no longer covers the cap');
 });
 
 test('the resolver refuses a different question about the same city', () => {
