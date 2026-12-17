@@ -21,6 +21,9 @@ import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/
 
 // Tells the page's LIVDAR button which app destination this result is about.
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
+import CurrencyPicker from '../CurrencyPicker.jsx';
+import CurrencyCompare from '../CurrencyCompare.jsx';
+import { storedCurrency, detectCurrency } from '../../../lib/tools-engine/currencies.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const TOOL_ERROR = 'tool_error';
@@ -202,6 +205,7 @@ function Input({ field, value, onChange, error, ctx }) {
         </Field>
       );
     case 'select':
+      if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} />;
       return <Select {...common} value={value} options={field.options} onChange={onChange} />;
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
@@ -279,6 +283,13 @@ export default function EngineTool({ slug, lang, def }) {
     // and its canonical stay the same.
     const params = new URLSearchParams(window.location.search);
     const defaults = resolveDefaults(tool, { today, nowTime, localZone });
+    // The reader's currency (remembered choice, else the region of the
+    // browser language) replaces the page default, unless the link sets one.
+    const money = tool.inputs.find((f) => f.picker === 'currency');
+    if (money && !params.has(money.name)) {
+      const mine = storedCurrency(window.localStorage) || detectCurrency(navigator.languages || [navigator.language]);
+      if (mine && money.options.some((o) => o.value === mine)) defaults[money.name] = mine;
+    }
     setState(toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values }));
     if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
     if (tool.needsPlaces) {
@@ -336,6 +347,9 @@ export default function EngineTool({ slug, lang, def }) {
         ) : null}
       </div>
       {result && result.ok ? <ResultView tool={tool} result={result} t={t} /> : null}
+      {result && result.ok && tool.output.headline?.format === 'money' && result.input.currency ? (
+        <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
+      ) : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
       {tool.needsPlaces && !places && !placesError ? <p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p> : null}
     </div>

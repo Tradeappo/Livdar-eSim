@@ -520,3 +520,4 @@
 .tk .tk-sub h3 { margin: 0 0 10px; font-size: 0.95rem; font-weight: 750; color: #334155; }
 .tk-group-subs .tk-sub:first-of-type { margin-top: 0; }
 .tk .tk-tool-card:not(:has(.tk-art)) { min-height: 96px; }
+.tk-place-list li.is-active { background: var(--tile); }

@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import fuel from '../../../lib/toolkit/data/fuel-prices.json';
 import { tripCost, L_PER_US_GAL, L_PER_UK_GAL } from '../../../lib/toolkit/calc/fuel.js';
 import { readNumber } from '../../../lib/toolkit/validate.js';
-import { formatMoney, formatNumber, CURRENCIES } from '../../../lib/toolkit/money.js';
+import { formatMoney, formatNumber } from '../../../lib/toolkit/money.js';
+import CurrencyPicker from '../CurrencyPicker.jsx';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { NumberInput, Select, Segmented, Check, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
 import { FUEL_L10N } from '../../../lib/tools-engine/i18n/toolkit-fuel.js';
@@ -138,7 +139,7 @@ export default function FuelTool({ lang = 'en' }) {
             {imperial && !electric ? (
               <Select label={t.gallon} value={mpgKind} onChange={(v) => { touch('gallon'); setMpgKind(v); setCountry(''); }} options={[{ value: 'mpg-us', label: t.usGallon }, { value: 'mpg-uk', label: t.ukGallon }]} name="gallon" />
             ) : null}
-            <Select label={t.currency} value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
+            <CurrencyPicker label={t.currency} value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={lang} />
           </div>
         </details>
         {!electric ? <p className="tk-hint">{t.hint(day)}</p> : null}

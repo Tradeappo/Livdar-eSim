@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { splitRent } from '../../../lib/toolkit/calc/rent-split.js';
 import { readNumber, clampText } from '../../../lib/toolkit/validate.js';
-import { formatMoney, toMinor, fromMinor, CURRENCIES } from '../../../lib/toolkit/money.js';
+import { formatMoney, toMinor, fromMinor } from '../../../lib/toolkit/money.js';
+import CurrencyPicker from '../CurrencyPicker.jsx';
 import { NumberInput, TextInput, Select, Segmented, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const ROOM = (n) => ({ name: `Room ${n}`, area: '', people: '1', extra: '' });
@@ -54,7 +55,7 @@ export default function RentSplitTool() {
       <div className="tk-inputs">
         <div className="tk-grid-2 tk-keep-2">
           <NumberInput label="Monthly rent" value={rent} onChange={(v) => { touch('rent'); setRent(v); }} error={r.error} suffix={currency} name="rent" />
-          <Select label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
+          <CurrencyPicker label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={'en'} />
         </div>
         <Segmented label="Split" value={method} onChange={(v) => { touch('method'); setMethod(v); }} options={[{ value: 'area', label: 'By room size' }, { value: 'equal', label: 'Equally' }]} name="method" />
         {method === 'area' ? (
