@@ -1,0 +1,33 @@
+# TEMPLATE — do not enable in Tradeappo/Livdar-eSim (public repo: Actions logs are public).
+# Copy to .github/workflows/finops-cost-monitor.yml in the PRIVATE repository
+# Tradeappo/seo-data (where Search Console data already lives for the same reason), together
+# with scripts/finops/cost-monitor.mjs.
+#
+# Secrets (private repo): VERCEL_TOKEN (read-only token of a team member with a billing role),
+# VERCEL_TEAM_ID = team_lf8EQ8ZEVIT8Nm3VwiLe1MJ5.
+# Cost: one standard-runner job of about a minute per day. On a private repository that uses
+# the plan's included Actions minutes (about 30 minutes a month for this job).
+name: finops-cost-monitor
+on:
+  schedule: [{ cron: '17 9 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: finops-cost-monitor, cancel-in-progress: true }
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false, fetch-depth: 1, sparse-checkout: scripts/finops }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - name: Check spend and deployments (exit 2 = alert, which fails the run and emails the owner)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+        run: node scripts/finops/cost-monitor.mjs --days 30 --out finops
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: finops-cost-monitor, path: finops/, retention-days: 30 }

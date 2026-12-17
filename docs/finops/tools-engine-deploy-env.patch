@@ -1,0 +1,140 @@
+diff --git a/lib/deploy-env.js b/lib/deploy-env.js
+new file mode 100644
+index 0000000..03260f0
+--- /dev/null
++++ b/lib/deploy-env.js
+@@ -0,0 +1,64 @@
++// Which kind of build this is, decided once and independently of the hosting provider.
++//
++// The site used to read VERCEL_ENV directly. That works on Vercel and nowhere else: a
++// Cloudflare build, a GitHub Actions build or a local static export has no VERCEL_ENV,
++// and "no VERCEL_ENV" used to mean "behave like production" (indexable) by accident.
++//
++// LIVDAR_DEPLOY_ENV is the provider-neutral switch:
++//
++//   production    the build that serves livdar.com
++//   staging       an isolated copy for QA (Cloudflare workers.dev, a static export); never indexable
++//   preview       a review build of a branch; never indexable
++//   development   `next dev` / local runs
++//
++// Precedence, fail-closed:
++//   1. LIVDAR_DEPLOY_ENV when set. An unknown value is treated as "preview" (closed).
++//   2. VERCEL_ENV when set (production / preview / development), so Vercel keeps working
++//      exactly as before without any new variable.
++//   3. Otherwise "unset": local scripts and tests. Kept distinct so existing behaviour
++//      (unset = indexable unless NEXT_PUBLIC_ALLOW_INDEXING=false) does not change.
++//
++// If the two providers disagree (LIVDAR_DEPLOY_ENV=production on a Vercel preview), the
++// more closed answer wins: see isProductionBuild().
++//
++// Three questions stay separate on purpose and must not be collapsed into one:
++//   - isProductionBuild(): is this the build that serves production? (routing of published pages)
++//   - indexingAllowed() in lib/indexing.js: may crawlers index what this build serves?
++//   - content approval (APPROVED / HOLD / BLOCKED, approved localizations): lives in each
++//     registry and is NEVER implied by the build kind. A production build only ever routes
++//     what the registry approved; a staging build may show more, and is noindex.
++
++export const DEPLOY_ENVS = Object.freeze(['production', 'staging', 'preview', 'development']);
++
++function norm(v) {
++  return String(v ?? '').trim().toLowerCase();
++}
++
++/** The provider-neutral build kind: one of DEPLOY_ENVS, or 'unset'. */
++export function deployEnv(env = process.env) {
++  const own = norm(env.LIVDAR_DEPLOY_ENV);
++  if (own) return DEPLOY_ENVS.includes(own) ? own : 'preview';
++  const vercel = norm(env.VERCEL_ENV);
++  if (vercel === 'production') return 'production';
++  if (vercel === 'development') return 'development';
++  if (vercel) return 'preview';
++  return 'unset';
++}
++
++/**
++ * True only for the build that serves production. Every provider that states an
++ * environment must agree: LIVDAR_DEPLOY_ENV=production on a Vercel preview is not production.
++ */
++export function isProductionBuild(env = process.env) {
++  if (deployEnv(env) !== 'production') return false;
++  const vercel = norm(env.VERCEL_ENV);
++  return !vercel || vercel === 'production';
++}
++
++/** Builds that must never be indexable whatever any other flag says. */
++export function isClosedBuild(env = process.env) {
++  const kind = deployEnv(env);
++  if (kind === 'staging' || kind === 'preview' || kind === 'development') return true;
++  const vercel = norm(env.VERCEL_ENV);
++  return Boolean(vercel) && vercel !== 'production';
++}
+diff --git a/lib/indexing.js b/lib/indexing.js
+index 36b283c..f58a993 100644
+--- a/lib/indexing.js
++++ b/lib/indexing.js
+@@ -1,9 +1,16 @@
+ // One server-side decision for pages, robots, sitemaps and QA.
+ //
+-// Vercel previews must stay closed even if a broadly scoped environment
++// Previews and staging must stay closed even if a broadly scoped environment
+ // variable accidentally says otherwise. Production can still be closed
+ // explicitly for an incident or a staged launch.
++//
++// The build kind comes from lib/deploy-env.js (LIVDAR_DEPLOY_ENV, else VERCEL_ENV),
++// so the rule is the same on Vercel, on Cloudflare and in a local static export.
++// A build that states no environment at all (local scripts, tests) keeps the old
++// behaviour: indexable unless NEXT_PUBLIC_ALLOW_INDEXING is "false".
++import { isClosedBuild } from './deploy-env.js';
++
+ export function indexingAllowed(env = process.env) {
+-  if (env.VERCEL_ENV && env.VERCEL_ENV !== 'production') return false;
++  if (isClosedBuild(env)) return false;
+   return env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false';
+ }
+diff --git a/lib/tools-engine/i18n/edge-paths.js b/lib/tools-engine/i18n/edge-paths.js
+index eda87d2..9bd64dd 100644
+--- a/lib/tools-engine/i18n/edge-paths.js
++++ b/lib/tools-engine/i18n/edge-paths.js
+@@ -4,6 +4,7 @@
+ // lib/routing.js only where the page is routed: every one on previews, and on
+ // production only an approved localization (APPROVED_LOCALIZATIONS, empty
+ // until the owner approves; its English tool must also be APPROVED).
++import { isProductionBuild } from '../../deploy-env.js';
+ 
+ export const APPROVED_LOCALIZATIONS = [];
+ 
+@@ -24,7 +25,8 @@ export const LOCALIZED_TOOLKIT_TOOL_SLUGS = { de: ['spritkostenrechner'], pl: ['
+ // slug, so approvals are also listed here by localized slug.
+ export const APPROVED_LOCALIZED_SLUGS = [];
+ 
+-const previewOn = (env) => env.VERCEL_ENV !== 'production' && env.LIVDAR_ENGINE_PREVIEW !== '0';
++// lib/deploy-env.js has no imports, so the edge bundle stays flat.
++const previewOn = (env) => !isProductionBuild(env) && env.LIVDAR_ENGINE_PREVIEW !== '0';
+ 
+ export function isLocalizedToolkitPath(pathname, env = process.env) {
+   const m = /^\/([a-z]{2})\/toolkit\/(?:([a-z0-9-]+)\/?)?$/.exec(pathname);
+diff --git a/lib/tools-engine/routing.js b/lib/tools-engine/routing.js
+index 15c2d96..c6ab348 100644
+--- a/lib/tools-engine/routing.js
++++ b/lib/tools-engine/routing.js
+@@ -1,6 +1,6 @@
+ // Which engine tools get a route.
+ //
+-// Production (VERCEL_ENV=production) routes only APPROVED tools; there are
++// Production (LIVDAR_DEPLOY_ENV or VERCEL_ENV = production) routes only APPROVED tools; there are
+ // none today, so the production Toolkit is unchanged byte for byte. Every
+ // other build (Vercel previews, local) also routes HOLD and BLOCKED tools so
+ // they can be reviewed, always with noindex and never in the sitemap or the
+@@ -8,7 +8,11 @@
+ 
+ import { PAGE_TOOLS } from './tools.js';
+ 
+-export const isProductionBuild = (env = process.env) => env.VERCEL_ENV === 'production';
++// Provider-neutral (lib/deploy-env.js): LIVDAR_DEPLOY_ENV, else VERCEL_ENV. On Vercel this is
++// exactly the old `VERCEL_ENV === 'production'`; on a Cloudflare/static export it is the
++// LIVDAR_DEPLOY_ENV the export sets, so APPROVED tools are indexable and HOLD/BLOCKED unrouted.
++import { isProductionBuild as isProductionDeploy } from '../deploy-env.js';
++export const isProductionBuild = (env = process.env) => isProductionDeploy(env);
+ export const previewRoutesOn = (env = process.env) => !isProductionBuild(env) && env.LIVDAR_ENGINE_PREVIEW !== '0';
+ 
+ export function routedEngineTools(env = process.env) {
