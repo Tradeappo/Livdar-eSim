@@ -1,0 +1,23 @@
+// LIVDAR Toolkit, STAGING. An assets-only Worker (no script): static files only, so on the
+// Workers Free plan its requests are free and unmetered, and nothing runs code per request.
+//
+//   node scripts/finops/export-toolkit.mjs --env staging
+//   cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/toolkit/wrangler.staging.jsonc
+//
+// Served only on its workers.dev host. No routes, no custom domain: staging must never be
+// reachable on livdar.com. Every response carries X-Robots-Tag noindex (from _headers), every
+// page carries <meta name="robots" content="noindex, nofollow">, and robots.txt disallows all.
+// Staging has no analytics ids, so QA never reports into production analytics.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "livdar-toolkit-staging",
+  "account_id": "6399a10eac8a470f6a2d98a589e767c4",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../artifacts/toolkit-static/staging",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
