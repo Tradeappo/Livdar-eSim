@@ -11,13 +11,13 @@
 // event carries a value the reader typed, a place or a location.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { engineToolBySlug } from '../../../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../../../lib/tools-engine/run.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
-import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/tools-engine/i18n/index.js';
+import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
+import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/tools-engine/i18n/client.js';
 
 // Tells the page's LIVDAR button which app destination this result is about.
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
@@ -251,8 +251,10 @@ function ResultView({ tool, result, t }) {
   );
 }
 
-export default function EngineTool({ slug, lang }) {
-  const base = engineToolBySlug(slug);
+// `def` is the English tool definition, passed by the server page: the browser
+// never loads the whole registry, whatever the number of tools.
+export default function EngineTool({ slug, lang, def }) {
+  const base = def;
   const tool = useMemo(() => (lang && lang !== 'en' ? localizeTool(base, lang) : base), [base, lang]);
   const t = useMemo(() => strings(lang), [lang]);
   const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
@@ -261,6 +263,7 @@ export default function EngineTool({ slug, lang }) {
   const [zones, setZones] = useState([]);
   const [places, setPlaces] = useState(null);
   const [placesError, setPlacesError] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const lastError = useRef('');
 
   // Dynamic defaults (today, now, the reader's zone) are the browser's own,
@@ -272,9 +275,19 @@ export default function EngineTool({ slug, lang }) {
     const nowTime = `${pad(now.getHours())}:00`;
     let localZone = 'UTC';
     try { localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { /* keep UTC */ }
-    setState(toState(tool, resolveDefaults(tool, { today, nowTime, localZone })));
+    // A city or country in the address fills the form (prefill.js); the page
+    // and its canonical stay the same.
+    const params = new URLSearchParams(window.location.search);
+    const defaults = resolveDefaults(tool, { today, nowTime, localZone });
+    setState(toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values }));
     if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
-    if (tool.needsPlaces) loadPlaces().then(setPlaces, () => setPlacesError(true));
+    if (tool.needsPlaces) {
+      loadPlaces().then((idx) => {
+        setPlaces(idx);
+        const fromLink = prefillFromQuery(tool, params, { places: idx }).values;
+        if (Object.keys(fromLink).length) { setState((s) => ({ ...s, ...toState(tool, { ...defaults, ...fromLink }) })); setFormKey((k) => k + 1); }
+      }, () => setPlacesError(true));
+    }
   }, [tool]);
 
   const result = useMemo(() => {
@@ -314,7 +327,7 @@ export default function EngineTool({ slug, lang }) {
   return (
     <div className="tk-tool tk-engine" ref={box}>
       <div className="tk-inputs">
-        <div className="tk-grid-2">{basic.map(render)}</div>
+        <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (
           <details className="tk-more">
             <summary>{t.moreOptions}</summary>

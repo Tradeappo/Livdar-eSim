@@ -46,7 +46,9 @@
     "atlas:international": "NODE_USE_ENV_PROXY=1 node scripts/atlas/international-check.mjs",
     "atlas:links": "node scripts/atlas/internal-links.mjs",
     "atlas:monitor-join": "node scripts/atlas/atlas-monitor.mjs",
-    "atlas:ga4": "node scripts/atlas/ga4-import.mjs"
+    "atlas:ga4": "node scripts/atlas/ga4-import.mjs",
+    "tool:new": "node scripts/tools-engine/new-tool.mjs",
+    "tools:reuse": "node scripts/tools-engine/build-reuse-map.mjs"
   },
   "dependencies": {
     "next": "15.5.29",

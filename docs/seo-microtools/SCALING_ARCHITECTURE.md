@@ -1,0 +1,112 @@
+# Toolkit scaling architecture (2026-12-17)
+
+How the Toolkit grows to hundreds or thousands of distinct interactive tools,
+more languages, currencies, units and local rules, and every LIVDAR city and
+country, without duplicate geographic pages and without growing each page.
+
+Nothing here publishes a tool. New tools start as HOLD; publication needs the
+approval steps in DEPLOYMENT_CHECKLIST.md and the final ranking.
+
+## Layers
+
+| Layer | Where | Grows by |
+|---|---|---|
+| Tool definitions (data) | `lib/tools-engine/tools.js`, `tools-batch2..4.js` | adding objects; no component per tool |
+| Engine functions (pure) | `lib/tools-engine/engines/*.js`, listed in `engines/index.js` | one function per new calculation contract, reused by many tools |
+| Catalog | `lib/tools-engine/catalog.js` | automatic: every tool with a URL, its languages, search, families, pagination |
+| Page shell and form | `components/toolkit/engine/*` | nothing: one shell and one form for every engine tool |
+| Chrome (header, footer, dock, quick links) | `lib/tools-engine/i18n/chrome.js` | one block per language |
+| Languages, currencies, units, local rules | `lib/tools-engine/i18n/locales.js`, `lib/tools-engine/units.js` | one line per language or market |
+| Tool translations | `lib/tools-engine/i18n/<lang>.js`, `toolkit-fuel.js` | one entry per tool and language |
+| Geography | `lib/tools-engine/prefill.js`, `geo-links.js`, `destinations.js`, `data/countries.js`, `places.js` | data only; no page per place |
+| Illustrations | `docs/seo-microtools/ILLUSTRATION_MANIFEST.csv`, `components/toolkit/catalog.js` (ART) | one image per tool, reused by every variant |
+| Reuse map | `docs/seo-microtools/REUSE_MAP.md` (`npm run tools:reuse`) | regenerated |
+
+## Page weight does not grow with the registry
+
+The registry is about 385 KB of JSON and will grow. The browser never loads it:
+
+- `EngineToolPage` (server) looks the tool up and passes its definition to
+  `EngineIsland` and `EngineTool` as the `def` prop. A page ships only its own
+  tool.
+- Client code imports translations helpers from `lib/tools-engine/i18n/client.js`,
+  which does not import the registry; `i18n/index.js` (server) re-exports them.
+- Lookups by slug and id are Map indexes (constant time).
+- `tests/tools-engine-scale.test.mjs` fails if a client island, the client
+  i18n module or the prefill module imports the registry or the catalog.
+
+## Adding a tool
+
+1. `npm run tool:new -- --slug water-bill-calculator --name "Water Bill" --engine BUDGET --fn tipSplit --category home --family utilities`
+   writes a HOLD draft (`lib/tools-engine/drafts/<slug>.js`), an illustration
+   brief and a test stub. It refuses a slug that exists or an unknown engine
+   and says whether the function is reused or new.
+2. Fill the draft (title, description, inputs, output, answer, method, limits,
+   sources, examples). Reuse an engine function when the data contract is the
+   same; write a new one only for a new calculation.
+3. Move the definition into a batch file, rename the test, run `npm test`,
+   `npm run qa`, `npm run dashcheck`, `npm run regression`.
+4. Illustration: reuse an approved image of the same family when it fits;
+   otherwise add a brief to the manifest. No paid generation without approval.
+5. The tool stays HOLD until the ranking and approval. HOLD tools render on
+   previews only (`routing.js`).
+
+## Adding a language
+
+1. `LANGUAGES` in `i18n/locales.js`: intl tag, market, currency, units,
+   whether it is a site locale.
+2. `CHROME` in `i18n/chrome.js`: the header, footer, dock and quick link
+   strings (product names Pulse and Walking Tour stay as they are).
+3. Engine UI strings in `i18n/ui.js` (`UI`, `TOOL_LOCALES`), and a pack
+   `i18n/<lang>.js` with the tools translated for that market.
+4. If it is not a site locale (as hu), the layout sets `lang` from the page
+   and hreflang falls back to the code; legal links in the footer go to the
+   English pages.
+5. The edge path list, sitemaps and hreflang come from `LOCALIZED_PAGES`. New
+   pages stay out of production until `APPROVED_LOCALIZATIONS` lists them.
+
+Tests check that every language has every chrome key, valid Intl tags and
+currencies, and agreement between `LANGUAGES` and `TOOL_LOCALES`.
+
+## Adding a currency, a unit or a market rule
+
+- Currency: any ISO 4217 code that `Intl` supports formats correctly; add it to
+  a market in `MARKET_RULES` or to the tool's currency list.
+- Unit: add the factor to `units.js` (exact factors only, with the source in a
+  comment). Fuel economy converts through L/100 km; temperature through C.
+- Market rule: `MARKET_RULES.<ISO>` sets currency, distance, fuel economy,
+  volume, temperature and speed defaults (US: mi, mpg-us, gal-us, F, mph; GB:
+  mi, mpg-uk, mph; BR: km/l). `localeRules(lang)` gives a page its defaults.
+- Week start and country and currency names come from `Intl` (no table to
+  keep).
+
+## Cities and countries without duplicate pages
+
+One page per tool and language. A place is a value in the address:
+
+- `?country=JP` fills the tool's country field (the destination first, marked
+  `geoPrimary`); `?city=lisbon` fills its place field from the 25 LIVDAR app
+  destinations, an IATA code or a GeoNames city id; any input can be set by
+  name (`?litres=50&unit=mpg_us`).
+- Every value is checked against its field (an option, a number inside its
+  bounds, a real date, a known place); anything else is ignored.
+- The canonical is the bare path; no query reaches analytics; the sitemap lists
+  only the bare path.
+- `geo-links.js` gives a LIVDAR city or country page its tool links
+  (`toolLinksForCity`, `toolLinksForCountry`). Coverage: 25 destinations, 249
+  countries.
+- The country picker in country tools shows names in the page language
+  (`Intl.DisplayNames`), sorted for that language.
+- The Fuel tool reads `?country=XX` for its bulletin country.
+
+Country facts with unconfirmed plug data (BO, BR, ID, LR, LY, MG, MA, KP, MF,
+SA, IN, ZA) stay marked unverified in `DATA_REVIEW`; see COUNTRY_DATA_REVIEW.md.
+
+## Importing new SEO opportunities
+
+The keyword data lives in the private seo-data repository, never here. Its
+`scripts/import_opportunities.py` validates a CSV in the template format, maps
+each keyword to an existing tool or marks it as a new tool candidate or a
+geographic long tail (served by a prefill link, not a page), and writes a
+staging file for review. A new tool candidate becomes a draft here through
+`npm run tool:new` only after approval.

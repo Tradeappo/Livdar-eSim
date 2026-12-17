@@ -4,14 +4,16 @@
 // safe area. Each button opens that section of the app on livdar.com.
 import AppLink from './AppLink.jsx';
 import { APP_TABS } from './catalog.js';
+import { chrome } from '../../lib/tools-engine/i18n/chrome.js';
 
-export default function AppDock({ slug = 'hub' }) {
+export default function AppDock({ slug = 'hub', lang = 'en', pagePath }) {
+  const c = chrome(lang);
   return (
-    <nav className="tk-dock" aria-label="LIVDAR sections">
+    <nav className="tk-dock" aria-label={c.sections}>
       {APP_TABS.map((t) => (
-        <AppLink key={t.tab} slug={slug} path={t.path} label={t.tab} className="tk-dock-btn" ariaLabel={t.tab}>
+        <AppLink key={t.tab} slug={slug} pagePath={pagePath} path={t.path} label={t.tab} className="tk-dock-btn" ariaLabel={c.tabs[t.tab]}>
           <svg aria-hidden="true" focusable="false" className="tk-dock-icon" viewBox="0 0 40 40" dangerouslySetInnerHTML={{ __html: t.icon }} />
-          <span>{t.tab}</span>
+          <span>{c.tabs[t.tab]}</span>
         </AppLink>
       ))}
     </nav>

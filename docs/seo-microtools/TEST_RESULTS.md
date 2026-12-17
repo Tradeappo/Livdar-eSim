@@ -1,3 +1,17 @@
+# Test results (2026-12-17, fourth pass: scaling architecture)
+
+- `npm test`: 890 tests, 883 pass, 0 fail, 7 skipped (13 new in
+  `tests/tools-engine-scale.test.mjs`).
+- `npm run dashcheck`: 0 dash variants. `npm run qa`: passed. `npm run
+  regression`: no undeclared change.
+- `VERCEL_ENV=production next build`: OK, no localized tool page and no new
+  route; English chrome text checked in the built HTML.
+- Preview build and Playwright at 390 px: /de/toolkit/flugentfernung-rechner/,
+  /hu/toolkit/, /ro/toolkit/ answer 200 with translated menu and footer, no
+  overflow, no console error; `?country=JP` on driving-side-by-country selects
+  Japan and shows Left; `?city=lisbon` on flight-distance-calculator fills
+  Lisbon; both keep the bare canonical.
+
 # Test results (2026-12-17, third pass: fuel pt, hu, ro)
 
 | Check | Result |

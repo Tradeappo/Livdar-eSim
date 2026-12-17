@@ -86,10 +86,19 @@ One page per language: no country or city variants.
 
 Every measured language of this tool is now localized.
 
+## Interface chrome (header, menu, footer, dock, quick links)
+
+Translated on every localized page in de, es, pl, pt, ja, id, ko, hu and ro
+from `lib/tools-engine/i18n/chrome.js`: the menu button, search, the Explore
+LIVDAR menu, the footer links, the quick link cards and the dock tabs (Areas,
+Work, Stay, Move). Pulse and Walking Tour stay as product names. On a
+localized page the Toolkit link goes to the hub of that language and the
+privacy and cookie links to the legal pages of that site locale (English for
+hu, which is not a site locale). English pages show the same text as before:
+a test compares every English string with the previous literals.
+
 ## Not localized (remaining work)
 
-- Header, footer, app dock and quick links stay English (Pulse, Areas, Work,
-  Stay, Move are product names).
 - Regulated, medical and HOLD-only tools are not translated until approved in
   English.
 

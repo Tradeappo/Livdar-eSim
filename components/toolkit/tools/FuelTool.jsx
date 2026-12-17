@@ -80,6 +80,14 @@ export default function FuelTool({ lang = 'en' }) {
     }
   };
 
+  // ?country=DE opens the tool on that country's bulletin price (same page,
+  // same canonical); an unknown code is ignored.
+  useEffect(() => {
+    const code = (new URLSearchParams(window.location.search).get('country') || '').toUpperCase();
+    if (fuel.countries[code]) applyCountry(code);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const rd = (raw, o) => { const r = readNumber(raw, o); return pack ? { ...r, error: localError(r.error, o.label, t) } : r; };
   const dist = rd(distance, { label: pack ? t.distance : 'Distance', min: 0, max: 100000 });
   const cons = rd(consumption, { label: pack ? t.consumption : 'Consumption', min: 0.1, max: electric ? 100 : imperial ? 200 : kmpl ? 100 : 50 });

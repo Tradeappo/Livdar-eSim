@@ -17,7 +17,7 @@ export default function LocalizedHub({ lang }) {
   return (
     <>
       <main className="tk tk-hub" id="main">
-        <ToolkitHeader />
+        <ToolkitHeader lang={lang} pagePath={localizedHubPath(lang)} />
         <div>
           <p className="tk-preview-banner" role="note">{L.previewHold}</p>
           <header className="tk-hub-hero">
@@ -36,13 +36,13 @@ export default function LocalizedHub({ lang }) {
           </section>
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">{L.continueIn}</h2>
-            <QuickLinks />
+            <QuickLinks lang={lang} pagePath={localizedHubPath(lang)} />
           </section>
           <p><a href={TOOLKIT_BASE} hrefLang="en" lang="en">LIVDAR Tools (English)</a></p>
         </div>
-        <ToolkitFooter />
+        <ToolkitFooter lang={lang} pagePath={localizedHubPath(lang)} />
       </main>
-      <AppDock />
+      <AppDock lang={lang} pagePath={localizedHubPath(lang)} />
       <JsonLd data={[breadcrumbSchema(crumbs)]} />
     </>
   );

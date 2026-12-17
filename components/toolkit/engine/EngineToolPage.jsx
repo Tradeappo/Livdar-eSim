@@ -90,7 +90,7 @@ export default function EngineToolPage({ slug, lang }) {
   return (
     <>
       <main className="tk tk-page tk-engine-page" id="main">
-        <ToolkitHeader slug={slug} />
+        <ToolkitHeader slug={slug} {...(local ? { lang, pagePath } : {})} />
         <div>
           <a className="tk-back" href={local ? localizedHubPath(lang) : TOOLKIT_BASE}>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -113,14 +113,14 @@ export default function EngineToolPage({ slug, lang }) {
           </header>
 
           <section className="tk-app" aria-label={tool.name}>
-            <EngineIsland slug={slug} lang={local ? lang : undefined} />
+            <EngineIsland slug={slug} def={base} lang={local ? lang : undefined} />
           </section>
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">{L.continueIn}</h2>
             {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
             {cta2 ? <EngineCtaIsland slug={slug} path={cta2.path} label={cta2.label} line={cta2.line} secondary {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
-            <QuickLinks slug={slug} />
+            <QuickLinks slug={slug} {...(local ? { lang, pagePath } : {})} />
           </section>
 
           <div className="tk-folds">
@@ -186,9 +186,9 @@ export default function EngineToolPage({ slug, lang }) {
             </section>
           ) : null}
         </div>
-        <ToolkitFooter slug={slug} />
+        <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
-      <AppDock slug={slug} />
+      <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
       <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), breadcrumbSchema(crumbs), ...siteNodes()]} />
     </>
   );

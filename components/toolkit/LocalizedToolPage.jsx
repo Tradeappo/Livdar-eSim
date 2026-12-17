@@ -44,7 +44,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
   return (
     <>
       <main className="tk tk-page" id="main" style={{ '--tc': ui.color }}>
-        <ToolkitHeader slug={enSlug} />
+        <ToolkitHeader slug={enSlug} lang={lang} pagePath={path} />
         <div>
           <a className="tk-back" href={localizedHubPath(lang)}>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -65,7 +65,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">{U.continueIn}</h2>
-            <QuickLinks slug={enSlug} />
+            <QuickLinks slug={enSlug} lang={lang} pagePath={path} />
           </section>
 
           <div className="tk-folds">
@@ -127,9 +127,9 @@ export default function LocalizedToolPage({ enSlug, lang }) {
             </section>
           ) : null}
         </div>
-        <ToolkitFooter slug={enSlug} />
+        <ToolkitFooter slug={enSlug} lang={lang} pagePath={path} />
       </main>
-      <AppDock slug={enSlug} />
+      <AppDock slug={enSlug} lang={lang} pagePath={path} />
       <JsonLd data={[app, webPageSchema({ name: t.title, description: t.description, path, locale: lang, dateModified: REVIEWED }), breadcrumbSchema(crumbs), faqSchema(t.faq), ...siteNodes()]} />
     </>
   );

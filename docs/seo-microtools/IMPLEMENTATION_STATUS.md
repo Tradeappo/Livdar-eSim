@@ -73,3 +73,19 @@ sitemap and the hub.
 - Travel adapter: archived IEC pages could not be read (web.archive.org resets connections from this environment); Brazil and South Africa partly confirmed from official documents, no value changed; 12 countries still flagged (`COUNTRY_DATA_REVIEW.md`).
 - Illustration manifest lists the 31 localized pages and the image each reuses (no image per language).
 - Nothing was merged or published.
+
+## Status on 2026-12-17, fourth pass (scaling architecture)
+
+- Interface chrome translated (menu, search, footer, dock, quick links) in de,
+  es, pl, pt, ja, id, ko, hu, ro; English unchanged.
+- Language, currency, unit and market registry (`i18n/locales.js`, `units.js`).
+- One page per tool for every city and country: `?country=`, `?city=` and
+  input-name prefill (`prefill.js`), LIVDAR city and country links
+  (`geo-links.js`), country picker named in the page language. No geographic
+  pages added.
+- Client bundle no longer includes the registry (definition passed as a prop);
+  Map lookups; `catalog.js`; `npm run tool:new` scaffolding; `npm run
+  tools:reuse` writes REUSE_MAP.md. See SCALING_ARCHITECTURE.md.
+- No tool published, no route added on production, plug data of 12 countries
+  still marked unverified.
+
