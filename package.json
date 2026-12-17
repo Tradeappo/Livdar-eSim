@@ -48,7 +48,8 @@
     "atlas:monitor-join": "node scripts/atlas/atlas-monitor.mjs",
     "atlas:ga4": "node scripts/atlas/ga4-import.mjs",
     "tool:new": "node scripts/tools-engine/new-tool.mjs",
-    "tools:reuse": "node scripts/tools-engine/build-reuse-map.mjs"
+    "tools:reuse": "node scripts/tools-engine/build-reuse-map.mjs",
+    "i18n:audit": "node scripts/tools-engine/i18n-audit.mjs"
   },
   "dependencies": {
     "next": "15.5.29",

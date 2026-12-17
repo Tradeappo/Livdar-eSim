@@ -6,6 +6,7 @@
 // the localization is approved.
 
 import JsonLd from '../JsonLd.jsx';
+import { autonym } from '../../lib/tools-engine/i18n/locales.js';
 import QuickLinks from './QuickLinks.jsx';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
@@ -111,7 +112,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
 
           <nav className="tk-related tk-versions" aria-label={U.languages}>
             <h2>{U.languages}</h2>
-            <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{v.name || v.lang.toUpperCase()}</a></span>)}</p>
+            <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{autonym(v.lang)}</a></span>)}</p>
           </nav>
 
           {related.length ? (

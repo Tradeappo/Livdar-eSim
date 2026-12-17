@@ -21,6 +21,7 @@ import { engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../../../lib/tools-en
 import { isRoutedEngineSlug } from '../../../lib/tools-engine/routing.js';
 import { exampleResults } from '../../../lib/tools-engine/examples.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
+import { autonym } from '../../../lib/tools-engine/i18n/locales.js';
 import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
 import { breadcrumbSchema } from '../../../lib/seo.js';
 import { SITE_URL } from '../../../lib/routes.js';
@@ -174,7 +175,7 @@ export default function EngineToolPage({ slug, lang }) {
           {versions.length ? (
             <nav className="tk-related tk-versions" aria-label={L.languages}>
               <h2>{L.languages}</h2>
-              <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{v.name || v.lang.toUpperCase()}</a></span>)}</p>
+              <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{autonym(v.lang)}</a></span>)}</p>
             </nav>
           ) : null}
           {related.length ? (
