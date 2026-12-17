@@ -8148,6 +8148,273 @@
       "related": [],
       "blocked": null,
       "note": "Logistics and cost only, inside the medical travel planners, which stay blocked until an independent domain review."
+    },
+    {
+      "id": "D0001",
+      "slug": "celsius-to-fahrenheit",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "temperatureConvert",
+      "riskClass": "low",
+      "name": "Celsius to Fahrenheit",
+      "title": "Celsius to Fahrenheit Converter (and °F to °C) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "where-to-go-by-weather",
+        "packing-list-generator",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "D0002",
+      "slug": "km-to-miles",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "transport",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "distanceConvert",
+      "riskClass": "low",
+      "name": "Km to Miles",
+      "title": "Km to Miles Converter (and Miles to Km) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "kph-to-mph",
+        "flight-distance-calculator",
+        "driving-time-calculator",
+        "road-trip-fuel-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "D0003",
+      "slug": "cm-to-inches",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "lengthConvert",
+      "riskClass": "low",
+      "name": "Cm to Inches",
+      "title": "Cm to Inches and Feet to Meters Converter | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "baggage-size-calculator",
+        "moving-volume-calculator",
+        "kg-to-lbs"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "D0004",
+      "slug": "kg-to-lbs",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "massConvert",
+      "riskClass": "low",
+      "name": "Kg to Lbs",
+      "title": "Kg to Lbs Converter (and Lbs to Kg, Stone) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "baggage-size-calculator",
+        "pack-weight-calculator",
+        "cm-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "D0005",
+      "slug": "liters-to-gallons",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "transport",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "volumeConvert",
+      "riskClass": "low",
+      "name": "Liters to Gallons",
+      "title": "Liters to Gallons Converter: US and UK Gallons | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "road-trip-fuel-cost-calculator",
+        "fuel-range-calculator",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "D0006",
+      "slug": "kph-to-mph",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "transport",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "speedConvert",
+      "riskClass": "low",
+      "name": "Km/h to Mph",
+      "title": "Km/h to Mph Converter (and Mph to Km/h) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "km-to-miles",
+        "driving-side-by-country",
+        "car-rental-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "D0007",
+      "slug": "psi-to-bar",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "DISCOVERY_2026_12_17_MEASURED",
+      "category": "transport",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "pressureConvert",
+      "riskClass": "low",
+      "name": "PSI to Bar",
+      "title": "PSI to Bar Converter for Tyre Pressure | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "car-rental-cost-calculator",
+        "kph-to-mph",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

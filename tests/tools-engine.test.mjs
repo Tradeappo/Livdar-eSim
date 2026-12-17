@@ -280,7 +280,7 @@ test('registry: no new tool collides with an existing Toolkit slug and related l
 });
 
 test('registry: engine groups cover the fourteen research groups (plus the cited-rules, checklist and country-facts groups) with a status', () => {
-  assert.deepEqual(Object.keys(ENGINE_GROUPS).sort(), ['BUDGET', 'CALENDAR', 'CHECKLIST', 'CHECKLIST_GEN', 'CLIMATE', 'COMPARE', 'COMPENSATION', 'COUNTRY_FACTS', 'DURATION', 'GEO', 'HOUSING', 'LIVE', 'MATCH', 'MOBILITY_COST', 'RULES', 'RULES_CITED', 'TIME']);
+  assert.deepEqual(Object.keys(ENGINE_GROUPS).sort(), ['BUDGET', 'CALENDAR', 'CHECKLIST', 'CHECKLIST_GEN', 'CLIMATE', 'COMPARE', 'COMPENSATION', 'COUNTRY_FACTS', 'DURATION', 'GEO', 'HOUSING', 'LIVE', 'MATCH', 'MOBILITY_COST', 'RULES', 'RULES_CITED', 'TIME', 'UNITS']);
   for (const [k, g] of Object.entries(ENGINE_GROUPS)) if (g.status === 'BLOCKED') assert.ok(g.blocker, k);
 });
 

@@ -103,3 +103,10 @@ T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclarat
 T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,false,risk.reviewed,false,montreal1999
 T0064,driving-side-by-country,Driving Side by Country,COUNTRY_FACTS,drivingSide,HOLD,low,true,,false,wikidata
 T0328,travel-adapter-checker,Travel Adapter Checker,COUNTRY_FACTS,travelAdapter,HOLD,low,true,,false,wikidata
+D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,HOLD,low,true,,false,nistUnits
+D0002,km-to-miles,Km to Miles,UNITS,distanceConvert,HOLD,low,true,,false,nistUnits
+D0003,cm-to-inches,Cm to Inches,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
+D0004,kg-to-lbs,Kg to Lbs,UNITS,massConvert,HOLD,low,true,,false,nistUnits
+D0005,liters-to-gallons,Liters to Gallons,UNITS,volumeConvert,HOLD,low,true,,false,nistUnits
+D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,HOLD,low,true,,false,nistUnits
+D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,HOLD,low,true,,false,nistUnits

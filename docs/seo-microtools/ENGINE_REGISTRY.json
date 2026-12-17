@@ -296,6 +296,24 @@
       ]
     },
     {
+      "id": "UNITS",
+      "status": "IMPLEMENTED",
+      "scope": "Metric and US or imperial conversions: temperature, distance, length and height, weight, volume, speed and tyre pressure, with exact factors",
+      "module": "lib/tools-engine/engines/units.js",
+      "sources": [
+        "nistUnits"
+      ],
+      "functions": [
+        "temperatureConvert",
+        "distanceConvert",
+        "lengthConvert",
+        "massConvert",
+        "volumeConvert",
+        "speedConvert",
+        "pressureConvert"
+      ]
+    },
+    {
       "id": "LIVE",
       "status": "BLOCKED",
       "scope": "Live prices, schedules and availability",
