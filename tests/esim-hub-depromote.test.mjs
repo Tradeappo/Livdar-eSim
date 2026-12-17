@@ -123,7 +123,8 @@ test('only the eSIM hub renders the marketplace with the hub copy', () => {
 // "10+ GB" / "30 days" chips, the sort pill, the filter sheet's price select
 // and its "Unlimited" / "5G" options, and a sample price in the data advisor.
 // The travel cost calculator and trip card keep their own budget fields.
-const TRAVEL_TOOL_BUDGETS = ['<b id="tripBudgetBadge">€1,240</b>', '<p id="tripCardMeta">7 days · €1,240 · 10 GB eSIM</p>'];
+// (The trip card's hidden "7 days · €1,240 · 10 GB eSIM" caption is not rendered on the hub: A-JK1.)
+const TRAVEL_TOOL_BUDGETS = ['<b id="tripBudgetBadge">€1,240</b>'];
 const HUB_PLAN_SHOPPING = [
   /€\s?\d/,
   /<button[^>]*data-cat="(under10|10gb|30days)"/,
@@ -234,4 +235,89 @@ test('eSIM hub renders no runtime "Browse by destination" tiles; the server dire
   // The directory takes over the #destinations anchor on the hub only.
   const seo = read('../components/V41SeoContent.jsx');
   assert.match(seo, /<section className="wrap section" \{\.\.\.\(directory \? \{ id: 'destinations' \} : \{\}\)\} aria-labelledby="seo-destinations-heading">/);
+});
+
+// A-JK1: the data advisor still titled its result "Recommended plan" and showed
+// a sample plan's eSIM provider; its button said "Recommend"; the trip card
+// labelled its data badge and field "eSIM" ("10 GB eSIM"). A-JK2: the plan
+// drawer, the "not sold" modal and the filter sheet (Holafly / Maya / Airalo /
+// Saily / Nomad checkboxes) had no opener on the hub but were still rendered.
+const PROVIDERS = /Holafly|Airalo|Saily|Nomad|\bMaya\b/i;
+const runtimeSource = () => v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
+
+test('eSIM hub renders no plan drawer, modal or filter sheet and no provider name; home keeps them', () => {
+  const idsOf = (s) => new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  // Exactly these runtime targets are absent on the hub; anything else removed fails the test.
+  const REMOVED = [
+    'stories', 'cats', 'filterFab', 'sortSelect', 'tripCardMeta', 'destinations',
+    'overlay', 'dImg', 'dTitle', 'dProvider', 'dData', 'dDays', 'dNet', 'dPrice', 'modal',
+    'filterBackdrop', 'filterSheet', 'filterClose', 'filterProvider', 'filterProviders', 'filterRegion',
+    'filterPrice', 'filterData', 'filterDays', 'filterNetwork', 'filterUnlimited', 'filter5G', 'filterReset', 'filterApply',
+  ].sort();
+  for (const l of LOCALES) {
+    const base = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    const html = hubMarkup(l);
+    const b = idsOf(base), h = idsOf(html);
+    assert.deepEqual([...b].filter((id) => !h.has(id)).sort(), REMOVED, l + ' hub removed a different set of elements');
+    assert.deepEqual([...h].filter((id) => !b.has(id)), [], l + ' hub added elements');
+    const body = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    assert.ok(!PROVIDERS.test(body), l + ' hub markup names an eSIM provider');
+    assert.ok(!/class="(overlay|drawer|modal|modalbox|buybar|filter-sheet|filter-backdrop|provider-multi)[" ]/.test(body), l + ' hub keeps drawer/modal/sheet markup');
+    // What follows the removed blocks is intact.
+    assert.match(body, /<div class="tools-picker-grid">[\s\S]*?<\/div>\n<\/div>\n<\/div>\n\n<div class="scanner-backdrop" id="scannerBackdrop"><\/div>\n<div aria-hidden="true" class="scanner-sheet" id="scannerSheet">/, l + ' hub scanner sheet not right after the tools picker');
+    for (const keep of ['<div class="overlay" id="overlay">', '<div class="modal" id="modal">', '<div aria-hidden="true" class="filter-sheet" id="filterSheet">', '<label><input type="checkbox" value="holafly"/><span>Holafly</span></label>']) {
+      assert.ok(base.includes(keep), l + ' home lost ' + keep);
+    }
+  }
+});
+
+test('eSIM hub data advisor and trip card do not recommend or advertise an eSIM plan, in the page language', () => {
+  for (const l of LOCALES) {
+    const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
+    const copy = V41_RETIRED_HUB_COPY[l];
+    assert.ok(!/GB eSIM|Recommend|Empfohlen|recomandat|eSIM data|eSIM-Daten|Date eSIM|<\/b><small>eSIM<\/small>/.test(html.replace(/onclick="recommendEsim\(\)"/g, '')), l + ' hub advisor / trip card still promotes an eSIM plan');
+    assert.equal(html.split('>' + copy.keyed['data-i18n'].recommend + '</button>').length - 1, 2, l + ' advisor buttons not relabelled');
+    assert.equal(html.split('>' + copy.keyed['data-i18n'].dataLabel + '</').length - 1, 2, l + ' trip card data fields not relabelled');
+    assert.ok(html.includes('<input aria-label="' + copy.keyed['data-i18n'].dataLabel + '" id="cardData"'), l + ' dock card data input keeps the eSIM name');
+    const { days, budget, data } = copy.tripStats;
+    assert.ok(html.includes('<span><b id="tripDaysBadge">7</b><small>' + days + '</small></span>\n<span><b id="tripBudgetBadge">€1,240</b><small>' + budget + '</small></span>\n<span><b id="tripDataBadge">10 GB</b><small>' + data + '</small></span>'), l + ' trip card stat row not relabelled');
+    assert.ok(copy.estimateTitle && !/plan|tarif|eSIM/i.test(copy.estimateTitle), l + ' advisor result title');
+    if (l !== 'en') {
+      assert.notEqual(copy.estimateTitle, V41_RETIRED_HUB_COPY.en.estimateTitle);
+      assert.notDeepEqual(copy.tripStats, V41_RETIRED_HUB_COPY.en.tripStats);
+    }
+  }
+  assert.match(V41_RETIRED_HUB_COPY.ro.keyed['data-i18n'].recommend, /ă/, 'ro "Estimează" lost its diacritic');
+  // Home keeps the artifact's trip card and advisor wording.
+  const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, 'en');
+  for (const keep of [v41.V41_HUB_TRIP_STATS, '<p id="tripCardMeta">7 days · €1,240 · 10 GB eSIM</p>', 'id="inlineAdvisorBtn" type="button">Recommend</button>', '<input aria-label="eSIM data" id="cardData"']) {
+    assert.ok(home.includes(keep), 'home lost ' + keep);
+  }
+  for (const l of LOCALES) {
+    const base = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
+    assert.equal(base.split(v41.V41_HUB_TRIP_STATS).length - 1, 1, l + ' trip stat row literal changed');
+    assert.equal((base.match(new RegExp(v41.V41_HUB_CARD_DATA_LABEL.source, 'g')) || []).length, 1, l + ' card data label literal changed');
+  }
+});
+
+test('the served runtime titles the hub advisor result neutrally, shows no sample provider/plan there and guards the missing drawer/modal', () => {
+  const runtime = runtimeSource();
+  const HUB = "document.querySelector('[data-v41-hub-plans]')";
+  const title = '(' + JSON.stringify(Object.fromEntries(LOCALES.map((l) => [l, V41_RETIRED_HUB_COPY[l].estimateTitle]))) + '[currentLang]||' + JSON.stringify(V41_RETIRED_HUB_COPY.en.estimateTitle) + ')';
+  assert.ok(runtime.includes("box.innerHTML=`<h4>${" + HUB + '?' + title + ":t('recommendationTitle')}</h4>"), 'inline advisor title not neutral on the hub');
+  assert.ok(runtime.includes("el.innerHTML=`${" + HUB + '?' + title + ":t('recommendationTitle')}<strong>"), 'dock advisor title not neutral on the hub');
+  assert.equal((runtime.match(/t\('recommendationTitle'\)/g) || []).length, 2, 'unexpected recommendationTitle use');
+  assert.ok(runtime.includes('${' + HUB + "?'':`<div><small>${t('esimLabel')}</small><strong>${esc(best?.provider||'\u2014')}</strong></div>`}"), 'provider cell not dropped on the hub');
+  assert.equal((runtime.match(/best\?\.provider/g) || []).length, 1);
+  assert.ok(runtime.includes("<strong>${esc((" + HUB + "?'':best?.name)||dest||'\u2014')}</strong>"));
+  assert.ok(runtime.includes("<strong>${esc((" + HUB + "?'':best?.network)||(want5g?'5G':'4G/5G'))}</strong>"));
+  assert.ok(runtime.includes('\u00b7  ${data}${' + HUB + "?'':' eSIM'}`,70,640);"), 'dock card canvas still draws eSIM on the hub');
+  // Load-time handlers of the drawer and modal skip them when absent; nothing else touches them at load.
+  assert.ok(runtime.includes('if(document.getElementById("overlay"))overlay.onclick=e=>{if(e.target===overlay)closePlan()};if(document.getElementById("modal"))modal.onclick=e=>{if(e.target===modal)closeModal()};'));
+  assert.ok(!/(^|[;\n{}])\s*(overlay|modal)\.onclick/.test(runtime), 'unguarded drawer/modal handler');
+  // Filter sheet access stays null-safe.
+  for (const id of ['filterSheet', 'filterBackdrop', 'filterClose', 'filterReset', 'filterApply', 'filterRegion', 'filterData', 'filterDays', 'filterNetwork', 'filterUnlimited', 'filter5G']) {
+    assert.ok(!new RegExp("getElementById\\(['\"]" + id + "['\"]\\)\\.(?!\\?)").test(runtime.replace(new RegExp("getElementById\\(['\"]" + id + "['\"]\\)\\?\\.", 'g'), '')), 'unguarded #' + id + ' access');
+  }
+  for (const s of v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource)) assert.doesNotThrow(() => new Function(s));
 });
