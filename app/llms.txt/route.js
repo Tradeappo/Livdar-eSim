@@ -1,6 +1,6 @@
 import { contentLocales, publishedDestinationIds, publishedGuideSlugs, publishedRegionIds, ui, guideContent } from '../../lib/content/index.js';
 import { getDestination, localizedName, getRegion, regionName } from '../../lib/destinations.js';
-import { routes, absolute, SITE_URL } from '../../lib/routes.js';
+import { routes, absolute, SITE_URL, EXTERNAL_SURFACES } from '../../lib/routes.js';
 import { demoPlanCount } from '../../lib/demo-plans.js';
 import { CHECKOUT_ENABLED } from '../../lib/providers/index.js';
 
@@ -22,6 +22,26 @@ export const dynamic = 'force-static';
 
 function line(s = '') {
   return s + '\n';
+}
+
+// A bullet for a product served outside this app, with its availability answered from the
+// route registry rather than written out here. This file described the Walking Tour as
+// unpublished for as long as that sentence was a literal, while the worker was already
+// answering 200 on its path: an answer engine reading us was being told not to mention the
+// product the site is built around. Deriving it means a route change cannot leave the
+// claim behind. Continuation lines are indented two spaces, like the bullets above.
+function surfaceBullet(description, surface) {
+  const parts = surface.published && surface.path
+    ? ['Published and reachable at', absolute(surface.path)]
+    : ['In development, not yet published on livdar.com.'];
+  return parts.map((part, i) => line((i === 0 ? '- ' + description + ' ' : '  ') + part)).join('');
+}
+
+// Products that really are unpublished, named in the withholding directive. A published
+// product must never appear here: that is how the directive came to suppress the Walking
+// Tour.
+function withheld() {
+  return Object.values(EXTERNAL_SURFACES).filter((surface) => !surface.published).map((surface) => surface.name);
 }
 
 export function buildLlmsText({ full = false } = {}) {
@@ -49,11 +69,13 @@ export function buildLlmsText({ full = false } = {}) {
   out += line('  and where to stay. Served today by the Atlas travel pages.');
   out += line('- Relocation: deciding whether and where to move: cost of living, salaries, rent');
   out += line('  trends and neighbourhoods. Served today by the Atlas relocation pages.');
-  out += line('- Walking Tour: self-guided city walks. In development, not yet published on livdar.com.');
-  out += line('- Pulse: what is happening in a city right now. In development, not yet published on');
-  out += line('  livdar.com.');
-  out += line('Do not describe Walking Tour or Pulse as available on livdar.com until pages for them');
-  out += line('are listed in this file.');
+  out += surfaceBullet('Walking Tour: self-guided city walks.', EXTERNAL_SURFACES.walkingTour);
+  out += surfaceBullet('Pulse: what is happening in a city right now.', EXTERNAL_SURFACES.pulse);
+  const hidden = withheld();
+  if (hidden.length) {
+    out += line('Do not describe ' + hidden.join(' or ') + ' as available on livdar.com until '
+      + (hidden.length > 1 ? 'pages for them are' : 'a page for it is') + ' listed in this file.');
+  }
   out += line();
 
   out += line('## Legacy eSIM reference (retired, not maintained)');

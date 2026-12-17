@@ -224,7 +224,7 @@ function renderEsimHub(locale) {
 
   return (
     <>
-      <V41Marketplace locale={locale} h1={t.nav.esim}>
+      <V41Marketplace locale={locale} h1={t.nav.esim} hub>
         <V41SeoContent locale={locale} directory />
       </V41Marketplace>
       <JsonLd

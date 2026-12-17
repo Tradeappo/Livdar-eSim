@@ -109,8 +109,16 @@ test('only retired eSIM destination heads differ from the recorded baseline, and
   assert.deepEqual(Object.keys(after.pages).sort(), Object.keys(before.pages).sort(), 'URL set changed');
   // The Romanian head orthography fixes have their own declaration; those pages may
   // differ only in the declared head fields and are left out of the check below.
-  const ortho = ALLOWED_DRIFT.find((d) => d.paths.includes('/ro/regiuni/balkans/'));
-  assert.ok(ortho, 'no ALLOWED_DRIFT entry for the Romanian head orthography fixes');
+  // Pinned to the exact five paths and three fields, so another entry that happens
+  // to list one of these paths cannot stand in for it.
+  const ORTHO_PATHS = [
+    '/ro/ghiduri/esim-vs-roaming/', '/ro/ghiduri/how-esim-works/', '/ro/regiuni/balkans/',
+    '/ro/regiuni/caribbean/', '/ro/regiuni/central-america/',
+  ];
+  const orthoEntries = ALLOWED_DRIFT.filter((d) => JSON.stringify([...d.paths].sort()) === JSON.stringify(ORTHO_PATHS));
+  assert.equal(orthoEntries.length, 1, 'expected exactly one ALLOWED_DRIFT entry for the Romanian head orthography fixes');
+  const ortho = orthoEntries[0];
+  assert.deepEqual(ortho.fields, ['title', 'description', 'h1']);
   const orthoChanged = changed.filter((c) => ortho.paths.includes(c.split(' ')[0]));
   orthoChanged.forEach((c) => assert.match(c, / (title|titleLength|description|descriptionLength|h1)$/, 'unexpected change: ' + c));
   changed.splice(0, changed.length, ...changed.filter((c) => !ortho.paths.includes(c.split(' ')[0])));
