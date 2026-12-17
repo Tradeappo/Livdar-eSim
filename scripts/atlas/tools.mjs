@@ -10,7 +10,10 @@
 // to three.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { queue, buildable, TOOLS } from '../../lib/atlas/tools-queue.js';
+import { TOOLS } from '../../lib/atlas/tools-queue.js';
+import { policyModule } from '../../lib/atlas/policy.js';
+
+const { queue, buildable } = await policyModule('lib/atlas/tools-queue-order.js');
 import { SOURCES } from '../../lib/atlas/sources/registry.js';
 import { researchWriteUrl } from '../../lib/atlas/research-store.js';
 

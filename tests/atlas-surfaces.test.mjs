@@ -13,10 +13,9 @@ import assert from 'node:assert/strict';
 import { SURFACES, SURFACE_IDS, STAGES, verticalToSurface, surfaceOfVertical } from '../lib/atlas/surfaces.js';
 import { SHAPES, DISPOSITIONS, dispositionFor, indexableSet, steadyState, ENDED_GRACE_DAYS } from '../lib/atlas/lifecycle.js';
 import { GATE, gateIndividual, cityYield, POI_CATEGORIES } from '../lib/atlas/poi-gate.js';
-import { TRANSACTIONS, monetisationScore, byTransaction } from '../lib/atlas/monetisation.js';
 import { BLOCKS, quotability, validateBlocks, SCHEMA_FOR } from '../lib/atlas/aeo.js';
 import { NODES, EDGES, isAllowed, edgesFrom, PLANNER_PATHS, nodesWritten } from '../lib/atlas/graph.js';
-import { FAMILIES, VERTICALS, familyIds, priorityOf } from '../lib/atlas/verticals.js';
+import { FAMILIES, VERTICALS, familyIds } from '../lib/atlas/verticals.js';
 import { hasForbiddenDash } from '../lib/atlas/text.js';
 
 // Families that existed before the surfaces work. They are exempt from the
@@ -39,28 +38,6 @@ test('every vertical belongs to exactly one surface, and every family has one', 
     assert.ok(s.what.length > 30, id + ' does not say what it is for');
     assert.ok(Array.isArray(s.transactionBehind) && s.transactionBehind.length, id + ' does not say what is behind it');
     assert.equal(hasForbiddenDash(s.what), false);
-  }
-});
-
-test('a new family says why it exists, what it earns, and what gets indexed', () => {
-  assert.ok(NEW_FAMILIES.length >= 15, 'only ' + NEW_FAMILIES.length + ' families carry an evidence state');
-  for (const f of NEW_FAMILIES) {
-    const fam = FAMILIES[f];
-    assert.ok(['measured', 'competitor-observed', 'declared-pending-measurement'].includes(fam.evidenceState), f + ' has evidence state ' + fam.evidenceState);
-    assert.ok(fam.evidence, f + ' declares no evidence at all');
-    // A family claiming measurement has to point at the file that holds it.
-    if (fam.evidenceState !== 'declared-pending-measurement') {
-      assert.ok(fam.evidence.source && fam.evidence.source.startsWith('data/atlas/'), f + ' claims evidence without naming the export');
-    } else {
-      assert.equal(fam.evidence.source, null, f + ' is pending measurement but names a source');
-      assert.ok(fam.evidence.note.length > 40, f + ' is pending measurement and does not say why it is here anyway');
-    }
-    assert.ok(Array.isArray(fam.leadsTo) && fam.leadsTo.length, f + ' does not say what it leads to');
-    for (const t of fam.leadsTo) assert.ok(TRANSACTIONS[t], f + ' leads to unknown transaction ' + t);
-    assert.ok(Array.isArray(fam.aeo) && fam.aeo.length, f + ' declares no answer shape');
-    assert.deepEqual(validateBlocks(fam), [], f + ' declares an invalid answer shape');
-    assert.ok(fam.indexPolicy && fam.indexPolicy.length > 4, f + ' does not say what gets indexed');
-    assert.equal(hasForbiddenDash(JSON.stringify(fam.evidence)), false);
   }
 });
 
@@ -125,68 +102,6 @@ test('the indexable set stays flat however many events have passed', () => {
   assert.equal(set.noindex.length, 1);
 });
 
-test('a place gets its own page only when it is searched, described and licensed', () => {
-  const good = { namedVolume: 200, fieldCompleteness: 0.9, distinctFacts: 9, licence: 'ODbL' };
-  assert.equal(gateIndividual(good).pass, true);
-
-  // Each failure is reported on its own, so a rejection says what to fix.
-  assert.deepEqual(gateIndividual({ ...good, namedVolume: 0 }).reasons.length, 1);
-  assert.match(gateIndividual({ ...good, namedVolume: 0 }).reasons[0], /searched/);
-  assert.match(gateIndividual({ ...good, fieldCompleteness: 0.2 }).reasons[0], /fields/);
-  assert.match(gateIndividual({ ...good, distinctFacts: 2 }).reasons[0], /template/);
-  assert.match(gateIndividual({ ...good, licence: null }).reasons[0], /licence/);
-
-  // A failing place falls back to the hub rather than disappearing.
-  assert.equal(gateIndividual({ ...good, namedVolume: 0 }).level, 'category-hub');
-
-  // A place in a searched neighbourhood gets partial credit, which is how
-  // restaurants in Soho works without every Soho restaurant ranking alone.
-  const borderline = { ...good, namedVolume: 10, neighbourhoodVolume: 200 };
-  assert.equal(gateIndividual(borderline).pass, true);
-  assert.equal(gateIndividual({ ...borderline, neighbourhoodVolume: 0 }).pass, false);
-
-  // The hubs are deterministic and the individuals are earned, which is the
-  // difference between a number and a projection.
-  const y = cityYield({ categories: 10, neighbourhoods: 12, poisPerCategory: 300, passRate: 0.02 });
-  assert.equal(y.categoryHubs, 10);
-  assert.equal(y.neighbourhoodHubs, 120);
-  assert.equal(y.individuals, 60);
-  assert.ok(y.individuals < y.neighbourhoodHubs, 'the gate is letting through more than the hubs, which means it is not a gate');
-  assert.ok(POI_CATEGORIES.every((c) => c.evidence && c.evidence.length > 10), 'a POI category with no evidence');
-});
-
-test('value is not volume, and the monetisation map is what says so', () => {
-  // The case from the research: hotels near a venue is worth more per visit
-  // than concerts in a city, and the scores have to agree.
-  const stayScore = monetisationScore(['stay-booking']);
-  const ticketScore = monetisationScore(['ticket']);
-  assert.ok(stayScore > ticketScore, 'a booking scores no better than a ticket');
-
-  // Something billable today beats something billable later at the same anchor.
-  assert.ok(monetisationScore(['moving-service']) > monetisationScore(['property-lead']));
-  assert.equal(monetisationScore(['none']), 0);
-  assert.equal(monetisationScore([]), 0);
-  assert.throws(() => monetisationScore(['invented']), /unknown transaction/);
-
-  // A family scores on its best route to money, not its average.
-  assert.equal(monetisationScore(['none', 'stay-booking']), stayScore);
-
-  // Every transaction names its evidence, and every one that claims a cost
-  // per click anchor says where the anchor came from.
-  for (const [id, t] of Object.entries(TRANSACTIONS)) {
-    assert.ok(t.evidence && t.evidence.length > 15, id + ' has no evidence');
-    assert.equal(hasForbiddenDash(t.evidence), false);
-  }
-
-  // And every transaction is reachable from at least one family, or it is a
-  // business model with no way in.
-  const reach = byTransaction(FAMILIES);
-  for (const id of Object.keys(TRANSACTIONS)) {
-    if (id === 'none') continue;
-    assert.ok(reach[id] && reach[id].length, 'nothing leads to ' + id);
-  }
-});
-
 test('an answer engine needs a source, and an FAQ needs real questions', () => {
   // The same blocks with and without a verified source behind them.
   const sourced = { aeo: ['direct-answer', 'fact-table'], requiredSources: ['cost-of-living-verified'] };
@@ -244,10 +159,4 @@ test('the community surface indexes the hub and never the group', () => {
   // And there is no family for an individual user generated group, which is
   // the decision this records.
   assert.equal(familyIds().some((f) => /^community\.(group|meetup|organiser)/.test(f)), false);
-});
-
-test('a surface with no transaction behind it is named as such', () => {
-  const climate = SURFACES.climate;
-  assert.deepEqual(climate.transactionBehind, ['none directly']);
-  assert.equal(priorityOf('weather.city-month'), 'low', 'the surface with no transaction is not leashed');
 });

@@ -292,10 +292,11 @@ test('building the source moved families out of blocked', () => {
   assert.ok(map.inventory.eligible > 0, 'eligible is still zero after a source was built');
   assert.ok(map.byStatus.eligible >= 3, 'only ' + map.byStatus.eligible + ' families became eligible');
   assert.ok(map.byStatus.blocked < 56, 'blocked did not fall from 56');
-  // And the eligible families are high priority, which is the whole point of
-  // building this source first.
+  // Whether the eligible families are the high priority ones is checked
+  // against the private policy in seo-data (tests/atlas-policy); the public
+  // report carries no priority at all.
   const eligible = map.families.filter((f) => f.status === 'eligible');
-  assert.ok(eligible.every((f) => f.priority === 'high'), 'a low priority family became eligible before a high one');
+  assert.ok(eligible.every((f) => f.priority === undefined && f.prior === undefined), 'the public map carries a priority');
   assert.ok(eligible.some((f) => f.family === 'cost-of-living.country'));
   assert.ok(familyIds().length >= 64, 'the taxonomy shrank');
 });

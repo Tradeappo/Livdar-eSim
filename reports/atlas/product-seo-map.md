@@ -81,56 +81,12 @@ real and the pages cannot be built, which makes the next unit of effort a
 data licensing question rather than a research question. That is the most
 useful thing this report says.
 
-## Top opportunities
+## Top opportunities and groups
 
-Ranked by the family prior, what the family leads to, whether an answer
-engine can quote it, and then discounted by how much is actually known about
-it. The last term matters: the first run of this ranking put a family with no
-measured demand at all into second place on the strength of its declared
-priors, which is exactly the failure the discount exists to prevent.
-
-| Family | Surface | Opportunity | Evidence | Candidates |
-| --- | --- | --- | --- | --- |
-| tools.calculator | Tools | 0.83 | measured | 80 |
-| stay.city-type | Stay | 0.63 | measured | 206,570 |
-| stay.near-venue | Stay | 0.62 | measured | 0, venue source missing |
-| neighbourhoods.city-best-for | Areas | 0.58 | measured | 177,060 |
-| tools.matcher | Tools | 0.56 | measured | 30 |
-| connectivity.country-sim-gap | SIM | 0.51 | predates the field | 2,739 |
-| places.city-category | Areas | 0.51 | competitor observed | 295,100 |
-| work.city-jobs-category | Work | 0.50 | measured | 177,060 |
-| events.city-window | Pulse | 0.49 | measured | 118,040 |
-| events.recurring | Pulse | 0.46 | competitor observed | 0, event source missing |
-
-The top entry produces eighty candidates. That is the point of ranking this
-way: eight calculators across ten languages, one of which carries a five
-dollar cost per click, outrank two hundred thousand stay pages that do not
-exist yet, and both outrank anything measured only by volume.
-
-## By group
-
-**A. Evergreen.** stay.city-type, stay.near-venue,
-neighbourhoods.city-best-for, places.city-category, work.city-jobs-category.
-
-**B. Dynamic and live.** events.city-window, events.recurring,
-events.city-type, events.series-city. Only one of the four shapes expires;
-see `lib/atlas/lifecycle.js`.
-
-**C. Tools.** tools.calculator, tools.matcher, and the two cost tools added
-on 23 September. Eight calculators, three matchers, thirty pages of inventory
-and the best measured ratio of demand to difficulty in the programme.
-
-**D. Transactional.** tools.calculator, places.city-category,
-services.country-admin. A short list, and that is a finding: most families
-lead to a transaction that is not billable yet.
-
-**E. Community.** community.city-topic, alone, indexing hubs only.
-
-**F. Local POI.** sport.route, places.neighbourhood-category, places.poi. All
-three gated, two of them at zero candidates until a places source exists.
-
-**G. Relocation, work and stay.** stay.city-type, stay.near-venue,
-work.city-jobs-category, health.country, banking.country, property.city-buy.
+The ranking of families by opportunity, and the groups ordered by it, are
+commercial policy and live in the private seo-data repository
+(data-research/atlas-raw/reports/atlas/product-seo-map.md and
+opportunities.json).
 
 ## What the map is not
 

@@ -9,6 +9,7 @@
 // allows. It is not a page, and the script says so in its own output.
 
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { publicOutput } from '../../lib/atlas/public-output.js';
 import { inventory, entityPools } from '../../lib/atlas/inventory.js';
 import { MARKETS } from '../../lib/atlas/markets.js';
 import { FAMILIES, VERTICALS } from '../../lib/atlas/verticals.js';
@@ -88,7 +89,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   if (process.argv.includes('--write')) {
     const dir = new URL('../../reports/atlas/', import.meta.url);
     mkdirSync(dir, { recursive: true });
-    writeFileSync(new URL('inventory.json', dir), JSON.stringify(r, null, 1) + '\n');
+    writeFileSync(new URL('inventory.json', dir), JSON.stringify(publicOutput(r), null, 1) + '\n');
   }
   console.log(JSON.stringify({
     entities: r.entities,

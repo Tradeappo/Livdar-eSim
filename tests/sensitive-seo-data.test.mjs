@@ -81,3 +81,31 @@ test('no tracked file outside the baseline carries SEO research figures', () => 
   assert.deepEqual(findings.map((f) => `${f.path}:${f.line} [${f.rule}] ${f.sample}`), [],
     'move these figures to the private seo-data repository (write "measured, see seo-data")');
 });
+
+test('editorial policy (floors, weights, scoring constants, priority labels) is caught', () => {
+  const rules = (path, text) => scanText(path, text).map((f) => f.rule);
+  assert.ok(rules('lib/x.js', 'export const GATE = { minNamedVolume: 50 };').includes('demand_floor'));
+  assert.ok(rules('data/x.json', '{ "minimumMonthlyVolume": 20 }').includes('demand_floor'));
+  assert.ok(rules('lib/x.js', 'const FAMILY_PRIOR_WEIGHTS = { a: 1 };').includes('policy_definition'));
+  assert.ok(rules('lib/x.js', 'const IMPRESSION_REFERENCE = 100;').includes('policy_definition'));
+  assert.ok(rules('lib/x.js', "  'city-guide': { ...v(0.8, 0.4) },").includes('policy_definition'));
+  assert.ok(rules('lib/atlas/x.js', "  { id: 'a', priority: 'high' },").includes('policy_definition'));
+  assert.ok(rules('data/atlas/cohorts/x.json', '{ "priority": "high", "band": "x" }').includes('atlas_policy_key'));
+  assert.ok(rules('reports/atlas/x.json', '{ "opportunity": 3 }').includes('atlas_policy_key'));
+  // Outside the Atlas ranking scope a priority label is ordinary engineering.
+  assert.deepEqual(rules('lib/tools-engine/x.js', "{ priority: 'high' }"), []);
+  assert.deepEqual(rules('data/other/x.json', '{ "priority": "P1" }'), []);
+  // A floor passed through a name, not a figure, is fine.
+  assert.deepEqual(rules('tests/x.mjs', 'const f = { minimumMonthlyVolume: SYNTHETIC.demand };'), []);
+});
+
+test('the policy that moved to seo-data would be caught if it came back', () => {
+  const at = '16c3adb';
+  let ok = true;
+  try { execFileSync('git', ['cat-file', '-e', at], { stdio: 'ignore' }); } catch { ok = false; }
+  if (!ok) return; // shallow clone without the pre-migration commit
+  const old = (p) => execFileSync('git', ['show', at + ':' + p], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  for (const p of ['lib/atlas/verticals.js', 'lib/atlas/poi-gate.js', 'lib/atlas/scoring.js', 'data/programmatic-taxonomy.json']) {
+    assert.ok(scanText(p, old(p)).some((f) => ['demand_floor', 'policy_definition'].includes(f.rule)), p + ' would pass the guard');
+  }
+});

@@ -3,7 +3,12 @@
 This repository is public. Search volumes, keyword difficulty, CPC, traffic
 estimates and projections, competitor traffic and intelligence, and the
 prioritization built on them live only in the private `seo-data` repository.
-Documents here say `measured, see seo-data` instead of a figure.
+So do the editorial weights, demand thresholds, commercial scoring formulas and
+SEO prioritization logic that turn research into decisions. This repository
+keeps the functional application logic, the user-facing calculations and the
+sanitized outputs of that policy: eligibility flags, market gates and
+publication status. Documents here say `measured, see seo-data` instead of a
+figure.
 
 ## How it is enforced
 
@@ -32,7 +37,20 @@ The check reads tracked (or staged) text files and fails on:
   (score_general, rank by volume or clicks, commercial or conversion
   potential, global volume, click estimates), even without keywords.
   Publication readiness here is engineering only: gate, tests, illustration,
-  reviews and blockers. The demand-based order is in seo-data.
+  reviews and blockers. The demand-based order is in seo-data;
+- demand floors with a figure anywhere (`minimumMonthlyVolume`,
+  `minimumQualityScore`, `minNamedVolume`, `neighbourhoodVolumeCredit`,
+  `atlasFamilyMonthlyVolume`), in code or JSON;
+- policy definitions in code: family prior weights, vertical priority tables,
+  scoring constants (`EVIDENCE_WEIGHT`, `IMPRESSION_REFERENCE`,
+  `POSITION_FLOOR`, `CPC_ANCHOR`, `APPROVE_AT`, `VALUE_WEIGHT` and the like),
+  the `...v(0.x, ...)` family vectors, `valueWeight: N`, and
+  `priority: 'high' | 'medium' | 'low'` labels in `lib/atlas/` and
+  `scripts/atlas/`;
+- policy keys in Atlas outputs: any JSON under `data/atlas/` or
+  `reports/atlas/` carrying a key from `POLICY_KEYS` in
+  `lib/atlas/public-output.js` (priority, prior, band, opportunity,
+  monetisationScore, queueScore, selection and the rest).
 
 Unit words such as "volume" in a converter, a classification code such as
 Eurostat's CPC1, and provider names such as Ahrefs or DataForSEO are not
@@ -48,6 +66,49 @@ SERP row in `tests/atlas-serp.test.mjs` and the invented measured block in
 were removed when their dependencies migrated (below). The test fails if an
 entry matches no tracked file, and checks that the migrated paths are no
 longer exempt.
+
+## Policy migration of 2026-12-17
+
+The second step moved the decisions themselves.
+
+**Moved to seo-data** (`data-research/atlas-raw/`):
+
+- `policy/atlas-policy.json`: family priorities and vertical priority, the
+  prior weights and per-family vectors, the research reasoning behind each
+  family, market and lifecycle shape, the evidence for each list entry, and
+  every demand floor (Atlas family floor, POI gate, programmatic floors);
+- `lib/atlas/`: the scoring, monetisation, cohort selection, destination
+  ranking, tools queue order and GSC cohort scoring modules;
+- `scripts/`: cluster priority, plan report, market audit, research
+  consolidation, destinations, product map and cohort scripts;
+- `tests/atlas-policy/` (in seo-data): the 39 tests that assert policy values.
+  Run them with
+  `LIVDAR_ESIM=/path/to/Livdar-eSim node --test tests/*.test.mjs tests/atlas-policy/*.test.mjs`
+  from the seo-data checkout.
+- `code-originals-2026-12-17-policy/`: the originals of every public file
+  this step changed or deleted.
+
+**Kept here, sanitized**:
+
+- `data/atlas/family-gates.json`: the market gate of each family
+  (`active` or `research`), which is all the build and the app need;
+- `data/atlas/demand-flags.json`, `data/atlas/research-flags.json`: per page
+  and per family booleans (`meetsFloor`) with no figure;
+- cohorts, the measurement plan, the inventory, the product map and the
+  registry shards, with every policy key removed by
+  `publicOutput()` in `lib/atlas/public-output.js`;
+- the POI gate and the programmatic eligibility API take boolean decisions
+  (`meetsDemandFloor`, `meetsQualityFloor`) and fail closed when a decision
+  is missing.
+
+**Loader**: `lib/atlas/policy.js` reads the private policy when
+`SEO_DATA_DIR` is set and throws otherwise. Only Node scripts import it; the
+app and components never do (a test enforces this), so the build, the
+Cloudflare export and every public workflow run without it.
+
+**Regenerating the flags**: after a policy or measurement change, run
+`node scripts/atlas_public_flags.mjs /path/to/Livdar-eSim` in seo-data, check
+with `--check`, and commit the three flag files here.
 
 ## Atlas migration of 2026-12-17
 

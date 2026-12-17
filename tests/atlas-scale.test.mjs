@@ -14,7 +14,6 @@ import { FAMILIES, VERTICALS, familyIds } from '../lib/atlas/verticals.js';
 import { inventory, entityPools, scopeEntities, familyMarkets, enumerateFamily, cityPairs } from '../lib/atlas/inventory.js';
 import { tierOf } from '../lib/atlas/tiers.js';
 import { MAIN_STATES, canTransition, transition, funnel, isServable } from '../lib/atlas/states.js';
-import { score, decide, APPROVE_AT, volumeScore, dataCompleteness } from '../lib/atlas/scoring.js';
 import { providerFor, DataForSEOProvider, AhrefsProvider, trendFrom } from '../lib/atlas/keywords/providers.js';
 import { measurement, confidenceFor } from '../lib/atlas/keywords/model.js';
 import { phrasingsFor, expand } from '../lib/atlas/keywords/phrasings.js';
@@ -114,29 +113,6 @@ test('the funnel counts each stage separately and never inflates a later one', (
   assert.equal(f.blocked, 1);
   assert.ok(f.candidate >= f.published && f.published >= f.live && f.live >= f.indexed);
   assert.ok(isServable('published') && isServable('indexed') && !isServable('approved'));
-});
-
-test('scoring lets a useful small page through and refuses a thin big one', () => {
-  const thinButPopular = decide({
-    volume: 40000, trendPct: 0, cpc: 300, difficulty: 30,
-    dataCompleteness: 0.2, uniqueness: 0.05, tier: 1, clusterValue: 0.2, userValue: 0.1,
-    vetoes: { noDistinctInformation: true },
-  });
-  assert.equal(thinButPopular.approve, false);
-  assert.ok(thinButPopular.vetoes.includes('noDistinctInformation'));
-
-  const smallButReal = decide({
-    volume: 140, trendPct: 10, cpc: 120, difficulty: 12,
-    dataCompleteness: 1, uniqueness: 0.9, tier: 3, clusterValue: 0.9, userValue: 0.9, confidence: 0.85,
-  });
-  assert.equal(smallButReal.approve, true, 'score was ' + smallButReal.score);
-
-  const unmeasured = decide({ volume: 5000, dataCompleteness: 1, uniqueness: 1, tier: 1, clusterValue: 1, userValue: 1, confidence: 0.2 });
-  assert.equal(unmeasured.approve, false, 'a low confidence measurement approved a page');
-
-  assert.ok(volumeScore(10) < volumeScore(1000));
-  assert.ok(score({ volume: 1000, dataCompleteness: 1, uniqueness: 1, tier: 1, clusterValue: 1, userValue: 1 }).total > APPROVE_AT);
-  assert.equal(dataCompleteness(['a', 'b', 'c', 'd'], ['a', 'b']), 0.5);
 });
 
 test('every provider returns the same normalised shape and reports its own cost', async () => {
@@ -278,7 +254,9 @@ test('a language axis family has one page per language, an audience family one p
 test('only active markets may publish, and every market cites its evidence', () => {
   for (const [id, m] of Object.entries(MARKETS)) {
     if (m.state === 'excluded') { assert.ok(m.reason, id + ' is excluded without a reason'); continue; }
-    assert.ok(m.evidence && m.evidence.file, id + ' has no evidence file');
+    // The research behind each market's state is private (seo-data
+    // policy/atlas-policy.json marketEvidence); the public market says only its state.
+    assert.equal(m.evidence, undefined, id + ' carries research evidence');
     assert.ok(m.language && m.region && m.hreflang);
   }
   for (const m of publishableMarkets()) assert.equal(MARKETS[m].state, 'active');

@@ -17,7 +17,9 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { MARKETS } from '../../lib/atlas/markets.js';
-import { FAMILIES, priorityOf, familyPrior } from '../../lib/atlas/verticals.js';
+import { FAMILIES } from '../../lib/atlas/verticals.js';
+import { priorityOf, familyPrior } from '../../lib/atlas/policy.js';
+import { publicOutput } from '../../lib/atlas/public-output.js';
 import { entityPools, scopeEntities } from '../../lib/atlas/inventory.js';
 import { phrasingsFor, expand } from '../../lib/atlas/keywords/phrasings.js';
 import { measurement, confidenceFor } from '../../lib/atlas/keywords/model.js';
@@ -138,7 +140,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     const limit = Number(arg('limit', 600));
     const fams = arg('families', null);
     const rows = planKeywords({ market, limit, families: fams ? fams.split(',') : null, entityCap: arg('entities', null) ? Number(arg('entities')) : null, perFamily: arg('perFamily', null) ? Number(arg('perFamily')) : null });
-    writeFileSync(PLAN, JSON.stringify({ market, builtAt: new Date().toISOString(), rows }, null, 1) + '\n');
+    writeFileSync(PLAN, JSON.stringify(publicOutput({ market, builtAt: new Date().toISOString(), rows }), null, 1) + '\n');
     const byFamily = {};
     for (const r of rows) byFamily[r.family] = (byFamily[r.family] || 0) + 1;
     console.log(JSON.stringify({ market, keywords: rows.length, families: Object.keys(byFamily).length, byFamily, unitsAtTenPerRow: rows.length * 10 }, null, 1));

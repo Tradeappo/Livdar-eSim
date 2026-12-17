@@ -18,7 +18,10 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { eligiblePages, summary } from '../../lib/atlas/eligibility-pages.js';
-import { selectCohort, selectDiversified, cohortSummary, TARGET } from '../../lib/atlas/cohort-pages.js';
+import { policyModule } from '../../lib/atlas/policy.js';
+import { researchWriteUrl } from '../../lib/atlas/research-store.js';
+import { publicOutput } from '../../lib/atlas/public-output.js';
+const { selectCohort, selectDiversified, cohortSummary, TARGET } = await policyModule('lib/atlas/cohort-pages.js');
 import { atlasPath, clusterKey } from '../../lib/atlas/atlas-urls.js';
 import { FAMILIES } from '../../lib/atlas/verticals.js';
 import { TOOLS } from '../../lib/atlas/tools-queue.js';
@@ -157,7 +160,10 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const c = build({ cohort, after });
   if (process.argv.includes('--write')) {
     mkdirSync(new URL('data/atlas/cohorts/', ROOT), { recursive: true });
-    writeFileSync(new URL('data/atlas/cohorts/cohort-' + cohort + '.json', ROOT), JSON.stringify(c, null, 1) + '\n');
+    // The full manifest (bands, priorities, the selection quotas) is private; the
+    // public tree gets the operational page list.
+    writeFileSync(researchWriteUrl('data/atlas/cohorts/cohort-' + cohort + '.json'), JSON.stringify(c, null, 1) + '\n');
+    writeFileSync(new URL('data/atlas/cohorts/cohort-' + cohort + '.json', ROOT), JSON.stringify(publicOutput(c), null, 1) + '\n');
   }
   const { pages, ...rest } = c;
   console.log(JSON.stringify({ ...rest, eligible: { eligiblePages: c.eligible.eligiblePages, families: c.eligible.families } }, null, 1));

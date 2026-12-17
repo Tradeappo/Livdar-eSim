@@ -11,11 +11,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { measured, surfaceScore, scoreCountry, scoreCity, tiers, allCountries, allCities, pairs, topDestinationsFor, originsFor, TIER_NAMES, MIN_SURFACES_FOR_A_TIER } from '../lib/atlas/destinations.js';
 import { CAP, emptyManifest, assign, publicationCost, filesFor, allChunkIds, retire, simulate as simulateSitemap, partitionOf } from '../lib/atlas/sitemap-incremental.js';
 import { plan, run, progress, remaining, record, retryPlan, clearFailures, emptyState, batchId, jobId } from '../lib/atlas/checkpoint.js';
 import { aggregate, splitBy, cohortReport, indexationRate, importGaps, emptyRow, UNKNOWN, DIMENSIONS } from '../lib/atlas/gsc-cohort.js';
-import { TOOLS, queue, buildable } from '../lib/atlas/tools-queue.js';
+import { TOOLS, buildable } from '../lib/atlas/tools-queue.js';
 import { MARKETS } from '../lib/atlas/markets.js';
 
 import { hasResearch, NO_RESEARCH, researchUrl } from '../lib/atlas/research-store.js';
@@ -25,97 +24,6 @@ import { hasResearch, NO_RESEARCH, researchUrl } from '../lib/atlas/research-sto
 // skipped, with the reason, without it. The infrastructure tests below run always.
 const research = { skip: hasResearch() ? false : NO_RESEARCH };
 const od = hasResearch() ? JSON.parse(readFileSync(researchUrl('data/atlas/probes/origin-destination-2026-09-24.json'), 'utf8')) : null;
-
-test('a destination is not a market and the two are measured apart', research, () => {
-  const m = measured();
-  const marketCountries = new Set(Object.keys(MARKETS).map((k) => k.split('-').pop().toLowerCase()));
-  const destinations = Object.keys(m.countries);
-  // There are destinations nobody in the eleven markets lives in, and markets
-  // nobody wants to move to. If those two sets were the same the separation
-  // would be decorative.
-  assert.ok(destinations.length > marketCountries.size * 2, 'the destination set is barely larger than the market set');
-  assert.ok(destinations.includes('thailand') && destinations.includes('costa-rica'), 'destinations that are in no market are missing');
-  // Taiwan is the case that forced this distinction: a real origin market and
-  // a weak relocation destination.
-  const tw = scoreCountry('taiwan');
-  const es = scoreCountry('spain');
-  assert.ok(es.overall > tw.overall, 'Taiwan scores as high a destination as Spain, which is the confusion this file exists to remove');
-  assert.ok(MARKETS['zh-Hant-TW'], 'Taiwan stopped being an origin market, which is a different claim and not one the data supports');
-});
-
-test('demand gates the score, so an expensive click cannot buy a ranking', () => {
-  // The exact failure of the first version: N searches at N
-  // click beat N searches at N, and put the Philippines above
-  // Japan in the priority tier.
-  const tiny = surfaceScore({ volume: 150, difficulty: 2, cpcUsd: 6 });
-  const real = surfaceScore({ volume: 2100, difficulty: 0, cpcUsd: 0.4 });
-  assert.ok(real > tiny, 'a tiny expensive term outranks a large cheap one: ' + tiny + ' against ' + real);
-  // Difficulty still bites, on equal demand.
-  assert.ok(surfaceScore({ volume: 1000, difficulty: 0, cpcUsd: 0.5 }) > surfaceScore({ volume: 1000, difficulty: 80, cpcUsd: 0.5 }));
-  // And value still separates equals.
-  assert.ok(surfaceScore({ volume: 1000, difficulty: 10, cpcUsd: 3 }) > surfaceScore({ volume: 1000, difficulty: 10, cpcUsd: 0.01 }));
-  // Nothing measured is nothing scored.
-  assert.equal(surfaceScore(null), null);
-  assert.equal(surfaceScore({ volume: 0, difficulty: null, cpcUsd: null }), 0);
-});
-
-test('a destination strong on one surface is not a destination to skip', research, () => {
-  const scored = allCountries();
-  const spread = scored.filter((s) => s.spread > 0.1);
-  assert.ok(spread.length > 5, 'no destination varies by surface, which would mean the surfaces are not measuring different things');
-  for (const s of scored) {
-    assert.ok(s.strongestSurface === null || ['move', 'work', 'visa'].includes(s.strongestSurface), s.id + ' has strongest surface ' + s.strongestSurface);
-  }
-  // Mexico is the worked example: stronger on work than on anything else.
-  const mx = scoreCountry('mexico');
-  assert.equal(mx.strongestSurface, 'work');
-});
-
-test('tiers are derived from the scores and the fourth one is honest', research, () => {
-  const t = tiers(allCountries());
-  const names = new Set(t.destinations.map((d) => d.tier));
-  for (const n of names) assert.ok(TIER_NAMES.includes(n), 'unknown tier ' + n);
-  // The cut points come from the distribution, so they are not round numbers
-  // somebody chose.
-  assert.ok(t.cuts.priority > t.cuts.expansion);
-  assert.notEqual(t.cuts.priority, 0.5);
-  // Insufficient evidence is a statement about the measurement, not a low
-  // score. A city measured on one surface belongs there whatever it scored.
-  const cityTiers = tiers(allCities());
-  const insufficient = cityTiers.destinations.filter((d) => d.tier === 'insufficient-evidence');
-  assert.ok(insufficient.length > 0);
-  for (const d of insufficient) assert.ok(d.measuredSurfaces < MIN_SURFACES_FOR_A_TIER || d.overall === 0, d.id + ' is in the unmeasured tier with ' + d.measuredSurfaces + ' surfaces');
-  // Venice scores higher than plenty of placed cities and is still unplaced,
-  // which is the behaviour being tested.
-  const venice = insufficient.find((d) => d.id === 'venice');
-  const placedFloor = Math.min(...cityTiers.destinations.filter((d) => d.tier !== 'insufficient-evidence').map((d) => d.overall));
-  assert.ok(venice && venice.overall > placedFloor, 'the unmeasured tier is just the bottom of the ranking');
-});
-
-test('every origin market ranks destinations differently', research, () => {
-  const all = pairs(od);
-  const tops = {};
-  for (const origin of Object.keys(od.markets)) {
-    const t = topDestinationsFor(origin, all, 3).map((p) => p.destination);
-    tops[origin] = t.join(',');
-    assert.ok(t.length >= 3, origin + ' has fewer than three destinations measured');
-  }
-  const distinct = new Set(Object.values(tops));
-  assert.ok(distinct.size >= 7, 'only ' + distinct.size + ' distinct top three lists across eleven markets, so the origin dimension is doing nothing');
-  // The three findings that made the case, asserted so they cannot quietly
-  // disappear from the data.
-  assert.match(tops['de-DE'], /^austria/, 'Germany no longer goes to Austria first');
-  assert.match(tops['pt-BR'], /^portugal/, 'Brazil no longer goes to Portugal first');
-  assert.ok(/thailand|malaysia/.test(tops['ja-JP']), 'Japan no longer goes to south east Asia first');
-  // Poland expresses relocation as work, which is a surface difference rather
-  // than a destination one.
-  const pl = topDestinationsFor('pl-PL', all, 3);
-  assert.ok(pl.every((p) => p.surface === 'work'), 'the Polish work finding is gone');
-  // And one destination is wanted by many origins, which is what decides how
-  // many languages a destination is worth building in.
-  const spain = originsFor('spain', all);
-  assert.ok(spain.length >= 8, 'only ' + spain.length + ' origin markets measured for Spain');
-});
 
 test('a sitemap lot rewrites the files it touches and no others', () => {
   const page = (i, family = 'city-month', locale = 'en') => ({ key: family + ':' + locale + ':' + i, locale, family });
@@ -270,30 +178,4 @@ test('every dimension can be split on, and a typo is an error not an empty repor
   const gaps = importGaps([{ ...rows[0], indexed: UNKNOWN }]);
   assert.ok(gaps.length === DIMENSIONS.length, 'a missing import was not reported against every dimension');
   assert.equal(indexationRate({ indexed: 5, published: 0 }).rate, UNKNOWN);
-});
-
-test('the tools queue puts shippable before impressive', () => {
-  // Every source any tool names, blocked. Derived rather than listed, because
-  // a hardcoded list quietly stops testing the thing it was written for the
-  // moment a tool starts depending on a source the list never heard of.
-  const blocked = new Set(TOOLS.flatMap((t) => t.sources).filter((s) => !s.startsWith('none')));
-  const q = queue(blocked);
-  assert.equal(q[0].id, 'moving-cost', 'the queue no longer starts with the only buildable tool');
-  assert.equal(q[0].sourcesReady, true);
-  // The two largest terms in the research are in the list and near the bottom,
-  // which is the honest place for them.
-  const tax = q.findIndex((t) => t.id === 'income-tax');
-  const salary = q.findIndex((t) => t.id === 'salary-calculator');
-  assert.ok(tax > q.length / 2, 'the N a month term crept up the queue to position ' + tax);
-  assert.ok(salary > 5);
-  // Exactly one tool can be built today, and that is the finding.
-  assert.deepEqual(buildable(blocked).map((t) => t.id), ['moving-cost']);
-  // Every tool says what it needs and what it is worth.
-  for (const t of TOOLS) {
-    assert.ok(t.inputs.length, t.id + ' has no inputs');
-    assert.ok(t.sources.length, t.id + ' has no sources');
-    assert.ok(t.leadsTo.length, t.id + ' leads nowhere');
-    assert.ok(t.competitor && t.competitor.length > 10, t.id + ' names no competitor');
-    assert.ok(['trivial', 'small', 'medium', 'large', 'research'].includes(t.complexity), t.id + ' has complexity ' + t.complexity);
-  }
 });

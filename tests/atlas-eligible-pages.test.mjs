@@ -128,5 +128,7 @@ test('the eligible set spans more than one family, surface and market', () => {
   assert.ok(Object.keys(s.byFamily).length >= 3, 'the eligible set is concentrated in ' + Object.keys(s.byFamily).length + ' families');
   assert.ok(Object.keys(s.bySurface).length >= 3);
   assert.ok(s.markets >= 5);
-  assert.equal(s.byPriority.high + s.byPriority.medium + s.byPriority.low, s.eligiblePages);
+  // Priority is private policy: the split is reported only with SEO_DATA_DIR.
+  if (s.byPriority) assert.equal(s.byPriority.high + s.byPriority.medium + s.byPriority.low, s.eligiblePages);
+  else assert.equal(s.highShare, undefined, 'a priority share was computed without the private policy');
 });
