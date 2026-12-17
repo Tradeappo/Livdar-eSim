@@ -1,6 +1,16 @@
 import Script from 'next/script';
 import { routes } from '../lib/routes.js';
-import { V41_FOOTER, V41_MARKETPLACE_MARKUP, V41_VERSION, addV41FooterToolkitLink, applyRetiredHubCopy, enhanceV41Markup } from '../lib/v41-source.js';
+import {
+  V41_FOOTER,
+  V41_FOOTER_LEGACY_KEY,
+  V41_MARKETPLACE_MARKUP,
+  V41_VERSION,
+  addV41FooterAtlasLink,
+  addV41FooterToolkitLink,
+  applyRetiredHubCopy,
+  depromoteV41Footer,
+  enhanceV41Markup,
+} from '../lib/v41-source.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
 
 // Exact pinned file and its SRI hash. The hash was computed from dist/jsQR.js in the
@@ -23,6 +33,12 @@ function localize(markup, locale) {
     .replace('<html lang="en">', `<html lang="${locale}">`)
     .replace('<a data-i18n="allDestinations" href="#">', `<a data-i18n="allDestinations" href="${routes.esimHub(locale)}">`)
     .replace('<a data-i18n="footerPlans" href="#">', `<a data-i18n="footerPlans" href="${routes.esimHub(locale)}">`)
+    // The footer's one quiet legacy link to the retired eSIM hub (lib/v41-source.js
+    // depromoteV41Footer). The marketplace markup has no such anchor, so this is a no-op there.
+    .replace(
+      `<a data-i18n="${V41_FOOTER_LEGACY_KEY}" data-legacy="esim" href="#">`,
+      `<a data-i18n="${V41_FOOTER_LEGACY_KEY}" data-legacy="esim" href="${routes.esimHub(locale)}">`
+    )
     // The Atlas link only where the Atlas publishes in this language. ro publishes the eSIM
     // site and no Atlas pages, so this injected a link to a 404 into the V41 nav on /ro/ and
     // /ro/esim/. The Footer component learned the same lesson twice already; this markup is
@@ -35,6 +51,17 @@ function localize(markup, locale) {
     .replace('<a data-i18n="navGuides" href="#">', `<a data-i18n="navGuides" href="${routes.guidesHub(locale)}">`)
     .replace('<a data-i18n="privacy" href="#">', `<a data-i18n="privacy" href="${routes.privacy(locale)}">`)
     .replace('<a data-i18n="cookies" href="#">', `<a data-i18n="cookies" href="${routes.cookies(locale)}">`);
+}
+
+// The footer the locale home pages and the eSIM hubs actually render. It is the V41
+// artifact's own footer, not components/Footer.jsx, which is why the site-wide eSIM
+// de-promotion had to be applied to it here as well: depromoteV41Footer takes out the
+// "Livdar eSIM" brand lockup and the Shop column, leaves one quiet legacy link to the hub,
+// and localize() then gives that link its locale's hub URL. Atlas and the LIVDAR Tools hub
+// are appended only where those surfaces exist in this language.
+export function v41Footer(locale) {
+  const footer = localize(depromoteV41Footer(V41_FOOTER), locale);
+  return addV41FooterToolkitLink(addV41FooterAtlasLink(footer, locale, languagesServed()), locale);
 }
 
 // `hub` is the eSIM hub (/{locale}/esim/): the same marketplace without its
@@ -51,7 +78,7 @@ export default function V41Marketplace({ locale, h1, hub = false, children }) {
         <div className="v41-marketplace" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: hub ? applyRetiredHubCopy(marketplace, locale) : marketplace }} />
         {children}
       </main>
-      {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: addV41FooterToolkitLink(localize(V41_FOOTER, locale), locale) }} /> : null}
+      {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: v41Footer(locale) }} /> : null}
       {/* jsQR is the V41 scanner's decoding fallback (window.jsQR) where BarcodeDetector
           is unavailable (Safari, Firefox). It is a third-party script on an origin that
           shares storage with the app, so it is pinned with Subresource Integrity: a changed

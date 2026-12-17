@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { V41_FOOTER, addV41FooterToolkitLink, enhanceV41Markup } from '../lib/v41-source.js';
+import { V41_FOOTER, addV41FooterToolkitLink, depromoteV41Footer, enhanceV41Markup } from '../lib/v41-source.js';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE } from '../lib/toolkit/registry.js';
 import { contentLocales } from '../lib/content/index.js';
 
@@ -9,6 +9,10 @@ import { contentLocales } from '../lib/content/index.js';
 // locale where the toolkit is published. Every other locale must not get a
 // link to a toolkit route, which would be a 404.
 const toolkitLinks = (html) => html.match(/href="\/[a-z]{2}\/toolkit\/[^"]*"/g) || [];
+// The footer is de-promoted before the toolkit link is appended (lib/v41-source.js
+// depromoteV41Footer, components/V41Marketplace.jsx v41Footer), so compose it the same way
+// here: the Explore column no longer ends with the eSIM Regions link.
+const footerFor = (locale) => enhanceV41Markup(depromoteV41Footer(V41_FOOTER), locale);
 
 test('the toolkit is published in English only, at /en/toolkit/', () => {
   assert.equal(TOOLKIT_LOCALE, 'en');
@@ -16,16 +20,17 @@ test('the toolkit is published in English only, at /en/toolkit/', () => {
 });
 
 test('the V41 footer gets exactly one toolkit hub link, in the Explore column, in English', () => {
-  const footer = addV41FooterToolkitLink(enhanceV41Markup(V41_FOOTER, 'en'), 'en');
+  const footer = addV41FooterToolkitLink(footerFor('en'), 'en');
   assert.deepEqual(toolkitLinks(footer), ['href="/en/toolkit/"']);
-  // Same column as Destinations and Regions, after Regions, plain footer anchor (no new styling).
-  assert.match(footer, /<a data-i18n="navRegions" href="[^"]*">[^<]*<\/a><a href="\/en\/toolkit\/">Free tools<\/a><\/div>/);
+  // Last link of the Explore column, right after the Walking Tour (production also inserts
+  // the Atlas link between the two, which addV41FooterAtlasLink appends at the same point).
+  assert.match(footer, /<a href="\/walking-tour">Walking Tour<\/a><a href="\/en\/toolkit\/">Free tools<\/a><\/div>/);
   assert.match(footer, /<h4[^>]*data-i18n="footerShop"[^>]*>[^<]*<\/h4>(?:(?!<\/div>)[\s\S])*href="\/en\/toolkit\/"/);
 });
 
 test('non-English V41 footers get no toolkit link', () => {
   for (const locale of contentLocales().filter((l) => l !== TOOLKIT_LOCALE)) {
-    const before = enhanceV41Markup(V41_FOOTER, locale);
+    const before = footerFor(locale);
     const after = addV41FooterToolkitLink(before, locale);
     assert.equal(after, before, locale + ' footer changed');
     assert.deepEqual(toolkitLinks(after), [], locale + ' footer links a toolkit route');
