@@ -27,6 +27,13 @@ test('research tables and exports are caught', () => {
   assert.deepEqual(rules('a.js', "const K = [{ keyword: 'kg to lbs', volume: 1220000 }];"), ['research_literal']);
 });
 
+test('commercial prioritization columns are caught', () => {
+  assert.deepEqual(rules('r.csv', 'id,slug,gate,score_general,priority\nT1,tip,pass,86.7,P1\n'), ['commercial_columns']);
+  assert.deepEqual(rules('r.json', '[{"id": "T1", "commercial_potential": "HIGH"}]'), ['commercial_keys']);
+  assert.deepEqual(rules('r.md', '| Tool | Gate | Commercial potential |\n|---|---|---|\n| tip | pass | high |'), ['commercial_columns']);
+  assert.deepEqual(rules('r.csv', 'id,slug,gate,tests,illustration,blocker\nT1,tip,pass,pass,pending,\n'), []);
+});
+
 test('ordinary engineering text is not flagged', () => {
   for (const [path, text] of [
     ['units.js', "export function volumeConvert({ value, from, to }) { return convertUnits({ value, from, to }, 'volume'); }"],

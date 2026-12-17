@@ -21,7 +21,12 @@ The check reads tracked (or staged) text files and fails on:
   Traffic) holds numbers;
 - CSV or TSV files with a keyword column and a metric column;
 - JSON files with keyword entries and numeric metric keys;
-- literal keyword datasets in code.
+- literal keyword datasets in code;
+- commercial prioritization columns in CSV, JSON or markdown tables
+  (score_general, rank by volume or clicks, commercial or conversion
+  potential, global volume, click estimates), even without keywords.
+  Publication readiness here is engineering only: gate, tests, illustration,
+  reviews and blockers. The demand-based order is in seo-data.
 
 Unit words such as "volume" in a converter and provider names such as Ahrefs
 or DataForSEO are not flagged on their own. The test file proves both sides

@@ -30,6 +30,9 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
 // Metric names as they appear in research exports (JSON keys, CSV or TSV headers).
 const METRIC_KEY = /^(search_?volume|searchvolume|volume|monthly_searches|avg_monthly_searches|keyword_difficulty|kd|difficulty|cpc|cost_per_click|etv|traffic|organic_traffic|traffic_value|clicks_(conservative|moderate|optimistic)|competition_index)$/i;
+// Commercial prioritization columns: they fail even without a keyword column.
+const COMMERCIAL_KEY = /^(score_general|rank_general|rank_volume|rank_clicks\w*|commercial_potential|conversion_potential|demand_score|volume_global\w*|volume_by_\w+|clicks_\w+|traffic_potential)$/i;
+const COMMERCIAL_TITLE = /^(commercial potential|conversion potential|demand score|rank by volume|global volume|estimated clicks|traffic potential)$/i;
 const KEYWORD_KEY = /^(keyword|keywords|query|term|primary_keyword|search_term)$/i;
 
 // Figures in prose. Each needs a number next to the metric, so "volume" as a
@@ -55,12 +58,15 @@ export function scanText(path, text) {
   if (ext === '.csv' || ext === '.tsv') {
     const header = (text.split('\n')[0] || '').split(ext === '.tsv' ? '\t' : ',').map((h) => h.trim().replace(/^"|"$/g, ''));
     if (header.some((h) => KEYWORD_KEY.test(h)) && header.some((h) => METRIC_KEY.test(h))) add('research_table', 1, header.join(','));
+    else if (header.some((h) => COMMERCIAL_KEY.test(h))) add('commercial_columns', 1, header.filter((h) => COMMERCIAL_KEY.test(h)).join(','));
   }
   if (ext === '.json') {
     const re = /"([A-Za-z_]+)"\s*:\s*(-?\d[\d.]*)/g; let m; const keys = new Set();
     while ((m = re.exec(text))) if (METRIC_KEY.test(m[1])) keys.add(m[1].toLowerCase());
     const hasKeyword = /"(keyword|query|term|primary_keyword|search_term)"\s*:\s*"/i.test(text);
     if (hasKeyword && keys.size) add('research_json', 0, 'keyword with ' + [...keys].join(', '));
+    const commercial = [...text.matchAll(/"([A-Za-z_]+)"\s*:/g)].map((m) => m[1]).filter((k) => COMMERCIAL_KEY.test(k));
+    if (commercial.length) add('commercial_keys', 0, [...new Set(commercial)].join(', '));
   }
   if (CODE.has(ext)) {
     // A literal dataset in code: a keyword string next to a metric number.
@@ -76,6 +82,7 @@ export function scanText(path, text) {
   lines.forEach((line, i) => {
     if (/^\s*\|/.test(line)) {
       if (SEPARATOR.test(line)) { /* keep */ }
+      else if (metricCols === null && cells(line).some((c) => COMMERCIAL_TITLE.test(c) || COMMERCIAL_KEY.test(c))) { add('commercial_columns', i + 1, line); metricCols = []; }
       else if (metricCols === null && TABLE_HEADER.test(line)) {
         const idx = cells(line).map((c, k) => (TABLE_HEADER.test('|' + c + '|') ? k : -1)).filter((k) => k >= 0);
         metricCols = idx.length ? idx : [];
