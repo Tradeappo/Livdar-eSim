@@ -40,3 +40,8 @@ test('publication readiness files are up to date', async () => {
   const { execFileSync } = await import('node:child_process');
   execFileSync(process.execPath, ['scripts/tools-engine/readiness.mjs', '--check'], { cwd: new URL('..', import.meta.url) });
 });
+
+test('quality registry is up to date and every candidate passes the automated checks', async () => {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, ['scripts/tools-engine/quality-registry.mjs', '--check'], { cwd: new URL('..', import.meta.url) });
+});
