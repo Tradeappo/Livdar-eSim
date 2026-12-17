@@ -140,7 +140,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-153 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+163 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -177,6 +177,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/zinseszinsrechner/` | compound-interest-calculator | `public/toolkit/art/compound-interest-calculator.webp` (to be made) |
 | `/de/toolkit/mondphasen/` | moon-phase | `public/toolkit/art/moon-phase.webp` (to be made) |
 | `/de/toolkit/mehrwertsteuer-rechner/` | sales-tax-vat-calculator | `public/toolkit/art/sales-tax-vat-calculator.webp` (to be made) |
+| `/de/toolkit/zeitzonenrechner/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
+| `/de/toolkit/ueberstundenrechner/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-hipoteca/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-de-fechas/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/es/toolkit/medidas-equipaje-de-mano/` | baggage-size-calculator | `public/toolkit/art/baggage-size-calculator.webp` (to be made) |
@@ -196,6 +198,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/es/toolkit/calculadora-interes-compuesto/` | compound-interest-calculator | `public/toolkit/art/compound-interest-calculator.webp` (to be made) |
 | `/es/toolkit/fases-de-la-luna/` | moon-phase | `public/toolkit/art/moon-phase.webp` (to be made) |
 | `/es/toolkit/calculadora-iva/` | sales-tax-vat-calculator | `public/toolkit/art/sales-tax-vat-calculator.webp` (to be made) |
+| `/es/toolkit/calculadora-de-propinas/` | tip-calculator | `public/toolkit/art/tip-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-urlopu/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-kredytu-hipotecznego/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-dat/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
@@ -219,6 +222,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/kalkulator-procentu-skladanego/` | compound-interest-calculator | `public/toolkit/art/compound-interest-calculator.webp` (to be made) |
 | `/pl/toolkit/fazy-ksiezyca/` | moon-phase | `public/toolkit/art/moon-phase.webp` (to be made) |
 | `/pl/toolkit/kalkulator-vat/` | sales-tax-vat-calculator | `public/toolkit/art/sales-tax-vat-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-napiwku/` | tip-calculator | `public/toolkit/art/tip-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-kosztow-wymiany-walut/` | currency-exchange-cost-calculator | `public/toolkit/art/currency-exchange-cost-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-ferias-proporcionais/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
 | `/pt/toolkit/simulador-financiamento-imobiliario/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-de-datas/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
@@ -258,6 +263,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/ja/toolkit/fukuri-keisan/` | compound-interest-calculator | `public/toolkit/art/compound-interest-calculator.webp` (to be made) |
 | `/ja/toolkit/tsuki-no-michikake/` | moon-phase | `public/toolkit/art/moon-phase.webp` (to be made) |
 | `/ja/toolkit/shohizei-keisan/` | sales-tax-vat-calculator | `public/toolkit/art/sales-tax-vat-calculator.webp` (to be made) |
+| `/ja/toolkit/eigyoubi-keisan/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
+| `/ja/toolkit/gpa-keisan/` | gpa-calculator | `public/toolkit/art/gpa-calculator.webp` (to be made) |
+| `/ja/toolkit/chokin-mokuhyo-keisan/` | savings-goal-calculator | `public/toolkit/art/savings-goal-calculator.webp` (to be made) |
 | `/id/toolkit/bandara-terdekat/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
 | `/id/toolkit/kalkulator-persen/` | percentage-calculator | `public/toolkit/art/percentage-calculator.webp` (to be made) |
 | `/id/toolkit/minggu-ke-berapa/` | week-number | `public/toolkit/art/week-number.webp` (to be made) |
@@ -285,6 +293,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/fr/toolkit/calcul-nombre-de-jours/` | days-between-dates-calculator | `public/toolkit/art/days-between-dates-calculator.webp` (to be made) |
 | `/fr/toolkit/calcul-heures-travaillees/` | work-hours-calculator | `public/toolkit/art/work-hours-calculator.webp` (to be made) |
 | `/fr/toolkit/calculateur-de-dates/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
+| `/fr/toolkit/calcul-pourboire/` | tip-calculator | `public/toolkit/art/tip-calculator.webp` (to be made) |
+| `/fr/toolkit/convertisseur-de-salaire/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
 | `/it/toolkit/convertire-kg-in-libbre/` | kg-to-lbs | `public/toolkit/art/kg-to-lbs.webp` (to be made) |
 | `/it/toolkit/convertire-cm-in-pollici/` | cm-to-inches | `public/toolkit/art/cm-to-inches.webp` (to be made) |
 | `/it/toolkit/convertire-km-in-miglia/` | km-to-miles | `public/toolkit/art/km-to-miles.webp` (to be made) |
