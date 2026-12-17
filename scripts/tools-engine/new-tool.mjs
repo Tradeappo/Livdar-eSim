@@ -55,7 +55,7 @@ out(`lib/tools-engine/drafts/${slug}.js`, `// Draft, not imported anywhere. Move
 import { schemaField as f } from '../core.js';
 
 export default {
-  id: '${nextId}', slug: '${slug}', status: 'HOLD', priority: 'P3', researchDecision: 'UNVALIDATED_CANDIDATE_IMPLEMENTED',
+  id: '${nextId}', slug: '${slug}', status: 'HOLD', researchDecision: 'UNVALIDATED_CANDIDATE_IMPLEMENTED',
   category: '${category}', family: '${family}', engineId: '${engine}', fn: '${fn || 'TODO'}', riskClass: 'low',
   name: '${name.replace(/'/g, "\\'")}', line: 'TODO one line',
   title: 'TODO title under 60 characters | LIVDAR',
