@@ -127,9 +127,10 @@ blocked tools are not built.
 
 ## Status on 2026-12-17, sixth pass
 
-- 16 localized pages for first-wave tools with measured demand outside English
+- 17 localized pages for first-wave tools with measured demand outside English
   (date, baggage size, inflation, sunrise and sunset, mortgage); see
-  LOCALIZATION.md. 47 localized pages in all, preview only.
+  LOCALIZATION.md. 48 localized pages in all, preview only.
 - Mortgage calculator: decreasing payments (equal capital) added; equal
-  payments give the same figures as before.
+  payments give the same figures as before; every version shows the initial
+  repayment rate.
 - Tests: 936, 929 pass, 0 fail, 7 skipped; i18n audit 0; regression unchanged.

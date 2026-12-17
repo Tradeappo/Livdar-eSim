@@ -131,14 +131,15 @@ run). Preview only, noindex, not in the sitemap, like every localized page.
 | baggage-size-calculator | handgepaeck-groesse | medidas-equipaje-de-mano | wymiary-bagazu-podrecznego | tamanho-mala-de-mao |
 | inflation-calculator | inflationsrechner | calculadora-inflacion | kalkulator-inflacji | calculadora-inflacao |
 | sunrise-sunset-calculator | | | wschod-i-zachod-slonca | |
-| mortgage-calculator | | calculadora-hipoteca | kalkulator-kredytu-hipotecznego | simulador-financiamento-imobiliario |
+| mortgage-calculator | baufinanzierung-rechner | calculadora-hipoteca | kalkulator-kredytu-hipotecznego | simulador-financiamento-imobiliario |
 
 - The mortgage calculator first gained decreasing payments (equal capital:
   raty malejące, SAC, cuota decreciente) next to equal payments. Brazil uses
   SAC by default (`defaults` in the pack); Poland and Spain keep equal
-  payments. The German mortgage page is not made: German lenders quote an
-  initial repayment rate (Tilgung) instead of a term, which the tool does not
-  take yet.
+  payments. Every version now also shows the initial repayment rate
+  (anfänglicher Tilgungssatz), the figure German lenders quote; the German
+  page asks for the term to full repayment and states that the fixed-rate
+  period (Zinsbindung) and the remaining debt are not computed.
 - Notice periods: each date page cites the national rule on counting periods
   (BGB 187 and 188, Kodeks cywilny 111 and 112, Código Civil art. 132 in
   Brazil, art. 5 in Spain) as a limit, without applying it.
@@ -147,7 +148,7 @@ run). Preview only, noindex, not in the sitemap, like every localized page.
 - Sunrise and sunset in German and Spanish were not made: their measured
   demand is 10 and 20 searches a month.
 
-Total: 42 engine pages and 5 Toolkit pages localized on preview.
+Total: 43 engine pages and 5 Toolkit pages localized on preview.
 
 ## Not localized (remaining work)
 

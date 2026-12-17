@@ -35,7 +35,7 @@ test('first-wave localized pages exist with the measured slugs', () => {
     'baggage-size-calculator': { de: 'handgepaeck-groesse', pl: 'wymiary-bagazu-podrecznego', pt: 'tamanho-mala-de-mao', es: 'medidas-equipaje-de-mano' },
     'inflation-calculator': { de: 'inflationsrechner', pl: 'kalkulator-inflacji', pt: 'calculadora-inflacao', es: 'calculadora-inflacion' },
     'sunrise-sunset-calculator': { pl: 'wschod-i-zachod-slonca' },
-    'mortgage-calculator': { pl: 'kalkulator-kredytu-hipotecznego', es: 'calculadora-hipoteca', pt: 'simulador-financiamento-imobiliario' },
+    'mortgage-calculator': { de: 'baufinanzierung-rechner', pl: 'kalkulator-kredytu-hipotecznego', es: 'calculadora-hipoteca', pt: 'simulador-financiamento-imobiliario' },
   };
   for (const [en, langs] of Object.entries(want)) for (const [lang, slug] of Object.entries(langs)) assert.equal(localizeTool(engineToolBySlug(en), lang).slug, slug, `${lang} ${en}`);
 });
