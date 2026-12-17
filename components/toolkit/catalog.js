@@ -17,13 +17,59 @@ export const TOOL_UI = {
 };
 
 // The hub's groups, in the order of the approved design. Presentation only:
-// the registry categories (used by the structured data) are unchanged.
+// the registry categories (used by the structured data) are unchanged. The
+// first row of each original group is the approved design as it was; engine
+// tools join as subgroups and as new groups. A tool that is not routed in the
+// current build (not approved) is left out by the hub, so production lists
+// approved tools only.
 export const HUB_GROUPS = [
-  { key: 'travel', label: 'Travel planning', layout: 'row', tools: ['schengen-calculator', 'long-weekend-planner', 'packing-list-generator', 'where-to-go-by-weather'] },
-  { key: 'living', label: 'Living & relocation', layout: 'three', tools: ['rent-split-calculator', 'moving-checklist-generator', 'trip-expense-splitter'] },
-  { key: 'transport', label: 'Transport & mobility', layout: 'lower', tools: ['road-trip-fuel-cost-calculator', 'commute-cost-calculator'] },
-  { key: 'remote', label: 'Remote work', layout: 'lower', tools: ['time-zone-overlap-calculator'] },
+  { key: 'travel', label: 'Travel planning', layout: 'row', tools: ['schengen-calculator', 'long-weekend-planner', 'packing-list-generator', 'where-to-go-by-weather'],
+    subgroups: [
+      { key: 'flights', label: 'Flights & airports', tools: ['flight-distance-calculator', 'nearest-airport-finder', 'flight-arrival-time-calculator'] },
+      { key: 'trip-money', label: 'Trip money', tools: ['tip-calculator', 'points-value-calculator', 'cruise-drink-package-calculator'] },
+    ] },
+  { key: 'living', label: 'Living & relocation', layout: 'three', tools: ['rent-split-calculator', 'moving-checklist-generator', 'trip-expense-splitter'],
+    subgroups: [
+      { key: 'home', label: 'Home & bills', tools: ['rent-increase-calculator', 'move-in-cost-calculator', 'electricity-cost-calculator'] },
+      { key: 'study', label: 'Study abroad', tools: ['study-abroad-budget-calculator', 'gpa-calculator'] },
+    ] },
+  { key: 'transport', label: 'Transport & mobility', layout: 'lower', tools: ['road-trip-fuel-cost-calculator', 'commute-cost-calculator'],
+    subgroups: [
+      { key: 'driving', label: 'Driving & walking', tools: ['ev-vs-petrol-cost-calculator', 'fuel-range-calculator', 'carpool-cost-calculator', 'walking-time-calculator'] },
+    ] },
+  { key: 'remote', label: 'Remote work', layout: 'lower', tools: ['time-zone-overlap-calculator'],
+    subgroups: [
+      { key: 'time', label: 'Time & dates', tools: ['time-zone-converter', 'days-between-dates-calculator', 'business-days-calculator', 'work-hours-calculator'] },
+      { key: 'pay', label: 'Pay', tools: ['salary-converter', 'pay-raise-calculator', 'overtime-calculator'] },
+    ] },
 ];
+
+// Search words for the engine tools (their names and lines come from the
+// engine registry).
+export const ENGINE_KEYWORDS = {
+  'flight-distance-calculator': 'flight distance miles km airport plane how far',
+  'nearest-airport-finder': 'airport near me closest nearest fly',
+  'flight-arrival-time-calculator': 'flight arrival landing local time time zone',
+  'tip-calculator': 'tip gratuity restaurant bill split',
+  'points-value-calculator': 'points miles award redemption value cents',
+  'cruise-drink-package-calculator': 'cruise drink package beverage break even',
+  'rent-increase-calculator': 'rent increase percent landlord',
+  'move-in-cost-calculator': 'move in deposit advance rent fees cash',
+  'electricity-cost-calculator': 'electricity bill kwh energy power',
+  'study-abroad-budget-calculator': 'study abroad student budget tuition',
+  'gpa-calculator': 'gpa grade average credits weighted',
+  'ev-vs-petrol-cost-calculator': 'electric car ev petrol gasoline diesel charging',
+  'fuel-range-calculator': 'fuel range tank mpg km',
+  'carpool-cost-calculator': 'carpool ride share fuel split',
+  'walking-time-calculator': 'walking time walk pace km miles',
+  'time-zone-converter': 'time zone converter clock dst',
+  'days-between-dates-calculator': 'days between dates count calendar',
+  'business-days-calculator': 'business working days weekdays holidays',
+  'work-hours-calculator': 'work hours shift break timesheet',
+  'salary-converter': 'salary hourly annual monthly pay wage',
+  'pay-raise-calculator': 'raise salary increase percent',
+  'overtime-calculator': 'overtime pay time and a half',
+};
 
 // The illustrations of the approved design (supplied by the owner with it),
 // transparent WebP files under public/toolkit/art/.
