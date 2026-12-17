@@ -8304,6 +8304,341 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "E0001",
+      "slug": "percentage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "math",
+      "engine": "EVERYDAY",
+      "function": "percentage",
+      "riskClass": "low",
+      "name": "Percentage Calculator",
+      "title": "Percentage Calculator: Percent Of, Change and Increase | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "sales-tax-vat-calculator",
+        "compound-interest-calculator",
+        "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0002",
+      "slug": "week-number",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "weekNumber",
+      "riskClass": "low",
+      "name": "Week Number",
+      "title": "What Week Is It? Week Number Calculator (ISO and US) | LIVDAR",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "days-between-dates-calculator",
+        "age-calculator",
+        "business-days-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0003",
+      "slug": "japanese-era-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "japaneseEra",
+      "riskClass": "low",
+      "name": "Japanese Era Converter",
+      "title": "Japanese Era Converter: Reiwa, Heisei, Showa to Year | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "era",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "eraYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "today",
+          "type": "date",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "age-calculator",
+        "week-number",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0004",
+      "slug": "age-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "age",
+      "riskClass": "low",
+      "name": "Age Calculator",
+      "title": "Age Calculator: Exact Age in Years, Months and Days | LIVDAR",
+      "inputs": [
+        {
+          "name": "birth",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "at",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "japanese-era-converter",
+        "week-number",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0005",
+      "slug": "loan-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "loanSchedule",
+      "riskClass": "low",
+      "name": "Loan Calculator",
+      "title": "Loan Calculator: Monthly Payment and Amortization | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraMonthly",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "mortgage-calculator",
+        "compound-interest-calculator",
+        "payment-plan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0006",
+      "slug": "compound-interest-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "compoundInterest",
+      "riskClass": "low",
+      "name": "Compound Interest",
+      "title": "Compound Interest Calculator with Monthly Contributions | LIVDAR",
+      "inputs": [
+        {
+          "name": "principal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthly",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "compounding",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "loan-calculator",
+        "percentage-calculator",
+        "inflation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0007",
+      "slug": "moon-phase",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "outdoors",
+      "engine": "EVERYDAY",
+      "function": "moonPhase",
+      "riskClass": "low",
+      "name": "Moon Phase",
+      "title": "Moon Phase Today and on Any Date, Next Full Moon | LIVDAR",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "sunrise-sunset-calculator",
+        "week-number",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "E0014",
+      "slug": "sales-tax-vat-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "salesTax",
+      "riskClass": "low",
+      "name": "Sales Tax and VAT",
+      "title": "Sales Tax and VAT Calculator: Add or Remove Tax | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "vat-refund-calculator",
+        "percentage-calculator",
+        "tip-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

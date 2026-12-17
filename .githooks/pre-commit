@@ -1,4 +1,5 @@
 #!/bin/sh
 # Blocks commits that add commercial SEO research to this public repository.
 # Enable once per clone: npm run hooks:install
+node scripts/security/strategic-data-gate.mjs --staged || exit 1
 exec node scripts/seo/sensitive-data-check.mjs --staged
