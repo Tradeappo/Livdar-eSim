@@ -146,7 +146,7 @@ this export script:
 | Staging export | 156 pages in 10 languages, all noindex | same |
 | `npm test` (after `atlas:shard`) | n/a | 877 tests, 864 pass, 0 fail |
 
-### Integration steps (rehearsed 2026-12-17 on 2917415, the branch head at that time)
+### Integration steps (rehearsed 2026-12-17 on 2917415, again on a0ed027)
 
 The branch now carries an earlier, staging-only copy of `scripts/finops/export-toolkit.mjs`
 (commits edccc8f, 3b7edab, fa3abfb). Merging `main` after PR #143 conflicts in two files only:
@@ -163,12 +163,12 @@ The branch now carries an earlier, staging-only copy of `scripts/finops/export-t
 
 Rehearsal result (local worktree, nothing pushed to the branch):
 
-| Check | Result |
-|---|---|
-| `npm test` (after `node scripts/atlas/shard-manifests.mjs`) | 946 tests, 933 pass, 0 fail |
-| Quality gate | pass |
-| Production export | 33 pages, English only, all indexable and in the production sitemap, `lab/` dropped, 0 gate problems |
-| Staging export | 180 pages in 10 languages (de, en, es, hu, id, ja, ko, pl, pt, ro), all noindex, 0 gate problems |
+| Check | On 2917415 | On a0ed027 (14 commits later, same conflicts) |
+|---|---|---|
+| `npm test` (after `node scripts/atlas/shard-manifests.mjs`) | 946 tests, 933 pass, 0 fail | 976 tests, 935 pass, 0 fail |
+| Quality gate | pass | pass |
+| Production export | 33 pages, English only, `lab/` dropped, 0 gate problems | 33 pages, English only, `lab/` dropped, 0 gate problems |
+| Staging export | 180 pages in 10 languages, all noindex, 0 gate problems | 182 pages in 10 languages, all noindex, 0 gate problems |
 | Remaining direct `VERCEL_ENV` readers in app code | only `app/api/runtime/route.js` (diagnostics output, no routing) |
 
 Translations stay gated by `APPROVED_LOCALIZATIONS` / `APPROVED_LOCALIZED_SLUGS` (both empty):
