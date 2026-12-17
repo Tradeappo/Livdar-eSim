@@ -29,8 +29,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'app/[[]lang]/toolkit/**'
-      - 'app/[[]lang]/layout.jsx'
+      - 'app/\[lang\]/toolkit/**'
+      - 'app/\[lang\]/layout.jsx'
       - 'app/toolkit.css'
       - 'app/globals.css'
       - 'app/shop.css'
@@ -141,6 +141,7 @@ jobs:
             echo "::notice::CLOUDFLARE_API_TOKEN is not set in the toolkit-staging environment; nothing was deployed."
             exit 0
           fi
+          set -o pipefail
           out=$(cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/toolkit/wrangler.staging.jsonc 2>&1 | tee /dev/stderr)
           url=$(printf '%s\n' "$out" | grep -oE 'https://livdar-toolkit-staging\.[a-z0-9-]+\.workers\.dev' | head -1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
@@ -205,6 +206,7 @@ jobs:
             echo "::notice::CLOUDFLARE_API_TOKEN is not set in the toolkit-production environment; nothing was uploaded."
             exit 0
           fi
+          set -o pipefail
           # `deploy` (not `versions upload`) on first release: an assets-only Worker has no
           # earlier version to keep. It has no routes, so this moves no livdar.com traffic.
           cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/toolkit/wrangler.production.jsonc \

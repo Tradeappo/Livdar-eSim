@@ -282,7 +282,7 @@ export default {
   await rm(work, { recursive: true, force: true });
 
   const pageCount = inventory.filter((x) => /^\/[^/]+\/toolkit\/.*index\.html$/.test(x.path)).length;
-  console.log(`Toolkit ${TARGET} artifact: ${relative(root, out)} — ${inventory.length} files, ${(bytes / 1024).toFixed(0)} KiB, ${pageCount} pages (${langs.join(', ')}), ${droppedNotFound.length} not-found page(s) dropped, build ${buildSeconds}s`);
+  console.log(`Toolkit ${TARGET} artifact: ${relative(root, out)}: ${inventory.length} files, ${(bytes / 1024).toFixed(0)} KiB, ${pageCount} pages (${langs.join(', ')}), ${droppedNotFound.length} not-found page(s) dropped, build ${buildSeconds}s`);
   if (problems.length) {
     console.error('Artifact problems:\n - ' + [...new Set(problems)].join('\n - '));
     process.exit(1);
