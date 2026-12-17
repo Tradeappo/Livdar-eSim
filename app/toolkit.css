@@ -181,7 +181,8 @@
 .tk-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #e9ecf1; color: #475569; cursor: pointer; }
 .tk-x:hover { background: #dde2e9; color: var(--ink); }
 .tk-btn:disabled, .tk-add:disabled, .tk-x:disabled { opacity: 0.35; cursor: not-allowed; }
-.tk-link-btn { padding: 0; border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+/* Text buttons: 13px of invisible padding each way, taken back by the margin, so the tap target is about 43px tall while the layout does not move. */
+.tk-link-btn { padding: 13px 0; margin: -13px 0; border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .tk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tk-saved { gap: 2px 10px; }
 .tk-saved .tk-hint { margin: 0; }

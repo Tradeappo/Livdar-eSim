@@ -178,7 +178,11 @@ test('edge: the localized path list matches the packs, and the market redirect l
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/', {}), true);
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', prod), false);
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', { LIVDAR_ENGINE_PREVIEW: '0' }), false);
-  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', {}), false);
+  // On previews the edge checks the language only; the page (dynamicParams
+  // false) answers 404 for a slug it does not have. Production is unchanged.
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', {}), true);
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', prod), false);
+  assert.deepEqual([...edge.TOOLKIT_LANGS].sort(), [...new Set(LOCALIZED_PAGES.map((p) => p.lang))].sort());
   assert.equal(edge.isLocalizedToolkitPath('/fr/toolkit/', {}), false);
   // decide() reads process.env; in tests that is a preview.
   if (process.env.VERCEL_ENV !== 'production' && process.env.LIVDAR_ENGINE_PREVIEW !== '0') {
