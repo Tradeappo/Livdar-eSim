@@ -6,7 +6,7 @@ T0300,time-zone-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none y
 T0019,flight-arrival-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0301,days-between-dates-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en de es ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0178,business-days-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0177,work-hours-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0177,work-hours-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0166,salary-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0170,pay-raise-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0169,overtime-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
@@ -101,10 +101,10 @@ T0224,cash-declaration-checker,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass
 T0332,baggage-claim-deadline-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0064,driving-side-by-country,HOLD,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0328,travel-adapter-checker,HOLD,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0001,celsius-to-fahrenheit,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0002,km-to-miles,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0003,cm-to-inches,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0004,kg-to-lbs,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0005,liters-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0001,celsius-to-fahrenheit,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0002,km-to-miles,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0003,cm-to-inches,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0004,kg-to-lbs,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0005,liters-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 D0006,kph-to-mph,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0007,psi-to-bar,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0007,psi-to-bar,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
