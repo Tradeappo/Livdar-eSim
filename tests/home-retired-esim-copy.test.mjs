@@ -13,6 +13,7 @@ import {
   V41_MARKETPLACE_MARKUP,
   V41_RUNTIME_FINAL_PATCH,
   V41_RUNTIME_I18N_PATCH,
+  depromoteV41Footer,
   enhanceV41Markup,
   enhanceV41RuntimeSource,
   v41ServedVersion,
@@ -54,7 +55,10 @@ test('ui strings for the buy-steps and destination sections make no purchase cla
 
 test('server-rendered V41 markup replaces every purchase-flow heading and filter label', () => {
   for (const l of LOCALES) {
-    const html = enhanceV41Markup(V41_MARKETPLACE_MARKUP + V41_FOOTER, l);
+    // The footer is de-promoted before it is served (lib/v41-source.js depromoteV41Footer),
+    // and footerLegacyEsim below is a key that edit introduces, so compose the markup the way
+    // components/V41Marketplace.jsx does. Every override key must still match what is served.
+    const html = enhanceV41Markup(V41_MARKETPLACE_MARKUP + depromoteV41Footer(V41_FOOTER), l);
     const copy = V41_RETIRED_COPY[l];
     for (const [key, text] of Object.entries(copy.i18n)) {
       const re = new RegExp('\\sdata-i18n="' + key + '"[^>]*>([^<]*)<', 'g');
