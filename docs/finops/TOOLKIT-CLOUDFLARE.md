@@ -44,6 +44,37 @@ Needs one secret: a Cloudflare API token with **Account → Workers Scripts → 
 - GitHub: create environment `toolkit-staging` with secrets `CLOUDFLARE_API_TOKEN` and
   `CLOUDFLARE_ACCOUNT_ID` (`6399a10eac8a470f6a2d98a589e767c4`), then run workflow
   `toolkit-cloudflare` with mode `deploy-staging` (or `parity` to also run the browser QA).
+
+### Token and GitHub environment setup (owner, about 5 minutes, free)
+
+Cloudflare dashboard, My Profile, API Tokens, Create Token, Custom token:
+
+| Field | Value |
+|---|---|
+| Permissions | Account, Workers Scripts, Edit (nothing else) |
+| Account resources | Include, only the Livdar account `6399a10e...` |
+| Zone resources | none (staging and the unrouted `upload-prod` need no zone access) |
+| Client IP filtering | leave empty (GitHub-hosted runner IPs are not fixed) |
+| TTL | an end date 90 days out; rotate after cutover |
+
+Only the route-based cutover option below needs a second token with Zone, Workers Routes, Edit on
+`livdar.com`. The service-binding option needs nothing beyond Workers Scripts, Edit.
+
+GitHub, Settings, Environments:
+
+| Environment | Secrets | Protection |
+|---|---|---|
+| `toolkit-staging` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | deployment branches: protected branches plus `claude/*` |
+| `toolkit-production` | the same two secrets | required reviewer: the owner; deployment branches: `main` only |
+
+Environment secrets are only exposed to jobs that name the environment, so pull requests from
+forks and the other workflows never see the token. Wrangler masks the token in logs; the workflow
+prints no environment values.
+
+No token in the session: the Cloudflare connector used for read-only checks is an OAuth session
+whose calls carry inline content only, so it cannot upload the 69-file asset bundle. Cloudflare
+Workers Builds (connect the repository in the dashboard) is the token-free alternative; it runs on
+the free build quota but AGENTS.md requires explicit owner approval before enabling Builds.
 - Locally: `npm ci --prefix cloudflare` then
   `cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/toolkit/wrangler.staging.jsonc`.
 
@@ -58,8 +89,9 @@ uploaded as Worker `livdar-toolkit` (workflow mode `upload-prod`, unrouted).
 **The affiliate loader must be preserved.** Live Toolkit pages receive it from
 `livdar-origin-fallback`. A route straight to the assets Worker would drop it. Two safe options:
 
-1. (Recommended) Put the fallback Worker's current source under version control first
-   (`cloudflare/fallback/`), then add a service binding `TOOLKIT` → `livdar-toolkit` and send
+1. (Recommended) Start from the fallback Worker's source as versioned in the private repository
+   `Tradeappo/seo-data` (`infra/cloudflare/workers/livdar-origin-fallback/`; verified byte-identical
+   to the live script on 2026-12-17; never copy it into this public repository), then add a service binding `TOOLKIT` → `livdar-toolkit` and send
    `/en/toolkit/`, `/toolkit-assets/` and `/sitemap/en-toolkit.xml` to `env.TOOLKIT.fetch()`
    *before* its HTML post-processing, so the existing injection applies unchanged. Release it as
    a new version and promote with `wrangler versions deploy`.
@@ -108,12 +140,37 @@ public). Before that branch is merged or exported:
 Verified 2026-12-17 in an isolated worktree of `feature/livdar-tools-batch-2` (1ef5f75) with
 this export script:
 
-| Build | Without the patch | With `docs/finops/tools-engine-deploy-env.patch` |
+| Build (1ef5f75) | Without the patch | With the patch |
 |---|---|---|
 | Production export | fails the gate: the 22 APPROVED engine tools are in the sitemap but `noindex` (`engineRobots` keys on `VERCEL_ENV`) | passes: 33 pages, all indexable, no HOLD/BLOCKED page, `lab/` dropped (real 404) |
 | Staging export | 156 pages in 10 languages, all noindex | same |
 | `npm test` (after `atlas:shard`) | n/a | 877 tests, 864 pass, 0 fail |
 
-Apply with `git apply docs/finops/tools-engine-deploy-env.patch` on that branch (it also carries
-`lib/deploy-env.js` and the new `lib/indexing.js`, identical to `main` after this change).
+### Integration steps (rehearsed 2026-12-17 on 2917415, the branch head at that time)
+
+The branch now carries an earlier, staging-only copy of `scripts/finops/export-toolkit.mjs`
+(commits edccc8f, 3b7edab, fa3abfb). Merging `main` after PR #143 conflicts in two files only:
+
+1. `git merge origin/main` on `feature/livdar-tools-batch-2`.
+2. `scripts/finops/export-toolkit.mjs`: take `main`'s version (`git checkout --theirs`). It is a
+   superset: staging and production targets, publication gate, soft-404 drop (covers the
+   preview-only `lab/` route the branch removed by hand), `data/` resolved through `lib/`.
+3. `.gitignore`: take `main`'s block (it covers the branch's `/artifacts/` and
+   `/.toolkit-export-*/` and adds `reports/private/`).
+4. `git apply docs/finops/tools-engine-deploy-env.patch`: only `lib/tools-engine/routing.js`
+   and `lib/tools-engine/i18n/edge-paths.js` change; `lib/deploy-env.js` and `lib/indexing.js`
+   arrive with `main`.
+
+Rehearsal result (local worktree, nothing pushed to the branch):
+
+| Check | Result |
+|---|---|
+| `npm test` (after `node scripts/atlas/shard-manifests.mjs`) | 946 tests, 933 pass, 0 fail |
+| Quality gate | pass |
+| Production export | 33 pages, English only, all indexable and in the production sitemap, `lab/` dropped, 0 gate problems |
+| Staging export | 180 pages in 10 languages (de, en, es, hu, id, ja, ko, pl, pt, ro), all noindex, 0 gate problems |
+| Remaining direct `VERCEL_ENV` readers in app code | only `app/api/runtime/route.js` (diagnostics output, no routing) |
+
+Translations stay gated by `APPROVED_LOCALIZATIONS` / `APPROVED_LOCALIZED_SLUGS` (both empty):
+no localized page reaches the production artifact.
 On Vercel nothing changes: without `LIVDAR_DEPLOY_ENV` the decision is still `VERCEL_ENV`.
