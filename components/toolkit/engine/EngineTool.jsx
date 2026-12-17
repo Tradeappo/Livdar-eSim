@@ -17,12 +17,26 @@ import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/
 import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
+import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/tools-engine/i18n/index.js';
 
 // Tells the page's LIVDAR button which app destination this result is about.
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const TOOL_ERROR = 'tool_error';
+
+// Interface words. English is the default and matches the published pages; a
+// localized page (lang) reads lib/tools-engine/i18n/ui.js.
+const EN = {
+  noGeo: 'Location is not available in this browser.', yourLocation: 'Your location', geoDenied: 'Location was not shared. Type a place instead.', city: 'City',
+  locating: 'Finding you…', useLocation: 'Use my location', checkValue: 'Check this value.', checkValues: 'Check the values above.', addRow: 'Add a row',
+  removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
+};
+function strings(lang) {
+  if (!lang || lang === 'en' || !UI[lang]) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
+  const u = UI[lang];
+  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, lang, msg: (c) => messageFor(lang, c, MESSAGES[c]), asm: (a) => translateAssumption(lang, a) };
+}
 
 // The place file is fetched once per page, only by tools that need it.
 let placesPromise = null;
@@ -57,7 +71,7 @@ function toState(tool, values) {
   return out;
 }
 
-function PlaceInput({ field, value, onChange, error, places, placesError }) {
+function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
   const [q, setQ] = useState(value ? placeLabel(value) : '');
   const [open, setOpen] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -71,23 +85,23 @@ function PlaceInput({ field, value, onChange, error, places, placesError }) {
     setOpen(false);
   };
   const locate = () => {
-    if (!navigator.geolocation) { setGeoError('Location is not available in this browser.'); return; }
+    if (!navigator.geolocation) { setGeoError(t.noGeo); return; }
     setLocating(true);
     setGeoError('');
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setLocating(false);
-        const p = { kind: 'point', name: 'Your location', lat: Math.round(pos.coords.latitude * 1000) / 1000, lon: Math.round(pos.coords.longitude * 1000) / 1000 };
+        const p = { kind: 'point', name: t.yourLocation, lat: Math.round(pos.coords.latitude * 1000) / 1000, lon: Math.round(pos.coords.longitude * 1000) / 1000 };
         onChange(p);
-        setQ('Your location');
+        setQ(t.yourLocation);
       },
-      () => { setLocating(false); setGeoError('Location was not shared. Type a place instead.'); },
+      () => { setLocating(false); setGeoError(t.geoDenied); },
       { maximumAge: 600000, timeout: 10000 },
     );
   };
 
   return (
-    <Field label={field.label} error={error || geoError || (placesError ? MESSAGES.data_unavailable : '')}>
+    <Field label={field.label} error={error || geoError || (placesError ? t.msg('data_unavailable') : '')}>
       {({ id, describedBy, invalid }) => (
         <div className="tk-place">
           <input
@@ -110,7 +124,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError }) {
             <ul className="tk-place-list" id={listId} role="listbox">
               {list.map((p) => (
                 <li key={p.kind + (p.iata || p.id)} role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); choose(p); }}>
-                  <span className="tk-place-kind">{p.kind === 'airport' ? p.iata : 'City'}</span>
+                  <span className="tk-place-kind">{p.kind === 'airport' ? p.iata : t.city}</span>
                   <span>{p.kind === 'airport' ? `${p.name}${p.municipality ? ', ' + p.municipality : ''}` : p.name} <small>{p.country}</small></span>
                 </li>
               ))}
@@ -118,7 +132,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError }) {
           ) : null}
           {field.geolocate ? (
             <button type="button" className="tk-link-btn tk-locate" onClick={locate} disabled={locating}>
-              {locating ? 'Finding you…' : 'Use my location'}
+              {locating ? t.locating : t.useLocation}
             </button>
           ) : null}
         </div>
@@ -132,7 +146,7 @@ function ZoneInput({ field, value, onChange, error, zones }) {
   return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
 }
 
-function ListInput({ field, rows, onChange, errorField }) {
+function ListInput({ field, rows, onChange, errorField, t }) {
   const blank = () => Object.fromEntries(field.item.map((i) => {
     if (i.type === 'select') {
       const used = new Set(rows.map((r) => r[i.name]));
@@ -153,19 +167,20 @@ function ListInput({ field, rows, onChange, errorField }) {
               const err = errorField === `${field.name}.${idx}.${i.name}` ? 'x' : '';
               const label = `${i.label}`;
               if (i.type === 'select') return <Select key={i.name} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
-              if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && MESSAGES.invalid_date} />;
-              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && 'Check this value.'} />;
+              if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
+              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} />;
             })}
           </div>
-          <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={`Remove row ${idx + 1}`} disabled={rows.length <= min} />
+          <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={t.removeRow(idx + 1)} disabled={rows.length <= min} />
         </div>
       ))}
-      <AddButton onClick={() => onChange([...rows, blank()])} disabled={full}>Add a row</AddButton>
+      <AddButton onClick={() => onChange([...rows, blank()])} disabled={full}>{t.addRow}</AddButton>
     </fieldset>
   );
 }
 
 function Input({ field, value, onChange, error, ctx }) {
+  const t = ctx.t;
   const common = { label: field.label, error, name: field.name };
   switch (field.type) {
     case 'number':
@@ -193,18 +208,18 @@ function Input({ field, value, onChange, error, ctx }) {
     case 'zone':
       return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} />;
     case 'place':
-      return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} />;
+      return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} />;
     default:
       return null;
   }
 }
 
-function ResultView({ tool, result }) {
+function ResultView({ tool, result, t }) {
   const values = result.values;
-  const opts = { currency: result.input.currency || 'EUR' };
+  const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = tool.output;
   return (
-    <Result title={`${tool.name} result`}>
+    <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
         {o.headline ? <Stat big tone="brand" label={o.headline.label} value={formatValue(o.headline.format, pick(values, o.headline.path), opts)} /> : null}
         {(o.stats || []).map((s) => <Stat key={String(s.path)} label={s.label} value={formatValue(s.format, pick(values, s.path), opts)} />)}
@@ -228,17 +243,20 @@ function ResultView({ tool, result }) {
           </table>
         </div>
       ) : null}
-      {result.warnings.map((w) => <Notice key={w} tone="warn">{MESSAGES[w] || w}</Notice>)}
+      {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
       {result.assumptions.length ? (
-        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
+        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{t.asm(a)}</li>)}</ul>
       ) : null}
     </Result>
   );
 }
 
-export default function EngineTool({ slug }) {
-  const tool = engineToolBySlug(slug);
-  const { box, touch, complete } = useToolAnalytics(slug);
+export default function EngineTool({ slug, lang }) {
+  const base = engineToolBySlug(slug);
+  const tool = useMemo(() => (lang && lang !== 'en' ? localizeTool(base, lang) : base), [base, lang]);
+  const t = useMemo(() => strings(lang), [lang]);
+  const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
+  const { box, touch, complete } = useToolAnalytics(slug, { lang: t.lang || 'en', path: pagePath });
   const [state, setState] = useState(null);
   const [zones, setZones] = useState([]);
   const [places, setPlaces] = useState(null);
@@ -275,23 +293,23 @@ export default function EngineTool({ slug }) {
       complete(JSON.stringify(result.values).slice(0, 200));
     } else if (lastError.current !== result.errorCode + result.field) {
       lastError.current = result.errorCode + result.field;
-      pushEvent(TOOL_ERROR, { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_path: '/en/toolkit/' + slug + '/', error_code: result.errorCode, tool_field: String(result.field).split('.')[0] });
+      pushEvent(TOOL_ERROR, { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_path: pagePath, error_code: result.errorCode, tool_field: String(result.field).split('.')[0] });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
-  if (!state) return <div className="tk-tool" ref={box} aria-busy="true"><p className="tk-hint">Loading the calculator…</p></div>;
+  if (!state) return <div className="tk-tool" ref={box} aria-busy="true"><p className="tk-hint">{t.loading}</p></div>;
 
   const set = (name) => (v) => { touch(name); setState((s) => ({ ...s, [name]: v })); };
-  const errorFor = (name) => (result && !result.ok && result.field === name ? MESSAGES[result.errorCode] || 'Check this value.' : undefined);
-  const ctx = { zones, places, placesError };
+  const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
+  const ctx = { zones, places, placesError, t };
   const basic = tool.inputs.filter((f) => !f.advanced);
   const advanced = tool.inputs.filter((f) => f.advanced);
   const render = (f) => (f.type === 'list'
-    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} />
+    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
-  const listError = result && !result.ok && String(result.field).includes('.') ? MESSAGES[result.errorCode] : '';
-  const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? MESSAGES[result.errorCode] || 'Check the values above.' : '';
+  const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : '';
+  const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
 
   return (
     <div className="tk-tool tk-engine" ref={box}>
@@ -299,14 +317,14 @@ export default function EngineTool({ slug }) {
         <div className="tk-grid-2">{basic.map(render)}</div>
         {advanced.length ? (
           <details className="tk-more">
-            <summary>More options</summary>
+            <summary>{t.moreOptions}</summary>
             <div className="tk-inputs tk-more-body">{advanced.map(render)}</div>
           </details>
         ) : null}
       </div>
-      {result && result.ok ? <ResultView tool={tool} result={result} /> : null}
+      {result && result.ok ? <ResultView tool={tool} result={result} t={t} /> : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
-      {tool.needsPlaces && !places && !placesError ? <p className="tk-hint" aria-live="polite">Loading airports and cities…</p> : null}
+      {tool.needsPlaces && !places && !placesError ? <p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p> : null}
     </div>
   );
 }

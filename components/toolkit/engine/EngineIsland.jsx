@@ -7,8 +7,8 @@ import dynamic from 'next/dynamic';
 const EngineTool = dynamic(() => import('./EngineTool.jsx'));
 const Cta = dynamic(() => import('./EngineCta.jsx'));
 
-export default function EngineIsland({ slug }) {
-  return <EngineTool slug={slug} />;
+export default function EngineIsland({ slug, lang }) {
+  return <EngineTool slug={slug} lang={lang} />;
 }
 
 // The LIVDAR button of an engine tool, in its own chunk for the same reason.

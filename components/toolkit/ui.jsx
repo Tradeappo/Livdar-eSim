@@ -192,12 +192,14 @@ export function Notice({ tone = 'info', children }) {
 // tools push: tool_view when the tool is on screen, tool_start on the first
 // input the reader makes, tool_complete when a result exists after that. No
 // event carries what the reader typed.
-export function useToolAnalytics(slug) {
+// A localized engine page passes its language and path; tool_id stays the
+// English slug so the funnel groups every language version of a tool.
+export function useToolAnalytics(slug, { lang = 'en', path } = {}) {
   const box = useRef(null);
   const viewed = useRef(false);
   const started = useRef(false);
   const completed = useRef(null);
-  const dims = { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_language: 'en', language: 'en', page_path: '/en/toolkit/' + slug + '/' };
+  const dims = { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_language: lang, language: lang, page_path: path || '/en/toolkit/' + slug + '/' };
 
   const view = () => {
     if (viewed.current) return;

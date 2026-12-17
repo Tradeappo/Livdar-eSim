@@ -17,8 +17,8 @@ const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/
 const NEW = PAGE_TOOLS.filter((t) => t.batch === 3 || t.batch === 4);
 const ex = (slug) => Object.fromEntries(exampleResults(PAGE_TOOLS.find((t) => t.slug === slug), places).map((e) => [e.title, e.ok ? e.resultText : 'ERR ' + e.errorCode]));
 
-test('batches 3 and 4: 51 new pages, all HOLD, unique slugs, never routed in production', () => {
-  assert.equal(NEW.length, 51);
+test('batches 3 and 4: 53 new pages, all HOLD, unique slugs, never routed in production', () => {
+  assert.equal(NEW.length, 53);
   for (const t of NEW) assert.equal(t.status, 'HOLD', t.slug);
   assert.equal(new Set(PAGE_TOOLS.map((t) => t.slug)).size, PAGE_TOOLS.length);
   const prod = new Set(routedEngineTools({ VERCEL_ENV: 'production' }).map((t) => t.slug));
@@ -129,4 +129,37 @@ test('triage: every one of the 358 inventory candidates is accounted for exactly
   for (const r of REUSED_OR_HELD) put(r.id, r.status);
   for (const [id, r] of Object.entries(TRIAGE)) { put(id, r.status); assert.ok(r.reason || r.owner, id); if (r.status === 'BLOCKED') assert.ok(r.unblock, id); }
   for (let i = 1; i <= 358; i++) { const id = 'T' + String(i).padStart(4, '0'); assert.ok(owner.has(id), `${id} not accounted for`); }
+});
+
+test('EU261 amended rules apply to EU flights from 23 October 2027', async () => {
+  const p2 = await import('../lib/tools-engine/engines/plan2.js');
+  const LHR = { lat: 51.47, lon: -0.4543 }, CDG = { lat: 49.0097, lon: 2.5479 }, MAD = { lat: 40.4719, lon: -3.5626 }, BER = { lat: 52.3667, lon: 13.5033 };
+  const d = { origin: LHR, destination: CDG, regime: 'eu', problem: 'delay', delayHours: 3, rerouteDelayHours: 0, intraEu: false };
+  assert.equal(p2.flightCompensation({ ...d, flightDate: '2027-10-22' }).values.due, 250);
+  const after = p2.flightCompensation({ ...d, flightDate: '2027-10-23' });
+  assert.equal(after.values.due, 0);
+  assert.ok(after.warnings.includes('eu261_amended_2027'));
+  assert.equal(p2.flightCompensation({ ...d, delayHours: 3.5, flightDate: '2027-10-23' }).values.due, 250);
+  const c = { origin: MAD, destination: BER, regime: 'eu', problem: 'cancelled', delayHours: 0, rerouteDelayHours: 2.5, intraEu: true };
+  assert.equal(p2.flightCompensation({ ...c, flightDate: '2027-01-10' }).values.due, 200);
+  assert.equal(p2.flightCompensation({ ...c, flightDate: '2028-01-10' }).values.due, 400);
+  assert.equal(p2.flightCompensation({ ...d, regime: 'uk', flightDate: '2028-01-10' }).values.due, 220);
+});
+
+test('country facts: driving side and travel adapter from the Wikidata snapshot', async () => {
+  const c = await import('../lib/tools-engine/engines/country.js');
+  const { COUNTRIES } = await import('../lib/tools-engine/data/countries.js');
+  assert.ok(Object.keys(COUNTRIES).length > 240);
+  for (const [iso, [, side]] of Object.entries(COUNTRIES)) assert.ok(side === 'L' || side === 'R', iso);
+  const s = c.drivingSide({ home: 'GB', destination: 'FR' }).values;
+  assert.equal(s.destSide, 'Right'); assert.equal(s.homeSide, 'Left'); assert.equal(s.changes, true);
+  assert.equal(c.drivingSide({ home: 'JP', destination: 'AU' }).values.changes, false);
+  assert.equal(c.drivingSide({ home: 'US', destination: 'AR' }).values.destSide, 'Right');
+  const a = c.travelAdapter({ home: 'US', destination: 'GB' });
+  assert.equal(a.values.verdict, 'You need an adapter');
+  assert.ok(a.warnings.includes('voltage_differs'));
+  const b = c.travelAdapter({ home: 'DE', destination: 'IT' }).values;
+  assert.equal(b.verdict, 'No adapter needed');
+  assert.equal(b.voltage, 'Similar');
+  assert.equal(c.travelAdapter({ home: 'US', destination: 'JP' }).values.verdict, 'No adapter needed');
 });

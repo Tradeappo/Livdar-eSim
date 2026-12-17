@@ -1,0 +1,50 @@
+// The tools of one language, /{lang}/toolkit/. Lists the localized engine
+// tools routed in this build; on production nothing is routed until approved,
+// so this page exists on previews only (noindex) until then.
+import QuickLinks from '../QuickLinks.jsx';
+import AppDock from '../AppDock.jsx';
+import ToolkitHeader from '../ToolkitHeader.jsx';
+import ToolkitFooter from '../ToolkitFooter.jsx';
+import JsonLd from '../../JsonLd.jsx';
+import { engineToolBySlug } from '../../../lib/tools-engine/tools.js';
+import { routedLocalizedPages, localizeTool, localizedPath, localizedHubPath, UI } from '../../../lib/tools-engine/i18n/index.js';
+import { TOOLKIT_BASE } from '../../../lib/toolkit/registry.js';
+import { breadcrumbSchema } from '../../../lib/seo.js';
+
+export default function LocalizedHub({ lang }) {
+  const L = UI[lang];
+  const tools = routedLocalizedPages().filter((p) => p.lang === lang).map((p) => ({ ...localizeTool(engineToolBySlug(p.enSlug), lang), href: localizedPath(lang, p.slug) }));
+  const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: localizedHubPath(lang) }];
+  return (
+    <>
+      <main className="tk tk-hub" id="main">
+        <ToolkitHeader />
+        <div>
+          <p className="tk-preview-banner" role="note">{L.previewHold}</p>
+          <header className="tk-hub-hero">
+            <h1>{L.hubH1}</h1>
+            <p className="tk-intro">{L.hubIntro}</p>
+          </header>
+          <section aria-labelledby="tk-all">
+            <h2 id="tk-all">{L.allTools}</h2>
+            <ul className="tk-cards">
+              {tools.map((t) => (
+                <li key={t.slug} className="tk-card-li">
+                  <a className="tk-tool-card" href={t.href}><span className="tk-copy"><strong>{t.name}</strong><small>{t.line}</small></span></a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="tk-continue" aria-labelledby="tk-continue">
+            <h2 id="tk-continue">{L.continueIn}</h2>
+            <QuickLinks />
+          </section>
+          <p><a href={TOOLKIT_BASE} hrefLang="en" lang="en">LIVDAR Tools (English)</a></p>
+        </div>
+        <ToolkitFooter />
+      </main>
+      <AppDock />
+      <JsonLd data={[breadcrumbSchema(crumbs)]} />
+    </>
+  );
+}

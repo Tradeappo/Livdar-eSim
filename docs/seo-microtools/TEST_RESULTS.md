@@ -1,3 +1,22 @@
+# Test results (2026-12-17, branch feature/livdar-tools-batch-2)
+
+| Check | Result |
+|---|---|
+| `npm test` (whole repository) | 875 tests: 868 pass, 0 fail, 7 skipped (skips pre-existing) |
+| `tests/tools-engine-i18n.test.mjs` | 10 pass: localized pages, translations, formats, routing, sitemaps and alternates, edge path list |
+| `tests/tools-engine-batch3-4.test.mjs` | 16 pass, including EU261 from 23.10.2027 and the country facts tools |
+| `npm run qa` | Quality gate passed |
+| `npm run regression` | No undeclared change (title, description, H1, canonical, hreflang, robots, structured data) |
+| `npm run dashcheck` | 0 dash variants |
+| `next build` (preview) | Success; 104 English engine pages, 26 localized pages, 7 localized hubs |
+| `next build` with `VERCEL_ENV=production` | Success; no localized page or hub, no new sitemap (only `en-toolkit`), new tools not routed |
+| Browser, local preview build, 390 px | 137 pages (104 English, 26 localized, 7 hubs): 200, result shown, noindex, `lang` set, no horizontal overflow, no console error |
+
+Shared file touched: `lib/routing.js` (one rule: a routed localized toolkit
+page passes the market redirect; on production nothing passes until a
+localization is approved). The guard tests were updated to allow exactly this
+rule and a noindex localized hub on previews.
+
 # Test results (2026-12-16, branch feature/livdar-universal-tools-seo)
 
 ## Automated

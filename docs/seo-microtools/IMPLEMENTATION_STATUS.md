@@ -47,3 +47,15 @@ sitemap and the hub.
 - Geographic variant pages are not generated: each tool lets the reader pick any city, airport, country and parameter.
 - Illustrations: `ILLUSTRATION_MANIFEST.md` and `.csv` give one brief per tool (102 new, 13 existing kept); one image per tool serves every geographic and language variant.
 - Checks: npm test 863 tests (856 pass, 7 skipped, 0 fail), dashcheck 0, quality gate passed, SEO regression without undeclared change, production and preview builds pass, 51 new pages checked in a browser at 390 px (200, result shown, noindex, no overflow, no JS error), Vercel preview dpl_8knQpRZikbPzkzzyHbY5JXNCALxp READY.
+
+## Status on 2026-12-17 (technical tasks, branch feature/livdar-tools-batch-2)
+
+- Engine tool pages: 104. APPROVED 22 (waiting for illustrations and the central ranking; not merged). HOLD 80: 73 low risk (two new: driving side by country, travel adapter checker) and 7 regulated. BLOCKED 2 (medical).
+- Unblocked from the triage: T0064 (driving side) and T0328 (plug types and voltage), from a Wikidata CC0 snapshot (`lib/tools-engine/data/countries.js`, 249 countries; `DATA_REVIEW` lists 13 countries whose voltage or plug values need a check against the national standard). Inventory coverage: 104 pages, 58 blocked (each with what unblocks it), 2 rejected; every one of the 358 candidates is accounted for.
+- Still blocked, and why: live prices, schedules and availability (needs a provider, a cost decision); per-country legal rules (visa, tax, entry, health; no maintained official source per country); medical tools (independent domain review); school holidays, festivals, seasons, terminal layouts, tolls, stations, embassies, advisories (no open, maintained dataset); aurora (NOAA live service, owner decision). T0269 (grade conversion) stays with the per-country rules: each country's formula needs an official source.
+- Localization: 26 pages in 7 languages (`LOCALIZATION.md`), preview only, noindex; production output unchanged.
+- CTAs: every engine tool has a primary and a secondary LIVDAR section; 7 primary CTAs were corrected to the section a reader needs next. The quality gate checks both.
+- Regulated tools: values checked against the official texts (`REGULATED_SOURCES_VERIFICATION.md`); EU261 2027 amendment modelled; wording corrections in duty free and cash. Domain review still required.
+- Sitemaps, canonical, hreflang and linking: `SEO_ARCHITECTURE.md`.
+- Illustrations: `ILLUSTRATION_MANIFEST.md` and `.csv` regenerated (104 engine tools plus the existing ones).
+- Nothing was merged or published.

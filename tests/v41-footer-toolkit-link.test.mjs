@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { V41_FOOTER, addV41FooterToolkitLink, enhanceV41Markup } from '../lib/v41-source.js';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE } from '../lib/toolkit/registry.js';
 import { contentLocales } from '../lib/content/index.js';
+import { LOCALIZED_TOOLKIT_SLUGS } from '../lib/tools-engine/i18n/edge-paths.js';
+const LOCALIZED_HUB_LANGS = Object.keys(LOCALIZED_TOOLKIT_SLUGS);
 
 // The V41 homepage footer links the LIVDAR Tools hub, but only in the one
 // locale where the toolkit is published. Every other locale must not get a
@@ -49,6 +51,12 @@ test('built homepages: /en/ footer links /en/toolkit/, /de/ and /ro/ link no too
     const html = readFileSync(path, 'utf8');
     assert.ok(footerOf(html), '/' + locale + '/ has no V41 footer');
     assert.deepEqual(toolkitLinks(html), [], '/' + locale + '/ links a toolkit route');
-    assert.ok(!existsSync(new URL(locale + '/toolkit.html', BUILT)), 'a ' + locale + ' toolkit hub was built; revisit this rule');
+    // A localized hub is built only for a language with routed localized pages
+    // (previews), and then it is noindex until a localization is approved.
+    const hub = new URL(locale + '/toolkit.html', BUILT);
+    if (existsSync(hub)) {
+      assert.ok(LOCALIZED_HUB_LANGS.includes(locale), 'a ' + locale + ' toolkit hub was built; revisit this rule');
+      assert.match(readFileSync(hub, 'utf8'), /<meta name="robots" content="noindex/, locale + ' hub is indexable');
+    }
   }
 });

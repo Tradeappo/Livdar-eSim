@@ -23,7 +23,10 @@ import { exampleResults } from '../../../lib/tools-engine/examples.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
 import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
 import { breadcrumbSchema } from '../../../lib/seo.js';
+import { SITE_URL } from '../../../lib/routes.js';
+import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
+import { localizeTool, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
@@ -49,28 +52,58 @@ function Fold({ id, title, children }) {
   );
 }
 
-export default function EngineToolPage({ slug }) {
-  const tool = engineToolBySlug(slug);
+// English page words; a localized page reads lib/tools-engine/i18n/ui.js.
+const EN = {
+  allTools: 'All tools', tools: 'Tools', previewHold: 'Preview: awaiting approval. Not indexed and not listed.', previewBlocked: 'Preview: blocked, not for publication. Not indexed and not listed.',
+  continueIn: 'Continue in LIVDAR', shortAnswer: 'The short answer', examples: 'Worked examples', input: 'Input', result: 'Result', howItWorks: 'How it works',
+  limits: 'Limits and assumptions', sources: 'Sources and review', noSources: 'This tool uses no outside data: it is arithmetic on the values you enter, done as described under How it works.',
+  reviewed: 'Method checked on', related: 'Related tools',
+};
+
+// Other tools in the same language: the localized versions of the related
+// tools first, then the rest of that language's tools.
+function localizedRelated(lang, base) {
+  const routed = routedLocalizedPages().filter((p) => p.lang === lang && p.enSlug !== base.slug);
+  const first = (base.related || []).map((s) => routed.find((p) => p.enSlug === s)).filter(Boolean);
+  const rest = routed.filter((p) => !first.includes(p));
+  return [...first, ...rest].slice(0, 6).map((p) => ({ ...localizeTool(engineToolBySlug(p.enSlug), lang), href: localizedPath(lang, p.slug) }));
+}
+
+export default function EngineToolPage({ slug, lang }) {
+  const base = engineToolBySlug(slug);
+  const local = Boolean(lang && lang !== 'en');
+  const tool = local ? localizeTool(base, lang) : base;
+  const L = local ? { ...EN, ...UI[lang] } : EN;
   const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
-  const pagePath = toolPath(slug);
-  const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: 'Tools', path: TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
-  const related = (tool.related || []).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean);
-  const cta = CTA[tool.cta];
-  const preview = tool.status !== 'APPROVED';
+  const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
+  const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
+  const related = local ? [] : (tool.related || []).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean);
+  const relatedLocal = local ? localizedRelated(lang, base) : [];
+  const versions = local ? [{ lang: 'en', href: toolPath(slug), name: 'English' }, ...localizedVersions(slug).filter((p) => p.lang !== lang && routedLocalizedPages().some((r) => r.lang === p.lang && r.slug === p.slug)).map((p) => ({ lang: p.lang, href: localizedPath(p.lang, p.slug) }))] : [];
+  const ctaBase = CTA[tool.cta];
+  const cta = ctaBase && local && UI[lang].cta[tool.cta] ? { ...ctaBase, label: UI[lang].cta[tool.cta][0], line: UI[lang].cta[tool.cta][1] } : ctaBase;
+  const second = secondaryCta(base);
+  const cta2 = CTA[second] ? (local && UI[lang].cta[second] ? { ...CTA[second], label: UI[lang].cta[second][0], line: UI[lang].cta[second][1] } : CTA[second]) : null;
+  const preview = local ? true : tool.status !== 'APPROVED';
+  const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(ENGINE_TOOLKIT_REVIEWED + 'T00:00:00Z')) : formatDate(ENGINE_TOOLKIT_REVIEWED);
 
   return (
     <>
       <main className="tk tk-page tk-engine-page" id="main">
         <ToolkitHeader slug={slug} />
         <div>
-          <a className="tk-back" href={TOOLKIT_BASE}>
+          <a className="tk-back" href={local ? localizedHubPath(lang) : TOOLKIT_BASE}>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            All tools
+            {L.allTools}
           </a>
           {preview ? (
-            <p className="tk-preview-banner" role="note">
-              Preview: {tool.status === 'BLOCKED' ? 'blocked, not for publication' : 'awaiting approval'}. Not indexed and not listed.
-            </p>
+            local ? (
+              <p className="tk-preview-banner" role="note">{tool.status === 'BLOCKED' ? L.previewBlocked : L.previewHold}</p>
+            ) : (
+              <p className="tk-preview-banner" role="note">
+                Preview: {tool.status === 'BLOCKED' ? 'blocked, not for publication' : 'awaiting approval'}. Not indexed and not listed.
+              </p>
+            )
           ) : null}
           <header className="tk-tool-hero">
             <div>
@@ -80,51 +113,70 @@ export default function EngineToolPage({ slug }) {
           </header>
 
           <section className="tk-app" aria-label={tool.name}>
-            <EngineIsland slug={slug} />
+            <EngineIsland slug={slug} lang={local ? lang : undefined} />
           </section>
 
           <section className="tk-continue" aria-labelledby="tk-continue">
-            <h2 id="tk-continue">Continue in LIVDAR</h2>
-            {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} /> : null}
+            <h2 id="tk-continue">{L.continueIn}</h2>
+            {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
+            {cta2 ? <EngineCtaIsland slug={slug} path={cta2.path} label={cta2.label} line={cta2.line} secondary {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
             <QuickLinks slug={slug} />
           </section>
 
           <div className="tk-folds">
-            <Fold id="tk-answer" title="The short answer">
+            <Fold id="tk-answer" title={L.shortAnswer}>
               <p>{tool.answer}</p>
             </Fold>
             {examples.length ? (
-              <Fold id="tk-examples" title="Worked examples">
+              <Fold id="tk-examples" title={L.examples}>
                 <div className="tk-examples">
                   {examples.map((ex) => (
                     <article key={ex.id} className="tk-example">
                       <h3>{ex.title}</h3>
-                      <p><strong>Input.</strong> {ex.inputText}</p>
-                      <p><strong>Result.</strong> {ex.resultText}</p>
+                      <p><strong>{L.input}.</strong> {ex.inputText}</p>
+                      <p><strong>{L.result}.</strong> {ex.resultText}</p>
                     </article>
                   ))}
                 </div>
               </Fold>
             ) : null}
-            <Fold id="tk-method" title="How it works">
+            <Fold id="tk-method" title={L.howItWorks}>
               <ol className="tk-prose-list">{tool.method.map((m, i) => <li key={i}>{m}</li>)}</ol>
             </Fold>
-            <Fold id="tk-limits" title="Limits and assumptions">
+            <Fold id="tk-limits" title={L.limits}>
               <ul className="tk-prose-list">{tool.limits.map((m, i) => <li key={i}>{m}</li>)}</ul>
-              {tool.blocked ? <p><strong>Why this is not published.</strong> {tool.blocked}</p> : null}
+              {tool.blocked && !local ? <p><strong>Why this is not published.</strong> {tool.blocked}</p> : null}
             </Fold>
-            <Fold id="tk-sources" title="Sources and review">
+            <Fold id="tk-sources" title={L.sources}>
               {tool.sources.length ? (
                 <ul className="tk-sources">
                   {tool.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}
                 </ul>
               ) : (
-                <p>This tool uses no outside data: it is arithmetic on the values you enter, done as described under How it works.</p>
+                <p>{L.noSources}</p>
               )}
-              <p className="tk-reviewed">Method checked on <time dateTime={ENGINE_TOOLKIT_REVIEWED}>{formatDate(ENGINE_TOOLKIT_REVIEWED)}</time>.</p>
+              <p className="tk-reviewed">{L.reviewed} <time dateTime={ENGINE_TOOLKIT_REVIEWED}>{reviewedText}</time>.</p>
             </Fold>
           </div>
 
+          {relatedLocal.length ? (
+            <section className="tk-related" aria-labelledby="tk-related">
+              <h2 id="tk-related">{L.related}</h2>
+              <ul className="tk-cards">
+                {relatedLocal.map((r) => (
+                  <li key={r.slug} className="tk-card-li">
+                    <a className="tk-tool-card" href={r.href}><span className="tk-copy"><strong>{r.name}</strong><small>{r.line}</small></span></a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {versions.length ? (
+            <nav className="tk-related tk-versions" aria-label={L.languages}>
+              <h2>{L.languages}</h2>
+              <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{v.name || v.lang.toUpperCase()}</a></span>)}</p>
+            </nav>
+          ) : null}
           {related.length ? (
             <section className="tk-related" aria-labelledby="tk-related">
               <h2 id="tk-related">Related tools</h2>
@@ -137,7 +189,7 @@ export default function EngineToolPage({ slug }) {
         <ToolkitFooter slug={slug} />
       </main>
       <AppDock slug={slug} />
-      <JsonLd data={[toolSchema(tool), breadcrumbSchema(crumbs), ...siteNodes()]} />
+      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), breadcrumbSchema(crumbs), ...siteNodes()]} />
     </>
   );
 }

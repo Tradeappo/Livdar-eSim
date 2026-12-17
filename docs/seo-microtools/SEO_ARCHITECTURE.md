@@ -20,8 +20,21 @@
   canonical via `buildMetadata`, JSON-LD WebApplication and BreadcrumbList.
 - **Content**: short answer, worked examples computed by the engine at build
   time, method, limits, sources, all in the HTML (folds, closed by default).
-- **Hreflang**: not added. The Toolkit is English only; hreflang will come with
-  real localized pages.
+- **Hreflang** (2026-12-17): 26 localized pages in 7 languages exist
+  (`LOCALIZATION.md`). Alternates (language versions plus x-default English)
+  are emitted in metadata and in the sitemap only for approved localizations
+  (`publishedToolAlternates`); none is approved, so the English output is
+  unchanged. Previews show the alternates of every routed version.
+- **Canonical**: every engine and localized page is self canonical; a
+  localized page never points its canonical at English.
+- **Sitemaps** (2026-12-17): `en-toolkit` unchanged (10 tools and the hub,
+  plus approved engine tools once published). A `{lang}-toolkit` sitemap is
+  added per language only when that language has an approved page.
+- **Internal linking**: each engine page links its related tools (same
+  language on localized pages), the hub, the other language versions (nav on
+  the page) and two LIVDAR sections: the primary CTA (`cta`) and a secondary
+  CTA chosen by family (`lib/tools-engine/ctas.js`), never the same section;
+  the quality gate checks both.
 - **Geographic variants** (`lib/tools-engine/variants.js`): three families
   (airport to airport, symmetric; city to city time, directional; city to
   nearest airport, blocked because Atlas owns it). Candidates come only from

@@ -62,7 +62,7 @@ T0060,PAGE,APPROVED,/en/toolkit/ev-vs-petrol-cost-calculator/,
 T0061,MODE,MODE,T0088,A ferry crossing as an option in the travel mode comparison.
 T0062,PAGE,HOLD,/en/toolkit/mileage-reimbursement-calculator/,riskClass regulated
 T0063,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
-T0064,BLOCKED,BLOCKED,,"No licensed, maintained source for the driving side per country in the repository. Unblock: An official or open-licensed country dataset."
+T0064,PAGE,HOLD,/en/toolkit/driving-side-by-country/,
 T0065,PAGE,HOLD,/en/toolkit/road-trip-planner/,
 T0066,PAGE,HOLD,/en/toolkit/pass-break-even-calculator/,
 T0067,MODE,MODE,T0066,A national rail pass against single tickets is the pass break-even calculation.
@@ -326,7 +326,7 @@ T0324,MODE,MODE,T0325,Stops and walks of a tour in the sightseeing day planner.
 T0325,PAGE,HOLD,/en/toolkit/sightseeing-day-planner/,
 T0326,MODE,MODE,T0297,Golden hour and first and last light are shown by the sunrise and sunset calculator.
 T0327,EXISTING,EXISTING,/en/toolkit/packing-list-generator/,
-T0328,BLOCKED,BLOCKED,,Plug and socket data per country: no source with a compatible licence in the repository. Unblock: An official or open-licensed dataset.
+T0328,PAGE,HOLD,/en/toolkit/travel-adapter-checker/,
 T0329,PAGE,HOLD,/en/toolkit/travel-data-usage-calculator/,
 T0330,MODE,MODE,T0329,Download maps on Wi-Fi; the maps rate of the data usage calculator shows what that saves.
 T0331,MODE,MODE,T0332,Claim steps and deadlines; cancellation rights in the compensation calculator.

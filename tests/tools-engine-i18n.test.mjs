@@ -1,0 +1,182 @@
+// Localized engine tool pages: every translated tool is complete, its worked
+// examples compute, its words and numbers are in its language, nothing is
+// routed or indexable in production, and English output is unchanged.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { engineToolBySlug, PAGE_TOOLS } from '../lib/tools-engine/tools.js';
+import { placeIndex } from '../lib/tools-engine/places.js';
+import { exampleResults } from '../lib/tools-engine/examples.js';
+import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { formatValue } from '../lib/tools-engine/format.js';
+import { LOCALIZED_FORMATS } from '../lib/tools-engine/i18n/format.js';
+import { LOCALE_PACKS, LOCALIZED_PAGES, localizeTool, routedLocalizedPages, localizedRobots, translateAssumption, toolAlternates, APPROVED_LOCALIZATIONS, UI, TOOL_LOCALES } from '../lib/tools-engine/i18n/index.js';
+import { MESSAGES_L10N } from '../lib/tools-engine/i18n/ui.js';
+import { LOCALES } from '../lib/i18n.js';
+
+const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url))));
+const DASH = /[\u2010-\u2015\u2212]/;
+const PROD = { VERCEL_ENV: 'production' };
+
+test('localized pages: 26 pages in 7 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(LOCALIZED_PAGES.length, 26);
+  assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'id', 'ja', 'ko', 'pl', 'pt']);
+  for (const lang of Object.keys(LOCALE_PACKS)) {
+    assert.ok(LOCALES.some((l) => l.code === lang), lang);
+    const slugs = LOCALIZED_PAGES.filter((p) => p.lang === lang).map((p) => p.slug);
+    assert.equal(new Set(slugs).size, slugs.length, lang);
+  }
+  for (const p of LOCALIZED_PAGES) {
+    const t = engineToolBySlug(p.enSlug);
+    assert.ok(t && t.slug, p.enSlug);
+    assert.ok(['APPROVED', 'HOLD'].includes(t.status), p.enSlug);
+    assert.match(p.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, p.slug);
+    assert.ok(!PAGE_TOOLS.some((x) => x.slug === p.slug), `${p.slug} collides with an English slug`);
+  }
+});
+
+test('every translated tool is complete: page text, all inputs, options, outputs and examples', () => {
+  for (const p of LOCALIZED_PAGES) {
+    const base = engineToolBySlug(p.enSlug);
+    const t = LOCALE_PACKS[p.lang].tools[p.enSlug];
+    const where = `${p.lang}:${p.enSlug}`;
+    for (const k of ['slug', 'name', 'line', 'title', 'description', 'h1', 'intro', 'answer']) assert.ok(t[k] && t[k].length > 2, `${where} ${k}`);
+    assert.equal(t.method.length, base.method.length, `${where} method`);
+    assert.equal(t.limits.length, base.limits.length, `${where} limits`);
+    assert.ok(t.title.endsWith('| LIVDAR') && t.title.length <= 75, `${where} title ${t.title.length}`);
+    const minDesc = ['ja', 'ko'].includes(p.lang) ? 35 : 70;
+    assert.ok(t.description.length >= minDesc && t.description.length <= 175, `${where} description ${t.description.length}`);
+    for (const f of base.inputs) {
+      assert.ok(t.labels?.[f.name], `${where} label ${f.name}`);
+      if (f.type === 'select' && f.name !== 'currency' && !(f.options || []).every((o) => o.label === o.value || /^(L\/100 km|km\/L|mpg)/.test(o.label))) assert.ok(t.options?.[f.name], `${where} options ${f.name}`);
+      if (t.options?.[f.name]) for (const o of f.options) assert.ok(t.options[f.name][o.value], `${where} option ${f.name}.${o.value}`);
+      if (f.item) for (const i of f.item) assert.ok(t.items?.[f.name]?.[i.name], `${where} item ${f.name}.${i.name}`);
+      if (f.placeholder) assert.ok(t.placeholders?.[f.name], `${where} placeholder ${f.name}`);
+    }
+    const o = base.output;
+    for (const s of [o.headline, ...(o.stats || [])].filter(Boolean)) {
+      const key = Array.isArray(s.path) ? s.path.join(',') : s.path;
+      assert.ok(t.out?.[key], `${where} output ${key}`);
+      assert.ok(LOCALIZED_FORMATS.includes(s.format), `${where} format ${s.format}`);
+    }
+    if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
+  }
+});
+
+test('worked examples compute in every language and their assumptions are translated', () => {
+  for (const p of LOCALIZED_PAGES) {
+    const tool = localizeTool(engineToolBySlug(p.enSlug), p.lang);
+    const ex = exampleResults(tool, tool.needsPlaces ? places : null);
+    assert.ok(ex.length > 0, p.slug);
+    for (const e of ex) assert.ok(e.ok && e.resultText, `${p.lang}:${p.slug} ${e.errorCode}`);
+    const r = runTool(tool, resolveDefaults(tool, { today: '2026-12-16', localZone: 'Europe/Berlin', nowTime: '09:00' }), { places });
+    assert.ok(r.ok, `${p.lang}:${p.slug} default`);
+    for (const a of r.assumptions) assert.notEqual(translateAssumption(p.lang, a), a, `${p.lang}: untranslated assumption: ${a}`);
+  }
+});
+
+test('numbers, money and dates follow the language', () => {
+  assert.equal(formatValue('money', 52000, { currency: 'EUR', locale: 'de' }), '52.000,00\u00a0€');
+  assert.equal(formatValue('money', 83200, { currency: 'PLN', locale: 'pl' }), '83\u00a0200,00\u00a0zł');
+  assert.equal(formatValue('money', 1200, { currency: 'BRL', locale: 'pt' }), 'R$\u00a01.200,00');
+  assert.equal(formatValue('days', 1, { locale: 'de' }), '1 Tag');
+  assert.equal(formatValue('days', 3, { locale: 'pl' }), '3 dni');
+  assert.equal(formatValue('weeksDays', [2, 1], { locale: 'pl' }), '2 tygodnie, 1 dzień');
+  assert.equal(formatValue('weeksDays', [5, 3], { locale: 'es' }), '5 semanas, 3 días');
+  assert.equal(formatValue('days', 12, { locale: 'ja' }), '12日');
+  assert.equal(formatValue('duration', { minutes: 485 }, { locale: 'de' }), '8 Std. 05 Min.');
+  assert.equal(formatValue('duration', { minutes: 485 }, { locale: 'ja' }), '8時間05分');
+  assert.equal(formatValue('offsetDiff', 840, { locale: 'ja' }), '+14時間');
+  assert.equal(formatValue('offsetDiff', 0, { locale: 'ko' }), '같은 시각');
+  assert.equal(formatValue('km1', 12.34, { locale: 'de' }), '12,3 km');
+  // English is unchanged.
+  assert.equal(formatValue('money', 52000, { currency: 'EUR' }), '€52,000.00');
+  assert.equal(formatValue('duration', { minutes: 485 }), '8 h 05 min');
+  assert.equal(formatValue('days', 3, { locale: 'en' }), '3 days');
+});
+
+test('example text is in the language of the page', () => {
+  const de = exampleResults(localizeTool(engineToolBySlug('salary-converter'), 'de'), null)[0];
+  assert.equal(de.inputText, 'Bruttolohn: 25; Pro: Stunde; Stunden pro Woche: 40; Bezahlte Wochen pro Jahr: 52; Arbeitstage pro Woche: 5');
+  assert.equal(de.resultText, 'Pro Jahr: 52.000,00\u00a0€');
+  const pl = exampleResults(localizeTool(engineToolBySlug('salary-converter'), 'pl'), null)[0];
+  assert.match(pl.resultText, /^Rocznie: 52\u00a0000,00\u00a0zł$/);
+  const es = exampleResults(localizeTool(engineToolBySlug('days-between-dates-calculator'), 'es'), null)[0];
+  assert.equal(es.inputText, 'Fecha de inicio: 2027-01-01; Fecha de fin: 2027-12-31; Contar también la fecha de fin: sí');
+  assert.equal(es.resultText, 'Días: 365 días');
+});
+
+test('the default currency follows the market when the tool asks for one', () => {
+  assert.equal(localizeTool(engineToolBySlug('salary-converter'), 'pl').inputs.find((f) => f.name === 'currency').default, 'PLN');
+  assert.equal(localizeTool(engineToolBySlug('salary-converter'), 'pt').inputs.find((f) => f.name === 'currency').default, 'BRL');
+  assert.equal(localizeTool(engineToolBySlug('salary-converter'), 'de').inputs.find((f) => f.name === 'currency').default, 'EUR');
+  assert.equal(engineToolBySlug('salary-converter').inputs.find((f) => f.name === 'currency').default, 'EUR');
+});
+
+test('publication: nothing localized is routed, indexable or in hreflang on production', () => {
+  assert.deepEqual(APPROVED_LOCALIZATIONS, []);
+  assert.deepEqual(routedLocalizedPages(PROD), []);
+  for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
+  for (const p of LOCALIZED_PAGES) assert.equal(toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD), null);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 26);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 0);
+  const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
+  assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
+});
+
+test('interface strings are complete in every language and carry no dash variants', () => {
+  const keys = Object.keys(UI.de);
+  for (const lang of Object.keys(UI)) {
+    assert.deepEqual(Object.keys(UI[lang]).sort(), [...keys].sort(), lang);
+    assert.deepEqual(Object.keys(UI[lang].cta).sort(), ['areas', 'move', 'pulse', 'stay', 'walkingTour', 'work'], lang);
+    assert.ok(TOOL_LOCALES[lang], lang);
+  }
+  const all = JSON.stringify([UI, MESSAGES_L10N, Object.fromEntries(Object.entries(LOCALE_PACKS).map(([k, v]) => [k, { a: v.assumptions, t: v.tools }]))]);
+  assert.ok(!DASH.test(all));
+});
+
+test('sitemaps: one English toolkit file today; a language file and hreflang appear only after approval', async () => {
+  const { toolkitSitemapIds, localizedToolkitSitemapEntries, toolkitSitemapEntries } = await import('../lib/toolkit/sitemap.js');
+  assert.deepEqual(toolkitSitemapIds(PROD), ['en-toolkit']);
+  assert.deepEqual(localizedToolkitSitemapEntries('de', PROD), []);
+  const before = toolkitSitemapEntries();
+  assert.ok(before.every((e) => !e.alternates), 'no hreflang while nothing localized is published');
+  // Simulated approval of one page, then undone.
+  APPROVED_LOCALIZATIONS.push('de:salary-converter');
+  try {
+    assert.deepEqual(toolkitSitemapIds(PROD), ['en-toolkit', 'de-toolkit']);
+    const de = localizedToolkitSitemapEntries('de', PROD);
+    assert.equal(de.length, 2);
+    assert.equal(de[1].url, 'https://livdar.com/de/toolkit/stundenlohn-rechner/');
+    assert.deepEqual(de[1].alternates.languages, { en: 'https://livdar.com/en/toolkit/salary-converter/', de: 'https://livdar.com/de/toolkit/stundenlohn-rechner/', 'x-default': 'https://livdar.com/en/toolkit/salary-converter/' });
+    assert.deepEqual(localizedRobots({ lang: 'de', enSlug: 'salary-converter', slug: 'stundenlohn-rechner' }, PROD), { index: true, follow: true });
+  } finally {
+    APPROVED_LOCALIZATIONS.pop();
+  }
+  assert.deepEqual(toolkitSitemapIds(PROD), ['en-toolkit']);
+});
+
+test('edge: the localized path list matches the packs, and the market redirect lets only routed pages through', async () => {
+  const edge = await import('../lib/tools-engine/i18n/edge-paths.js');
+  const { decide } = await import('../lib/routing.js');
+  const fromPacks = {};
+  for (const p of LOCALIZED_PAGES) (fromPacks[p.lang] ??= []).push(p.slug);
+  assert.deepEqual(edge.LOCALIZED_TOOLKIT_SLUGS, fromPacks);
+  for (const k of edge.APPROVED_LOCALIZATIONS) {
+    const [lang, en] = k.split(':');
+    const p = LOCALIZED_PAGES.find((x) => x.lang === lang && x.enSlug === en);
+    assert.ok(p && edge.APPROVED_LOCALIZED_SLUGS.includes(`${lang}:${p.slug}`), k);
+  }
+  const prod = { VERCEL_ENV: 'production' };
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', {}), true);
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/', {}), true);
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', prod), false);
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', { LIVDAR_ENGINE_PREVIEW: '0' }), false);
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', {}), false);
+  assert.equal(edge.isLocalizedToolkitPath('/fr/toolkit/', {}), false);
+  // decide() reads process.env; in tests that is a preview.
+  if (process.env.VERCEL_ENV !== 'production' && process.env.LIVDAR_ENGINE_PREVIEW !== '0') {
+    assert.equal(decide('/pt/toolkit/aeroporto-mais-proximo/', null).action, 'pass');
+  }
+});

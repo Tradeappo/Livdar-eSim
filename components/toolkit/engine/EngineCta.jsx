@@ -16,7 +16,7 @@ import { APP_DESTINATION_KEY, APP_ORIGIN_HOST } from '../../../lib/tools-engine/
 
 const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 
-export default function EngineCta({ slug, path, label, line }) {
+export default function EngineCta({ slug, path, label, line, pagePath, inCity, secondary }) {
   const [dest, setDest] = useState(null);
   useEffect(() => {
     const on = (e) => setDest(e.detail?.destination || null);
@@ -28,11 +28,11 @@ export default function EngineCta({ slug, path, label, line }) {
     if (passed) {
       try { localStorage.setItem(APP_DESTINATION_KEY, dest); } catch { /* private mode: the section opens on its own city */ }
     }
-    pushEvent(EVENTS.internalCtaClick, { tool_id: slug, surface: 'toolkit', cta_target: path, cta_label: label, cta_context: passed ? 'destination' : 'none', page_path: '/en/toolkit/' + slug + '/' });
+    pushEvent(EVENTS.internalCtaClick, { tool_id: slug, surface: 'toolkit', cta_target: path, cta_label: label, cta_context: passed ? 'destination' : 'none', page_path: pagePath || '/en/toolkit/' + slug + '/' });
   };
   return (
     <p className="tk-engine-cta">
-      <a className="tk-btn" href={appUrl(path)} onClick={onClick}>{dest ? `${label} in ${dest}` : label}</a>
+      <a className={secondary ? 'tk-btn tk-btn-ghost' : 'tk-btn'} href={appUrl(path)} onClick={onClick}>{dest ? (inCity ? inCity.replace('{label}', label).replace('{city}', dest) : `${label} in ${dest}`) : label}</a>
       <span className="tk-hint">{line}</span>
     </p>
   );

@@ -101,3 +101,5 @@ T0203,passport-validity-checker,Passport Validity Checker,RULES_CITED,passportVa
 T0223,eu-duty-free-allowance-checker,EU Duty-Free Allowance,RULES_CITED,dutyFree,HOLD,regulated,false,risk.reviewed,false,euAllowances
 T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclaration,HOLD,regulated,false,risk.reviewed,false,cashRules
 T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,false,risk.reviewed,false,montreal1999
+T0064,driving-side-by-country,Driving Side by Country,COUNTRY_FACTS,drivingSide,HOLD,low,true,,false,wikidata
+T0328,travel-adapter-checker,Travel Adapter Checker,COUNTRY_FACTS,travelAdapter,HOLD,low,true,,false,wikidata

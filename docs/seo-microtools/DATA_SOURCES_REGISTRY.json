@@ -2,6 +2,21 @@
   "note": "Generated from lib/tools-engine/sources.js. The Atlas sources keep their own registry in lib/atlas/sources/registry.js.",
   "sources": [
     {
+      "id": "wikidata",
+      "provider": "Wikidata (Wikimedia Foundation)",
+      "dataset": "Driving side (P1622), plug type (P2853) and mains voltage (P2884) of countries, current statements only",
+      "url": "https://www.wikidata.org/",
+      "licence": "CC0 1.0 (public domain dedication)",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Source: Wikidata (CC0).",
+      "store": "snapshot in lib/tools-engine/data/countries.js",
+      "derived": null,
+      "refresh": "yearly rebuild with the query in the file header; built 2026-12-17; DATA_REVIEW lists values to confirm",
+      "cost": 0,
+      "state": "built"
+    },
+    {
       "id": "eu261",
       "provider": "European Union (EUR-Lex) and UK legislation.gov.uk",
       "dataset": "Regulation (EC) No 261/2004, Articles 5 to 8, and the UK retained version (amounts cited, nothing copied)",
@@ -12,7 +27,7 @@
       "attribution": "Source: Regulation (EC) No 261/2004 (EUR-Lex); UK Regulation 261/2004 (legislation.gov.uk, OGL v3.0).",
       "store": "constants EU261 in lib/tools-engine/engines/plan2.js",
       "derived": null,
-      "refresh": "on any amendment of the Regulation; checked 2026-12-16",
+      "refresh": "on any amendment of the Regulation; checked 2026-12-17 against the official text; amended by Regulation (EU) 2026/2202 from 2027-10-23, modelled by EU261_AMENDED_FROM",
       "cost": 0,
       "state": "built"
     },
@@ -27,7 +42,7 @@
       "attribution": "Source: Regulation (EU) 2016/399 (EUR-Lex).",
       "store": "rule in lib/tools-engine/engines/plan2.js passportValidity",
       "derived": null,
-      "refresh": "on any amendment; checked 2026-12-16",
+      "refresh": "on any amendment; checked 2026-12-17 against the official text",
       "cost": 0,
       "state": "built"
     },
@@ -42,7 +57,7 @@
       "attribution": "Source: Your Europe, European Union.",
       "store": "constants EU_ALLOWANCE in lib/tools-engine/engines/plan2.js",
       "derived": null,
-      "refresh": "yearly check; checked 2026-12-16",
+      "refresh": "yearly check; checked 2026-12-17 against the official text",
       "cost": 0,
       "state": "built"
     },
@@ -57,7 +72,7 @@
       "attribution": "Sources: Regulation (EU) 2018/1672; GOV.UK (OGL v3.0); 31 CFR 1010.340.",
       "store": "constants CASH_RULES in lib/tools-engine/engines/plan2.js",
       "derived": null,
-      "refresh": "yearly check; checked 2026-12-16",
+      "refresh": "yearly check; checked 2026-12-17 against the official text",
       "cost": 0,
       "state": "built"
     },
@@ -72,7 +87,7 @@
       "attribution": "Source: Montreal Convention 1999, OJ L 194, 18.7.2001 (EUR-Lex).",
       "store": "deadlines in lib/tools-engine/engines/plan2.js baggageClaim",
       "derived": null,
-      "refresh": "fixed treaty text; checked 2026-12-16",
+      "refresh": "fixed treaty text; checked 2026-12-17 against the official text",
       "cost": 0,
       "state": "built"
     },

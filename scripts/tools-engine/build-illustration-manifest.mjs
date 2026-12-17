@@ -62,6 +62,8 @@ const C = {
   'fire-calculator': ['Financial independence target', 'a flag on top of a coin mountain'],
   'date-calculator': ['Add or subtract days', 'a calendar with plus and minus buttons as shapes'],
   'power-bank-wh-calculator': ['Power bank on a plane', 'a power bank with a lightning bolt and a small airliner'],
+  'driving-side-by-country': ['Driving side', 'a two-lane road seen from above with one car on the left lane and one on the right, split by a dashed line'],
+  'travel-adapter-checker': ['Travel adapter', 'a wall socket and a travel adapter with interchangeable plug pins'],
   'baggage-size-calculator': ['Bag size check', 'a cabin suitcase inside a green sizer frame'],
   'road-trip-budget-calculator': ['Road trip budget', 'a small convertible with a suitcase and a coin stack'],
   'cruise-budget-calculator': ['Cruise budget', 'a white cruise ship on a wave with a coin'],

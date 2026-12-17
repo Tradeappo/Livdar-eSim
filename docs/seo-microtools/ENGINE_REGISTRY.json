@@ -280,6 +280,22 @@
       "functions": []
     },
     {
+      "id": "COUNTRY_FACTS",
+      "status": "IMPLEMENTED",
+      "scope": "Driving side, plug types and mains voltage per country (Wikidata snapshot, CC0); tools stay HOLD until DATA_REVIEW is cleared",
+      "module": "lib/tools-engine/engines/country.js",
+      "also": [
+        "lib/tools-engine/data/countries.js"
+      ],
+      "sources": [
+        "wikidata"
+      ],
+      "functions": [
+        "drivingSide",
+        "travelAdapter"
+      ]
+    },
+    {
       "id": "LIVE",
       "status": "BLOCKED",
       "scope": "Live prices, schedules and availability",

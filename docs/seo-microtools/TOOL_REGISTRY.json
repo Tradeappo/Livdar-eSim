@@ -2464,7 +2464,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "fire-calculator",
         "salary-converter"
@@ -2519,7 +2519,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "retirement-runway-calculator",
         "salary-converter"
@@ -2601,7 +2601,7 @@
       "sourceIds": [
         "iataLithium"
       ],
-      "cta": "pulse",
+      "cta": "move",
       "related": [
         "baggage-size-calculator",
         "packing-list-generator"
@@ -2666,7 +2666,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "pulse",
+      "cta": "move",
       "related": [
         "power-bank-wh-calculator",
         "packing-list-generator"
@@ -4512,7 +4512,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "moving-volume-calculator",
         "relocation-budget-calculator"
@@ -4607,7 +4607,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "quote-comparison-calculator",
         "relocation-budget-calculator",
@@ -7196,6 +7196,11 @@
           "name": "intraEu",
           "type": "boolean",
           "advanced": true
+        },
+        {
+          "name": "flightDate",
+          "type": "date",
+          "advanced": true
         }
       ],
       "sourceIds": [
@@ -7420,10 +7425,86 @@
       "sourceIds": [
         "montreal1999"
       ],
-      "cta": "pulse",
+      "cta": "move",
       "related": [
         "flight-delay-compensation-calculator",
         "baggage-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0064",
+      "slug": "driving-side-by-country",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "driving",
+      "engine": "COUNTRY_FACTS",
+      "function": "drivingSide",
+      "riskClass": "low",
+      "name": "Driving Side by Country",
+      "title": "Which Side of the Road Do They Drive On? By Country | LIVDAR",
+      "inputs": [
+        {
+          "name": "home",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "destination",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "wikidata"
+      ],
+      "cta": "move",
+      "related": [
+        "driving-time-calculator",
+        "car-rental-cost-calculator",
+        "road-trip-planner"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "T0328",
+      "slug": "travel-adapter-checker",
+      "status": "HOLD",
+      "parent": null,
+      "priority": "P2",
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "travel",
+      "family": "trip-money",
+      "engine": "COUNTRY_FACTS",
+      "function": "travelAdapter",
+      "riskClass": "low",
+      "name": "Travel Adapter Checker",
+      "title": "Travel Adapter Checker: Plug Types and Voltage by Country | LIVDAR",
+      "inputs": [
+        {
+          "name": "home",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "destination",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "wikidata"
+      ],
+      "cta": "move",
+      "related": [
+        "power-bank-wh-calculator",
+        "pack-weight-calculator",
+        "driving-side-by-country"
       ],
       "blocked": null,
       "note": null
@@ -8201,11 +8282,6 @@
       "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
       "unblock": "A licensed or official source per country with a refresh owner, and a domain review."
     },
-    "T0064": {
-      "status": "BLOCKED",
-      "reason": "No licensed, maintained source for the driving side per country in the repository.",
-      "unblock": "An official or open-licensed country dataset."
-    },
     "T0083": {
       "status": "BLOCKED",
       "reason": "Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built.",
@@ -8566,11 +8642,6 @@
       "status": "BLOCKED",
       "reason": "Needs live prices, schedules or availability from a provider.",
       "unblock": "An approved data provider (owner decision; may have a cost)."
-    },
-    "T0328": {
-      "status": "BLOCKED",
-      "reason": "Plug and socket data per country: no source with a compatible licence in the repository.",
-      "unblock": "An official or open-licensed dataset."
     },
     "T0334": {
       "status": "REJECTED",

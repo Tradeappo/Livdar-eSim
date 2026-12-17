@@ -129,7 +129,12 @@ test('approved shared-file change: footer links the toolkit on English pages onl
   const footer = readFileSync(new URL('../components/Footer.jsx', import.meta.url), 'utf8');
   assert.match(footer, /locale === 'en' \? <li><a href="\/en\/toolkit\/">Free tools<\/a><\/li> : null/);
   // The rest of the shared plumbing is untouched by the toolkit.
-  for (const f of ['components/Header.jsx', 'lib/seo.js', 'lib/analytics.js', 'middleware.js', 'lib/routing.js']) {
+  for (const f of ['components/Header.jsx', 'lib/seo.js', 'lib/analytics.js', 'middleware.js']) {
     assert.ok(!readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('toolkit'), f);
   }
+  // lib/routing.js has one toolkit rule: routed localized pages pass the market
+  // redirect (lib/tools-engine/i18n/edge-paths.js). Nothing else.
+  const routing = readFileSync(new URL('../lib/routing.js', import.meta.url), 'utf8');
+  const lines = routing.split('\n').filter((l) => /toolkit/i.test(l));
+  assert.deepEqual(lines.filter((l) => !/isLocalizedToolkitPath|edge-paths\.js|localized toolkit page/.test(l)), [], 'lib/routing.js');
 });

@@ -279,8 +279,8 @@ test('registry: no new tool collides with an existing Toolkit slug and related l
   for (const r of REUSED_OR_HELD) assert.ok(!ENGINE_TOOLS.some((t) => t.id === r.id), `${r.id} both built and reused`);
 });
 
-test('registry: engine groups cover the fourteen research groups (plus the cited-rules and checklist groups) with a status', () => {
-  assert.deepEqual(Object.keys(ENGINE_GROUPS).sort(), ['BUDGET', 'CALENDAR', 'CHECKLIST', 'CHECKLIST_GEN', 'CLIMATE', 'COMPARE', 'COMPENSATION', 'DURATION', 'GEO', 'HOUSING', 'LIVE', 'MATCH', 'MOBILITY_COST', 'RULES', 'RULES_CITED', 'TIME']);
+test('registry: engine groups cover the fourteen research groups (plus the cited-rules, checklist and country-facts groups) with a status', () => {
+  assert.deepEqual(Object.keys(ENGINE_GROUPS).sort(), ['BUDGET', 'CALENDAR', 'CHECKLIST', 'CHECKLIST_GEN', 'CLIMATE', 'COMPARE', 'COMPENSATION', 'COUNTRY_FACTS', 'DURATION', 'GEO', 'HOUSING', 'LIVE', 'MATCH', 'MOBILITY_COST', 'RULES', 'RULES_CITED', 'TIME']);
   for (const [k, g] of Object.entries(ENGINE_GROUPS)) if (g.status === 'BLOCKED') assert.ok(g.blocker, k);
 });
 
