@@ -216,12 +216,13 @@
 .tk-result h3 { margin: 4px 0 0; }
 .tk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
 .tk-stats-col { grid-template-columns: minmax(0, 1fr); }
-.tk-stat { display: grid; gap: 2px; align-content: start; min-width: 0; padding: 12px 13px; border-radius: 16px; background: #ffffff; }
+.tk-stat { display: grid; gap: 2px; align-content: start; min-width: 0; padding: 12px 13px; border-radius: 16px; background: #ffffff; container-type: inline-size; }
 .tk-stat-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
-.tk-stat-value { font-size: 1.3rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+/* A value shrinks to its tile before it wraps, and never breaks inside a number. */
+.tk-stat-value { font-size: min(1.3rem, 14cqi); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: break-word; }
 .tk-stat-sub { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk-stat-big { grid-column: 1 / -1; }
-.tk-stat-big .tk-stat-value { font-size: 1.9rem; }
+.tk-stat-big .tk-stat-value { font-size: min(1.9rem, 12cqi); }
 .tk-stat.tk-brand .tk-stat-value { color: var(--tc, var(--ink)); }
 .tk-stat.tk-ok .tk-stat-value { color: var(--ok); }
 .tk-stat.tk-bad .tk-stat-value { color: var(--bad); }
