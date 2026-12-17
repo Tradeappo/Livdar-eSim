@@ -189,6 +189,9 @@ blocked tools are not built.
   pl, pt, ja and id; Baggage Size in de, es, pl and pt.
 - Gate check `content.faq` and a `faq` column in QUALITY_REGISTRY; tests in
   `tests/tools-engine-faq.test.mjs`.
+- Then added for four approved tools: Flight Distance (JFK to LHR, 5,540 km
+  great circle, recomputed with the tool's own formula), Flight Arrival Time,
+  Days Between Dates and Business Days.
 - Not done: questions for the other candidates. They need the same care (no
   claim beyond the page), so they are added tool by tool, not generated.
 

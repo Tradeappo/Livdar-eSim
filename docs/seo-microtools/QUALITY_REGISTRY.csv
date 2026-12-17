@@ -1,11 +1,11 @@
 id,slug,status,risk,gate,edges,messages,duplicates,depth,links,cta,faq,languages,domain_review,visual_review,automated
-T0017,flight-distance-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0017,flight-distance-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0002,nearest-airport-finder,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en de es id ja pl pt),en de es id ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0075,walking-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0300,time-zone-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en ja ko,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0019,flight-arrival-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0301,days-between-dates-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-T0178,business-days-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0019,flight-arrival-time-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0301,days-between-dates-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en es,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+T0178,business-days-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0177,work-hours-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0166,salary-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 T0170,pay-raise-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
