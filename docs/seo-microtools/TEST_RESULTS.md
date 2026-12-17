@@ -12,6 +12,19 @@
   Japan and shows Left; `?city=lisbon` on flight-distance-calculator fills
   Lisbon; both keep the bare canonical.
 
+# Test results (2026-12-17, fourth pass: batch 5 units, UI audit, branch claude/compassionate-einstein-6bmpjj)
+
+| Check | Result |
+|---|---|
+| `npm test` (with a local build present) | 906 tests: 899 pass, 0 fail, 7 skipped |
+| `tests/tools-engine-units.test.mjs` | 7 pass: fixed points (0 C = 32 F, minus 40 equal), exact factors, feet and inches, stone and pounds, nearby table, batch 5 HOLD, passes the gate, not routed in production |
+| `tests/v41-footer-toolkit-link.test.mjs` | Failed once on the merged branch: the hu and ro hubs (routed by the localized fuel tool) were missing from the allowed set. The set now follows the router; the noindex assertion is unchanged and passes |
+| `npm run qa`, `regression`, `dashcheck` | quality gate passed (115 paths), no undeclared change, 0 dash variants |
+| `next build` (preview) | Success |
+| `next build` with `VERCEL_ENV=production` | Success; no batch 5 page built, no batch 5 URL in any sitemap |
+| UI audit, 152 pages x 2 viewports | 304 of 304 pass after the CSS fix (5 value-break failures before it); first input top median 281 px on mobile, 286 px on desktop |
+| Page weight, production build | 19 to 25 requests, 239 to 338 KB on a first view (`FINOPS_COST_MODEL.md`) |
+
 # Test results (2026-12-17, third pass: fuel pt, hu, ro)
 
 | Check | Result |
