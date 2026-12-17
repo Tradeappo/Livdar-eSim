@@ -73,6 +73,8 @@ const C = {
   'liters-to-gallons': ['Fuel volume', 'a green fuel canister next to a round measuring jug'],
   'kph-to-mph': ['Speed on a dial', 'a rounded car speedometer dial with a green needle, no numbers'],
   'psi-to-bar': ['Tyre pressure', 'a car tyre with a small round pressure gauge attached to its valve'],
+  'feels-like-temperature-calculator': ['Feels-like temperature', 'a thermometer beside a small sun and a curl of wind'],
+  'square-feet-to-square-meters': ['Floor area', 'a small floor plan of a flat with a measuring tape along one wall'],
   'power-bank-wh-calculator': ['Power bank on a plane', 'a power bank with a lightning bolt and a small airliner'],
   'driving-side-by-country': ['Driving side', 'a two-lane road seen from above with one car on the left lane and one on the right, split by a dashed line'],
   'travel-adapter-checker': ['Travel adapter', 'a wall socket and a travel adapter with interchangeable plug pins'],

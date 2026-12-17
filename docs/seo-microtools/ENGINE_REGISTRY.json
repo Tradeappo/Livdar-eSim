@@ -304,6 +304,7 @@
         "nistUnits"
       ],
       "functions": [
+        "floorArea",
         "temperatureConvert",
         "distanceConvert",
         "lengthConvert",
@@ -311,6 +312,19 @@
         "volumeConvert",
         "speedConvert",
         "pressureConvert"
+      ]
+    },
+    {
+      "id": "WEATHER_INDEX",
+      "status": "IMPLEMENTED",
+      "scope": "Feels-like temperature: NWS heat index, NWS wind chill and the Magnus dew point, from conditions the reader enters (no forecast)",
+      "module": "lib/tools-engine/engines/weather.js",
+      "sources": [
+        "nwsHeatIndex",
+        "nwsWindChill"
+      ],
+      "functions": [
+        "feelsLike"
       ]
     },
     {

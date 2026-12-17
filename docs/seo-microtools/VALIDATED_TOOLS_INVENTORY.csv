@@ -110,3 +110,5 @@ D0004,kg-to-lbs,Kg to Lbs,UNITS,massConvert,HOLD,low,true,,false,nistUnits
 D0005,liters-to-gallons,Liters to Gallons,UNITS,volumeConvert,HOLD,low,true,,false,nistUnits
 D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,HOLD,low,true,,false,nistUnits
 D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,HOLD,low,true,,false,nistUnits
+F0001,feels-like-temperature-calculator,Feels-like Temperature,WEATHER_INDEX,feelsLike,HOLD,low,true,,false,nwsHeatIndex nwsWindChill
+F0002,square-feet-to-square-meters,Square Feet to Square Metres,UNITS,floorArea,HOLD,low,true,,false,nistUnits

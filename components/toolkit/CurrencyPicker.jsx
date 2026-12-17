@@ -19,6 +19,8 @@ const WORDS = {
   ja: { search: '名前またはコードで検索', none: '通貨が見つかりません', relabel: (c) => `金額は${c}として計算されます。換算はしません。例の数値をご自身の金額に置き換えてください。` },
   id: { search: 'Cari nama atau kode', none: 'Mata uang tidak ditemukan', relabel: (c) => `Jumlah kini dibaca dalam ${c}. Tidak ada yang dikonversi: ganti angka contoh dengan angka Anda.` },
   ko: { search: '이름 또는 코드로 검색', none: '통화를 찾을 수 없습니다', relabel: (c) => `금액은 이제 ${c}(으)로 계산됩니다. 환산하지 않으니 예시 숫자를 직접 입력한 금액으로 바꾸세요.` },
+  fr: { search: 'Rechercher par nom ou code', none: 'Aucune devise trouvée', relabel: (c) => `Les montants sont maintenant lus en ${c}. Rien n'est converti : remplacez les chiffres de l'exemple par les vôtres.` },
+  it: { search: 'Cerca per nome o codice', none: 'Nessuna valuta trovata', relabel: (c) => `Gli importi ora sono in ${c}. Non viene convertito nulla: sostituisci le cifre di esempio con le tue.` },
 };
 
 // The currency a tool should open on when nothing in the URL sets it: the

@@ -19,10 +19,10 @@ const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/
 const DASH = /[\u2010-\u2015\u2212]/;
 const PROD = { VERCEL_ENV: 'production' };
 
-test('localized pages: 76 pages in 7 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.length, 76);
-  assert.equal(LOCALIZED_PAGES.length, 81);
-  assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'id', 'ja', 'ko', 'pl', 'pt']);
+test('localized pages: 92 pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.length, 92);
+  assert.equal(LOCALIZED_PAGES.length, 97);
+  assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
     const slugs = LOCALIZED_PAGES.filter((p) => p.lang === lang).map((p) => p.slug);
@@ -92,6 +92,10 @@ test('numbers, money and dates follow the language', () => {
   assert.equal(formatValue('offsetDiff', 840, { locale: 'ja' }), '+14時間');
   assert.equal(formatValue('offsetDiff', 0, { locale: 'ko' }), '같은 시각');
   assert.equal(formatValue('km1', 12.34, { locale: 'de' }), '12,3 km');
+  assert.equal(formatValue('weeksDays', [5, 1], { locale: 'fr' }), '5 semaines, 1 jour');
+  assert.equal(formatValue('days', 365, { locale: 'it' }), '365 giorni');
+  assert.equal(formatValue('duration', { minutes: 485 }, { locale: 'fr' }), '8 h 05 min');
+  assert.equal(formatValue('qty', { n: 50.71, u: 'lb' }, { locale: 'it' }), '50,71 lb');
   // English is unchanged.
   assert.equal(formatValue('money', 52000, { currency: 'EUR' }), '€52,000.00');
   assert.equal(formatValue('duration', { minutes: 485 }), '8 h 05 min');
@@ -121,7 +125,7 @@ test('publication: nothing localized is routed, indexable or in hreflang on prod
   assert.deepEqual(routedLocalizedPages(PROD), []);
   for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
   for (const p of LOCALIZED_PAGES) assert.equal(toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD), null);
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 81);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 97);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 0);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
@@ -183,7 +187,9 @@ test('edge: the localized path list matches the packs, and the market redirect l
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', {}), true);
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', prod), false);
   assert.deepEqual([...edge.TOOLKIT_LANGS].sort(), [...new Set(LOCALIZED_PAGES.map((p) => p.lang))].sort());
-  assert.equal(edge.isLocalizedToolkitPath('/fr/toolkit/', {}), false);
+  assert.equal(edge.isLocalizedToolkitPath('/nl/toolkit/', {}), false);
+  assert.equal(edge.isLocalizedToolkitPath('/fr/toolkit/convertir-kg-en-livres/', {}), true);
+  assert.equal(edge.isLocalizedToolkitPath('/it/toolkit/calcolo-ore-lavorate/', prod), false);
   // decide() reads process.env; in tests that is a preview.
   if (process.env.VERCEL_ENV !== 'production' && process.env.LIVDAR_ENGINE_PREVIEW !== '0') {
     assert.equal(decide('/pt/toolkit/aeroporto-mais-proximo/', null).action, 'pass');
