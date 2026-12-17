@@ -40,7 +40,8 @@ sitemap and the hub.
 
 ## Status on 2026-12-16 (batches 2 to 4, branch feature/livdar-tools-batch-2)
 
-- Engine tool pages: 102. APPROVED 22 (approved for production once the illustrations are in; not merged). HOLD 76 (preview only, noindex, not in the sitemap). BLOCKED 2 (medical planners, pending an independent domain review). Mileage and per diem stay HOLD (regulated rates).
+- Engine tool pages: 102. APPROVED 22 (approved for production once the illustrations are in; not merged). HOLD 78 (preview only, noindex, not in the sitemap): 71 low risk and 7 regulated (mileage, per diem and the five rule checkers). BLOCKED 2 (medical planners, pending an independent domain review). Correction of 2026-12-17: an earlier version said HOLD 76, which left out mileage and per diem.
+- Publication is stopped until the owner approves the central ranking; the order of publication will follow that ranking, not the order of development.
 - Rule checkers with one cited official text each (EU261/UK261, Schengen passport validity, EU duty-free allowances, cash declaration, Montreal Convention baggage deadlines) are riskClass regulated: they pass every quality-gate check except risk.reviewed and stay HOLD until a domain review is recorded.
 - Inventory coverage: all 358 candidates are accounted for in `INVENTORY_COVERAGE.csv` (generated): 102 pages, 153 modes inside a page, 39 existing tools, 2 Atlas collisions, 60 blocked (with what unblocks each), 2 rejected (with the reason).
 - Geographic variant pages are not generated: each tool lets the reader pick any city, airport, country and parameter.
