@@ -1,0 +1,24 @@
+// Loan, interest, tax and housing tools are mathematical simulations: each
+// shows a notice under the result, in every Toolkit language, that it is not
+// official financial or tax information.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
+import { UI, LOCALE_PACKS } from '../lib/tools-engine/i18n/client.js';
+
+const SIMULATIONS = ['mortgage-calculator', 'rent-vs-buy-calculator', 'inflation-calculator', 'loan-calculator', 'compound-interest-calculator', 'sales-tax-vat-calculator'];
+
+test('simulation notice: set on every loan, interest, tax and housing simulation', () => {
+  const flagged = ENGINE_TOOLS.filter((t) => t.simulation).map((t) => t.slug).sort();
+  assert.deepEqual(flagged, [...SIMULATIONS].sort());
+});
+
+test('simulation notice: worded in English and in every pack language', () => {
+  const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
+  assert.match(src, /simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice\./);
+  assert.match(src, /tool\.simulation \? <p className="tk-engine-simulation"/);
+  for (const lang of Object.keys(LOCALE_PACKS)) {
+    assert.ok(UI[lang]?.simulation && UI[lang].simulation.length > 30, lang);
+  }
+});

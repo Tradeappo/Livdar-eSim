@@ -506,6 +506,7 @@
 .tk-engine-lines, .tk-engine-assumptions { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .tk-engine-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #ffffff; font-size: 0.9rem; }
 .tk-engine-assumptions li { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
+.tk-engine-simulation { margin: 0; padding: 8px 10px; border-left: 3px solid var(--brand, #4f46e5); border-radius: 6px; background: var(--surface-2, rgba(79, 70, 229, 0.06)); font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
 .tk-engine-table-wrap { overflow-x: auto; border-radius: 14px; background: #ffffff; }
 .tk-engine-bars { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: #ffffff; }
 .tk-engine-bars figcaption { font-weight: 600; margin-bottom: 10px; }
