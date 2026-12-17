@@ -1,0 +1,115 @@
+'use client';
+
+// The currency picker of every Toolkit tool that handles money: all active
+// ISO 4217 currencies, searched by code, name (in the page language) or
+// symbol, popular ones first. Keyboard: arrows move, Enter picks, Escape
+// closes. The choice is remembered in this browser (lib/tools-engine/
+// currencies.js) and nothing is sent anywhere.
+
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Field } from './ui.jsx';
+import { currencyOptions, searchCurrencies, currencyLabel, storeCurrency, storedCurrency, detectCurrency, isCurrencyCode } from '../../lib/tools-engine/currencies.js';
+
+const WORDS = {
+  en: { search: 'Search by name or code', none: 'No currency found' },
+  de: { search: 'Nach Name oder Code suchen', none: 'Keine Währung gefunden' },
+  es: { search: 'Buscar por nombre o código', none: 'No se encontró la moneda' },
+  pl: { search: 'Szukaj po nazwie lub kodzie', none: 'Nie znaleziono waluty' },
+  pt: { search: 'Buscar por nome ou código', none: 'Nenhuma moeda encontrada' },
+  ja: { search: '名前またはコードで検索', none: '通貨が見つかりません' },
+  id: { search: 'Cari nama atau kode', none: 'Mata uang tidak ditemukan' },
+  ko: { search: '이름 또는 코드로 검색', none: '통화를 찾을 수 없습니다' },
+};
+
+// The currency a tool should open on when nothing in the URL sets it: the
+// reader's remembered choice, else the region of their browser language.
+export function useInitialCurrency(onPick, { enabled = true } = {}) {
+  const done = useRef(false);
+  useEffect(() => {
+    if (!enabled || done.current || typeof window === 'undefined') return;
+    done.current = true;
+    const stored = storedCurrency(window.localStorage);
+    const detected = stored ? null : detectCurrency(navigator.languages || [navigator.language]);
+    const pick = stored || detected;
+    if (pick) onPick(pick);
+  }, [enabled]);
+}
+
+export default function CurrencyPicker({ label, value, onChange, lang = 'en', error, hint }) {
+  const w = WORDS[lang] || WORDS.en;
+  const options = useMemo(() => currencyOptions(lang), [lang]);
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const list = useMemo(() => (open ? searchCurrencies(options, q, 40) : []), [options, q, open]);
+  const listId = 'cur' + useId().replace(/:/g, '');
+  const wrap = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (wrap.current && !wrap.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [open]);
+
+  const choose = (code) => {
+    if (!isCurrencyCode(code)) return;
+    onChange(code);
+    if (typeof window !== 'undefined') storeCurrency(window.localStorage, code);
+    setOpen(false);
+    setQ('');
+  };
+  const onKey = (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, Math.max(list.length - 1, 0))); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+    else if (e.key === 'Enter' && open && list[active]) { e.preventDefault(); choose(list[active].value); }
+    else if (e.key === 'Escape') { setOpen(false); setQ(''); }
+  };
+  const shown = open ? q : value ? `${currencyLabel(value, lang)} (${value})` : '';
+
+  return (
+    <Field label={label} hint={hint} error={error}>
+      {({ id, describedBy, invalid }) => (
+        <div className="tk-place tk-currency" ref={wrap}>
+          <input
+            id={id}
+            type="text"
+            role="combobox"
+            aria-expanded={open && list.length > 0}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={open && list[active] ? listId + '-' + list[active].value : undefined}
+            aria-invalid={invalid || undefined}
+            aria-describedby={describedBy}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={w.search}
+            value={shown}
+            onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
+            onFocus={() => { setOpen(true); setQ(''); setActive(0); }}
+            onKeyDown={onKey}
+          />
+          {open ? (
+            <ul className="tk-place-list" id={listId} role="listbox" aria-label={label}>
+              {list.length ? list.map((o, i) => (
+                <li
+                  key={o.value}
+                  id={listId + '-' + o.value}
+                  role="option"
+                  aria-selected={o.value === value}
+                  className={i === active ? 'is-active' : undefined}
+                  onPointerDown={(e) => { e.preventDefault(); choose(o.value); }}
+                  onMouseEnter={() => setActive(i)}
+                >
+                  <span className="tk-place-kind">{o.value}</span>
+                  <span>{o.name}</span>
+                  {o.symbol && o.symbol !== o.value ? <small>{o.symbol}</small> : null}
+                </li>
+              )) : <li role="option" aria-disabled="true" aria-selected="false">{w.none}</li>}
+            </ul>
+          ) : null}
+        </div>
+      )}
+    </Field>
+  );
+}

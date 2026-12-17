@@ -1,0 +1,97 @@
+# LIVDAR Toolkit: permanent product standards
+
+These standards apply to every Toolkit tool and page, existing and future,
+whoever builds it. They come from the owner's instructions of 2026-12-17.
+
+## 1. Strategic relevance (mandatory)
+
+Do not build a tool only because it has search volume. Prioritize tools and
+page formats with a direct link to the LIVDAR ecosystem, or an indirect but
+natural one:
+
+- Travel & Tourism
+- Relocation & Immigration
+- Lifestyle & Daily Life
+- Cities & Neighborhoods
+- Cost of Living
+- Jobs & Salaries
+- Housing & Real Estate
+- Transport & Mobility
+- Personal Finance
+- Retirement
+- Digital Nomads
+- Business Travel
+- Medical Travel
+- Weather & Climate
+- Experiences & Entertainment
+- International Shopping
+- Luxury
+- International Education
+
+Every new opportunity is evaluated on eight criteria:
+
+1. Organic traffic potential.
+2. SEO difficulty.
+3. Strategic relevance to LIVDAR.
+4. SEO, GEO and AEO potential.
+5. A natural integration with LIVDAR features.
+6. Potential to convert visitors into LIVDAR users.
+7. Cost to build and maintain.
+8. Multilingual and international potential.
+
+- A generic tool is accepted only with significant organic potential and a
+  strategic justification that can be shown.
+- Never invent an artificial link to LIVDAR to justify a tool.
+- A tool with very low relevance stays in HOLD until it has a solid
+  justification.
+- Built tools are re-evaluated, never deleted automatically.
+- There is no artificial cap on tools, languages, markets or page formats.
+- The goal is millions of organic visitors who can also benefit from LIVDAR,
+  not a larger page count.
+- The evaluations themselves hold research figures, so they live in the
+  private seo-data repository, never here.
+
+## 2. Currencies (mandatory for every tool with money)
+
+- **Coverage:** every active ISO 4217 fiat currency
+  (`lib/tools-engine/currencies.js`, one shared layer).
+- **Picker:** search by name in the page language, by code or by symbol,
+  popular currencies first (`components/toolkit/CurrencyPicker.jsx`).
+- **Default currency:**
+  1. the reader's remembered choice;
+  2. else the region of the browser language;
+  3. else the page language's default.
+
+  A link that sets the currency overrides all of these. The reader can always
+  change it.
+- **Formatting:** symbols, decimals and number format come from Intl, per
+  currency and per page language.
+- **Conversion:** only where a tool needs it, and only through dated
+  reference rates with their source and date on screen
+  (`lib/tools-engine/data/fx-rates.js`, the ECB euro reference rates,
+  refreshed by `scripts/tools-engine/fx-snapshot.mjs`, free, one request).
+  - A currency without a published rate is never converted.
+  - A rate is never presented as live.
+  - No new paid rate API without the owner's approval.
+- **Comparison:** a money result can be shown in several currencies at once
+  (`components/toolkit/CurrencyCompare.jsx`), closed by default.
+- **Currency SEO pages:** only where demand is validated and the page adds
+  distinct value. Never mass-generate currency pair pages.
+
+## 3. Every tool page
+
+- The tool comes first. Explanatory content specific to the tool follows: the
+  short answer, worked examples, the method, the limits, the sources and the
+  Questions fold (FAQPage only for questions visible on the page).
+- LIVDAR calls to action sit at the bottom, with contextual internal links.
+- The page passes these checks:
+  - the quality gate (`lib/tools-engine/quality-gate.js`);
+  - the quality registry (`scripts/tools-engine/quality-registry.mjs`);
+  - readiness (`scripts/tools-engine/readiness.mjs`);
+  - both data gates (`scripts/seo/sensitive-data-check.mjs`,
+    `scripts/security/strategic-data-gate.mjs`).
+- Financial, tax or regulated figures cite official sources and carry a
+  domain review before approval. Medical tools stay blocked.
+- No proprietary research reaches the public repository, the bundles or the
+  build output (see STRATEGIC_DATA_GATE.md).
+- Production publication needs the owner's explicit approval.

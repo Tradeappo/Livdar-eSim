@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ISO_4217, isCurrencyCode, REGION_CURRENCY, detectCurrency, currencyOptions, searchCurrencies, currencyDecimals, convert, compareIn, hasRate, FX, storedCurrency, storeCurrency, PREFERENCE_KEY } from '../lib/tools-engine/currencies.js';
+import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
+import { CURRENCIES as TOOLKIT_CURRENCIES } from '../lib/toolkit/money.js';
+
+test('every active ISO 4217 fiat code, no funds, metals or withdrawn codes', () => {
+  assert.equal(new Set(ISO_4217).size, ISO_4217.length);
+  for (const c of ['AED', 'CHF', 'JPY', 'CNY', 'INR', 'SGD', 'HKD', 'AUD', 'CAD', 'THB', 'IDR', 'VND', 'SAR', 'QAR', 'TRY', 'BRL', 'MXN', 'ZAR', 'SEK', 'NOK', 'DKK', 'PLN', 'EUR', 'USD', 'GBP', 'KRW', 'XOF', 'XCG']) assert.ok(isCurrencyCode(c), c);
+  for (const c of ['XAU', 'XDR', 'BOV', 'HRK', 'ANG', 'SLL', 'CUC', 'BGN', 'XTS']) assert.ok(!isCurrencyCode(c), c);
+  for (const c of ISO_4217) assert.doesNotThrow(() => new Intl.NumberFormat('en', { style: 'currency', currency: c }).format(1), c);
+  for (const cur of Object.values(REGION_CURRENCY)) assert.ok(isCurrencyCode(cur), cur);
+});
+
+test('decimals follow the currency', () => {
+  assert.equal(currencyDecimals('JPY'), 0);
+  assert.equal(currencyDecimals('EUR'), 2);
+  assert.equal(currencyDecimals('KWD'), 3);
+});
+
+test('detection reads only an explicit region', () => {
+  assert.equal(detectCurrency(['en-AU']), 'AUD');
+  assert.equal(detectCurrency(['de-CH', 'de']), 'CHF');
+  assert.equal(detectCurrency(['ja-JP']), 'JPY');
+  assert.equal(detectCurrency(['de']), null);
+  assert.equal(detectCurrency(['en-US']), 'USD');
+});
+
+test('search by code, name in the page language and symbol', () => {
+  const de = currencyOptions('de');
+  assert.equal(de.length, ISO_4217.length);
+  assert.equal(searchCurrencies(de, 'chf')[0].value, 'CHF');
+  assert.ok(searchCurrencies(de, 'franken').some((o) => o.value === 'CHF'));
+  assert.ok(searchCurrencies(currencyOptions('en'), 'dirham').some((o) => o.value === 'AED'));
+  assert.deepEqual(currencyOptions('en').slice(0, 3).map((o) => o.value), ['EUR', 'USD', 'GBP']);
+});
+
+test('conversion only through dated reference rates, never a guess', () => {
+  assert.match(FX.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(FX.source && FX.url.startsWith('https://www.ecb.europa.eu/'));
+  assert.equal(convert(100, 'EUR', 'EUR'), 100);
+  assert.ok(Math.abs(convert(convert(100, 'USD', 'JPY'), 'JPY', 'USD') - 100) < 1e-9);
+  assert.equal(convert(100, 'USD', 'AED'), null, 'AED has no ECB reference rate');
+  assert.equal(hasRate('VND'), false);
+  const rows = compareIn(10, 'EUR', ['EUR', 'USD', 'AED']);
+  assert.deepEqual(rows.map((r) => r.currency), ['USD', 'AED']);
+  assert.equal(rows[1].value, null);
+});
+
+test('the choice is remembered and validated', () => {
+  const mem = new Map();
+  const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  storeCurrency(storage, 'THB');
+  assert.equal(storedCurrency(storage), 'THB');
+  storeCurrency(storage, 'XXX');
+  assert.equal(mem.get(PREFERENCE_KEY), 'THB');
+  mem.set(PREFERENCE_KEY, '<script>');
+  assert.equal(storedCurrency(storage), null);
+});
+
+test('every money field of the engine and the Toolkit offers every currency', () => {
+  const fields = ENGINE_TOOLS.flatMap((t) => (t.inputs || []).filter((f) => f.name === 'currency'));
+  assert.ok(fields.length > 20);
+  for (const f of fields) {
+    assert.equal(f.picker, 'currency');
+    assert.equal(f.options.length, ISO_4217.length);
+  }
+  assert.equal(TOOLKIT_CURRENCIES.length, ISO_4217.length);
+});
