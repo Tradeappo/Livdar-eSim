@@ -66,7 +66,6 @@ export function run({ now = new Date(), cohort = '001' } = {}) {
       market: m.market,
       entity: m.entity,
       volume: m.page?.volume ?? existing?.volume ?? null,
-      band: m.page?.band ?? null,
       approvedOn: on,
       qa: { passed: true, on, checks: report.checks.length },
     };

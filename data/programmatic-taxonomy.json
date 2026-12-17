@@ -15,37 +15,29 @@
       "key": "connectivity-destination",
       "vertical": "connectivity",
       "pattern": "/{locale}/esim/{destination}/",
-      "minimumMonthlyVolume": 500,
       "minimumUniqueBlocks": 3,
-      "maximumSourceAgeDays": 90,
-      "minimumQualityScore": 0.7
+      "maximumSourceAgeDays": 90
     },
     {
       "key": "city-cost",
       "vertical": "move",
       "pattern": "/{locale}/{city}/cost-of-living/",
-      "minimumMonthlyVolume": 250,
       "minimumUniqueBlocks": 5,
-      "maximumSourceAgeDays": 45,
-      "minimumQualityScore": 0.75
+      "maximumSourceAgeDays": 45
     },
     {
       "key": "city-requirements",
       "vertical": "move",
       "pattern": "/{locale}/{city}/{topic}-requirements/",
-      "minimumMonthlyVolume": 100,
       "minimumUniqueBlocks": 5,
-      "maximumSourceAgeDays": 60,
-      "minimumQualityScore": 0.75
+      "maximumSourceAgeDays": 60
     },
     {
       "key": "city-marketplace",
       "vertical": "stay",
       "pattern": "/{locale}/{city}/{inventoryType}/",
-      "minimumMonthlyVolume": 250,
       "minimumUniqueBlocks": 4,
-      "maximumSourceAgeDays": 14,
-      "minimumQualityScore": 0.8
+      "maximumSourceAgeDays": 14
     }
   ],
   "hardGates": [

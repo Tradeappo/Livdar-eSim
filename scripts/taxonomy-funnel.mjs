@@ -34,7 +34,9 @@ const RESEARCH_FILES = ['keyword-research', 'keyword-expansion-eu', 'keyword-exp
 const researchDates = RESEARCH_FILES.map((f) => Date.parse(readResearchJson('data/' + f + '.json').generatedAt));
 const oldestResearch = Math.min(...researchDates);
 
-const family = taxonomy.families.find((f) => f.key === 'connectivity-destination');
+// The demand and quality floors are private policy (seo-data policy/atlas-policy.json).
+const POLICY_FLOORS = readResearchJson('policy/atlas-policy.json').floors.programmatic;
+const family = { ...taxonomy.families.find((f) => f.key === 'connectivity-destination'), ...POLICY_FLOORS['connectivity-destination'] };
 const destinationCluster = clusters.clusters.find((c) => c.cluster === 'destination');
 
 function sourceAgeDays(now) {

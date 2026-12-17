@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
-import { FAMILIES, familyIds, familyPrior } from '../lib/atlas/verticals.js';
+import { FAMILIES, familyIds } from '../lib/atlas/verticals.js';
 import { PHRASINGS, phrasingsFor } from '../lib/atlas/keywords/phrasings.js';
 import { verdicts, patternOf, ENTITIES } from '../scripts/atlas/verdicts.mjs';
 import { planKeywords } from '../scripts/atlas/measure.mjs';
@@ -100,25 +100,7 @@ test('a phrasing measured dead is removed, and the removal says why', () => {
   assert.ok(tax.some((t) => /tax residency/.test(t)));
 });
 
-test('a corrected prior cites the measurement that corrected it', () => {
-  const corrected = familyIds().filter((f) => FAMILIES[f].measured);
-  assert.ok(corrected.length >= 3, 'no family records a measurement');
-  for (const f of corrected) {
-    const m = FAMILIES[f].measured;
-    assert.ok(m.pattern && m.market && m.on, f + ' records a measurement without its source');
-    // The figures themselves are private research: the public record names
-    // where they are instead of carrying them.
-    assert.ok(typeof m.bestVolume === 'number' || /seo-data/.test(m.withheld || ''), f + ' neither carries nor locates its figures');
-  }
-  // The two families the data promoted now outrank the one it demoted on
-  // opportunity, which is the component the measurement speaks to.
-  assert.ok(FAMILIES['safety.city'].opportunity > FAMILIES['property.city-buy'].opportunity);
-  assert.ok(FAMILIES['neighbourhoods.city-where-to-stay'].opportunity > FAMILIES['property.city-buy'].opportunity);
-  // And the demotion is to opportunity only: the commercial judgement stands.
-  assert.equal(FAMILIES['property.city-buy'].commercial, 0.95);
-});
-
-test('the plan only ever generates keywords for families that already exist', () => {
+test('the plan only ever generates keywords for families that already exist', research, () => {
   const rows2 = planKeywords({ market: 'en-US', limit: 50, perFamily: 5 });
   assert.ok(rows2.length > 0);
   for (const r of rows2) {
@@ -127,14 +109,4 @@ test('the plan only ever generates keywords for families that already exist', ()
     assert.ok(!r.q.includes('{'), 'an unexpanded slot reached the plan: ' + r.q);
     assert.ok(!/,/.test(r.q), 'a comma in a keyword would break the provider call: ' + r.q);
   }
-});
-
-test('measurement never silently becomes a prior', () => {
-  // familyPrior reads only the declared judgement fields. A measured block
-  // must not leak into it, or a measured family would be scored twice.
-  const before = familyPrior('safety.city');
-  const clone = { ...FAMILIES['safety.city'], measured: { bestVolume: 999999 } };
-  let total = 0;
-  for (const [k, w] of Object.entries({ commercial: 0.3, decision: 0.26, monetisation: 0.16, funnel: 0.12, depth: 0.1, opportunity: 0.06 })) total += w * clone[k];
-  assert.ok(Math.abs(Math.round(total * 1000) / 1000 - before) < 1e-9, 'the measured block leaked into the prior');
 });

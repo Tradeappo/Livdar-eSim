@@ -450,41 +450,24 @@
   }
  },
  "demand": {
-  "records": [
-   {
-    "pageKey": "city-guide:en:9000001",
-    "keywords": [
-     {
-      "keyword": "alphaburg travel",
-      "market": "us",
-      "volume": 900
-     }
-    ],
-    "measuredOn": "2026-09-20"
+  "note": "Synthetic fixture in the sanitized flags shape.",
+  "pages": {
+   "city-guide:en:9000001": {
+    "meetsFloor": true,
+    "measuredOn": "2026-09-20",
+    "source": "synthetic fixture"
    },
-   {
-    "pageKey": "city-month:en:9000001:05",
-    "keywords": [
-     {
-      "keyword": "alphaburg weather may",
-      "market": "us",
-      "volume": 300
-     }
-    ],
-    "measuredOn": "2026-09-20"
+   "city-month:en:9000001:05": {
+    "meetsFloor": true,
+    "measuredOn": "2026-09-20",
+    "source": "synthetic fixture"
    },
-   {
-    "pageKey": "airport:en:XAA",
-    "keywords": [
-     {
-      "keyword": "xaa airport",
-      "market": "us",
-      "volume": 50
-     }
-    ],
-    "measuredOn": "2026-09-20"
+   "airport:en:XAA": {
+    "meetsFloor": false,
+    "measuredOn": "2026-09-20",
+    "source": "synthetic fixture"
    }
-  ]
+  }
  },
  "registry": {
   "entries": {}

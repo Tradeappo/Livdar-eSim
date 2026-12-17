@@ -1,0 +1,216 @@
+{
+ "note": "Sanitized by Tradeappo/seo-data scripts/atlas_public_flags.mjs. Operational flags only: the market gate decides where a family is enumerated. The priorities and weights behind it are private.",
+ "generatedOn": "2026-12-17",
+ "families": {
+  "activities.city-things-to-do": {
+   "marketGate": "research"
+  },
+  "airports.guide": {
+   "marketGate": "research"
+  },
+  "banking.country": {
+   "marketGate": "research"
+  },
+  "community.city-topic": {
+   "marketGate": "active"
+  },
+  "comparisons.city-vs-city": {
+   "marketGate": "research"
+  },
+  "comparisons.city-vs-home": {
+   "marketGate": "research"
+  },
+  "comparisons.country-vs-country": {
+   "marketGate": "research"
+  },
+  "connectivity.city-online": {
+   "marketGate": "research"
+  },
+  "connectivity.country-sim-gap": {
+   "marketGate": "research"
+  },
+  "cost-of-living.city": {
+   "marketGate": "research"
+  },
+  "cost-of-living.city-vs-market": {
+   "marketGate": "research"
+  },
+  "cost-of-living.country": {
+   "marketGate": "research"
+  },
+  "cost-of-living.country-vs-market": {
+   "marketGate": "research"
+  },
+  "cost-of-living.item-country": {
+   "marketGate": "research"
+  },
+  "destinations.city-hub": {
+   "marketGate": "active"
+  },
+  "destinations.country-hub": {
+   "marketGate": "active"
+  },
+  "education.city-schools": {
+   "marketGate": "research"
+  },
+  "education.city-universities": {
+   "marketGate": "research"
+  },
+  "events.city-calendar": {
+   "marketGate": "research"
+  },
+  "events.city-type": {
+   "marketGate": "research"
+  },
+  "events.city-window": {
+   "marketGate": "research"
+  },
+  "events.country-holidays": {
+   "marketGate": "research"
+  },
+  "events.recurring": {
+   "marketGate": "research"
+  },
+  "events.series-city": {
+   "marketGate": "research"
+  },
+  "events.subdivision-holidays": {
+   "marketGate": "research"
+  },
+  "health.city": {
+   "marketGate": "research"
+  },
+  "health.country": {
+   "marketGate": "research"
+  },
+  "neighbourhoods.city-best-for": {
+   "marketGate": "research"
+  },
+  "neighbourhoods.city-where-to-stay": {
+   "marketGate": "research"
+  },
+  "neighbourhoods.guide": {
+   "marketGate": "research"
+  },
+  "places.city-category": {
+   "marketGate": "research"
+  },
+  "places.neighbourhood-category": {
+   "marketGate": "research"
+  },
+  "places.poi": {
+   "marketGate": "research"
+  },
+  "property.city-buy": {
+   "marketGate": "research"
+  },
+  "rankings.index": {
+   "marketGate": "research"
+  },
+  "relocation.city": {
+   "marketGate": "research"
+  },
+  "relocation.country": {
+   "marketGate": "research"
+  },
+  "rents.city": {
+   "marketGate": "research"
+  },
+  "rents.country-inflation": {
+   "marketGate": "research"
+  },
+  "rents.neighbourhood": {
+   "marketGate": "research"
+  },
+  "safety.city": {
+   "marketGate": "research"
+  },
+  "safety.country-advice": {
+   "marketGate": "research"
+  },
+  "services.city-practical": {
+   "marketGate": "research"
+  },
+  "services.country-admin": {
+   "marketGate": "research"
+  },
+  "sport.city-activity": {
+   "marketGate": "research"
+  },
+  "sport.city-season": {
+   "marketGate": "research"
+  },
+  "sport.route": {
+   "marketGate": "research"
+  },
+  "stay.city-type": {
+   "marketGate": "research"
+  },
+  "stay.near-venue": {
+   "marketGate": "research"
+  },
+  "taxes.country": {
+   "marketGate": "research"
+  },
+  "taxes.country-remote-work": {
+   "marketGate": "research"
+  },
+  "tools.calculator": {
+   "marketGate": "research"
+  },
+  "tools.cost-calculator": {
+   "marketGate": "research"
+  },
+  "tools.cost-comparison": {
+   "marketGate": "research"
+  },
+  "tools.matcher": {
+   "marketGate": "research"
+  },
+  "transport.airport-to-city": {
+   "marketGate": "research"
+  },
+  "transport.city-getting-around": {
+   "marketGate": "research"
+  },
+  "transport.route-from-market": {
+   "marketGate": "research"
+  },
+  "visas.country-digital-nomad": {
+   "marketGate": "research"
+  },
+  "visas.country-residency": {
+   "marketGate": "research"
+  },
+  "visas.country-visit": {
+   "marketGate": "research"
+  },
+  "visas.country-work-permit": {
+   "marketGate": "research"
+  },
+  "weather.city-best-time": {
+   "marketGate": "active"
+  },
+  "weather.city-month": {
+   "marketGate": "active"
+  },
+  "weather.country-best-time": {
+   "marketGate": "research"
+  },
+  "work.city-jobs": {
+   "marketGate": "research"
+  },
+  "work.city-jobs-category": {
+   "marketGate": "research"
+  },
+  "work.city-salaries": {
+   "marketGate": "research"
+  },
+  "work.country-salaries": {
+   "marketGate": "research"
+  },
+  "work.country-working": {
+   "marketGate": "research"
+  }
+ }
+}

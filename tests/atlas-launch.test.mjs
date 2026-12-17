@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { build as launchPackage, opportunityFor, sourceTypeOf, COHORTS } from '../scripts/atlas/launch-package.mjs';
-import { signalScore, comparison, DIMENSIONS, UNKNOWN, IMPRESSION_REFERENCE, aggregate, splitBy } from '../lib/atlas/gsc-cohort.js';
+import { DIMENSIONS, UNKNOWN, aggregate, splitBy } from '../lib/atlas/gsc-cohort.js';
 import { CONFIDENCE } from '../lib/atlas/sources/provenance.js';
 import { ledger } from '../scripts/atlas/apply-keyword-corrections.mjs';
 
@@ -80,74 +80,6 @@ test('a page is only as quotable as its weakest source', () => {
   // is a proxy rather than an official measurement, and the package says so.
   const climate = p.rows.find((r) => r.family === 'weather.country-best-time');
   assert.equal(climate.sourceType.lowestConfidence, 'official-proxy');
-});
-
-test('the signal score is withheld rather than computed from what happens to exist', () => {
-  // A cohort with indexation and no impressions is not a cohort scoring zero
-  // on impressions. It is a cohort that has not been measured, and collapsing
-  // the two is the failure the whole UNKNOWN convention exists to prevent.
-  const partial = signalScore({ published: 100, indexed: 80, impressions: UNKNOWN, clicks: UNKNOWN, position: UNKNOWN });
-  assert.equal(partial.score, UNKNOWN);
-  assert.equal(partial.components.indexation, 0.8, 'the components it does know are still reported');
-  assert.deepEqual(partial.whyUnknown, ['no impressions imported', 'no position imported']);
-  assert.equal(partial.raw.indexed, 80, 'the raw metrics travel with the score');
-
-  const nothing = signalScore({ published: 0, indexed: UNKNOWN, impressions: UNKNOWN, clicks: UNKNOWN, position: UNKNOWN });
-  assert.equal(nothing.score, UNKNOWN);
-  assert.ok(nothing.whyUnknown.includes('nothing published'));
-});
-
-test('the signal score is a funnel, so a later stage cannot paper over an earlier one', () => {
-  const base = { published: 100, indexed: 90, impressions: 20000, clicks: 500, position: 5 };
-  const good = signalScore(base);
-  assert.ok(good.score > 0);
-
-  // Indexation halving must halve the score. In a weighted sum a strong
-  // position could hide an indexation failure; in a product it cannot.
-  const halfIndexed = signalScore({ ...base, indexed: 45 });
-  assert.ok(Math.abs(halfIndexed.score - good.score / 2) < 0.01, 'indexation does not gate the score');
-
-  // A worse position lowers it, and a position past the floor contributes
-  // nothing at all.
-  assert.ok(signalScore({ ...base, position: 15 }).score < good.score);
-  assert.equal(signalScore({ ...base, position: 40 }).score, 0);
-
-  // Impressions saturate, so one page that takes off cannot carry the cohort.
-  const atReference = signalScore({ ...base, impressions: IMPRESSION_REFERENCE * 100 });
-  const wellPast = signalScore({ ...base, impressions: IMPRESSION_REFERENCE * 1000 });
-  assert.equal(atReference.score, wellPast.score);
-  assert.equal(atReference.components.reach, 1);
-
-  // And every score carries what produced it.
-  for (const k of ['indexation', 'impressionsPerPage', 'position', 'reach', 'rank']) {
-    assert.ok(good.components[k] !== undefined, 'the score does not report its ' + k);
-  }
-});
-
-test('the comparison splits on language as well as market', () => {
-  // Cohort 001 is eighty seven English pages in one market. A market split
-  // cannot separate the language from the country it was measured in, and the
-  // SERP finding that English faces the hardest competition is a finding about
-  // the language rather than about the United States.
-  assert.ok(DIMENSIONS.includes('language'));
-  assert.ok(DIMENSIONS.includes('market'));
-
-  const pages = [
-    { cohort: '001', surface: 'move', family: 'f', language: 'en', market: 'en-US', destination: 'JP', published: 1, indexed: 1, impressions: 100, clicks: 2, ctr: 0.02, position: 4 },
-    { cohort: '002', surface: 'climate', family: 'g', language: 'en', market: 'en-US', destination: 'JP', published: 1, indexed: UNKNOWN, impressions: UNKNOWN, clicks: UNKNOWN, ctr: UNKNOWN, position: UNKNOWN },
-  ];
-  const c = comparison(pages);
-  assert.deepEqual(Object.keys(c.by).sort(), [...DIMENSIONS].sort());
-  // One of the two cohorts is unmeasured, so the language row that contains
-  // both must be withheld rather than reporting the measured half.
-  const byLanguage = c.by.language.find((r) => r.key === 'en');
-  assert.equal(byLanguage.score, UNKNOWN);
-  assert.equal(byLanguage.published, 2);
-  assert.equal(byLanguage.rowsUnknown, 1);
-  assert.ok(c.withheld > 0);
-
-  // An unknown dimension is an error rather than an empty report.
-  assert.throws(() => splitBy(pages, 'colour'), /unknown dimension/);
 });
 
 test('an aggregate over a partly unmeasured set is unknown, not a subtotal', () => {

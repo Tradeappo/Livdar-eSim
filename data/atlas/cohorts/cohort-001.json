@@ -32,14 +32,8 @@
    "fr-FR": 32,
    "nl-NL": 8
   },
-  "byPriority": {
-   "high": 295,
-   "medium": 0,
-   "low": 0
-  },
   "destinations": 49,
-  "markets": 9,
-  "highShare": 100
+  "markets": 9
  },
  "allocation": {
   "cost-of-living.country": 158,
@@ -95,12 +89,8 @@
    "winnable": 208,
    "unknown": 30
   },
-  "byPriority": {
-   "high": 250
-  },
   "entities": 43,
   "languages": 9,
-  "highShare": 100,
   "measurability": {
    "tools.calculator": {
     "pages": 23,
@@ -151,7 +141,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "pl-PL",
    "language": "pl",
@@ -160,7 +149,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -223,7 +211,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "en-US",
    "language": "en",
@@ -232,7 +219,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "long-shot",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -295,7 +281,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "de-DE",
    "language": "de",
@@ -304,7 +289,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -367,7 +351,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "ja-JP",
    "language": "ja",
@@ -376,7 +359,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -439,7 +421,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-comparison",
    "market": "en-US",
    "language": "en",
@@ -448,7 +429,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "long-shot",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -487,7 +467,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "pt-BR",
    "language": "pt",
@@ -496,7 +475,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -559,7 +537,6 @@
    "family": "tools.cost-calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-calculator",
    "market": "en-US",
    "language": "en",
@@ -568,7 +545,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "long-shot",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -611,7 +587,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "en-US",
    "language": "en",
@@ -620,7 +595,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -678,7 +652,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "en-US",
    "language": "en",
@@ -687,7 +660,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -738,7 +710,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "pt-BR",
    "language": "pt",
@@ -747,7 +718,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -806,7 +776,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "en-US",
    "language": "en",
@@ -815,7 +784,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -870,7 +838,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "en-US",
    "language": "en",
@@ -879,7 +846,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -934,7 +900,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "it-IT",
    "language": "it",
@@ -943,7 +908,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -1006,7 +970,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "en-US",
    "language": "en",
@@ -1015,7 +978,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1066,7 +1028,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "en-US",
    "language": "en",
@@ -1075,7 +1036,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1134,7 +1094,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "en-US",
    "language": "en",
@@ -1143,7 +1102,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1198,7 +1156,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "en-US",
    "language": "en",
@@ -1207,7 +1164,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1261,7 +1217,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "IT",
    "market": "en-US",
    "language": "en",
@@ -1270,7 +1225,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -1300,7 +1254,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "ES",
    "market": "en-US",
    "language": "en",
@@ -1309,7 +1262,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -1339,7 +1291,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "en-US",
    "language": "en",
@@ -1348,7 +1299,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1406,7 +1356,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "ja-JP",
    "language": "ja",
@@ -1415,7 +1364,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1473,7 +1421,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "en-US",
    "language": "en",
@@ -1482,7 +1429,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1537,7 +1483,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "en-US",
    "language": "en",
@@ -1546,7 +1491,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1597,7 +1541,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "city-comparison",
    "market": "en-US",
    "language": "en",
@@ -1606,7 +1549,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -1650,7 +1592,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "es-ES",
    "language": "es",
@@ -1659,7 +1600,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -1722,7 +1662,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "FR",
    "market": "en-US",
    "language": "en",
@@ -1731,7 +1670,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1778,7 +1716,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "en-US",
    "language": "en",
@@ -1787,7 +1724,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1845,7 +1781,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "pt-BR",
    "language": "pt",
@@ -1854,7 +1789,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -1905,7 +1839,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "FR",
    "market": "en-US",
    "language": "en",
@@ -1914,7 +1847,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -1944,7 +1876,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "en-US",
    "language": "en",
@@ -1953,7 +1884,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2004,7 +1934,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IS",
    "market": "en-US",
    "language": "en",
@@ -2013,7 +1942,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2052,7 +1980,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AL",
    "market": "en-US",
    "language": "en",
@@ -2061,7 +1988,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2088,7 +2014,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HR",
    "market": "en-US",
    "language": "en",
@@ -2097,7 +2022,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2144,7 +2068,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "en-US",
    "language": "en",
@@ -2153,7 +2076,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2212,7 +2134,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "en-US",
    "language": "en",
@@ -2221,7 +2142,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2272,7 +2192,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "fr-FR",
    "language": "fr",
@@ -2281,7 +2200,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2335,7 +2253,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "en-US",
    "language": "en",
@@ -2344,7 +2261,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2395,7 +2311,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "travel-budget",
    "market": "fr-FR",
    "language": "fr",
@@ -2404,7 +2319,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2446,7 +2360,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "en-US",
    "language": "en",
@@ -2455,7 +2368,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2513,7 +2425,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DE",
    "market": "en-US",
    "language": "en",
@@ -2522,7 +2433,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -2552,7 +2462,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "pt-BR",
    "language": "pt",
@@ -2561,7 +2470,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2616,7 +2524,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "es-ES",
    "language": "es",
@@ -2625,7 +2532,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2683,7 +2589,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "en-US",
    "language": "en",
@@ -2692,7 +2597,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2747,7 +2651,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "de-DE",
    "language": "de",
@@ -2756,7 +2659,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2811,7 +2713,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CY",
    "market": "en-US",
    "language": "en",
@@ -2820,7 +2721,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2859,7 +2759,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "en-US",
    "language": "en",
@@ -2868,7 +2767,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -2919,7 +2817,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "GR",
    "market": "en-US",
    "language": "en",
@@ -2928,7 +2825,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -2958,7 +2854,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PL",
    "market": "en-US",
    "language": "en",
@@ -2967,7 +2862,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -2997,7 +2891,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "de-DE",
    "language": "de",
@@ -3006,7 +2899,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3065,7 +2957,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NL",
    "market": "en-US",
    "language": "en",
@@ -3074,7 +2965,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3121,7 +3011,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "it-IT",
    "language": "it",
@@ -3130,7 +3019,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3185,7 +3073,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "pt-BR",
    "language": "pt",
@@ -3194,7 +3081,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3245,7 +3131,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "pt-BR",
    "language": "pt",
@@ -3254,7 +3139,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3312,7 +3196,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "nl-NL",
    "language": "nl",
@@ -3321,7 +3204,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -3384,7 +3266,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DK",
    "market": "en-US",
    "language": "en",
@@ -3393,7 +3274,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3423,7 +3303,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "SE",
    "market": "en-US",
    "language": "en",
@@ -3432,7 +3311,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3462,7 +3340,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "de-DE",
    "language": "de",
@@ -3471,7 +3348,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3526,7 +3402,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "de-DE",
    "language": "de",
@@ -3535,7 +3410,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3586,7 +3460,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "it-IT",
    "language": "it",
@@ -3595,7 +3468,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3646,7 +3518,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TH",
    "market": "ja-JP",
    "language": "ja",
@@ -3655,7 +3526,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3678,7 +3548,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "ja-JP",
    "language": "ja",
@@ -3687,7 +3556,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3745,7 +3613,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "it-IT",
    "language": "it",
@@ -3754,7 +3621,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3808,7 +3674,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "IE",
    "market": "en-US",
    "language": "en",
@@ -3817,7 +3682,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3847,7 +3711,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PT",
    "market": "en-US",
    "language": "en",
@@ -3856,7 +3719,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -3886,7 +3748,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BG",
    "market": "de-DE",
    "language": "de",
@@ -3895,7 +3756,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3938,7 +3798,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CY",
    "market": "de-DE",
    "language": "de",
@@ -3947,7 +3806,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -3986,7 +3844,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HU",
    "market": "de-DE",
    "language": "de",
@@ -3995,7 +3852,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4030,7 +3886,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "de-DE",
    "language": "de",
@@ -4039,7 +3894,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4094,7 +3948,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "de-DE",
    "language": "de",
@@ -4103,7 +3956,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4158,7 +4010,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "it-IT",
    "language": "it",
@@ -4167,7 +4018,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4222,7 +4072,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "it-IT",
    "language": "it",
@@ -4231,7 +4080,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4290,7 +4138,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "pt-BR",
    "language": "pt",
@@ -4299,7 +4146,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4350,7 +4196,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "de-DE",
    "language": "de",
@@ -4359,7 +4204,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4410,7 +4254,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "RO",
    "market": "en-US",
    "language": "en",
@@ -4419,7 +4262,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -4449,7 +4291,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "de-DE",
    "language": "de",
@@ -4458,7 +4299,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4513,7 +4353,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "de-DE",
    "language": "de",
@@ -4522,7 +4361,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4573,7 +4411,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HR",
    "market": "de-DE",
    "language": "de",
@@ -4582,7 +4419,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4629,7 +4465,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "de-DE",
    "language": "de",
@@ -4638,7 +4473,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4697,7 +4531,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "de-DE",
    "language": "de",
@@ -4706,7 +4539,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4757,7 +4589,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "de-DE",
    "language": "de",
@@ -4766,7 +4597,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4817,7 +4647,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "fr-FR",
    "language": "fr",
@@ -4826,7 +4655,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4877,7 +4705,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "fr-FR",
    "language": "fr",
@@ -4886,7 +4713,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4937,7 +4763,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "it-IT",
    "language": "it",
@@ -4946,7 +4771,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -4997,7 +4821,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "it-IT",
    "language": "it",
@@ -5006,7 +4829,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5061,7 +4883,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "it-IT",
    "language": "it",
@@ -5070,7 +4891,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5121,7 +4941,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "it-IT",
    "language": "it",
@@ -5130,7 +4949,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5181,7 +4999,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "it-IT",
    "language": "it",
@@ -5190,7 +5007,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5249,7 +5065,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "it-IT",
    "language": "it",
@@ -5258,7 +5073,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5309,7 +5123,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "pl-PL",
    "language": "pl",
@@ -5318,7 +5131,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5373,7 +5185,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GB",
    "market": "pt-BR",
    "language": "pt",
@@ -5382,7 +5193,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5409,7 +5219,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "pt-BR",
    "language": "pt",
@@ -5418,7 +5227,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5473,7 +5281,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "pt-BR",
    "language": "pt",
@@ -5482,7 +5289,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5541,7 +5347,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "de-DE",
    "language": "de",
@@ -5550,7 +5355,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5608,7 +5412,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "es-ES",
    "language": "es",
@@ -5617,7 +5420,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5675,7 +5477,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "pl-PL",
    "language": "pl",
@@ -5684,7 +5485,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5742,7 +5542,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "pt-BR",
    "language": "pt",
@@ -5751,7 +5550,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5809,7 +5607,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "de-DE",
    "language": "de",
@@ -5818,7 +5615,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -5872,7 +5668,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "FI",
    "market": "en-US",
    "language": "en",
@@ -5881,7 +5676,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -5911,7 +5705,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "BG",
    "market": "en-US",
    "language": "en",
@@ -5920,7 +5713,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -5950,7 +5742,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "ja-JP",
    "language": "ja",
@@ -5959,7 +5750,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6017,7 +5807,6 @@
    "family": "tools.cost-calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-calculator",
    "market": "ja-JP",
    "language": "ja",
@@ -6026,7 +5815,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6069,7 +5857,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "HR",
    "market": "en-US",
    "language": "en",
@@ -6078,7 +5865,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -6108,7 +5894,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "travel-budget",
    "market": "en-US",
    "language": "en",
@@ -6117,7 +5902,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6159,7 +5943,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "salary-calculator",
    "market": "fr-FR",
    "language": "fr",
@@ -6168,7 +5951,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified",
     "salary-data-verified"
@@ -6231,7 +6013,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "fr-FR",
    "language": "fr",
@@ -6240,7 +6021,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -6298,7 +6078,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "HU",
    "market": "en-US",
    "language": "en",
@@ -6307,7 +6086,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -6337,7 +6115,6 @@
    "family": "tools.cost-calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-calculator",
    "market": "de-DE",
    "language": "de",
@@ -6346,7 +6123,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6389,7 +6165,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "de-DE",
    "language": "de",
@@ -6398,7 +6173,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6449,7 +6223,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NL",
    "market": "de-DE",
    "language": "de",
@@ -6458,7 +6231,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6505,7 +6277,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "es-ES",
    "language": "es",
@@ -6514,7 +6285,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6569,7 +6339,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IS",
    "market": "fr-FR",
    "language": "fr",
@@ -6578,7 +6347,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6617,7 +6385,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "it-IT",
    "language": "it",
@@ -6626,7 +6393,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6681,7 +6447,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "ja-JP",
    "language": "ja",
@@ -6690,7 +6455,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6745,7 +6509,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "pl-PL",
    "language": "pl",
@@ -6754,7 +6517,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6805,7 +6567,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "pl-PL",
    "language": "pl",
@@ -6814,7 +6575,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6873,7 +6633,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "FR",
    "market": "pt-BR",
    "language": "pt",
@@ -6882,7 +6641,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6929,7 +6687,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NL",
    "market": "pt-BR",
    "language": "pt",
@@ -6938,7 +6695,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -6985,7 +6741,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "pt-BR",
    "language": "pt",
@@ -6994,7 +6749,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7045,7 +6799,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "es-ES",
    "language": "es",
@@ -7054,7 +6807,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7112,7 +6864,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "relocation-budget",
    "market": "de-DE",
    "language": "de",
@@ -7121,7 +6872,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -7160,7 +6910,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "fr-FR",
    "language": "fr",
@@ -7169,7 +6918,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7224,7 +6972,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "travel-budget",
    "market": "de-DE",
    "language": "de",
@@ -7233,7 +6980,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7275,7 +7021,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "LU",
    "market": "en-US",
    "language": "en",
@@ -7284,7 +7029,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -7314,7 +7058,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BG",
    "market": "fr-FR",
    "language": "fr",
@@ -7323,7 +7066,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7366,7 +7108,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "fr-FR",
    "language": "fr",
@@ -7375,7 +7116,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7430,7 +7170,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BG",
    "market": "it-IT",
    "language": "it",
@@ -7439,7 +7178,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7482,7 +7220,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IS",
    "market": "it-IT",
    "language": "it",
@@ -7491,7 +7228,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7530,7 +7266,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "RO",
    "market": "it-IT",
    "language": "it",
@@ -7539,7 +7274,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7570,7 +7304,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "es-ES",
    "language": "es",
@@ -7579,7 +7312,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7633,7 +7365,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "pt-BR",
    "language": "pt",
@@ -7642,7 +7373,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -7700,7 +7430,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AT",
    "market": "de-DE",
    "language": "de",
@@ -7709,7 +7438,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7736,7 +7464,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-comparison",
    "market": "de-DE",
    "language": "de",
@@ -7745,7 +7472,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7784,7 +7510,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CZ",
    "market": "de-DE",
    "language": "de",
@@ -7793,7 +7518,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7824,7 +7548,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HU",
    "market": "fr-FR",
    "language": "fr",
@@ -7833,7 +7556,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7868,7 +7590,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "fr-FR",
    "language": "fr",
@@ -7877,7 +7598,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7936,7 +7656,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HR",
    "market": "it-IT",
    "language": "it",
@@ -7945,7 +7664,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -7992,7 +7710,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HU",
    "market": "it-IT",
    "language": "it",
@@ -8001,7 +7718,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8036,7 +7752,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "it-IT",
    "language": "it",
@@ -8045,7 +7760,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8096,7 +7810,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CA",
    "market": "ja-JP",
    "language": "ja",
@@ -8105,7 +7818,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8132,7 +7844,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "fr-FR",
    "language": "fr",
@@ -8141,7 +7852,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8199,7 +7909,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "pl-PL",
    "language": "pl",
@@ -8208,7 +7917,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8266,7 +7974,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CA",
    "market": "pt-BR",
    "language": "pt",
@@ -8275,7 +7982,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8302,7 +8008,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "NL",
    "market": "en-US",
    "language": "en",
@@ -8311,7 +8016,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -8341,7 +8045,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "FR",
    "market": "fr-FR",
    "language": "fr",
@@ -8350,7 +8053,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8397,7 +8099,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "fr-FR",
    "language": "fr",
@@ -8406,7 +8107,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8457,7 +8157,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HR",
    "market": "fr-FR",
    "language": "fr",
@@ -8466,7 +8165,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8513,7 +8211,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CY",
    "market": "it-IT",
    "language": "it",
@@ -8522,7 +8219,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8561,7 +8257,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "it-IT",
    "language": "it",
@@ -8570,7 +8265,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8625,7 +8319,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GB",
    "market": "ja-JP",
    "language": "ja",
@@ -8634,7 +8327,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8661,7 +8353,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "nl-NL",
    "language": "nl",
@@ -8670,7 +8361,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8728,7 +8418,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "nl-NL",
    "language": "nl",
@@ -8737,7 +8426,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -8791,7 +8479,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "AT",
    "market": "en-US",
    "language": "en",
@@ -8800,7 +8487,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -8830,7 +8516,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "CY",
    "market": "en-US",
    "language": "en",
@@ -8839,7 +8524,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -8869,7 +8553,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "MT",
    "market": "en-US",
    "language": "en",
@@ -8878,7 +8561,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -8908,7 +8590,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "EE",
    "market": "en-US",
    "language": "en",
@@ -8917,7 +8598,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -8947,7 +8627,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "fr-FR",
    "language": "fr",
@@ -8956,7 +8635,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9015,7 +8693,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "fr-FR",
    "language": "fr",
@@ -9024,7 +8701,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9079,7 +8755,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "ja-JP",
    "language": "ja",
@@ -9088,7 +8763,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9139,7 +8813,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BG",
    "market": "pl-PL",
    "language": "pl",
@@ -9148,7 +8821,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9191,7 +8863,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "pl-PL",
    "language": "pl",
@@ -9200,7 +8871,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9251,7 +8921,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "pl-PL",
    "language": "pl",
@@ -9260,7 +8929,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9315,7 +8983,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CH",
    "market": "pt-BR",
    "language": "pt",
@@ -9324,7 +8991,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9379,7 +9045,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "pt-BR",
    "language": "pt",
@@ -9388,7 +9053,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9443,7 +9107,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "fr-FR",
    "language": "fr",
@@ -9452,7 +9115,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9510,7 +9172,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "es-ES",
    "language": "es",
@@ -9519,7 +9180,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -9577,7 +9237,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "fr-FR",
    "language": "fr",
@@ -9586,7 +9245,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9637,7 +9295,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "pl-PL",
    "language": "pl",
@@ -9646,7 +9303,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9701,7 +9357,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AT",
    "market": "fr-FR",
    "language": "fr",
@@ -9710,7 +9365,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9737,7 +9391,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "fr-FR",
    "language": "fr",
@@ -9746,7 +9399,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9797,7 +9449,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "fr-FR",
    "language": "fr",
@@ -9806,7 +9457,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9861,7 +9511,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "RO",
    "market": "fr-FR",
    "language": "fr",
@@ -9870,7 +9519,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9901,7 +9549,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "pt-BR",
    "language": "pt",
@@ -9910,7 +9557,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -9965,7 +9611,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "most-expensive-countries",
    "market": "pl-PL",
    "language": "pl",
@@ -9974,7 +9619,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10032,7 +9676,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "relocation-budget",
    "market": "ja-JP",
    "language": "ja",
@@ -10041,7 +9684,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -10080,7 +9722,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "nl-NL",
    "language": "nl",
@@ -10089,7 +9730,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10147,7 +9787,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "ja-JP",
    "language": "ja",
@@ -10156,7 +9795,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10210,7 +9848,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "es-ES",
    "language": "es",
@@ -10219,7 +9856,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10270,7 +9906,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "fr-FR",
    "language": "fr",
@@ -10279,7 +9914,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10330,7 +9964,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "fr-FR",
    "language": "fr",
@@ -10339,7 +9972,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10394,7 +10026,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "FR",
    "market": "ja-JP",
    "language": "ja",
@@ -10403,7 +10034,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10450,7 +10080,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "ja-JP",
    "language": "ja",
@@ -10459,7 +10088,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10518,7 +10146,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "pl-PL",
    "language": "pl",
@@ -10527,7 +10154,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10582,7 +10208,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "pl-PL",
    "language": "pl",
@@ -10591,7 +10216,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10646,7 +10270,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "pl-PL",
    "language": "pl",
@@ -10655,7 +10278,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10706,7 +10328,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NL",
    "market": "pl-PL",
    "language": "pl",
@@ -10715,7 +10336,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10762,7 +10382,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "pt-BR",
    "language": "pt",
@@ -10771,7 +10390,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10822,7 +10440,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "pt-BR",
    "language": "pt",
@@ -10831,7 +10448,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -10882,7 +10498,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "it-IT",
    "language": "it",
@@ -10891,7 +10506,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -10949,7 +10563,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "BE",
    "market": "en-US",
    "language": "en",
@@ -10958,7 +10571,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "salary-data-verified"
    ],
@@ -10988,7 +10600,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "es-ES",
    "language": "es",
@@ -10997,7 +10608,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11048,7 +10658,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "es-ES",
    "language": "es",
@@ -11057,7 +10666,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11116,7 +10724,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "es-ES",
    "language": "es",
@@ -11125,7 +10732,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11180,7 +10786,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "es-ES",
    "language": "es",
@@ -11189,7 +10794,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11248,7 +10852,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NL",
    "market": "ja-JP",
    "language": "ja",
@@ -11257,7 +10860,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11304,7 +10906,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "ja-JP",
    "language": "ja",
@@ -11313,7 +10914,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11364,7 +10964,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CZ",
    "market": "pl-PL",
    "language": "pl",
@@ -11373,7 +10972,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11404,7 +11002,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "pl-PL",
    "language": "pl",
@@ -11413,7 +11010,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11464,7 +11060,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "pl-PL",
    "language": "pl",
@@ -11473,7 +11068,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11524,7 +11118,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "pt-BR",
    "language": "pt",
@@ -11533,7 +11126,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11591,7 +11183,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "relocation-budget",
    "market": "en-US",
    "language": "en",
@@ -11600,7 +11191,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -11639,7 +11229,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "pl-PL",
    "language": "pl",
@@ -11648,7 +11237,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11699,7 +11287,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "ja-JP",
    "language": "ja",
@@ -11708,7 +11295,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -11766,7 +11352,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IS",
    "market": "es-ES",
    "language": "es",
@@ -11775,7 +11360,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11814,7 +11398,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HU",
    "market": "ja-JP",
    "language": "ja",
@@ -11823,7 +11406,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11858,7 +11440,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NO",
    "market": "ja-JP",
    "language": "ja",
@@ -11867,7 +11448,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11922,7 +11502,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "ja-JP",
    "language": "ja",
@@ -11931,7 +11510,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -11982,7 +11560,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TR",
    "market": "ja-JP",
    "language": "ja",
@@ -11991,7 +11568,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12042,7 +11618,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PT",
    "market": "nl-NL",
    "language": "nl",
@@ -12051,7 +11626,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12110,7 +11684,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BE",
    "market": "pl-PL",
    "language": "pl",
@@ -12119,7 +11692,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12142,7 +11714,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "FR",
    "market": "pl-PL",
    "language": "pl",
@@ -12151,7 +11722,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12198,7 +11768,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "pl-PL",
    "language": "pl",
@@ -12207,7 +11776,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12258,7 +11826,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BG",
    "market": "pt-BR",
    "language": "pt",
@@ -12267,7 +11834,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12310,7 +11876,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HR",
    "market": "pt-BR",
    "language": "pt",
@@ -12319,7 +11884,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12366,7 +11930,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "nl-NL",
    "language": "nl",
@@ -12375,7 +11938,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12433,7 +11995,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "nl-NL",
    "language": "nl",
@@ -12442,7 +12003,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12497,7 +12057,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IE",
    "market": "ja-JP",
    "language": "ja",
@@ -12506,7 +12065,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12557,7 +12115,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "ja-JP",
    "language": "ja",
@@ -12566,7 +12123,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12621,7 +12177,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "pl-PL",
    "language": "pl",
@@ -12630,7 +12185,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12689,7 +12243,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "travel-budget",
    "market": "ja-JP",
    "language": "ja",
@@ -12698,7 +12251,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12740,7 +12292,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "city-comparison",
    "market": "pt-BR",
    "language": "pt",
@@ -12749,7 +12300,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -12793,7 +12343,6 @@
    "family": "tools.cost-calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-calculator",
    "market": "pt-BR",
    "language": "pt",
@@ -12802,7 +12351,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12845,7 +12393,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NL",
    "market": "es-ES",
    "language": "es",
@@ -12854,7 +12401,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12901,7 +12447,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PL",
    "market": "es-ES",
    "language": "es",
@@ -12910,7 +12455,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -12961,7 +12505,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CZ",
    "market": "ja-JP",
    "language": "ja",
@@ -12970,7 +12513,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13001,7 +12543,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "ja-JP",
    "language": "ja",
@@ -13010,7 +12551,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13065,7 +12605,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "ja-JP",
    "language": "ja",
@@ -13074,7 +12613,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13129,7 +12667,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "ja-JP",
    "language": "ja",
@@ -13138,7 +12675,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13197,7 +12733,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "de-DE",
    "language": "de",
@@ -13206,7 +12741,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13264,7 +12798,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "fr-FR",
    "language": "fr",
@@ -13273,7 +12806,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13331,7 +12863,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "city-comparison",
    "market": "es-ES",
    "language": "es",
@@ -13340,7 +12871,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -13384,7 +12914,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-comparison",
    "market": "fr-FR",
    "language": "fr",
@@ -13393,7 +12922,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13432,7 +12960,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-comparison",
    "market": "it-IT",
    "language": "it",
@@ -13441,7 +12968,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13480,7 +13006,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "de-DE",
    "language": "de",
@@ -13489,7 +13014,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -13547,7 +13071,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-live",
    "market": "pl-PL",
    "language": "pl",
@@ -13556,7 +13079,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -13614,7 +13136,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BG",
    "market": "es-ES",
    "language": "es",
@@ -13623,7 +13144,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13666,7 +13186,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CY",
    "market": "es-ES",
    "language": "es",
@@ -13675,7 +13194,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13714,7 +13232,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "es-ES",
    "language": "es",
@@ -13723,7 +13240,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13778,7 +13294,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "FR",
    "market": "es-ES",
    "language": "es",
@@ -13787,7 +13302,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13834,7 +13348,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "es-ES",
    "language": "es",
@@ -13843,7 +13356,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13894,7 +13406,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "HR",
    "market": "es-ES",
    "language": "es",
@@ -13903,7 +13414,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -13950,7 +13460,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "IT",
    "market": "es-ES",
    "language": "es",
@@ -13959,7 +13468,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14014,7 +13522,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "JP",
    "market": "es-ES",
    "language": "es",
@@ -14023,7 +13530,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14074,7 +13580,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "RO",
    "market": "es-ES",
    "language": "es",
@@ -14083,7 +13588,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14114,7 +13618,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "SE",
    "market": "es-ES",
    "language": "es",
@@ -14123,7 +13626,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14174,7 +13676,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MT",
    "market": "nl-NL",
    "language": "nl",
@@ -14183,7 +13684,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14242,7 +13742,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries-europe",
    "market": "de-DE",
    "language": "de",
@@ -14251,7 +13750,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14309,7 +13807,6 @@
    "family": "tools.cost-calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "cost-of-living-calculator",
    "market": "pl-PL",
    "language": "pl",
@@ -14318,7 +13815,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified"
    ],
@@ -14361,7 +13857,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "city-comparison",
    "market": "de-DE",
    "language": "de",
@@ -14370,7 +13865,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -14414,7 +13908,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "city-comparison",
    "market": "pl-PL",
    "language": "pl",
@@ -14423,7 +13916,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "cost-of-living-verified",
     "rent-index-verified"
@@ -14467,7 +13959,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "CZ",
    "market": "en-US",
    "language": "en",
@@ -14476,7 +13967,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "dataSources": [
     "salary-data-verified"
    ],

@@ -3,7 +3,8 @@
 //
 // Search volumes, keyword difficulty, CPC, traffic estimates and projections,
 // competitor traffic and the prioritization built on them belong to the private
-// seo-data repository. This check fails when a tracked (or staged) file carries
+// seo-data repository, and so do the editorial weights, demand thresholds and
+// scoring formulas that turn them into decisions. This check fails when a tracked (or staged) file carries
 // such figures, outside the paths listed in sensitive-data-baseline.json.
 //
 // The baseline lists only what live Atlas code and workflows read today (moving
@@ -18,6 +19,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname } from 'node:path';
+import { POLICY_KEYS } from '../../lib/atlas/public-output.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BASELINE = JSON.parse(readFileSync(join(ROOT, 'scripts/seo/sensitive-data-baseline.json'), 'utf8'));
@@ -43,6 +45,23 @@ const CODE_PROSE = [
   ['visits_figure', /\btakes\s+\d[\d,]*\s+visits\b/i],
 ];
 const KEYWORD_KEY = /^(keyword|keywords|query|term|primary_keyword|search_term)$/i;
+
+// Editorial and commercial policy: demand thresholds, family weights, scoring
+// constants and priority labels. They live in seo-data
+// data-research/atlas-raw/policy; the public repository carries only the
+// flags derived from them (eligibility, market gates, publication status).
+const DEMAND_FLOOR = /\b(minimumMonthlyVolume|minimumQualityScore|minNamedVolume|neighbourhoodVolumeCredit|atlasFamilyMonthlyVolume)['"]?\s*:\s*\d/;
+const POLICY_DEFINITION = [
+  /\b(FAMILY_PRIOR_WEIGHTS|VERTICAL_PRIORITY|EVIDENCE_WEIGHT|IMPRESSION_REFERENCE|POSITION_FLOOR|CPC_ANCHOR\w*|APPROVE_AT|LEGACY_WEIGHTS|VALUE_WEIGHT|DEMAND_WEIGHT)\s*=/,
+  /\.\.\.v\(\s*0?\.\d/,
+  /\bvalueWeight\s*:\s*\d/,
+];
+// Priority labels are policy only where the Atlas programme ranks families,
+// pages and tools; the tools engine has its own build order.
+const PRIORITY_LABEL = /\bpriority['"]?\s*:\s*['"](high|medium|low)['"]/;
+const POLICY_SCOPE = (path) => /^(lib|scripts)\/atlas\//.test(path);
+const OUTPUT_SCOPE = (path) => /^(data|reports)\/atlas\//.test(path);
+const POLICY_KEY_RE = new RegExp('"(' + [...POLICY_KEYS].join('|') + ')"\\s*:');
 
 // Figures in prose. Each needs a number next to the metric, so "volume" as a
 // unit dimension or "Ahrefs" as a provider name never matches on its own.
@@ -79,6 +98,10 @@ export function scanText(path, text) {
     if (research.size) add('research_metrics', 0, [...research].join(', '));
     const commercial = [...text.matchAll(/"([A-Za-z_]+)"\s*:/g)].map((m) => m[1]).filter((k) => COMMERCIAL_KEY.test(k));
     if (commercial.length) add('commercial_keys', 0, [...new Set(commercial)].join(', '));
+    const floor = DEMAND_FLOOR.exec(text);
+    if (floor) add('demand_floor', text.slice(0, floor.index).split('\n').length, floor[0]);
+    const pk = OUTPUT_SCOPE(path) && POLICY_KEY_RE.exec(text);
+    if (pk) add('atlas_policy_key', text.slice(0, pk.index).split('\n').length, pk[0]);
   }
   if (CODE.has(ext)) {
     // A literal dataset in code: a keyword string next to a metric number.
@@ -87,6 +110,11 @@ export function scanText(path, text) {
     if (m) add('research_literal', text.slice(0, m.index).split('\n').length, m[0]);
     const rk = /\b(bestVolume|medianVolume|headVolume|competitorTraffic|domainRating|organicTraffic|cpcAnchorUsd)\s*:\s*\d/.exec(text);
     if (rk) add('research_literal', text.slice(0, rk.index).split('\n').length, rk[0]);
+    text.split('\n').forEach((line, i) => {
+      if (DEMAND_FLOOR.test(line)) add('demand_floor', i + 1, line);
+      else if (POLICY_DEFINITION.some((re) => re.test(line))) add('policy_definition', i + 1, line);
+      else if (POLICY_SCOPE(path) && PRIORITY_LABEL.test(line)) add('policy_definition', i + 1, line);
+    });
     // The broad prose rules are for documents and data; in code only the
     // unambiguous research phrasings apply, so a unit or a salary example passes.
     text.split('\n').forEach((line, i) => {

@@ -49,15 +49,9 @@
    "ja-JP": 69,
    "pt-BR": 61
   },
-  "byPriority": {
-   "high": 684,
-   "medium": 29,
-   "low": 72
-  },
   "destinations": 178,
   "serpMeasured": 26,
-  "markets": 9,
-  "highShare": 87.1
+  "markets": 9
  },
  "allocation": null,
  "available": {
@@ -71,95 +65,6 @@
   "sport": 29
  },
  "shortfall": 0,
- "selection": {
-  "rule": "surface floors first, then a capped fill, then an uncapped fill only if the target is still short",
-  "floors": {
-   "pulse": 45,
-   "areas": 35,
-   "work": 28,
-   "move": 28,
-   "sport": 20,
-   "tools": 20,
-   "stay": 5,
-   "community": 10,
-   "safety": 10
-  },
-  "ceilings": {
-   "pulse": 55,
-   "areas": 40,
-   "work": 35,
-   "move": 35,
-   "sport": 35,
-   "tools": 35,
-   "stay": 40,
-   "climate": 25,
-   "community": 25,
-   "safety": 20,
-   "transport": 30,
-   "connectivity": 30
-  },
-  "surfacesShort": {
-   "community": {
-    "wanted": 10,
-    "available": 0
-   },
-   "safety": {
-    "wanted": 10,
-    "available": 0
-   }
-  },
-  "experimentalSubset": {
-   "pages": 181,
-   "bySurface": {
-    "areas": 35,
-    "move": 28,
-    "pulse": 45,
-    "sport": 20,
-    "stay": 5,
-    "tools": 20,
-    "work": 28
-   },
-   "byFamily": {
-    "neighbourhoods.city-where-to-stay": 35,
-    "cost-of-living.country": 28,
-    "events.subdivision-holidays": 22,
-    "events.country-holidays": 23,
-    "sport.city-season": 20,
-    "rents.country-inflation": 5,
-    "tools.calculator": 9,
-    "tools.matcher": 9,
-    "tools.cost-comparison": 1,
-    "rankings.index": 1,
-    "work.country-salaries": 28
-   }
-  },
-  "filler": {
-   "pages": 69,
-   "bySurface": {
-    "climate": 24,
-    "pulse": 10,
-    "move": 7,
-    "areas": 5,
-    "work": 7,
-    "tools": 7,
-    "sport": 9
-   },
-   "byFamily": {
-    "weather.country-best-time": 24,
-    "events.country-holidays": 4,
-    "cost-of-living.country": 7,
-    "events.subdivision-holidays": 6,
-    "neighbourhoods.city-where-to-stay": 5,
-    "work.country-salaries": 7,
-    "tools.matcher": 7,
-    "sport.city-season": 9
-   }
-  },
-  "overCeiling": {
-   "pages": 0,
-   "bySurface": {}
-  }
- },
  "withoutPath": [],
  "duplicates": [],
  "summary": {
@@ -205,14 +110,8 @@
    "unknown": 20,
    "long-shot": 2
   },
-  "byPriority": {
-   "high": 197,
-   "low": 24,
-   "medium": 29
-  },
   "entities": 124,
   "languages": 9,
-  "highShare": 78.8,
   "measurability": {
    "events.subdivision-holidays": {
     "pages": 28,
@@ -294,7 +193,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-NW",
    "market": "de-DE",
    "language": "de",
@@ -303,7 +201,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -331,7 +228,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "FR",
    "market": "fr-FR",
    "language": "fr",
@@ -340,7 +236,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -384,7 +279,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-BY",
    "market": "de-DE",
    "language": "de",
@@ -393,7 +287,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -421,7 +314,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "NL",
    "market": "nl-NL",
    "language": "nl",
@@ -430,7 +322,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -462,7 +353,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE",
    "market": "de-DE",
    "language": "de",
@@ -471,7 +361,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -519,7 +408,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-BW",
    "market": "de-DE",
    "language": "de",
@@ -528,7 +416,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -556,7 +443,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-HE",
    "market": "de-DE",
    "language": "de",
@@ -565,7 +451,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -593,7 +478,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "PL",
    "market": "pl-PL",
    "language": "pl",
@@ -602,7 +486,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -630,7 +513,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "JP",
    "market": "en-US",
    "language": "en",
@@ -640,7 +522,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -682,7 +563,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-MD",
    "market": "es-ES",
    "language": "es",
@@ -691,7 +571,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -719,7 +598,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "NL",
    "market": "de-DE",
    "language": "de",
@@ -728,7 +606,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -767,7 +644,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-NI",
    "market": "de-DE",
    "language": "de",
@@ -776,7 +652,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -804,7 +679,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-BE",
    "market": "de-DE",
    "language": "de",
@@ -813,7 +687,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -841,7 +714,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "FR",
    "market": "fr-FR",
    "language": "fr",
@@ -850,7 +722,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -886,7 +757,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DE",
    "market": "de-DE",
    "language": "de",
@@ -895,7 +765,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -939,7 +808,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-SN",
    "market": "de-DE",
    "language": "de",
@@ -948,7 +816,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -976,7 +843,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "IT",
    "market": "it-IT",
    "language": "it",
@@ -985,7 +851,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1021,7 +886,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "ES",
    "market": "es-ES",
    "language": "es",
@@ -1030,7 +894,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1074,7 +937,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-BB",
    "market": "de-DE",
    "language": "de",
@@ -1083,7 +945,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1111,7 +972,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "CR",
    "market": "en-US",
    "language": "en",
@@ -1121,7 +981,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1163,7 +1022,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "IS",
    "market": "en-US",
    "language": "en",
@@ -1173,7 +1031,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1207,7 +1064,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "rent-affordability",
    "market": "en-US",
    "language": "en",
@@ -1216,7 +1072,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -1265,7 +1120,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "rent-affordability",
    "market": "ja-JP",
    "language": "ja",
@@ -1274,7 +1128,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -1323,7 +1176,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES",
    "market": "es-ES",
    "language": "es",
@@ -1332,7 +1184,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1368,7 +1219,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "GR",
    "market": "en-US",
    "language": "en",
@@ -1378,7 +1228,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1412,7 +1261,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-TH",
    "market": "de-DE",
    "language": "de",
@@ -1421,7 +1269,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1449,7 +1296,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "TH",
    "market": "de-DE",
    "language": "de",
@@ -1459,7 +1305,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1501,7 +1346,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-GA",
    "market": "es-ES",
    "language": "es",
@@ -1510,7 +1354,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -1538,7 +1381,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3117735",
    "market": "es-ES",
    "language": "es",
@@ -1548,7 +1390,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -1582,7 +1423,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "TH",
    "market": "en-US",
    "language": "en",
@@ -1592,7 +1432,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1634,7 +1473,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "NL",
    "market": "nl-NL",
    "language": "nl",
@@ -1643,7 +1481,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -1671,7 +1508,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "CH",
    "market": "en-US",
    "language": "en",
@@ -1681,7 +1517,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1715,7 +1550,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "1850147",
    "market": "en-US",
    "language": "en",
@@ -1725,7 +1559,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -1755,7 +1588,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "IT",
    "market": "en-US",
    "language": "en",
@@ -1765,7 +1597,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1799,7 +1630,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "CR",
    "market": "de-DE",
    "language": "de",
@@ -1809,7 +1639,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1851,7 +1680,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "PT",
    "market": "en-US",
    "language": "en",
@@ -1861,7 +1689,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1895,7 +1722,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "TH",
    "market": "fr-FR",
    "language": "fr",
@@ -1905,7 +1731,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -1947,7 +1772,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "VN",
    "market": "en-US",
    "language": "en",
@@ -1957,7 +1781,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2003,7 +1826,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "JP",
    "market": "de-DE",
    "language": "de",
@@ -2013,7 +1835,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2055,7 +1876,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2950159",
    "market": "de-DE",
    "language": "de",
@@ -2065,7 +1885,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2091,7 +1910,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "IT",
    "market": "it-IT",
    "language": "it",
@@ -2100,7 +1918,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2132,7 +1949,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "en-US",
    "language": "en",
@@ -2142,7 +1958,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2196,7 +2011,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2911298",
    "market": "de-DE",
    "language": "de",
@@ -2206,7 +2020,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2232,7 +2045,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-VC",
    "market": "es-ES",
    "language": "es",
@@ -2241,7 +2053,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2269,7 +2080,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "ES",
    "market": "en-US",
    "language": "en",
@@ -2279,7 +2089,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2313,7 +2122,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "FR",
    "market": "de-DE",
    "language": "de",
@@ -2322,7 +2130,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2366,7 +2173,6 @@
    "family": "rents.country-inflation",
    "surface": "stay",
    "vertical": "rents",
-   "priority": "high",
    "entity": "NL",
    "market": "nl-NL",
    "language": "nl",
@@ -2375,7 +2181,6 @@
     "rent-index-verified"
    ],
    "axis": "audience",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -2400,7 +2205,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-CT",
    "market": "es-ES",
    "language": "es",
@@ -2409,7 +2213,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2437,7 +2240,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "VN",
    "market": "fr-FR",
    "language": "fr",
@@ -2447,7 +2249,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2493,7 +2294,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "VN",
    "market": "de-DE",
    "language": "de",
@@ -2503,7 +2303,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2549,7 +2348,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "en-US",
    "language": "en",
@@ -2559,7 +2357,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2613,7 +2410,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "AT",
    "market": "de-DE",
    "language": "de",
@@ -2622,7 +2418,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -2650,7 +2445,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-SL",
    "market": "de-DE",
    "language": "de",
@@ -2659,7 +2453,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2687,7 +2480,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "CR",
    "market": "fr-FR",
    "language": "fr",
@@ -2697,7 +2489,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2739,7 +2530,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2759794",
    "market": "en-US",
    "language": "en",
@@ -2749,7 +2539,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -2783,7 +2572,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "MX",
    "market": "fr-FR",
    "language": "fr",
@@ -2793,7 +2581,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2827,7 +2614,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE",
    "market": "nl-NL",
    "language": "nl",
@@ -2836,7 +2622,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -2884,7 +2669,6 @@
    "family": "rents.country-inflation",
    "surface": "stay",
    "vertical": "rents",
-   "priority": "high",
    "entity": "FR",
    "market": "fr-FR",
    "language": "fr",
@@ -2893,7 +2677,6 @@
     "rent-index-verified"
    ],
    "axis": "audience",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -2918,7 +2701,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "JP",
    "market": "fr-FR",
    "language": "fr",
@@ -2928,7 +2710,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -2970,7 +2751,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "HR",
    "market": "en-US",
    "language": "en",
@@ -2980,7 +2760,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3014,7 +2793,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "PE",
    "market": "en-US",
    "language": "en",
@@ -3024,7 +2802,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3058,7 +2835,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "MX",
    "market": "de-DE",
    "language": "de",
@@ -3068,7 +2844,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3102,7 +2877,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-CM",
    "market": "es-ES",
    "language": "es",
@@ -3111,7 +2885,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3139,7 +2912,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-IB",
    "market": "es-ES",
    "language": "es",
@@ -3148,7 +2920,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3176,7 +2947,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "VN",
    "market": "it-IT",
    "language": "it",
@@ -3186,7 +2956,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3232,7 +3001,6 @@
    "family": "weather.country-best-time",
    "surface": "climate",
    "vertical": "weather",
-   "priority": "low",
    "entity": "TR",
    "market": "en-US",
    "language": "en",
@@ -3242,7 +3010,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -3276,7 +3043,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PL",
    "market": "pl-PL",
    "language": "pl",
@@ -3285,7 +3051,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -3329,7 +3094,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3128760",
    "market": "es-ES",
    "language": "es",
@@ -3339,7 +3103,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3381,7 +3144,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3128760",
    "market": "en-US",
    "language": "en",
@@ -3391,7 +3153,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3433,7 +3194,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "IT",
    "market": "de-DE",
    "language": "de",
@@ -3442,7 +3202,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -3474,7 +3233,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "CH",
    "market": "de-DE",
    "language": "de",
@@ -3483,7 +3241,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -3515,7 +3272,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "travel-budget",
    "market": "pt-BR",
    "language": "pt",
@@ -3524,7 +3280,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -3556,7 +3311,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3448439",
    "market": "pt-BR",
    "language": "pt",
@@ -3566,7 +3320,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3592,7 +3345,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-AN",
    "market": "es-ES",
    "language": "es",
@@ -3601,7 +3353,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3629,7 +3380,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TH",
    "market": "en-US",
    "language": "en",
@@ -3638,7 +3388,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -3675,7 +3424,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "NZ",
    "market": "en-US",
    "language": "en",
@@ -3684,7 +3432,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -3713,7 +3460,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-MC",
    "market": "es-ES",
    "language": "es",
@@ -3722,7 +3468,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3750,7 +3495,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CO",
    "market": "en-US",
    "language": "en",
@@ -3759,7 +3503,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -3795,7 +3538,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "en-US",
    "language": "en",
@@ -3804,7 +3546,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -3857,7 +3598,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-CL",
    "market": "es-ES",
    "language": "es",
@@ -3866,7 +3606,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -3894,7 +3633,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-NC",
    "market": "es-ES",
    "language": "es",
@@ -3903,7 +3641,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -3931,7 +3668,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3172394",
    "market": "it-IT",
    "language": "it",
@@ -3941,7 +3677,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -3967,7 +3702,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CA",
    "market": "en-US",
    "language": "en",
@@ -3976,7 +3710,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4005,7 +3738,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3081368",
    "market": "pl-PL",
    "language": "pl",
@@ -4015,7 +3747,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4041,7 +3772,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CR",
    "market": "en-US",
    "language": "en",
@@ -4050,7 +3780,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4079,7 +3808,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "4887398",
    "market": "en-US",
    "language": "en",
@@ -4089,7 +3817,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4119,7 +3846,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-CN",
    "market": "es-ES",
    "language": "es",
@@ -4128,7 +3854,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4156,7 +3881,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3117735",
    "market": "en-US",
    "language": "en",
@@ -4166,7 +3890,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4200,7 +3923,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PT",
    "market": "fr-FR",
    "language": "fr",
@@ -4209,7 +3931,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -4241,7 +3962,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PA",
    "market": "en-US",
    "language": "en",
@@ -4250,7 +3970,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4279,7 +3998,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "6077243",
    "market": "en-US",
    "language": "en",
@@ -4289,7 +4007,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4319,7 +4036,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DE",
    "market": "de-DE",
    "language": "de",
@@ -4328,7 +4044,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -4353,7 +4068,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "1609350",
    "market": "en-US",
    "language": "en",
@@ -4363,7 +4077,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4393,7 +4106,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PR",
    "market": "en-US",
    "language": "en",
@@ -4402,7 +4114,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4431,7 +4142,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "it-IT",
    "language": "it",
@@ -4441,7 +4151,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4495,7 +4204,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "VN",
    "market": "en-US",
    "language": "en",
@@ -4504,7 +4212,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4533,7 +4240,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-AS",
    "market": "es-ES",
    "language": "es",
@@ -4542,7 +4248,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4570,7 +4275,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CN",
    "market": "en-US",
    "language": "en",
@@ -4579,7 +4283,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified"
@@ -4612,7 +4315,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3099434",
    "market": "pl-PL",
    "language": "pl",
@@ -4622,7 +4324,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4648,7 +4349,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-CB",
    "market": "es-ES",
    "language": "es",
@@ -4657,7 +4357,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4685,7 +4384,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES-EX",
    "market": "es-ES",
    "language": "es",
@@ -4694,7 +4392,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -4722,7 +4419,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "en-US",
    "language": "en",
@@ -4732,7 +4428,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "geonames-cities",
@@ -4786,7 +4481,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AR",
    "market": "pt-BR",
    "language": "pt",
@@ -4795,7 +4489,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -4820,7 +4513,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "pl-PL",
    "language": "pl",
@@ -4830,7 +4522,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4884,7 +4575,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "pt-BR",
    "language": "pt",
@@ -4894,7 +4584,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -4948,7 +4637,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "es-ES",
    "language": "es",
@@ -4958,7 +4646,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5012,7 +4699,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "pl-PL",
    "language": "pl",
@@ -5022,7 +4708,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5076,7 +4761,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DE",
    "market": "fr-FR",
    "language": "fr",
@@ -5085,7 +4769,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -5129,7 +4812,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE",
    "market": "ja-JP",
    "language": "ja",
@@ -5138,7 +4820,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -5186,7 +4867,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE",
    "market": "pl-PL",
    "language": "pl",
@@ -5195,7 +4875,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -5243,7 +4922,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "de-DE",
    "language": "de",
@@ -5253,7 +4931,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5307,7 +4984,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "de-DE",
    "language": "de",
@@ -5316,7 +4992,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -5376,7 +5051,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "ES",
    "market": "fr-FR",
    "language": "fr",
@@ -5385,7 +5059,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -5429,7 +5102,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "BE",
    "market": "nl-NL",
    "language": "nl",
@@ -5438,7 +5110,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -5470,7 +5141,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "de-DE",
    "language": "de",
@@ -5480,7 +5150,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5534,7 +5203,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2886242",
    "market": "de-DE",
    "language": "de",
@@ -5544,7 +5212,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5570,7 +5237,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "es-ES",
    "language": "es",
@@ -5580,7 +5246,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5634,7 +5299,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "pt-BR",
    "language": "pt",
@@ -5643,7 +5307,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -5703,7 +5366,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "LU",
    "market": "fr-FR",
    "language": "fr",
@@ -5712,7 +5374,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -5740,7 +5401,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PL",
    "market": "fr-FR",
    "language": "fr",
@@ -5749,7 +5409,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -5793,7 +5452,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "BR",
    "market": "pt-BR",
    "language": "pt",
@@ -5802,7 +5460,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -5827,7 +5484,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "it-IT",
    "language": "it",
@@ -5837,7 +5493,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5891,7 +5546,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "it-IT",
    "language": "it",
@@ -5901,7 +5555,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -5955,7 +5608,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "rent-affordability",
    "market": "de-DE",
    "language": "de",
@@ -5964,7 +5616,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -6013,7 +5664,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "IT",
    "market": "fr-FR",
    "language": "fr",
@@ -6022,7 +5672,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -6058,7 +5707,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DE",
    "market": "it-IT",
    "language": "it",
@@ -6067,7 +5715,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6111,7 +5758,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PL",
    "market": "it-IT",
    "language": "it",
@@ -6120,7 +5766,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6164,7 +5809,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "RO",
    "market": "it-IT",
    "language": "it",
@@ -6173,7 +5817,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6205,7 +5848,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "5128581",
    "market": "fr-FR",
    "language": "fr",
@@ -6215,7 +5857,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6269,7 +5910,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2759794",
    "market": "nl-NL",
    "language": "nl",
@@ -6279,7 +5919,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6313,7 +5952,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE-ST",
    "market": "de-DE",
    "language": "de",
@@ -6322,7 +5960,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "filler",
    "dataSources": [
     "events-verified"
@@ -6350,7 +5987,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TH",
    "market": "de-DE",
    "language": "de",
@@ -6359,7 +5995,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -6396,7 +6031,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "FR",
    "market": "ja-JP",
    "language": "ja",
@@ -6405,7 +6039,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -6449,7 +6082,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PL",
    "market": "de-DE",
    "language": "de",
@@ -6458,7 +6090,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6502,7 +6133,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "RO",
    "market": "fr-FR",
    "language": "fr",
@@ -6511,7 +6141,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -6543,7 +6172,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "ES",
    "market": "it-IT",
    "language": "it",
@@ -6552,7 +6180,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6596,7 +6223,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DE",
    "market": "pl-PL",
    "language": "pl",
@@ -6605,7 +6231,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6649,7 +6274,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ZA",
    "market": "en-US",
    "language": "en",
@@ -6658,7 +6282,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -6690,7 +6313,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "es-ES",
    "language": "es",
@@ -6700,7 +6322,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6754,7 +6375,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "fr-FR",
    "language": "fr",
@@ -6764,7 +6384,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6818,7 +6437,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3128760",
    "market": "fr-FR",
    "language": "fr",
@@ -6828,7 +6446,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -6870,7 +6487,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "1850147:hiking",
    "market": "ja-JP",
    "language": "ja",
@@ -6880,7 +6496,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -6906,7 +6521,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DE",
    "market": "es-ES",
    "language": "es",
@@ -6915,7 +6529,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -6959,7 +6572,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "fr-FR",
    "language": "fr",
@@ -6969,7 +6581,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7023,7 +6634,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3128760:hiking",
    "market": "es-ES",
    "language": "es",
@@ -7033,7 +6643,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -7059,7 +6668,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DK",
    "market": "fr-FR",
    "language": "fr",
@@ -7068,7 +6676,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7108,7 +6715,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DK",
    "market": "it-IT",
    "language": "it",
@@ -7117,7 +6723,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7157,7 +6762,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "pt-BR",
    "language": "pt",
@@ -7167,7 +6771,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7221,7 +6824,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "1850147:cycling",
    "market": "ja-JP",
    "language": "ja",
@@ -7231,7 +6833,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -7257,7 +6858,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "FR",
    "market": "it-IT",
    "language": "it",
@@ -7266,7 +6866,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7302,7 +6901,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "pt-BR",
    "language": "pt",
@@ -7311,7 +6909,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -7371,7 +6968,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "UY",
    "market": "pt-BR",
    "language": "pt",
@@ -7380,7 +6976,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -7405,7 +7000,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "pt-BR",
    "language": "pt",
@@ -7415,7 +7009,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7469,7 +7062,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3173435:hiking",
    "market": "it-IT",
    "language": "it",
@@ -7479,7 +7071,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -7505,7 +7096,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "AT",
    "market": "it-IT",
    "language": "it",
@@ -7514,7 +7104,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "salary-data-verified"
@@ -7542,7 +7131,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "CZ",
    "market": "pl-PL",
    "language": "pl",
@@ -7551,7 +7139,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7583,7 +7170,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "SE",
    "market": "pl-PL",
    "language": "pl",
@@ -7592,7 +7178,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7620,7 +7205,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "ES",
    "market": "de-DE",
    "language": "de",
@@ -7629,7 +7213,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7673,7 +7256,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2643743",
    "market": "nl-NL",
    "language": "nl",
@@ -7683,7 +7265,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -7737,7 +7318,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "CZ",
    "market": "de-DE",
    "language": "de",
@@ -7746,7 +7326,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7778,7 +7357,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DK",
    "market": "pl-PL",
    "language": "pl",
@@ -7787,7 +7365,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -7827,7 +7404,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MU",
    "market": "fr-FR",
    "language": "fr",
@@ -7836,7 +7412,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -7861,7 +7436,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "US",
    "market": "de-DE",
    "language": "de",
@@ -7870,7 +7444,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -7899,7 +7472,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AL",
    "market": "fr-FR",
    "language": "fr",
@@ -7908,7 +7480,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -7941,7 +7512,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "fr-FR",
    "language": "fr",
@@ -7950,7 +7520,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8003,7 +7572,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "it-IT",
    "language": "it",
@@ -8012,7 +7580,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8065,7 +7632,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "2988507",
    "market": "nl-NL",
    "language": "nl",
@@ -8075,7 +7641,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -8129,7 +7694,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "DK",
    "market": "de-DE",
    "language": "de",
@@ -8138,7 +7702,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8178,7 +7741,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "FR",
    "market": "es-ES",
    "language": "es",
@@ -8187,7 +7749,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8223,7 +7784,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3117735:hiking",
    "market": "es-ES",
    "language": "es",
@@ -8233,7 +7793,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -8259,7 +7818,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "PT",
    "market": "pt-BR",
    "language": "pt",
@@ -8268,7 +7826,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -8296,7 +7853,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "de-DE",
    "language": "de",
@@ -8305,7 +7861,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8358,7 +7913,6 @@
    "family": "neighbourhoods.city-where-to-stay",
    "surface": "areas",
    "vertical": "neighbourhoods",
-   "priority": "high",
    "entity": "3128760",
    "market": "nl-NL",
    "language": "nl",
@@ -8368,7 +7922,6 @@
     "neighbourhood-facts-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "geonames-cities",
@@ -8410,7 +7963,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3169070:hiking",
    "market": "it-IT",
    "language": "it",
@@ -8420,7 +7972,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -8446,7 +7997,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "it-IT",
    "language": "it",
@@ -8455,7 +8005,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -8515,7 +8064,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PT",
    "market": "pt-BR",
    "language": "pt",
@@ -8524,7 +8072,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8556,7 +8103,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "5391959:hiking",
    "market": "en-US",
    "language": "en",
@@ -8566,7 +8112,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -8596,7 +8141,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AL",
    "market": "it-IT",
    "language": "it",
@@ -8605,7 +8149,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8638,7 +8181,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CN",
    "market": "it-IT",
    "language": "it",
@@ -8647,7 +8189,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8680,7 +8221,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "ja-JP",
    "language": "ja",
@@ -8689,7 +8229,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8742,7 +8281,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "MY",
    "market": "ja-JP",
    "language": "ja",
@@ -8751,7 +8289,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8776,7 +8313,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "PH",
    "market": "ja-JP",
    "language": "ja",
@@ -8785,7 +8321,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8810,7 +8345,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "TH",
    "market": "pl-PL",
    "language": "pl",
@@ -8819,7 +8353,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -8856,7 +8389,6 @@
    "family": "rents.country-inflation",
    "surface": "stay",
    "vertical": "rents",
-   "priority": "high",
    "entity": "ES",
    "market": "es-ES",
    "language": "es",
@@ -8865,7 +8397,6 @@
     "rent-index-verified"
    ],
    "axis": "audience",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -8890,7 +8421,6 @@
    "family": "rents.country-inflation",
    "surface": "stay",
    "vertical": "rents",
-   "priority": "high",
    "entity": "IT",
    "market": "it-IT",
    "language": "it",
@@ -8899,7 +8429,6 @@
     "rent-index-verified"
    ],
    "axis": "audience",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -8924,7 +8453,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "IT",
    "market": "es-ES",
    "language": "es",
@@ -8933,7 +8461,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -8969,7 +8496,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "PL",
    "market": "es-ES",
    "language": "es",
@@ -8978,7 +8504,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -9022,7 +8547,6 @@
    "family": "work.country-salaries",
    "surface": "work",
    "vertical": "work",
-   "priority": "high",
    "entity": "ES",
    "market": "nl-NL",
    "language": "nl",
@@ -9031,7 +8555,6 @@
     "salary-data-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "salary-data-verified"
@@ -9075,7 +8598,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2759794:hiking",
    "market": "nl-NL",
    "language": "nl",
@@ -9085,7 +8607,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9111,7 +8632,6 @@
    "family": "rents.country-inflation",
    "surface": "stay",
    "vertical": "rents",
-   "priority": "high",
    "entity": "DE",
    "market": "de-DE",
    "language": "de",
@@ -9120,7 +8640,6 @@
     "rent-index-verified"
    ],
    "axis": "audience",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "rent-index-verified"
@@ -9145,7 +8664,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "rent-affordability",
    "market": "nl-NL",
    "language": "nl",
@@ -9154,7 +8672,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -9203,7 +8720,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "CH",
    "market": "it-IT",
    "language": "it",
@@ -9212,7 +8728,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -9244,7 +8759,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "MX",
    "market": "pt-BR",
    "language": "pt",
@@ -9253,7 +8767,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -9285,7 +8798,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2990440:hiking",
    "market": "fr-FR",
    "language": "fr",
@@ -9295,7 +8807,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9321,7 +8832,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "moving-cost",
    "market": "pl-PL",
    "language": "pl",
@@ -9330,7 +8840,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9358,7 +8867,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "fr-FR",
    "language": "fr",
@@ -9367,7 +8875,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9427,7 +8934,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "en-US",
    "language": "en",
@@ -9436,7 +8942,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9496,7 +9001,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2759794:cycling",
    "market": "nl-NL",
    "language": "nl",
@@ -9506,7 +9010,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9532,7 +9035,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "DE",
    "market": "en-US",
    "language": "en",
@@ -9541,7 +9043,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -9589,7 +9090,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "fr-FR",
    "language": "fr",
@@ -9598,7 +9098,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -9658,7 +9157,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "ES",
    "market": "es-ES",
    "language": "es",
@@ -9667,7 +9165,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9692,7 +9189,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2996944:running",
    "market": "fr-FR",
    "language": "fr",
@@ -9702,7 +9198,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9728,7 +9223,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "es-ES",
    "language": "es",
@@ -9737,7 +9231,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -9797,7 +9290,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "5128581:running",
    "market": "en-US",
    "language": "en",
@@ -9807,7 +9299,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9837,7 +9328,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AL",
    "market": "pl-PL",
    "language": "pl",
@@ -9846,7 +9336,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -9879,7 +9368,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "1850147:running",
    "market": "ja-JP",
    "language": "ja",
@@ -9889,7 +9377,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -9915,7 +9402,6 @@
    "family": "tools.cost-comparison",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "country-comparison",
    "market": "de-DE",
    "language": "de",
@@ -9924,7 +9410,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -9951,7 +9436,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "ES",
    "market": "en-US",
    "language": "en",
@@ -9960,7 +9444,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -9996,7 +9479,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "pl-PL",
    "language": "pl",
@@ -10005,7 +9487,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10058,7 +9539,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "FR",
    "market": "es-ES",
    "language": "es",
@@ -10067,7 +9547,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10111,7 +9590,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "FR",
    "market": "it-IT",
    "language": "it",
@@ -10120,7 +9598,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10164,7 +9641,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "CH-GE",
    "market": "fr-FR",
    "language": "fr",
@@ -10173,7 +9649,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10201,7 +9676,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2128295:hiking",
    "market": "ja-JP",
    "language": "ja",
@@ -10211,7 +9685,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -10237,7 +9710,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "4164138:swimming",
    "market": "en-US",
    "language": "en",
@@ -10247,7 +9719,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10277,7 +9748,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2988507:cycling",
    "market": "fr-FR",
    "language": "fr",
@@ -10287,7 +9757,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "contested",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10313,7 +9782,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "LU",
    "market": "fr-FR",
    "language": "fr",
@@ -10322,7 +9790,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10350,7 +9817,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "AU",
    "market": "es-ES",
    "language": "es",
@@ -10359,7 +9825,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10412,7 +9877,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "US",
    "market": "es-ES",
    "language": "es",
@@ -10421,7 +9885,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10450,7 +9913,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2996944:hiking",
    "market": "fr-FR",
    "language": "fr",
@@ -10460,7 +9922,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -10486,7 +9947,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3173435:running",
    "market": "it-IT",
    "language": "it",
@@ -10496,7 +9956,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10522,7 +9981,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "en-US",
    "language": "en",
@@ -10531,7 +9989,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -10591,7 +10048,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "BE",
    "market": "fr-FR",
    "language": "fr",
@@ -10600,7 +10056,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -10632,7 +10087,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "4164138:running",
    "market": "en-US",
    "language": "en",
@@ -10642,7 +10096,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10672,7 +10125,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "5391959:running",
    "market": "en-US",
    "language": "en",
@@ -10682,7 +10134,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -10712,7 +10163,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "it-IT",
    "language": "it",
@@ -10721,7 +10171,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -10781,7 +10230,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "rent-affordability",
    "market": "fr-FR",
    "language": "fr",
@@ -10790,7 +10238,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -10839,7 +10286,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "1853909:running",
    "market": "ja-JP",
    "language": "ja",
@@ -10849,7 +10295,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -10875,7 +10320,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2988507:running",
    "market": "fr-FR",
    "language": "fr",
@@ -10885,7 +10329,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "long-shot",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -10911,7 +10354,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "CW",
    "market": "nl-NL",
    "language": "nl",
@@ -10920,7 +10362,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -10945,7 +10386,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3117735:running",
    "market": "es-ES",
    "language": "es",
@@ -10955,7 +10395,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -10981,7 +10420,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3169070:running",
    "market": "it-IT",
    "language": "it",
@@ -10991,7 +10429,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11017,7 +10454,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3173435:cycling",
    "market": "it-IT",
    "language": "it",
@@ -11027,7 +10463,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11053,7 +10488,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "de-DE",
    "language": "de",
@@ -11062,7 +10496,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -11122,7 +10555,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "nl-NL",
    "language": "nl",
@@ -11131,7 +10563,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11191,7 +10622,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "DK",
    "market": "nl-NL",
    "language": "nl",
@@ -11200,7 +10630,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11225,7 +10654,6 @@
    "family": "cost-of-living.country",
    "surface": "move",
    "vertical": "cost-of-living",
-   "priority": "high",
    "entity": "GR",
    "market": "nl-NL",
    "language": "nl",
@@ -11234,7 +10662,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11259,7 +10686,6 @@
    "family": "rankings.index",
    "surface": "tools",
    "vertical": "rankings",
-   "priority": "high",
    "entity": "cheapest-countries",
    "market": "it-IT",
    "language": "it",
@@ -11268,7 +10694,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11296,7 +10721,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "es-ES",
    "language": "es",
@@ -11305,7 +10729,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11365,7 +10788,6 @@
    "family": "events.country-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "MX",
    "market": "es-ES",
    "language": "es",
@@ -11374,7 +10796,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11406,7 +10827,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "5128581:cycling",
    "market": "en-US",
    "language": "en",
@@ -11416,7 +10836,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11446,7 +10865,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "nl-NL",
    "language": "nl",
@@ -11455,7 +10873,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "filler",
    "dataSources": [
     "cost-of-living-verified",
@@ -11515,7 +10932,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "2759794:running",
    "market": "nl-NL",
    "language": "nl",
@@ -11525,7 +10941,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11551,7 +10966,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "destination-matcher",
    "market": "ja-JP",
    "language": "ja",
@@ -11560,7 +10974,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11620,7 +11033,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "5128581:hiking",
    "market": "en-US",
    "language": "en",
@@ -11630,7 +11042,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "winnable",
    "role": "filler",
    "dataSources": [
     "climate-normals-verified",
@@ -11660,7 +11071,6 @@
    "family": "sport.city-season",
    "surface": "sport",
    "vertical": "sport",
-   "priority": "medium",
    "entity": "3128760:running",
    "market": "es-ES",
    "language": "es",
@@ -11670,7 +11080,6 @@
     "climate-normals-verified"
    ],
    "axis": "language",
-   "band": "long-shot",
    "role": "diversified subset",
    "dataSources": [
     "climate-normals-verified",
@@ -11696,7 +11105,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "FR-GP",
    "market": "fr-FR",
    "language": "fr",
@@ -11705,7 +11113,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11733,7 +11140,6 @@
    "family": "events.subdivision-holidays",
    "surface": "pulse",
    "vertical": "events",
-   "priority": "high",
    "entity": "IT-LO",
    "market": "it-IT",
    "language": "it",
@@ -11742,7 +11148,6 @@
     "events-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "events-verified"
@@ -11770,7 +11175,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "travel-budget",
    "market": "es-ES",
    "language": "es",
@@ -11779,7 +11183,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified"
@@ -11811,7 +11214,6 @@
    "family": "tools.calculator",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "relocation-budget",
    "market": "pt-BR",
    "language": "pt",
@@ -11820,7 +11222,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",
@@ -11849,7 +11250,6 @@
    "family": "tools.matcher",
    "surface": "tools",
    "vertical": "tools",
-   "priority": "high",
    "entity": "where-should-i-stay",
    "market": "pl-PL",
    "language": "pl",
@@ -11858,7 +11258,6 @@
     "cost-of-living-verified"
    ],
    "axis": "language",
-   "band": "unknown",
    "role": "diversified subset",
    "dataSources": [
     "cost-of-living-verified",

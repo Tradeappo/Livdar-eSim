@@ -388,7 +388,6 @@ if (process.argv.includes('--write')) {
   };
   const pages = out.picked.map((k) => ({
     family: FAMILY, surface: 'climate', vertical: 'weather',
-    priority: 'high',
     entity: k.page.entity, market: k.r.market, language: k.page.language,
     keyword: k.page.keyword, volume: null,
     demand: {
@@ -397,7 +396,7 @@ if (process.argv.includes('--write')) {
       patternEvidence: { keyword: k.page.patternKeyword, market: k.r.market, meaning: 'one measured example of this query pattern in this market, not a measurement of this page' },
     },
     sources: ['climate-normals-verified'], dataSources: ['climate-normals-verified'],
-    axis: 'language', band: 'utility',
+    axis: 'language',
     path: k.a.path, canonical: SITE + k.a.path,
     slugFrom: k.page.slugFrom, cluster: clusterKey(k.page),
     scope: FAMILIES[FAMILY].scope, minWords: FAMILIES[FAMILY].minWords || 250,

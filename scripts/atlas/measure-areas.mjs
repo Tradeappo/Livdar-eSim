@@ -155,7 +155,7 @@ export function run({ probe = PROBE } = {}) {
     };
     for (const k of kept) {
       rows.push({
-        q: k.keyword, family: FAMILY, vertical: VERTICAL, priority: 'high',
+        q: k.keyword, family: FAMILY, vertical: VERTICAL,
         entity: k.cityId, market, language: MARKET_LANG[market], country: MARKET_COUNTRY[market],
         measuredOn: j.capturedOn || '2026-09-24',
       });
