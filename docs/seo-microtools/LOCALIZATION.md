@@ -118,6 +118,37 @@ Everything a localized page shows is translated, not only the chrome:
 examples and fails on any English string left: 0 on 2026-12-17.
 `tests/tools-engine-i18n-audit.test.mjs` runs the same audit in the suite.
 
+## First-wave tools (2026-12-17, sixth pass)
+
+The tools of the proposed first publication waves that have measured demand in
+a language the Toolkit already supports got a localized page, with the slug of
+the measured keyword (figures in the private register; no new research was
+run). Preview only, noindex, not in the sitemap, like every localized page.
+
+| English tool | de | es | pl | pt |
+|---|---|---|---|---|
+| date-calculator | datumsrechner | calculadora-de-fechas | kalkulator-dat | calculadora-de-datas |
+| baggage-size-calculator | handgepaeck-groesse | medidas-equipaje-de-mano | wymiary-bagazu-podrecznego | tamanho-mala-de-mao |
+| inflation-calculator | inflationsrechner | calculadora-inflacion | kalkulator-inflacji | calculadora-inflacao |
+| sunrise-sunset-calculator | | | wschod-i-zachod-slonca | |
+| mortgage-calculator | | calculadora-hipoteca | kalkulator-kredytu-hipotecznego | simulador-financiamento-imobiliario |
+
+- The mortgage calculator first gained decreasing payments (equal capital:
+  raty malejące, SAC, cuota decreciente) next to equal payments. Brazil uses
+  SAC by default (`defaults` in the pack); Poland and Spain keep equal
+  payments. The German mortgage page is not made: German lenders quote an
+  initial repayment rate (Tilgung) instead of a term, which the tool does not
+  take yet.
+- Notice periods: each date page cites the national rule on counting periods
+  (BGB 187 and 188, Kodeks cywilny 111 and 112, Código Civil art. 132 in
+  Brazil, art. 5 in Spain) as a limit, without applying it.
+- New localized formats: dates (`isoDate`), clock times (`clock`) and the
+  fit check (`yesNo`).
+- Sunrise and sunset in German and Spanish were not made: their measured
+  demand is 10 and 20 searches a month.
+
+Total: 42 engine pages and 5 Toolkit pages localized on preview.
+
 ## Not localized (remaining work)
 
 - Regulated, medical and HOLD-only tools are not translated until approved in

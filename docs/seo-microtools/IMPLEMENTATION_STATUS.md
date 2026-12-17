@@ -124,3 +124,12 @@ The reconciliation (29 of 29) is in the private seo-data repository.
 Architecture only, not tool implementation: the scale benchmark uses
 synthetic clones; no tool beyond the 111 engine pages exists, and the 58
 blocked tools are not built.
+
+## Status on 2026-12-17, sixth pass
+
+- 16 localized pages for first-wave tools with measured demand outside English
+  (date, baggage size, inflation, sunrise and sunset, mortgage); see
+  LOCALIZATION.md. 47 localized pages in all, preview only.
+- Mortgage calculator: decreasing payments (equal capital) added; equal
+  payments give the same figures as before.
+- Tests: 936, 929 pass, 0 fail, 7 skipped; i18n audit 0; regression unchanged.

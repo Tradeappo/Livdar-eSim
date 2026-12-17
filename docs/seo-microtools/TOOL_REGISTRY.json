@@ -2162,6 +2162,11 @@
           "advanced": false
         },
         {
+          "name": "schedule",
+          "type": "select",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
