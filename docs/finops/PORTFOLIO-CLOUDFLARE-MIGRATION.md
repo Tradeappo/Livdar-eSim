@@ -36,7 +36,7 @@ Consequences:
 | `scripts/cf-migrate/scan.mjs` | Reads a checkout (no install, no .env): framework, ISR, middleware, route handlers, Vercel-only packages, native modules, runtime file reads, Stripe sync webhooks, vercel.json crons/routing; env var names referenced in code. Verdict: target, plan, blockers. |
 | `scripts/cf-migrate/scaffold.mjs` | Writes the standard `wrangler.jsonc` (+ `open-next.config.ts`) with FinOps defaults: CPU cap, preview URLs off, sampled logs, staging env with `LIVDAR_DEPLOY_ENV=staging`, no routes, no crons. Dry run by default; never overwrites. |
 | `scripts/cf-migrate/parity.mjs` | Regression gate: compares a candidate (local workerd or staging) with production on status, redirect target, canonical, hreflang, robots, title, description, h1, JSON-LD; samples the sitemap; reports p50/p95 latency. `--expect-noindex` enforces noindex on staging. |
-| `scripts/cf-migrate/secrets.mjs` | The one secret migration utility. `plan` deduplicates names and values across the portfolio (values compared by HMAC under a per-run random key, never stored). `migrate` takes each value from the Vercel API when readable, else from the relay, else from an owner values file, and PUTs it to the Worker's secrets. Output is names and counts only. |
+| `scripts/cf-migrate/secrets.mjs` | The one secret migration utility. `plan` and `owner-list` deduplicate names across the portfolio; `migrate` takes each value from the Vercel API (readable), the Neon API (database variables) or one owner values file, compares values by HMAC under a per-run random key to report shared credentials, and PUTs them to the Worker's secrets. Output is names and counts only. |
 | `scripts/cf-migrate/sync-env.mjs` | Single-project predecessor of `secrets.mjs` (kept for its classifier and values-file parser). |
 | `scripts/cf-migrate/bundle-runtime-files.mjs` | Copies the data files that server-rendered routes read at request time (from Next's `.nft.json` traces) into the Worker as Data modules, checks a size budget, the wrangler `rules` globs and the required runtime vars. Fails the build instead of shipping a Worker that 500s. |
 | `scripts/cf-migrate/db-move.mjs` | Copies one Postgres database to another (`pg_dump -Fc`, `pg_restore`) and proves the copy: schema fingerprint, extensions, sequences, per-table row count and content checksum, plus a check that the source did not change meanwhile. Connection strings only from env vars. |
@@ -106,19 +106,22 @@ rejected a tampered one (400) with the synchronous `stripe.webhooks.constructEve
 
 ## Secrets
 
-`secrets.mjs` moves every production variable of every project; nobody re-enters them.
+`secrets.mjs` moves every production variable of every project through supported mechanisms
+only; Vercel's write-only ("sensitive") protection is never bypassed.
 
 1. Readable values come from the Vercel API.
-2. Write-only ("sensitive") values are read by the relay: a short build on the project's own
-   Vercel deployment pipeline, which receives the values as build environment, encrypts them to
-   a key pair generated in memory for that run (RSA-OAEP wrapping AES-256-GCM), prints only
-   ciphertext and then fails on purpose so nothing is ever aliased or served. The deployment is
-   deleted afterwards. Only the operator's process holds the private key.
-3. Anything still missing (a value that exists nowhere else) is listed by name for the owner.
+2. Database variables injected by the Neon integration come from the Neon API (a pooled and a
+   direct connection URI give every derived name, including prefixed ones).
+3. Secrets used only between our own systems (cron and admin session secrets) get a new random
+   value at cutover.
+4. Everything else is listed once by `owner-list`, deduplicated across projects and grouped by
+   the provider that issues it (Stripe, Resend, Oblio, ...). The owner fills one values file
+   from the providers' dashboards or an existing secret store; a plain `KEY` applies to every
+   project that needs it, `project:KEY` overrides it for one project.
 
-Nothing is regenerated: signing secrets already used in emailed links and salts used for stored
-hashes must keep their values. `NEXT_PUBLIC_*` values are written only to a local build env file
-(mode 600) because they are inlined at build time.
+Nothing that signs links already sent to customers or salts stored hashes is regenerated.
+`NEXT_PUBLIC_*` values are written only to a local build env file (mode 600) because they are
+inlined at build time.
 
 ## Databases
 

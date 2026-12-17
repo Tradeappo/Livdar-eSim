@@ -1,0 +1,81 @@
+# livdar-site on Cloudflare Workers (OpenNext). Manual dispatch only: nothing runs on push.
+# staging: build (noindex) -> deploy livdar-site-staging on workers.dev -> parity + performance
+#          gate against the current production origin.
+# production: owner approval (environment reviewers) -> build -> deploy a production version
+#          with NO route. Serving livdar.com from it is a separate, approved routing change.
+# rollback: redeploy the previous production version.
+# This repository is public: the logs show page paths, statuses and timings only.
+name: livdar-site-cloudflare
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'deploy or rollback'
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+
+concurrency:
+  group: livdar-site-cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    if: inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: cloudflare-staging
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Build (staging, noindex)
+        run: scripts/cf-migrate/build-livdar-site.sh staging
+      - name: Deploy staging Worker (workers.dev only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --env staging
+      - name: Parity and performance gate against production
+        run: >
+          node scripts/cf-migrate/parity.mjs
+          --ref https://livdar-site.vercel.app
+          --cand "https://livdar-site-staging.${{ vars.WORKERS_SUBDOMAIN }}.workers.dev"
+          --sitemap-sample 80 --expect-noindex --max-p95 1500 --max-p95-vs-ref 1.5
+
+  production-version:
+    if: inputs.action == 'deploy'
+    needs: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: cloudflare-production
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Build (production)
+        run: scripts/cf-migrate/build-livdar-site.sh production
+      - name: Deploy production Worker (no route; previous version kept for rollback)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+  rollback:
+    if: inputs.action == 'rollback'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare-production
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: cloudflare/livdar-site, sparse-checkout-cone-mode: false }
+      - name: Redeploy the previous Worker version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.176.0 rollback --config cloudflare/livdar-site/wrangler.jsonc --message "rollback from GitHub Actions" --yes

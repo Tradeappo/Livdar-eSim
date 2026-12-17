@@ -35,7 +35,9 @@ export function wranglerConfig({ name, target, cpuMs = CPU_MS[target] ?? CPU_MS.
     $schema: 'node_modules/wrangler/config-schema.json',
     name,
     compatibility_date: COMPAT_DATE,
-    workers_dev: true,
+    // Production is reachable only through its route once approved: a workers.dev copy of a
+    // production build would be an indexable duplicate of the site. Staging gets workers.dev.
+    workers_dev: false,
     preview_urls: false,
     limits: { cpu_ms: cpuMs },
     observability: { enabled: true, head_sampling_rate: 0.05 },

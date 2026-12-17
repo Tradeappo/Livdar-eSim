@@ -68,6 +68,8 @@ test('scaffold: FinOps defaults are present in every generated config', async ()
     assert.equal(c.routes, undefined, 'production routes are never generated');
     assert.equal(c.triggers, undefined, 'crons go to the shared dispatcher');
     assert.equal(c.env.staging.vars.LIVDAR_DEPLOY_ENV, 'staging');
+    assert.equal(c.workers_dev, false, 'production is not published on workers.dev');
+    assert.equal(c.env.staging.workers_dev, true);
   }
   assert.equal(wranglerConfig({ name: 'x', target: 'opennext-worker' }).assets.binding, 'ASSETS');
   assert.equal(wranglerConfig({ name: 'x', target: 'workers-static-assets' }).assets.not_found_handling, 'single-page-application');
@@ -121,32 +123,36 @@ test('bundle-runtime-files: only routes that render on request carry their trace
   assert.deepEqual(m.missingVars(cfg, ['A']), ['staging: A']);
 });
 
-test('secrets relay: the build log carries ciphertext only and decrypts to the requested values', async () => {
-  const { execFileSync } = await import('node:child_process');
+test('secrets providers: Neon names derived from two URIs, owner list deduplicated, no relay', async () => {
   const s = await import('../scripts/cf-migrate/secrets.mjs');
-  const { publicKey, privateKey } = s.newRelayKeys();
-  const dir = mkdtempSync(join(tmpdir(), 'relay-'));
-  try {
-    const files = s.relayFiles(['A_SECRET', 'B_SECRET', 'NOT_SET'], publicKey);
-    for (const f of files) writeFileSync(join(dir, f.file), Buffer.from(f.data, 'base64'));
-    const vj = JSON.parse(Buffer.from(files.find((f) => f.file === 'vercel.json').data, 'base64').toString());
-    assert.equal(vj.ignoreCommand, 'exit 1');
-    assert.equal(vj.buildCommand, 'node relay.mjs');
-    const fake = 'sk_test_' + 'x'.repeat(200);
-    let out = '';
-    try {
-      execFileSync(process.execPath, [join(dir, 'relay.mjs')], { env: { PATH: process.env.PATH, A_SECRET: fake, B_SECRET: 'b' }, encoding: 'utf8' });
-      assert.fail('the relay build must exit non-zero so the deployment is never served');
-    } catch (e) { out = e.stdout; assert.equal(e.status, 1); }
-    assert.ok(!out.includes(fake) && !out.includes('sk_test_'), 'no value in the log');
-    const r = s.openRelayLog(out.split('\n'), privateKey);
-    assert.equal(r.values.get('A_SECRET'), fake);
-    assert.equal(r.values.get('B_SECRET'), 'b');
-    assert.deepEqual(r.absent, ['NOT_SET']);
-    assert.throws(() => s.openRelayLog(out.split('\n').filter((l) => !l.startsWith('CFRELAY 0 ')), privateKey), /incomplete/);
-    const other = s.newRelayKeys();
-    assert.throws(() => s.openRelayLog(out.split('\n'), other.privateKey));
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+  assert.equal(s.relay, undefined, 'no route reads Vercel write-only values');
+  const pooled = 'postgresql://app_owner:p%40ss@ep-x-pooler.eu.aws.neon.tech/shop?sslmode=require&channel_binding=require';
+  const direct = 'postgresql://app_owner:p%40ss@ep-x.eu.aws.neon.tech/shop?sslmode=require&channel_binding=require';
+  const d = s.neonDerived(pooled, direct);
+  assert.equal(d.get('DATABASE_URL'), pooled);
+  assert.equal(d.get('POSTGRES_URL_NON_POOLING'), direct);
+  assert.equal(d.get('PGPASSWORD'), 'p@ss');
+  assert.equal(d.get('PGHOST_UNPOOLED'), 'ep-x.eu.aws.neon.tech');
+  assert.equal(d.get('PGDATABASE'), 'shop');
+  assert.ok(!d.get('POSTGRES_URL_NO_SSL').includes('sslmode'));
+  assert.ok(d.get('POSTGRES_PRISMA_URL').includes('pgbouncer=true'));
+  const inv = {
+    a: [{ key: 'STRIPE_SECRET_KEY', type: 'sensitive', target: 'production', branch: '' }, { key: 'DATABASE_URL', type: 'sensitive', target: 'production', branch: '' }, { key: 'GTM', type: 'plain', target: 'production', branch: '' }],
+    b: [{ key: 'STRIPE_SECRET_KEY', type: 'sensitive', target: 'production', branch: '' }, { key: 'DATABASE_URL', type: 'sensitive', target: 'production', branch: '' }],
+  };
+  const o = s.ownerList(inv, new Set(['a']));
+  assert.equal(o.names, 2);
+  assert.deepEqual(o.groups.Stripe, [{ name: 'STRIPE_SECRET_KEY', projects: ['a', 'b'] }]);
+  assert.deepEqual(o.groups['Neon / Postgres'], [{ name: 'DATABASE_URL', projects: ['b'] }]);
+  const sup = new Map([['STRIPE_SECRET_KEY', 'shared'], ['b:STRIPE_SECRET_KEY', 'own']]);
+  assert.equal(s.suppliedValue(sup, 'a', 'wa', 'STRIPE_SECRET_KEY'), 'shared');
+  assert.equal(s.suppliedValue(sup, 'b', 'wb', 'STRIPE_SECRET_KEY'), 'own');
+  assert.equal(s.providerOf('DOCUMENT_SIGNING_SECRET'), 'Internal (keep the current value)');
+  const pre = s.neonDerived(pooled, direct, 'DATABASE_');
+  assert.equal(pre.get('DATABASE_PGHOST'), 'ep-x-pooler.eu.aws.neon.tech');
+  assert.equal(pre.get('DATABASE_POSTGRES_URL_NON_POOLING'), direct);
+  assert.equal(s.providerOf('DATABASE_POSTGRES_PRISMA_URL'), 'Neon / Postgres');
+  assert.equal(s.ownerList({ z: [{ key: 'CRON_SECRET', type: 'sensitive', target: 'production', branch: '' }] }).names, 0);
 });
 
 test('secrets dedup: shared values are grouped without exposing them', async () => {

@@ -5,37 +5,35 @@
 // No value is ever printed, written to disk, committed, or seen by whoever runs it. Output is
 // names, counts and group labels only.
 //
-// Where each production value comes from, in order:
-//   1. readable  (plain / encrypted): Vercel REST API, decrypted value endpoint.
-//   2. write-only ("sensitive"): Vercel never returns these through any API, but it does give
-//      them to builds. With --relay the tool creates one throw-away build of the project:
-//        - the upload holds only a tiny script, a list of NAMES and an RSA public key that was
-//          generated in this process's memory a moment earlier;
-//        - the script encrypts the requested values to that key (RSA-OAEP-256 + AES-256-GCM)
-//          and prints only ciphertext to the build log, then exits 1;
-//        - the deployment therefore always fails: it is never served, never aliased, never
-//          promoted (autoAssignCustomDomains is also false), and vercel.json in the upload
-//          overrides the build for this deployment only (project settings are not touched);
-//        - this process reads the log, decrypts in memory, then deletes the deployment and its
-//          log. The private key never leaves memory.
-//      Cost: one short build per project (seconds of build time on the existing plan).
-//   3. --values-file KEY=VALUE (read once, never echoed) for anything still missing.
+// Where each production value comes from, in order (supported mechanisms only):
+//   1. readable (plain / encrypted): Vercel REST API, decrypted value endpoint.
+//   2. database variables injected by the Neon integration: the Neon API (NEON_API_KEY), from
+//      the map entry's "neon" block. One pooled and one direct URI give every derived name.
+//   3. --values-file: one KEY=VALUE file the owner builds once from the original providers
+//      (Stripe, Resend, ...) or from an existing secret store or local env file. A plain KEY
+//      applies to every project that needs it (a shared credential is entered once);
+//      "project:KEY" overrides it for one project. Read once, never echoed.
+//   Vercel "sensitive" values are never extracted from Vercel by any route (no build-log
+//   tricks): `owner-list` prints the deduplicated names that only their providers can supply.
 //   Nothing is regenerated: some "internal" secrets sign links already sent to customers.
 //
 // Deduplication: values are compared through an HMAC keyed with a random per-run key, so the
 // report can say "these 5 names across 4 projects are one credential" without revealing it.
 //
 // Commands:
-//   plan    --inventory env-inventory.json [--scan scan.json]       offline, names only
-//   migrate --map portfolio.json [--project name]... [--relay] [--values-file f] [--apply]
+//   plan       --inventory env-inventory.json [--scan scan.json]    offline, names only
+//   owner-list --inventory env-inventory.json [--neon-projects a,b]  offline: what only the
+//              owner can supply, one line per credential name, grouped by provider
+//   migrate    --map portfolio.json [--project name]... [--values-file f] [--apply]
 //           [--public-env-dir dir]
 //
 // portfolio.json (keep it private, it names every project):
-//   [{ "project": "<vercel project id or name>", "worker": "<worker script name>", "skip": [] }]
+//   [{ "project": "<vercel project id or name>", "worker": "<worker script name>", "skip": [],
+//      "neon": { "projectId": "...", "branchId": "...", "database": "...", "role": "..." } }]
 // --public-env-dir writes <dir>/<worker>.env with NEXT_PUBLIC_* values only (public by design,
 // they ship in client JavaScript) for the Cloudflare build, which inlines them.
 //
-// Environment: VERCEL_TOKEN, VERCEL_TEAM_ID, and for --apply CLOUDFLARE_API_TOKEN,
+// Environment: VERCEL_TOKEN, VERCEL_TEAM_ID, NEON_API_KEY (when a map entry has neon), and for --apply CLOUDFLARE_API_TOKEN,
 // CLOUDFLARE_ACCOUNT_ID. Exit codes: 0 complete, 1 names still missing, 2 usage or API error.
 
 import crypto from 'node:crypto';
@@ -43,75 +41,73 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { classify, parseValuesFile, PLATFORM_KEYS } from './sync-env.mjs';
 
-// ---------------------------------------------------------------- relay (pure parts, tested)
+// ---------------------------------------------------------------- providers (pure, tested)
 
-export const RELAY_PREFIX = 'CFRELAY';
-const CHUNK = 3000;
-
-// The script that runs inside the throw-away build. Plain Node, no dependencies.
-export const RELAY_SCRIPT = `import { readFileSync } from 'node:fs';
-import crypto from 'node:crypto';
-const names = JSON.parse(readFileSync(new URL('./names.json', import.meta.url), 'utf8'));
-const pub = readFileSync(new URL('./relay-key.pem', import.meta.url), 'utf8');
-const values = {}; const absent = [];
-for (const n of names) { if (typeof process.env[n] === 'string') values[n] = process.env[n]; else absent.push(n); }
-const key = crypto.randomBytes(32); const iv = crypto.randomBytes(12);
-const c = crypto.createCipheriv('aes-256-gcm', key, iv);
-const ct = Buffer.concat([c.update(JSON.stringify(values), 'utf8'), c.final()]);
-const ek = crypto.publicEncrypt({ key: pub, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, key);
-const blob = Buffer.from(JSON.stringify({ ek: ek.toString('base64'), iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), ct: ct.toString('base64') })).toString('base64');
-const parts = blob.match(/.{1,${CHUNK}}/g) || [];
-parts.forEach((p, i) => console.log('${RELAY_PREFIX}', i, parts.length, p));
-console.log('${RELAY_PREFIX}-ABSENT', JSON.stringify(absent));
-console.log('env relay done: this build fails on purpose and is never served');
-process.exit(1);
-`;
-
-export function relayFiles(names, publicKeyPem) {
-  const vercelJson = {
-    // Per-deployment overrides from the uploaded vercel.json; project settings stay as they are.
-    framework: null,
-    installCommand: 'echo no-install',
-    buildCommand: 'node relay.mjs',
-    outputDirectory: 'relay-output-never-created',
-    // Exit 1 means "do not skip the build" for Vercel's ignored build step.
-    ignoreCommand: 'exit 1',
-  };
-  const files = {
-    'package.json': JSON.stringify({ name: 'env-relay', private: true, type: 'module' }),
-    'relay.mjs': RELAY_SCRIPT,
-    'names.json': JSON.stringify(names),
-    'relay-key.pem': publicKeyPem,
-    'vercel.json': JSON.stringify(vercelJson),
-  };
-  return Object.entries(files).map(([file, text]) => ({ file, data: Buffer.from(text).toString('base64'), encoding: 'base64' }));
+// The names the Vercel Neon integration injects, derived from the two URIs Neon's API returns.
+// prefix: the integration's optional name prefix (for example DATABASE_ gives DATABASE_PGHOST).
+export function neonDerived(pooledUri, directUri, prefix = '') {
+  const p = new URL(pooledUri); const d = new URL(directUri);
+  const db = decodeURIComponent(d.pathname.slice(1));
+  const user = decodeURIComponent(d.username); const pass = decodeURIComponent(d.password);
+  const noSsl = (u) => { const x = new URL(u); x.searchParams.delete('sslmode'); x.searchParams.delete('channel_binding'); return x.toString(); };
+  const prisma = new URL(pooledUri); prisma.searchParams.set('pgbouncer', 'true'); prisma.searchParams.set('connect_timeout', '15');
+  const base = new Map([
+    ['DATABASE_URL', pooledUri], ['DATABASE_URL_UNPOOLED', directUri],
+    ['POSTGRES_URL', pooledUri], ['POSTGRES_URL_NON_POOLING', directUri],
+    ['POSTGRES_URL_NO_SSL', noSsl(pooledUri)], ['POSTGRES_PRISMA_URL', prisma.toString()],
+    ['PGHOST', p.hostname], ['PGHOST_UNPOOLED', d.hostname], ['POSTGRES_HOST', p.hostname],
+    ['PGUSER', user], ['POSTGRES_USER', user], ['PGPASSWORD', pass], ['POSTGRES_PASSWORD', pass],
+    ['PGDATABASE', db], ['POSTGRES_DATABASE', db],
+  ]);
+  if (!prefix) return base;
+  const out = new Map(base);
+  for (const [k, v] of base) out.set(prefix + k.replace(/^DATABASE_/, ''), v);
+  out.set(prefix + 'URL', pooledUri); out.set(prefix + 'URL_UNPOOLED', directUri);
+  return out;
 }
 
-export function newRelayKeys() {
-  return crypto.generateKeyPairSync('rsa', {
-    modulusLength: 3072,
-    publicKeyEncoding: { type: 'spki', format: 'pem' },
-    privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
-  });
+// Which original provider issues a credential, from its name (for the owner list).
+const PROVIDERS = [
+  ['Stripe', /^(NEXT_PUBLIC_)?STRIPE_/], ['Resend', /^RESEND_/], ['Neon / Postgres', /^(DATABASE_URL|DATABASE_(PG|POSTGRES_)|POSTGRES_|PG[A-Z_]+$|NEON_)/],
+  ['Vercel Blob', /^BLOB_/], ['Oblio', /^OBLIO_/], ['SMSLink', /^SMSLINK_/], ['Google', /^(GOOGLE_|GA_|NEXT_PUBLIC_GA|NEXT_PUBLIC_GTM|GTM_)/],
+  ['OpenAI', /^OPENAI_/], ['Anthropic', /^ANTHROPIC_/], ['Upstash / KV', /^(KV_|UPSTASH_|REDIS_)/], ['SMTP', /^(SMTP_|EMAIL_SERVER|MAIL_)/],
+  ['ONRC', /^ONRC_/], ['Auth', /^(NEXTAUTH_|AUTH_|JWT_|SESSION_)/],
+];
+// Secrets used only between our own systems: a new random value is safe at cutover (cron
+// calls, admin sessions). Everything else that is internal keeps its value: it signs links
+// already sent to customers, salts stored hashes, or is shared with a third party.
+export const REGENERABLE = new Set(['CRON_SECRET', 'ADMIN_SESSION_SECRET']);
+
+export function providerOf(name) {
+  if (REGENERABLE.has(name)) return 'Regenerate at cutover (no owner input)';
+  for (const [p, re] of PROVIDERS) if (re.test(name)) return p;
+  return /SECRET|SALT|SIGNING|TOKEN$/.test(name) ? 'Internal (keep the current value)' : 'Other';
 }
 
-// Lines of the build log -> { values: Map, absent: [] }. Throws if the ciphertext is incomplete.
-export function openRelayLog(lines, privateKeyPem) {
-  const parts = new Map(); let total = null; let absent = [];
-  for (const raw of lines) {
-    const line = String(raw);
-    const a = line.indexOf(RELAY_PREFIX + '-ABSENT ');
-    if (a >= 0) { absent = JSON.parse(line.slice(a + RELAY_PREFIX.length + 8)); continue; }
-    const m = line.match(new RegExp(RELAY_PREFIX + ' (\\d+) (\\d+) ([A-Za-z0-9+/=]+)'));
-    if (m) { parts.set(Number(m[1]), m[3]); total = Number(m[2]); }
+// The owner's part, deduplicated: write-only names no supported mechanism can read, one line
+// per name with the projects that need it. Database names are left out for projects whose
+// database the Neon API supplies.
+export function ownerList(inventory, neonProjects = new Set()) {
+  const need = new Map();
+  for (const [project, list] of Object.entries(inventory)) {
+    for (const e of list) {
+      if (!/production/.test(e.target) || e.branch || PLATFORM_KEYS.test(e.key)) continue;
+      if (!(e.type === 'sensitive' || e.type === 'secret')) continue;
+      if (neonProjects.has(project) && providerOf(e.key) === 'Neon / Postgres') continue;
+      if (REGENERABLE.has(e.key)) continue;
+      if (!need.has(e.key)) need.set(e.key, new Set());
+      need.get(e.key).add(project);
+    }
   }
-  if (total === null || parts.size !== total) throw new Error(`relay log incomplete (${parts.size}/${total ?? '?'} parts)`);
-  const blob = JSON.parse(Buffer.from([...Array(total).keys()].map((i) => parts.get(i)).join(''), 'base64').toString('utf8'));
-  const key = crypto.privateDecrypt({ key: privateKeyPem, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(blob.ek, 'base64'));
-  const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(blob.iv, 'base64'));
-  d.setAuthTag(Buffer.from(blob.tag, 'base64'));
-  const json = Buffer.concat([d.update(Buffer.from(blob.ct, 'base64')), d.final()]).toString('utf8');
-  return { values: new Map(Object.entries(JSON.parse(json))), absent };
+  const groups = {};
+  for (const [name, ps] of [...need].sort()) (groups[providerOf(name)] ||= []).push({ name, projects: [...ps].sort() });
+  return { names: need.size, entries: [...need.values()].reduce((a, s) => a + s.size, 0), groups };
+}
+
+// A value for project p and name k from the owner's file: "p:k" first, then "k".
+export function suppliedValue(supplied, project, worker, key) {
+  for (const k of [`${project}:${key}`, `${worker}:${key}`, key]) if (supplied.has(k)) return supplied.get(k);
+  return undefined;
 }
 
 // ---------------------------------------------------------------- dedup (pure, tested)
@@ -153,8 +149,6 @@ export function planFromInventory(inventory, used = {}) {
 
 // ---------------------------------------------------------------- API calls
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
 async function vercel(method, path, body) {
   const sep = path.includes('?') ? '&' : '?';
   const team = process.env.VERCEL_TEAM_ID ? `${sep}teamId=${process.env.VERCEL_TEAM_ID}` : '';
@@ -178,30 +172,14 @@ async function cloudflare(method, path, body) {
   return json.result;
 }
 
-// Runs the throw-away build and returns the decrypted values, in memory only.
-export async function relay(project, projectName, names) {
-  const { publicKey, privateKey } = newRelayKeys();
-  const dep = await vercel('POST', '/v13/deployments?skipAutoDetectionConfirmation=1', {
-    name: projectName,
-    project,
-    target: 'production',
-    autoAssignCustomDomains: false,
-    files: relayFiles(names, publicKey),
-    meta: { purpose: 'cf-migrate env relay, fails on purpose' },
-  });
-  try {
-    let state = dep.readyState;
-    for (let i = 0; i < 90 && !['ERROR', 'READY', 'CANCELED'].includes(state); i++) {
-      await sleep(4000);
-      state = (await vercel('GET', `/v13/deployments/${dep.id}`)).readyState;
-    }
-    if (state === 'READY') throw new Error('relay build unexpectedly succeeded; it was deleted and nothing was read');
-    const events = await vercel('GET', `/v3/deployments/${dep.id}/events?builds=1&limit=-1`);
-    const lines = (Array.isArray(events) ? events : []).map((e) => e.payload?.text ?? e.text ?? '');
-    return openRelayLog(lines, privateKey);
-  } finally {
-    await vercel('DELETE', `/v13/deployments/${dep.id}`).catch((e) => console.error(`could not delete relay deployment: ${e.message}`));
-  }
+async function neonUris(n) {
+  const q = (pooled) => new URLSearchParams({ branch_id: n.branchId, database_name: n.database, role_name: n.role, pooled: String(pooled) });
+  const get = async (pooled) => {
+    const res = await fetch(`https://console.neon.tech/api/v2/projects/${n.projectId}/connection_uri?${q(pooled)}`, { headers: { authorization: `Bearer ${process.env.NEON_API_KEY}`, accept: 'application/json' } });
+    if (!res.ok) throw new Error(`Neon connection_uri ${n.projectId} -> HTTP ${res.status}`);
+    return (await res.json()).uri;
+  };
+  return neonDerived(await get(true), await get(false));
 }
 
 // ---------------------------------------------------------------- CLI
@@ -225,6 +203,17 @@ async function cmdPlan() {
   return 0;
 }
 
+async function cmdOwnerList() {
+  const inv = JSON.parse(readFileSync(arg('--inventory'), 'utf8'));
+  const r = ownerList(inv, new Set((arg('--neon-projects') || '').split(',').filter(Boolean)));
+  console.log(`owner-supplied credentials: ${r.names} names (${r.entries} project entries)`);
+  for (const [prov, list] of Object.entries(r.groups)) {
+    console.log(`${prov}:`);
+    for (const e of list) console.log(`  ${e.name}  (${e.projects.length} project${e.projects.length > 1 ? 's' : ''}: ${e.projects.join(', ')})`);
+  }
+  return 0;
+}
+
 async function cmdMigrate() {
   if (!process.env.VERCEL_TOKEN) { console.error('missing VERCEL_TOKEN'); return 2; }
   const apply = flag('--apply');
@@ -239,18 +228,23 @@ async function cmdMigrate() {
     const proj = await vercel('GET', `/v9/projects/${encodeURIComponent(m.project)}`);
     const { envs } = await vercel('GET', `/v10/projects/${encodeURIComponent(m.project)}/env`);
     const { readable, writeOnly } = classify(envs, { target: 'production', skip: m.skip || [] });
-    const values = new Map(); const source = { api: [], relay: [], file: [], missing: [] };
+    const values = new Map(); const source = { api: [], neon: [], file: [], missing: [] };
     for (const e of readable) {
       const { value } = await vercel('GET', `/v1/projects/${encodeURIComponent(m.project)}/env/${e.id}`);
       values.set(e.key, value ?? ''); source.api.push(e.key);
     }
     let need = writeOnly.map((e) => e.key);
-    if (need.length && flag('--relay')) {
-      const r = await relay(proj.id, proj.name, need);
-      for (const n of need) if (r.values.has(n)) { values.set(n, r.values.get(n)); source.relay.push(n); }
-      need = need.filter((n) => !r.values.has(n));
+    if (need.length && m.neon) {
+      if (!process.env.NEON_API_KEY) { console.error('missing NEON_API_KEY'); return 2; }
+      const derived = await neonUris(m.neon);
+      for (const n of need) if (derived.has(n)) { values.set(n, derived.get(n)); source.neon.push(n); }
+      need = need.filter((n) => !derived.has(n));
+      derived.clear();
     }
-    for (const n of need) if (supplied.has(n)) { values.set(n, supplied.get(n)); source.file.push(n); } else source.missing.push(n);
+    for (const n of need) {
+      const v = suppliedValue(supplied, m.project, m.worker, n);
+      if (v !== undefined) { values.set(n, v); source.file.push(n); } else source.missing.push(n);
+    }
 
     if (apply) for (const [name, text] of values) await cloudflare('PUT', `/workers/scripts/${m.worker}/secrets`, { name, text, type: 'secret_text' });
     const pub = [...values].filter(([k]) => k.startsWith('NEXT_PUBLIC_'));
@@ -260,7 +254,7 @@ async function cmdMigrate() {
     }
     for (const [name, value] of values) all.push({ project: m.worker, name, value });
     missingTotal += source.missing.length;
-    console.log(`${apply ? 'APPLIED' : 'DRY RUN'} ${proj.name} -> ${m.worker}: api ${source.api.length}, relay ${source.relay.length}, file ${source.file.length}, missing ${source.missing.length}${source.missing.length ? ' (' + source.missing.sort().join(' ') + ')' : ''}`);
+    console.log(`${apply ? 'APPLIED' : 'DRY RUN'} ${proj.name} -> ${m.worker}: api ${source.api.length}, neon ${source.neon.length}, file ${source.file.length}, missing ${source.missing.length}${source.missing.length ? ' (' + source.missing.sort().join(' ') + ')' : ''}`);
     values.clear();
   }
   const groups = sharedValueGroups(all, runKey);
@@ -272,7 +266,7 @@ async function cmdMigrate() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const cmd = process.argv[2];
-  const run = cmd === 'plan' ? cmdPlan : cmd === 'migrate' ? cmdMigrate : null;
-  if (!run) { console.error('usage: secrets.mjs plan|migrate ... (see the header)'); process.exit(2); }
+  const run = { plan: cmdPlan, 'owner-list': cmdOwnerList, migrate: cmdMigrate }[cmd];
+  if (!run) { console.error('usage: secrets.mjs plan|owner-list|migrate ... (see the header)'); process.exit(2); }
   run().then((c) => process.exit(c), (e) => { console.error(String(e.message || e)); process.exit(2); });
 }

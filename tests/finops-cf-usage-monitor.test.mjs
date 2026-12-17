@@ -33,3 +33,10 @@ test('cf-usage-monitor: error rate alert needs enough requests', () => {
   const w = a.alerts.filter((x) => x.name === 'worker-error-rate').map((x) => x.worker);
   assert.deepEqual(w, ['noisy']);
 });
+
+test('cf-usage-monitor: an error burst that ended is judged on the recent window', () => {
+  const month = [{ script: 'cron', requests: 4140, errors: 840, cpuMs: 10000 }];
+  const week = [{ script: 'cron', requests: 1000, errors: 0, cpuMs: 2500 }];
+  assert.equal(assess(month, { t: T, recentRows: week }).alerts.length, 0);
+  assert.equal(assess(month, { t: T }).alerts[0].name, 'worker-error-rate');
+});

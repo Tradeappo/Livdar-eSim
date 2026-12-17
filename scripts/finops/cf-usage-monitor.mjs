@@ -3,7 +3,7 @@
 // projected against what Workers Paid includes, with alerts before the bill moves.
 //
 //   CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node scripts/finops/cf-usage-monitor.mjs \
-//        [--days 30] [--budget-usd 8] [--out dir]
+//        [--days 30] [--error-days 7] [--budget-usd 8] [--out dir]
 //   node scripts/finops/cf-usage-monitor.mjs --input rows.json      (offline, for tests)
 //
 // Workers Paid has no hard spending cap, so this is the guard: it alerts when the projected
@@ -25,11 +25,13 @@ export const PLAN = { baseUSD: 5, inclRequests: 10e6, inclCpuMs: 30e6, perMReque
 export const THRESHOLDS = {
   quotaShare: Number(process.env.FINOPS_CF_QUOTA_SHARE ?? 0.6), // alert at 60% of an included quota
   errorRate: Number(process.env.FINOPS_CF_ERROR_RATE ?? 0.05),
-  minRequestsForErrorRate: 500,
+  minRequestsForErrorRate: 200,
 };
 
-// rows: [{ script, requests, errors, cpuMs }] for a window of `days` days.
-export function assess(rows, { days = 30, budgetUSD = 8, plan = PLAN, t = THRESHOLDS } = {}) {
+// rows: [{ script, requests, errors, cpuMs }] for a window of `days` days. recentRows: the same
+// for a short recent window (default: rows). Error rates are judged on recentRows, so a failure
+// that ended weeks ago does not keep alerting while the 30-day volume still contains it.
+export function assess(rows, { days = 30, budgetUSD = 8, plan = PLAN, t = THRESHOLDS, recentRows = rows } = {}) {
   const scale = 30 / days;
   const req = rows.reduce((a, r) => a + r.requests, 0) * scale;
   const cpu = rows.reduce((a, r) => a + r.cpuMs, 0) * scale;
@@ -42,7 +44,7 @@ export function assess(rows, { days = 30, budgetUSD = 8, plan = PLAN, t = THRESH
   if (projectedUSD > budgetUSD) alerts.push({ name: 'projected-over-budget', ratio: projectedUSD / budgetUSD });
   if (reqShare > t.quotaShare) alerts.push({ name: 'requests-near-included', ratio: reqShare });
   if (cpuShare > t.quotaShare) alerts.push({ name: 'cpu-near-included', ratio: cpuShare });
-  for (const r of rows) {
+  for (const r of recentRows) {
     if (r.requests >= t.minRequestsForErrorRate && r.errors / r.requests > t.errorRate) {
       alerts.push({ name: 'worker-error-rate', worker: r.script, ratio: r.errors / r.requests });
     }
@@ -51,7 +53,7 @@ export function assess(rows, { days = 30, budgetUSD = 8, plan = PLAN, t = THRESH
 }
 
 async function fetchRows(days) {
-  const end = new Date(); end.setUTCHours(0, 0, 0, 0);
+  const end = new Date(); end.setUTCHours(0, 0, 0, 0); end.setUTCDate(end.getUTCDate() + 1);
   const start = new Date(end.getTime() - days * 86400000);
   const query = `query($a: string!, $s: Date!, $e: Date!) { viewer { accounts(filter: {accountTag: $a}) {
     workersInvocationsAdaptive(limit: 1000, filter: {date_geq: $s, date_lt: $e}) {
@@ -76,8 +78,10 @@ async function fetchRows(days) {
 async function main(argv) {
   const get = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
   const days = Number(get('--days', 30));
+  const errorDays = Number(get('--error-days', 7));
   const rows = get('--input') ? JSON.parse(readFileSync(get('--input'), 'utf8')) : await fetchRows(days);
-  const a = assess(rows, { days, budgetUSD: Number(get('--budget-usd', 8)) });
+  const recentRows = get('--input') ? rows : await fetchRows(errorDays);
+  const a = assess(rows, { days, budgetUSD: Number(get('--budget-usd', 8)), recentRows });
   console.log(`requests ${(a.reqShare * 100).toFixed(1)}% of included, CPU ${(a.cpuShare * 100).toFixed(1)}% of included (rolling ${days} days)`);
   for (const x of a.alerts) console.log(`ALERT ${x.name}${x.worker ? ' ' + x.worker : ''} ratio ${x.ratio.toFixed(2)}`);
   if (!a.alerts.length) console.log('no alerts');
