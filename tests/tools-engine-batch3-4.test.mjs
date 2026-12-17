@@ -163,3 +163,10 @@ test('country facts: driving side and travel adapter from the Wikidata snapshot'
   assert.equal(b.voltage, 'Similar');
   assert.equal(c.travelAdapter({ home: 'US', destination: 'JP' }).values.verdict, 'No adapter needed');
 });
+
+test('country data review: Poland corrected to 230 V from IEC 60038, 12 countries left to check', async () => {
+  const { COUNTRIES, DATA_REVIEW } = await import('../lib/tools-engine/data/countries.js');
+  assert.deepEqual(COUNTRIES.PL[3], [230]);
+  assert.equal(DATA_REVIEW.includes('PL'), false);
+  assert.equal(DATA_REVIEW.length, 12);
+});

@@ -26,7 +26,7 @@ import { breadcrumbSchema } from '../../../lib/seo.js';
 import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
-import { localizeTool, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
+import { localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
@@ -66,7 +66,7 @@ function localizedRelated(lang, base) {
   const routed = routedLocalizedPages().filter((p) => p.lang === lang && p.enSlug !== base.slug);
   const first = (base.related || []).map((s) => routed.find((p) => p.enSlug === s)).filter(Boolean);
   const rest = routed.filter((p) => !first.includes(p));
-  return [...first, ...rest].slice(0, 6).map((p) => ({ ...localizeTool(engineToolBySlug(p.enSlug), lang), href: localizedPath(lang, p.slug) }));
+  return [...first, ...rest].slice(0, 6).map(localizedCard);
 }
 
 export default function EngineToolPage({ slug, lang }) {

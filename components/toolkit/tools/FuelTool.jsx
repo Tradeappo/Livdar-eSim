@@ -7,20 +7,57 @@ import { readNumber } from '../../../lib/toolkit/validate.js';
 import { formatMoney, formatNumber, CURRENCIES } from '../../../lib/toolkit/money.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { NumberInput, Select, Segmented, Check, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
+import { FUEL_L10N } from '../../../lib/tools-engine/i18n/toolkit-fuel.js';
 
-const COUNTRY_OPTIONS = [{ value: '', label: 'My own price' }, ...Object.entries(fuel.countries).map(([code, c]) => ({ value: code, label: c.name }))];
-const FUELS = [{ value: 'petrol95', label: 'Petrol' }, { value: 'diesel', label: 'Diesel' }, { value: 'lpg', label: 'LPG' }, { value: 'electric', label: 'Electric' }];
+// English strings: the published page. Other languages come from FUEL_L10N
+// (lib/tools-engine/i18n/toolkit-fuel.js) with the same keys.
+const EN = {
+  fuel: 'Fuel', fuels: { petrol95: 'Petrol', diesel: 'Diesel', lpg: 'LPG', electric: 'Electric' },
+  distance: 'Distance one way', consumption: 'Consumption', priceIn: 'Average price in', ownPrice: 'My own price',
+  pricePerKwh: 'Price per kWh', pricePerGallon: 'Price per gallon', pricePerLitre: 'Price per litre', people: 'People sharing', extras: 'Tolls and parking', round: 'Round trip',
+  unitsAndCurrency: 'Units and currency', units: 'Units', metric: 'km, litres', imperial: 'miles, gallons', gallon: 'Gallon', usGallon: 'US gallon', ukGallon: 'Imperial (UK) gallon', currency: 'Currency',
+  hint: (d) => `Average prices: European Commission Weekly Oil Bulletin, week of ${d}. © European Union, CC BY 4.0; converted to EUR per litre.`,
+  resultTitle: 'Fuel cost', check: 'Check the values marked above.', total: 'Total', roundTrip: ', round trip', perPersonLine: 'per person',
+  fuelWord: 'fuel', electricityWord: 'electricity', tollsWord: 'tolls and parking', perPerson: 'Per person', fuelUsed: 'Fuel used', energyUsed: 'Energy used', per100km: 'Per 100 km', per100mi: 'Per 100 miles',
+  explain: (country, kind, d) => `Price: ${country} national average for ${kind === 'diesel' ? 'diesel' : kind === 'lpg' ? 'LPG' : 'Euro-super 95'} including taxes, week of ${d}, from the European Commission Weekly Oil Bulletin (© European Union, CC BY 4.0), converted from EUR per 1,000 litres to EUR per litre. Not a live pump price.`,
+  noPrice: (kind) => `The bulletin has no ${kind.toUpperCase()} price for this country. Enter your own.`,
+};
 
-export default function FuelTool() {
-  const { box, touch, complete } = useToolAnalytics('road-trip-fuel-cost-calculator');
+// readNumber writes English messages; a localized page rewrites them.
+function localError(err, label, t) {
+  if (!err || !t.err) return err;
+  const rest = err.slice(label.length);
+  const fill = (k, n) => t.err[k].replace('{label}', label).replace('{n}', n ?? '');
+  if (rest === ' is required.') return fill('required');
+  if (rest === ' must be a number.') return fill('number');
+  if (rest === ' must be a whole number.') return fill('whole');
+  const m = rest.match(/^ must be at (least|most) (.+)\.$/);
+  if (m) return fill(m[1] === 'least' ? 'min' : 'max', m[2]);
+  return err;
+}
+
+export default function FuelTool({ lang = 'en' }) {
+  const pack = lang !== 'en' ? FUEL_L10N[lang] : null;
+  const t = pack ? pack.tool : EN;
+  const locale = pack ? pack.locale : 'en-GB';
+  // Decimal comma in the boxes for languages that write it; readNumber accepts both.
+  const dec = (s) => (pack && new Intl.NumberFormat(locale).format(1.5).includes(',') ? String(s).replace('.', ',') : String(s));
+  const regionName = useMemo(() => { try { return new Intl.DisplayNames([locale], { type: 'region' }); } catch { return null; } }, [locale]);
+  const countryName = (code) => (pack && regionName ? regionName.of(code) : fuel.countries[code].name);
+  const COUNTRY_OPTIONS = [{ value: '', label: t.ownPrice }, ...Object.keys(fuel.countries).map((code) => ({ value: code, label: countryName(code) })).sort((a, b) => (pack ? a.label.localeCompare(b.label, locale) : 0))];
+  const FUELS = ['petrol95', 'diesel', 'lpg', 'electric'].map((value) => ({ value, label: t.fuels[value] }));
+  const startCountry = pack ? pack.defaults.country : '';
+  const startPrice = startCountry && fuel.countries[startCountry]?.petrol95 ? dec(fuel.countries[startCountry].petrol95.toFixed(3)) : '1.80';
+
+  const { box, touch, complete } = useToolAnalytics('road-trip-fuel-cost-calculator', pack ? { lang, path: `/${lang}/toolkit/${pack.slug}/` } : {});
   const [units, setUnits] = useState('metric');
   const [distance, setDistance] = useState('500');
-  const [consumption, setConsumption] = useState('6.5');
+  const [consumption, setConsumption] = useState(dec('6.5'));
   const [mpgKind, setMpgKind] = useState('mpg-us');
   const [kind, setKind] = useState('petrol95');
-  const [country, setCountry] = useState('');
-  const [price, setPrice] = useState('1.80');
-  const [currency, setCurrency] = useState('EUR');
+  const [country, setCountry] = useState(startCountry);
+  const [price, setPrice] = useState(startPrice);
+  const [currency, setCurrency] = useState(pack ? pack.defaults.currency : 'EUR');
   const [people, setPeople] = useState('1');
   const [extras, setExtras] = useState('0');
   const [round, setRound] = useState(false);
@@ -37,15 +74,16 @@ export default function FuelTool() {
     const v = fuel.countries[code] && fuel.countries[code][k];
     if (v) {
       setCurrency('EUR');
-      setPrice(imperial ? (v * (mpgKind === 'mpg-uk' ? L_PER_UK_GAL : L_PER_US_GAL)).toFixed(2) : v.toFixed(3));
+      setPrice(dec(imperial ? (v * (mpgKind === 'mpg-uk' ? L_PER_UK_GAL : L_PER_US_GAL)).toFixed(2) : v.toFixed(3)));
     }
   };
 
-  const dist = readNumber(distance, { label: 'Distance', min: 0, max: 100000 });
-  const cons = readNumber(consumption, { label: 'Consumption', min: 0.1, max: electric ? 100 : imperial ? 200 : 50 });
-  const pr = readNumber(price, { label: 'Price', min: 0, max: 1000 });
-  const ppl = readNumber(people, { label: 'People', min: 1, max: 60, integer: true });
-  const ex = readNumber(extras, { label: 'Tolls and parking', min: 0, max: 100000, required: false });
+  const rd = (raw, o) => { const r = readNumber(raw, o); return pack ? { ...r, error: localError(r.error, o.label, t) } : r; };
+  const dist = rd(distance, { label: pack ? t.distance : 'Distance', min: 0, max: 100000 });
+  const cons = rd(consumption, { label: pack ? t.consumption : 'Consumption', min: 0.1, max: electric ? 100 : imperial ? 200 : 50 });
+  const pr = rd(price, { label: pack ? t.pricePerLitre : 'Price', min: 0, max: 1000 });
+  const ppl = rd(people, { label: pack ? t.people : 'People', min: 1, max: 60, integer: true });
+  const ex = rd(extras, { label: t.extras, min: 0, max: 100000, required: false });
 
   const consumptionUnit = electric ? (imperial ? 'kwh100mi' : 'kwh100km') : imperial ? mpgKind : 'l100km';
   const priceUnit = electric ? 'per-l' : imperial ? (mpgKind === 'mpg-uk' ? 'per-uk-gal' : 'per-us-gal') : 'per-l';
@@ -60,7 +98,9 @@ export default function FuelTool() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
-  const money = (n) => formatMoney(n, currency);
+  const money = (n) => formatMoney(n, currency, pack ? { locale } : undefined);
+  const num = (v, d) => (pack ? formatNumber(v, d, locale) : formatNumber(v, d));
+  const day = pack ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(fuel.asOf + 'T00:00:00Z')) : formatDate(fuel.asOf);
   const quantityUnit = electric ? 'kWh' : imperial ? (mpgKind === 'mpg-uk' ? 'UK gal' : 'US gal') : 'L';
   const quantity = result ? (electric ? result.quantity : imperial ? result.quantity / (mpgKind === 'mpg-uk' ? L_PER_UK_GAL : L_PER_US_GAL) : result.quantity) : 0;
   const bulletin = country && !electric ? fuel.countries[country] : null;
@@ -69,51 +109,51 @@ export default function FuelTool() {
   return (
     <div className="tk-tool" ref={box}>
       <div className="tk-inputs">
-        <Segmented label="Fuel" value={kind} onChange={(v) => { touch('fuel'); setKind(v); if (country) applyCountry(country, v); }} options={FUELS} name="fuel" />
+        <Segmented label={t.fuel} value={kind} onChange={(v) => { touch('fuel'); setKind(v); if (country) applyCountry(country, v); }} options={FUELS} name="fuel" />
         <div className="tk-grid-2">
-          <NumberInput label="Distance one way" value={distance} onChange={(v) => { touch('distance'); setDistance(v); }} error={dist.error} suffix={imperial ? 'mi' : 'km'} name="distance" />
-          <NumberInput label="Consumption" value={consumption} onChange={(v) => { touch('consumption'); setConsumption(v); }} error={cons.error} suffix={electric ? (imperial ? 'kWh/100 mi' : 'kWh/100 km') : imperial ? 'mpg' : 'L/100 km'} name="consumption" />
+          <NumberInput label={t.distance} value={distance} onChange={(v) => { touch('distance'); setDistance(v); }} error={dist.error} suffix={imperial ? 'mi' : 'km'} name="distance" />
+          <NumberInput label={t.consumption} value={consumption} onChange={(v) => { touch('consumption'); setConsumption(v); }} error={cons.error} suffix={electric ? (imperial ? 'kWh/100 mi' : 'kWh/100 km') : imperial ? 'mpg' : 'L/100 km'} name="consumption" />
           {!electric ? (
-            <Select label="Average price in" value={country} onChange={(v) => { touch('country'); applyCountry(v); }} options={COUNTRY_OPTIONS} name="country" />
+            <Select label={t.priceIn} value={country} onChange={(v) => { touch('country'); applyCountry(v); }} options={COUNTRY_OPTIONS} name="country" />
           ) : null}
-          <NumberInput label={electric ? 'Price per kWh' : imperial ? 'Price per gallon' : 'Price per litre'} value={price} onChange={(v) => { touch('price'); setPrice(v); setCountry(''); }} error={pr.error} suffix={currency} name="price" />
-          <NumberInput label="People sharing" value={people} onChange={(v) => { touch('people'); setPeople(v); }} error={ppl.error} inputMode="numeric" name="people" />
-          <NumberInput label="Tolls and parking" value={extras} onChange={(v) => { touch('extras'); setExtras(v); }} error={ex.error} suffix={currency} name="extras" />
+          <NumberInput label={electric ? t.pricePerKwh : imperial ? t.pricePerGallon : t.pricePerLitre} value={price} onChange={(v) => { touch('price'); setPrice(v); setCountry(''); }} error={pr.error} suffix={currency} name="price" />
+          <NumberInput label={t.people} value={people} onChange={(v) => { touch('people'); setPeople(v); }} error={ppl.error} inputMode="numeric" name="people" />
+          <NumberInput label={t.extras} value={extras} onChange={(v) => { touch('extras'); setExtras(v); }} error={ex.error} suffix={currency} name="extras" />
         </div>
-        <Check label="Round trip" checked={round} onChange={(v) => { touch('round'); setRound(v); }} name="round" />
+        <Check label={t.round} checked={round} onChange={(v) => { touch('round'); setRound(v); }} name="round" />
         <details className="tk-more tk-options">
-          <summary>Units and currency</summary>
+          <summary>{t.unitsAndCurrency}</summary>
           <div className="tk-grid-2">
-            <Segmented label="Units" value={units} onChange={(v) => { touch('units'); setUnits(v); setCountry(''); }} options={[{ value: 'metric', label: 'km, litres' }, { value: 'imperial', label: 'miles, gallons' }]} name="units" />
+            <Segmented label={t.units} value={units} onChange={(v) => { touch('units'); setUnits(v); setCountry(''); }} options={[{ value: 'metric', label: t.metric }, { value: 'imperial', label: t.imperial }]} name="units" />
             {imperial && !electric ? (
-              <Select label="Gallon" value={mpgKind} onChange={(v) => { touch('gallon'); setMpgKind(v); setCountry(''); }} options={[{ value: 'mpg-us', label: 'US gallon' }, { value: 'mpg-uk', label: 'Imperial (UK) gallon' }]} name="gallon" />
+              <Select label={t.gallon} value={mpgKind} onChange={(v) => { touch('gallon'); setMpgKind(v); setCountry(''); }} options={[{ value: 'mpg-us', label: t.usGallon }, { value: 'mpg-uk', label: t.ukGallon }]} name="gallon" />
             ) : null}
-            <Select label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
+            <Select label={t.currency} value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
           </div>
         </details>
-        {!electric ? <p className="tk-hint">Average prices: European Commission Weekly Oil Bulletin, week of {formatDate(fuel.asOf)}. © European Union, CC BY 4.0; converted to EUR per litre.</p> : null}
+        {!electric ? <p className="tk-hint">{t.hint(day)}</p> : null}
       </div>
-      <Result title="Fuel cost">
-        {!result ? <Notice tone="warn">Check the values marked above.</Notice> : (
+      <Result title={t.resultTitle}>
+        {!result ? <Notice tone="warn">{t.check}</Notice> : (
           <>
             <div className="tk-total-card">
-              <span>Total{round ? ', round trip' : ''}</span>
+              <span>{t.total}{round ? t.roundTrip : ''}</span>
               <strong>{money(result.total)}</strong>
-              {ppl.value > 1 ? <em>{money(result.perPerson)} per person</em> : null}
+              {ppl.value > 1 ? <em>{money(result.perPerson)} {t.perPersonLine}</em> : null}
               {result.extras ? (
                 <>
                   <div className="tk-split-bar" aria-hidden="true"><span style={{ width: fuelShare + '%' }} /><span style={{ width: 100 - fuelShare + '%' }} /></div>
-                  <small>{money(result.fuelCost)} {electric ? 'electricity' : 'fuel'} + {money(result.extras)} tolls and parking</small>
+                  <small>{money(result.fuelCost)} {electric ? t.electricityWord : t.fuelWord} + {money(result.extras)} {t.tollsWord}</small>
                 </>
               ) : null}
             </div>
             <div className="tk-stats">
-              <Stat label="Per person" value={money(result.perPerson)} />
-              <Stat label={electric ? 'Energy used' : 'Fuel used'} value={`${formatNumber(quantity, 1)} ${quantityUnit}`} sub={`${formatNumber(imperial ? result.km / 1.609344 : result.km)} ${imperial ? 'mi' : 'km'}`} />
-              <Stat label={imperial ? 'Per 100 miles' : 'Per 100 km'} value={money(imperial ? result.per100km * 1.609344 : result.per100km)} />
+              <Stat label={t.perPerson} value={money(result.perPerson)} />
+              <Stat label={electric ? t.energyUsed : t.fuelUsed} value={`${num(quantity, 1)} ${quantityUnit}`} sub={`${num(imperial ? result.km / 1.609344 : result.km)} ${imperial ? 'mi' : 'km'}`} />
+              <Stat label={imperial ? t.per100mi : t.per100km} value={money(imperial ? result.per100km * 1.609344 : result.per100km)} />
             </div>
-            {bulletin ? <p className="tk-explain">Price: {bulletin.name} national average for {kind === 'diesel' ? 'diesel' : kind === 'lpg' ? 'LPG' : 'Euro-super 95'} including taxes, week of {formatDate(fuel.asOf)}, from the European Commission Weekly Oil Bulletin (© European Union, CC BY 4.0), converted from EUR per 1,000 litres to EUR per litre. Not a live pump price.</p> : null}
-            {country && !electric && !(fuel.countries[country] || {})[kind] ? <Notice tone="warn">The bulletin has no {kind.toUpperCase()} price for this country. Enter your own.</Notice> : null}
+            {bulletin ? <p className="tk-explain">{t.explain(countryName(country), kind, day)}</p> : null}
+            {country && !electric && !(fuel.countries[country] || {})[kind] ? <Notice tone="warn">{t.noPrice(kind)}</Notice> : null}
           </>
         )}
       </Result>

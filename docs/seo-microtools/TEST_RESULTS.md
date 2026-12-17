@@ -1,4 +1,15 @@
-# Test results (2026-12-17, branch feature/livdar-tools-batch-2)
+# Test results (2026-12-17, second pass: fuel de and pl, Poland voltage)
+
+| Check | Result |
+|---|---|
+| `npm test` (whole repository) | 877 tests: 870 pass, 0 fail, 7 skipped (skips pre-existing) |
+| `tests/tools-engine-i18n.test.mjs` | 11 pass, including fuel de and pl: complete strings, lengths, examples, noindex, production routes nothing, preview alternates en, de, pl |
+| `npm run qa`, `npm run regression`, `npm run dashcheck` | passed, no undeclared change, 0 dash variants |
+| `next build` (preview) | Success; 104 English engine pages, 28 localized pages, 7 hubs |
+| `next build` with `VERCEL_ENV=production` | Success; no localized page (no spritkostenrechner, no kalkulator-paliwa) |
+| Browser, local preview build, 390 px | 139 pages (104 English, 28 localized, 7 hubs): 200, result shown, noindex, no overflow, no console error; de shows 62,82 € and Deutschland, pl shows 43,16 € and Polska; errors in the page language |
+
+# Test results (2026-12-17, first pass, branch feature/livdar-tools-batch-2)
 
 | Check | Result |
 |---|---|

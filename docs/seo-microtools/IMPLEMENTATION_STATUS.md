@@ -59,3 +59,9 @@ sitemap and the hub.
 - Sitemaps, canonical, hreflang and linking: `SEO_ARCHITECTURE.md`.
 - Illustrations: `ILLUSTRATION_MANIFEST.md` and `.csv` regenerated (104 engine tools plus the existing ones).
 - Nothing was merged or published.
+
+## Status on 2026-12-17, second pass (branch feature/livdar-tools-batch-2)
+
+- Fuel cost calculator localized in German (`/de/toolkit/spritkostenrechner/`) and Polish (`/pl/toolkit/kalkulator-paliwa/`), preview only, noindex, no sitemap or hreflang change on production (`LOCALIZATION.md`). Localized pages: 28 (26 engine, 2 toolkit).
+- Travel adapter checker: Poland corrected to 230 V from IEC 60038; 12 countries still to check, the IEC site blocks automated access (`COUNTRY_DATA_REVIEW.md`). The tool stays HOLD.
+- Nothing was merged or published.

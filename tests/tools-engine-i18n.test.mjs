@@ -14,19 +14,21 @@ import { LOCALE_PACKS, LOCALIZED_PAGES, localizeTool, routedLocalizedPages, loca
 import { MESSAGES_L10N } from '../lib/tools-engine/i18n/ui.js';
 import { LOCALES } from '../lib/i18n.js';
 
+const ENGINE_PAGES = LOCALIZED_PAGES.filter((p) => p.kind === 'engine');
 const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url))));
 const DASH = /[\u2010-\u2015\u2212]/;
 const PROD = { VERCEL_ENV: 'production' };
 
 test('localized pages: 26 pages in 7 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(LOCALIZED_PAGES.length, 26);
+  assert.equal(ENGINE_PAGES.length, 26);
+  assert.equal(LOCALIZED_PAGES.length, 28);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'id', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
     const slugs = LOCALIZED_PAGES.filter((p) => p.lang === lang).map((p) => p.slug);
     assert.equal(new Set(slugs).size, slugs.length, lang);
   }
-  for (const p of LOCALIZED_PAGES) {
+  for (const p of ENGINE_PAGES) {
     const t = engineToolBySlug(p.enSlug);
     assert.ok(t && t.slug, p.enSlug);
     assert.ok(['APPROVED', 'HOLD'].includes(t.status), p.enSlug);
@@ -36,7 +38,7 @@ test('localized pages: 26 pages in 7 languages, unique slugs per language, each 
 });
 
 test('every translated tool is complete: page text, all inputs, options, outputs and examples', () => {
-  for (const p of LOCALIZED_PAGES) {
+  for (const p of ENGINE_PAGES) {
     const base = engineToolBySlug(p.enSlug);
     const t = LOCALE_PACKS[p.lang].tools[p.enSlug];
     const where = `${p.lang}:${p.enSlug}`;
@@ -65,7 +67,7 @@ test('every translated tool is complete: page text, all inputs, options, outputs
 });
 
 test('worked examples compute in every language and their assumptions are translated', () => {
-  for (const p of LOCALIZED_PAGES) {
+  for (const p of ENGINE_PAGES) {
     const tool = localizeTool(engineToolBySlug(p.enSlug), p.lang);
     const ex = exampleResults(tool, tool.needsPlaces ? places : null);
     assert.ok(ex.length > 0, p.slug);
@@ -119,7 +121,7 @@ test('publication: nothing localized is routed, indexable or in hreflang on prod
   assert.deepEqual(routedLocalizedPages(PROD), []);
   for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
   for (const p of LOCALIZED_PAGES) assert.equal(toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD), null);
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 26);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 28);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 0);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
@@ -161,8 +163,11 @@ test('edge: the localized path list matches the packs, and the market redirect l
   const edge = await import('../lib/tools-engine/i18n/edge-paths.js');
   const { decide } = await import('../lib/routing.js');
   const fromPacks = {};
-  for (const p of LOCALIZED_PAGES) (fromPacks[p.lang] ??= []).push(p.slug);
+  for (const p of ENGINE_PAGES) (fromPacks[p.lang] ??= []).push(p.slug);
   assert.deepEqual(edge.LOCALIZED_TOOLKIT_SLUGS, fromPacks);
+  const fromToolkit = {};
+  for (const p of LOCALIZED_PAGES.filter((x) => x.kind === 'toolkit')) (fromToolkit[p.lang] ??= []).push(p.slug);
+  assert.deepEqual(edge.LOCALIZED_TOOLKIT_TOOL_SLUGS, fromToolkit);
   for (const k of edge.APPROVED_LOCALIZATIONS) {
     const [lang, en] = k.split(':');
     const p = LOCALIZED_PAGES.find((x) => x.lang === lang && x.enSlug === en);
@@ -179,4 +184,32 @@ test('edge: the localized path list matches the packs, and the market redirect l
   if (process.env.VERCEL_ENV !== 'production' && process.env.LIVDAR_ENGINE_PREVIEW !== '0') {
     assert.equal(decide('/pt/toolkit/aeroporto-mais-proximo/', null).action, 'pass');
   }
+});
+
+test('fuel cost calculator: de and pl versions complete, routed on preview only, examples from the bulletin', async () => {
+  const { FUEL_L10N } = await import('../lib/tools-engine/i18n/toolkit-fuel.js');
+  const fuel = JSON.parse(fs.readFileSync(new URL('../lib/toolkit/data/fuel-prices.json', import.meta.url)));
+  const { tripCost } = await import('../lib/toolkit/calc/fuel.js');
+  assert.deepEqual(Object.keys(FUEL_L10N).sort(), ['de', 'pl']);
+  assert.equal(FUEL_L10N.de.slug, 'spritkostenrechner');
+  assert.equal(FUEL_L10N.pl.slug, 'kalkulator-paliwa');
+  const EN_KEYS = ['fuel', 'fuels', 'distance', 'consumption', 'priceIn', 'ownPrice', 'pricePerKwh', 'pricePerGallon', 'pricePerLitre', 'people', 'extras', 'round', 'unitsAndCurrency', 'units', 'metric', 'imperial', 'gallon', 'usGallon', 'ukGallon', 'currency', 'hint', 'resultTitle', 'check', 'total', 'roundTrip', 'perPersonLine', 'fuelWord', 'electricityWord', 'tollsWord', 'perPerson', 'fuelUsed', 'energyUsed', 'per100km', 'per100mi', 'explain', 'noPrice', 'err'];
+  for (const [lang, t] of Object.entries(FUEL_L10N)) {
+    for (const k of EN_KEYS) assert.ok(t.tool[k] !== undefined, `${lang} tool.${k}`);
+    assert.ok(t.title.endsWith('| LIVDAR') && t.title.length <= 75, `${lang} title ${t.title.length}`);
+    assert.ok(t.description.length >= 70 && t.description.length <= 175, `${lang} description ${t.description.length}`);
+    assert.equal(t.faq.length, 3); assert.equal(t.method.length, 4); assert.ok(t.limits.length >= 3); assert.equal(t.examples.length, 2);
+    const all = JSON.stringify({ ...t, tool: { ...t.tool, hint: t.tool.hint('x'), explain: t.tool.explain('X', 'diesel', 'x'), noPrice: t.tool.noPrice('lpg') } });
+    assert.ok(!DASH.test(all), `${lang} dash`);
+    assert.ok(fuel.countries[t.defaults.country].petrol95 > 0);
+    const p = LOCALIZED_PAGES.find((x) => x.kind === 'toolkit' && x.lang === lang);
+    assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
+    assert.ok(routedLocalizedPages({}).some((x) => x.slug === t.slug));
+    assert.ok(!routedLocalizedPages(PROD).some((x) => x.slug === t.slug));
+  }
+  // The German example equals the calculation with the German bulletin price.
+  const a = tripCost({ distance: 300, consumption: 6.5, price: fuel.countries.DE.petrol95, roundTrip: true, people: 2 });
+  assert.ok(FUEL_L10N.de.examples[0].result.includes(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(a.total)));
+  assert.equal(toolAlternates('road-trip-fuel-cost-calculator', '/en/toolkit/road-trip-fuel-cost-calculator/', PROD), null);
+  assert.deepEqual(toolAlternates('road-trip-fuel-cost-calculator', '/en/toolkit/road-trip-fuel-cost-calculator/', {}).map((x) => x[0]), ['en', 'de', 'pl']);
 });

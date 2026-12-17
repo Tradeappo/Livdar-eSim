@@ -12,11 +12,12 @@ import '../../../toolkit.css';
 import { notFound } from 'next/navigation';
 import ToolPage from '../../../../components/toolkit/ToolPage.jsx';
 import EngineToolPage from '../../../../components/toolkit/engine/EngineToolPage.jsx';
+import LocalizedToolPage from '../../../../components/toolkit/LocalizedToolPage.jsx';
 import { TOOL_SLUGS, TOOLKIT_LOCALE, getTool, toolPath } from '../../../../lib/toolkit/registry.js';
 import { engineToolBySlug } from '../../../../lib/tools-engine/tools.js';
 import { routedEngineTools, isRoutedEngineSlug, engineRobots } from '../../../../lib/tools-engine/routing.js';
 import { buildMetadata } from '../../../../lib/seo.js';
-import { routedLocalizedPages, localizeTool, localizedPath, localizedRobots, toolAlternates } from '../../../../lib/tools-engine/i18n/index.js';
+import { routedLocalizedPages, localizeTool, localizedPath, localizedRobots, toolAlternates, TOOLKIT_L10N } from '../../../../lib/tools-engine/i18n/index.js';
 import { getLocale } from '../../../../lib/i18n.js';
 import { absolute } from '../../../../lib/routes.js';
 
@@ -37,11 +38,16 @@ export async function generateMetadata({ params }) {
   if (lang !== TOOLKIT_LOCALE) {
     const p = routedLocal(lang, slug);
     if (!p) return {};
-    const t = localizeTool(engineToolBySlug(p.enSlug), lang);
+    const t = p.kind === 'toolkit' ? TOOLKIT_L10N[p.enSlug][lang] : localizeTool(engineToolBySlug(p.enSlug), lang);
     return buildMetadata({ title: t.title, description: t.description, path: localizedPath(lang, slug), locale: lang, robots: localizedRobots(p), alternates: hreflang(toolAlternates(p.enSlug, toolPath(p.enSlug))) });
   }
   const tool = getTool(slug);
-  if (tool) return buildMetadata({ title: tool.title, description: tool.description, path: toolPath(slug), locale: TOOLKIT_LOCALE });
+  if (tool) {
+    // Alternates only when a localized version is routed in this build (and
+    // on production only once approved): the published head is unchanged.
+    const alt = hreflang(toolAlternates(slug, toolPath(slug)));
+    return buildMetadata({ title: tool.title, description: tool.description, path: toolPath(slug), locale: TOOLKIT_LOCALE, ...(alt ? { alternates: alt } : {}) });
+  }
   if (!isRoutedEngineSlug(slug)) return {};
   const e = engineToolBySlug(slug);
   const alternates = hreflang(toolAlternates(slug, toolPath(slug)));
@@ -53,6 +59,7 @@ export default async function Page({ params }) {
   if (lang !== TOOLKIT_LOCALE) {
     const p = routedLocal(lang, slug);
     if (!p) notFound();
+    if (p.kind === 'toolkit') return <LocalizedToolPage enSlug={p.enSlug} lang={lang} />;
     return <EngineToolPage slug={p.enSlug} lang={lang} />;
   }
   if (getTool(slug)) return <ToolPage slug={slug} />;

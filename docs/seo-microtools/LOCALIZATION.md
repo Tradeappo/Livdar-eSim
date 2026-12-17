@@ -7,7 +7,7 @@ formatting `format.js`; routing and alternates `index.js`; edge path list
 
 ## What is localized
 
-26 pages in 7 languages, each a full translation of an existing English engine
+26 engine pages in 7 languages (plus the two fuel pages below), each a full translation of an existing English engine
 tool (name, title, description, H1, intro, labels, options, outputs, short
 answer, method, limits, worked example titles, assumptions, errors and
 warnings, CTA text). Numbers, money, dates and plurals use the language's
@@ -44,12 +44,38 @@ the tool.
 - Sitemap: one `{lang}-toolkit` sitemap per language, only once the language
   has an approved page.
 
+## Fuel cost calculator, de and pl (toolkit localization)
+
+The published English tool `road-trip-fuel-cost-calculator` now has two
+localized versions, chosen for the measured organic demand in the private
+register (Germany and Poland are the two largest fuel calculator markets
+measured):
+
+| Language | Localized URL | Start country, currency |
+|---|---|---|
+| de | `/de/toolkit/spritkostenrechner/` | Deutschland, EUR |
+| pl | `/pl/toolkit/kalkulator-paliwa/` | Polska, EUR (PLN selectable) |
+
+Code: `lib/tools-engine/i18n/toolkit-fuel.js` (all page and tool strings),
+`components/toolkit/LocalizedToolPage.jsx` (page), `FuelTool({ lang })` (the
+same component as English; English output is unchanged), `lib/toolkit/money.js`
+(locale aware money and numbers). Prices come from the same EU Weekly Oil
+Bulletin file as the English tool; worked examples are computed from it, not
+written by hand. Country names come from `Intl.DisplayNames`. Decimal comma is
+accepted in inputs. Errors are translated. Analytics receive only the language
+and the path, never inputs.
+
+Same rules as the engine pages: preview only, noindex, no sitemap entry and no
+hreflang until `de:road-trip-fuel-cost-calculator` and
+`pl:road-trip-fuel-cost-calculator` are listed in `APPROVED_LOCALIZATIONS`
+and the localized slugs in `APPROVED_LOCALIZED_SLUGS`. On previews the English
+fuel page shows the en, de, pl and x-default alternates so they can be checked.
+One page per language: no country or city variants.
+
+Possible next languages for this tool (measured demand, not started): pt, hu, ro.
+
 ## Not localized (remaining work)
 
-- The published Fuel cost tool (`road-trip-fuel-cost-calculator`) uses its own
-  component and registry; localizing it needs that component converted to the
-  engine or its own string tables. Deferred; this is the largest measured
-  demand among localizable tools.
 - Header, footer, app dock and quick links stay English (Pulse, Areas, Work,
   Stay, Move are product names).
 - Regulated, medical and HOLD-only tools are not translated until approved in
@@ -57,10 +83,10 @@ the tool.
 
 ## Checks
 
-`tests/tools-engine-i18n.test.mjs` (10 tests): page count and unique slugs,
+`tests/tools-engine-i18n.test.mjs` (11 tests, including the fuel de and pl test): page count and unique slugs,
 complete translations, title and description lengths, examples compute in the
 page language, formatting per locale, currency defaults, production routes
-nothing, preview routes 26, sitemaps and alternates under a simulated
+nothing, preview routes 28, sitemaps and alternates under a simulated
 approval, edge path list equal to the packs, no dash variants. Browser check at
-390 px on a local preview build: 26 pages and 7 hubs answer 200 with
+390 px on a local preview build: 26 engine pages, the 2 fuel pages and 7 hubs answer 200 with
 `lang` set, result shown, noindex, no overflow and no console error.
