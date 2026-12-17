@@ -13,6 +13,8 @@
     "test": "node --test tests/*.test.mjs",
     "qa": "node scripts/quality-gate.mjs",
     "dashcheck": "node scripts/dash-check.mjs",
+    "seo:sensitive": "node scripts/seo/sensitive-data-check.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
     "similarity": "node scripts/similarity-check.mjs",
     "media": "node scripts/fetch-media.mjs",
     "baseline": "node scripts/seo-baseline.mjs > reports/seo-baseline.json",

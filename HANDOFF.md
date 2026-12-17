@@ -361,11 +361,11 @@ this source may state a typical daytime high or an overnight low, and
 | Community | 0 ready | `community-listings-verified` (first party or nothing) |
 
 **Transport was measured and refused, so do not spend units on it again.**
-`airports.guide` has real volume and prohibitive difficulty: median 43 over
-fifteen airports, Split 93, Dubrovnik 88, Narita 71. The airport's own site
-holds its own name. `transport.route-from-market` is the mirror image:
-difficulty 0 and 1, and 0 to 150 searches a month. Both keep their entries
-with the measurement attached.
+`airports.guide` has real volume and prohibitive difficulty across the
+fifteen airports measured. The airport's own site holds its own name.
+`transport.route-from-market` is the mirror image: near-zero difficulty and
+very little demand. Both keep their entries with the measurement attached
+(figures in the private seo-data repository).
 
 **Beware of cannibalisation.** `weather.city-month` and
 `destinations.city-hub` overlap the already published `city-month` and the

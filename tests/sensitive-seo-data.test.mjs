@@ -1,0 +1,59 @@
+// No commercial SEO research in this public repository (scripts/seo/sensitive-data-check.mjs).
+// Runs in `npm test`, so the atlas-ci workflow enforces it on every push.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { scanText, check, isBaselined } from '../scripts/seo/sensitive-data-check.mjs';
+
+const rules = (path, text) => scanText(path, text).map((f) => f.rule);
+
+test('figures in prose are caught', () => {
+  assert.deepEqual(rules('a.md', 'the demand is 10 and 20 searches a month.'), ['searches_count']);
+  assert.deepEqual(rules('a.md', 'a few searches a month'), ['searches_a_month']);
+  assert.deepEqual(rules('a.md', 'about 1,220,000 searches in the US'), ['searches_count']);
+  assert.deepEqual(rules('a.md', 'search volume: 49,500'), ['search_volume_figure']);
+  assert.deepEqual(rules('a.md', 'easy, KD 4'), ['kd_figure']);
+  assert.deepEqual(rules('a.md', 'CPC $1.11 in the US'), ['cpc_figure']);
+  assert.deepEqual(rules('a.md', 'competitor page ETV 435711'), ['etv_figure']);
+  assert.deepEqual(rules('a.md', 'estimated monthly traffic of 2,293'), ['traffic_projection']);
+});
+
+test('research tables and exports are caught', () => {
+  assert.deepEqual(rules('a.md', '| Tool | Volume / KD |\n|---|---|\n| tip | 450,000 / 18 |'), ['research_md_table']);
+  assert.deepEqual(rules('a.csv', 'keyword,search_volume,cpc\nkm to miles,450000,0.5\n'), ['research_table']);
+  assert.deepEqual(rules('a.tsv', 'Keyword\tVolume\tKD\nx\t1\t2\n'), ['research_table']);
+  assert.deepEqual(rules('a.json', '{"keyword": "kg to lbs", "volume": 1220000}'), ['research_json']);
+  assert.deepEqual(rules('a.js', "const K = [{ keyword: 'kg to lbs', volume: 1220000 }];"), ['research_literal']);
+});
+
+test('ordinary engineering text is not flagged', () => {
+  for (const [path, text] of [
+    ['units.js', "export function volumeConvert({ value, from, to }) { return convertUnits({ value, from, to }, 'volume'); }"],
+    ['tools.js', "inputs: [{ name: 'volume', type: 'number', min: 0, value: 50 }]"],
+    ['a.md', 'Evidence: DataForSEO Google Ads volume and Labs keyword difficulty measured on 2026-12-17, stored in seo-data.'],
+    ['a.md', 'Moving volume calculator: 3 rooms, 25 m3.'],
+    ['a.md', 'The Ahrefs connection had no API units; nothing was bought.'],
+    ['a.md', '| # | Idea | Demand | Decision |\n|---|---|---|---|\n| 12 | Tip | measured | Yes |'],
+    ['a.json', '{"slug": "kg-to-lbs", "volume": 3}'],
+  ]) assert.deepEqual(rules(path, text), [], path + ': ' + text);
+});
+
+test('the baseline lists only existing paths, each with a reason', () => {
+  const b = JSON.parse(readFileSync(new URL('../scripts/seo/sensitive-data-baseline.json', import.meta.url), 'utf8'));
+  const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n');
+  for (const e of b.paths) {
+    assert.ok(e.reason && e.reason.length > 10, 'reason missing for ' + (e.path || e.prefix));
+    const hit = e.path ? tracked.includes(e.path) : tracked.some((f) => f.startsWith(e.prefix));
+    assert.ok(hit, 'baseline entry matches no tracked file: ' + (e.path || e.prefix));
+  }
+  assert.equal(isBaselined('docs/seo-microtools/LOCALIZATION.md'), false);
+  assert.equal(isBaselined('lib/tools-engine/tools.js'), false);
+});
+
+test('no tracked file outside the baseline carries SEO research figures', () => {
+  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean);
+  const findings = check(files);
+  assert.deepEqual(findings.map((f) => `${f.path}:${f.line} [${f.rule}] ${f.sample}`), [],
+    'move these figures to the private seo-data repository (write "measured, see seo-data")');
+});

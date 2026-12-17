@@ -1,0 +1,116 @@
+{
+  "reviewed": "2026-12-17",
+  "rule": "Only paths that live code or workflows read today. Each entry needs the owner's approval and a reason. Nothing new is added here for convenience: new research goes to the private seo-data repository.",
+  "paths": [
+    {
+      "prefix": "data/atlas/",
+      "reason": "Atlas pipeline: lib/atlas (eligibility-pages, ondemand, verticals, markets, serp, sitemap-pages) and the atlas-keywords, atlas-publish and atlas-search-console workflows read measurements, probes, competitors, serp, lots and launches at build and run time.",
+      "owner_decision": "migrate to derived eligibility flags or a private source"
+    },
+    {
+      "prefix": "reports/atlas/",
+      "reason": "Written and read by the atlas-monitor, atlas-ingest and atlas-publish workflows and scripts/atlas.",
+      "owner_decision": "migrate"
+    },
+    {
+      "prefix": "reports/ahrefs-export-2026-09-28/",
+      "reason": "Read by scripts/atlas/atlas-monitor.mjs, build-disavow.py and internal-links.mjs.",
+      "owner_decision": "migrate"
+    },
+    {
+      "prefix": "lib/atlas/",
+      "reason": "Atlas library code and its embedded research constants.",
+      "owner_decision": "migrate constants with the data"
+    },
+    {
+      "prefix": "scripts/atlas/",
+      "reason": "Atlas pipeline scripts.",
+      "owner_decision": "keep code, move data"
+    },
+    {
+      "path": "reports/atlas-cohort-candidates-2026-09-28.md",
+      "reason": "Atlas cohort history, referenced from Atlas reports.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "reports/search-universe.html",
+      "reason": "Atlas research report, September 2026.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "reports/handoff.html",
+      "reason": "Atlas handoff report, September 2026.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "reports/SESSION-2026-09-25-launch.md",
+      "reason": "Atlas session report.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "reports/SESSION-2026-09-24-cohort-002.md",
+      "reason": "Atlas session report.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "reports/SESSION-2026-09-25-analytics-cta.md",
+      "reason": "Atlas session report.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "reports/USER-ACTIONS-REQUIRED.md",
+      "reason": "Atlas owner checklist.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "data/keyword-research.json",
+      "reason": "eSIM keyword research (Ahrefs). Read by lib/atlas/markets.js and scripts/research-core.mjs.",
+      "owner_decision": "migrate to seo-data with a derived market list"
+    },
+    {
+      "path": "data/keyword-expansion-markets.json",
+      "reason": "eSIM keyword research. Read by lib/atlas/markets.js and research scripts.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "data/keyword-expansion-eu.json",
+      "reason": "eSIM keyword research. Read by scripts/research-core.mjs and taxonomy-funnel.mjs.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "data/keyword-expansion-asia.json",
+      "reason": "eSIM keyword research. Read by research scripts.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "data/keyword-expansion-deep.json",
+      "reason": "eSIM keyword research. Read by research scripts.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "data/keyword-expansion-connectivity.json",
+      "reason": "eSIM keyword research. Read by research scripts.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "data/market-audit.json",
+      "reason": "Written and read by scripts/market-audit.mjs and plan-report.mjs.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "data/plan-report.json",
+      "reason": "Read by scripts/cluster-priority.mjs, page-inventory.mjs, research-core.mjs and others.",
+      "owner_decision": "migrate"
+    },
+    {
+      "path": "reports/next-lots.md",
+      "reason": "Atlas planning report, September 2026.",
+      "owner_decision": "move to seo-data"
+    },
+    {
+      "path": "tests/fixtures/atlas-dataset.json",
+      "reason": "Synthetic test fixture (invented places such as alphaburg, marked fixture: true); not research data.",
+      "owner_decision": "none"
+    }
+  ]
+}
