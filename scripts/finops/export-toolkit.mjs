@@ -17,7 +17,8 @@
 //   en/toolkit/**                    the hub and every registry tool, HTML (+ RSC .txt payloads)
 //   toolkit-assets/_next/**          JS/CSS chunks. assetPrefix keeps them away from the main
 //                                    site's /_next/, so both builds can share livdar.com.
-//   toolkit/art/**, img/og-default.png   only the public files the pages actually reference
+//   toolkit/**                       the Toolkit's public namespace (art, data fetched at run time)
+//   img/og-default.png, ...          other public files only when the pages reference them
 //   sitemap/en-toolkit.xml           the same entries app/sitemap.js serves (production only)
 //   404.html                         Toolkit-styled not-found page (served with status 404)
 //   _headers                         security headers; staging adds X-Robots-Tag noindex
@@ -64,6 +65,9 @@ const buildEnv = {
   // Staging must not report into production analytics.
   NEXT_PUBLIC_GTM_ID: TARGET === 'production' ? GTM_ID : '',
   NEXT_PUBLIC_CLARITY_ID: TARGET === 'production' ? CLARITY_ID : '',
+  // Defence in depth for the Tools Engine (feature branch): its routing still reads VERCEL_ENV,
+  // which is empty here, so without this a production export would route HOLD/BLOCKED tools.
+  ...(TARGET === 'production' ? { LIVDAR_ENGINE_PREVIEW: '0' } : {}),
   NEXT_TELEMETRY_DISABLED: '1',
   NODE_ENV: 'production',
 };
@@ -93,7 +97,7 @@ async function main() {
   // The isolated app: root layout + Toolkit routes + their CSS. lib/ and components/ are
   // symlinked, not copied, so the export compiles the repository's exact source.
   for (const f of ['app/globals.css', 'app/shop.css', 'app/toolkit.css', 'app/[lang]/layout.jsx', 'app/[lang]/toolkit']) await copyIn(f);
-  for (const d of ['lib', 'components', 'node_modules', 'package.json']) await symlink(join(root, d), join(work, d));
+  for (const d of ['lib', 'components', 'public', 'node_modules', 'package.json']) await symlink(join(root, d), join(work, d));
   // The root layout declares dynamicParams = true for the Atlas (on-demand pages on Vercel),
   // which `output: 'export'` rejects. In the isolated copy only, that route-config export is
   // closed and the layout's params are narrowed to the Toolkit locale. The rendering code is
@@ -137,12 +141,35 @@ export default {
   // Assemble only what the Toolkit serves.
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  await cp(join(built, 'en', 'toolkit'), join(out, 'en', 'toolkit'), { recursive: true });
+  // Every /{lang}/toolkit/ tree the build produced (English today; the Tools Engine adds
+  // localized trees, which only a staging build routes until a localization is approved).
+  const langs = [];
+  for (const e of await readdir(built, { withFileTypes: true })) {
+    if (e.isDirectory() && /^[a-z]{2}(?:-[A-Za-z]{2,4})?$/.test(e.name) && existsSync(join(built, e.name, 'toolkit'))) {
+      langs.push(e.name);
+      await cp(join(built, e.name, 'toolkit'), join(out, e.name, 'toolkit'), { recursive: true });
+    }
+  }
   await mkdir(join(out, 'toolkit-assets'), { recursive: true });
   await cp(join(built, '_next'), join(out, 'toolkit-assets', '_next'), { recursive: true });
   if (existsSync(join(built, '404.html'))) await cp(join(built, '404.html'), join(out, '404.html'));
 
-  // Public files: copy exactly the ones the HTML references.
+  // A page that rendered notFound() is written as an ordinary HTML file, which a static host
+  // would serve with status 200 (a soft 404). Vercel answers 404 for it. Drop such pages so
+  // the Worker's not_found_handling answers 404 as well.
+  const droppedNotFound = [];
+  for (const f of (await walk(out)).filter((x) => x.endsWith('/index.html') && !x.startsWith(join(out, 'toolkit-assets')))) {
+    if ((await readFile(f, 'utf8')).includes('NEXT_HTTP_ERROR_FALLBACK;404')) {
+      const dir = dirname(f);
+      droppedNotFound.push('/' + relative(out, dir).split(sep).join('/') + '/');
+      for (const x of ['index.html', 'index.txt']) await rm(join(dir, x), { force: true });
+    }
+  }
+
+  // The Toolkit's own public namespace is shipped whole: tool scripts fetch data from it at
+  // run time (e.g. /toolkit/data/*.json in the Tools Engine), which no HTML attribute shows.
+  if (existsSync(join(root, 'public', 'toolkit'))) await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit'), { recursive: true });
+  // Other public files: copy exactly the ones the HTML references.
   const htmlFiles = (await walk(out)).filter((f) => f.endsWith('.html'));
   const referenced = new Set();
   const missing = [];
@@ -193,7 +220,9 @@ export default {
 
   // Verification of the artifact itself.
   const { TOOL_SLUGS, TOOLKIT_BASE, toolPath } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
-  const expectPaths = [TOOLKIT_BASE, ...TOOL_SLUGS.map(toolPath)];
+  // Pages that must exist: the original registry, plus (production) every URL the production
+  // sitemap publishes, which on the Tools Engine branch includes the APPROVED engine tools.
+  const expectPaths = [...new Set([TOOLKIT_BASE, ...TOOL_SLUGS.map(toolPath), ...(TARGET === 'production' ? entries.map((e) => new URL(e.url).pathname) : [])])];
   const problems = [];
   for (const p of expectPaths) {
     const f = join(out, p, 'index.html');
@@ -205,6 +234,17 @@ export default {
     if (TARGET !== 'production' && !/noindex/.test(robots || '')) problems.push(`staging page not noindex: ${p}`);
     if (/(?:src|href)="\/_next\//.test(html)) problems.push('unprefixed /_next/ reference in ' + p);
     if (!/<h1[\s>]/.test(html)) problems.push('no h1 on ' + p);
+  }
+  // Publication gate: a production artifact may contain exactly the pages the production
+  // sitemap publishes (APPROVED registry entries), never a HOLD/BLOCKED/preview-only page.
+  if (TARGET === 'production') {
+    const published = new Set(entries.map((e) => new URL(e.url).pathname));
+    for (const f of htmlFiles) {
+      const rel = '/' + relative(out, f).split(sep).join('/');
+      if (!/^\/[^/]+\/toolkit\//.test(rel) || !rel.endsWith('/index.html')) continue;
+      const page = rel.slice(0, -'index.html'.length);
+      if (!published.has(page)) problems.push('page not in the production sitemap (unapproved?): ' + page);
+    }
   }
   // Every prefixed chunk the HTML references must be in the artifact.
   for (const f of htmlFiles) {
@@ -236,12 +276,13 @@ export default {
   const manifest = {
     target: TARGET, commit, generatedAt: new Date().toISOString(), buildSeconds,
     pages: expectPaths, fileCount: inventory.length, totalBytes: bytes,
-    indexable: TARGET === 'production', assetPrefix: ASSET_PREFIX, problems, files: inventory,
+    indexable: TARGET === 'production', assetPrefix: ASSET_PREFIX, languages: langs, droppedNotFound, problems, files: inventory,
   };
   await writeFile(join(outRoot, `${TARGET}.manifest.json`), JSON.stringify(manifest, null, 2) + '\n');
   await rm(work, { recursive: true, force: true });
 
-  console.log(`Toolkit ${TARGET} artifact: ${relative(root, out)} — ${inventory.length} files, ${(bytes / 1024).toFixed(0)} KiB, ${expectPaths.length} pages, build ${buildSeconds}s`);
+  const pageCount = inventory.filter((x) => /^\/[^/]+\/toolkit\/.*index\.html$/.test(x.path)).length;
+  console.log(`Toolkit ${TARGET} artifact: ${relative(root, out)} — ${inventory.length} files, ${(bytes / 1024).toFixed(0)} KiB, ${pageCount} pages (${langs.join(', ')}), ${droppedNotFound.length} not-found page(s) dropped, build ${buildSeconds}s`);
   if (problems.length) {
     console.error('Artifact problems:\n - ' + [...new Set(problems)].join('\n - '));
     process.exit(1);
