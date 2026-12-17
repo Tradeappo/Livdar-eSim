@@ -146,7 +146,7 @@ run). Preview only, noindex, not in the sitemap, like every localized page.
 - New localized formats: dates (`isoDate`), clock times (`clock`) and the
   fit check (`yesNo`).
 - Sunrise and sunset in German and Spanish were not made: their measured
-  demand is 10 and 20 searches a month.
+  demand is too low (figures in seo-data).
 
 Total: 43 engine pages and 5 Toolkit pages localized on preview.
 
