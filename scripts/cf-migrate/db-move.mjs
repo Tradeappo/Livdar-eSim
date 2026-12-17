@@ -15,17 +15,28 @@
 //     names and counts only, never row contents;
 //   - the source checksums are taken again after the copy: if they changed, writes happened
 //     during the copy and the run fails (repeat it inside a write freeze).
+//   - --keep-backup DIR keeps an ENCRYPTED copy of the dump (AES-256-GCM, key derived with
+//     scrypt from the passphrase in the variable named by --backup-key-env) plus a manifest with
+//     its SHA-256 and the per-table row counts and checksums (no row contents). Keep DIR outside
+//     the repository and the passphrase in a password manager; without both the file is useless.
 // Rollback is the source itself: it is not modified, and the old connection string keeps
-// working until the source project is deleted, which this tool never does.
+// working until the source project is deleted, which this tool never does. The encrypted
+// backup is a second rollback point that survives the source.
 //
 // Usage:
 //   SRC_URL=... DST_URL=... node scripts/cf-migrate/db-move.mjs --from-env SRC_URL --to-env DST_URL
 //        [--apply] [--verify-only] [--allow-nonempty] [--json report.json]
+//        [--keep-backup DIR --backup-key-env VAR]
+//   DST_URL=... KEY=... node scripts/cf-migrate/db-move.mjs --restore-from DIR/db.dump.enc
+//        --to-env DST_URL --backup-key-env KEY [--apply] [--allow-nonempty]
+//     restores an encrypted backup and verifies the result against its manifest.
 // Without --apply it runs the preflight only. Use the DIRECT (unpooled) connection strings.
 // Exit codes: 0 identical, 1 differences or preflight failure, 2 usage.
 
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'node:crypto';
+import { closeSync, createReadStream, createWriteStream, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -104,6 +115,56 @@ export function compareStates(a, b) {
   return diffs;
 }
 
+// Encrypted backup format: MAGIC | salt (16) | iv (12) | AES-256-GCM ciphertext | tag (16).
+const MAGIC = Buffer.from('LVDB1');
+const HEAD = MAGIC.length + 16 + 12;
+const deriveKey = (pass, salt) => scryptSync(pass, salt, 32, { N: 1 << 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
+
+export function checkPassphrase(pass) {
+  if (!pass || pass.length < 20) throw new Error('backup passphrase missing or shorter than 20 characters');
+  return pass;
+}
+
+export async function encryptFile(input, output, pass) {
+  const salt = randomBytes(16); const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', deriveKey(checkPassphrase(pass), salt), iv);
+  const out = createWriteStream(output, { mode: 0o600 });
+  out.write(Buffer.concat([MAGIC, salt, iv]));
+  await pipeline(createReadStream(input), cipher, out, { end: false });
+  out.end(cipher.getAuthTag());
+  await new Promise((res, rej) => { out.on('finish', res); out.on('error', rej); });
+}
+
+export async function decryptFile(input, output, pass) {
+  const size = statSync(input).size;
+  if (size < HEAD + 16) throw new Error('backup file too short');
+  const fd = openSync(input, 'r');
+  const head = Buffer.alloc(HEAD); readSync(fd, head, 0, HEAD, 0);
+  const tag = Buffer.alloc(16); readSync(fd, tag, 0, 16, size - 16);
+  closeSync(fd);
+  if (!head.subarray(0, MAGIC.length).equals(MAGIC)) throw new Error('not a db-move backup');
+  const salt = head.subarray(MAGIC.length, MAGIC.length + 16);
+  const iv = head.subarray(MAGIC.length + 16, HEAD);
+  const decipher = createDecipheriv('aes-256-gcm', deriveKey(checkPassphrase(pass), salt), iv);
+  decipher.setAuthTag(tag);
+  try {
+    await pipeline(createReadStream(input, { start: HEAD, end: size - 17 }), decipher, createWriteStream(output, { mode: 0o600 }));
+  } catch (e) {
+    rmSync(output, { force: true });
+    throw new Error('backup could not be decrypted: wrong passphrase or the file was altered');
+  }
+}
+
+export async function sha256File(file) {
+  const h = createHash('sha256');
+  await pipeline(createReadStream(file), h);
+  return h.digest('hex');
+}
+
+// What the manifest records about a database: enough to prove a restore is complete, nothing
+// that reveals a row.
+export const stateSummary = (st) => ({ schema: st.schema, extensions: st.extensions, sequences: st.sequences, sums: st.sums });
+
 function serverMajor(url) { return Number(sql(url, 'SHOW server_version_num')) / 10000 | 0; }
 function clientMajor(cmd) { return Number((execFileSync(cmd, ['--version'], { encoding: 'utf8' }).match(/(\d+)\./) || [])[1]); }
 
@@ -112,15 +173,58 @@ function state(url) {
   return { ...inv, sums: tableChecksums(url, inv.tables) };
 }
 
+async function restore(argv, get, step, report) {
+  const file = get('--restore-from');
+  const dst = process.env[get('--to-env') || ''];
+  const pass = process.env[get('--backup-key-env') || ''];
+  if (!dst || !pass) { console.error('usage: --restore-from FILE --to-env VAR --backup-key-env VAR'); return 2; }
+  const manifest = JSON.parse(readFileSync(file.replace(/\.enc$/, '') + '.manifest.json', 'utf8'));
+  const digest = await sha256File(file);
+  if (digest !== manifest.sha256) { step('FAIL backup checksum does not match its manifest'); return 1; }
+  step(`backup checksum matches its manifest (taken ${manifest.at}, ${Object.keys(manifest.state.sums).length} tables)`);
+  const dMaj = serverMajor(dst);
+  if (dMaj < manifest.sourceMajor) { step('FAIL target major version is older than the backup source'); return 1; }
+  const dstTables = inventory(dst).tables.length;
+  if (dstTables && !argv.includes('--allow-nonempty')) { step(`FAIL target already has ${dstTables} tables`); return 1; }
+  if (!argv.includes('--apply')) { step('preflight passed; rerun with --apply to restore'); return 0; }
+  const work = mkdtempSync(join(tmpdir(), 'dbrestore-'));
+  try {
+    const dump = join(work, 'db.dump');
+    await decryptFile(file, dump, pass);
+    run('pg_restore', ['--no-owner', '--no-acl', '--exit-on-error', '-d', pgEnv(dst).PGDATABASE, dump], dst);
+    step('restore finished');
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+    step('temporary decrypted dump deleted');
+  }
+  const copy = state(dst);
+  const diffs = compareStates(manifest.state, copy);
+  report.tables = Object.fromEntries(Object.entries(manifest.state.sums).map(([n, t]) => [n, { rows: t.rows, identical: !!copy.sums[n] && copy.sums[n].rows === t.rows && copy.sums[n].sum === t.sum }]));
+  if (diffs.length) { step(`FAIL restore differs from the backup: ${diffs.join('; ')}`); return 1; }
+  step(`verified against the manifest: schema, extensions, ${copy.sequences.length} sequences and ${copy.tables.length} tables identical`);
+  return 0;
+}
+
 async function main(argv) {
   const get = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
+  const report = { at: new Date().toISOString(), steps: [] };
+  const step = (s) => { report.steps.push(s); console.log(s); };
+  if (get('--restore-from')) {
+    const code = await restore(argv, get, step, report);
+    if (get('--json')) writeFileSync(get('--json'), JSON.stringify(report, null, 2));
+    return code;
+  }
   const src = process.env[get('--from-env') || ''];
   const dst = process.env[get('--to-env') || ''];
   if (!src || !dst) { console.error('usage: --from-env VAR --to-env VAR (variables holding the direct connection strings)'); return 2; }
   const apply = argv.includes('--apply');
   const verifyOnly = argv.includes('--verify-only');
-  const report = { at: new Date().toISOString(), steps: [] };
-  const step = (s) => { report.steps.push(s); console.log(s); };
+  const backupDir = get('--keep-backup');
+  const pass = backupDir ? process.env[get('--backup-key-env') || ''] : null;
+  if (backupDir) {
+    try { checkPassphrase(pass); } catch (e) { console.error(`${e.message}: set it in the variable named by --backup-key-env`); return 2; }
+    if (verifyOnly) { console.error('--keep-backup needs a copy, not --verify-only'); return 2; }
+  }
 
   const sMaj = serverMajor(src); const dMaj = serverMajor(dst); const cMaj = clientMajor('pg_dump');
   step(`source Postgres ${sMaj}, target Postgres ${dMaj}, pg_dump ${cMaj}`);
@@ -140,6 +244,15 @@ async function main(argv) {
       const dump = join(work, 'db.dump');
       run('pg_dump', ['-Fc', '--no-owner', '--no-acl', '-f', dump], src);
       step('dump written to a private temporary directory');
+      if (backupDir) {
+        mkdirSync(backupDir, { recursive: true, mode: 0o700 });
+        const stamp = report.at.replace(/[:.]/g, '-');
+        const enc = join(backupDir, `db-${stamp}.dump.enc`);
+        await encryptFile(dump, enc, pass);
+        const manifest = { at: report.at, sourceMajor: sMaj, cipher: 'aes-256-gcm, scrypt N=32768 r=8 p=1', sha256: await sha256File(enc), bytes: statSync(enc).size, state: stateSummary(before) };
+        writeFileSync(enc.replace(/\.enc$/, '') + '.manifest.json', JSON.stringify(manifest, null, 2), { mode: 0o600 });
+        step(`encrypted backup kept: ${enc} (+ manifest)`);
+      }
       run('pg_restore', ['--no-owner', '--no-acl', '--exit-on-error', '-d', pgEnv(dst).PGDATABASE, dump], dst);
       step('restore finished');
     } finally {

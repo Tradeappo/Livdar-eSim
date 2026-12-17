@@ -39,7 +39,7 @@ Consequences:
 | `scripts/cf-migrate/secrets.mjs` | The one secret migration utility. `plan` and `owner-list` deduplicate names across the portfolio; `migrate` takes each value from the Vercel API (readable), the Neon API (database variables) or one owner values file, compares values by HMAC under a per-run random key to report shared credentials, and PUTs them to the Worker's secrets. Output is names and counts only. |
 | `scripts/cf-migrate/sync-env.mjs` | Single-project predecessor of `secrets.mjs` (kept for its classifier and values-file parser). |
 | `scripts/cf-migrate/bundle-runtime-files.mjs` | Copies the data files that server-rendered routes read at request time (from Next's `.nft.json` traces) into the Worker as Data modules, checks a size budget, the wrangler `rules` globs and the required runtime vars. Fails the build instead of shipping a Worker that 500s. |
-| `scripts/cf-migrate/db-move.mjs` | Copies one Postgres database to another (`pg_dump -Fc`, `pg_restore`) and proves the copy: schema fingerprint, extensions, sequences, per-table row count and content checksum, plus a check that the source did not change meanwhile. Connection strings only from env vars. |
+| `scripts/cf-migrate/db-move.mjs` | Copies one Postgres database to another (`pg_dump -Fc`, `pg_restore`) and proves the copy: schema fingerprint, extensions, sequences, per-table row count and content checksum, plus a check that the source did not change meanwhile. Optionally keeps an encrypted backup with a manifest and restores it with the same verification. Connection strings and the passphrase only from env vars. |
 | `scripts/finops/cf-usage-monitor.mjs` | Rolling 30-day requests and CPU per Worker from the Analytics API, projected against the Paid inclusions and a monthly budget; alerts on budget, 60% of a quota and Worker error rate. Prints ratios only. |
 | `docs/finops/cf-app-deploy.workflow.yml` | Template for an app repository: manual dispatch, staging build and deploy, parity and performance gate, production version upload behind a required reviewer, one-command rollback. |
 | `cloudflare/cron-dispatcher/` | One Worker, one Cron Trigger, every scheduled job of every project (Vercel Cron semantics: GET with `Authorization: Bearer <CRON_SECRET>`), so the Free plan's 5-trigger limit is never the reason to upgrade. |
@@ -133,15 +133,25 @@ each database is copied to a Neon-managed organization:
 
 1. Create the target project (same Postgres major or newer, same region).
 2. Start a write freeze (maintenance or read-only flag; pause scheduled jobs).
-3. `SRC_URL=... DST_URL=... node scripts/cf-migrate/db-move.mjs --from-env SRC_URL --to-env DST_URL --apply`
+3. `SRC_URL=... DST_URL=... BACKUP_KEY=... node scripts/cf-migrate/db-move.mjs --from-env SRC_URL --to-env DST_URL --apply --keep-backup DIR --backup-key-env BACKUP_KEY`
    (the client must be at least the source's major version). It refuses a non-empty target,
-   deletes its temporary dump, and exits 1 if any table, sequence, extension or the schema
-   differs, or if the source changed during the copy.
-4. Put the new connection string in the Worker secret, redeploy, end the freeze.
-5. Rollback: put the old string back. The source is never modified or deleted by the tool.
+   exits 1 if any table, sequence, extension or the schema differs, or if the source changed
+   during the copy, and deletes its plaintext dump. With `--keep-backup` it keeps an encrypted
+   copy (AES-256-GCM, key derived with scrypt from a passphrase of at least 20 characters) and
+   a manifest with the file's SHA-256 and per-table row counts and checksums. `DIR` must be
+   outside the repository and outside CI artifacts; the passphrase goes in a password manager.
+4. Prove the backup restores before relying on it: `--restore-from DIR/<file>.dump.enc --to-env
+   SCRATCH_URL --backup-key-env BACKUP_KEY --apply` into an empty scratch database checks the
+   SHA-256, decrypts to a private temporary directory, restores, deletes the plaintext and
+   compares the result with the manifest. A wrong passphrase or an altered file is refused.
+5. Put the new connection string in the Worker secret, redeploy, run the app's tests against
+   it, end the freeze.
+6. Rollback: put the old string back. The source is never modified or deleted by the tool, and
+   the Vercel team is cancelled only after every app has run on its new database; the encrypted
+   backup is a second rollback point that survives the source.
 
-Vercel Blob objects are copied to R2 and stored URLs rewritten before cancellation (R2 writes
-need the owner's approval).
+Vercel Blob objects are copied before cancellation to an object store the portfolio already
+pays for, or to R2 (R2 writes need the owner's approval), and stored URLs are rewritten.
 
 ## FinOps protections that stay on during the migration
 

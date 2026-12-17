@@ -174,3 +174,32 @@ test('secrets dedup: shared values are grouped without exposing them', async () 
   assert.equal(p.writeOnly, 1);
   assert.deepEqual(p.sharedNames, [{ name: 'A', projects: 2 }]);
 });
+
+test('db-move: encrypted backup round trip, tamper and wrong passphrase refused, states compared', async () => {
+  const { encryptFile, decryptFile, sha256File, compareStates, checkPassphrase } = await import('../scripts/cf-migrate/db-move.mjs');
+  const { readFileSync, statSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'dbmove-test-'));
+  try {
+    const plain = join(dir, 'db.dump');
+    const data = Buffer.alloc(300_000).map((_, i) => (i * 31) & 0xff);
+    writeFileSync(plain, data);
+    const pass = 'correct horse battery staple 42';
+    await encryptFile(plain, join(dir, 'db.dump.enc'), pass);
+    const enc = readFileSync(join(dir, 'db.dump.enc'));
+    assert.equal(enc.subarray(0, 5).toString(), 'LVDB1');
+    assert.equal(enc.includes(data.subarray(1000, 1064)), false, 'ciphertext does not contain the plaintext');
+    assert.equal(statSync(join(dir, 'db.dump.enc')).mode & 0o777, 0o600);
+    await decryptFile(join(dir, 'db.dump.enc'), join(dir, 'out'), pass);
+    assert.deepEqual(readFileSync(join(dir, 'out')), data);
+    assert.equal(await sha256File(join(dir, 'out')), await sha256File(plain));
+    await assert.rejects(decryptFile(join(dir, 'db.dump.enc'), join(dir, 'bad'), 'a different passphrase here'), /wrong passphrase or the file was altered/);
+    const tampered = Buffer.from(enc); tampered[5000] ^= 1;
+    writeFileSync(join(dir, 'tampered.enc'), tampered);
+    await assert.rejects(decryptFile(join(dir, 'tampered.enc'), join(dir, 'bad2'), pass), /altered/);
+    assert.throws(() => checkPassphrase('short'), /20 characters/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  const a = { schema: 'x', extensions: 'pgcrypto', sequences: ['public.s=5'], sums: { 'public.t': { rows: 2, sum: 'h' } } };
+  assert.deepEqual(compareStates(a, structuredClone(a)), []);
+  assert.deepEqual(compareStates(a, { ...a, sums: { 'public.t': { rows: 2, sum: 'z' } } }), ['table public.t: same row count, different content']);
+  assert.deepEqual(compareStates(a, { ...a, sequences: ['public.s=4'] }), ['2 sequence values']);
+});

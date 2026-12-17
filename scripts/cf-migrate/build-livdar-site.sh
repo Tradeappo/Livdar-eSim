@@ -32,6 +32,18 @@ node scripts/cf-migrate/bundle-runtime-files.mjs --project . --out .open-next \
   --wrangler wrangler.jsonc --require-var LIVDAR_DEPLOY_ENV --max-mb 24 \
   --exclude data/atlas/cohorts/by-group/city-weather-pages.json
 
+# Prerendered pages live in the incremental cache. With the static-assets cache this is a local
+# copy into .open-next/assets (no remote write, no KV or R2): without it every prerendered page
+# would be rendered again on request.
+npx opennextjs-cloudflare populateCache local $([ "$KIND" = staging ] && echo '--env staging')
+FILES=$(find .open-next/assets -type f | wc -l)
+BIG=$(find .open-next/assets -type f -size +25M | wc -l)
+echo "static assets: $FILES files, $BIG over 25 MiB"
+if [ "$FILES" -gt 20000 ] || [ "$BIG" -gt 0 ]; then
+  echo "FAIL static assets exceed the per-version limits (20,000 files, 25 MiB a file)" >&2
+  exit 1
+fi
+
 # Keep the copied config for the deploy step that follows in the same job.
 trap - EXIT
 echo "built .open-next for $KIND; deploy with: npx wrangler deploy $([ "$KIND" = staging ] && echo '--env staging')"
