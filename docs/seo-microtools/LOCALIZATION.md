@@ -146,9 +146,19 @@ run). Preview only, noindex, not in the sitemap, like every localized page.
 - New localized formats: dates (`isoDate`), clock times (`clock`) and the
   fit check (`yesNo`).
 - Sunrise and sunset in German and Spanish were not made: their measured
-  demand is 10 and 20 searches a month.
+  demand is too low (figures in the private register).
 
-Total: 43 engine pages and 5 Toolkit pages localized on preview.
+Leave accrual, added in the seventh pass from the other session's measured
+demand in Polish and Portuguese (figures in the private register): `pl/toolkit/kalkulator-urlopu/` (26 days by
+default, hint on the 20 or 26 days of the Kodeks pracy, art. 154) and
+`pt/toolkit/calculadora-ferias-proporcionais/` (30 days, CLT art. 130). Both
+state how the law rounds (a started month counts as full in Poland, 15 days
+or more count as a month in Brazil) and that the tool does not round. The
+German travel expense report is not localized: German searches expect
+the tax-free meal allowances (Verpflegungspauschalen), which the tool does not
+apply.
+
+Total: 45 engine pages and 5 Toolkit pages localized on preview.
 
 ## Market defaults (2026-12-17, seventh pass)
 

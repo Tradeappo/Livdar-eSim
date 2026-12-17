@@ -149,4 +149,6 @@ blocked tools are not built.
   automated-client check; the texts were verified earlier in
   REGULATED_SOURCES_VERIFICATION.md and are not fetched again). Fuel bulletin
   snapshot 2026-12-07, travel advice 2026-12-15.
+- Leave accrual localized in Polish and Portuguese (50 localized pages in
+  all, preview only).
 - No deployment was created for this pass.

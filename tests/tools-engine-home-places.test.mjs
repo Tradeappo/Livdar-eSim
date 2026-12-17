@@ -89,3 +89,14 @@ test('the Polish salary page opens on the example of its answer (40 zł an hour,
   assert.ok(r.ok);
   assert.equal(Math.round(r.values.annual), 83200);
 });
+
+test('leave accrual in Polish (26 days) and Portuguese (30 days, CLT) match their worked examples', () => {
+  const pl = localizeTool(bySlug['leave-accrual-calculator'], 'pl');
+  const pt = localizeTool(bySlug['leave-accrual-calculator'], 'pt');
+  const run = (t, months) => runTool(t, { ...resolveDefaults(t, { today: '2026-12-17' }), monthsWorked: months, taken: 0, carried: 0 }, {});
+  assert.equal(run(pl, 6).values.accrued, 13);
+  assert.match(pl.answer, /13 dni/);
+  assert.equal(run(pt, 6).values.accrued, 15);
+  assert.equal(run(pt, 1).values.perMonth, 2.5);
+  assert.match(pt.answer, /15 dias/);
+});
