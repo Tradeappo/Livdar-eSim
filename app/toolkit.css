@@ -224,6 +224,9 @@
 .tk-stat-sub { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk-stat-big { grid-column: 1 / -1; }
 .tk-stat-big .tk-stat-value { font-size: min(1.9rem, 12cqi); }
+/* Japanese and Korean break between any two characters, so a long date would
+   split mid value; keep it whole and size it to the card. */
+:lang(ja) .tk-stat:not(.tk-stat-big) .tk-stat-value, :lang(ko) .tk-stat:not(.tk-stat-big) .tk-stat-value { word-break: keep-all; font-size: min(1.3rem, 10.5cqi); }
 .tk-stat.tk-brand .tk-stat-value { color: var(--tc, var(--ink)); }
 .tk-stat.tk-ok .tk-stat-value { color: var(--ok); }
 .tk-stat.tk-bad .tk-stat-value { color: var(--bad); }

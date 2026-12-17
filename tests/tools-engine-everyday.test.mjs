@@ -91,3 +91,22 @@ test('batch 6 tools pass the gate, run their defaults and examples, and every er
   }
   for (const code of ['division_by_zero', 'invalid_roman', 'invalid_fraction', 'invalid_number_base', 'after_era_end', 'before_meiji']) assert.ok(MESSAGES[code], code);
 });
+
+test('localized results: keys, spans and years read in the page language', async () => {
+  const { localizeTool } = await import('../lib/tools-engine/i18n/client.js');
+  const { formatValue } = await import('../lib/tools-engine/format.js');
+  const { engineToolBySlug } = await import('../lib/tools-engine/tools.js');
+  const show = (slug, lang, path) => {
+    const t = lang === 'en' ? engineToolBySlug(slug) : localizeTool(engineToolBySlug(slug), lang);
+    const r = runTool(t, resolveDefaults(t, { today: '2026-12-17' }), {});
+    const spec = [t.output.headline, ...(t.output.stats || [])].find((s) => s.path === path);
+    const v = r.values[path];
+    return formatValue(spec.format, spec.format === 'term' ? (t.terms?.[v] ?? v) : v, { currency: r.input.currency || 'EUR', locale: lang });
+  };
+  assert.equal(show('moon-phase', 'en', 'phase'), 'First quarter');
+  assert.notEqual(show('moon-phase', 'de', 'phase'), 'First quarter');
+  assert.equal(show('age-calculator', 'en', 'ymd'), '36 years, 6 months, 2 days');
+  assert.equal(show('age-calculator', 'ko', 'ymd'), '36년 6개월 2일');
+  assert.equal(show('japanese-era-converter', 'ja', 'western'), '1990');
+  assert.equal(show('percentage-calculator', 'en', 'headline'), '12');
+});
