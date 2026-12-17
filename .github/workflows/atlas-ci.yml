@@ -21,6 +21,8 @@ jobs:
         with: { node-version: 24 }
       - run: npm test
       - run: node scripts/quality-gate.mjs
+      # Public repository: fail on committed credentials (file, line and rule only, never the value).
+      - run: node scripts/finops/secret-scan.mjs
       - run: node scripts/atlas/qa.mjs --preview --ci
       - run: node scripts/atlas/funnel.mjs
       - run: node scripts/atlas/links.mjs --ci
