@@ -1,3 +1,21 @@
+# Test results (2026-12-17, validation of feature/livdar-tools-batch-2 at 2917415)
+
+Independent run on 2917415 (merge of 3774409: mortgage schedule and 17 localized pages). Preview reused: READY deployment `livdar-esim-6isqgfujm-tradeappos-projects.vercel.app` (preview target, protected), created by the branch push; no deployment was created for this check.
+
+| Check | Result |
+|---|---|
+| `npm test` after local `next build`, Worker bundle and Atlas export | 936 tests: 935 pass, 0 fail, 1 skipped (`atlas-r2-release-spec`, no release.json) |
+| `npm run qa`, `regression`, `dashcheck`, `i18n:audit` | passed, no undeclared change, 0 dash variants, 0 untranslated strings |
+| `node scripts/finops/export-toolkit.mjs` | exit 0, 33 pages |
+| MASTER register (188 rows, D0001..D0007 present) against the code | 0 mismatches; every code page is in the register |
+| `reconcile_check.py` against 2917415 | 29 of 29 |
+| `scripts/toolkit/ui-audit.mjs` on the preview, 169 pages at 390 and 1366 px | 338 of 338 pass |
+| `scripts/toolkit/functional-check.mjs` on the preview | 17 of 17 |
+| The 17 new localized pages on the preview | 17 of 17: 200, document language, noindex, result shown, no English text in the tool, decimal comma, mortgage currency (de and es EUR, pl zl, pt R$), no JS error |
+| Mortgage schedule | annuity default unchanged (1,266.81 EUR); decreasing: first 1,600.00, last 802.67, interest 120,400.00 (checked by hand: 240,000 / 300 + 4 % / 12 of the balance) |
+
+Run order matters in a fresh checkout: `next build` needs the Atlas shards that `npm test` (pretest) or `npm run build` create; a bare `next build` before them fails on a missing shard. Vercel runs `npm run build`, which creates them.
+
 # Test results (2026-12-17, validation of feature/livdar-tools-batch-2 at fa3abfb)
 
 Independent run in a separate checkout of fa3abfb. The Vercel preview reused is the READY deployment of that commit (`livdar-esim-lbvey4m9g-tradeappos-projects.vercel.app`, preview target, protected); no deployment was created.
