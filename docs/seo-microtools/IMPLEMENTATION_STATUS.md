@@ -73,3 +73,12 @@ sitemap and the hub.
 - Travel adapter: archived IEC pages could not be read (web.archive.org resets connections from this environment); Brazil and South Africa partly confirmed from official documents, no value changed; 12 countries still flagged (`COUNTRY_DATA_REVIEW.md`).
 - Illustration manifest lists the 31 localized pages and the image each reuses (no image per language).
 - Nothing was merged or published.
+
+## Status on 2026-12-17, fourth pass (branch claude/compassionate-einstein-6bmpjj)
+
+- Branch built from `finops/toolkit-static-export` (batch 2 to 4 plus the static export) merged with `main`, no conflicts.
+- Batch 5, 7 unit converters on a new UNITS engine (`lib/tools-engine/engines/units.js`, exact NIST SP 811 factors): celsius-to-fahrenheit, km-to-miles, cm-to-inches, kg-to-lbs, liters-to-gallons, kph-to-mph, psi-to-bar. All HOLD, preview only and noindex; the production build routes none of them and no sitemap lists them. They were chosen from measured demand (research kept in the private research repo). Rejected on accuracy or risk grounds: shoe and clothing size converters (no cross-brand standard), jet lag (health advice). Blocked: currency converter (needs a LIVE provider).
+- Tool-first audit (`scripts/toolkit/ui-audit.mjs`, Playwright, 152 pages at 390 and 1366 px): 304 of 304 checks pass. It found stat values breaking inside a number on 5 page and viewport pairs (mortgage, FIRE, airport lookup). Fixed in `app/toolkit.css` by sizing values to their tile and wrapping only at spaces. Screenshots are in `reports/toolkit-ui-audit/`.
+- `FINOPS_COST_MODEL.md`: measured page weight and a cost model for 10k to 10M visits.
+- Owner decisions open: publication of batch 5; a page of its own for the fuel economy converter (T0037 is a MODE today); illustrations.
+- Nothing was merged or published.
