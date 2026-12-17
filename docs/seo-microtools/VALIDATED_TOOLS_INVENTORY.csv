@@ -112,3 +112,11 @@ D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,HOLD,low,true,,false,nistUnits
 D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,HOLD,low,true,,false,nistUnits
 F0001,feels-like-temperature-calculator,Feels-like Temperature,WEATHER_INDEX,feelsLike,HOLD,low,true,,false,nwsHeatIndex nwsWindChill
 F0002,square-feet-to-square-meters,Square Feet to Square Metres,UNITS,floorArea,HOLD,low,true,,false,nistUnits
+E0001,percentage-calculator,Percentage Calculator,EVERYDAY,percentage,HOLD,low,true,,false,
+E0002,week-number,Week Number,EVERYDAY,weekNumber,HOLD,low,true,,false,
+E0003,japanese-era-converter,Japanese Era Converter,EVERYDAY,japaneseEra,HOLD,low,true,,false,
+E0004,age-calculator,Age Calculator,EVERYDAY,age,HOLD,low,true,,false,
+E0005,loan-calculator,Loan Calculator,EVERYDAY,loanSchedule,HOLD,low,true,,false,
+E0006,compound-interest-calculator,Compound Interest,EVERYDAY,compoundInterest,HOLD,low,true,,false,
+E0007,moon-phase,Moon Phase,EVERYDAY,moonPhase,HOLD,low,true,,false,
+E0014,sales-tax-vat-calculator,Sales Tax and VAT,EVERYDAY,salesTax,HOLD,low,true,,false,

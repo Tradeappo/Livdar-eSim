@@ -296,6 +296,28 @@
       ]
     },
     {
+      "id": "EVERYDAY",
+      "status": "IMPLEMENTED",
+      "scope": "Everyday arithmetic and calendars: percentages, ISO and US week numbers, Japanese era years, exact age, loan amortization, compound interest, sales tax and VAT, Moon phases (Meeus), and generic geometry and number conversions",
+      "module": "lib/tools-engine/engines/everyday.js",
+      "sources": [],
+      "functions": [
+        "percentage",
+        "weekNumber",
+        "japaneseEra",
+        "age",
+        "loanSchedule",
+        "compoundInterest",
+        "salesTax",
+        "moonPhase",
+        "circle",
+        "cylinder",
+        "romanNumerals",
+        "fractions",
+        "numberBase"
+      ]
+    },
+    {
       "id": "UNITS",
       "status": "IMPLEMENTED",
       "scope": "Metric and US or imperial conversions: temperature, distance, length and height, weight, volume, speed and tyre pressure, with exact factors",

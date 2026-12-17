@@ -224,6 +224,9 @@
 .tk-stat-sub { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk-stat-big { grid-column: 1 / -1; }
 .tk-stat-big .tk-stat-value { font-size: min(1.9rem, 12cqi); }
+/* Japanese and Korean break between any two characters, so a long date would
+   split mid value; keep it whole and size it to the card. */
+:lang(ja) .tk-stat:not(.tk-stat-big) .tk-stat-value, :lang(ko) .tk-stat:not(.tk-stat-big) .tk-stat-value { word-break: keep-all; font-size: min(1.3rem, 10.5cqi); }
 .tk-stat.tk-brand .tk-stat-value { color: var(--tc, var(--ink)); }
 .tk-stat.tk-ok .tk-stat-value { color: var(--ok); }
 .tk-stat.tk-bad .tk-stat-value { color: var(--bad); }
@@ -504,6 +507,13 @@
 .tk-engine-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #ffffff; font-size: 0.9rem; }
 .tk-engine-assumptions li { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
 .tk-engine-table-wrap { overflow-x: auto; border-radius: 14px; background: #ffffff; }
+.tk-engine-bars { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: #ffffff; }
+.tk-engine-bars figcaption { font-weight: 600; margin-bottom: 10px; }
+.tk-engine-bars ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tk-engine-bars li { display: grid; grid-template-columns: minmax(48px, auto) 1fr auto; align-items: center; gap: 10px; font-size: 0.9rem; }
+.tk-engine-bars-track { height: 12px; border-radius: 6px; background: #eef1f6; overflow: hidden; }
+.tk-engine-bars-track span { display: block; height: 100%; border-radius: 6px; background: currentColor; color: #3b5bdb; }
+.tk-engine-bars-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tk-engine-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .tk-engine-table th, .tk-engine-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .tk-engine-table th { font-size: 0.74rem; color: var(--muted); }

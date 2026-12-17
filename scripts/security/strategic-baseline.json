@@ -1,10 +1,4 @@
 {
   "note": "Paths whose strategy findings are known and owned by the Atlas migration of the validation session (moving editorial weights, demand floors, commercial scoring and SEO prioritisation to seo-data). Each entry must be removed when its file is cleaned; the gate fails on any path not listed here. Nothing outside Atlas may be added.",
-  "paths": [
-    {
-      "path": "lib/atlas/sitemap-pages.js",
-      "rule": "score_formula",
-      "reason": "sitemap priority from volume; migration in progress"
-    }
-  ]
+  "paths": []
 }

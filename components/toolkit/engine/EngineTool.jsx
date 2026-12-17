@@ -218,15 +218,38 @@ function Input({ field, value, onChange, error, ctx }) {
   }
 }
 
+// A plain CSS bar chart of rows { label, value }: no chart library, readable
+// without colour, and the same figures are in the table below it.
+function BarChart({ rows, label, format, opts }) {
+  const max = Math.max(0, ...rows.map((r) => Math.abs(r.value) || 0));
+  if (!rows.length || !max) return null;
+  return (
+    <figure className="tk-engine-bars">
+      <figcaption>{label}</figcaption>
+      <ol>
+        {rows.map((r) => (
+          <li key={r.label}>
+            <span className="tk-engine-bars-label">{r.label}</span>
+            <span className="tk-engine-bars-track" aria-hidden="true"><span style={{ width: `${(Math.abs(r.value) / max) * 100}%` }} /></span>
+            <span className="tk-engine-bars-value">{formatValue(format || 'num2', r.value, opts)}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
 function ResultView({ tool, result, t }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = tool.output;
+  // 'term' values are keys the tool names in its own words (tool.terms).
+  const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (
     <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
-        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={formatValue(o.headline.format, pick(values, o.headline.path), opts)} /> : null}
-        {(o.stats || []).map((s) => <Stat key={String(s.path)} label={s.label} value={formatValue(s.format, pick(values, s.path), opts)} />)}
+        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {(o.stats || []).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
         <ul className="tk-engine-lines">
@@ -235,13 +258,14 @@ function ResultView({ tool, result, t }) {
           ))}
         </ul>
       ) : null}
+      {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.table ? (
         <div className="tk-engine-table-wrap">
           <table className="tk-engine-table">
             <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
             <tbody>
               {(pick(values, o.table.path) || []).map((row, i) => (
-                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{c.format ? formatValue(c.format, row[c.path], opts) : row[c.path]}</td>)}</tr>
+                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
               ))}
             </tbody>
           </table>
