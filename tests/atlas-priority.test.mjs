@@ -37,13 +37,13 @@ test('nothing was deleted: every family that existed before is still here', () =
 test('the priority of every vertical matches the programme', () => {
   // Events and neighbourhoods moved from medium to high on 2026-09-24 after
   // the product surface research measured them for the first time. The weekend
-  // hub is a 15,000 a month term and concerts in a city is 13,000, which are
+  // hub is a N a month term and concerts in a city is N, which are
   // the largest volumes anywhere in the Atlas research outside the calculator
   // head terms. They were medium when nobody had measured them.
   const high = ['relocation', 'visas', 'work', 'cost-of-living', 'rents', 'property', 'taxes', 'banking', 'health', 'education', 'connectivity', 'comparisons', 'stay', 'events', 'neighbourhoods'];
   const medium = ['transport', 'safety', 'activities', 'places', 'sport', 'services'];
   // Community joined the low tier on 2026-09-24 on its own measurement, not
-  // on a judgement: expat meetup in Amsterdam is 10 a month and four other
+  // on a judgement: expat meetup in Amsterdam is N a month and four other
   // phrasings across nine markets returned zero or no row at all. It is
   // leashed rather than removed because what little it has is expensive.
   const low = ['weather', 'airports', 'destinations', 'community'];

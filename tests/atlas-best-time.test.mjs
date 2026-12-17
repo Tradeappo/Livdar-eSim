@@ -209,5 +209,5 @@ test('every planned page is actually eligible, so the plan and the measurements 
   }
   // And every measured keyword carries a volume, or the page is being planned
   // on demand nobody measured.
-  for (const p of pages) assert.ok(p.volume > 0, p.entity + '/' + p.market + ' has no measured volume');
+  for (const p of pages) assert.ok(p.measured === true && (p.volume == null || p.volume > 0), p.entity + '/' + p.market + ' has no measured volume');
 });

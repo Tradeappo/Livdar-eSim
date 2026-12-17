@@ -472,4 +472,5 @@ Key modules: `lib/atlas/eligibility-pages.js`, `lib/atlas/cohort-pages.js`,
 country forms).
 
 Reports worth reading: `reports/atlas/phase-report.md` (the full previous
-phase report), `reports/atlas/cohort-001.md`, `reports/atlas/data-layer.md`.
+phase report). The cohort 001 and data layer reports carry measured figures and
+moved to the private seo-data repository (data-research/atlas-raw/reports/atlas/).

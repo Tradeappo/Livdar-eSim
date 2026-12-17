@@ -26,6 +26,7 @@ import { DESTINATIONS, REGIONS } from '../lib/destinations.js';
 import { contentLocales } from '../lib/content/index.js';
 import { allPathsForLocale } from '../lib/resolve.js';
 import { LOCALES } from '../lib/i18n.js';
+import { requireResearch, researchWriteUrl, readResearchJson } from '../lib/atlas/research-store.js';
 
 // ---------------------------------------------------------------- constants
 
@@ -47,24 +48,24 @@ const MARKET_POLICY = {
   'en-gb': { publish: true, why: 'clean best esim for X matrix, post Brexit operators pulled the EU out of inclusive zones' },
   'de-de': { publish: true, why: 'EU roaming already inclusive, value sits outside the EU, Switzerland and Turkey carry it' },
   'ro-ro': { publish: true, why: 'smallest published market, confusion between data eSIM and a foreign number is the subject' },
-  'ja-jp': { publish: true, why: 'dense trip duration tail, difficulty 0 to 5, easiest large market' },
+  'ja-jp': { publish: true, why: 'dense trip duration tail, difficulty N to N, easiest large market' },
   // Corrected against the measured rows by scripts/market-audit.mjs. The
   // earlier note here said the vocabulary is wang ka rather than eSIM, which
-  // the data does not support: eSIM carries 129,080 a month against 42,560 for
+  // the data does not support: eSIM carries N a month against N for
   // wang ka, so eSIM leads roughly three to one. Wang ka is not the word, but
   // it is a real second and the destination pages have to serve it, because
-  // 日本網卡 alone is 8,800 a month.
-  'zh-Hant-tw': { publish: true, why: 'eSIM leads three to one, wang ka is a 42,560 a month second vocabulary the destination pages must also serve, domestic roaming block excluded' },
+  // 日本網卡 alone is N a month.
+  'zh-Hant-tw': { publish: true, why: 'eSIM leads three to one, wang ka is a N a month second vocabulary the destination pages must also serve, domestic roaming block excluded' },
   'it-it': { publish: true, why: 'portable wifi is its own cluster here, not a footnote' },
   'es-es': { publish: true, why: 'large volume on north African destinations, Morocco above all' },
   'fr-fr': { publish: true, why: 'Morocco and Tunisia dominate' },
   'nl-nl': { publish: true, why: 'explanation outweighs the product, roaming aan of uit is the entry point' },
   'pl-pl': { publish: true, why: 'strong demand on Albania, Turkey, Egypt, holiday destinations outside the EU' },
-  // Confirmed against the measured rows: chip carries 36,630 a month against
-  // 20,530 for eSIM, and the single largest term in the market is chip
-  // internacional at 12,000, which is not a destination phrase at all. Brazil
+  // Confirmed against the measured rows: chip carries N a month against
+  // N for eSIM, and the single largest term in the market is chip
+  // internacional at N, which is not a destination phrase at all. Brazil
   // is entered through the product word, not through the country.
-  'pt-br': { publish: true, why: 'the word is chip not eSIM by 36,630 to 20,530, chip internacional alone is 12,000 a month, its own destination set, no other market covers it' },
+  'pt-br': { publish: true, why: 'the word is chip not eSIM by N to N, chip internacional alone is N a month, its own destination set, no other market covers it' },
   'pt-pt': { publish: false, why: 'too small for its own market, served from Brazilian Portuguese' },
   'en-ae': { publish: false, why: 'Gulf searches in English, served from the English pages' },
   'en-sa': { publish: false, why: 'Gulf searches in English, served from the English pages' },
@@ -275,7 +276,7 @@ const out = {
   plan,
 };
 
-writeFileSync(new URL('../data/plan-report.json', import.meta.url), JSON.stringify(out, null, 2));
+writeFileSync(researchWriteUrl('data/plan-report.json'), JSON.stringify(out, null, 2));
 
 const pad = (s, n) => String(s).padEnd(n);
 const num = (s, n) => String(s).padStart(n);

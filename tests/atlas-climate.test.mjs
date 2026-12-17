@@ -13,6 +13,13 @@ import {
 import { validate as validateProvenance } from '../lib/atlas/sources/provenance.js';
 import { check as freshnessCheck } from '../lib/atlas/sources/freshness.js';
 
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
 const STORE = new URL('../data/atlas/sources/climate/normals.json', import.meta.url);
 
 // A month that passes every gate, so a test can break exactly one thing and
@@ -265,7 +272,7 @@ test('a city answer is ranked, complete and traceable', () => {
 
 // The country resolver behind the best time family. It decides which pages
 // exist, so the cases it must refuse matter as much as the ones it accepts.
-test('the country is resolved by subtraction, so a city keeps its own page', async () => {
+test('the country is resolved by subtraction, so a city keeps its own page', research, async () => {
   const { countryOf, run: measure, NAMES, HEADS } = await import('../scripts/atlas/measure-best-time.mjs');
 
   // Accepted, in every market's own grammar and word order.

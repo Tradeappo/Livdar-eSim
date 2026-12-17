@@ -37,6 +37,7 @@ import { writeMeasurement } from './measurement-file.mjs';
 import { sourceCoverage, resetCaches } from '../../lib/atlas/eligibility-pages.js';
 import { rootFrom } from '../../lib/atlas/repo-root.js';
 import { countryFrom, MARKET_LANG, MARKET_COUNTRY } from '../../lib/atlas/keyword-country.js';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = rootFrom(import.meta.url);
 export const FAMILY = 'work.country-salaries';
@@ -84,7 +85,7 @@ export function run({ probe = PROBE } = {}) {
   resetCaches();
   const covered = sourceCoverage()['salary-data-verified'];
   const isoList = [...covered];
-  const j = JSON.parse(readFileSync(new URL(probe, ROOT), 'utf8'));
+  const j = JSON.parse(readFileSync(requireResearch(probe), 'utf8'));
   const files = {};
   const rows = [];
   const skipped = { notACountry: 0, zeroVolume: 0, duplicate: 0 };
@@ -149,7 +150,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     // says what this file is rather than which family it feeds, so the two
     // cannot collide again.
     for (const [market, f] of Object.entries(r.files)) {
-      writeMeasurement(new URL('data/atlas/measurements/ahrefs-salary-demand-' + market + '-2026-09-24.json', ROOT), f, { overwrite: process.argv.includes('--overwrite') });
+      writeMeasurement(researchWriteUrl('data/atlas/measurements/ahrefs-salary-demand-' + market + '-2026-09-24.json'), f, { overwrite: process.argv.includes('--overwrite') });
     }
     const planUrl = new URL('data/atlas/measurement-plan.json', ROOT);
     const plan = JSON.parse(readFileSync(planUrl, 'utf8'));

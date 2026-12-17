@@ -7,7 +7,7 @@
 // rather than a translation of the English one, because the word order and the
 // grammar differ in ways that change the answer. German compounds and accepts
 // both orders, and the two are not the same keyword: `beste reisezeit thailand`
-// is 8,800 a month at difficulty 1 while `thailand beste reisezeit` is 7,300 at
+// is N a month at difficulty N while `thailand beste reisezeit` is N at
 // difficulty 42. French and Italian and Spanish and Portuguese use a
 // prepositional phrase whose preposition depends on the country. Polish
 // inflects the country itself, so the string that appears is `tajlandii` and
@@ -22,6 +22,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadNormals } from '../../lib/atlas/climate-store.js';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = new URL('../../', import.meta.url);
 export const FAMILY = 'weather.country-best-time';
@@ -32,7 +33,7 @@ export const VERTICAL = 'weather';
 // recording it as a measurement would make the page look eligible when the data
 // behind it does not exist.
 // The cities live in a gzipped shard beside the header since the store grew to
-// 64,418 of them; loadNormals is the one place that knows that.
+// N of them; loadNormals is the one place that knows that.
 export function climateCountries() {
   const s = loadNormals({ root: ROOT });
   return new Set(Object.values(s.cities || {}).map((c) => c.iso2).filter(Boolean));
@@ -109,7 +110,7 @@ export function countryOf(keyword, market) {
 }
 
 export function run({ probe = 'data/atlas/probes/best-time-2026-09-24.json' } = {}) {
-  const j = JSON.parse(readFileSync(new URL(probe, ROOT), 'utf8'));
+  const j = JSON.parse(readFileSync(requireResearch(probe), 'utf8'));
   const covered = climateCountries();
   const files = {};
   const rows = [];
@@ -130,7 +131,7 @@ export function run({ probe = 'data/atlas/probes/best-time-2026-09-24.json' } = 
       if (prev) {
         skipped.duplicate++;
         // The stronger keyword wins, and on a tie the shorter one does. Two
-        // Portuguese phrasings for Thailand both measure 150 a month, one of
+        // Portuguese phrasings for Thailand both measure N a month, one of
         // them a question wrapped around the other, and the page should target
         // the head phrase rather than the wrapper.
         const better = r.volume > prev.volume
@@ -190,7 +191,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const r = run();
   if (process.argv.includes('--write')) {
     for (const [market, f] of Object.entries(r.files)) {
-      writeFileSync(new URL('data/atlas/measurements/ahrefs-best-time-' + market + '-2026-09-24.json', ROOT), JSON.stringify(f, null, 1) + '\n');
+      writeFileSync(researchWriteUrl('data/atlas/measurements/ahrefs-best-time-' + market + '-2026-09-24.json'), JSON.stringify(f, null, 1) + '\n');
     }
     const planUrl = new URL('data/atlas/measurement-plan.json', ROOT);
     const plan = JSON.parse(readFileSync(planUrl, 'utf8'));

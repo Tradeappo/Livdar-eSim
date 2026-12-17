@@ -26,13 +26,22 @@ const BASELINE = JSON.parse(readFileSync(join(ROOT, 'scripts/seo/sensitive-data-
 const SELF = new Set(['scripts/seo/sensitive-data-check.mjs', 'scripts/seo/sensitive-data-baseline.json', 'tests/sensitive-seo-data.test.mjs']);
 const TEXT = new Set(['.md', '.mdx', '.txt', '.html', '.csv', '.tsv', '.json', '.yml', '.yaml', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.py']);
 const CODE = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.py']);
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 64 * 1024 * 1024;
 
 // Metric names as they appear in research exports (JSON keys, CSV or TSV headers).
 const METRIC_KEY = /^(search_?volume|searchvolume|volume|monthly_searches|avg_monthly_searches|keyword_difficulty|kd|difficulty|cpc|cost_per_click|etv|traffic|organic_traffic|traffic_value|clicks_(conservative|moderate|optimistic)|competition_index)$/i;
 // Commercial prioritization columns: they fail even without a keyword column.
 const COMMERCIAL_KEY = /^(score_general|rank_general|rank_volume|rank_clicks\w*|commercial_potential|conversion_potential|demand_score|volume_global\w*|volume_by_\w+|clicks_\w+|traffic_potential)$/i;
 const COMMERCIAL_TITLE = /^(commercial potential|conversion potential|demand score|rank by volume|global volume|estimated clicks|traffic potential)$/i;
+// Competitor and research metrics whose names are unambiguous: they fail on
+// their own, with or without a keyword next to them.
+const RESEARCH_KEY = /^(domainRating|domain_rating|organicTraffic|organic_traffic|organicKeywords|organic_keywords|referringDomains|referring_domains|bestVolume|medianVolume|headVolume|competitorTraffic|searchVolume|search_volume|commonKeywordsTop|addressableVolume|rawDedupVolume|commercialVolume|medianCpcUsd|medianCpcCents)$/;
+// Figures that read as research in code comments and string literals too.
+const CODE_PROSE = [
+  ['searches_count', /\b\d[\d,.]*\s*[kKmM]?\s+(?:monthly\s+)?searches\b/],
+  ['difficulty_figure', /\bat\s+difficulty\s+\d/i],
+  ['visits_figure', /\btakes\s+\d[\d,]*\s+visits\b/i],
+];
 const KEYWORD_KEY = /^(keyword|keywords|query|term|primary_keyword|search_term)$/i;
 
 // Figures in prose. Each needs a number next to the metric, so "volume" as a
@@ -42,7 +51,8 @@ const PROSE = [
   ['searches_a_month', /\bsearches\s+(?:a|per)\s+month\b/i],
   ['search_volume_figure', /\b(?:search\s+volume|monthly\s+searches|volume)\s*(?:of|is|was|:|=)?\s*~?\d[\d,.]*\s*[kKmM]?\b/i],
   ['kd_figure', /\bKD\s*(?:of|is|was|:|=)?\s*\d{1,3}\b/],
-  ['cpc_figure', /\bCPC\s*(?:of|is|was|:|=)?\s*(?:USD|EUR|\$|€)?\s*\d/],
+  // A separator is required, so a classification code such as Eurostat's CPC1 never matches.
+  ['cpc_figure', /\bCPC(?:\s+(?:of|is|was)\s+|\s*[:=]\s*|\s+)(?:USD|EUR|\$|€)?\s*\d/],
   ['etv_figure', /\bETV\s*(?:of|is|was|:|=)?\s*\d/i],
   ['traffic_projection', /\b(?:projected|estimated|expected)\s+(?:monthly\s+)?(?:traffic|visits|clicks)\s*(?:of|is|:|=)?\s*~?\d/i],
 ];
@@ -65,6 +75,8 @@ export function scanText(path, text) {
     while ((m = re.exec(text))) if (METRIC_KEY.test(m[1])) keys.add(m[1].toLowerCase());
     const hasKeyword = /"(keyword|query|term|primary_keyword|search_term)"\s*:\s*"/i.test(text);
     if (hasKeyword && keys.size) add('research_json', 0, 'keyword with ' + [...keys].join(', '));
+    const research = new Set([...text.matchAll(/"([A-Za-z_]+)"\s*:\s*-?\d/g)].map((m) => m[1]).filter((k) => RESEARCH_KEY.test(k)));
+    if (research.size) add('research_metrics', 0, [...research].join(', '));
     const commercial = [...text.matchAll(/"([A-Za-z_]+)"\s*:/g)].map((m) => m[1]).filter((k) => COMMERCIAL_KEY.test(k));
     if (commercial.length) add('commercial_keys', 0, [...new Set(commercial)].join(', '));
   }
@@ -73,7 +85,14 @@ export function scanText(path, text) {
     const re = /['"]?(?:keyword|query|term)['"]?\s*:\s*['"][^'"\n]{2,80}['"]\s*,\s*['"]?(search_?volume|volume|kd|keyword_difficulty|cpc|etv)['"]?\s*:\s*\d/gi;
     const m = re.exec(text);
     if (m) add('research_literal', text.slice(0, m.index).split('\n').length, m[0]);
-    return findings; // prose rules are for documents and data, not for code identifiers
+    const rk = /\b(bestVolume|medianVolume|headVolume|competitorTraffic|domainRating|organicTraffic|cpcAnchorUsd)\s*:\s*\d/.exec(text);
+    if (rk) add('research_literal', text.slice(0, rk.index).split('\n').length, rk[0]);
+    // The broad prose rules are for documents and data; in code only the
+    // unambiguous research phrasings apply, so a unit or a salary example passes.
+    text.split('\n').forEach((line, i) => {
+      for (const [rule, re] of CODE_PROSE) if (re.test(line)) { add(rule, i + 1, line); break; }
+    });
+    return findings;
   }
   const lines = text.split('\n');
   const cells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());

@@ -6,7 +6,7 @@
 // files that came later were not: they carry "fuer" for "für", "Laender" for
 // "Länder", "ausserhalb" for "außerhalb" and about two hundred more. To a
 // German reader that is not a typo, it is a site that looks broken, and German
-// is the second largest market in the research at 340,080 searches a month.
+// is the second largest market in the research at N searches a month.
 //
 // WHY IT IS A TABLE AND NOT A FIND AND REPLACE. The obvious fix, rewriting
 // every "ue" as "ü", destroys correct German. "Quellen", "neue", "teuer",

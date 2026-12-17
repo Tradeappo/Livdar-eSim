@@ -4,7 +4,14 @@ import { store, analyse, analysed, byMarket, competitors, serpMeasuredKeys, PLAT
 import { report } from '../scripts/atlas/serp-report.mjs';
 import { eligiblePages, summary } from '../lib/atlas/eligibility-pages.js';
 
-test('every measured result page carries what it was measured for', () => {
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
+test('every measured result page carries what it was measured for', research, () => {
   const rows = store();
   assert.ok(rows.length >= 15, 'only ' + rows.length + ' result pages measured');
   for (const r of rows) {
@@ -50,7 +57,7 @@ test('a result page with nothing reachable reports no entry point rather than a 
   assert.equal(closed.weakestDomainRating, 90);
 });
 
-test('the markets differ, which is the finding the measurement exists to produce', () => {
+test('the markets differ, which is the finding the measurement exists to produce', research, () => {
   const m = byMarket();
   assert.ok(Object.keys(m).length >= 5, 'only ' + Object.keys(m).length + ' markets measured');
   for (const x of Object.values(m)) {
@@ -66,7 +73,7 @@ test('the markets differ, which is the finding the measurement exists to produce
   if (en && nl) assert.ok(nl.reachablePerPage > en.reachablePerPage, 'the Dutch pages were easier when measured and are no longer');
 });
 
-test('the cross market competitor is found rather than assumed', () => {
+test('the cross market competitor is found rather than assumed', research, () => {
   const c = competitors();
   assert.ok(c.length, 'no repeat competitor found in nineteen result pages');
   for (const h of c) {
@@ -95,7 +102,7 @@ test('SERP measurement annotates pages and does not gate them', () => {
   }
 });
 
-test('the report counts what it claims and names its own limits', () => {
+test('the report counts what it claims and names its own limits', research, () => {
   const rep = report();
   assert.equal(rep.keywords, analysed().length);
   assert.equal(rep.reachableThreshold, REACHABLE_DR);

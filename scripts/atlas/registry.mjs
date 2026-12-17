@@ -114,7 +114,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
         if (e && ['approved', 'published'].includes(e.state)) return;
         const r = evaluate(ds, p, { isLive });
         if (['qa_passed', 'approved', 'published'].includes(r.stage) || (r.stage === 'qa_passed')) {
-          setState(reg, key, 'approved', { lot: lot.id, volume: r.volume });
+          setState(reg, key, 'approved', { lot: lot.id });
           report.approved.push(key);
         } else report.held[key] = r.stage + ': ' + r.reasons.join(', ');
       } else {

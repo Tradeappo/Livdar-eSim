@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { queue, buildable, TOOLS } from '../../lib/atlas/tools-queue.js';
 import { SOURCES } from '../../lib/atlas/sources/registry.js';
+import { researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = new URL('../../', import.meta.url);
 
@@ -46,8 +47,8 @@ export function report() {
 if (import.meta.url === 'file://' + process.argv[1]) {
   const r = report();
   if (process.argv.includes('--write')) {
-    mkdirSync(new URL('reports/atlas/', ROOT), { recursive: true });
-    writeFileSync(new URL('reports/atlas/tools-queue.json', ROOT), JSON.stringify(r, null, 1) + '\n');
+    // The queue carries demand, difficulty and cost per click: private research.
+    writeFileSync(researchWriteUrl('reports/atlas/tools-queue.json'), JSON.stringify(r, null, 1) + '\n');
   }
   console.log(JSON.stringify({
     buildableNow: r.buildableNow,

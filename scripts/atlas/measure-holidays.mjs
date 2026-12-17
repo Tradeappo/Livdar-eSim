@@ -7,8 +7,8 @@
 // here, and both come from the same fact: a person asking about public
 // holidays is usually asking about the country they are already in.
 //
-// The head term stands alone. `feiertage 2026` is 90,000 a month in Germany
-// and means Germany; `jours feries 2026` is 181,000 in France and means
+// The head term stands alone. `feiertage 2026` is N a month in Germany
+// and means Germany; `jours feries 2026` is N in France and means
 // France. Every other family in this programme refuses a keyword with no
 // destination left in it, because there the remainder is genuinely missing.
 // Here it is implied by the market, and refusing it would throw away the
@@ -22,8 +22,8 @@
 //
 // What is refused is most of the probe, and the refusals are the finding:
 //
-//   A region rather than a country. `feiertage nrw 2026` is 202,000 a month
-//   and `festivos madrid 2026` is 48,000. The source carries both regions,
+//   A region rather than a country. `feiertage nrw 2026` is N a month
+//   and `festivos madrid 2026` is N. The source carries both regions,
 //   the country page does not answer either, and the subdivision family that
 //   would is not built.
 //
@@ -31,7 +31,7 @@
 //   2026` are narrower questions than this page answers.
 //
 //   A country the source cannot reach. Every Brazilian row falls here, and
-//   `feriados 2026` alone is 705,000 searches a month against a file that
+//   `feriados 2026` alone is N searches a month against a file that
 //   stops in 2025.
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -39,6 +39,7 @@ import { writeMeasurement } from './measurement-file.mjs';
 import { rootFrom } from '../../lib/atlas/repo-root.js';
 import { countryFrom, fold, stripHead, MARKET_LANG, MARKET_COUNTRY } from '../../lib/atlas/keyword-country.js';
 import { countries as holidayCountries } from '../../lib/atlas/holidays.js';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = rootFrom(import.meta.url);
 export const FAMILY = 'events.country-holidays';
@@ -107,7 +108,7 @@ export function run({ probe = PROBE } = {}) {
   // afterwards, so that a Brazilian row resolves to Brazil and is refused for
   // the real reason rather than counted as not a country at all.
   const isoList = [...covered];
-  const j = JSON.parse(readFileSync(new URL(probe, ROOT), 'utf8'));
+  const j = JSON.parse(readFileSync(requireResearch(probe), 'utf8'));
   const files = {};
   const rows = [];
   const skipped = { notACountry: 0, outsideCoverage: 0, duplicate: 0, zeroVolume: 0 };
@@ -183,7 +184,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const r = run();
   if (process.argv.includes('--write')) {
     for (const [market, f] of Object.entries(r.files)) {
-      writeMeasurement(new URL('data/atlas/measurements/ahrefs-holidays-' + market + '-2026-09-24.json', ROOT), f, { overwrite: process.argv.includes('--overwrite') });
+      writeMeasurement(researchWriteUrl('data/atlas/measurements/ahrefs-holidays-' + market + '-2026-09-24.json'), f, { overwrite: process.argv.includes('--overwrite') });
     }
     const planUrl = new URL('data/atlas/measurement-plan.json', ROOT);
     const plan = JSON.parse(readFileSync(planUrl, 'utf8'));

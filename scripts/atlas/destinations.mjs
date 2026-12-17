@@ -10,9 +10,10 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { allCountries, allCities, tiers, pairs, originsFor, topDestinationsFor } from '../../lib/atlas/destinations.js';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = new URL('../../', import.meta.url);
-const od = JSON.parse(readFileSync(new URL('data/atlas/probes/origin-destination-2026-09-24.json', ROOT), 'utf8'));
+const od = JSON.parse(readFileSync(requireResearch('data/atlas/probes/origin-destination-2026-09-24.json'), 'utf8'));
 
 export function report() {
   const countries = tiers(allCountries());
@@ -61,9 +62,7 @@ export function report() {
 if (import.meta.url === 'file://' + process.argv[1]) {
   const r = report();
   if (process.argv.includes('--write')) {
-    const dir = new URL('reports/atlas/', ROOT);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(new URL('destinations.json', dir), JSON.stringify(r, null, 1) + '\n');
+    writeFileSync(researchWriteUrl('reports/atlas/destinations.json'), JSON.stringify(r, null, 1) + '\n');
   }
   const brief = (t) => Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v.length + ': ' + v.slice(0, 12).map((d) => d.id).join(', ')]));
   console.log(JSON.stringify({

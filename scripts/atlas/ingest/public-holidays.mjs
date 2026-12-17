@@ -10,8 +10,8 @@
 // they are published by the state, the dates are known years ahead, and there
 // is an openly licensed aggregation of them that is reachable here.
 //
-// The demand is not a consolation prize. `jours feries 2026` is 181,000 a
-// month at difficulty 3 and `feiertage 2026` is 90,000 at difficulty 12, which
+// The demand is not a consolation prize. `jours feries 2026` is N a
+// month at difficulty N and `feiertage 2026` is N at difficulty N, which
 // are the two largest terms measured anywhere in this programme.
 //
 // Three things about this data need care and each one is handled below rather
@@ -81,9 +81,9 @@ export function parseNames(cell) {
 
 // The subdivisions of a country, with their names in each language the
 // provider carries. Germany's Laender and Spain's autonomous communities are
-// where most of this demand actually is: `feiertage nrw 2026` is 202,000 a
-// month against 90,000 for the country, and `festivos madrid 2026` is 48,000
-// against 10,000.
+// where most of this demand actually is: `feiertage nrw 2026` is N a
+// month against N for the country, and `festivos madrid 2026` is N
+// against N.
 export async function fetchSubdivisions(code) {
   const r = await fetch(BASE + code + '/subdivisions.csv');
   if (!r.ok) return [];
@@ -165,7 +165,7 @@ export async function build({ years = null, fetchImpl = fetchFirst, withSubdivis
       return out;
     };
     // Top level only. Switzerland lists every municipality and Spain every
-    // province, so without this the source would carry 1,989 Swiss entries
+    // province, so without this the source would carry N Swiss entries
     // down to villages of four hundred people. The demand is at the level
     // above: a German Land, a Spanish autonomous community, a Swiss canton.
     const kept = subdivisions

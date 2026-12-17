@@ -17,8 +17,8 @@
 //
 // What gets refused is most of the probe, and deliberately:
 //
-//   A city the source has no districts for. `dzielnice warszawy` is seventeen
-//   thousand a month and Warsaw has exactly one district in the entity store,
+//   A city the source has no districts for. `dzielnice warszawy` carries large
+//   demand and Warsaw has exactly one district in the entity store,
 //   so there is no page to publish against it. That gap is the finding, not a
 //   bug, and it is reported rather than filled.
 //
@@ -36,6 +36,7 @@ import { writeMeasurement } from './measurement-file.mjs';
 import { rootFrom } from '../../lib/atlas/repo-root.js';
 import { fold, stripHead, MARKET_LANG, MARKET_COUNTRY } from '../../lib/atlas/keyword-country.js';
 import { store as hoodStore } from '../../lib/atlas/neighbourhoods.js';
+import { requireResearch, researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = rootFrom(import.meta.url);
 export const FAMILY = 'neighbourhoods.city-where-to-stay';
@@ -79,7 +80,7 @@ export const FILLERS = {
 // Cities the source has no districts for are in the table too, and on purpose.
 // Leaving them out would make them indistinguishable from a keyword that is
 // not a city at all, and the difference matters: `dzielnice warszawy` is
-// seventeen thousand searches a month against a city with one district in the
+// large measured demand against a city with one district in the
 // entity store. That is a coverage gap to report, not noise to drop.
 export const CITY_NAMES = {
   'en-US': { rome: 3169070, milan: 3173435, lisbon: 2267057, tokyo: 1850147, paris: 2988507, london: 2643743, amsterdam: 2759794, barcelona: 3128760, chicago: 4887398, madrid: 3117735, montreal: 6077243, bangkok: 1609350, 'new york': 5128581, nyc: 5128581, singapore: 1880252, vienna: 2761369, prague: 3067696, berlin: 2950159, zurich: 2657896, stockholm: 2673730, budapest: 3054643, hamburg: 2911298, toronto: 6167865, vancouver: 6173331, melbourne: 2158177, philadelphia: 4560349, honolulu: 5856195, havana: 3553478, 'sao paulo': 3448439, shanghai: 1796236, kyiv: 703448, turin: 3165524, naples: 3172394, graz: 2778067, vilnius: 593116, doha: 290030, marseille: 2995469, lyon: 2996944, cologne: 2886242 },
@@ -111,7 +112,7 @@ export function cityOf(keyword, market, covered) {
 
 export function run({ probe = PROBE } = {}) {
   const covered = new Set(Object.keys(hoodStore().store || {}));
-  const j = JSON.parse(readFileSync(new URL(probe, ROOT), 'utf8'));
+  const j = JSON.parse(readFileSync(requireResearch(probe), 'utf8'));
   const files = {};
   const rows = [];
   const skipped = { notACity: 0, noDistrictData: 0, zeroVolume: 0, duplicate: 0 };
@@ -168,8 +169,8 @@ export function run({ probe = PROBE } = {}) {
     byMarket: Object.fromEntries(Object.entries(files).map(([m, f]) => [m, f.keywords.length])),
     cities: new Set(rows.map((r) => r.entity)).size,
     skipped,
-    // The demand the source cannot serve, largest first. Warsaw alone is
-    // seventeen thousand a month.
+    // The demand the source cannot serve, largest first. Warsaw is the
+    // largest single gap.
     unservedDemand: [...wanted.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, v]) => k + ': ' + v),
     totalVolume: Object.values(files).flatMap((f) => f.keywords).reduce((t, k) => t + k.volume, 0),
     files,
@@ -181,7 +182,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const r = run();
   if (process.argv.includes('--write')) {
     for (const [market, f] of Object.entries(r.files)) {
-      writeMeasurement(new URL('data/atlas/measurements/ahrefs-areas-' + market + '-2026-09-24.json', ROOT), f, { overwrite: process.argv.includes('--overwrite') });
+      writeMeasurement(researchWriteUrl('data/atlas/measurements/ahrefs-areas-' + market + '-2026-09-24.json'), f, { overwrite: process.argv.includes('--overwrite') });
     }
     const planUrl = new URL('data/atlas/measurement-plan.json', ROOT);
     const plan = JSON.parse(readFileSync(planUrl, 'utf8'));

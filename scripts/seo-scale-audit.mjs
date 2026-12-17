@@ -13,7 +13,6 @@ const required = [
   'app/llms.txt/route.js',
   'app/llms-full.txt/route.js',
   'app/api/programmatic/eligibility/route.js',
-  'data/competitor-validation-2026-09-20.json',
   'data/seo-operations.json',
   'docs/seo-scale-runbook.md',
 ];

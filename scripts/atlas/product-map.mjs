@@ -19,6 +19,7 @@ import { familyCount, familyMarkets, entityPools } from '../../lib/atlas/invento
 import { monetisationScore, TRANSACTIONS } from '../../lib/atlas/monetisation.js';
 import { quotability } from '../../lib/atlas/aeo.js';
 import { nodesWritten } from '../../lib/atlas/graph.js';
+import { researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const root = new URL('../../', import.meta.url);
 const readJson = (rel) => JSON.parse(readFileSync(new URL(rel, root), 'utf8'));
@@ -241,7 +242,8 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     const dir = new URL('reports/atlas/', root);
     mkdirSync(dir, { recursive: true });
     writeFileSync(new URL('product-seo-map.json', dir), JSON.stringify(rep, null, 1) + '\n');
-    writeFileSync(new URL('opportunities.json', dir), JSON.stringify({ generatedAt: rep.generatedAt, meaning: 'Families ranked by prior, what they lead to and whether an answer engine can quote them. Blocked families are ranked too, because the blocker is the finding.', groups: opp.groups, ranked: opp.ranked.map((r) => ({ family: r.family, surface: r.surface, opportunity: r.opportunity, prior: r.prior, monetisationScore: r.monetisationScore, quotability: r.quotability, evidenceState: r.evidenceState, evidenceWeight: r.evidenceWeight, candidates: r.candidates, status: r.status })) }, null, 1) + '\n');
+    // The ranked opportunities are commercial prioritisation: private research.
+    writeFileSync(researchWriteUrl('reports/atlas/opportunities.json'), JSON.stringify({ generatedAt: rep.generatedAt, meaning: 'Families ranked by prior, what they lead to and whether an answer engine can quote them. Blocked families are ranked too, because the blocker is the finding.', groups: opp.groups, ranked: opp.ranked.map((r) => ({ family: r.family, surface: r.surface, opportunity: r.opportunity, prior: r.prior, monetisationScore: r.monetisationScore, quotability: r.quotability, evidenceState: r.evidenceState, evidenceWeight: r.evidenceWeight, candidates: r.candidates, status: r.status })) }, null, 1) + '\n');
   }
   console.log(JSON.stringify({ totals: rep.totals, byStatus: rep.byStatus, byStage: rep.byStage, bySurface: rep.bySurface, top20: opp.ranked.slice(0, 20).map((r) => ({ family: r.family, surface: r.surface, opportunity: r.opportunity, status: r.status, candidates: r.candidates })) }, null, 1));
 }

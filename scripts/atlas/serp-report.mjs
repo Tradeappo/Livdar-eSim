@@ -14,6 +14,7 @@
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { analysed, byMarket, competitors, store, REACHABLE_DR, PLATFORM_HOSTS } from '../../lib/atlas/serp.js';
+import { researchWriteUrl } from '../../lib/atlas/research-store.js';
 
 const ROOT = new URL('../../', import.meta.url);
 
@@ -62,8 +63,7 @@ export function report() {
 if (import.meta.url === 'file://' + process.argv[1]) {
   const r = report();
   if (process.argv.includes('--write')) {
-    mkdirSync(new URL('reports/atlas/', ROOT), { recursive: true });
-    writeFileSync(new URL('reports/atlas/serp-2026-09-24.json', ROOT), JSON.stringify(r, null, 1) + '\n');
+    writeFileSync(researchWriteUrl('reports/atlas/serp-2026-09-24.json'), JSON.stringify(r, null, 1) + '\n');
   }
   console.log(JSON.stringify(r, null, 1));
 }

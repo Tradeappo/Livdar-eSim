@@ -15,6 +15,13 @@ import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { hasResearch, NO_RESEARCH } from '../lib/atlas/research-store.js';
+
+// Tests marked `research` read the private keyword, SERP or competitor research
+// (Tradeappo/seo-data, data-research/atlas-raw). They run in full with
+// SEO_DATA_DIR set and are reported as skipped, with the reason, without it.
+const research = { skip: hasResearch() ? false : NO_RESEARCH };
+
 const ROOT = new URL('../', import.meta.url);
 const pages = MANIFESTS.flatMap((m) => JSON.parse(readFileSync(new URL(m, ROOT), 'utf8')).pages || []);
 
@@ -122,7 +129,7 @@ test('every row carries the dimensions a decision needs', () => {
 // published page had been measured and stopped being the rule when the city
 // weather cohort was approved on utility. What it protects is unchanged: a page
 // whose demand join broke still fails here, because it is neither kind.
-test('every page is DEMAND_PROVEN or UTILITY_PROVEN, and the join is complete', () => {
+test('every page is DEMAND_PROVEN or UTILITY_PROVEN, and the join is complete', research, () => {
   const r = build({});
   const neither = r.rows.filter((x) => !x.qualification).map((x) => x.path);
   assert.deepEqual(neither.slice(0, 3), [], neither.length + ' pages are neither demand proven nor declared utility');
@@ -144,7 +151,7 @@ test('every page is DEMAND_PROVEN or UTILITY_PROVEN, and the join is complete', 
   assert.ok(r.by_qualification[DEMAND_PROVEN] >= 500, 'only ' + r.by_qualification[DEMAND_PROVEN] + ' pages are demand proven');
 });
 
-test('the priority list is the pages with demand and no impressions', () => {
+test('the priority list is the pages with demand and no impressions', research, () => {
   const r = build({});
   assert.ok(r.high_demand_without_impressions.length > 0);
   for (const x of r.high_demand_without_impressions) assert.ok(x.volume >= 5000);

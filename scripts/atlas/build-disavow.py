@@ -23,7 +23,7 @@ SELLS = re.compile(r'(backlink|seo|rank|guestpost|go4seo|geobacklinks|highqualit
 
 # The hostname is the primary signal and traffic is secondary. A first pass
 # sorted eight of these into "potentially legitimate" purely because Ahrefs
-# records 1 to 46 visits a month for them, and they are named
+# records N to N visits a month for them, and they are named
 # freedrchecker.site and dacheckerforfree.online: they are the same network,
 # and a handful of visits from somebody's rank checking script is not a reason
 # to treat them as a real site.
