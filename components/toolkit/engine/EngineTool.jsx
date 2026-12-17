@@ -205,7 +205,7 @@ function Input({ field, value, onChange, error, ctx }) {
         </Field>
       );
     case 'select':
-      if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} />;
+      if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
       return <Select {...common} value={value} options={field.options} onChange={onChange} />;
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;

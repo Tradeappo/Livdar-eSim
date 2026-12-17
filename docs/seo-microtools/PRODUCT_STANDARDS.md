@@ -78,6 +78,22 @@ Every new opportunity is evaluated on eight criteria:
 - **Currency SEO pages:** only where demand is validated and the page adds
   distinct value. Never mass-generate currency pair pages.
 
+### Three different things: format, relabel, convert
+
+Every money tool must keep these apart, in code and in the words on the page.
+
+| What | Where | What the reader sees |
+|---|---|---|
+| **Format** an amount in a currency | `formatValue('money', ...)` in `lib/tools-engine/format.js` and `i18n/format.js`; `formatMoney` in `lib/toolkit/money.js` | The currency's own symbol, minor units from Intl (JPY and KRW 0 decimals, KWD 3) and the page locale's separators. No rate involved. |
+| **Relabel**: the reader picks another currency for a calculation | `CurrencyPicker` with `pageCurrency` | The inputs are read in the new currency; nothing is converted. When the currency differs from the one the example figures were written in, the picker says so in the page language ("Nothing is converted: replace the example figures with your own"). |
+| **Convert** an amount into other currencies | `CurrencyCompare` (closed fold under money results), `convert` in `lib/tools-engine/currencies.js` | Only with a dated reference rate (ECB snapshot, source and date shown). A currency without a rate says "No reference rate", never a guess. Never presented as live or as a bank's rate. |
+
+Audit of 2026-12-17: all 58 engine tools with money outputs have a currency
+input and use the central picker; 4 Toolkit tools (fuel, commute, expense
+split, rent split) use the same picker. No tool converts silently. Localized
+pages in PLN, BRL and JPY that start from example amounts set market defaults
+where the English figure would read wrong (salary per hour in pl and ja).
+
 ## 3. Every tool page
 
 - The tool comes first. Explanatory content specific to the tool follows: the

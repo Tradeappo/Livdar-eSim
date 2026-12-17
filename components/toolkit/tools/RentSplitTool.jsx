@@ -55,7 +55,7 @@ export default function RentSplitTool() {
       <div className="tk-inputs">
         <div className="tk-grid-2 tk-keep-2">
           <NumberInput label="Monthly rent" value={rent} onChange={(v) => { touch('rent'); setRent(v); }} error={r.error} suffix={currency} name="rent" />
-          <CurrencyPicker label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={'en'} />
+          <CurrencyPicker label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={'en'} pageCurrency="EUR" />
         </div>
         <Segmented label="Split" value={method} onChange={(v) => { touch('method'); setMethod(v); }} options={[{ value: 'area', label: 'By room size' }, { value: 'equal', label: 'Equally' }]} name="method" />
         {method === 'area' ? (

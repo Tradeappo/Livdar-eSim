@@ -139,7 +139,7 @@ export default function FuelTool({ lang = 'en' }) {
             {imperial && !electric ? (
               <Select label={t.gallon} value={mpgKind} onChange={(v) => { touch('gallon'); setMpgKind(v); setCountry(''); }} options={[{ value: 'mpg-us', label: t.usGallon }, { value: 'mpg-uk', label: t.ukGallon }]} name="gallon" />
             ) : null}
-            <CurrencyPicker label={t.currency} value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={lang} />
+            <CurrencyPicker label={t.currency} value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={lang} pageCurrency={pack ? pack.defaults.currency : 'EUR'} />
           </div>
         </details>
         {!electric ? <p className="tk-hint">{t.hint(day)}</p> : null}
