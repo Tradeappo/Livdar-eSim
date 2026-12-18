@@ -201,5 +201,5 @@ test('db-move: encrypted backup round trip, tamper and wrong passphrase refused,
   const a = { schema: 'x', extensions: 'pgcrypto', sequences: ['public.s=5'], sums: { 'public.t': { rows: 2, sum: 'h' } } };
   assert.deepEqual(compareStates(a, structuredClone(a)), []);
   assert.deepEqual(compareStates(a, { ...a, sums: { 'public.t': { rows: 2, sum: 'z' } } }), ['table public.t: same row count, different content']);
-  assert.deepEqual(compareStates(a, { ...a, sequences: ['public.s=4'] }), ['2 sequence values']);
+  assert.deepEqual(compareStates(a, { ...a, sequences: ['public.s=4'] }), ['1 sequence values']);
 });
