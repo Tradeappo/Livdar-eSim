@@ -39,6 +39,7 @@ CI). Preserve existing product, SEO, security and publication requirements.
 | Toolkit export gate: production artifact may contain only pages in the production sitemap; soft-404 pages dropped; staging noindex + no analytics | `scripts/finops/export-toolkit.mjs` |
 | Path filters, concurrency (cancel superseded), timeouts, depth-1 sparse checkout, 7-day artifacts | `.github/workflows/toolkit-cloudflare.yml`, `atlas-ci.yml` |
 | Cost anomaly monitor (no amounts in public logs) | `scripts/finops/cost-monitor.mjs`, template `docs/finops/cost-monitor.workflow.yml` |
+| Neon transfer monitor: alert at 80 % of a project's monthly transfer or when the trend would exceed it; public output has levels only | `scripts/finops/neon-transfer-monitor.mjs`, template `docs/finops/neon-transfer-monitor.workflow.yml` |
 
 ## Before a deploy
 

@@ -58,6 +58,8 @@ jobs:
         run: npx opennextjs-cloudflare build
       - name: Bundle files read at request time
         run: node .cf-tools/scripts/cf-migrate/bundle-runtime-files.mjs --wrangler wrangler.jsonc --require-var LIVDAR_DEPLOY_ENV
+      - name: Copy prerendered pages into the assets (without this every SSG page returns 404)
+        run: npx opennextjs-cloudflare populateCache local --env staging
       - name: Deploy staging Worker (workers.dev only)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -94,6 +96,8 @@ jobs:
           LIVDAR_DEPLOY_ENV: production
         run: npx opennextjs-cloudflare build
       - run: node .cf-tools/scripts/cf-migrate/bundle-runtime-files.mjs --wrangler wrangler.jsonc --require-var LIVDAR_DEPLOY_ENV
+      - name: Copy prerendered pages into the assets
+        run: npx opennextjs-cloudflare populateCache local
       - name: Deploy production Worker (no route; previous version kept for rollback)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
