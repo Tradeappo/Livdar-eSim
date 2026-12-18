@@ -17980,6 +17980,132 @@
       "note": null
     },
     {
+      "id": "LF004",
+      "slug": "recipe-scaler",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "life",
+      "engine": "EVERYDAY",
+      "function": "lfRecipeScale",
+      "riskClass": "low",
+      "name": "Recipe Scaler",
+      "title": "Recipe Scaler: Resize a Recipe for More or Fewer Servings | LIVDAR",
+      "inputs": [
+        {
+          "name": "servings",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "wanted",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "grams-to-cups-converter",
+        "cups-to-tablespoons",
+        "tbsp-to-ml",
+        "gas-mark-converter",
+        "roast-cooking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LF005",
+      "slug": "roast-cooking-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "life",
+      "engine": "EVERYDAY",
+      "function": "lfRoastTime",
+      "riskClass": "low",
+      "name": "Roast Cooking Time Calculator",
+      "title": "Roast Cooking Time Calculator: Turkey, Beef, Pork, Lamb | LIVDAR",
+      "inputs": [
+        {
+          "name": "meat",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "gas-mark-converter",
+        "celsius-to-fahrenheit",
+        "kg-to-lbs",
+        "recipe-scaler"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LF006",
+      "slug": "clothing-size-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "life",
+      "engine": "EVERYDAY",
+      "function": "lfClothingSize",
+      "riskClass": "low",
+      "name": "Clothing Size Converter",
+      "title": "Clothing Size Converter: US, UK, EU, French, Italian | LIVDAR",
+      "inputs": [
+        {
+          "name": "gender",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "system",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "jeans-size-converter",
+        "kids-clothing-size-chart",
+        "shoe-size-converter",
+        "glove-size-chart",
+        "hat-size-calculator",
+        "bra-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "SV001",
       "slug": "livret-a-calculator",
       "status": "HOLD",

@@ -238,3 +238,233 @@ test('gas mark: the answer matches the engine', () => {
   assert.equal(runTool(t, { value: 200, from: 'c' }).values.headline.n, 6);
   assert.equal(runTool(t, { value: 375, from: 'f' }).values.headline.n, 5);
 });
+
+// ---- Recipe scaler ----
+import { lfRecipeScale, scalePieces, lfRoastTime, lfClothingSize, CLOTHING_WOMEN, CLOTHING_MEN } from '../lib/tools-engine/families/life/engines.js';
+
+const scale = (servings, wanted, items) => lfRecipeScale({ servings, wanted, items }).values;
+const amounts = (v) => v.rows.map((r) => [r.scaled.n, r.scaled.u]);
+
+test('recipe scaler: every amount times wanted / recipe servings', () => {
+  // 6 / 4 = 1.5: 200 g -> 300 g, 300 ml -> 450 ml, 2 eggs -> 3, 2 tbsp -> 3, 30 g -> 45 g, 2 tsp -> 3.
+  const v = scale(4, 6, [
+    { label: 'flour', amount: 200, unit: 'g' }, { label: 'milk', amount: 300, unit: 'ml' }, { label: 'eggs', amount: 2, unit: 'piece' },
+    { label: 'sugar', amount: 2, unit: 'tbsp' }, { label: 'butter', amount: 30, unit: 'g' }, { label: 'bakingPowder', amount: 2, unit: 'tsp' },
+  ]);
+  assert.deepEqual([v.factor, v.servings, v.wanted, v.count, v.roundedPieces], [1.5, 4, 6, 6, 0]);
+  assert.deepEqual(amounts(v), [[300, 'g'], [450, 'ml'], [3, 'pc'], [3, 'tbsp'], [45, 'g'], [3, 'tsp']]);
+  assert.deepEqual(v.rows[0], { label: 'flour', original: { n: 200, u: 'g' }, scaled: { n: 300, u: 'g' }, exact: null });
+  assert.deepEqual(v.rows[2].exact, { n: 3, u: 'pc' });
+});
+
+test('recipe scaler: scaling down, decimals and whole eggs', () => {
+  // 8 / 24 = 0.3333: 2.25 cups -> 0.75, 1 cup -> 0.33, 0.75 cup -> 0.25, 2 eggs -> 0.67 -> 1 egg, 1 tsp -> 0.33.
+  const v = scale(24, 8, [
+    { label: 'flour', amount: 2.25, unit: 'cup' }, { label: 'butter', amount: 1, unit: 'cup' }, { label: 'sugar', amount: 0.75, unit: 'cup' },
+    { label: 'eggs', amount: 2, unit: 'piece' }, { label: 'salt', amount: 1, unit: 'tsp' },
+  ]);
+  assert.deepEqual([v.factor, v.roundedPieces], [0.3333, 1]);
+  assert.deepEqual(amounts(v), [[0.75, 'cup'], [0.33, 'cup'], [0.25, 'cup'], [1, 'pc'], [0.33, 'tsp']]);
+  assert.deepEqual(v.rows[3].exact, { n: 0.67, u: 'pc' });
+  // 10 / 4 = 2.5: 1 lb -> 2.5 lb, 1 onion -> 2.5 -> 3 (a half rounds up), 15 oz -> 37.5 oz, 28 oz -> 70 oz, 2 tbsp -> 5 tbsp; litres show as L.
+  const c = scale(4, 10, [
+    { label: 'meat', amount: 1, unit: 'lb' }, { label: 'vegetables', amount: 1, unit: 'piece' }, { label: 'other1', amount: 15, unit: 'oz' },
+    { label: 'other2', amount: 28, unit: 'oz' }, { label: 'other3', amount: 2, unit: 'tbsp' }, { label: 'water', amount: 0.4, unit: 'l' },
+  ]);
+  assert.deepEqual(amounts(c), [[2.5, 'lb'], [3, 'pc'], [37.5, 'oz'], [70, 'oz'], [5, 'tbsp'], [1, 'L']]);
+  assert.equal(c.roundedPieces, 1);
+  // Pieces: nearest whole piece, a half up, never below 1 when above 0.
+  assert.deepEqual([0, 0.2, 0.5, 1.49, 1.5, 2.4, 2.5].map(scalePieces), [0, 1, 1, 1, 2, 2, 3]);
+});
+
+test('recipe scaler: edges', () => {
+  // Same servings: nothing changes. Zero stays zero, also in pieces.
+  const same = scale(4, 4, [{ label: 'flour', amount: 123.456, unit: 'g' }, { label: 'eggs', amount: 0, unit: 'piece' }, { label: 'salt', amount: 0, unit: 'g' }]);
+  assert.deepEqual([same.factor, ...amounts(same).map((a) => a[0]), same.roundedPieces], [1, 123.46, 0, 0, 0]);
+  // Largest values: 1 serving to 1,000 multiplies 100,000 g by 1,000.
+  const big = scale(1, 1000, [{ label: 'flour', amount: 1e5, unit: 'g' }]);
+  assert.deepEqual([big.factor, big.rows[0].scaled.n], [1000, 1e8]);
+  // 1,000 servings to 1: 1 egg -> 0.001 -> still 1 egg.
+  const tiny = scale(1000, 1, [{ label: 'eggs', amount: 1, unit: 'piece' }]);
+  assert.deepEqual([tiny.factor, tiny.rows[0].scaled.n, tiny.rows[0].exact.n], [0.001, 1, 0]);
+});
+
+test('recipe scaler: bad input', () => {
+  const row = [{ label: 'flour', amount: 100, unit: 'g' }];
+  assert.throws(() => lfRecipeScale({ servings: 0, wanted: 4, items: row }), code('below_min', 'servings'));
+  assert.throws(() => lfRecipeScale({ servings: 1001, wanted: 4, items: row }), code('above_max', 'servings'));
+  assert.throws(() => lfRecipeScale({ servings: 2.5, wanted: 4, items: row }), code('required', 'servings'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 0, items: row }), code('below_min', 'wanted'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 1001, items: row }), code('above_max', 'wanted'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 6, items: [] }), code('invalid_list', 'items'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 6, items: Array(13).fill(row[0]) }), code('too_many_items', 'items'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 6, items: [{ label: 'flour', amount: -1, unit: 'g' }] }), code('below_min', 'items.0.amount'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 6, items: [row[0], { label: 'flour', amount: 100001, unit: 'g' }] }), code('above_max', 'items.1.amount'));
+  assert.throws(() => lfRecipeScale({ servings: 4, wanted: 6, items: [{ label: 'salt', amount: 1, unit: 'pinch' }] }), code('invalid_option', 'items.0.unit'));
+  // Through the form: a row with an empty amount is caught by the schema.
+  const r = runTool(tool('recipe-scaler'), { servings: '4', wanted: '6', items: [{ label: 'flour', amount: '', unit: 'g' }] });
+  assert.equal(r.ok, false);
+});
+
+test('recipe scaler: the answer matches the engine', () => {
+  const t = tool('recipe-scaler');
+  const d = runTool(t, { servings: 4, wanted: 6, items: t.examples[0].input.items }).values;
+  assert.deepEqual([d.factor, ...amounts(d).map((a) => a[0])], [1.5, 300, 450, 3, 3, 45, 3]);
+  assert.match(t.answer, /factor of 6 \/ 4 = 1\.5: 200 g of flour becomes 300 g, 300 ml of milk 450 ml, 2 tbsp of sugar 3 tbsp and 2 eggs 3 eggs/);
+  const c = runTool(t, t.examples[1].input).values;
+  assert.deepEqual([c.factor, c.rows[0].scaled.n, c.rows[1].scaled.n, c.rows[3].exact.n, c.rows[3].scaled.n], [0.3333, 0.75, 0.33, 0.67, 1]);
+  assert.match(t.answer, /factor of 0\.333: 2\.25 cups of flour become 0\.75 cup, 1 cup of butter 0\.33 cup, and 2 eggs become 0\.67 egg, rounded to 1 whole egg/);
+});
+
+// ---- Roast cooking time ----
+
+const roast = (meat, weight, unit = 'lb') => lfRoastTime({ meat, unit, weight }).values;
+const span = (v) => [v.minTime?.minutes ?? null, v.maxTime?.minutes ?? null, v.time, v.fit];
+
+test('roast: USDA turkey timetable at 325 °F', () => {
+  // 16 lb is in the 14 to 18 lb row: 3 3/4 to 4 1/4 hours.
+  const v = roast('turkey', 16);
+  assert.deepEqual(span(v), [225, 255, '3 h 45 min to 4 h 15 min', 'listed']);
+  assert.deepEqual([v.chartRow, v.ovenF, v.ovenC, v.safeF, v.safeC, v.rest, v.weightLb, v.weightKg, v.perLb], ['14 to 18 lb', { n: 325, u: '°F' }, { n: 163, u: '°C' }, { n: 165, u: '°F' }, { n: 74, u: '°C' }, 'stand20', 16, 7.26, null]);
+  assert.equal(v.chartRange, '8 to 24 lb (3.6 to 10.9 kg)');
+  assert.equal(v.table.length, 5);
+  assert.deepEqual(v.table[0], { lb: '8 to 12 lb', kg: '3.6 to 5.4 kg', time: '2 h 45 min to 3 h 00 min' });
+  // 12 lb ends the 8 to 12 row and starts the 12 to 14 row: 2 3/4 to 3 3/4 hours.
+  const edge = roast('turkey', 12);
+  assert.deepEqual(span(edge), [165, 225, '2 h 45 min to 3 h 45 min', 'twoRows']);
+  assert.equal(edge.chartRow, '8 to 12 lb and 12 to 14 lb');
+  // Chart ends: 8 lb and 24 lb; just outside, no time.
+  assert.deepEqual(span(roast('turkey', 8)), [165, 180, '2 h 45 min to 3 h 00 min', 'listed']);
+  assert.deepEqual(span(roast('turkey', 24)), [270, 300, '4 h 30 min to 5 h 00 min', 'listed']);
+  assert.deepEqual(span(roast('turkey', 7.9)), [null, null, null, 'below']);
+  assert.deepEqual(span(roast('turkey', 24.1)), [null, null, null, 'above']);
+  assert.equal(roast('turkey', 24.1).chartRow, null);
+  // Stuffed: 10 lb is 3 to 3 1/2 hours, 22 lb 4 3/4 to 5 1/4 hours. Breast 6 lb: 1 1/2 to 3 1/4 hours.
+  assert.deepEqual(span(roast('turkeyStuffed', 10)), [180, 210, '3 h 00 min to 3 h 30 min', 'listed']);
+  assert.deepEqual(span(roast('turkeyStuffed', 22)), [285, 315, '4 h 45 min to 5 h 15 min', 'listed']);
+  assert.equal(lfRoastTime({ meat: 'turkeyStuffed', unit: 'lb', weight: 10 }).assumptions.length, 2);
+  assert.deepEqual(span(roast('turkeyBreast', 6)), [90, 195, '1 h 30 min to 3 h 15 min', 'listed']);
+  // In kilograms: 7 kg = 15.43 lb, the 14 to 18 lb row; 14 kg (30.86 lb) is above the chart.
+  assert.deepEqual(span(roast('turkey', 7, 'kg')), [225, 255, '3 h 45 min to 4 h 15 min', 'listed']);
+  assert.equal(roast('turkey', 14, 'kg').fit, 'above');
+});
+
+test('roast: chicken at 350 °F, rows and the gap between them', () => {
+  // 1.6 kg = 3.53 lb: the 3 to 4 lb row, 1 1/4 to 1 1/2 hours; 350 °F = 176.7 °C -> 177 °C.
+  const c = roast('chicken', 1.6, 'kg');
+  assert.deepEqual(span(c), [75, 90, '1 h 15 min to 1 h 30 min', 'listed']);
+  assert.deepEqual([c.ovenF.n, c.ovenC.n, c.weightLb, c.weightKg, c.chartRange], [350, 177, 3.53, 1.6, '3 to 7 lb (1.4 to 3.2 kg)']);
+  // 4.5 lb is between 3 to 4 lb and 5 to 7 lb: 1 h 15 min to 2 h 15 min.
+  const gap = roast('chicken', 4.5);
+  assert.deepEqual(span(gap), [75, 135, '1 h 15 min to 2 h 15 min', 'between']);
+  assert.equal(gap.chartRow, '3 to 4 lb and 5 to 7 lb');
+  assert.deepEqual(span(roast('chicken', 4)), [75, 90, '1 h 15 min to 1 h 30 min', 'listed']);
+  assert.deepEqual(span(roast('chicken', 5)), [120, 135, '2 h 00 min to 2 h 15 min', 'listed']);
+  assert.equal(roast('chicken', 2.9).fit, 'below');
+  assert.equal(roast('chicken', 0.5, 'kg').fit, 'below');
+});
+
+test('roast: beef, pork and lamb in minutes per pound', () => {
+  // 2.5 kg = 5.5116 lb: 23 x 5.5116 = 126.8 -> 127 min; 30 x 5.5116 = 165.3 -> 165 min. Safe at 145 °F (63 °C) with a 3 minute rest.
+  const b = roast('beef', 2.5, 'kg');
+  assert.deepEqual(span(b), [127, 165, '2 h 07 min to 2 h 45 min', 'listed']);
+  assert.deepEqual([b.perLb, b.safeF.n, b.safeC.n, b.rest, b.weightLb, b.chartRow], ['23 to 30 min per lb', 145, 63, 'rest3', 5.51, '4 to 8 lb']);
+  assert.deepEqual(b.table, [{ lb: '4 to 8 lb', kg: '1.8 to 3.6 kg', time: '23 to 30 min per lb' }]);
+  assert.deepEqual(span(roast('beef', 4)), [92, 120, '1 h 32 min to 2 h 00 min', 'listed']);
+  assert.deepEqual(span(roast('beef', 8)), [184, 240, '3 h 04 min to 4 h 00 min', 'listed']);
+  assert.equal(roast('beef', 8.5).fit, 'above');
+  // Pork loin 4 lb: 80 to 100 min; leg of lamb 6 lb: 120 to 156 min; 9 lb: 180 to 234 min.
+  assert.deepEqual(span(roast('pork', 4)), [80, 100, '1 h 20 min to 1 h 40 min', 'listed']);
+  assert.equal(roast('pork', 2.9).fit, 'below');
+  assert.deepEqual(span(roast('lamb', 6)), [120, 156, '2 h 00 min to 2 h 36 min', 'listed']);
+  assert.deepEqual(span(roast('lamb', 9)), [180, 234, '3 h 00 min to 3 h 54 min', 'listed']);
+});
+
+test('roast: bad input', () => {
+  assert.throws(() => lfRoastTime({ meat: 'goose', unit: 'lb', weight: 10 }), code('invalid_option', 'meat'));
+  assert.throws(() => lfRoastTime({ meat: 'turkey', unit: 'oz', weight: 10 }), code('invalid_option', 'unit'));
+  assert.throws(() => lfRoastTime({ meat: 'turkey', unit: 'lb', weight: 0.4 }), code('below_min', 'weight'));
+  assert.throws(() => lfRoastTime({ meat: 'turkey', unit: 'kg', weight: 30.1 }), code('above_max', 'weight'));
+  assert.throws(() => lfRoastTime({ meat: 'turkey', unit: 'lb' }), code('required', 'weight'));
+  // The form limits are accepted in both units.
+  for (const unit of ['lb', 'kg']) for (const weight of [0.5, 30]) assert.equal(runTool(tool('roast-cooking-time-calculator'), { meat: 'turkey', unit, weight }).ok, true);
+});
+
+test('roast: the answer matches the engine', () => {
+  const t = tool('roast-cooking-time-calculator');
+  assert.match(t.answer, /a 16 lb whole turkey, unstuffed, takes about 3 h 45 min to 4 h 15 min, and a 10 lb stuffed turkey 3 h 00 min to 3 h 30 min/);
+  assert.equal(runTool(t, { meat: 'turkey', unit: 'lb', weight: 16 }).values.time, '3 h 45 min to 4 h 15 min');
+  assert.equal(runTool(t, { meat: 'turkeyStuffed', unit: 'lb', weight: 10 }).values.time, '3 h 00 min to 3 h 30 min');
+  assert.match(t.answer, /A 2\.5 kg \(5\.5 lb\) beef rib roast at 23 to 30 minutes per pound takes about 2 h 07 min to 2 h 45 min/);
+  assert.equal(runTool(t, { meat: 'beef', unit: 'kg', weight: 2.5 }).values.time, '2 h 07 min to 2 h 45 min');
+  assert.match(t.answer, /325 °F \(163 °C\)/);
+});
+
+// ---- Clothing sizes ----
+
+const size = (gender, system, s) => lfClothingSize({ gender, system, size: s }).values;
+const row = (v) => [v.us, v.uk, v.eu, v.fr, v.it, v.letter, v.match];
+
+test('clothing sizes: the women\'s chart, column by column', () => {
+  assert.equal(CLOTHING_WOMEN.length, 13);
+  // Every column: UK = US + 4, EU = US + 30, FR = EU + 2, IT = EU + 6.
+  for (const c of CLOTHING_WOMEN) assert.deepEqual([c.uk, c.eu, c.fr, c.it], [c.us + 4, c.us + 30, c.eu + 2, c.eu + 6]);
+  const v = size('women', 'us', 8);
+  assert.equal(v.headline, 'US 8 = UK 12 = EU 38 = FR 40 = IT 44');
+  assert.deepEqual(row(v), ['8', '12', '38', '40', '44', 'S', 'listed']);
+  assert.equal(v.ukUs, null);
+  assert.equal(v.table.length, 13);
+  // From each system.
+  assert.deepEqual(row(size('women', 'uk', 16)), ['12', '16', '42', '44', '48', 'M', 'listed']);
+  assert.deepEqual(row(size('women', 'eu', 38)), ['8', '12', '38', '40', '44', 'S', 'listed']);
+  assert.deepEqual(row(size('women', 'fr', 32)), ['0', '4', '30', '32', '36', 'XXS', 'listed']);
+  assert.deepEqual(row(size('women', 'it', 60)), ['24', '28', '54', '56', '60', 'XXL', 'listed']);
+});
+
+test('clothing sizes: between two sizes and off the chart', () => {
+  // EU 37 sits between EU 36 and 38: both columns, the same letter S.
+  const v = size('women', 'eu', 37);
+  assert.equal(v.headline, 'US 6/8 = UK 10/12 = EU 36/38 = FR 38/40 = IT 42/44');
+  assert.deepEqual(row(v), ['6/8', '10/12', '36/38', '38/40', '42/44', 'S', 'between']);
+  // US 13: between M (12) and L (14).
+  assert.equal(size('women', 'us', 13).letter, 'M/L');
+  // Ends: US 0 and US 24 are listed; US 25 and UK 3 are not converted.
+  assert.equal(size('women', 'us', 0).match, 'listed');
+  const above = size('women', 'us', 25);
+  assert.deepEqual([above.headline, above.us, above.match, above.table.length], [null, null, 'above', 13]);
+  assert.deepEqual([size('women', 'uk', 3).match, size('women', 'eu', 0).match, size('women', 'it', 70).match], ['below', 'below', 'above']);
+});
+
+test('clothing sizes: men\'s suits and jackets', () => {
+  assert.equal(CLOTHING_MEN.length, 13);
+  // EU 50 = UK/US 40 (EU = UK/US + 10).
+  const v = size('men', 'eu', 50);
+  assert.equal(v.headline, 'UK/US 40 = EU 50');
+  assert.deepEqual([v.ukUs, v.eu, v.us, v.uk, v.fr, v.it, v.letter, v.match], ['40', '50', null, null, null, null, null, 'listed']);
+  assert.equal(size('men', 'us', 36).headline, 'UK/US 36 = EU 46');
+  assert.equal(size('men', 'uk', 54).headline, 'UK/US 54 = EU 64');
+  // EU 41: between 40 and 42.
+  assert.deepEqual([size('men', 'eu', 41).ukUs, size('men', 'eu', 41).eu, size('men', 'eu', 41).match], ['30/32', '40/42', 'between']);
+  assert.deepEqual([size('men', 'us', 29).match, size('men', 'eu', 66).match], ['below', 'above']);
+  // No French or Italian men's row on the chart.
+  const fr = size('men', 'fr', 50);
+  assert.deepEqual([fr.headline, fr.eu, fr.match], [null, null, 'noRow']);
+  assert.equal(size('men', 'it', 50).match, 'noRow');
+});
+
+test('clothing sizes: bad input', () => {
+  assert.throws(() => lfClothingSize({ gender: 'kids', system: 'us', size: 8 }), code('invalid_option', 'gender'));
+  assert.throws(() => lfClothingSize({ gender: 'women', system: 'jp', size: 9 }), code('invalid_option', 'system'));
+  assert.throws(() => lfClothingSize({ gender: 'women', system: 'us', size: -1 }), code('below_min', 'size'));
+  assert.throws(() => lfClothingSize({ gender: 'women', system: 'us', size: 71 }), code('above_max', 'size'));
+  assert.throws(() => lfClothingSize({ gender: 'women', system: 'us' }), code('required', 'size'));
+});
+
+test('clothing sizes: the answer matches the engine', () => {
+  const t = tool('clothing-size-converter');
+  assert.match(t.answer, /a women's US 8 is a UK 12, an EU 38, a French 40 and an Italian 44, a size S on that chart; a UK 16 is a US 12, EU 42, French 44 and Italian 48/);
+  assert.deepEqual(row(runTool(t, { gender: 'women', system: 'us', size: 8 }).values), ['8', '12', '38', '40', '44', 'S', 'listed']);
+  assert.match(t.answer, /An EU 37 falls between two sizes, so both are shown: US 6\/8 and UK 10\/12/);
+  assert.match(t.answer, /EU 50 is a UK\/US 40/);
+  assert.equal(runTool(t, { gender: 'men', system: 'eu', size: 50 }).values.ukUs, '40');
+});
