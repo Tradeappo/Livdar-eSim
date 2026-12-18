@@ -25,3 +25,13 @@ test('approve script: dry run changes nothing and refuses regulated or unknown t
   assert.match(out, /REFUSED no-such-tool/);
   assert.match(out, /Dry run/);
 });
+
+test('approve script: an APPROVED tool is refused alone but can have its localized pages approved', () => {
+  const approved = PAGE_TOOLS.find((t) => t.status === 'APPROVED');
+  let out = '';
+  try { out = execFileSync('node', ['scripts/tools-engine/approve.mjs', '--slugs', approved.slug], { encoding: 'utf8' }); } catch (e) { out = e.stdout; }
+  assert.match(out, new RegExp(`REFUSED ${approved.slug}: already APPROVED`));
+  out = execFileSync('node', ['scripts/tools-engine/approve.mjs', '--slugs', approved.slug, '--with-localizations'], { encoding: 'utf8' });
+  assert.match(out, new RegExp(`OK +${approved.slug} is APPROVED already: its localized pages only`));
+  assert.match(out, /Dry run/);
+});

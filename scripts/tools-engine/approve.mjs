@@ -36,14 +36,16 @@ function check(slug) {
   const t = engineToolBySlug(slug);
   if (!t || !t.slug) return { slug, ok: false, why: ['not an engine tool page'] };
   const why = [];
-  if (t.status === 'APPROVED') why.push('already APPROVED');
+  // An APPROVED tool can still have its localized pages approved (--with-localizations); its own line is kept as is.
+  const localOnly = t.status === 'APPROVED' && has('--with-localizations');
+  if (t.status === 'APPROVED' && !localOnly) why.push('already APPROVED (add --with-localizations to approve its localized pages)');
   if (t.status === 'BLOCKED') why.push(`BLOCKED: ${t.blocked || 'no reason given'}`);
   if (t.riskClass !== 'low' && t.domainReview !== true) why.push('regulated: needs a recorded domain review');
   const failed = (gate[slug]?.failed || []).filter((f) => f !== 'risk.reviewed');
   if (failed.length) why.push(`quality gate: ${failed.join(', ')}`);
   const art = existsSync(new URL(`public/toolkit/art/${slug}.webp`, root));
   const local = LOCALIZED_PAGES.filter((p) => p.kind === 'engine' && p.enSlug === slug);
-  return { slug, t, ok: why.length === 0, why, art, local };
+  return { slug, t, ok: why.length === 0, why, art, local, localOnly };
 }
 
 if (has('--list')) {
@@ -58,7 +60,7 @@ if (!slugs.length) { console.error('Give --slugs a,b,c or --list.'); process.exi
 const results = slugs.map(check);
 for (const c of results) {
   if (!c.ok) { console.log(`REFUSED ${c.slug}: ${c.why.join('; ')}`); continue; }
-  console.log(`OK      ${c.slug} -> /en/toolkit/${c.slug}/ (indexed, hub, sitemap)${c.art ? '' : '; no illustration'}`);
+  console.log(c.localOnly ? `OK      ${c.slug} is APPROVED already: its localized pages only` : `OK      ${c.slug} -> /en/toolkit/${c.slug}/ (indexed, hub, sitemap)${c.art ? '' : '; no illustration'}`);
   if (has('--with-localizations')) for (const p of c.local) console.log(`          ${localizedPath(p.lang, p.slug)}`);
 }
 const ok = results.filter((c) => c.ok);
@@ -69,7 +71,7 @@ const afile = new URL('lib/tools-engine/approvals.js', root);
 const asrc = readFileSync(afile, 'utf8');
 const current = {};
 for (const m of asrc.matchAll(/'([a-z0-9-]+)': '(\d{4}-\d{2}-\d{2})'/g)) current[m[1]] = m[2];
-for (const c of ok) current[c.slug] = today;
+for (const c of ok) if (!c.localOnly) current[c.slug] = today;
 const body = 'export const APPROVALS = {\n' + Object.keys(current).sort().map((k) => `  '${k}': '${current[k]}',`).join('\n') + '\n};';
 writeFileSync(afile, asrc.replace(/export const APPROVALS = \{[\s\S]*?\};/, body));
 
