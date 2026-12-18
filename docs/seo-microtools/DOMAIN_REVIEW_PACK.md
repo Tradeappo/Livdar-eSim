@@ -623,18 +623,26 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
   exceed ... by four hours"; the CAA says "more than three hours" and
   "between three and four hours ... £260"; Regulation (EU) 2026/2202 (from
   23 October 2027) says "exceeding three hours" and "does not exceed ... by
-  four hours". Second independent check (2026-12-18): exactly 4 hours on a
-  band (c) flight now gives the REDUCED amount under both rule sets (EUR 300,
-  GBP 260), because Art 7(2)(c) and the CAA ("If you arrive more than four
-  hours late, ... £520") both put 4:00 in the reduced band and it is the
-  amount the airline cannot dispute; only Sturgeon para. 63 ("less than four
-  hours") supports the full amount, so the result says it may be claimed.
-  Exactly 3 hours under UK261 keeps the Sturgeon amount ("three hours or
-  more"). Each boundary has its own note in 10 languages, worded for its rule
-  set (the EU note does not mention the CAA): `delay_exact_boundary_eu_4h`,
-  `delay_exact_boundary_uk_4h`, `delay_exact_boundary_uk_3h`. The default delay
-  is 5 hours and the UK example 5 hours, clear of any boundary. Sign-off should
-  still confirm this reading; the tool stays HOLD.
+  four hours". Third reading (2026-12-18, after the growth session's source
+  review, replacing the second): the literal Art 7(2)(c) "does not exceed ...
+  four hours" is written for a REROUTE after a cancellation; for an arrival
+  delay the reduction comes only from Sturgeon para. 63 ("less than four
+  hours"), repeated in Nelson C-581/10 para. 78 and in the Commission
+  Guidelines C/2024/5687 (EUR-Lex did not serve these two pages to this
+  session; quoted by the growth session). So exactly 4 hours on a band (c)
+  flight gives the FULL amount (EUR 600, GBP 520; Sturgeon binds UK courts as
+  assimilated law, EU (Withdrawal) Act 2018 s.6). UK261 exactly 3 hours is
+  settled by UK Art 6(3), inserted by SI 2023/1370 from 14.12.2023: "In case
+  of a delay of three hours or more in reaching the final destination"
+  (verified on legislation.gov.uk). Notes, one per rule set, in 10 languages:
+  `delay_exact_boundary_eu_4h` (some airlines cite Art 7(2)(c) and may offer
+  half), `delay_exact_boundary_uk_4h` (CAA bands unclear at 4:00, airlines may
+  offer GBP 260; keep flagged as disputed in QA), `delay_exact_boundary_uk_3h`
+  (CAA guidance says more than three hours). The default delay and the UK
+  example are 5 hours, clear of any boundary. Flights from 23 October 2027
+  follow Regulation (EU) 2026/2202 by the flight date field (exactly 3 hours:
+  nothing; exactly 4 hours: EUR 300). Sign-off should still confirm this
+  reading; the tool stays HOLD.
 - Default route changed on 2026-12-18 from London Heathrow to Frankfurt am
   Main Airport (FRA to JFK), so the default EU261 rule set matches an EU departure;
   the UK261 example (LHR to JFK) is unchanged.
@@ -646,11 +654,11 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
 |---|---|---|---|
 | CDG to JFK, EU, delay 3.5 h, 2027-03-01 | EUR 300 (full 600), warning compensation_halved | 300 (Sturgeon para. 63) | yes |
 | CDG to JFK, EU, delay 3 h | EUR 300 | 300 | yes |
-| CDG to JFK, EU, delay 4 h | EUR 300, note eu_4h | 300 (Art 7(2)(c) "does not exceed"; full 600 claimable per Sturgeon) | yes |
-| CDG to JFK, EU, delay 4.01 h | EUR 600 | 600 | yes |
+| CDG to JFK, EU, delay 4 h | EUR 600, note eu_4h | 600 ("less than four hours" is halved) | yes |
+| CDG to JFK, EU, delay 3.99 h | EUR 300 | 300 | yes |
 | CDG to JFK, EU, delay 2.9 h | EUR 0 | 0 | yes |
 | LHR to JFK, UK, delay 3.5 h | GBP 260 | 260 (CAA) | yes |
-| LHR to JFK, UK, delay 4 h | GBP 260, note uk_4h | 260 (CAA: 520 only for more than four hours) | yes |
+| LHR to JFK, UK, delay 4 h | GBP 520, note uk_4h (disputed) | 520 (Sturgeon as assimilated law; CAA unclear) | yes |
 | LHR to JFK, UK, delay 5 h (page example) | GBP 520 | 520 | yes |
 | MAD to BER, intra-EU, delay 3.5 h | EUR 400 | 400 (band (b), no reduction) | yes |
 | CDG to RUN, intra-EU over 3,500 km, delay 3.5 h | EUR 400 | 400 (band (b)) | yes |
@@ -663,9 +671,10 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
 | LHR to CDG, EU, delay 3 h | EUR 250 | 250 | yes |
 | CDG to RUN denied boarding, intra-EU | EUR 400 | 400 | yes |
 
-Open for the reviewer: confirm the reduced amount at exactly 4 hours (Art
-7(2)(c) and CAA wording over Sturgeon para. 63, with the note that the full
-amount may be claimed) and the Sturgeon amount at exactly 3 hours under UK261.
+Open for the reviewer: confirm the full amount at exactly 4 hours under both
+rule sets (UK case kept flagged as disputed), and whether flight date or
+booking date decides between the current and the 2027 EU rules (Regulation
+(EU) 2026/2202 has no transitional provision found).
 
 ### T0203 passport validity
 
@@ -745,3 +754,22 @@ amount may be claimed) and the Sturgeon amount at exactly 3 hours under UK261.
 - `npm run -s regression`: no undeclared change.
 - `node scripts/tools-engine/quality-registry.mjs` then `--check`: up to date,
   all candidates pass.
+
+### Savings family (SV001 to SV003), 2026-12-18
+
+- Owner decision relayed by the growth session: CETES (SV002) and Livret A
+  (SV001) GO on measured demand; CDB/CDI (SV003) HOLD_RANKING: the head terms
+  are hard to rank for. SV003 is built, stays HOLD and unpublished with its pt
+  page, and is not to be proposed for approval until the owner revisits it.
+- Livret A fortnight rule verified on service-public.gouv.fr F2365 (table
+  "Date de la valeur prise en compte"): deposit up to the 15th counts from the
+  16th, from the 16th from the 1st of the next month; withdrawal up to the
+  15th stops at the last day of the previous month, from the 16th at the 15th.
+  Ceilings 22,950 (Livret A) and 12,000 (LDDS); interest added on 31 December.
+  The rate is an input; the default 2% is labelled as an example.
+- CETES: price = 10 / (1 + r x t / 360), 7 decimals (Banxico annex, its own
+  example reproduced), whole titles with the remainder shown, discount rate
+  shown, gross figures (no withholding rate hardcoded).
+- Currency: each tool sets `productCurrency` (EUR, MXN, BRL), so the Spanish
+  CETES page opens in MXN; every currency stays selectable.
+

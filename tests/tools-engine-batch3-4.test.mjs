@@ -147,16 +147,16 @@ test('EU261 amended rules apply to EU flights from 23 October 2027', async () =>
 });
 
 test('domain review fixes (2026-12-18): Sturgeon reduction, entry date, flight arrival, under 15 limits', () => {
-  // EU261 and UK261, band (c): an arrival 3 to 4 hours late is halved (Art 7(2)(c);
-  // Sturgeon, para. 63; CAA: 260 GBP for 3 to 4 hours, 520 for more than 4).
+  // EU261 and UK261, band (c): an arrival 3 to under 4 hours late is halved
+  // (Sturgeon, para. 63, kept in UK law; the literal Art 7(2)(c) is for a reroute).
   const LHR = places.get('LHR'), JFK = places.get('JFK'), CDG = places.get('CDG'), MAD = places.get('MAD'), BER = places.get('BER'), RUN = places.get('RUN');
   const long = { origin: CDG, destination: JFK, regime: 'eu', problem: 'delay', rerouteDelayHours: 0, intraEu: false, flightDate: '2027-03-01' };
   const half = p2.flightCompensation({ ...long, delayHours: 3.5 });
   assert.equal(half.values.due, 300); assert.equal(half.values.amount, 600); assert.equal(half.values.reduced, true);
   assert.ok(half.warnings.includes('compensation_halved'));
   assert.equal(p2.flightCompensation({ ...long, delayHours: 3 }).values.due, 300);
-  assert.equal(p2.flightCompensation({ ...long, delayHours: 4 }).values.due, 300, 'exactly 4 hours: the reduced amount, not disputable');
-  assert.equal(p2.flightCompensation({ ...long, delayHours: 4.01 }).values.due, 600, 'more than 4 hours: the full amount');
+  assert.equal(p2.flightCompensation({ ...long, delayHours: 4 }).values.due, 600, 'exactly 4 hours: the full amount (less than four hours is halved)');
+  assert.equal(p2.flightCompensation({ ...long, delayHours: 3.99 }).values.due, 300, 'just under 4 hours: halved');
   assert.equal(p2.flightCompensation({ ...long, delayHours: 2.9 }).values.due, 0);
   // Exact boundaries the texts word differently: one note per rule set.
   const notes = (x) => p2.flightCompensation(x).warnings.filter((w) => w.startsWith('delay_exact_boundary'));
@@ -169,7 +169,7 @@ test('domain review fixes (2026-12-18): Sturgeon reduction, entry date, flight a
   assert.deepEqual(notes({ ...long, delayHours: 4, flightDate: '2027-11-01' }), [], 'amended rules are explicit');
   const uk = { ...long, origin: LHR, regime: 'uk' };
   assert.equal(p2.flightCompensation({ ...uk, delayHours: 3.5 }).values.due, 260);
-  assert.equal(p2.flightCompensation({ ...uk, delayHours: 4 }).values.due, 260, 'CAA: 520 only for more than four hours');
+  assert.equal(p2.flightCompensation({ ...uk, delayHours: 4 }).values.due, 520, 'exactly 4 hours: the full amount, with the disputed note');
   assert.equal(p2.flightCompensation({ ...uk, delayHours: 4.5 }).values.due, 520);
   // Bands (a) and (b) are never halved for a delay, nor intra-EU flights over 3,500 km (band (b)).
   assert.equal(p2.flightCompensation({ ...long, destination: BER, origin: MAD, intraEu: true, delayHours: 3.5 }).values.due, 400);
