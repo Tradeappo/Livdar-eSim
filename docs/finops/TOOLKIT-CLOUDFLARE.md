@@ -81,6 +81,31 @@ the free build quota but AGENTS.md requires explicit owner approval before enabl
 The Worker is assets-only (no script), so requests cost nothing on the Workers Free plan. It has
 no route on livdar.com; every response is `X-Robots-Tag: noindex`.
 
+## Production state (cut over 2026-12-18, owner-approved)
+
+`livdar.com/en/toolkit/*`, `/toolkit-assets/*` and `/sitemap/en-toolkit.xml` are served by the
+assets-only Worker `livdar-toolkit` through option 1 below (service binding `TOOLKIT` in
+`livdar-origin-fallback`, apex host, GET and HEAD only). `www.livdar.com`, `/toolkit/art/*` and
+`/img/*` still come from Vercel. Source and rollback of the fallback Worker: private repository
+`Tradeappo/seo-data`, `infra/cloudflare/livdar-origin-fallback/` (README lists the version ids).
+
+Kept identical to the Vercel answers: page HTML and metadata, sitemap bytes, `308` to the
+trailing-slash URL, `404` for explicit `.html` files, HSTS, the security headers and the affiliate
+loader. RSC `.txt` payloads carry `X-Robots-Tag: noindex`. Errors or 5xx from `livdar-toolkit` fall
+back to Vercel.
+
+**Release process.** A Toolkit change merged to `main` reaches livdar.com only after:
+
+```
+node scripts/finops/export-toolkit.mjs --env production
+npx wrangler deploy --config cloudflare/toolkit/wrangler.production.jsonc
+```
+
+The Vercel build alone no longer changes these paths, and the Toolkit sitemap is part of the
+artifact, so a newly APPROVED tool needs this upload as well. Check afterwards with
+`node tests/e2e/toolkit-parity.mjs --candidate https://livdar.com --reference https://livdar-site.vercel.app`.
+Keep the Toolkit in the Vercel build (rollback target) for at least one full billing cycle.
+
 ## Production cutover (owner decision; not automated)
 
 Preconditions: staging parity passed; this branch merged to `main`; the production artifact

@@ -38,6 +38,9 @@ CI). Preserve existing product, SEO, security and publication requirements.
   disconnect its git.** Atlas paths → Worker `livdar-atlas` (`cloudflare/routes.production.json`).
 - Vercel project `livdar-esim` (Hobby team) builds the same repo and has `livdar.com` attached but
   is not on the request path; its builds are not billed.
+- Since 2026-12-18 the Toolkit (`/en/toolkit/*`, `/toolkit-assets/*`, `/sitemap/en-toolkit.xml`) is
+  served by Worker `livdar-toolkit` via a service binding in `livdar-origin-fallback`. A Toolkit change
+  on `main` needs the production export and upload in `docs/finops/TOOLKIT-CLOUDFLARE.md` to go live.
 - The fallback Worker injects an affiliate loader into HTML and routes LIVDAR app paths to
   `city-pulse-app`. Its deployed source is not in this repository: version it before changing it.
 
