@@ -140,6 +140,7 @@
 .tk-list { display: grid; gap: 10px; }
 .tk-hint { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk .tk-hint { margin: 0; }
+.tk-result-pending { min-height: 21rem; }
 .tk-error { font-size: 0.79rem; font-weight: 700; color: var(--bad); }
 
 .tk input[type="text"], .tk input[type="date"], .tk select {

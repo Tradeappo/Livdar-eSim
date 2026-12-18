@@ -6,7 +6,7 @@
 // a currency without a published reference rate is not converted at all.
 // Closed by default, so the tool's own result stays first.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { compareIn, hasRate, FX, POPULAR, currencyLabel, isCurrencyCode, PREFERENCE_KEY } from '../../lib/tools-engine/currencies.js';
 import { formatMoney } from '../../lib/toolkit/money.js';
 
@@ -25,17 +25,23 @@ const WORDS = {
 const INTL = { en: 'en-GB', de: 'de-DE', es: 'es-ES', pl: 'pl-PL', pt: 'pt-BR', ja: 'ja-JP', id: 'id-ID', ko: 'ko-KR', fr: 'fr-FR', it: 'it-IT' };
 const COMPARE_KEY = PREFERENCE_KEY + '.compare';
 
-function initialTargets(from) {
-  let saved = [];
-  try { saved = JSON.parse(window.localStorage.getItem(COMPARE_KEY) || '[]').filter(isCurrencyCode); } catch { /* none */ }
-  const base = saved.length ? saved : ['EUR', 'USD', 'GBP', 'JPY'];
-  return base.filter((c) => c !== from && hasRate(c)).slice(0, 6);
+const DEFAULT_TARGETS = ['EUR', 'USD', 'GBP', 'JPY'];
+const targetsFrom = (list, from) => list.filter((c) => c !== from && hasRate(c)).slice(0, 6);
+
+function savedTargets() {
+  try { return JSON.parse(window.localStorage.getItem(COMPARE_KEY) || '[]').filter(isCurrencyCode); } catch { return []; }
 }
 
 export default function CurrencyCompare({ amount, from, lang = 'en' }) {
   const w = WORDS[lang] || WORDS.en;
   const locale = INTL[lang] || 'en-GB';
-  const [targets, setTargets] = useState(() => (typeof window === 'undefined' ? ['EUR', 'USD', 'GBP'] : initialTargets(from)));
+  // The server and the first render in the browser show the same default list (no hydration mismatch);
+  // the reader's saved list replaces it once the page is running.
+  const [targets, setTargets] = useState(() => targetsFrom(DEFAULT_TARGETS, from));
+  useEffect(() => {
+    const saved = savedTargets();
+    setTargets(targetsFrom(saved.length ? saved : DEFAULT_TARGETS, from));
+  }, [from]);
   const rows = useMemo(() => (Number.isFinite(amount) ? compareIn(amount, from, targets) : []), [amount, from, targets]);
   const addable = POPULAR.filter((c) => hasRate(c) && c !== from && !targets.includes(c));
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(FX.date + 'T00:00:00Z'));

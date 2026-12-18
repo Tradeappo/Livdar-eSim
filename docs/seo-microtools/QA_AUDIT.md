@@ -1,23 +1,23 @@
 # Engine tool pages: automated QA audit
 
-Crawl: 2026-12-18T13:56:00.152Z, production build for preview (VERCEL_ENV=preview, `next start`), headless Chromium, locale en, time zone UTC. Script: `scripts/tools-engine/qa-audit.mjs` (re-run the report alone with `--report-only`). Row-level data: `QA_AUDIT.csv` (one row per page and viewport).
+Crawl: 2026-12-18T18:34:02.534Z, production build for preview (VERCEL_ENV=preview, `next start`), headless Chromium, locale en, time zone UTC. Script: `scripts/tools-engine/qa-audit.mjs` (re-run the report alone with `--report-only`). Row-level data: `QA_AUDIT.csv` (one row per page and viewport).
 
 ## Totals
 
 | | Pages | Rows (page x viewport) |
 |---|---:|---:|
-| English engine pages (PAGE_TOOLS, not BLOCKED) | 290 | 580 |
-| Localized pages (LOCALIZED_PAGES) | 306 | 612 |
-| All | 596 | 1192 |
-| With any finding | 3 | 6 |
-| With a defect (finding other than not-in-build) | 2 | 4 |
+| English engine pages (PAGE_TOOLS, not BLOCKED) | 313 | 626 |
+| Localized pages (LOCALIZED_PAGES) | 368 | 736 |
+| All | 681 | 1362 |
+| With any finding | 0 | 0 |
+| With a defect (finding other than not-in-build) | 0 | 0 |
 
 Viewports 390x900 and 1280x900.
 
 | Check | Pages with the problem | Rows |
 |---|---:|---:|
 | HTTP status not 200 (`http-404`) | 0 | 0 |
-| Route missing from the audited build (tool added to the working tree after the build) (`not-in-build`) | 1 | 2 |
+| Route missing from the audited build (tool added to the working tree after the build) (`not-in-build`) | 0 | 0 |
 | Uncaught page error (`page-error`) | 0 | 0 |
 | Console error (`console-error`) | 0 | 0 |
 | Tool result or LIVDAR button not rendered within 15 s (`no-result-or-cta-rendered`) | 0 | 0 |
@@ -35,24 +35,11 @@ Viewports 390x900 and 1280x900.
 | Not exactly one h1 (`h1-count`) | 0 | 0 |
 | Image without alt (`img-no-alt`) | 0 | 0 |
 | Form control without an accessible name (`unnamed-control`) | 0 | 0 |
-| English string left on a localized page (`english-leftover`) | 2 | 4 |
+| English string left on a localized page (`english-leftover`) | 0 | 0 |
 
-Default headline against `runTool()` + `resolveDefaults()` + `formatValue()` (English rows): 512 match, 0 differ only in format, 0 mismatch, 58 skipped (date defaults), 8 skipped (table-only output, checked non-empty instead).
+Default headline against `runTool()` + `resolveDefaults()` + `formatValue()` (English rows): 558 match, 0 differ only in format, 0 mismatch, 60 skipped (date defaults), 8 skipped (table-only output, checked non-empty instead).
 
 ## Findings by type
-
-### Route missing from the audited build (tool added to the working tree after the build) (`not-in-build`)
-
-| Page | Tool (English slug) | Viewports | Detail | Owning file |
-|---|---|---|---|---|
-| `/en/toolkit/unit-converter/` | unit-converter | 1280, 390 | HTTP 404; slug is in the working tree but not in .next/prerender-manifest.json | `lib/tools-engine/families/convert-specs/universal.js` |
-
-### English string left on a localized page (`english-leftover`)
-
-| Page | Tool (English slug) | Viewports | Detail | Owning file |
-|---|---|---|---|---|
-| `/hu/toolkit/uzemanyag-kalkulator/` | road-trip-fuel-cost-calculator | 1280, 390 | placeholder: Search by name or code | `components/toolkit/CurrencyPicker.jsx (WORDS has no hu/ro entry)` |
-| `/ro/toolkit/calculator-combustibil/` | road-trip-fuel-cost-calculator | 1280, 390 | placeholder: Search by name or code | `components/toolkit/CurrencyPicker.jsx (WORDS has no hu/ro entry)` |
 
 ## Notes on the checks
 
