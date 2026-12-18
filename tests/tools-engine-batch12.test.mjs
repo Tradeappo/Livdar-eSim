@@ -133,3 +133,13 @@ test('retirement age: Poland has no early pension date, and the page formats eve
   for (const k of ['reachDate', 'pensionFrom']) assert.match(formatValue('isoDate', v[k]), /2030/);
   assert.equal(formatValue('ymd', v.ageText), '60 years');
 });
+
+test('pet ages: the cat mode agrees with the cat age calculator', async () => {
+  const { catHumanYears } = await import('../lib/tools-engine/families/life/engines.js');
+  const kitten = petAge({ species: 'cat', years: 0, months: 6 }).values;
+  assert.equal(kitten.human, 10);
+  assert.equal(kitten.human, Math.round(catHumanYears(0.5)));
+  assert.equal(petAge({ species: 'cat', years: 10, months: 6 }).values.stage, 'mature');
+  assert.equal(petAge({ species: 'cat', years: 11, months: 0 }).values.stage, 'senior');
+  assert.equal(petAge({ species: 'dog', years: 10, months: 6 }).values.stage, 'senior');
+});
