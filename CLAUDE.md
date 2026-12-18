@@ -52,6 +52,11 @@ republication, and never blanket deletion, noindex or redirect. Documentation:
   blocked right now). Read them from `seo-data` when it is in the session; do not copy them here.
 - **$0 additional spend.** No paid services, no new keys, no DNS / payment / customer-database
   changes. Owner-only actions are owner-only.
+- **GitHub: $0, permanently.** No budget or spending-limit increase, paid or larger
+  runner, Codespaces, LFS, Packages, Copilot or plan change. A private-repository job that
+  fails at once with a "spending limit" annotation is the $0 stop working: never work
+  around it. Read `AGENTS.md` § GitHub billing before touching `.github/workflows/` or any
+  GitHub setting.
 - Never commit or print a secret value. Never put a private metric (query, click, impression,
   session) in a public repository, issue, PR or Actions log.
 - Merged, deployed and verified-live are three different states. Say which one you reached.
