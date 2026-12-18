@@ -140,3 +140,5 @@ J0006,speed-distance-time-calculator,"Speed, Distance and Time Calculator",EVERY
 J0007,weeks-in-a-year,Weeks in a Year,EVERYDAY,yearLength,HOLD,low,true,,false,
 J0008,german-grade-points-converter,German Grade Points Converter,EVERYDAY,gradePoints,HOLD,low,true,,false,kmkOberstufe
 J0009,apr-apy-calculator,APR to APY Calculator,EVERYDAY,aprApy,HOLD,low,true,,false,
+J0010,feet-to-meters,Feet to Meters,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
+J0011,grams-to-ounces,Grams to Ounces,UNITS,massConvert,HOLD,low,true,,false,nistUnits

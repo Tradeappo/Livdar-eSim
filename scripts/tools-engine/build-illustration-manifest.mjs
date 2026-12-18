@@ -97,6 +97,8 @@ const C = {
   'speed-distance-time-calculator': ['Speed, distance and time', 'a road curving to the horizon with a small speedometer and a green clock hand'],
   'weeks-in-a-year': ['Weeks in a year', 'a wall calendar fanned into twelve thin pages with one green week row'],
   'german-grade-points-converter': ['Grade points', 'a school report sheet with a column of point circles, one circled in green'],
+  'feet-to-meters': ['Feet and metres', 'a mountain trail with a small altitude marker showing a green ruler beside it'],
+  'grams-to-ounces': ['Grams and ounces', 'a small kitchen scale with a block of butter and a green dial needle'],
   'apr-apy-calculator': ['Nominal and effective rate', 'two percentage cards side by side, the second slightly taller with a green arrow'],
   'compound-interest-calculator': ['Compound interest', 'a small plant growing from a jar of coins'],
   'moon-phase': ['Moon phases', 'a row of moon phases from crescent to full over a night sky'],

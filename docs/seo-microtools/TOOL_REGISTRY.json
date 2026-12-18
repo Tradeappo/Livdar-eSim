@@ -9698,6 +9698,80 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "J0010",
+      "slug": "feet-to-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "lengthConvert",
+      "riskClass": "low",
+      "name": "Feet to Meters",
+      "title": "Feet to Meters Converter (ft to m, and m to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "square-feet-to-square-meters",
+        "hiking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0011",
+      "slug": "grams-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "massConvert",
+      "riskClass": "low",
+      "name": "Grams to Ounces",
+      "title": "Grams to Ounces Converter (g to oz, and oz to g) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "kg-to-lbs",
+        "unit-price-calculator",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
