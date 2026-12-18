@@ -265,3 +265,71 @@ test('prorated salary: bad input codes', () => {
   code(() => prorate(2e9, '2026-03-01', '2026-03-31', 'calendar'), 'above_max', 'salary');
   code(() => prorate(Number.NaN, '2026-03-01', '2026-03-31', 'calendar'), 'required', 'salary');
 });
+
+// ---- MM007 Dividend yield ----
+import { mmDividendYield } from '../lib/tools-engine/families/money_more/engines.js';
+import { TOOLS as MM_TOOLS } from '../lib/tools-engine/families/money_more/tools.js';
+import { runTool as runMm } from '../lib/tools-engine/run.js';
+
+test('dividend yield: 0.50 a quarter on a 50 share, 10,000 in whole shares', () => {
+  // 0.50 x 4 = 2.00 a year; 2 / 50 = 4.00%. 10,000 / 50 = 200 shares: 400 a year, 33.33 a month, 100 a payment.
+  // Bought at 40: 2 / 40 = 5.00% on cost.
+  const v = mmDividendYield({ price: 50, dividend: 0.5, frequency: 'quarterly', invested: 10000, fractional: false, costPrice: 40 }).values;
+  assert.deepEqual(
+    [v.yieldPct, v.annualPerShare, v.paymentsPerYear, v.shares, v.spent, v.cashLeft, v.annualIncome, v.monthlyIncome, v.perPayment, v.yieldOnCostPct],
+    [4, 2, 4, 200, 10000, 0, 400, 33.33, 100, 5],
+  );
+  // At 40, 45, 50, 55 and 60: 250, 222, 200, 181 and 166 whole shares.
+  assert.deepEqual(v.rows, [
+    { changePct: -20, price: 40, yieldPct: 5, shares: 250, annualIncome: 500 },
+    { changePct: -10, price: 45, yieldPct: 4.44, shares: 222, annualIncome: 444 },
+    { changePct: 0, price: 50, yieldPct: 4, shares: 200, annualIncome: 400 },
+    { changePct: 10, price: 55, yieldPct: 3.64, shares: 181, annualIncome: 362 },
+    { changePct: 20, price: 60, yieldPct: 3.33, shares: 166, annualIncome: 332 },
+  ]);
+});
+
+test('dividend yield: fractional shares, whole shares with cash left, frequencies', () => {
+  // 0.12 x 12 = 1.44 a year; 1.44 / 25.40 = 5.669%. 5,000 / 25.40 = 196.8504 shares x 1.44 = 283.46.
+  const m = mmDividendYield({ price: 25.4, dividend: 0.12, frequency: 'monthly', invested: 5000, fractional: true }).values;
+  assert.deepEqual([m.yieldPct, m.annualPerShare, m.shares, m.annualIncome, m.monthlyIncome, m.perPayment, m.spent, m.cashLeft, m.yieldOnCostPct], [5.67, 1.44, 196.8504, 283.46, 23.62, 23.62, null, null, null]);
+  // 0.94 x 4 = 3.76; 3.76 / 180 = 2.09%; 10,000 / 180 = 55.6: 55 shares cost 9,900, 100 left; 55 x 3.76 = 206.80; 3.76 / 95 = 3.96%.
+  const y = mmDividendYield({ price: 180, dividend: 0.94, frequency: 'quarterly', invested: 10000, fractional: false, costPrice: 95 }).values;
+  assert.deepEqual([y.yieldPct, y.shares, y.spent, y.cashLeft, y.annualIncome, y.monthlyIncome, y.perPayment, y.yieldOnCostPct], [2.09, 55, 9900, 100, 206.8, 17.23, 51.7, 3.96]);
+  // Yearly 3.00 and twice a year 1.50 give the same 6.00% on a 50 share.
+  assert.equal(mmDividendYield({ price: 50, dividend: 3, frequency: 'yearly' }).values.yieldPct, 6);
+  assert.deepEqual([mmDividendYield({ price: 50, dividend: 1.5, frequency: 'semiannual' }).values.yieldPct, mmDividendYield({ price: 50, dividend: 1.5, frequency: 'semiannual' }).values.paymentsPerYear], [6, 2]);
+  // No amount: the yield only, the income is hidden.
+  const none = mmDividendYield({ price: 50, dividend: 0.5, frequency: 'quarterly', invested: 0 });
+  assert.deepEqual([none.values.shares, none.values.annualIncome, none.values.monthlyIncome, none.values.perPayment, none.values.spent, none.values.rows[0].shares], [null, null, null, null, null, null]);
+  assert.equal(none.assumptions.length, 2);
+  // Less than one share's price buys no whole share: 0 income, all of it left as cash.
+  const small = mmDividendYield({ price: 50, dividend: 0.5, frequency: 'quarterly', invested: 40 }).values;
+  assert.deepEqual([small.shares, small.annualIncome, small.cashLeft], [0, 0, 40]);
+  // A share with no dividend yields 0%.
+  assert.equal(mmDividendYield({ price: 50, dividend: 0, frequency: 'quarterly' }).values.yieldPct, 0);
+  // Floating point: 0.3 / 0.1 is 2.9999999999999996, still 3 whole shares.
+  assert.equal(mmDividendYield({ price: 0.1, dividend: 0.01, frequency: 'yearly', invested: 0.3 }).values.shares, 3);
+});
+
+test('dividend yield: bad input codes', () => {
+  const ok = { price: 50, dividend: 0.5, frequency: 'quarterly', invested: 10000 };
+  code(() => mmDividendYield({ ...ok, price: 0 }), 'below_min', 'price');
+  code(() => mmDividendYield({ ...ok, price: 1e6 + 1 }), 'above_max', 'price');
+  code(() => mmDividendYield({ ...ok, dividend: -0.1 }), 'below_min', 'dividend');
+  code(() => mmDividendYield({ ...ok, frequency: 'weekly' }), 'invalid_option', 'frequency');
+  code(() => mmDividendYield({ ...ok, invested: -1 }), 'below_min', 'invested');
+  code(() => mmDividendYield({ ...ok, invested: 1e9 + 1 }), 'above_max', 'invested');
+  code(() => mmDividendYield({ ...ok, costPrice: -1 }), 'below_min', 'costPrice');
+  code(() => mmDividendYield({ ...ok, price: undefined }), 'required', 'price');
+});
+
+test('dividend yield: the answer matches the engine', () => {
+  const t = MM_TOOLS(() => ({ name: 'currency', type: 'select', default: 'USD', options: [{ value: 'USD', label: 'USD' }] })).find((x) => x.slug === 'dividend-yield-calculator');
+  assert.equal(t.simulation, true);
+  const v = runMm(t, t.examples[0].input).values;
+  assert.match(t.answer, /a yield of 2 \/ 50 = 4\.00%/);
+  assert.match(t.answer, /buys 200 shares, which would pay 400 a year before tax, 33\.33 a month on average or 100 per payment/);
+  assert.match(t.answer, /yield on cost is 2 \/ 40 = 5\.00%/);
+  assert.deepEqual([v.yieldPct, v.shares, v.annualIncome, v.monthlyIncome, v.perPayment, v.yieldOnCostPct], [4, 200, 400, 33.33, 100, 5]);
+});

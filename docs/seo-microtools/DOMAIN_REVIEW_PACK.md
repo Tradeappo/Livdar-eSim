@@ -628,8 +628,10 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
   four hours" is written for a REROUTE after a cancellation; for an arrival
   delay the reduction comes only from Sturgeon para. 63 ("less than four
   hours"), repeated in Nelson C-581/10 para. 78 and in the Commission
-  Guidelines C/2024/5687 (EUR-Lex did not serve these two pages to this
-  session; quoted by the growth session). So exactly 4 hours on a band (c)
+  Guidelines C/2024/5687 s.4.4.10 (EUR-Lex did not serve these two pages to
+  this session; quoted by the growth session from the Publications Office
+  Cellar resources publications.europa.eu/resource/celex/52024XC05687 and
+  publications.europa.eu/resource/celex/62010CJ0581). So exactly 4 hours on a band (c)
   flight gives the FULL amount (EUR 600, GBP 520; Sturgeon binds UK courts as
   assimilated law, EU (Withdrawal) Act 2018 s.6). UK261 exactly 3 hours is
   settled by UK Art 6(3), inserted by SI 2023/1370 from 14.12.2023: "In case

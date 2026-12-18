@@ -16455,6 +16455,67 @@
       "note": null
     },
     {
+      "id": "MM007",
+      "slug": "dividend-yield-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmDividendYield",
+      "riskClass": "low",
+      "name": "Dividend Yield Calculator",
+      "title": "Dividend Yield Calculator: Yield and Dividend Income | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dividend",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "frequency",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "invested",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fractional",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "costPrice",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "compound-interest-calculator",
+        "sip-calculator",
+        "rental-yield-calculator",
+        "net-worth-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "TT001",
       "slug": "jet-lag-calculator",
       "status": "HOLD",
@@ -17513,6 +17574,42 @@
         "shoe-size-converter",
         "glove-size-chart",
         "bra-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LF003",
+      "slug": "gas-mark-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED",
+      "category": "relocation",
+      "family": "life",
+      "engine": "EVERYDAY",
+      "function": "lfGasMark",
+      "riskClass": "low",
+      "name": "Gas Mark Converter",
+      "title": "Gas Mark Converter: Gas Mark to °C, Fan and °F | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "grams-to-cups-converter",
+        "celsius-to-fahrenheit",
+        "tbsp-to-ml",
+        "oz-to-cups"
       ],
       "blocked": null,
       "note": null
