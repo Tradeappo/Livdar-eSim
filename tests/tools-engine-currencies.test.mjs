@@ -107,3 +107,27 @@ test('global currency rule: link, explicit choice, page market, browser region, 
   storeCurrency(storage, 'SEK');
   assert.equal(initialCurrency({ stored: storedCurrency(storage), marketCurrency: market('ja'), fallback: 'JPY' }), 'SEK');
 });
+
+test('language, country and currency are set independently', async () => {
+  const { preferredCurrency } = await import('../lib/tools-engine/currencies.js');
+  const { localizeTool } = await import('../lib/tools-engine/i18n/client.js');
+  const { engineToolBySlug } = await import('../lib/tools-engine/tools.js');
+  // Order: the reader's stored choice, then the browser region, then the page.
+  assert.equal(preferredCurrency({ stored: 'GBP', detected: 'USD', fallback: 'EUR' }), 'GBP');
+  assert.equal(preferredCurrency({ stored: null, detected: 'USD', fallback: 'EUR' }), 'USD');
+  assert.equal(preferredCurrency({ stored: null, detected: null, fallback: 'EUR' }), 'EUR');
+  // A page language sets only the page default of the currency field, never a
+  // country field; a country field keeps its own (market) default.
+  const salary = engineToolBySlug('part-time-salary-calculator');
+  const holiday = engineToolBySlug('holiday-entitlement-calculator');
+  const pick = (t, name) => t.inputs.find((f) => f.name === name)?.default;
+  assert.equal(pick(localizeTool(salary, 'de'), 'currency'), 'EUR');
+  assert.equal(pick(localizeTool(holiday, 'fr'), 'country'), 'fr');
+  assert.equal(pick(localizeTool(holiday, 'pl'), 'country'), 'pl');
+  assert.equal(pick(holiday, 'country'), 'uk');
+  assert.equal(holiday.inputs.some((f) => f.name === 'currency'), false, 'a country choice does not carry a currency');
+  // The tool page reads the shared rule (initialCurrency), not a copy of it.
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
+  assert.match(src, /initialCurrency\(\{\s*stored: storedCurrency/);
+});
