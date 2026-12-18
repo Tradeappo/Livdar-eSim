@@ -7,16 +7,17 @@ another.
 |---|---|---|
 | Language | The page URL (`/de/toolkit/...`) | Only the URL (language switch, hreflang links) |
 | Country (tools with a country field) | The field's default; a localized page may set its market default (fr page: France) | The reader, in the field; a city or country in the link (prefill) |
-| Currency (tools with a money field) | In this order: a `currency` in the link, the reader's saved choice (`livdar.toolkit.currency`), the region of the browser language, then the page default (EUR on de, fr, es pages) | The reader, in the currency picker (saved for every page and language) |
+| Currency (tools with a money field) | The global currency rule (`initialCurrency`): a `currency` in the link, the reader's explicit choice (`livdar.toolkit.currency`, written only by the picker), the market currency of a localized page (EUR on de, fr, es, it; PLN on pl; BRL on pt; JPY, IDR, KRW), the browser region on pages without a market (English), then the tool default. A currency the tool does not offer is skipped. | The reader, in the currency picker (saved for every page and language) |
 
-Code: `preferredCurrency` and `detectCurrency` in `lib/tools-engine/currencies.js`,
-used by `components/toolkit/engine/EngineTool.jsx` and the currency picker. The
+Code: `initialCurrency` and `detectCurrency` in `lib/tools-engine/currencies.js`,
+used by `components/toolkit/engine/EngineTool.jsx` and the currency picker
+(owner mandated global rule, integrated in bf312e2d). The
 page language sets only the page default of the currency field
 (`localizeTool` in `lib/tools-engine/i18n/client.js`); it never changes a
 saved choice or a country field. A link currency is used for that page and is
 not saved.
 
-## Checked on the consolidated preview fd349f2d (2026-12-18)
+## Checked on the consolidated preview fd349f2d (2026-12-18, before the global rule)
 
 1. German salary page, German browser, nothing saved: EUR.
 2. The reader picks GBP: amounts in GBP, GBP saved.
@@ -29,8 +30,10 @@ not saved.
 8. German salary page, US English browser, nothing saved: USD (browser region),
    language German.
 
-Case 8 is intended: the currency follows the reader, not the page language. A
-reader who wants euros picks them once and the choice is kept.
+Case 8 changed with the global rule (bf312e2d): a German page now opens in EUR
+for a US English browser, because the page market comes before the browser
+region. An explicit choice still wins everywhere. The checks on the bf312e2d
+preview are recorded below.
 
-Tests: `tests/tools-engine-currencies.test.mjs` ("language, country and
-currency are set independently").
+Tests: `tests/tools-engine-currencies.test.mjs` ("global currency rule" and
+"language and country are set independently of the currency").

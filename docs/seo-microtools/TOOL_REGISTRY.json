@@ -9700,6 +9700,820 @@
       "note": null
     },
     {
+      "id": "J0010",
+      "slug": "feet-to-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "lengthConvert",
+      "riskClass": "low",
+      "name": "Feet to Meters",
+      "title": "Feet to Meters Converter (ft to m, and m to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "square-feet-to-square-meters",
+        "hiking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0011",
+      "slug": "grams-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "massConvert",
+      "riskClass": "low",
+      "name": "Grams to Ounces",
+      "title": "Grams to Ounces Converter (g to oz, and oz to g) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "kg-to-lbs",
+        "unit-price-calculator",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0012",
+      "slug": "cm-to-feet",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cmFeet",
+      "riskClass": "low",
+      "name": "Cm to Feet",
+      "title": "Cm to Feet and Inches Converter: Height in ft | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "feet-to-meters",
+        "shoe-size-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0013",
+      "slug": "liters-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "litresOunces",
+      "riskClass": "low",
+      "name": "Liters to Ounces",
+      "title": "Liters to Ounces Converter (L to US fl oz, and Back) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "liters-to-gallons",
+        "grams-to-ounces",
+        "baggage-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0014",
+      "slug": "pounds-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "poundsOunces",
+      "riskClass": "low",
+      "name": "Pounds to Ounces",
+      "title": "Pounds to Ounces Converter (lb to oz, and oz to lb) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "kg-to-lbs",
+        "grams-to-ounces",
+        "pack-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0015",
+      "slug": "inches-to-mm",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "inchesMm",
+      "riskClass": "low",
+      "name": "Inches to mm",
+      "title": "Inches to mm Converter (in to mm, and mm to in) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "feet-to-inches",
+        "tile-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0016",
+      "slug": "feet-to-inches",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "feetInchesPair",
+      "riskClass": "low",
+      "name": "Feet to Inches",
+      "title": "Feet to Inches Converter (ft to in, and in to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-feet",
+        "feet-to-meters",
+        "inches-to-mm"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0017",
+      "slug": "meters-to-yards",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "metresYards",
+      "riskClass": "low",
+      "name": "Meters to Yards",
+      "title": "Meters to Yards Converter (m to yd, and yd to m) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "feet-to-meters",
+        "km-to-miles",
+        "walking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0018",
+      "slug": "grams-to-pounds",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "gramsPounds",
+      "riskClass": "low",
+      "name": "Grams to Pounds",
+      "title": "Grams to Pounds Converter (g to lb, and lb to g) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "grams-to-ounces",
+        "pounds-to-ounces",
+        "kg-to-lbs"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0019",
+      "slug": "kmh-to-knots",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "kmhKnots",
+      "riskClass": "low",
+      "name": "Km/h to Knots",
+      "title": "Km/h to Knots Converter (km/h to kn, and kn to km/h) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "kph-to-mph",
+        "knots-to-mph",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0020",
+      "slug": "knots-to-mph",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "knotsMph",
+      "riskClass": "low",
+      "name": "Knots to MPH",
+      "title": "Knots to MPH Converter (kn to mph, and mph to kn) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "kmh-to-knots",
+        "kph-to-mph",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0021",
+      "slug": "kg-to-stone",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "kgStone",
+      "riskClass": "low",
+      "name": "Kg to Stone",
+      "title": "Kg to Stone Converter (kg to st and lb, and stone to kg) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "kg-to-lbs",
+        "pounds-to-ounces",
+        "grams-to-pounds"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0022",
+      "slug": "ml-to-oz",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "mlOunces",
+      "riskClass": "low",
+      "name": "ML to OZ",
+      "title": "ML to OZ Converter (ml to fl oz, and fl oz to ml) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "liters-to-ounces",
+        "oz-to-cups",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0023",
+      "slug": "oz-to-cups",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "ouncesCups",
+      "riskClass": "low",
+      "name": "OZ to Cups",
+      "title": "OZ to Cups Converter (fl oz to cups, and cups to oz) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "ml-to-oz",
+        "tbsp-to-ml",
+        "grams-to-cups-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0024",
+      "slug": "tbsp-to-ml",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "tbspMl",
+      "riskClass": "low",
+      "name": "Tbsp to ML",
+      "title": "Tbsp to ML Converter (tablespoons to ml, and ml to tbsp) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "oz-to-cups",
+        "ml-to-oz",
+        "grams-to-cups-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0025",
+      "slug": "feet-to-miles",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "feetMiles",
+      "riskClass": "low",
+      "name": "Feet to Miles",
+      "title": "Feet to Miles Converter (ft to mi, and mi to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "km-to-miles",
+        "feet-to-meters",
+        "walking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0026",
+      "slug": "feet-to-yards",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "feetYards",
+      "riskClass": "low",
+      "name": "Feet to Yards",
+      "title": "Feet to Yards Converter (ft to yd, and yd to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "meters-to-yards",
+        "feet-to-meters",
+        "feet-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0027",
+      "slug": "inches-to-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "inchesMetres",
+      "riskClass": "low",
+      "name": "Inches to Meters",
+      "title": "Inches to Meters Converter (in to m, and m to in) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "inches-to-mm",
+        "feet-to-meters"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0028",
+      "slug": "meters-to-miles",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "metresMiles",
+      "riskClass": "low",
+      "name": "Meters to Miles",
+      "title": "Meters to Miles Converter (m to mi, and mi to m) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "km-to-miles",
+        "feet-to-miles",
+        "pace-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0029",
+      "slug": "hectares-to-square-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "hectaresSquareMetres",
+      "riskClass": "low",
+      "name": "Hectares to Square Meters",
+      "title": "Hectares to Square Meters Converter (ha to m², m² to ha) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "square-feet-to-square-meters",
+        "meters-to-miles",
+        "tile-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0030",
+      "slug": "miles-to-yards",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "milesYards",
+      "riskClass": "low",
+      "name": "Miles to Yards",
+      "title": "Miles to Yards Converter (mi to yd, and yd to mi) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "meters-to-yards",
+        "feet-to-miles",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0031",
+      "slug": "liters-to-quarts",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "litresQuarts",
+      "riskClass": "low",
+      "name": "Liters to Quarts",
+      "title": "Liters to Quarts Converter (L to qt, and qt to L) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "liters-to-gallons",
+        "liters-to-ounces",
+        "oz-to-cups"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "K0001",
       "slug": "ring-size-converter",
       "status": "HOLD",

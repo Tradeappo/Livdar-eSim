@@ -57,10 +57,23 @@ Every new opportunity is evaluated on eight criteria:
   (`lib/tools-engine/currencies.js`, one shared layer).
 - **Picker:** search by name in the page language, by code or by symbol,
   popular currencies first (`components/toolkit/CurrencyPicker.jsx`).
-- **Default currency:**
-  1. the reader's remembered choice;
-  2. else the region of the browser language;
-  3. else the page language's default.
+- **Default currency (global rule, one function: `initialCurrency` in
+  `lib/tools-engine/currencies.js`, used by every engine tool and by the
+  hand-built tools through `useInitialCurrency`):**
+  1. the reader's explicit choice. It is stored only when the reader picks a
+     currency in the picker; changing the page language never writes or
+     replaces it;
+  2. else, on a localized page, the currency of that page's market
+     (`lib/tools-engine/i18n/locales.js`: de, es, fr, it EUR; pl PLN; pt BRL;
+     ja JPY; id IDR; ko KRW);
+  3. else, on a page with no market (English), the region of the browser
+     language;
+  4. else the tool's default.
+
+  A currency the tool does not offer is skipped. Every currency stays
+  selectable. Exceptions: the fuel cost tool keeps EUR when a country is
+  picked, because the bulletin prices are in EUR; the expense split restores
+  the currency of the reader's saved trip and starts a new trip in EUR.
 
   A link that sets the currency overrides all of these. The reader can always
   change it.

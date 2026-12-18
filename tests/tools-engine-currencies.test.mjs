@@ -78,16 +78,42 @@ test('money uses the currency\'s own minor units, in English and in every langua
   assert.equal(formatValue('money4', 175.5, { currency: 'JPY' }), 'JP¥175.50');
 });
 
-test('language, country and currency are set independently', async () => {
-  const { preferredCurrency } = await import('../lib/tools-engine/currencies.js');
+test('global currency rule: link, explicit choice, page market, browser region, default', async () => {
+  const { initialCurrency, storeCurrency, storedCurrency } = await import('../lib/tools-engine/currencies.js');
+  const { languageOf } = await import('../lib/tools-engine/i18n/locales.js');
+  const market = (lang) => { const L = lang !== 'en' ? languageOf(lang) : null; return L && L.market ? L.currency : null; };
+  // A German page opens in EUR even for a reader whose browser says en-US.
+  assert.equal(initialCurrency({ marketCurrency: market('de'), detected: 'USD', fallback: 'EUR' }), 'EUR');
+  assert.equal(initialCurrency({ marketCurrency: market('pl'), detected: 'USD', fallback: 'PLN' }), 'PLN');
+  assert.equal(initialCurrency({ marketCurrency: market('pt'), detected: 'EUR', fallback: 'BRL' }), 'BRL');
+  // An English page has no market: the browser region, then the default.
+  assert.equal(market('en'), null);
+  assert.equal(initialCurrency({ marketCurrency: market('en'), detected: 'AUD', fallback: 'EUR' }), 'AUD');
+  assert.equal(initialCurrency({ marketCurrency: market('en'), detected: null, fallback: 'EUR' }), 'EUR');
+  // The reader's explicit choice wins over the page market, in every language.
+  for (const lang of ['de', 'fr', 'es', 'it', 'pl', 'pt', 'ja', 'id', 'ko', 'en']) {
+    assert.equal(initialCurrency({ stored: 'CHF', marketCurrency: market(lang), detected: 'USD', fallback: 'EUR' }), 'CHF', lang);
+  }
+  // A currency in the link wins over everything.
+  assert.equal(initialCurrency({ fromLink: 'GBP', stored: 'CHF', marketCurrency: 'EUR', fallback: 'EUR' }), 'GBP');
+  // A candidate the tool does not offer is skipped; garbage is ignored.
+  assert.equal(initialCurrency({ stored: 'CHF', marketCurrency: 'EUR', fallback: 'USD', allowed: ['EUR', 'USD'] }), 'EUR');
+  assert.equal(initialCurrency({ stored: 'XYZ1', marketCurrency: 'PLN', fallback: 'EUR' }), 'PLN');
+  // Only the picker writes the stored choice; reading never writes it.
+  const mem = new Map(); const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  assert.equal(storedCurrency(storage), null);
+  initialCurrency({ stored: storedCurrency(storage), marketCurrency: 'EUR', fallback: 'EUR' });
+  assert.equal(mem.size, 0);
+  storeCurrency(storage, 'SEK');
+  assert.equal(initialCurrency({ stored: storedCurrency(storage), marketCurrency: market('ja'), fallback: 'JPY' }), 'SEK');
+});
+
+test('language and country are set independently of the currency', async () => {
   const { localizeTool } = await import('../lib/tools-engine/i18n/client.js');
   const { engineToolBySlug } = await import('../lib/tools-engine/tools.js');
-  // Order: the reader's stored choice, then the browser region, then the page.
-  assert.equal(preferredCurrency({ stored: 'GBP', detected: 'USD', fallback: 'EUR' }), 'GBP');
-  assert.equal(preferredCurrency({ stored: null, detected: 'USD', fallback: 'EUR' }), 'USD');
-  assert.equal(preferredCurrency({ stored: null, detected: null, fallback: 'EUR' }), 'EUR');
-  // A page language sets only the page default of the currency field, never a
-  // country field; a country field keeps its own (market) default.
+  // A page language sets the page default of the currency field (its market),
+  // never a country field; a country field keeps its own market default, and
+  // a tool with a country field does not tie a currency to it.
   const salary = engineToolBySlug('part-time-salary-calculator');
   const holiday = engineToolBySlug('holiday-entitlement-calculator');
   const pick = (t, name) => t.inputs.find((f) => f.name === name)?.default;
@@ -96,8 +122,4 @@ test('language, country and currency are set independently', async () => {
   assert.equal(pick(localizeTool(holiday, 'pl'), 'country'), 'pl');
   assert.equal(pick(holiday, 'country'), 'uk');
   assert.equal(holiday.inputs.some((f) => f.name === 'currency'), false, 'a country choice does not carry a currency');
-  // The tool page reads the shared order, not a copy of it.
-  const { readFileSync } = await import('node:fs');
-  const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
-  assert.match(src, /preferredCurrency\(\{ stored: storedCurrency/);
 });

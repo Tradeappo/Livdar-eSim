@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { compare, DEFAULT_WEEKS } from '../../../lib/toolkit/calc/commute.js';
 import { readNumber } from '../../../lib/toolkit/validate.js';
 import { formatMoney, formatNumber } from '../../../lib/toolkit/money.js';
-import CurrencyPicker from '../CurrencyPicker.jsx';
+import CurrencyPicker, { useInitialCurrency } from '../CurrencyPicker.jsx';
 import { NumberInput, Select, Segmented, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
 
 const MODES = [{ value: 'car', label: 'Car' }, { value: 'transit', label: 'Transit' }, { value: 'bike', label: 'Bike' }, { value: 'walk', label: 'Walk' }];
@@ -85,6 +85,7 @@ export default function CommuteTool() {
   const [weeks, setWeeks] = useState(String(DEFAULT_WEEKS));
   const [hourly, setHourly] = useState('');
   const [currency, setCurrency] = useState('EUR');
+  useInitialCurrency(setCurrency);
 
   const pa = readOption(a);
   const pb = readOption(b);

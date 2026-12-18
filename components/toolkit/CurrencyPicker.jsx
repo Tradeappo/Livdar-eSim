@@ -8,7 +8,8 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Field } from './ui.jsx';
-import { currencyOptions, searchCurrencies, currencyLabel, storeCurrency, storedCurrency, detectCurrency, isCurrencyCode } from '../../lib/tools-engine/currencies.js';
+import { currencyOptions, searchCurrencies, currencyLabel, storeCurrency, storedCurrency, detectCurrency, isCurrencyCode, initialCurrency } from '../../lib/tools-engine/currencies.js';
+import { languageOf } from '../../lib/tools-engine/i18n/locales.js';
 
 const WORDS = {
   en: { search: 'Search by name or code', none: 'No currency found', relabel: (c) => `Amounts are now read in ${c}. Nothing is converted: replace the example figures with your own.` },
@@ -23,17 +24,24 @@ const WORDS = {
   it: { search: 'Cerca per nome o codice', none: 'Nessuna valuta trovata', relabel: (c) => `Gli importi ora sono in ${c}. Non viene convertito nulla: sostituisci le cifre di esempio con le tue.` },
 };
 
-// The currency a tool should open on when nothing in the URL sets it: the
-// reader's remembered choice, else the region of their browser language.
-export function useInitialCurrency(onPick, { enabled = true } = {}) {
+// The currency a hand-built tool should open on, by the global rule
+// (initialCurrency in lib/tools-engine/currencies.js): the reader's explicit
+// choice, else the market of a localized page, else (pages with no market)
+// the browser region, else the tool's default. Calls onPick only when that
+// differs from the default.
+export function useInitialCurrency(onPick, { enabled = true, lang = 'en', fallback = 'EUR' } = {}) {
   const done = useRef(false);
   useEffect(() => {
     if (!enabled || done.current || typeof window === 'undefined') return;
     done.current = true;
-    const stored = storedCurrency(window.localStorage);
-    const detected = stored ? null : detectCurrency(navigator.languages || [navigator.language]);
-    const pick = stored || detected;
-    if (pick) onPick(pick);
+    const L = lang && lang !== 'en' ? languageOf(lang) : null;
+    const pick = initialCurrency({
+      stored: storedCurrency(window.localStorage),
+      marketCurrency: L && L.market ? L.currency : null,
+      detected: detectCurrency(navigator.languages || [navigator.language]),
+      fallback,
+    });
+    if (pick && pick !== fallback) onPick(pick);
   }, [enabled]);
 }
 

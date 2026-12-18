@@ -23,7 +23,8 @@ import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
-import { storedCurrency, detectCurrency, preferredCurrency } from '../../../lib/tools-engine/currencies.js';
+import { storedCurrency, detectCurrency, initialCurrency } from '../../../lib/tools-engine/currencies.js';
+import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const TOOL_ERROR = 'tool_error';
@@ -309,14 +310,19 @@ export default function EngineTool({ slug, lang, def }) {
     // and its canonical stay the same.
     const params = new URLSearchParams(window.location.search);
     const defaults = resolveDefaults(tool, { today, nowTime, localZone });
-    // The reader's currency (remembered choice, else the region of the
-    // browser language) replaces the page default, unless the link sets one.
+    // The global currency rule (lib/tools-engine/currencies.js): the link,
+    // then the reader's explicit choice, then the market of a localized page,
+    // then (pages with no market only) the browser region, then the default.
     const money = tool.inputs.find((f) => f.picker === 'currency');
     if (money && !params.has(money.name)) {
-      // Independent of the page language and of any country field: only the
-      // reader's own choice, then the browser region, change the currency.
-      const mine = preferredCurrency({ stored: storedCurrency(window.localStorage), detected: detectCurrency(navigator.languages || [navigator.language]), fallback: null });
-      if (mine && money.options.some((o) => o.value === mine)) defaults[money.name] = mine;
+      const L = lang && lang !== 'en' ? languageOf(lang) : null;
+      defaults[money.name] = initialCurrency({
+        stored: storedCurrency(window.localStorage),
+        marketCurrency: L && L.market ? L.currency : null,
+        detected: detectCurrency(navigator.languages || [navigator.language]),
+        fallback: defaults[money.name],
+        allowed: money.options.map((o) => o.value),
+      });
     }
     setState(toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values }));
     if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
@@ -327,7 +333,7 @@ export default function EngineTool({ slug, lang, def }) {
         if (Object.keys(fromLink).length) { setState((s) => ({ ...s, ...toState(tool, { ...defaults, ...fromLink }) })); setFormKey((k) => k + 1); }
       }, () => setPlacesError(true));
     }
-  }, [tool]);
+  }, [tool, lang]);
 
   const result = useMemo(() => {
     if (!state) return null;
