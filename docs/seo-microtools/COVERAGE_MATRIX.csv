@@ -4,7 +4,7 @@ T0002,nearest-airport-finder,engine,APPROVED,travel,low,en de es pl pt ja id,,ye
 T0075,walking-time-calculator,engine,APPROVED,travel,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,walkingTour + pulse,11,pass
 T0300,time-zone-converter,engine,APPROVED,work,low,en de ja ko,,yes,time zones,,WebApplication BreadcrumbList,1,work + pulse,16,pass
 T0019,flight-arrival-time-calculator,engine,APPROVED,travel,low,en,,yes,time zones,en,WebApplication BreadcrumbList FAQPage,1,move + stay,15,pass
-T0301,days-between-dates-calculator,engine,APPROVED,travel,low,en de es pl pt ja fr it,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + stay,11,pass
+T0301,days-between-dates-calculator,engine,APPROVED,travel,low,en de es pl pt ja fr it,,,,en fr it,WebApplication BreadcrumbList FAQPage,0,pulse + stay,11,pass
 T0178,business-days-calculator,engine,APPROVED,work,low,en de ja,,,,en ja,WebApplication BreadcrumbList FAQPage,0,work + pulse,10,pass
 T0177,work-hours-calculator,engine,APPROVED,work,low,en de es pl pt ja fr it,,,,,WebApplication BreadcrumbList,0,work + pulse,11,pass
 T0166,salary-converter,engine,APPROVED,work,low,en de pl pt ja fr,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,19,pass
