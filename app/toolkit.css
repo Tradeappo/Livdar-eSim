@@ -510,14 +510,19 @@
 .tk-engine-table-wrap { overflow-x: auto; border-radius: 14px; background: #ffffff; }
 .tk-engine-bars { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: #ffffff; }
 .tk-engine-bars figcaption { font-weight: 600; margin-bottom: 10px; }
-.tk-engine-bars ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.tk-engine-bars li { display: grid; grid-template-columns: minmax(48px, auto) 1fr auto; align-items: center; gap: 10px; font-size: 0.9rem; }
+.tk-engine-bars ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(2em, auto) 1fr auto; align-items: center; gap: 6px 10px; font-size: 0.9rem; }
+.tk-engine-bars li { display: contents; }
 .tk-engine-bars-track { height: 12px; border-radius: 6px; background: #eef1f6; overflow: hidden; }
 .tk-engine-bars-track span { display: block; height: 100%; border-radius: 6px; background: currentColor; color: #3b5bdb; }
-.tk-engine-bars-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-engine-bars-value { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
 .tk-engine-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .tk-engine-table th, .tk-engine-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .tk-engine-table th { font-size: 0.74rem; color: var(--muted); }
+.tk-engine-table td { font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .tk-engine-table { font-size: 0.8rem; }
+  .tk-engine-table th, .tk-engine-table td { padding: 8px 6px; }
+}
 .tk-engine-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .tk-engine-page .tk-tool-hero { margin-top: 4px; }
 .tk-lab { display: grid; gap: 8px; margin: 16px 0 40px; padding: 0; list-style: none; }
