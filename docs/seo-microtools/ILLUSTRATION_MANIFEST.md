@@ -295,7 +295,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-281 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+286 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -365,6 +365,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/mph-in-kmh/` | kph-to-mph | `public/toolkit/art/kph-to-mph.webp` (to be made) |
 | `/de/toolkit/seemeilen-in-km/` | nautical-miles-to-km | `public/toolkit/art/nautical-miles-to-km.webp` (to be made) |
 | `/de/toolkit/hektoliter-in-liter/` | hectoliters-to-liters | `public/toolkit/art/hectoliters-to-liters.webp` (to be made) |
+| `/de/toolkit/kubikmeter-rechner/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-hipoteca/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-de-fechas/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/es/toolkit/medidas-equipaje-de-mano/` | baggage-size-calculator | `public/toolkit/art/baggage-size-calculator.webp` (to be made) |
@@ -399,6 +400,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/es/toolkit/convertir-onzas-a-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
 | `/es/toolkit/convertir-metros-a-pies/` | feet-to-meters | `public/toolkit/art/feet-to-meters.webp` (to be made) |
 | `/es/toolkit/convertir-onzas-a-gramos/` | grams-to-ounces | `public/toolkit/art/grams-to-ounces.webp` (to be made) |
+| `/es/toolkit/calculadora-metro-cubico/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-urlopu/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-kredytu-hipotecznego/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-dat/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
@@ -437,6 +439,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/oz-na-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
 | `/pl/toolkit/uncje-na-gramy/` | grams-to-ounces | `public/toolkit/art/grams-to-ounces.webp` (to be made) |
 | `/pl/toolkit/galon-amerykanski-na-brytyjski/` | us-to-uk-gallons | `public/toolkit/art/us-to-uk-gallons.webp` (to be made) |
+| `/pl/toolkit/kalkulator-metrow-szesciennych/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-metro-quadrado/` | square-footage-calculator | `public/toolkit/art/square-footage-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-ferias-proporcionais/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
 | `/pt/toolkit/simulador-financiamento-imobiliario/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
@@ -469,6 +472,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pt/toolkit/calcular-roi/` | roi-calculator | `public/toolkit/art/roi-calculator.webp` (to be made) |
 | `/pt/toolkit/tamanho-de-anel/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
 | `/pt/toolkit/converter-oz-para-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
+| `/pt/toolkit/calculadora-metro-cubico/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/ja/toolkit/jisa-keisan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
 | `/ja/toolkit/saiyori-no-kuko/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
 | `/ja/toolkit/nissu-keisan/` | days-between-dates-calculator | `public/toolkit/art/days-between-dates-calculator.webp` (to be made) |
@@ -574,6 +578,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/it/toolkit/da-cl-a-litri/` | cl-to-liters | `public/toolkit/art/cl-to-liters.webp` (to be made) |
 | `/it/toolkit/convertire-once-in-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
 | `/it/toolkit/convertire-metri-in-piedi/` | feet-to-meters | `public/toolkit/art/feet-to-meters.webp` (to be made) |
+| `/it/toolkit/calcolo-metri-cubi/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/de/toolkit/spritkostenrechner/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-paliwa/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/pt/toolkit/calculadora-de-combustivel/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |

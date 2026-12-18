@@ -137,8 +137,8 @@ export default function EngineToolPage({ slug, lang }) {
                   {examples.map((ex) => (
                     <article key={ex.id} className="tk-example">
                       <h3>{ex.title}</h3>
-                      <p><strong>{L.input}.</strong> {ex.inputText}</p>
-                      <p><strong>{L.result}.</strong> {ex.resultText}</p>
+                      <p><strong>{L.input}{lang === 'ja' && local ? '。' : '.'}</strong> {ex.inputText}</p>
+                      <p><strong>{L.result}{lang === 'ja' && local ? '。' : '.'}</strong> {ex.resultText}</p>
                     </article>
                   ))}
                 </div>
