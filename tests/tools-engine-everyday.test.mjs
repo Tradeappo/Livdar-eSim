@@ -180,3 +180,31 @@ test('batch 9 tools pass the gate and run their examples', () => {
     for (const ex of t.examples) assert.ok(runTool(t, { ...resolveDefaults(t, {}), ...ex.input }, {}).ok, `${t.slug} ${ex.id}`);
   }
 });
+
+test('batch 10: durations parse and add, race times read mm:ss', () => {
+  assert.equal(e.parseDuration('1:30', 'a'), 5400); assert.equal(e.parseDuration('1.5', 'a'), 5400); assert.equal(e.parseDuration('1h 30m', 'a'), 5400);
+  assert.equal(e.parseDuration('50:00', 't', 'ms'), 3000);
+  assert.throws(() => e.parseDuration('abc', 'a'), /invalid_time/);
+  assert.equal(v(e.timeCalc({ a: '2:45:30', op: 'add', b: '1h 20m' })).result, '4:05:30');
+  assert.equal(v(e.timeCalc({ a: '1:00', op: 'subtract', b: '1:30' })).result, '-0:30:00');
+});
+
+test('batch 10: 24 hour clock, pace and Riegel, home affordability', () => {
+  const c = v(e.clock24({ time: '00:45' })); assert.equal(c.h12, '12:45 AM'); assert.equal(c.military, '0045');
+  assert.equal(v(e.clock24({ time: '12:05' })).h12, '12:05 PM');
+  const p = v(e.runPace({ distance: 10, unit: 'km', time: '50:00' }));
+  assert.equal(p.paceKm, '5:00 /km'); assert.equal(p.paceMi, '8:03 /mi'); close(p.kmh, 12);
+  assert.equal(p.races[2].samePace, '1:45:29'); assert.equal(p.races[2].riegel, '1:50:19');
+  const h = v(e.homeAffordability({ income: 90000, debts: 400, down: 40000, ratePct: 6.5, years: 30 }));
+  close(h.payment, 2100); close(h.principalInterest + h.taxIns, 2100, 0.02); close(h.price, 310781.48, 0.05);
+  assert.throws(() => e.homeAffordability({ income: 10000, debts: 2000, down: 0, ratePct: 6, years: 30 }), /below_min/);
+});
+
+test('batch 10 tools pass the gate and run their examples', () => {
+  const b10 = PAGE_TOOLS.filter((t) => t.batch === 10);
+  assert.equal(b10.length, 4);
+  for (const t of b10) {
+    assert.ok(checkTool(t, PAGE_TOOLS).passed, t.slug);
+    for (const ex of t.examples) assert.ok(runTool(t, { ...resolveDefaults(t, {}), ...ex.input }, {}).ok, `${t.slug} ${ex.id}`);
+  }
+});

@@ -127,3 +127,7 @@ G0004,sleep-cycle-calculator,Sleep Cycle Calculator,EVERYDAY,sleepCycles,HOLD,lo
 H0001,bra-size-calculator,Bra Size Calculator,EVERYDAY,braSize,HOLD,low,true,,false,
 H0002,roi-calculator,ROI Calculator,EVERYDAY,roi,HOLD,low,true,,false,
 H0003,debt-payoff-calculator,Debt Payoff Calculator,EVERYDAY,debtPayoff,HOLD,low,true,,false,
+I0001,time-calculator,Time Calculator,EVERYDAY,timeCalc,HOLD,low,true,,false,
+I0002,military-time-converter,24-Hour Clock Converter,EVERYDAY,clock24,HOLD,low,true,,false,
+I0003,pace-calculator,Pace Calculator,EVERYDAY,runPace,HOLD,low,true,,false,
+I0004,home-affordability-calculator,Home Affordability Calculator,EVERYDAY,homeAffordability,HOLD,low,true,,false,
