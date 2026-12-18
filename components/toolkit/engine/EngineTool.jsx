@@ -292,6 +292,24 @@ function ResultView({ tool, result, t }) {
   );
 }
 
+// The server renders the form and the default result, so nothing moves when
+// the script runs (layout shift). Tools whose defaults are the browser's own
+// (today, now, the reader's zone) are rendered with a fixed stand-in date and
+// zone, hidden until the browser has set its own: the box keeps its size and
+// the reader never sees a stale date.
+const STAND_IN = { today: '2026-01-01', nowTime: '09:00', nowExact: '09:00', localZone: 'UTC' };
+const browserDefaults = (tool) => tool.inputs.some((f) => f.type === 'zone' || (typeof f.default === 'string' && f.default.startsWith('@')));
+function staticState(tool, lang) {
+  const d = resolveDefaults(tool, browserDefaults(tool) ? STAND_IN : {});
+  const money = tool.inputs.find((f) => f.picker === 'currency');
+  if (money) {
+    const L = lang && lang !== 'en' ? languageOf(lang) : null;
+    const pick = tool.productCurrency || (L && L.market ? L.currency : null);
+    if (pick && money.options.some((o) => o.value === pick)) d[money.name] = pick;
+  }
+  return toState(tool, d);
+}
+
 // `def` is the tool definition, already in the language of the page, and
 // `l10n` the strings of that language (null on English pages), both passed by
 // the server page: the browser never loads the registry or the language packs.
@@ -300,7 +318,9 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
   const t = useMemo(() => strings(lang && lang !== 'en' ? l10n : null), [lang, l10n]);
   const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
   const { box, touch, complete } = useToolAnalytics(slug, { lang: t.lang || 'en', path: pagePath });
-  const [state, setState] = useState(null);
+  const [state, setState] = useState(() => staticState(tool, lang));
+  const rendered = useRef(state);
+  const [settled, setSettled] = useState(() => !browserDefaults(tool));
   const [zones, setZones] = useState([]);
   const [places, setPlaces] = useState(null);
   const [placesError, setPlacesError] = useState(false);
@@ -337,7 +357,14 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
         allowed: money.options.map((o) => o.value),
       });
     }
-    setState(toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values }));
+    const next = toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values });
+    // Same as the server render (the usual case): keep it. Otherwise (a saved
+    // currency, a link that fills the form) replace it and remount the inputs.
+    if (!rendered.current || JSON.stringify(rendered.current) !== JSON.stringify(next)) {
+      setState(next);
+      if (rendered.current) setFormKey((k) => k + 1);
+    }
+    setSettled(true);
     if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
     if (tool.needsPlaces) {
       loadPlaces().then((idx) => {
@@ -350,7 +377,12 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
 
   const result = useMemo(() => {
     if (!state) return null;
-    if (tool.needsPlaces && !places) return null;
+    // Before the place index arrives, the default places carry their own
+    // coordinates: a tool that needs no search shows its result at once.
+    if (tool.needsPlaces && !places) {
+      const r = runTool(tool, state, { places: null });
+      return r.ok ? r : null;
+    }
     // An emptied field asks to be filled in rather than fall back to its default.
     const cleared = clearedField(tool, state);
     if (cleared) return { ok: false, errorCode: 'required', field: cleared };
@@ -372,8 +404,6 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
-  if (!state) return <div className="tk-tool" ref={box} aria-busy="true"><p className="tk-hint">{t.loading}</p></div>;
-
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
@@ -386,7 +416,7 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
   const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
 
   return (
-    <div className="tk-tool tk-engine" ref={box}>
+    <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (
@@ -401,7 +431,10 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
         <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
       ) : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
-      {tool.needsPlaces && !places && !placesError ? <p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p> : null}
+      {tool.needsPlaces && !places && !placesError ? (
+        // The result waits for the place index: its room is kept so the page does not move.
+        <div className={result ? undefined : 'tk-result-pending'}><p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p></div>
+      ) : null}
     </div>
   );
 }
