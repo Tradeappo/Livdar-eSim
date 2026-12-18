@@ -119,16 +119,16 @@ E0006,compound-interest-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,n
 E0007,moon-phase,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es id ja ko pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 E0014,sales-tax-vat-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es id ja ko pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 G0001,discount-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-G0002,shoe-size-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+G0002,shoe-size-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de it,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 G0003,prorated-rent-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-G0004,sleep-cycle-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-H0001,bra-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-H0002,roi-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+G0004,sleep-cycle-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr ko pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+H0001,bra-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr ja pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+H0002,roi-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr it pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 H0003,debt-payoff-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-I0001,time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+I0001,time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 I0002,military-time-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-I0003,pace-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-I0004,home-affordability-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+I0003,pace-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it ja pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+I0004,home-affordability-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0001,unit-price-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0002,simple-interest-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0003,margin-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
@@ -143,3 +143,15 @@ J0011,grams-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de
 J0012,cm-to-feet,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0013,liters-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0014,pounds-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0001,ring-size-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it ja ko pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0002,grams-to-cups-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0003,hijri-date-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en id,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0004,lunar-calendar-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en ko,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0005,chinese-zodiac-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0006,net-worth-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0007,paint-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0008,wallpaper-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0009,hat-size-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0010,rmd-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0011,retirement-age-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+K0012,dog-age-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
