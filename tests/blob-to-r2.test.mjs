@@ -8,7 +8,8 @@ function fakes({ blobs, r2 = new Map(), failPut = false }) {
     const url = new URL(String(input));
     const method = init.method || 'GET';
     calls.push(`${method} ${url.host}${url.pathname}`);
-    if (url.host === 'blob.vercel-storage.com' && url.pathname === '/') {
+    if ((url.host === 'blob.vercel-storage.com' && url.pathname === '/') || (url.host === 'vercel.com' && url.pathname === '/api/blob/')) {
+      if (url.host === 'vercel.com') assert.equal(init.headers['x-api-version'], '13');
       return Response.json({ blobs: blobs.map(({ body, ...b }) => b), hasMore: false });
     }
     if (url.host.endsWith('blob.vercel-storage.com')) {
@@ -102,4 +103,12 @@ test('only the listed keys are processed', async () => {
   assert.equal(rep.objects, 1);
   assert.deepEqual([...f.r2.keys()], ['b.txt']);
   assert.ok(!f.calls.some((c) => c.includes('/a.txt')));
+});
+
+test('listing can go through vercel.com with the token given', async () => {
+  const f = fakes({ blobs: [B('a.txt', 'x', 'text/plain')] });
+  const rep = await copyStore({ token: 't', bucket: 'b', apply: true, listApi: 'vercel', fetchImpl: f.fetchImpl, apiBase: 'https://cf.test/client/v4' });
+  assert.equal(rep.copied, 1);
+  assert.ok(f.calls.includes('GET vercel.com/api/blob/'));
+  assert.ok(!f.calls.some((c) => c.startsWith('GET blob.vercel-storage.com')));
 });

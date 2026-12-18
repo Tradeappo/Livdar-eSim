@@ -20,7 +20,8 @@
 //
 // Usage:
 //   node scripts/cf-migrate/blob-to-r2.mjs --blob-token-env BLOB_TOKEN --bucket NAME
-//        [--account ID] [--prefix p/] [--only-keys file] [--apply] [--overwrite] [--json report.json]
+//        [--account ID] [--prefix p/] [--list-api storage|vercel] [--only-keys file] [--apply] [--overwrite] [--json report.json]
+// --list-api vercel: list through vercel.com/api/blob instead of blob.vercel-storage.com.
 // --only-keys: a file with one pathname per line; every other object is left out of the run
 // (for example the failures of an earlier run, so the rest is not downloaded again).
 // R2 calls that hit the Cloudflare API rate limit (HTTP 429) or a 5xx are retried a bounded
@@ -32,6 +33,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const BLOB_API = 'https://blob.vercel-storage.com';
+// The same listing through vercel.com (the route the current SDK uses). Useful when a proxy
+// injects another store's token for blob.vercel-storage.com: this host carries the token given.
+const LIST_APIS = { storage: { url: BLOB_API, version: '11' }, vercel: { url: 'https://vercel.com/api/blob/', version: '13' } };
 const DEFAULT_ACCOUNT = '6399a10eac8a470f6a2d98a589e767c4';
 
 export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -44,15 +48,17 @@ export function blobKey(blob) {
   return decodeURIComponent(new URL(blob.url).pathname.replace(/^\//, ''));
 }
 
-export async function listBlobs({ token, prefix = '', fetchImpl = fetch }) {
+export async function listBlobs({ token, prefix = '', listApi = 'storage', fetchImpl = fetch }) {
+  const api = LIST_APIS[listApi];
+  if (!api) throw new Error(`unknown list api ${listApi}`);
   const out = [];
   let cursor;
   do {
-    const u = new URL(BLOB_API);
+    const u = new URL(api.url);
     u.searchParams.set('limit', '1000');
     if (prefix) u.searchParams.set('prefix', prefix);
     if (cursor) u.searchParams.set('cursor', cursor);
-    const r = await fetchImpl(u, { headers: { authorization: `Bearer ${token}`, 'x-api-version': '11' } });
+    const r = await fetchImpl(u, { headers: { authorization: `Bearer ${token}`, 'x-api-version': api.version } });
     if (!r.ok) throw new Error(`blob list failed: HTTP ${r.status}`);
     const page = await r.json();
     out.push(...(page.blobs || []));
@@ -101,9 +107,9 @@ function r2Client({ account, bucket, apiBase, fetchImpl: rawFetch, retry = {} })
   };
 }
 
-export async function copyStore({ token, bucket, account = DEFAULT_ACCOUNT, prefix = '', onlyKeys = null, apply = false, overwrite = false, apiBase = process.env.CLOUDFLARE_API_BASE_URL || 'https://api.cloudflare.com/client/v4', fetchImpl = fetch, retry = {}, log = () => {} }) {
+export async function copyStore({ token, bucket, account = DEFAULT_ACCOUNT, prefix = '', listApi = 'storage', onlyKeys = null, apply = false, overwrite = false, apiBase = process.env.CLOUDFLARE_API_BASE_URL || 'https://api.cloudflare.com/client/v4', fetchImpl = fetch, retry = {}, log = () => {} }) {
   const r2 = r2Client({ account, bucket, apiBase, fetchImpl, retry });
-  const listed = await listBlobs({ token, prefix, fetchImpl });
+  const listed = await listBlobs({ token, prefix, listApi, fetchImpl });
   const blobs = onlyKeys ? listed.filter((b) => onlyKeys.has(blobKey(b))) : listed;
   const report = { bucket, apply, objects: blobs.length, bytes: 0, copied: 0, identical: 0, wouldCopy: 0, differs: 0, failed: 0, items: [] };
   for (const blob of blobs) {
@@ -143,11 +149,12 @@ if (isMain) {
   const tokenEnv = arg('--blob-token-env');
   const bucket = arg('--bucket');
   if (!tokenEnv || !bucket || !process.env[tokenEnv]) {
-    console.error('usage: --blob-token-env VAR --bucket NAME [--account ID] [--prefix p/] [--only-keys file] [--apply] [--overwrite] [--json file]');
+    console.error('usage: --blob-token-env VAR --bucket NAME [--account ID] [--prefix p/] [--list-api storage|vercel] [--only-keys file] [--apply] [--overwrite] [--json file]');
     process.exit(2);
   }
   const report = await copyStore({
     token: process.env[tokenEnv], bucket, account: arg('--account') || DEFAULT_ACCOUNT, prefix: arg('--prefix') || '',
+    listApi: arg('--list-api') || 'storage',
     onlyKeys: arg('--only-keys') ? new Set(readFileSync(arg('--only-keys'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)) : null,
     apply: argv.includes('--apply'), overwrite: argv.includes('--overwrite'), log: (l) => console.log(l),
   });
