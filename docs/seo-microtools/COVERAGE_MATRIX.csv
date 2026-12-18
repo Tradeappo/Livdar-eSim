@@ -245,7 +245,7 @@ V0055,cubic-inches-to-gallons,engine,HOLD,everyday,low,en,,yes,,,WebApplication 
 V0056,length-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,86,pass
 V0057,volume-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,87,pass
 V0058,unit-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,87,pass
-MB001,auto-loan-calculator,engine,HOLD,finance,low,en de pl pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,7,pass
+MB001,auto-loan-calculator,engine,HOLD,finance,low,en de pl pt id,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,7,pass
 MB002,loan-apr-calculator,engine,HOLD,finance,low,en es,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,8,pass
 MB003,interest-rate-calculator,engine,HOLD,finance,low,en pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,7,pass
 MB004,refinance-calculator,engine,HOLD,finance,low,en pl,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,7,pass

@@ -325,7 +325,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-356 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+357 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -588,6 +588,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/kalkulator-kpr/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-hari-kerja/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-tabungan/` | savings-goal-calculator | `public/toolkit/art/savings-goal-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-kredit-mobil/` | auto-loan-calculator | `public/toolkit/art/auto-loan-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-dana-pensiun/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (to be made) |
 | `/ko/toolkit/sicha-gyesan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
 | `/ko/toolkit/man-nai-gyesangi/` | age-calculator | `public/toolkit/art/age-calculator.webp` (to be made) |

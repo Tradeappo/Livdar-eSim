@@ -159,3 +159,15 @@ test('units: the week symbol is localized, SI symbols and the English page are u
   assert.equal(formatValue('qty', { n: 1.5, u: 'h' }, { locale: 'pt' }), '1,5 h');
   assert.equal(formatValue('unitPair', '1 wk 2 d', { locale: 'pl' }), '1 tyg. 2 d');
 });
+
+test('money caps: shared money tools accept high denomination amounts (IDR, VND, KRW)', async () => {
+  const { MONEY_MAX } = await import('../lib/tools-engine/families/money-max.js');
+  const slugs = ['loan-calculator', 'debt-payoff-calculator', 'home-affordability-calculator', 'credit-card-interest-calculator', 'emergency-fund-calculator', 'part-time-salary-calculator', 'square-footage-calculator'];
+  for (const slug of slugs) {
+    const t = ENGINE_TOOLS.find((x) => x.slug === slug);
+    const capped = t.inputs.filter((f) => f.max === MONEY_MAX);
+    assert.ok(capped.length > 0, slug);
+  }
+  const cc = ENGINE_TOOLS.find((x) => x.slug === 'credit-card-interest-calculator');
+  assert.ok(cc.inputs.find((f) => f.name === 'balance').max >= 1e11, 'a VND card balance fits');
+});
