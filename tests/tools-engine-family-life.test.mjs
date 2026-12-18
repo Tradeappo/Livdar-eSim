@@ -349,19 +349,8 @@ test('roast: USDA turkey timetable at 325 °F', () => {
   assert.equal(roast('turkey', 14, 'kg').fit, 'above');
 });
 
-test('roast: chicken at 350 °F, rows and the gap between them', () => {
-  // 1.6 kg = 3.53 lb: the 3 to 4 lb row, 1 1/4 to 1 1/2 hours; 350 °F = 176.7 °C -> 177 °C.
-  const c = roast('chicken', 1.6, 'kg');
-  assert.deepEqual(span(c), [75, 90, '1 h 15 min to 1 h 30 min', 'listed']);
-  assert.deepEqual([c.ovenF.n, c.ovenC.n, c.weightLb, c.weightKg, c.chartRange], [350, 177, 3.53, 1.6, '3 to 7 lb (1.4 to 3.2 kg)']);
-  // 4.5 lb is between 3 to 4 lb and 5 to 7 lb: 1 h 15 min to 2 h 15 min.
-  const gap = roast('chicken', 4.5);
-  assert.deepEqual(span(gap), [75, 135, '1 h 15 min to 2 h 15 min', 'between']);
-  assert.equal(gap.chartRow, '3 to 4 lb and 5 to 7 lb');
-  assert.deepEqual(span(roast('chicken', 4)), [75, 90, '1 h 15 min to 1 h 30 min', 'listed']);
-  assert.deepEqual(span(roast('chicken', 5)), [120, 135, '2 h 00 min to 2 h 15 min', 'listed']);
-  assert.equal(roast('chicken', 2.9).fit, 'below');
-  assert.equal(roast('chicken', 0.5, 'kg').fit, 'below');
+test('roast: no chicken chart (not confirmed from the primary source)', () => {
+  assert.throws(() => roast('chicken', 4), /invalid_option/);
 });
 
 test('roast: beef, pork and lamb in minutes per pound', () => {
