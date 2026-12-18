@@ -18,6 +18,18 @@ CI). Preserve existing product, SEO, security and publication requirements.
   billing figures, other projects' data, Search Console data, or security findings here; keep
   them in `reports/private/` (gitignored) or the private repository `Tradeappo/seo-data`.
 - Do not change repository visibility.
+- Database transfer: agents and tests never connect to production or preview databases; use a
+  local Postgres, PGlite, fixtures and mocks. Large shared non-transactional data is served from
+  static files, CDN caching with ETag/304 or an included key-value store, never re-read from
+  Postgres on every cold start. Neon Free quotas are never bypassed with new projects.
+- Production tests: no real payments, refunds, orders, invoices, SMS or emails; production
+  checks are a few anonymous GETs of public pages and health endpoints.
+- API consumption: every paid third-party call has a timeout, a retry limit and a budget;
+  shared responses are cached.
+- The full mandatory rule set for every repository of the portfolio (costs, database transfer,
+  build frequency, secrets, production testing, caching and storage, API limits, deployment
+  verification and rollback) is `docs/finops/AGENT-GUARDRAILS.md`. Each application repository
+  carries a copy in its own `AGENTS.md`.
 
 ## Facts verified 2026-12-17 (re-check before acting on them)
 
@@ -33,13 +45,13 @@ CI). Preserve existing product, SEO, security and publication requirements.
 
 | Protection | Where |
 |---|---|
-| Preview deployments disabled | Vercel `livdar-site`, `meniudigital-restaurant`, `foiauto-co` |
+| Preview deployments disabled | Vercel `livdar-site`, `meniudigital-restaurant`, `foiauto-co`; `city-pulse-app` and `livdar-walking-tour-qa` build a preview only for a commit tagged `[preview]` |
 | Ignored build step: previews skipped; production skipped for docs/tests/CI-only commits; fail-safe builds on any doubt | Vercel `livdar-site`; source of truth `scripts/finops/vercel-ignore-build.sh` |
 | Provider-neutral build kind (`LIVDAR_DEPLOY_ENV`, else `VERCEL_ENV`); staging/preview always noindex | `lib/deploy-env.js`, `lib/indexing.js` |
 | Toolkit export gate: production artifact may contain only pages in the production sitemap; soft-404 pages dropped; staging noindex + no analytics | `scripts/finops/export-toolkit.mjs` |
 | Path filters, concurrency (cancel superseded), timeouts, depth-1 sparse checkout, 7-day artifacts | `.github/workflows/toolkit-cloudflare.yml`, `atlas-ci.yml` |
 | Cost anomaly monitor (no amounts in public logs) | `scripts/finops/cost-monitor.mjs`, template `docs/finops/cost-monitor.workflow.yml` |
-| Neon transfer monitor: alert at 80 % of a project's monthly transfer or when the trend would exceed it; public output has levels only | `scripts/finops/neon-transfer-monitor.mjs`, template `docs/finops/neon-transfer-monitor.workflow.yml` |
+| Neon transfer and compute monitor: alert at 80 % of a project's monthly transfer or CU-hours, or when the trend would exceed either; public output has levels only | `scripts/finops/neon-transfer-monitor.mjs`, template `docs/finops/neon-transfer-monitor.workflow.yml` |
 
 ## Before a deploy
 

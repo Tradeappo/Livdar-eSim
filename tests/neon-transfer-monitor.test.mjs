@@ -30,3 +30,17 @@ test('summary and public line carry levels and counts only, never names, ids or 
   assert.ok(!/secret|other-name|4\.9|490/.test(line));
   assert.equal(summarize([]).alert, false);
 });
+
+test('compute: CU-hours are checked with the same levels and the worse of the two limits wins', () => {
+  const p = (cuHours, day, bytes = 0) => assessProject({ id: 'p', name: 'n', data_transfer_bytes: bytes, compute_time_seconds: cuHours * 3600, ...period }, { now: typeof day === 'number' ? at(day) : Date.parse(day) });
+  // A job polling every 2 minutes keeps a 0.25 CU compute awake: about 6 CU-hours every 24 h.
+  const poller = p(65.7, '2030-03-18T08:38:00Z'); // 65.7 CU-hours after 17.4 days
+  assert.equal(poller.computeLevel, 'ALERT');           // projects past 100 CU-hours
+  assert.equal(poller.transferLevel, 'OK');
+  assert.equal(poller.level, 'ALERT');
+  assert.ok(poller.computeLimitAt > '2030-03-25' && poller.computeLimitAt < '2030-03-31', poller.computeLimitAt);
+  assert.equal(p(3.6, 18).level, 'OK');                  // a scale-to-zero app
+  assert.equal(p(96, 30).computeLevel, 'CRIT');
+  assert.equal(p(1, 18, 4.9e9).level, 'CRIT');           // transfer alone still decides
+  assert.equal(p(1, 18).computeLimitAt, null);           // not reached this period
+});
