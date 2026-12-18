@@ -23,7 +23,7 @@ import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
-import { storedCurrency, detectCurrency, initialCurrency } from '../../../lib/tools-engine/currencies.js';
+import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '../../../lib/tools-engine/currencies.js';
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
@@ -209,6 +209,14 @@ function Input({ field, value, onChange, error, ctx }) {
         </Field>
       );
     case 'select':
+      // A national financial product: its one currency, shown, not chosen.
+      if (field.picker === 'currency' && field.fixed) {
+        return (
+          <Field label={field.label} error={error}>
+            {({ id }) => <output id={id} className="tk-fixed-currency">{currencyLabel(value, ctx.t.lang || 'en')}</output>}
+          </Field>
+        );
+      }
       if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
       return <Select {...common} value={value} options={field.options} onChange={onChange} />;
     case 'boolean':

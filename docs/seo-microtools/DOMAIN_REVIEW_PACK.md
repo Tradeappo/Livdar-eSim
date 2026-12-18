@@ -772,6 +772,13 @@ booking date decides between the current and the 2027 EU rules (Regulation
 - CETES: price = 10 / (1 + r x t / 360), 7 decimals (Banxico annex, its own
   example reproduced), whole titles with the remainder shown, discount rate
   shown, gross figures (no withholding rate hardcoded).
-- Currency: each tool sets `productCurrency` (EUR, MXN, BRL), so the Spanish
-  CETES page opens in MXN; every currency stays selectable.
+- Currency (owner decision 2026-12-18): a tool for a national financial
+  product always uses that product's currency, whatever the page language,
+  the reader's stored choice or a link says; its currency field is fixed (no
+  picker). Tools: livret-a-calculator EUR, cetes-calculator MXN,
+  cdb-cdi-calculator BRL, rmd-calculator USD (IRS rule for IRAs and 401(k)
+  plans). Generic calculators (loans, CDs, SIP, recurring deposits and the
+  rest) keep every currency. The list is pinned in
+  tests/tools-engine-currencies.test.mjs, so a new national product is added
+  there on purpose.
 

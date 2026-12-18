@@ -63,27 +63,36 @@ test('every money field of the engine and the Toolkit offers every currency', ()
   assert.ok(fields.length > 20);
   for (const f of fields) {
     assert.equal(f.picker, 'currency');
-    assert.equal(f.options.length, ISO_4217.length);
+    if (f.fixed) assert.equal(f.options.length, 1, 'a national financial product keeps its one currency');
+    else assert.equal(f.options.length, ISO_4217.length);
   }
   assert.equal(TOOLKIT_CURRENCIES.length, ISO_4217.length);
 });
 
-test('a product issued in one currency opens in it on every page; a link or the reader\'s choice still wins', async () => {
+test('a national financial product always uses its own currency; generic calculators keep every currency', async () => {
   const { initialCurrency } = await import('../lib/tools-engine/currencies.js');
+  // Owner decision 2026-12-18: whatever the page language, stored choice or link.
   assert.equal(initialCurrency({ product: 'MXN', marketCurrency: 'EUR', detected: 'USD', fallback: 'MXN' }), 'MXN');
-  assert.equal(initialCurrency({ product: 'BRL', marketCurrency: null, detected: 'USD', fallback: 'BRL' }), 'BRL');
-  assert.equal(initialCurrency({ stored: 'USD', product: 'MXN', marketCurrency: 'EUR', fallback: 'MXN' }), 'USD');
-  assert.equal(initialCurrency({ fromLink: 'GBP', stored: 'USD', product: 'MXN', fallback: 'MXN' }), 'GBP');
-  const bound = { 'livret-a-calculator': 'EUR', 'cetes-calculator': 'MXN', 'cdb-cdi-calculator': 'BRL' };
+  assert.equal(initialCurrency({ stored: 'USD', product: 'MXN', marketCurrency: 'EUR', fallback: 'MXN' }), 'MXN');
+  assert.equal(initialCurrency({ fromLink: 'GBP', stored: 'USD', product: 'MXN', fallback: 'MXN' }), 'MXN');
+  assert.equal(initialCurrency({ stored: 'USD', marketCurrency: 'EUR', fallback: 'EUR' }), 'USD', 'a generic tool keeps the reader choice');
+  const bound = { 'livret-a-calculator': 'EUR', 'cetes-calculator': 'MXN', 'cdb-cdi-calculator': 'BRL', 'rmd-calculator': 'USD' };
   for (const [slug, code] of Object.entries(bound)) {
     const t = ENGINE_TOOLS.find((x) => x.slug === slug);
+    const f = t.inputs.find((x) => x.name === 'currency');
     assert.equal(t.productCurrency, code, slug);
-    assert.equal(t.inputs.find((f) => f.name === 'currency').default, code, slug);
+    assert.equal(f.default, code, slug);
+    assert.equal(f.fixed, true, slug);
+    assert.deepEqual(f.options.map((o) => o.value), [code], slug);
   }
+  assert.deepEqual(ENGINE_TOOLS.filter((t) => t.productCurrency).map((t) => t.slug).sort(), Object.keys(bound).sort(), 'the list of national products is reviewed, not implicit');
   const { localizeTool } = await import('../lib/tools-engine/i18n/index.js');
   const es = localizeTool(ENGINE_TOOLS.find((x) => x.slug === 'cetes-calculator'), 'es');
   assert.equal(es.inputs.find((f) => f.name === 'currency').default, 'MXN', 'the Spain market does not turn CETES into euros');
-  assert.equal(es.inputs.find((f) => f.name === 'currency').options.length, ISO_4217.length, 'every currency stays selectable');
+  const { validate } = await import('../lib/tools-engine/core.js');
+  assert.throws(() => validate(es.inputs, { ...Object.fromEntries(es.inputs.map((f) => [f.name, f.default])), currency: 'EUR' }));
+  const loan = ENGINE_TOOLS.find((x) => x.slug === 'loan-calculator').inputs.find((f) => f.name === 'currency');
+  assert.equal(loan.options.length, ISO_4217.length, 'generic calculators keep every currency');
 });
 
 test('money uses the currency\'s own minor units, in English and in every language', async () => {
