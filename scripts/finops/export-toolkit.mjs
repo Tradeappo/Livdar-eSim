@@ -251,7 +251,19 @@ export default {
     if (TARGET !== 'production' && !/noindex/.test(robots || '')) problems.push(`staging page not noindex: ${p}`);
     if (/(?:src|href)="\/_next\//.test(html)) problems.push('unprefixed /_next/ reference in ' + p);
     if (!/<h1[\s>]/.test(html)) problems.push('no h1 on ' + p);
+    if (TARGET === 'production') {
+      // hreflang on the page equals the alternates its sitemap entry declares.
+      const e = entries.find((x) => new URL(x.url).pathname === p);
+      const want = Object.entries(e?.alternates?.languages || {}).map(([l, u]) => `${l} ${u}`).sort();
+      const got = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).filter((t) => /\brel="alternate"/i.test(t) && /\bhreflang="/i.test(t))
+        .map((t) => `${/\bhreflang="([^"]+)"/i.exec(t)[1]} ${/\bhref="([^"]+)"/i.exec(t)[1].replace(/&amp;/g, '&')}`).sort();
+      if (want.join('|') !== got.join('|')) problems.push(`hreflang differs from the sitemap on ${p}: page [${got.join(', ')}] sitemap [${want.join(', ')}]`);
+      const lang = p.split('/')[1];
+      if (!html.includes(`<html lang="${lang}"`) && !new RegExp(`<html lang="${lang}-`).test(html)) problems.push(`html lang is not ${lang} on ${p}`);
+    }
+    if (/(?:src|href)="\/toolkit\/(?:art|data)\//.test(html)) problems.push('Vercel-only /toolkit/ asset path in ' + p);
   }
+  if (TARGET === 'production') for (const [id, list] of Object.entries(sitemaps)) if (!list.length) problems.push('empty sitemap ' + id);
   // Publication gate: a production artifact may contain exactly the pages the production
   // sitemap publishes (APPROVED registry entries), never a HOLD/BLOCKED/preview-only page.
   if (TARGET === 'production') {
