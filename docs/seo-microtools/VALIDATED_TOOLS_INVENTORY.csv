@@ -167,3 +167,11 @@ K0009,hat-size-calculator,Hat Size Calculator,EVERYDAY,hatSize,HOLD,low,true,,fa
 K0010,rmd-calculator,RMD Calculator,EVERYDAY,rmd,HOLD,low,true,,false,irsPub590b
 K0011,retirement-age-calculator,Retirement Age Calculator,EVERYDAY,retirementAge,HOLD,low,true,,false,ssaFra drvRegelaltersgrenze zusWiek
 K0012,dog-age-calculator,Dog Age Calculator,EVERYDAY,petAge,HOLD,low,true,,false,
+K0013,prayer-times-calculator,Prayer Times,GEO,prayerTimes,HOLD,low,true,,false,noaaSolar kemenagHisab geonames iana-tz
+K0014,holiday-entitlement-calculator,Holiday Entitlement Calculator,EVERYDAY,holidayEntitlement,HOLD,regulated,false,risk.reviewed,false,govUkHoliday burlg codeTravailConges estatutoArt38 kodeksPracyUrlop
+K0015,decimal-hours-converter,Decimal Hours Converter,EVERYDAY,decimalHours,HOLD,low,true,,false,
+K0016,part-time-salary-calculator,Part Time Salary Calculator,EVERYDAY,partTimeSalary,HOLD,low,true,,false,
+K0017,golden-hour-calculator,Golden Hour Calculator,GEO,goldenHour,HOLD,low,true,,false,noaaSolar geonames iana-tz
+K0018,steps-to-miles-converter,Steps to Miles Converter,EVERYDAY,stepsToMiles,HOLD,low,true,,false,
+K0019,glove-size-chart,Glove Size Chart,EVERYDAY,gloveSize,HOLD,low,true,,false,
+K0020,credit-card-interest-calculator,Credit Card Interest Calculator,EVERYDAY,creditCardInterest,HOLD,low,true,,false,

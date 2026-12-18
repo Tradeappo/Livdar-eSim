@@ -10873,6 +10873,371 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "K0013",
+      "slug": "prayer-times-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "GEO",
+      "function": "prayerTimes",
+      "riskClass": "low",
+      "name": "Prayer Times",
+      "title": "Prayer Times and Ramadan Timetable for Any City | LIVDAR",
+      "inputs": [
+        {
+          "name": "place",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "asr",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "table",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "noaaSolar",
+        "kemenagHisab",
+        "geonames",
+        "iana-tz"
+      ],
+      "cta": "stay",
+      "related": [
+        "hijri-date-converter",
+        "sunrise-sunset-calculator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0014",
+      "slug": "holiday-entitlement-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "holidayEntitlement",
+      "riskClass": "regulated",
+      "name": "Holiday Entitlement Calculator",
+      "title": "Holiday Entitlement Calculator for the UK and Europe | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "daysPerWeek",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "fullTimePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "plYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "contractDays",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "govUkHoliday",
+        "burlg",
+        "codeTravailConges",
+        "estatutoArt38",
+        "kodeksPracyUrlop"
+      ],
+      "cta": "work",
+      "related": [
+        "leave-accrual-calculator",
+        "business-days-calculator",
+        "part-time-salary-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0015",
+      "slug": "decimal-hours-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "decimalHours",
+      "riskClass": "low",
+      "name": "Decimal Hours Converter",
+      "title": "Decimal Hours Converter: Minutes to Decimal for Timesheets | LIVDAR",
+      "inputs": [
+        {
+          "name": "time",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "work-hours-calculator",
+        "time-calculator",
+        "overtime-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0016",
+      "slug": "part-time-salary-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "partTimeSalary",
+      "riskClass": "low",
+      "name": "Part Time Salary Calculator",
+      "title": "Part Time Salary Calculator: Pro Rata Pay from Hours | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fullHours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "partHours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "holiday-entitlement-calculator",
+        "pay-raise-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0017",
+      "slug": "golden-hour-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "GEO",
+      "function": "goldenHour",
+      "riskClass": "low",
+      "name": "Golden Hour Calculator",
+      "title": "Golden Hour Calculator: Golden and Blue Hour Today | LIVDAR",
+      "inputs": [
+        {
+          "name": "place",
+          "type": "place",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "noaaSolar",
+        "geonames",
+        "iana-tz"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "sunrise-sunset-calculator",
+        "moon-phase",
+        "walking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0018",
+      "slug": "steps-to-miles-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "EVERYDAY",
+      "function": "stepsToMiles",
+      "riskClass": "low",
+      "name": "Steps to Miles Converter",
+      "title": "Steps to Miles Converter: How Many Steps in a Mile? | LIVDAR",
+      "inputs": [
+        {
+          "name": "steps",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sex",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "stride",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "walking-time-calculator",
+        "pace-calculator",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0019",
+      "slug": "glove-size-chart",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "everyday",
+      "family": "shopping",
+      "engine": "EVERYDAY",
+      "function": "gloveSize",
+      "riskClass": "low",
+      "name": "Glove Size Chart",
+      "title": "Glove Size Chart and Calculator: Find Your Size | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hand",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "ring-size-converter",
+        "hat-size-calculator",
+        "shoe-size-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0020",
+      "slug": "credit-card-interest-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_MEASURED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "creditCardInterest",
+      "riskClass": "low",
+      "name": "Credit Card Interest Calculator",
+      "title": "Credit Card Interest Calculator: Payoff Time and Cost | LIVDAR",
+      "inputs": [
+        {
+          "name": "balance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "apr",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "debt-payoff-calculator",
+        "apr-apy-calculator",
+        "net-worth-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

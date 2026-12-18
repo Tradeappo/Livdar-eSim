@@ -4,7 +4,7 @@
     {
       "id": "GEO",
       "status": "IMPLEMENTED",
-      "scope": "Great-circle distance, bearing, nearest airports; sunrise, sunset and daylight (lib/tools-engine/engines/sun.js)",
+      "scope": "Great-circle distance, bearing, nearest airports; sunrise, sunset and daylight (lib/tools-engine/engines/sun.js); prayer times and golden hour (lib/tools-engine/engines/batch13.js)",
       "module": "lib/tools-engine/engines/geo.js",
       "also": [
         "lib/atlas/geo.js"
@@ -18,7 +18,9 @@
         "placeDistance",
         "nearestAirports",
         "sunTimes",
-        "flightEmissions"
+        "flightEmissions",
+        "prayerTimes",
+        "goldenHour"
       ]
     },
     {
@@ -345,7 +347,13 @@
         "hatSize",
         "rmd",
         "retirementAge",
-        "petAge"
+        "petAge",
+        "holidayEntitlement",
+        "decimalHours",
+        "partTimeSalary",
+        "stepsToMiles",
+        "gloveSize",
+        "creditCardInterest"
       ]
     },
     {
