@@ -252,6 +252,7 @@ MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,
 MB004,refinance-calculator,Refinance Calculator,EVERYDAY,mbRefinance,HOLD,low,true,,false,
 MB005,debt-consolidation-calculator,Debt Consolidation Calculator,EVERYDAY,mbConsolidation,HOLD,low,true,,false,
 MB006,car-lease-calculator,Car Lease Calculator,EVERYDAY,mbCarLease,HOLD,low,true,,false,
+MB007,lease-vs-buy-car-calculator,Car Lease vs Buy Calculator,EVERYDAY,mbLeaseVsBuy,HOLD,low,true,,false,
 MP001,rent-affordability-calculator,Rent Affordability Calculator,EVERYDAY,mpRentAffordability,HOLD,low,true,,false,
 MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,EVERYDAY,mpDebtToIncome,HOLD,low,true,,false,
 MP003,rental-property-cash-flow-calculator,Rental Property Calculator,EVERYDAY,mpRentalCashFlow,HOLD,low,true,,false,
@@ -263,6 +264,7 @@ MP008,present-value-calculator,Present Value Calculator,EVERYDAY,mpPresentValue,
 MP009,sip-calculator,SIP Calculator,EVERYDAY,mpSip,HOLD,low,true,,false,
 MP010,recurring-deposit-calculator,Recurring Deposit Calculator,EVERYDAY,mpRecurringDeposit,HOLD,low,true,,false,
 MP011,swp-calculator,SWP Calculator,EVERYDAY,mpSwp,HOLD,low,true,,false,
+MP012,rent-to-income-ratio-calculator,Rent to Income Ratio Calculator,EVERYDAY,mpRentToIncome,HOLD,low,true,,false,
 HM001,concrete-calculator,Concrete Calculator,EVERYDAY,hmConcrete,HOLD,low,true,,false,nistUnits
 HM002,gravel-calculator,Gravel Calculator,EVERYDAY,hmGravel,HOLD,low,true,,false,nistUnits
 HM003,mulch-calculator,Mulch Calculator,EVERYDAY,hmMulch,HOLD,low,true,,false,nistUnits
@@ -275,6 +277,7 @@ HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,EVERYDAY,hvInc
 AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,HOLD,low,true,,false,
 AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,HOLD,low,true,,false,
 AU003,ethanol-vs-gasoline-calculator,Ethanol vs Gasoline Calculator,EVERYDAY,auEthanolVsGasoline,HOLD,low,true,,false,
+AU004,bike-gear-ratio-calculator,Bike Gear Ratio Calculator,EVERYDAY,auBikeGear,HOLD,low,true,,false,
 DS001,data-size-converter,Data Size Converter,EVERYDAY,dsDataSize,HOLD,low,true,,false,
 DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,HOLD,low,true,,false,
 SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,HOLD,low,true,,false,
@@ -288,6 +291,8 @@ MM004,budget-calculator,Budget Calculator,EVERYDAY,mmBudget,HOLD,low,true,,false
 MM005,pension-calculator,Pension Calculator,EVERYDAY,mmPension,HOLD,low,true,,false,
 MM006,prorated-salary-calculator,Prorated Salary Calculator,EVERYDAY,mmProratedSalary,HOLD,low,true,,false,
 MM007,dividend-yield-calculator,Dividend Yield Calculator,EVERYDAY,mmDividendYield,HOLD,low,true,,false,
+MM008,savings-rate-calculator,Savings Rate Calculator,EVERYDAY,mmSavingsRate,HOLD,low,true,,false,
+MM009,break-even-calculator,Break Even Calculator,EVERYDAY,mmBreakEven,HOLD,low,true,,false,
 TT001,jet-lag-calculator,Jet Lag Calculator,EVERYDAY,ttJetLag,HOLD,low,true,,false,iana-tz
 TT002,world-clock,World Clock,EVERYDAY,ttWorldClock,HOLD,low,true,,false,iana-tz
 HO001,asphalt-calculator,Asphalt Calculator,EVERYDAY,hoAsphalt,HOLD,low,true,,false,nistUnits

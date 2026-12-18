@@ -269,3 +269,35 @@ test('SWP: depletion month, sustainable withdrawal, increase and 0%', () => {
   code(() => mpSwp({ balance: 1000, withdrawal: 10, returnPct: 5, years: 1.5 }), 'not_an_integer', 'years');
   code(() => mpSwp({ balance: 1000, returnPct: 5, years: 10 }), 'required', 'withdrawal');
 });
+
+import { mpRentToIncome } from '../lib/tools-engine/families/money_plan/engines.js';
+import { MONEY_MAX } from '../lib/tools-engine/families/money-max.js';
+
+test('rent to income: ratio, target rent, income needed and the 40x rule', () => {
+  // 65,000 / 12 = 5,416.67; 1,800 / 5,416.67 = 33.23%; 30% of 5,416.67 = 1,625; 1,800 / 0.3 = 6,000 a month, 72,000 a year = 40 x 1,800.
+  const v = mpRentToIncome({ rent: 1800, income: 65000, period: 'year', targetPct: 30 }).values;
+  assert.deepEqual([v.ratioPct, v.verdict, v.grossMonthly, v.affordableRent, v.rentGap], [33.23, 'over', 5416.67, 1625, -175]);
+  assert.deepEqual([v.incomeNeededMonthly, v.incomeNeededYearly, v.income40x, v.meets40x, v.incomeMultiple], [6000, 72000, 72000, 'no40', 36.11]);
+  assert.deepEqual(v.rows.map((r) => r.sharePct), [25, 30, 33, 35, 40, 50]);
+  // At 35%: 5,416.67 x 0.35 = 1,895.83; 1,800 / 0.35 x 12 = 61,714.29; 33.23% fits under 35%.
+  assert.deepEqual(v.rows[3], { sharePct: 35, maxRent: 1895.83, incomeNeeded: 61714.29, fits: 'fits' });
+  assert.deepEqual(v.rows[1], { sharePct: 30, maxRent: 1625, incomeNeeded: 72000, fits: 'above' });
+  // Exactly 30%: within the target and exactly 40 times the rent.
+  const e = mpRentToIncome({ rent: 1500, income: 60000 }).values;
+  assert.deepEqual([e.ratioPct, e.verdict, e.rentGap, e.meets40x, e.incomeMultiple], [30, 'within', 0, 'yes40', 40]);
+  // Monthly income and a 33% target: 1,200 / 4,500 = 26.67%; 4,500 x 0.33 = 1,485; 1,200 / 0.33 = 3,636.36.
+  const m = mpRentToIncome({ rent: 1200, income: 4500, period: 'month', targetPct: 33 }).values;
+  assert.deepEqual([m.ratioPct, m.verdict, m.affordableRent, m.rentGap, m.incomeNeededMonthly, m.grossYearly, m.meets40x], [26.67, 'within', 1485, 285, 3636.36, 54000, 'yes40']);
+  // Rent above the whole income: 150%, with a second assumption.
+  const o = mpRentToIncome({ rent: 1500, income: 1000, period: 'month' });
+  assert.deepEqual([o.values.ratioPct, o.values.verdict, o.assumptions.length], [150, 'over', 2]);
+  // Maximum figures are accepted.
+  assert.equal(mpRentToIncome({ rent: MONEY_MAX, income: MONEY_MAX, period: 'month', targetPct: 100 }).values.ratioPct, 100);
+  code(() => mpRentToIncome({ rent: 0, income: 60000 }), 'below_min', 'rent');
+  code(() => mpRentToIncome({ rent: 1000, income: 0 }), 'below_min', 'income');
+  code(() => mpRentToIncome({ rent: MONEY_MAX * 2, income: 60000 }), 'above_max', 'rent');
+  code(() => mpRentToIncome({ rent: 1000, income: 60000, targetPct: 0.5 }), 'below_min', 'targetPct');
+  code(() => mpRentToIncome({ rent: 1000, income: 60000, targetPct: 101 }), 'above_max', 'targetPct');
+  code(() => mpRentToIncome({ rent: 1000, income: 60000, period: 'week' }), 'invalid_option', 'period');
+  code(() => mpRentToIncome({ income: 60000 }), 'required', 'rent');
+});

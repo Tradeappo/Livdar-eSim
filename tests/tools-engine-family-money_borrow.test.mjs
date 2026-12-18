@@ -245,3 +245,44 @@ test('every tool: the answer quotes figures the defaults reproduce', () => {
     assert.equal(t.inputs[t.inputs.length - 1].name, 'currency', `${t.slug}: currency last`);
   }
 });
+
+test('lease vs buy: lease from the car lease formula, loan, cash, resale and opportunity cost', () => {
+  const { mbLeaseVsBuy } = ENGINES.EVERYDAY;
+  const L = { msrp: 40000, price: 38000, months: 36, taxPct: 7, down: 2000, residualPct: 58, rate: 6, fees: 995, endFees: 395, buyMode: 'loan', buyDown: 4000, loanApr: 6.5, loanMonths: 60, buyFees: 500, resalePct: 58, investPct: 0 };
+  // Lease: the car lease calculator gives 571.04 a month and a total of 22,557.43; plus 395 at the end = 22,952.43.
+  // Buy: 34,000 at 6.5% over 60 months = 665.25 a month; after 36 payments 14,933.89 is owed; car worth 58% x 40,000 = 23,200.
+  // Buy cost = 4,000 + 2,660 tax + 500 fees + 36 x 665.25 (23,948.97 unrounded) minus (23,200 minus 14,933.89) = 22,842.86.
+  const v = mbLeaseVsBuy(L).values;
+  assert.equal(mbCarLease({ msrp: 40000, price: 38000, down: 2000, residualPct: 58, rateMode: 'apr', rate: 6, months: 36, taxPct: 7, fees: 995, feesMode: 'cap' }).values.totalCost + 395, v.leaseCost);
+  assert.deepEqual([v.leaseMonthly, v.leaseUpfront, v.leaseCost], [571.04, 2000, 22952.43]);
+  assert.deepEqual([v.loanPayment, v.buyUpfront, v.resaleValue, v.loanBalance, v.equity, v.buyCost], [665.25, 7160, 23200, 14933.89, 8266.11, 22842.86]);
+  assert.deepEqual([v.cheaper, v.difference, v.leaseOpportunity, v.buyOpportunity], ['buy', 109.57, null, null]);
+  assert.deepEqual(v.rows[1], { option: 'buyOption', upfront: 7160, payments: 23948.97, atEnd: -8266.11, opportunity: 0, total: 22842.86 });
+  // 4% opportunity cost: cash paid out early weighs more, and leasing comes out cheaper.
+  const o = mbLeaseVsBuy({ ...L, investPct: 4 }).values;
+  assert.deepEqual([o.cheaper, o.difference, o.leaseOpportunity, o.buyOpportunity, o.leaseCost, o.buyCost], ['lease', 752.68, 1500.3, 2362.55, 24452.73, 25205.41]);
+  // Cash: 38,000 + 2,660 + 500 = 41,160 at the start; 41,160 x (1.0033333^36 minus 1) = 5,238.51 of lost return.
+  const c = mbLeaseVsBuy({ ...L, buyMode: 'cash', investPct: 4 }).values;
+  assert.deepEqual([c.buyUpfront, c.loanPayment, c.loanBalance, c.equity, c.buyOpportunity, c.buyCost, c.cheaper], [41160, null, null, 23200, 5238.51, 23198.51, 'buy']);
+  // 0% loan: 34,000 / 60 = 566.67; after 36 months 34,000 minus 20,400 = 13,600 owed.
+  const z = mbLeaseVsBuy({ ...L, loanApr: 0 }).values;
+  assert.deepEqual([z.loanPayment, z.loanBalance, z.buyCost], [566.67, 13600, 17960]);
+  // Loan shorter than the period: paid off, the car is owned outright.
+  const s = mbLeaseVsBuy({ ...L, loanMonths: 24 });
+  assert.deepEqual([s.values.loanBalance, s.values.equity, s.values.buyCost], [0, 23200, 20309.74]);
+  assert.match(s.assumptions.join(' '), /repaid before the end/);
+  // Car worth nothing and still owing on the loan: negative equity is a cost at the end.
+  const n = mbLeaseVsBuy({ ...L, months: 84, loanMonths: 96, resalePct: 0 }).values;
+  assert.deepEqual([n.equity, n.rows[1].atEnd, n.cheaper], [-5274.05, 5274.05, 'lease']);
+  // Bad input: the lease checks come from mbCarLease and keep the same fields.
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, buyDown: 38000 }), ['above_max', 'buyDown']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, buyMode: 'lease' }), ['invalid_option', 'buyMode']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, down: 20000 }), ['above_max', 'down']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, resalePct: 101 }), ['above_max', 'resalePct']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, investPct: 21 }), ['above_max', 'investPct']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, loanMonths: 12.5 }), ['not_an_integer', 'loanMonths']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, loanMonths: 121 }), ['above_max', 'loanMonths']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, price: 0 }), ['below_min', 'price']);
+  assert.deepEqual(code(mbLeaseVsBuy, { ...L, endFees: -1 }), ['below_min', 'endFees']);
+  assert.equal(code(mbLeaseVsBuy, { ...L, buyMode: 'cash', buyDown: 99999 }), null, 'the down payment is ignored for cash');
+});

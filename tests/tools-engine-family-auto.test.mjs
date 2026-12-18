@@ -159,3 +159,43 @@ test('ethanol vs gasoline: bad input codes', () => {
   throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, monthlyKm: 100001 }), 'above_max', 'monthlyKm');
   throwsCode(() => auEthanolVsGasoline({ gasolinePrice: 6 }), 'required', 'ethanolPrice');
 });
+
+import { auBikeGear, BIKE_WHEELS, bikeWheelCircumference } from '../lib/tools-engine/families/auto/engines.js';
+
+test('bike gear: ISO 5775 wheels, ratio, gear inches, development and speed', () => {
+  // 622 + 2 x 25 = 672 mm; pi x 672 = 2,111.15 mm. 29 x 2.2: 622 + 2 x 55.88 = 733.76 mm. 26 x 2.1: 559 + 2 x 53.34 = 665.68 mm.
+  assert.deepEqual(Object.keys(BIKE_WHEELS), ['700x25c', '700x28c', '29x2.2', '27.5x2.2', '26x2.1']);
+  assert.deepEqual(Object.keys(BIKE_WHEELS).map((k) => Math.round(bikeWheelCircumference(k) * 10) / 10), [2111.2, 2130, 2305.2, 2185.8, 2091.3]);
+  // 50 / 15 = 3.333; x 672 / 25.4 = 88.19 gear inches; x 2.11115 = 7.037 m; x 90 x 60 / 1000 = 38.0 km/h = 23.6 mph.
+  const v = auBikeGear({ chainring: 50, cog: 15, wheel: '700x25c', cadence: 90 }).values;
+  assert.deepEqual([v.ratio, v.gearInches, v.developmentM, v.speedKmh, v.speedMph, v.wheelDiameterMm, v.circumferenceMm], [3.33, 88.2, 7.04, 38, 23.6, 672, 2111.2]);
+  assert.equal(v.rows.length, 15);
+  assert.deepEqual(v.rows[0], { cog: 11, ratio: 4.55, gearInches: 120.3, developmentM: 9.6, speedKmh: 51.8, speedMph: 32.2 });
+  assert.deepEqual(v.rows.find((r) => r.cog === 15), { cog: 15, ratio: 3.33, gearInches: 88.2, developmentM: 7.04, speedKmh: 38, speedMph: 23.6 });
+  // 32 / 50 = 0.64 on 733.76 mm: 18.5 gear inches, 1.48 m, 6.2 km/h at 70 rpm.
+  const m = auBikeGear({ chainring: 32, cog: 50, wheel: '29x2.2', cadence: 70 }).values;
+  assert.deepEqual([m.ratio, m.gearInches, m.developmentM, m.speedKmh, m.speedMph, m.wheelDiameterMm], [0.64, 18.5, 1.48, 6.2, 3.9, 733.8]);
+  // 1:1 on 27.5 x 2.2 (584 + 111.76 = 695.76 mm): 27.4 gear inches, 2.19 m, 7.9 km/h at 60 rpm.
+  const one = auBikeGear({ chainring: 34, cog: 34, wheel: '27.5x2.2', cadence: 60 }).values;
+  assert.deepEqual([one.ratio, one.gearInches, one.developmentM, one.speedKmh], [1, 27.4, 2.19, 7.9]);
+  // Custom circumference: 2,100 mm; diameter 2,100 / pi = 668.5 mm; 46 / 17 x 2.1 = 5.68 m; 29.0 km/h at 85 rpm.
+  const c = auBikeGear({ chainring: 46, cog: 17, wheel: 'custom', circumference: 2100, cadence: 85 });
+  assert.deepEqual([c.values.ratio, c.values.gearInches, c.values.developmentM, c.values.speedKmh, c.values.wheelDiameterMm], [2.71, 71.2, 5.68, 29, 668.5]);
+  assert.match(c.assumptions[0], /as you entered it/);
+  // Limits: largest gear and fastest cadence.
+  const x = auBikeGear({ chainring: 80, cog: 9, wheel: 'custom', circumference: 3000, cadence: 200 }).values;
+  assert.deepEqual([x.ratio, x.developmentM, x.speedKmh], [8.89, 26.67, 320]);
+  // The circumference field is ignored unless the wheel is custom.
+  assert.equal(auBikeGear({ chainring: 50, cog: 15, wheel: '700x25c', circumference: 0, cadence: 90 }).values.speedKmh, 38);
+  throwsCode(() => auBikeGear({ chainring: 9, cog: 15, cadence: 90 }), 'below_min', 'chainring');
+  throwsCode(() => auBikeGear({ chainring: 81, cog: 15, cadence: 90 }), 'above_max', 'chainring');
+  throwsCode(() => auBikeGear({ chainring: 50.5, cog: 15, cadence: 90 }), 'not_an_integer', 'chainring');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 8, cadence: 90 }), 'below_min', 'cog');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 61, cadence: 90 }), 'above_max', 'cog');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 15, cadence: 0 }), 'below_min', 'cadence');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 15, cadence: 201 }), 'above_max', 'cadence');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 15, wheel: 'bmx', cadence: 90 }), 'invalid_option', 'wheel');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 15, wheel: 'custom', circumference: 0, cadence: 90 }), 'below_min', 'circumference');
+  throwsCode(() => auBikeGear({ chainring: 50, cog: 15, wheel: 'custom', circumference: 3001, cadence: 90 }), 'above_max', 'circumference');
+  throwsCode(() => auBikeGear({ cog: 15, cadence: 90 }), 'required', 'chainring');
+});

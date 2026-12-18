@@ -14312,8 +14312,120 @@
       "cta": "move",
       "related": [
         "auto-loan-calculator",
+        "lease-vs-buy-car-calculator",
         "car-cost-per-km-calculator",
         "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MB007",
+      "slug": "lease-vs-buy-car-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_H_OWNER_BRIEF",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbLeaseVsBuy",
+      "riskClass": "low",
+      "name": "Car Lease vs Buy Calculator",
+      "title": "Lease vs Buy Car Calculator: Which Costs Less | LIVDAR",
+      "inputs": [
+        {
+          "name": "msrp",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "down",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "residualPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "endFees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buyMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "buyDown",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "loanApr",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "loanMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "buyFees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "resalePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "investPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "car-lease-calculator",
+        "auto-loan-calculator",
+        "loan-calculator",
+        "car-cost-per-km-calculator"
       ],
       "blocked": null,
       "note": null
@@ -14378,6 +14490,7 @@
       "related": [
         "home-affordability-calculator",
         "debt-to-income-ratio-calculator",
+        "rent-to-income-ratio-calculator",
         "rent-vs-buy-calculator",
         "move-in-cost-calculator"
       ],
@@ -14439,6 +14552,7 @@
       "related": [
         "home-affordability-calculator",
         "rent-affordability-calculator",
+        "rent-to-income-ratio-calculator",
         "mortgage-calculator",
         "debt-payoff-calculator"
       ],
@@ -15016,6 +15130,57 @@
         "retirement-runway-calculator",
         "annuity-calculator",
         "recurring-deposit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP012",
+      "slug": "rent-to-income-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_H_OWNER_BRIEF",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpRentToIncome",
+      "riskClass": "low",
+      "name": "Rent to Income Ratio Calculator",
+      "title": "Rent to Income Ratio Calculator: Rent as a % of Income | LIVDAR",
+      "inputs": [
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "targetPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "rent-affordability-calculator",
+        "debt-to-income-ratio-calculator",
+        "rent-vs-buy-calculator",
+        "move-in-cost-calculator"
       ],
       "blocked": null,
       "note": null
@@ -15800,6 +15965,57 @@
       "note": null
     },
     {
+      "id": "AU004",
+      "slug": "bike-gear-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_H_OWNER_BRIEF",
+      "category": "travel",
+      "family": "auto",
+      "engine": "EVERYDAY",
+      "function": "auBikeGear",
+      "riskClass": "low",
+      "name": "Bike Gear Ratio Calculator",
+      "title": "Bike Gear Ratio Calculator: Gear Inches and Speed | LIVDAR",
+      "inputs": [
+        {
+          "name": "chainring",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cog",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "wheel",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "circumference",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cadence",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "bike-commute-savings-calculator",
+        "cycling-time-calculator",
+        "kph-to-mph",
+        "pace-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "DS001",
       "slug": "data-size-converter",
       "status": "HOLD",
@@ -16547,6 +16763,118 @@
         "compound-interest-calculator",
         "sip-calculator",
         "rental-yield-calculator",
+        "net-worth-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MM008",
+      "slug": "savings-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_H_OWNER_BRIEF",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmSavingsRate",
+      "riskClass": "low",
+      "name": "Savings Rate Calculator",
+      "title": "Savings Rate Calculator: What % of Income Do You Save | LIVDAR",
+      "inputs": [
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "budget-calculator",
+        "savings-goal-calculator",
+        "emergency-fund-calculator",
+        "net-worth-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MM009",
+      "slug": "break-even-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_H_OWNER_BRIEF",
+      "category": "work",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmBreakEven",
+      "riskClass": "low",
+      "name": "Break Even Calculator",
+      "title": "Break Even Calculator: Break Even Point in Units and Sales | LIVDAR",
+      "inputs": [
+        {
+          "name": "fixedCosts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "variableCost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetProfit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "expectedUnits",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "roi-calculator",
+        "dividend-yield-calculator",
+        "budget-calculator",
         "net-worth-calculator"
       ],
       "blocked": null,

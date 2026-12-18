@@ -333,3 +333,72 @@ test('dividend yield: the answer matches the engine', () => {
   assert.match(t.answer, /yield on cost is 2 \/ 40 = 5\.00%/);
   assert.deepEqual([v.yieldPct, v.shares, v.annualIncome, v.monthlyIncome, v.perPayment, v.yieldOnCostPct], [4, 200, 400, 33.33, 100, 5]);
 });
+
+import { mmSavingsRate, mmBreakEven } from '../lib/tools-engine/families/money_more/engines.js';
+import { MONEY_MAX as MM_MAX } from '../lib/tools-engine/families/money-max.js';
+
+test('savings rate: savings or spending, month or year, rules of thumb', () => {
+  // 600 / 4,000 = 15%; 7,200 a year; 3,400 spent; 7,200 / 3,400 = 2.1 months.
+  const v = mmSavingsRate({ income: 4000, basis: 'net', period: 'month', mode: 'savings', amount: 600 }).values;
+  assert.deepEqual([v.ratePct, v.savedMonthly, v.savedYearly, v.spentMonthly, v.spentYearly, v.monthsCovered], [15, 600, 7200, 3400, 40800, 2.1]);
+  assert.deepEqual(v.rows, [
+    { rule: 'min10', targetPct: 10, target: 400, gap: 200, status: 'reached' },
+    { rule: 'retire15', targetPct: 15, target: 600, gap: 0, status: 'reached' },
+    { rule: 'rule20', targetPct: 20, target: 800, gap: -200, status: 'below' },
+  ]);
+  // Spending entered: 5,200 minus 4,100 = 1,100 saved, 21.15%.
+  const s = mmSavingsRate({ income: 5200, mode: 'spending', amount: 4100 }).values;
+  assert.deepEqual([s.ratePct, s.savedMonthly, s.monthsCovered], [21.15, 1100, 3.2]);
+  // Yearly and gross: 12,000 / 85,000 = 14.12%; 1,000 a month saved, 6,083.33 spent.
+  const g = mmSavingsRate({ income: 85000, basis: 'gross', period: 'year', mode: 'savings', amount: 12000 });
+  assert.deepEqual([g.values.ratePct, g.values.savedMonthly, g.values.spentMonthly, g.values.monthsCovered], [14.12, 1000, 6083.33, 2]);
+  assert.match(g.assumptions[0], /before tax/);
+  // Edges: everything saved, nothing saved, spending above income.
+  const all = mmSavingsRate({ income: 3000, amount: 3000 }).values;
+  assert.deepEqual([all.ratePct, all.spentMonthly, all.monthsCovered], [100, 0, null]);
+  const none = mmSavingsRate({ income: 3000, amount: 0 }).values;
+  assert.deepEqual([none.ratePct, none.monthsCovered, none.rows[0].status], [0, null, 'below']);
+  const neg = mmSavingsRate({ income: 3000, mode: 'spending', amount: 3300 });
+  assert.deepEqual([neg.values.ratePct, neg.values.savedMonthly, neg.values.savedYearly, neg.assumptions.length], [-10, -300, -3600, 2]);
+  assert.equal(mmSavingsRate({ income: MM_MAX, mode: 'spending', amount: MM_MAX }).values.ratePct, 0);
+  code(() => mmSavingsRate({ income: 3000, amount: 3001 }), 'above_max', 'amount');
+  code(() => mmSavingsRate({ income: 0, amount: 0 }), 'below_min', 'income');
+  code(() => mmSavingsRate({ income: 3000, amount: -1 }), 'below_min', 'amount');
+  code(() => mmSavingsRate({ income: 3000, mode: 'spending', amount: MM_MAX * 2 }), 'above_max', 'amount');
+  code(() => mmSavingsRate({ income: 3000, amount: 100, basis: 'after' }), 'invalid_option', 'basis');
+  code(() => mmSavingsRate({ income: 3000, amount: 100, period: 'week' }), 'invalid_option', 'period');
+  code(() => mmSavingsRate({ income: 3000, amount: 100, mode: 'debt' }), 'invalid_option', 'mode');
+  code(() => mmSavingsRate({ income: 3000 }), 'required', 'amount');
+});
+
+test('break even: units, revenue, margin, target profit and margin of safety', () => {
+  // Margin 50 minus 25 = 25, ratio 50%; 10,000 / 25 = 400 units, 20,000 revenue; (10,000 + 5,000) / 25 = 600 units.
+  // 500 units: 500 x 25 minus 10,000 = 2,500; safety (500 minus 400) / 500 = 20%.
+  const v = mmBreakEven({ fixedCosts: 10000, price: 50, variableCost: 25, targetProfit: 5000, expectedUnits: 500 }).values;
+  assert.deepEqual([v.breakEvenUnits, v.breakEvenUnitsExact, v.breakEvenRevenue, v.contributionMargin, v.contributionRatioPct], [400, 400, 20000, 25, 50]);
+  assert.deepEqual([v.targetUnits, v.targetRevenue, v.expectedProfit, v.safetyMarginPct], [600, 30000, 2500, 20]);
+  assert.deepEqual(v.rows.map((r) => [r.units, r.profit]), [[200, -5000], [300, -2500], [400, 0], [500, 2500], [600, 5000], [800, 10000]]);
+  assert.deepEqual(v.rows[2], { units: 400, revenue: 20000, costs: 20000, profit: 0 });
+  // Coffee shop: margin 3.30; 12,000 / 3.3 = 3,636.36, rounded up to 3,637; revenue 12,000 / (3.3 / 4.5) = 16,363.64.
+  // Target 15,000 / 3.3 = 4,545.45, so 4,546 units; 4,000 cups: 13,200 minus 12,000 = 1,200; safety 363.64 / 4,000 = 9.09%.
+  const c = mmBreakEven({ fixedCosts: 12000, price: 4.5, variableCost: 1.2, targetProfit: 3000, expectedUnits: 4000 }).values;
+  assert.deepEqual([c.breakEvenUnits, c.breakEvenUnitsExact, c.breakEvenRevenue, c.contributionRatioPct, c.targetUnits, c.targetRevenue, c.expectedProfit, c.safetyMarginPct], [3637, 3636.36, 16363.64, 73.33, 4546, 20454.55, 1200, 9.09]);
+  // Below break even: a negative margin of safety and a loss.
+  const l = mmBreakEven({ fixedCosts: 10000, price: 50, variableCost: 25, expectedUnits: 300 }).values;
+  assert.deepEqual([l.expectedProfit, l.safetyMarginPct, l.targetUnits], [-2500, -33.33, null]);
+  // No fixed costs: break even at 0 units, no table.
+  const z = mmBreakEven({ fixedCosts: 0, price: 10, variableCost: 4 }).values;
+  assert.deepEqual([z.breakEvenUnits, z.breakEvenRevenue, z.contributionRatioPct, z.rows], [0, 0, 60, []]);
+  // Maximum figures: one unit breaks even; repeated volumes are shown once.
+  const x = mmBreakEven({ fixedCosts: MM_MAX, price: MM_MAX, variableCost: 0, targetProfit: MM_MAX, expectedUnits: 1e12 }).values;
+  assert.deepEqual([x.breakEvenUnits, x.targetUnits, x.rows.map((r) => r.units)], [1, 2, [1, 2]]);
+  // A price at or below the variable cost has no break even point.
+  code(() => mmBreakEven({ fixedCosts: 1000, price: 20, variableCost: 20 }), 'price_not_above_variable_cost', 'variableCost');
+  code(() => mmBreakEven({ fixedCosts: 1000, price: 20, variableCost: 25 }), 'price_not_above_variable_cost', 'variableCost');
+  code(() => mmBreakEven({ fixedCosts: 1000, price: 0, variableCost: 0 }), 'below_min', 'price');
+  code(() => mmBreakEven({ fixedCosts: -1, price: 20, variableCost: 5 }), 'below_min', 'fixedCosts');
+  code(() => mmBreakEven({ fixedCosts: MM_MAX * 2, price: 20, variableCost: 5 }), 'above_max', 'fixedCosts');
+  code(() => mmBreakEven({ fixedCosts: 1000, price: 20, variableCost: 5, targetProfit: -5 }), 'below_min', 'targetProfit');
+  code(() => mmBreakEven({ fixedCosts: 1000, price: 20, variableCost: 5, expectedUnits: 2e12 }), 'above_max', 'expectedUnits');
+  code(() => mmBreakEven({ fixedCosts: 1000, price: 20 }), 'required', 'variableCost');
+});
