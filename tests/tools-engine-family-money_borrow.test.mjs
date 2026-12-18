@@ -201,7 +201,7 @@ test('car lease: depreciation and finance fee, tax, APR or money factor', () => 
   const v = mbCarLease({ msrp: 40000, price: 38000, down: 2000, residualPct: 58, rateMode: 'apr', rate: 6, months: 36, taxPct: 7, fees: 995, feesMode: 'cap' }).values;
   assert.equal(v.capCost, 36995);
   assert.equal(v.residual, 23200);
-  assert.equal(v.mf, '0.00250');
+  assert.deepEqual(v.mf, { n: 0.0025, u: '' });
   assert.equal(v.depreciation, 383.19, '(36,995 minus 23,200) / 36');
   assert.equal(v.financeFee, 150.49, '(36,995 + 23,200) x 0.0025');
   assert.equal(v.base, 533.68);
