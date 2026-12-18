@@ -118,3 +118,80 @@ test('budget: 50/30/20, 60/20/20 and 70/20/10 against your spending', () => {
   code(() => mmBudget({ income: 1000, rule: 'r801010' }), 'invalid_option', 'rule');
   code(() => mmBudget({ income: 1000, groceries: -5 }), 'below_min', 'groceries');
 });
+
+// ---- MM005 Pension: lump sum or monthly pension ----------------------------------
+import { mmPension } from '../lib/tools-engine/families/money_more/engines.js';
+
+test('pension: value today, difference, break-even rate and payback', () => {
+  // i = 1.05^(1/12) - 1; value = 1,500 x (1 - (1 + i)^-300) / i = 1,500 x 172.9690 = 259,453.54.
+  const v = mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 5, colaPct: 0 }).values;
+  assert.deepEqual([v.difference, v.pensionValue, v.lumpSum, v.verdict], [-40546.46, 259453.54, 300000, 'lump']);
+  // 300,000 / 1,500 = 200 months = 16 years 8 months; 1,500 x 300 = 450,000 at face value.
+  assert.deepEqual([v.breakEvenRatePct, v.matchTime, v.totalPaid, v.equivalentPension], [3.54, [16, 8, 0], 450000, 1734.41]);
+  // 300,000 / 172.9690 = 1,734.41 a month is what the lump sum is worth at 5%.
+  assert.equal(v.rows.length, 25);
+  assert.deepEqual([v.rows[0].monthly, v.rows[0].paid, v.rows[0].cumulative, v.rows[24].cumulative, v.rows[24].cumulativeValue], [1500, 18000, 18000, 450000, 259453.54]);
+  // At the break-even rate the two are about equal; just under it the pension wins.
+  assert.equal(mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 3.54, colaPct: 0 }).values.verdict, 'equal');
+  assert.equal(mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 2, colaPct: 0 }).values.verdict, 'pension');
+});
+
+test('pension: yearly increase, no discount and the 2% band', () => {
+  // 1,400 a month raised 2% a year: paid = 16,800 x (1.02^25 - 1) / 0.02 = 538,109.04.
+  const c = mmPension({ lumpSum: 250000, monthlyPension: 1400, years: 25, ratePct: 4, colaPct: 2 }).values;
+  assert.deepEqual([c.pensionValue, c.difference, c.verdict, c.breakEvenRatePct, c.totalPaid, c.equivalentPension], [328928.76, 78928.76, 'pension', 6.65, 538109.04, 1064.06]);
+  // After 13 years 16,800 x (1.02^13 - 1) / 0.02 = 246,629.57 is paid; year 14 pays 1,400 x 1.02^13 = 1,811.05 a month: 2 more months.
+  assert.deepEqual(c.matchTime, [13, 2, 0]);
+  assert.deepEqual([c.rows[12].cumulative, c.rows[13].monthly], [246629.57, 1811.05]);
+  // 0%: the value today is the face value, 450,000; the lump sum buys 300,000 / 300 = 1,000 a month.
+  const z = mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 0, colaPct: 0 }).values;
+  assert.deepEqual([z.pensionValue, z.difference, z.verdict, z.equivalentPension], [450000, 150000, 'pension', 1000]);
+  // Within 2% of the lump sum: about equal (259,453.54 vs 264,000 is 1.72% under).
+  assert.equal(mmPension({ lumpSum: 264000, monthlyPension: 1500, years: 25, ratePct: 5, colaPct: 0 }).values.verdict, 'equal');
+  assert.equal(mmPension({ lumpSum: 265000, monthlyPension: 1500, years: 25, ratePct: 5, colaPct: 0 }).values.verdict, 'lump');
+  // Exactly one year that adds up to the lump sum: break-even at 0%, payback in 12 months.
+  const e = mmPension({ lumpSum: 18000, monthlyPension: 1500, years: 1, ratePct: 0, colaPct: 0 }).values;
+  assert.deepEqual([e.difference, e.verdict, e.breakEvenRatePct, e.matchTime], [0, 'equal', 0, [1, 0, 0]]);
+});
+
+test('pension: no break-even and no payback are hidden', () => {
+  // 2,000 x 240 = 480,000 never reaches 500,000: no rate from 0% makes the pension worth it.
+  const s = mmPension({ lumpSum: 500000, monthlyPension: 2000, years: 20, ratePct: 3, colaPct: 0 }).values;
+  assert.deepEqual([s.breakEvenRatePct, s.breakEvenNote, s.matchTime, s.matchNote, s.totalPaid, s.verdict], [null, 'lumpAlways', null, 'never', 480000, 'lump']);
+  // 3,000 a month against 100,000: worth more even at 30%, so no break-even inside the range.
+  const h = mmPension({ lumpSum: 100000, monthlyPension: 3000, years: 30, ratePct: 5, colaPct: 0 }).values;
+  assert.deepEqual([h.breakEvenRatePct, h.breakEvenNote, h.matchTime, h.matchNote, h.verdict], [null, 'pensionAlways', [2, 10, 0], null, 'pension']);
+  // When both exist, the notes are hidden.
+  const b = mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 5, colaPct: 0 }).values;
+  assert.deepEqual([b.breakEvenNote, b.matchNote], [null, null]);
+});
+
+test('pension: bad input codes', () => {
+  const ok = { lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 5, colaPct: 0 };
+  code(() => mmPension({ ...ok, lumpSum: 0 }), 'below_min', 'lumpSum');
+  code(() => mmPension({ ...ok, monthlyPension: undefined }), 'required', 'monthlyPension');
+  code(() => mmPension({ ...ok, years: 2.5 }), 'not_an_integer', 'years');
+  code(() => mmPension({ ...ok, years: 61 }), 'above_max', 'years');
+  code(() => mmPension({ ...ok, ratePct: 31 }), 'above_max', 'ratePct');
+  code(() => mmPension({ ...ok, colaPct: -1 }), 'below_min', 'colaPct');
+  code(() => mmPension({ ...ok, deferYears: 41 }), 'above_max', 'deferYears');
+  code(() => mmPension({ ...ok, deferYears: 1.5 }), 'not_an_integer', 'deferYears');
+});
+
+test('pension: a pension deferred by 5 years', () => {
+  // The same stream starting 5 years later is worth 259,453.54 / 1.05^5 = 259,453.54 / 1.2762816 = 203,288.64 today.
+  const r = mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 5, colaPct: 0, deferYears: 5 });
+  const v = r.values;
+  assert.deepEqual([v.pensionValue, v.difference, v.verdict, v.totalPaid], [203288.64, -96711.36, 'lump', 450000]);
+  // Payback: 5 waiting years plus 200 months = 21 years 8 months from today; 1,734.41 x 1.2762816 = 2,213.60 a month.
+  assert.deepEqual([v.matchTime, v.equivalentPension], [[21, 8, 0], 2213.6]);
+  // Break-even with the same start date: lower than the 3.54% of a pension starting now.
+  assert.equal(v.breakEvenRatePct, 2.43);
+  assert.equal(mmPension({ lumpSum: 300000, monthlyPension: 1500, years: 25, ratePct: 2.43, colaPct: 0, deferYears: 5 }).values.verdict, 'equal');
+  // The table numbers years from today: payments in years 6 to 30.
+  assert.deepEqual([v.rows.length, v.rows[0].year, v.rows[24].year, v.rows[0].cumulative, v.rows[24].cumulativeValue], [25, 6, 30, 18000, 203288.64]);
+  assert.equal(r.assumptions.length, 3);
+  // With a 2% raise at 4%: 328,928.76 / 1.04^5 = 270,355.46; payback 5 years + 13 years 2 months.
+  const c = mmPension({ lumpSum: 250000, monthlyPension: 1400, years: 25, ratePct: 4, colaPct: 2, deferYears: 5 }).values;
+  assert.deepEqual([c.pensionValue, c.difference, c.verdict, c.matchTime, c.breakEvenRatePct], [270355.46, 20355.46, 'pension', [18, 2, 0], 4.5]);
+});

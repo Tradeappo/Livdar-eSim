@@ -306,12 +306,13 @@ export default function EngineTool({ slug, lang, def }) {
     const pad = (n) => String(n).padStart(2, '0');
     const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     const nowTime = `${pad(now.getHours())}:00`;
+    const nowExact = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
     let localZone = 'UTC';
     try { localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { /* keep UTC */ }
     // A city or country in the address fills the form (prefill.js); the page
     // and its canonical stay the same.
     const params = new URLSearchParams(window.location.search);
-    const defaults = resolveDefaults(tool, { today, nowTime, localZone });
+    const defaults = resolveDefaults(tool, { today, nowTime, nowExact, localZone });
     // The global currency rule (lib/tools-engine/currencies.js): the link,
     // then the reader's explicit choice, then the market of a localized page,
     // then (pages with no market only) the browser region, then the default.

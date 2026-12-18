@@ -221,7 +221,9 @@ MM001,cd-calculator,CD Calculator,EVERYDAY,mmCdCalculator,HOLD,low,true,,false,
 MM002,closing-cost-calculator,Closing Cost Calculator,EVERYDAY,mmClosingCosts,HOLD,low,true,,false,
 MM003,annuity-calculator,Annuity Calculator,EVERYDAY,mmAnnuityPayout,HOLD,low,true,,false,
 MM004,budget-calculator,Budget Calculator,EVERYDAY,mmBudget,HOLD,low,true,,false,
+MM005,pension-calculator,Pension Calculator,EVERYDAY,mmPension,HOLD,low,true,,false,
 TT001,jet-lag-calculator,Jet Lag Calculator,EVERYDAY,ttJetLag,HOLD,low,true,,false,iana-tz
+TT002,world-clock,World Clock,EVERYDAY,ttWorldClock,HOLD,low,true,,false,iana-tz
 HO001,asphalt-calculator,Asphalt Calculator,EVERYDAY,hoAsphalt,HOLD,low,true,,false,nistUnits
 HO002,pool-volume-calculator,Pool Volume Calculator,EVERYDAY,hoPoolVolume,HOLD,low,true,,false,nistUnits
 HO003,deck-calculator,Deck Calculator,EVERYDAY,hoDeck,HOLD,low,true,,false,nistUnits
@@ -232,3 +234,5 @@ HF001,board-foot-calculator,Board Foot Calculator,EVERYDAY,hfBoardFeet,HOLD,low,
 HF002,roof-pitch-calculator,Roof Pitch Calculator,EVERYDAY,hfRoofPitch,HOLD,low,true,,false,nistUnits
 HF003,drywall-calculator,Drywall Calculator,EVERYDAY,hfDrywall,HOLD,low,true,,false,nistUnits
 HF004,siding-calculator,Siding Calculator,EVERYDAY,hfSiding,HOLD,low,true,,false,nistUnits
+LF001,cat-age-calculator,Cat Age Calculator,EVERYDAY,lfCatAge,HOLD,low,true,,false,
+LF002,jeans-size-converter,Jeans Size Converter,EVERYDAY,lfJeansSize,HOLD,low,true,,false,nistUnits

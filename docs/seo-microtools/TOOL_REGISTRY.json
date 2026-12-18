@@ -11127,6 +11127,7 @@
       "sourceIds": [],
       "cta": "stay",
       "related": [
+        "cat-age-calculator",
         "pet-crate-size-calculator",
         "age-calculator"
       ],
@@ -13901,6 +13902,67 @@
       "note": null
     },
     {
+      "id": "MM005",
+      "slug": "pension-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmPension",
+      "riskClass": "low",
+      "name": "Pension Calculator",
+      "title": "Pension Calculator: Lump Sum or Monthly Pension? | LIVDAR",
+      "inputs": [
+        {
+          "name": "lumpSum",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlyPension",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "colaPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deferYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "annuity-calculator",
+        "present-value-calculator",
+        "retirement-savings-calculator",
+        "retirement-runway-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "TT001",
       "slug": "jet-lag-calculator",
       "status": "HOLD",
@@ -13949,6 +14011,69 @@
         "flight-arrival-time-calculator",
         "sleep-cycle-calculator",
         "total-travel-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "TT002",
+      "slug": "world-clock",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "travel",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "ttWorldClock",
+      "riskClass": "low",
+      "name": "World Clock",
+      "title": "World Clock: Local Time in Several Cities at Once | LIVDAR",
+      "inputs": [
+        {
+          "name": "at",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "home",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "place1",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "place2",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "place3",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "place4",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "atZone",
+          "type": "zone",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "iana-tz"
+      ],
+      "cta": "pulse",
+      "related": [
+        "time-zone-converter",
+        "jet-lag-calculator",
+        "flight-arrival-time-calculator",
+        "daylight-saving-time-dates"
       ],
       "blocked": null,
       "note": null
@@ -14819,6 +14944,83 @@
         "roof-pitch-calculator",
         "paint-calculator",
         "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LF001",
+      "slug": "cat-age-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "life",
+      "engine": "EVERYDAY",
+      "function": "lfCatAge",
+      "riskClass": "low",
+      "name": "Cat Age Calculator",
+      "title": "Cat Age Calculator: Cat Years to Human Years | LIVDAR",
+      "inputs": [
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "dog-age-calculator",
+        "age-calculator",
+        "pet-crate-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LF002",
+      "slug": "jeans-size-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "life",
+      "engine": "EVERYDAY",
+      "function": "lfJeansSize",
+      "riskClass": "low",
+      "name": "Jeans Size Converter",
+      "title": "Jeans Size Converter: W/L to EU, UK, US (One Brand's Chart) | LIVDAR",
+      "inputs": [
+        {
+          "name": "gender",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "waist",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "shoe-size-converter",
+        "glove-size-chart",
+        "bra-size-calculator"
       ],
       "blocked": null,
       "note": null
