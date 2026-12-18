@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { UI, LOCALE_PACKS } from '../lib/tools-engine/i18n/client.js';
 
-const SIMULATIONS = ['mortgage-calculator', 'rent-vs-buy-calculator', 'inflation-calculator', 'loan-calculator', 'compound-interest-calculator', 'sales-tax-vat-calculator', 'roi-calculator', 'debt-payoff-calculator', 'home-affordability-calculator', 'simple-interest-calculator', 'apr-apy-calculator', 'rmd-calculator'];
+const SIMULATIONS = ['mortgage-calculator', 'rent-vs-buy-calculator', 'inflation-calculator', 'loan-calculator', 'compound-interest-calculator', 'sales-tax-vat-calculator', 'roi-calculator', 'debt-payoff-calculator', 'home-affordability-calculator', 'simple-interest-calculator', 'apr-apy-calculator', 'rmd-calculator', 'credit-card-interest-calculator'];
 
 test('simulation notice: set on every loan, interest, tax and housing simulation', () => {
   const flagged = ENGINE_TOOLS.filter((t) => t.simulation).map((t) => t.slug).sort();
