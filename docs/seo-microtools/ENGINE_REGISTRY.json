@@ -49,6 +49,7 @@
         "iana-tz"
       ],
       "functions": [
+        "dstChanges",
         "convertTime",
         "arrivalTime",
         "workHours",

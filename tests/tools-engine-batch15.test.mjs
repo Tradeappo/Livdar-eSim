@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { floorArea } from '../lib/tools-engine/engines/batch15.js';
+import { floorArea, dstChanges, clockChanges } from '../lib/tools-engine/engines/batch15.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { runTool } from '../lib/tools-engine/run.js';
@@ -12,6 +12,7 @@ test('square footage: rectangles, triangles, circles and cut outs add up', () =>
   const v = floorArea({ unit: 'ft', areas: [rect(12, 10), rect(8, 6, 'r2')] }).values;
   assert.deepEqual(v.total, { n: 168, u: 'ft²' });
   assert.deepEqual([v.ft2, v.m2, v.yd2], [168, 15.61, 18.67]);
+  assert.equal(v.withWaste, null, 'no waste allowance: no repeated total');
   assert.equal(v.rows.length, 2);
   assert.deepEqual(v.rows[0].area, { n: 120, u: 'ft²' });
   assert.equal(floorArea({ unit: 'ft', areas: [{ shape: 'tri', a: 10, b: 6 }] }).values.total.n, 30);
@@ -60,4 +61,37 @@ test('batch 15 tool: HOLD, quality gate, examples, and metric pages in de, pt an
     assert.equal(x.terms.rect, shape);
     for (const a of r.assumptions.concat(runTool(t, { ...defaults, ...t.examples[1].input }).assumptions)) assert.notEqual(translateAssumption(lang, a), a, lang + ' assumption translated');
   }
+});
+
+test('daylight saving: next change and five years of changes per zone (IANA database)', () => {
+  const ny = dstChanges({ zone: 'America/New_York', from: '2027-01-10' }).values;
+  assert.deepEqual([ny.nextDate, ny.direction, ny.at.time, ny.to.time, ny.shift, ny.daysUntil, ny.offsetNow, ny.offsetAfter], ['2027-03-14', 'forward', '02:00', '03:00', 60, 63, 'UTC-05:00', 'UTC-04:00']);
+  assert.equal(ny.changes.length, 10);
+  assert.deepEqual(ny.changes[1], { date: '2027-11-07', direction: 'back', at: { time: '02:00' }, to: { time: '01:00' }, shift: -60, offset: 'UTC-05:00' });
+  const london = clockChanges('Europe/London', 2027, 1);
+  assert.deepEqual(london.map((c) => [c.date, c.at.time, c.to.time]), [['2027-03-28', '01:00', '02:00'], ['2027-10-31', '02:00', '01:00']]);
+  const sydney = clockChanges('Australia/Sydney', 2027, 1);
+  assert.deepEqual(sydney.map((c) => [c.date, c.direction]), [['2027-04-04', 'back'], ['2027-10-03', 'forward']], 'southern hemisphere');
+  assert.equal(clockChanges('Australia/Lord_Howe', 2027, 1)[0].shift, -30, 'half hour change');
+  assert.equal(dstChanges({ zone: 'Europe/Berlin', from: '2027-03-28' }).values.daysUntil, 0, 'the day of the change counts');
+  assert.equal(dstChanges({ zone: 'Europe/Berlin', from: '2027-11-01' }).values.nextDate, '2028-03-26');
+});
+
+test('daylight saving: zones without changes, and bad input', () => {
+  const tokyo = dstChanges({ zone: 'Asia/Tokyo', from: '2027-01-01' });
+  assert.equal(tokyo.values.nextDate, false, 'no change: the headline says so');
+  assert.equal(tokyo.values.offsetNow, 'UTC+09:00');
+  assert.equal(tokyo.values.changes.length, 0);
+  assert.equal(tokyo.assumptions.length, 2);
+  assert.throws(() => dstChanges({ zone: 'Mars/Base', from: '2027-01-01' }), /invalid_zone/);
+  assert.throws(() => dstChanges({ zone: 'UTC', from: '1969-12-31' }), /below_min/);
+});
+
+test('batch 15 daylight saving tool: HOLD, quality gate, defaults and examples run', () => {
+  const t = engineToolBySlug('daylight-saving-time-dates');
+  assert.equal(t.status, 'HOLD');
+  assert.deepEqual(checkTool(t).checks.filter((c) => !c.pass).map((c) => c.id), []);
+  const d = { zone: 'Europe/Berlin', from: '2026-12-18' };
+  assert.equal(runTool(t, d).values.nextDate, '2027-03-28');
+  for (const e of t.examples) assert.equal(runTool(t, e.input).ok, true, e.id);
 });

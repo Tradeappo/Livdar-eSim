@@ -1,12 +1,12 @@
 id,slug,name,status,risk,code_ready,examples,sources,currency,units,links_out,links_in,languages,illustration,waits_on
 T0017,flight-distance-calculator,Flight Distance,APPROVED,low,yes,2,2,,,8,17,en de pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0002,nearest-airport-finder,Nearest Airport,APPROVED,low,yes,1,2,,,8,14,en de es id ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0002,nearest-airport-finder,Nearest Airport,APPROVED,low,yes,1,2,,,8,13,en de es id ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0075,walking-time-calculator,Walking Time,APPROVED,low,yes,1,0,,yes,8,16,en,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,23,en de ja ko,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0019,flight-arrival-time-calculator,Arrival Time,APPROVED,low,yes,1,1,,,8,16,en,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0301,days-between-dates-calculator,Days Between Dates,APPROVED,low,yes,1,0,,,8,15,en de es fr it ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0178,business-days-calculator,Business Days,APPROVED,low,yes,1,0,,,8,16,en de ja,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0177,work-hours-calculator,Work Hours,APPROVED,low,yes,1,0,,,8,14,en de es fr it ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,24,en de ja ko,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0019,flight-arrival-time-calculator,Arrival Time,APPROVED,low,yes,1,1,,,8,17,en,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0301,days-between-dates-calculator,Days Between Dates,APPROVED,low,yes,1,0,,,8,16,en de es fr it ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0178,business-days-calculator,Business Days,APPROVED,low,yes,1,0,,,8,17,en de ja,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0177,work-hours-calculator,Work Hours,APPROVED,low,yes,1,0,,,8,15,en de es fr it ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0166,salary-converter,Salary Converter,APPROVED,low,yes,1,0,yes,,8,26,en de fr ja pl pt,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0170,pay-raise-calculator,Pay Raise,APPROVED,low,yes,1,0,yes,,8,23,en,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0169,overtime-calculator,Overtime Pay,APPROVED,low,yes,1,0,yes,,8,24,en de,missing,approved illustration; hub and sitemap entry in the publishing change; final preview check
@@ -45,7 +45,7 @@ T0174,bonus-proration-calculator,Bonus Proration,HOLD,low,yes,1,0,yes,,8,9,en,mi
 T0180,leave-accrual-calculator,Leave Accrual,HOLD,low,yes,1,0,,,8,7,en pl pt,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0196,retirement-runway-calculator,Savings Runway,HOLD,low,yes,1,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0199,fire-calculator,FIRE Number,HOLD,low,yes,1,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0302,date-calculator,Add to a Date,HOLD,low,yes,2,0,,yes,8,12,en de es fr it ja pl pt,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0302,date-calculator,Add to a Date,HOLD,low,yes,2,0,,yes,8,13,en de es fr it ja pl pt,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0031,power-bank-wh-calculator,Power Bank Wh,HOLD,low,yes,2,1,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0028,baggage-size-calculator,Baggage Size,HOLD,low,yes,1,0,,yes,8,15,en de es pl pt,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0041,road-trip-budget-calculator,Road Trip Budget,HOLD,low,yes,1,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
@@ -63,7 +63,7 @@ T0021,flight-cost-calculator,Flight Total Cost,HOLD,low,yes,1,0,yes,,8,10,en,mis
 T0013,when-to-leave-for-the-airport-calculator,When to Leave for the Airport,HOLD,low,yes,1,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0014,layover-calculator,Layover Time,HOLD,low,yes,1,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0325,sightseeing-day-planner,Sightseeing Day Planner,HOLD,low,yes,1,0,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
-T0216,days-abroad-calculator,Days Abroad,HOLD,low,yes,1,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
+T0216,days-abroad-calculator,Days Abroad,HOLD,low,yes,1,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0262,payment-plan-calculator,Payment Plan,HOLD,low,yes,1,0,yes,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0088,travel-mode-comparison,"Train, Bus or Plane",HOLD,low,yes,1,0,yes,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 T0146,rent-vs-commute-calculator,Rent vs Commute,HOLD,low,yes,1,0,yes,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
@@ -182,4 +182,5 @@ K0019,glove-size-chart,Glove Size Chart,HOLD,low,yes,2,0,,yes,7,5,en,missing,own
 K0020,credit-card-interest-calculator,Credit Card Interest Calculator,HOLD,low,yes,2,0,yes,,6,6,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 K0021,kids-clothing-size-chart,Kids Clothing Size Chart,HOLD,low,yes,2,0,,yes,7,4,en de,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 K0022,emergency-fund-calculator,Emergency Fund Calculator,HOLD,low,yes,2,0,yes,,6,5,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
+K0024,daylight-saving-time-dates,Daylight Saving Time Dates,HOLD,low,yes,3,1,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
 K0023,square-footage-calculator,Square Footage Calculator,HOLD,low,yes,3,1,yes,yes,8,4,en de it pt,missing,owner approval (status to APPROVED); approved illustration; hub and sitemap entry in the publishing change; final preview check
