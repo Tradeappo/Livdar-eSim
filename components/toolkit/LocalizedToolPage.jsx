@@ -15,7 +15,7 @@ import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
 import { TOOL_UI, ART } from './catalog.js';
 import { getTool, toolPath, REVIEWED } from '../../lib/toolkit/registry.js';
-import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedCard } from '../../lib/tools-engine/i18n/index.js';
+import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedCard, localizedRobots } from '../../lib/tools-engine/i18n/index.js';
 import { toolSchema, siteNodes } from '../../lib/toolkit/schema.js';
 import { webPageSchema, breadcrumbSchema, faqSchema } from '../../lib/seo.js';
 import { SITE_URL } from '../../lib/routes.js';
@@ -33,6 +33,9 @@ export default function LocalizedToolPage({ enSlug, lang }) {
   const base = getTool(enSlug);
   const t = TOOLKIT_L10N[enSlug][lang];
   const U = t.ui;
+  // Approved and on production: indexable, so no preview note.
+  const page = localizedVersions(enSlug).find((p) => p.lang === lang);
+  const published = !!page && localizedRobots(page).index;
   const ui = TOOL_UI[enSlug] || {};
   const art = ART[enSlug];
   const path = localizedPath(lang, t.slug);
@@ -52,7 +55,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {U.allTools}
           </a>
-          <p className="tk-preview-banner" role="note">{U.previewHold}</p>
+          {published ? null : <p className="tk-preview-banner" role="note">{U.previewHold}</p>}
           <header className="tk-tool-hero">
             {art ? <img className="tk-art" src={art.src} width={art.w} height={art.h} alt="" fetchPriority="high" decoding="async" /> : null}
             <div>

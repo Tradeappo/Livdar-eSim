@@ -1,25 +1,28 @@
 // The tools of one language, /{lang}/toolkit/. Lists the localized engine
-// tools routed in this build; on production nothing is routed until approved,
-// so this page exists on previews only (noindex) until then.
+// tools routed in this build; on production only approved ones are routed, so
+// the page exists on production once its language has one (then indexable,
+// without the preview note) and on previews (noindex) before that.
 import QuickLinks from '../QuickLinks.jsx';
 import AppDock from '../AppDock.jsx';
 import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
 import JsonLd from '../../JsonLd.jsx';
-import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi } from '../../../lib/tools-engine/i18n/index.js';
+import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi, publishedLocalizedLangs } from '../../../lib/tools-engine/i18n/index.js';
 import { TOOLKIT_BASE } from '../../../lib/toolkit/registry.js';
 import { breadcrumbSchema } from '../../../lib/seo.js';
 
 export default function LocalizedHub({ lang }) {
   const L = hubUi(lang);
   const tools = routedLocalizedPages().filter((p) => p.lang === lang).map(localizedCard);
+  // The preview note stays until the language has an approved page on production.
+  const published = publishedLocalizedLangs().includes(lang);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: localizedHubPath(lang) }];
   return (
     <>
       <main className="tk tk-hub" id="main">
         <ToolkitHeader lang={lang} pagePath={localizedHubPath(lang)} />
         <div>
-          <p className="tk-preview-banner" role="note">{L.previewHold}</p>
+          {published ? null : <p className="tk-preview-banner" role="note">{L.previewHold}</p>}
           <header className="tk-hub-hero">
             <h1>{L.hubH1}</h1>
             <p className="tk-intro">{L.hubIntro}</p>

@@ -29,7 +29,7 @@ import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
-import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
+import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedRobots, localizedPage, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
@@ -88,7 +88,8 @@ export default function EngineToolPage({ slug, lang }) {
   const cta = ctaBase && local && UI[lang].cta[tool.cta] ? { ...ctaBase, label: UI[lang].cta[tool.cta][0], line: UI[lang].cta[tool.cta][1] } : ctaBase;
   const second = secondaryCta(base);
   const cta2 = CTA[second] ? (local && UI[lang].cta[second] ? { ...CTA[second], label: UI[lang].cta[second][0], line: UI[lang].cta[second][1] } : CTA[second]) : null;
-  const preview = local ? true : tool.status !== 'APPROVED';
+  // A localized page is a preview until its localization is approved and this is the production build.
+  const preview = local ? !localizedRobots(localizedPage(lang, tool.slug)).index : tool.status !== 'APPROVED';
   const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(ENGINE_TOOLKIT_REVIEWED + 'T00:00:00Z')) : formatDate(ENGINE_TOOLKIT_REVIEWED);
 
   return (

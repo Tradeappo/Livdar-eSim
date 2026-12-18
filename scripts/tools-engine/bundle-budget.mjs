@@ -44,7 +44,8 @@ const named = (pages) => pages.filter((p) => p.slug !== p.enSlug && p.slug.lengt
 const slugs = named(LOCALIZED_PAGES);
 // The production export may name approved localizations (their pages and hreflang ship); never the others.
 const unpublished = named(LOCALIZED_PAGES.filter((p) => !isLocalizationApproved(p)));
-const slugHits = (text, list = slugs) => list.filter((s) => text.includes(s.split('/')[1]));
+// A slug counts only as a whole path segment: calculadora-de-horas must not match calculadora-de-horas-extras.
+const slugHits = (text, list = slugs) => list.filter((s) => new RegExp(`(?<![a-z0-9-])${s.split('/')[1]}(?![a-z0-9-])`).test(text));
 
 const problems = [];
 const chunkDir = path.join(root, '.next/static/chunks');
