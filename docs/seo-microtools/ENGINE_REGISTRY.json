@@ -345,6 +345,9 @@
         "nistUnits"
       ],
       "functions": [
+        "cmFeet",
+        "litresOunces",
+        "poundsOunces",
         "floorArea",
         "temperatureConvert",
         "distanceConvert",

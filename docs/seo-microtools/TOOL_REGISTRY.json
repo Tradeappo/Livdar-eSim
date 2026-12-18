@@ -9772,6 +9772,117 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "J0012",
+      "slug": "cm-to-feet",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cmFeet",
+      "riskClass": "low",
+      "name": "Cm to Feet",
+      "title": "Cm to Feet and Inches Converter: Height in ft | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "feet-to-meters",
+        "shoe-size-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0013",
+      "slug": "liters-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "litresOunces",
+      "riskClass": "low",
+      "name": "Liters to Ounces",
+      "title": "Liters to Ounces Converter (L to US fl oz, and Back) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "liters-to-gallons",
+        "grams-to-ounces",
+        "baggage-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0014",
+      "slug": "pounds-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "poundsOunces",
+      "riskClass": "low",
+      "name": "Pounds to Ounces",
+      "title": "Pounds to Ounces Converter (lb to oz, and oz to lb) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "kg-to-lbs",
+        "grams-to-ounces",
+        "pack-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

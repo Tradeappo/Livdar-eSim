@@ -2,7 +2,7 @@
 // edges a reader can reach from the form.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade } from '../lib/tools-engine/engines/batch11.js';
+import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces } from '../lib/tools-engine/engines/batch11.js';
 
 test('unit price: per kg across units, cheapest pack and saving', () => {
   const r = unitPrice({ priceA: 2.49, qtyA: 500, unitA: 'g', priceB: 4.29, qtyB: 1, unitB: 'kg', priceC: 0, qtyC: 0, unitC: 'g' }).values;
@@ -102,4 +102,16 @@ test('APR and APY', () => {
   assert.equal(aprApy({ mode: 'toApy', ratePct: 5, compounding: 'annual' }).values.apy, 5);
   const back = aprApy({ mode: 'toApr', ratePct: 5.1162, compounding: 'monthly' }).values;
   assert.ok(Math.abs(back.apr - 5) < 0.001);
+});
+
+test('unit pairs: cm and feet, litres and fluid ounces, pounds and ounces', () => {
+  const h = cmFeet({ value: 175, from: 'cm' }).values;
+  assert.equal(h.feetInches, '5 ft 8.9 in');
+  assert.equal(Math.round(h.headline.n * 100) / 100, 5.74);
+  assert.equal(Math.round(cmFeet({ value: 6, from: 'ft' }).values.headline.n * 100) / 100, 182.88);
+  assert.equal(Math.round(litresOunces({ value: 1, from: 'l' }).values.headline.n * 100) / 100, 33.81);
+  assert.equal(litresOunces({ value: 16, from: 'flozUs' }).values.headline.u, 'L');
+  assert.equal(poundsOunces({ value: 2.5, from: 'lb' }).values.headline.n, 40);
+  assert.equal(poundsOunces({ value: 12, from: 'oz' }).values.headline.n, 0.75);
+  assert.throws(() => poundsOunces({ value: -1, from: 'lb' }));
 });
