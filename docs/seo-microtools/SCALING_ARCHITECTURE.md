@@ -184,3 +184,41 @@ static server, every page loads with no JavaScript error and no missing asset,
 and URL prefill works without a server (`?city=tokyo` sets the target zone to
 Asia/Tokyo), because prefill runs in the browser. `artifacts/` and the
 temporary export folders are ignored by git.
+
+## Work per new tool and per new page (review of 2026-12-17)
+
+Measured on the work of 2026-12-17: 2 new engine tools (feels-like
+temperature, floor area), 31 new localized pages in 5 languages, a German
+taxi page, and French and Italian added as Toolkit languages.
+
+| Step | Cost now | Shared or repeated | Automated by |
+|---|---|---|---|
+| Formula | one pure function in `lib/tools-engine/engines/` | per tool | unit test against published values |
+| Page | one declarative entry (inputs, outputs, answer, method, limits, examples, sources, CTAs, related) | per tool | quality gate, quality registry, readiness, coverage matrix |
+| UI, result view, currency picker, ECB comparison, FAQ fold, JSON-LD, CTAs, related links, sitemap, hreflang, noindex rules | none | shared by every tool | existing components |
+| Formatting (money in its own minor units, numbers, units, dates, durations per language) | none | shared | `formatValue` and `formatLocalized` |
+| Localized page | one pack entry per language (text only, no code) | per tool and language | i18n test (completeness, examples compute, assumptions translated), i18n audit (no English left) |
+| Edge path list | none | was a hand edit per page | `scripts/tools-engine/edge-paths.mjs` |
+| Generated docs | none | regenerated | `build-docs`, `quality-registry`, `readiness`, `coverage-matrix`, illustration manifest |
+| Illustration | one subject line | per tool | manifest builder; images need the owner's choice of a free method (no paid generation) |
+| Hosting cost | none per tool: static pages, no server, no paid API | | FinOps model |
+
+What still repeats, and what to do about it:
+
+- **Translating the same sentence across tools** (for example the NIST factor
+  line in every converter, or the same limits text). Move recurring sentences
+  to shared per-language constants; a converter page in a new language is
+  then labels, answer and examples only.
+- **Hard-coded page counts in tests** guard against accidental loss of pages
+  but need an edit for every new localized page. Kept on purpose for now;
+  switch to "at least N" if localization outpaces review.
+- **A new language** needs the shared strings once (UI, messages, chrome,
+  currency words, format words: about 250 strings), then only pack entries.
+- **Regulated tools** (taxes, legal rules, health) are the only ones whose
+  cost grows with content: each needs a cited official source and a domain
+  review (`risk.reviewed`), by design.
+
+Conclusion: the marginal cost of a tool is its formula and its text; the
+marginal cost of a localized page is its text. Nothing in the shared layers
+grows with the number of tools, and hosting stays static and free up to the
+limits in the table above.

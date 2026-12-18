@@ -67,3 +67,13 @@ test('every money field of the engine and the Toolkit offers every currency', ()
   }
   assert.equal(TOOLKIT_CURRENCIES.length, ISO_4217.length);
 });
+
+test('money uses the currency\'s own minor units, in English and in every language', async () => {
+  const { formatValue } = await import('../lib/tools-engine/format.js');
+  assert.equal(formatValue('money', 2496000, { currency: 'JPY' }), 'JP¥2,496,000');
+  assert.equal(formatValue('money', 1200, { currency: 'KRW', locale: 'ko' }), '₩1,200');
+  assert.equal(formatValue('money', 2496000, { currency: 'JPY', locale: 'ja' }), '￥2,496,000');
+  assert.equal(formatValue('money', 1.5, { currency: 'KWD' }), 'KWD\u00a01.500');
+  assert.equal(formatValue('money', 52000, { currency: 'EUR' }), '€52,000.00');
+  assert.equal(formatValue('money4', 175.5, { currency: 'JPY' }), 'JP¥175.50');
+});

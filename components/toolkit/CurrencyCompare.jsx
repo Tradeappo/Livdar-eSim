@@ -19,8 +19,10 @@ const WORDS = {
   ja: { title: '他の通貨で', note: (src, date) => `${date} の欧州中央銀行の参照レートによる換算です。参照レートは情報提供用で、銀行やカード会社は独自のレートと手数料を適用します。`, none: 'この通貨には参照レートが公表されていないため、換算しません。', add: '通貨を追加', rate: 'レート' },
   id: { title: 'Dalam mata uang lain', note: (src, date) => `Dengan kurs referensi Bank Sentral Eropa tanggal ${date}. Kurs referensi hanya untuk informasi; bank dan kartu memakai kurs dan biaya sendiri.`, none: 'Tidak ada kurs referensi untuk mata uang ini, jadi tidak dikonversi.', add: 'Tambah mata uang', rate: 'kurs' },
   ko: { title: '다른 통화로', note: (src, date) => `${date} 유럽중앙은행 기준환율로 환산했습니다. 기준환율은 참고용이며 은행과 카드사는 자체 환율과 수수료를 적용합니다.`, none: '이 통화는 기준환율이 공표되지 않아 환산하지 않습니다.', add: '통화 추가', rate: '환율' },
+  fr: { title: 'Dans d\'autres devises', note: (src, date) => `Aux taux de référence de la Banque centrale européenne du ${date}. Les taux de référence sont donnés à titre indicatif ; les banques et les réseaux de cartes appliquent leurs propres taux et frais.`, none: 'Aucun taux de référence n\'est publié pour cette devise, elle n\'est donc pas convertie.', add: 'Ajouter une devise', rate: 'taux' },
+  it: { title: 'In altre valute', note: (src, date) => `Ai tassi di riferimento della Banca centrale europea del ${date}. I tassi di riferimento sono indicativi; banche e circuiti di carte applicano tassi e commissioni propri.`, none: 'Per questa valuta non è pubblicato un tasso di riferimento, quindi non viene convertita.', add: 'Aggiungi una valuta', rate: 'tasso' },
 };
-const INTL = { en: 'en-GB', de: 'de-DE', es: 'es-ES', pl: 'pl-PL', pt: 'pt-BR', ja: 'ja-JP', id: 'id-ID', ko: 'ko-KR' };
+const INTL = { en: 'en-GB', de: 'de-DE', es: 'es-ES', pl: 'pl-PL', pt: 'pt-BR', ja: 'ja-JP', id: 'id-ID', ko: 'ko-KR', fr: 'fr-FR', it: 'it-IT' };
 const COMPARE_KEY = PREFERENCE_KEY + '.compare';
 
 function initialTargets(from) {

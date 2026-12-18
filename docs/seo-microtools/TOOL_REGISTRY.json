@@ -8306,6 +8306,101 @@
       "note": null
     },
     {
+      "id": "F0001",
+      "slug": "feels-like-temperature-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17B_MEASURED",
+      "category": "travel",
+      "family": "weather",
+      "engine": "WEATHER_INDEX",
+      "function": "feelsLike",
+      "riskClass": "low",
+      "name": "Feels-like Temperature",
+      "title": "Feels Like Temperature Calculator: Heat Index, Wind Chill | LIVDAR",
+      "inputs": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "humidity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wind",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nwsHeatIndex",
+        "nwsWindChill"
+      ],
+      "cta": "pulse",
+      "related": [
+        "celsius-to-fahrenheit",
+        "sunrise-sunset-calculator",
+        "where-to-go-by-weather"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "F0002",
+      "slug": "square-feet-to-square-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17B_MEASURED",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "UNITS",
+      "function": "floorArea",
+      "riskClass": "low",
+      "name": "Square Feet to Square Metres",
+      "title": "Square Feet to Square Meters (and m² to ft²), Price per m² | LIVDAR",
+      "inputs": [
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "rent-increase-calculator",
+        "move-in-cost-calculator",
+        "cm-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "E0001",
       "slug": "percentage-calculator",
       "status": "HOLD",

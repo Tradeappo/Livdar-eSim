@@ -34,6 +34,7 @@ const EN = {
   noGeo: 'Location is not available in this browser.', yourLocation: 'Your location', geoDenied: 'Location was not shared. Type a place instead.', city: 'City',
   locating: 'Finding you…', useLocation: 'Use my location', checkValue: 'Check this value.', checkValues: 'Check the values above.', addRow: 'Add a row',
   removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
+  simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice. Binding figures come from your bank, lender or tax authority.',
 };
 function strings(lang) {
   if (!lang || lang === 'en' || !UI[lang]) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
@@ -205,7 +206,7 @@ function Input({ field, value, onChange, error, ctx }) {
         </Field>
       );
     case 'select':
-      if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} />;
+      if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
       return <Select {...common} value={value} options={field.options} onChange={onChange} />;
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
@@ -272,6 +273,7 @@ function ResultView({ tool, result, t }) {
         </div>
       ) : null}
       {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
+      {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
       {result.assumptions.length ? (
         <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{t.asm(a)}</li>)}</ul>
       ) : null}

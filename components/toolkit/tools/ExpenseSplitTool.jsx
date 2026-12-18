@@ -101,7 +101,7 @@ export default function ExpenseSplitTool() {
           ))}
           <AddButton onClick={addExpense} disabled={expenses.length >= MAX_EXPENSES}>Add an expense</AddButton>
         </fieldset>
-        <CurrencyPicker label="Currency" value={currency} onChange={(v) => patch((s) => { s.currency = v; return s; }, 'currency')} lang={'en'} />
+        <CurrencyPicker label="Currency" value={currency} onChange={(v) => patch((s) => { s.currency = v; return s; }, 'currency')} lang={'en'} pageCurrency="EUR" />
       </div>
       <Result title="Who owes whom">
         {!result ? <Notice>Enter an amount to see who owes whom.</Notice> : (

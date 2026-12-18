@@ -123,7 +123,7 @@ export default function CommuteTool() {
         <details className="tk-more tk-options">
           <summary>Currency and value of your time</summary>
           <div className="tk-grid-2">
-            <CurrencyPicker label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={'en'} />
+            <CurrencyPicker label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={'en'} pageCurrency="EUR" />
             <NumberInput label="What an hour of your time is worth (optional)" value={hourly} onChange={(v) => { touch('hourly'); setHourly(v); }} error={h.error} suffix={currency} name="hourly" />
           </div>
         </details>
