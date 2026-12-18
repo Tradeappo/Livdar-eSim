@@ -124,3 +124,12 @@ test('pet ages: AVMA rule, epigenetic clock and cats', () => {
   assert.equal(petAge({ species: 'cat', years: 3, months: 0 }).values.human, 28);
   assert.throws(() => petAge({ species: 'dog', years: 0, months: 0 }), /below_min/);
 });
+
+test('retirement age: Poland has no early pension date, and the page formats every value', async () => {
+  const { formatValue } = await import('../lib/tools-engine/format.js');
+  const v = retirementAge({ country: 'pl', birth: '1970-09-01', sex: 'female', at: '2026-12-18' }).values;
+  assert.equal(v.earliest, null);
+  assert.equal(v.reachDate, '2030-09-01');
+  for (const k of ['reachDate', 'pensionFrom']) assert.match(formatValue('isoDate', v[k]), /2030/);
+  assert.equal(formatValue('ymd', v.ageText), '60 years');
+});
