@@ -10514,6 +10514,43 @@
       "note": null
     },
     {
+      "id": "J0032",
+      "slug": "time-unit-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "time",
+      "engine": "UNITS",
+      "function": "timeUnits",
+      "riskClass": "low",
+      "name": "Time Unit Converter",
+      "title": "Time Unit Converter (seconds, minutes, hours, days, weeks) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "decimal-hours-converter",
+        "time-calculator",
+        "daylight-saving-time-dates"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "K0001",
       "slug": "ring-size-converter",
       "status": "HOLD",

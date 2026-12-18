@@ -119,6 +119,7 @@ const C = {
   'hectares-to-square-meters': ['Hectares and square metres', 'a field plot from above split into a green square grid'],
   'miles-to-yards': ['Miles and yards', 'a road sign with a green distance plate'],
   'liters-to-quarts': ['Litres and quarts', 'a quart carton beside a litre bottle with a green cap'],
+  'time-unit-converter': ['Time units', 'an hourglass beside a wall clock with a green second hand'],
   'apr-apy-calculator': ['Nominal and effective rate', 'two percentage cards side by side, the second slightly taller with a green arrow'],
   'ring-size-converter': ['Ring sizes', 'a plain gold ring on a white ring sizer cone marked with a few size lines'],
   'grams-to-cups-converter': ['Grams and cups', 'a measuring cup of flour beside a small kitchen scale showing a round number'],

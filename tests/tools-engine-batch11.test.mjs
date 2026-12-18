@@ -2,7 +2,7 @@
 // edges a reader can reach from the form.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone, mlOunces, ouncesCups, tbspMl, feetMiles, feetYards, inchesMetres, metresMiles, hectaresSquareMetres, milesYards, litresQuarts } from '../lib/tools-engine/engines/batch11.js';
+import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone, mlOunces, ouncesCups, tbspMl, feetMiles, feetYards, inchesMetres, metresMiles, hectaresSquareMetres, milesYards, litresQuarts, timeUnits } from '../lib/tools-engine/engines/batch11.js';
 
 test('unit price: per kg across units, cheapest pack and saving', () => {
   const r = unitPrice({ priceA: 2.49, qtyA: 500, unitA: 'g', priceB: 4.29, qtyB: 1, unitB: 'kg', priceC: 0, qtyC: 0, unitC: 'g' }).values;
@@ -160,4 +160,12 @@ test('long distance, land and quart pairs', () => {
   assert.equal(r2(milesYards({ value: 0.5, from: 'mi' }).values.headline.n), 880);
   assert.equal(r2(litresQuarts({ value: 5, from: 'l' }).values.headline.n), 5.28);
   assert.throws(() => hectaresSquareMetres({ value: -1, from: 'ha' }));
+});
+
+test('time units: seconds to weeks with a breakdown', () => {
+  assert.equal(timeUnits({ value: 90, from: 'min' }).values.headline.n, 1.5);
+  assert.equal(timeUnits({ value: 1, from: 'd' }).values.min.n, 1440);
+  assert.equal(timeUnits({ value: 1, from: 'wk' }).values.h.n, 168);
+  assert.equal(timeUnits({ value: 100000, from: 's' }).values.breakdown, '1 d 3 h 46 min 40 s');
+  assert.throws(() => timeUnits({ value: -5, from: 'h' }));
 });
