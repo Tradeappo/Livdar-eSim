@@ -234,3 +234,40 @@ test('fuel cost calculator: de, pl, pt, hu, ro and fr versions complete, routed 
   const r = tripCost({ distance: 170, consumption: 6.5, price: fuel.countries.RO.petrol95, roundTrip: true, people: 2 });
   assert.ok(FUEL_L10N.ro.examples[0].result.includes(new Intl.NumberFormat('ro-RO', { style: 'currency', currency: 'EUR' }).format(r.total)));
 });
+
+test('browser: the engine tool loads no language pack, and the page sends it only its own language', async () => {
+  const { clientL10n, translateAssumption, messageFor, LOCALE_PACKS: PACKS } = await import('../lib/tools-engine/i18n/index.js');
+  const { assumptionIn, messageIn } = await import('../lib/tools-engine/i18n/browser.js');
+  // The client component and the modules it reads must not import the packs.
+  const graph = ['components/toolkit/engine/EngineTool.jsx', 'lib/tools-engine/i18n/browser.js', 'lib/tools-engine/i18n/patterns.js', 'lib/tools-engine/i18n/words.js', 'lib/tools-engine/i18n/format.js', 'lib/tools-engine/format.js'];
+  for (const f of graph) {
+    const src = fs.readFileSync(f, 'utf8');
+    const imports = [...src.matchAll(/from '([^']+)'/g)].map((m) => m[1]);
+    for (const i of imports) assert.ok(!/i18n\/(client|index|ui|de|es|fr|it|pl|pt|asia|messages)\.js$|^\.\/(client|index|ui|de|es|fr|it|pl|pt|asia|messages)\.js$|i18n\/families\//.test(i), `${f} imports ${i}`);
+  }
+  for (const lang of Object.keys(PACKS)) {
+    const l10n = clientL10n(lang);
+    assert.deepEqual(JSON.parse(JSON.stringify(l10n)), l10n, `${lang}: serializable`);
+    for (const a of Object.keys(PACKS[lang].assumptions)) assert.equal(assumptionIn(l10n, a), translateAssumption(lang, a));
+    assert.equal(messageIn(l10n, 'above_max', 'x'), messageFor(lang, 'above_max', 'x'));
+  }
+  const de = clientL10n('de');
+  assert.equal(assumptionIn(de, 'Times in Europe/Berlin, from the sun\'s position for 2026-12-18; accurate to about a minute away from the polar regions.'), translateAssumption('de', 'Times in Europe/Berlin, from the sun\'s position for 2026-12-18; accurate to about a minute away from the polar regions.'));
+  assert.equal(clientL10n('en'), null);
+});
+
+test('browser: the published fuel calculator loads no other language', async () => {
+  const { FUEL_L10N, fuelClientL10n } = await import('../lib/tools-engine/i18n/toolkit-fuel.js');
+  assert.ok(![...fs.readFileSync('components/toolkit/tools/FuelTool.jsx', 'utf8').matchAll(/from '([^']+)'/g)].some((m) => /toolkit-fuel|i18n\/(index|client)/.test(m[1])));
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  for (const lang of Object.keys(FUEL_L10N)) {
+    const l = fuelClientL10n(lang);
+    assert.deepEqual(JSON.parse(JSON.stringify(l)), l, lang);
+    const t = FUEL_L10N[lang].tool;
+    assert.equal(fill(l.tool.hint, { dd: '15/12/2026' }), t.hint('15/12/2026'));
+    for (const k of ['petrol95', 'diesel', 'lpg']) {
+      assert.equal(fill(l.tool.explain[k], { country: 'X', dd: '15/12/2026' }), t.explain('X', k, '15/12/2026'));
+      assert.equal(l.tool.noPrice[k], t.noPrice(k));
+    }
+  }
+});

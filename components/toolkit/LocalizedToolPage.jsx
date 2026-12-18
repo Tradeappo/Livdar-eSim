@@ -10,6 +10,7 @@ import { autonym } from '../../lib/tools-engine/i18n/locales.js';
 import QuickLinks from './QuickLinks.jsx';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
+import { fuelClientL10n, FUEL_EN_SLUG } from '../../lib/tools-engine/i18n/toolkit-fuel.js';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
 import { TOOL_UI, ART } from './catalog.js';
@@ -61,7 +62,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
           </header>
 
           <section className="tk-app" aria-label={t.name}>
-            <ToolIsland slug={enSlug} lang={lang} />
+            <ToolIsland slug={enSlug} lang={lang} l10n={enSlug === FUEL_EN_SLUG ? fuelClientL10n(lang) : null} />
           </section>
 
           <section className="tk-continue" aria-labelledby="tk-continue">

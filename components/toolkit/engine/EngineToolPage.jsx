@@ -29,7 +29,7 @@ import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
-import { localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
+import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
@@ -117,7 +117,7 @@ export default function EngineToolPage({ slug, lang }) {
           </header>
 
           <section className="tk-app" aria-label={tool.name}>
-            <EngineIsland slug={slug} def={base} lang={local ? lang : undefined} />
+            <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang) : null} />
           </section>
 
           <section className="tk-continue" aria-labelledby="tk-continue">

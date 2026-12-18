@@ -21,8 +21,8 @@ const TOOLS = {
 
 export const ISLAND_SLUGS = Object.keys(TOOLS);
 
-export default function ToolIsland({ slug, lang }) {
+export default function ToolIsland({ slug, lang, l10n }) {
   const Tool = TOOLS[slug];
   if (!Tool) return null;
-  return lang ? <Tool lang={lang} /> : <Tool />;
+  return lang ? <Tool lang={lang} l10n={l10n} /> : <Tool />;
 }

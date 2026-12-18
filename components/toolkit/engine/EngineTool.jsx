@@ -17,7 +17,7 @@ import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js
 import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
-import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/tools-engine/i18n/client.js';
+import { assumptionIn, messageIn, fill } from '../../../lib/tools-engine/i18n/browser.js';
 
 // Tells the page's LIVDAR button which app destination this result is about.
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
@@ -39,10 +39,10 @@ const EN = {
   removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
   simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice. Binding figures come from your bank, lender or tax authority.',
 };
-function strings(lang) {
-  if (!lang || lang === 'en' || !UI[lang]) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
-  const u = UI[lang];
-  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, lang, msg: (c) => messageFor(lang, c, MESSAGES[c]), asm: (a) => translateAssumption(lang, a) };
+function strings(l10n) {
+  if (!l10n) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
+  const u = l10n.ui;
+  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
 }
 
 // The place file is fetched once per page, only by tools that need it.
@@ -292,12 +292,12 @@ function ResultView({ tool, result, t }) {
   );
 }
 
-// `def` is the English tool definition, passed by the server page: the browser
-// never loads the whole registry, whatever the number of tools.
-export default function EngineTool({ slug, lang, def }) {
-  const base = def;
-  const tool = useMemo(() => (lang && lang !== 'en' ? localizeTool(base, lang) : base), [base, lang]);
-  const t = useMemo(() => strings(lang), [lang]);
+// `def` is the tool definition, already in the language of the page, and
+// `l10n` the strings of that language (null on English pages), both passed by
+// the server page: the browser never loads the registry or the language packs.
+export default function EngineTool({ slug, lang, def, l10n = null }) {
+  const tool = def;
+  const t = useMemo(() => strings(lang && lang !== 'en' ? l10n : null), [lang, l10n]);
   const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
   const { box, touch, complete } = useToolAnalytics(slug, { lang: t.lang || 'en', path: pagePath });
   const [state, setState] = useState(null);

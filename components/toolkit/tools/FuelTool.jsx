@@ -8,10 +8,9 @@ import { formatMoney, formatNumber } from '../../../lib/toolkit/money.js';
 import CurrencyPicker from '../CurrencyPicker.jsx';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { NumberInput, Select, Segmented, Check, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
-import { FUEL_L10N } from '../../../lib/tools-engine/i18n/toolkit-fuel.js';
 
-// English strings: the published page. Other languages come from FUEL_L10N
-// (lib/tools-engine/i18n/toolkit-fuel.js) with the same keys.
+// English strings: the published page. Other languages come from the server
+// page (fuelClientL10n) with the same keys.
 const EN = {
   fuel: 'Fuel', fuels: { petrol95: 'Petrol', diesel: 'Diesel', lpg: 'LPG', electric: 'Electric' },
   distance: 'Distance one way', consumption: 'Consumption', priceIn: 'Average price in', ownPrice: 'My own price',
@@ -37,9 +36,12 @@ function localError(err, label, t) {
   return err;
 }
 
-export default function FuelTool({ lang = 'en' }) {
-  const pack = lang !== 'en' ? FUEL_L10N[lang] : null;
-  const t = pack ? pack.tool : EN;
+// `l10n` is the language of a localized page (fuelClientL10n), passed by the
+// server page: the browser never loads the other languages.
+const fillIn = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+export default function FuelTool({ lang = 'en', l10n = null }) {
+  const pack = lang !== 'en' ? l10n : null;
+  const t = pack ? { ...pack.tool, hint: (dd) => fillIn(pack.tool.hint, { dd }), explain: (country, kind, dd) => fillIn(pack.tool.explain[kind] || pack.tool.explain.petrol95, { country, dd }), noPrice: (kind) => pack.tool.noPrice[kind] } : EN;
   const locale = pack ? pack.locale : 'en-GB';
   // Decimal comma in the boxes for languages that write it; readNumber accepts both.
   const dec = (s) => (pack && new Intl.NumberFormat(locale).format(1.5).includes(',') ? String(s).replace('.', ',') : String(s));
