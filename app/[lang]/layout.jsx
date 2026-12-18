@@ -4,7 +4,7 @@ import Script from 'next/script';
 import { contentLocales, ui } from '../../lib/content/index.js';
 import { consentStrings, chromeStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
-import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
+import { CONSENT_DEFAULT, CONSENT_COOKIE, CONSENT_VERSION, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
@@ -52,10 +52,19 @@ export default async function LangLayout({ children, params }) {
     'gtag("consent","default",' + JSON.stringify(CONSENT_DEFAULT) + ');',
     'gtag("set","ads_data_redaction",true);',
     'gtag("set","url_passthrough",true);',
+    // No valid recorded choice: mark the document so the banner in the server
+    // HTML shows at first paint, not after the script has run (Largest
+    // Contentful Paint). Same test as readConsent(); it only shows the banner,
+    // it grants nothing.
+    'try{var m=document.cookie.split("; ").find(function(r){return r.indexOf(' + JSON.stringify(CONSENT_COOKIE + '=') + ')===0});',
+    'var c=m&&JSON.parse(decodeURIComponent(m.split("=").slice(1).join("=")));',
+    'if(!c||c.v!==' + CONSENT_VERSION + ')document.documentElement.setAttribute("data-consent","ask")}',
+    'catch(e){document.documentElement.setAttribute("data-consent","ask")}',
   ].join('');
 
   return (
-    <html lang={htmlLang} dir={localeDir(locale)}>
+    // suppressHydrationWarning: the consent script above sets data-consent on this element before hydration.
+    <html lang={htmlLang} dir={localeDir(locale)} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

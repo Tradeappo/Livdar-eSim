@@ -46,8 +46,16 @@ The hub (/en/toolkit/) measures LCP 640 ms, CLS 0.000, 125 kB of script.
 
 ## What is left (decisions, not defects)
 
-- Largest Contentful Paint about 2.4 to 2.7 s on a first visit. The largest element painted is the cookie consent banner, which the client renders after hydration for a visitor with no recorded choice. With a recorded choice (returning visitor) the LCP of a tool page with fixed defaults is 550 to 730 ms. The banner is shared by the whole site (V41 design and consent logic), so it was not changed here: rendering it in the server HTML, hidden by an inline check of the consent cookie, would bring a first visit to the same figure. Owner decision.
+- Largest Contentful Paint on a first visit: fixed in a second change (owner request, 2026-12-18), see below.
 - Tools with browser defaults paint their result at hydration (LCP about 2.6 s in this profile with a recorded choice). Showing the stand-in values instead of hiding them would paint earlier but show a stale date for a moment; the hidden form was preferred.
 - Script per tool page: about 266 kB compressed, against 125 kB on the hub. Splitting the engine (format, currency picker, place search) by tool would shorten hydration on slow phones. Not needed for the thresholds above; a candidate for a later change.
 
 Scripts used: scratch Playwright scripts reading PerformanceObserver (largest-contentful-paint, layout-shift, longtask) on the pages above; the QA crawl is scripts/tools-engine/qa-audit.mjs.
+
+## Second change: the consent banner paints with the page
+
+On a first visit (no recorded choice) the largest element painted was the cookie consent banner, which the client rendered only after hydration: LCP about 2.4 to 2.7 s in the mobile profile. The banner is now in the server HTML, hidden by CSS unless an inline script in the head, next to the Consent Mode defaults, finds no valid `livdar_consent` cookie (the same test as `readConsent()`) and sets `data-consent="ask"` on the document. After hydration the component decides as before: a stored choice hides it and is applied, otherwise it stays.
+
+Unchanged: Consent Mode defaults (all denied but functionality and security) written before the tag container; no tag, Clarity or affiliate script before a choice; the banner markup, wording and design; Accept, Reject and Preferences (necessary checked and locked, statistics and marketing unchecked); the cookie format. The inline script reads the cookie only to show the banner and grants nothing.
+
+Measured after the change (same profile, first visit): LCP 608 to 916 ms on tool pages, 684 ms on the hub, CLS 0.000. A browser check confirmed the banner in the server HTML, visible at first visit, gone after Reject with a `consent update` of denied values, absent on the next visit, no third-party request before a choice (fonts only) and no console error or hydration warning. QA crawl of 681 pages: 0 findings; npm test 1378 pass, 0 fail.
