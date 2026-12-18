@@ -9044,6 +9044,186 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "I0001",
+      "slug": "time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "timeCalc",
+      "riskClass": "low",
+      "name": "Time Calculator",
+      "title": "Time Calculator: Add and Subtract Hours and Minutes | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "op",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "work-hours-calculator",
+        "total-travel-time-calculator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "I0002",
+      "slug": "military-time-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "clock24",
+      "riskClass": "low",
+      "name": "24-Hour Clock Converter",
+      "title": "Military Time Converter: 24-Hour to 12-Hour Clock | LIVDAR",
+      "inputs": [
+        {
+          "name": "time",
+          "type": "time",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "time-zone-converter",
+        "flight-arrival-time-calculator",
+        "time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "I0003",
+      "slug": "pace-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "outdoors",
+      "engine": "EVERYDAY",
+      "function": "runPace",
+      "riskClass": "low",
+      "name": "Pace Calculator",
+      "title": "Pace Calculator: Running Pace per km and Mile | LIVDAR",
+      "inputs": [
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "walking-time-calculator",
+        "cycling-time-calculator",
+        "hiking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "I0004",
+      "slug": "home-affordability-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "homeAffordability",
+      "riskClass": "low",
+      "name": "Home Affordability Calculator",
+      "title": "Home Affordability Calculator: How Much House Can I Afford | LIVDAR",
+      "inputs": [
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "debts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "down",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxInsPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "frontPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "backPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "rent-vs-buy-calculator",
+        "move-in-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
