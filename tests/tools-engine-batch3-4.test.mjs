@@ -157,6 +157,12 @@ test('domain review fixes (2026-12-18): Sturgeon reduction, entry date, flight a
   assert.equal(p2.flightCompensation({ ...long, delayHours: 3 }).values.due, 300);
   assert.equal(p2.flightCompensation({ ...long, delayHours: 4 }).values.due, 600, 'from 4 hours the full amount');
   assert.equal(p2.flightCompensation({ ...long, delayHours: 2.9 }).values.due, 0);
+  // Exact boundaries the texts word differently: a note, amounts unchanged (Sturgeon).
+  assert.ok(p2.flightCompensation({ ...long, delayHours: 4 }).warnings.includes('delay_exact_boundary'));
+  assert.ok(!p2.flightCompensation({ ...long, delayHours: 3.5 }).warnings.includes('delay_exact_boundary'));
+  assert.ok(!p2.flightCompensation({ ...long, delayHours: 3 }).warnings.includes('delay_exact_boundary'), 'EU: three hours or more is settled');
+  assert.ok(p2.flightCompensation({ ...long, origin: LHR, regime: 'uk', delayHours: 3 }).warnings.includes('delay_exact_boundary'));
+  assert.ok(!p2.flightCompensation({ ...long, delayHours: 4, flightDate: '2027-11-01' }).warnings.includes('delay_exact_boundary'), 'amended rules are explicit');
   const uk = { ...long, origin: LHR, regime: 'uk' };
   assert.equal(p2.flightCompensation({ ...uk, delayHours: 3.5 }).values.due, 260);
   assert.equal(p2.flightCompensation({ ...uk, delayHours: 4 }).values.due, 520);

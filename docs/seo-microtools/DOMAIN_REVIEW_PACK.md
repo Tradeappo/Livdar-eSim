@@ -616,12 +616,19 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
   (same wording in the UK text, legislation.gov.uk article 5) and amended Art.
   5(5) for EU flights from 23.10.2027, with a line that the tool does not ask
   when the passenger was told.
-- Open question for the reviewer (raised by the independent preview check,
-  2026-12-18): at exactly 3 hours the engine pays half and at exactly 4 hours
-  the full amount, following Sturgeon ("three hours or more", "less than
-  four"). The CAA page reads "more than three hours" and "three to four
-  hours", so the exact-hour cases under UK261 are ambiguous. Sign-off should
-  confirm or change the boundaries.
+- Exact-hour boundaries (raised by the independent preview check, resolved
+  2026-12-18 from the official texts, read on the Publications Office Cellar
+  and caa.co.uk): Sturgeon para. 61 and operative point 2 say "three hours or
+  more" and para. 63 "less than four hours"; Art 7(2)(c) says "does not
+  exceed ... by four hours"; the CAA says "more than three hours" and
+  "between three and four hours ... £260"; Regulation (EU) 2026/2202 (from
+  23 October 2027) says "exceeding three hours" and "does not exceed ... by
+  four hours". The amounts keep following Sturgeon for flights before
+  23 October 2027 and the amended text after it. At exactly 4 hours on a
+  band (c) flight, and at exactly 3 hours under UK261, the result adds the
+  warning `delay_exact_boundary` (10 languages) saying the texts differ and
+  delays count to the minute at arrival. Sign-off should still confirm this
+  reading; the tool stays HOLD.
 - Default route changed on 2026-12-18 from London Heathrow to Frankfurt am
   Main Airport (FRA to JFK), so the default EU261 rule set matches an EU departure;
   the UK261 example (LHR to JFK) is unchanged.
