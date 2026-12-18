@@ -315,7 +315,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-306 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+308 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -389,6 +389,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/geschwindigkeit-berechnen/` | speed-distance-time-calculator | `public/toolkit/art/speed-distance-time-calculator.webp` (to be made) |
 | `/de/toolkit/quadratfuss-in-quadratmeter/` | square-feet-to-square-meters | `public/toolkit/art/square-feet-to-square-meters.webp` (to be made) |
 | `/de/toolkit/schritte-in-km/` | steps-to-miles-converter | `public/toolkit/art/steps-to-miles-converter.webp` (to be made) |
+| `/de/toolkit/katzenjahre-rechner/` | cat-age-calculator | `public/toolkit/art/cat-age-calculator.webp` (to be made) |
+| `/de/toolkit/jeansgroessen-umrechnen/` | jeans-size-converter | `public/toolkit/art/jeans-size-converter.webp` (to be made) |
 | `/es/toolkit/calculadora-hipoteca/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-de-fechas/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/es/toolkit/medidas-equipaje-de-mano/` | baggage-size-calculator | `public/toolkit/art/baggage-size-calculator.webp` (to be made) |

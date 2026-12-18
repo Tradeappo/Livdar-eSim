@@ -293,8 +293,8 @@ HF001,board-foot-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compa
 HF002,roof-pitch-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
 HF003,drywall-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,3,move + areas,28,pass
 HF004,siding-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,27,pass
-LF001,cat-age-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,2,stay + move,4,pass
-LF002,jeans-size-converter,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,3,pulse + stay,4,pass
+LF001,cat-age-calculator,engine,HOLD,everyday,low,en de,,,,,WebApplication BreadcrumbList,2,stay + move,4,pass
+LF002,jeans-size-converter,engine,HOLD,everyday,low,en de,,,,,WebApplication BreadcrumbList,3,pulse + stay,4,pass
 ,schengen-calculator,toolkit,PUBLISHED,travel,,en,,,,,WebApplication BreadcrumbList,,,,published
 ,long-weekend-planner,toolkit,PUBLISHED,travel,,en,,,,,WebApplication BreadcrumbList,,,,published
 ,time-zone-overlap-calculator,toolkit,PUBLISHED,work,,en,,,,,WebApplication BreadcrumbList,,,,published
