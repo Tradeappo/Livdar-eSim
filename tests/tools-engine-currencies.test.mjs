@@ -77,3 +77,33 @@ test('money uses the currency\'s own minor units, in English and in every langua
   assert.equal(formatValue('money', 52000, { currency: 'EUR' }), '€52,000.00');
   assert.equal(formatValue('money4', 175.5, { currency: 'JPY' }), 'JP¥175.50');
 });
+
+test('global currency rule: link, explicit choice, page market, browser region, default', async () => {
+  const { initialCurrency, storeCurrency, storedCurrency } = await import('../lib/tools-engine/currencies.js');
+  const { languageOf } = await import('../lib/tools-engine/i18n/locales.js');
+  const market = (lang) => { const L = lang !== 'en' ? languageOf(lang) : null; return L && L.market ? L.currency : null; };
+  // A German page opens in EUR even for a reader whose browser says en-US.
+  assert.equal(initialCurrency({ marketCurrency: market('de'), detected: 'USD', fallback: 'EUR' }), 'EUR');
+  assert.equal(initialCurrency({ marketCurrency: market('pl'), detected: 'USD', fallback: 'PLN' }), 'PLN');
+  assert.equal(initialCurrency({ marketCurrency: market('pt'), detected: 'EUR', fallback: 'BRL' }), 'BRL');
+  // An English page has no market: the browser region, then the default.
+  assert.equal(market('en'), null);
+  assert.equal(initialCurrency({ marketCurrency: market('en'), detected: 'AUD', fallback: 'EUR' }), 'AUD');
+  assert.equal(initialCurrency({ marketCurrency: market('en'), detected: null, fallback: 'EUR' }), 'EUR');
+  // The reader's explicit choice wins over the page market, in every language.
+  for (const lang of ['de', 'fr', 'es', 'it', 'pl', 'pt', 'ja', 'id', 'ko', 'en']) {
+    assert.equal(initialCurrency({ stored: 'CHF', marketCurrency: market(lang), detected: 'USD', fallback: 'EUR' }), 'CHF', lang);
+  }
+  // A currency in the link wins over everything.
+  assert.equal(initialCurrency({ fromLink: 'GBP', stored: 'CHF', marketCurrency: 'EUR', fallback: 'EUR' }), 'GBP');
+  // A candidate the tool does not offer is skipped; garbage is ignored.
+  assert.equal(initialCurrency({ stored: 'CHF', marketCurrency: 'EUR', fallback: 'USD', allowed: ['EUR', 'USD'] }), 'EUR');
+  assert.equal(initialCurrency({ stored: 'XYZ1', marketCurrency: 'PLN', fallback: 'EUR' }), 'PLN');
+  // Only the picker writes the stored choice; reading never writes it.
+  const mem = new Map(); const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  assert.equal(storedCurrency(storage), null);
+  initialCurrency({ stored: storedCurrency(storage), marketCurrency: 'EUR', fallback: 'EUR' });
+  assert.equal(mem.size, 0);
+  storeCurrency(storage, 'SEK');
+  assert.equal(initialCurrency({ stored: storedCurrency(storage), marketCurrency: market('ja'), fallback: 'JPY' }), 'SEK');
+});
