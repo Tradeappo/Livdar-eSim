@@ -15731,6 +15731,1258 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "MM001",
+      "slug": "cd-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmCdCalculator",
+      "riskClass": "low",
+      "name": "CD Calculator",
+      "title": "CD Calculator: Value at Maturity, APY and Early Withdrawal | LIVDAR",
+      "inputs": [
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rateType",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compounding",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "earlyMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "penaltyMonths",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "compound-interest-calculator",
+        "apr-apy-calculator",
+        "savings-goal-calculator",
+        "simple-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MM002",
+      "slug": "closing-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mmClosingCosts",
+      "riskClass": "low",
+      "name": "Closing Cost Calculator",
+      "title": "Closing Cost Calculator: Buyer Costs and Cash to Close | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "downPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "originationPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "appraisal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inspection",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "titlePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherFees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "prepaidDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "taxYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxMonths",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "insMonths",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "credits",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "home-affordability-calculator",
+        "rent-vs-buy-calculator",
+        "move-in-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MM003",
+      "slug": "annuity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmAnnuityPayout",
+      "riskClass": "low",
+      "name": "Annuity Calculator",
+      "title": "Annuity Calculator: Payout per Month From a Lump Sum | LIVDAR",
+      "inputs": [
+        {
+          "name": "balance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "frequency",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "timing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "increasePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "present-value-calculator",
+        "retirement-runway-calculator",
+        "retirement-savings-calculator",
+        "rmd-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MM004",
+      "slug": "budget-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mmBudget",
+      "riskClass": "low",
+      "name": "Budget Calculator",
+      "title": "Budget Calculator: 50/30/20 Rule Monthly Budget | LIVDAR",
+      "inputs": [
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rule",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "housing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "utilities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "groceries",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "transport",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insurance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "debtMin",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dining",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "entertainment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shopping",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "travel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "savings",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraDebt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "emergency-fund-calculator",
+        "rent-affordability-calculator",
+        "savings-goal-calculator",
+        "debt-payoff-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "TT001",
+      "slug": "jet-lag-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "travel",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "ttJetLag",
+      "riskClass": "low",
+      "name": "Jet Lag Calculator",
+      "title": "Jet Lag Calculator: Time Shift, Recovery and Sleep Plan | LIVDAR",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "bedtime",
+          "type": "time",
+          "advanced": false
+        },
+        {
+          "name": "wake",
+          "type": "time",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "iana-tz"
+      ],
+      "cta": "pulse",
+      "related": [
+        "time-zone-converter",
+        "flight-arrival-time-calculator",
+        "sleep-cycle-calculator",
+        "total-travel-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HO001",
+      "slug": "asphalt-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hoAsphalt",
+      "riskClass": "low",
+      "name": "Asphalt Calculator",
+      "title": "Asphalt Calculator: Tons, Tonnes and Cubic Yards | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areaMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "gravel-calculator",
+        "concrete-calculator",
+        "paver-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HO002",
+      "slug": "pool-volume-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hoPoolVolume",
+      "riskClass": "low",
+      "name": "Pool Volume Calculator",
+      "title": "Pool Volume Calculator: Gallons, Litres and m³ | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shallow",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deep",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "tank-volume-calculator",
+        "liters-to-gallons",
+        "cubic-meter-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HO003",
+      "slug": "deck-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hoDeck",
+      "riskClass": "low",
+      "name": "Deck Calculator",
+      "title": "Deck Calculator: Boards, Joists and Screws Needed | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boardWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boardLength",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "joistSpacing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "stair-calculator",
+        "concrete-calculator",
+        "fence-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HO004",
+      "slug": "paver-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hoPaver",
+      "riskClass": "low",
+      "name": "Paver Calculator",
+      "title": "Paver Calculator: Pavers, Base Gravel and Sand | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areaMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "paverLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "paverWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "joint",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "baseDepth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sandDepth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "gravel-calculator",
+        "concrete-calculator",
+        "tile-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HO005",
+      "slug": "fence-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hoFence",
+      "riskClass": "low",
+      "name": "Fence Calculator",
+      "title": "Fence Calculator: Posts, Rails, Pickets and Concrete | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fenceLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "style",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "postSpacing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "panelWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gates",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "gateWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "railsPerSection",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "picketWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "picketGap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "holeDiameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "holeDepth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "concrete-calculator",
+        "deck-calculator",
+        "gravel-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HO006",
+      "slug": "sod-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hoSod",
+      "riskClass": "low",
+      "name": "Sod Calculator",
+      "title": "Sod Calculator: Rolls and Pallets of Sod or Turf | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areaMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "roll",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rollArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "palletArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "mulch-calculator",
+        "gravel-calculator",
+        "paver-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HF001",
+      "slug": "board-foot-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hfBoardFeet",
+      "riskClass": "low",
+      "name": "Board Foot Calculator",
+      "title": "Board Foot Calculator: Lumber Board Feet, m³ and Cost | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sizes",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pieces",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "stair-calculator",
+        "roof-pitch-calculator",
+        "drywall-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HF002",
+      "slug": "roof-pitch-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hfRoofPitch",
+      "riskClass": "low",
+      "name": "Roof Pitch Calculator",
+      "title": "Roof Pitch Calculator: Pitch, Angle and Rafter Length | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rise",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "run",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "roof",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "span",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overhang",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ridge",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "roofing-calculator",
+        "stair-calculator",
+        "siding-calculator",
+        "board-foot-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HF003",
+      "slug": "drywall-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hfDrywall",
+      "riskClass": "low",
+      "name": "Drywall Calculator",
+      "title": "Drywall Calculator: Sheets, Mud, Tape and Screws | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ceiling",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "doors",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "doorArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "windows",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "windowArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sheet",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compoundRate",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "bucket",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "tapeRate",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "screwRate",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "paint-calculator",
+        "wallpaper-calculator",
+        "square-footage-calculator",
+        "board-foot-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HF004",
+      "slug": "siding-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_F_MEASURED",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hfSiding",
+      "riskClass": "low",
+      "name": "Siding Calculator",
+      "title": "Siding Calculator: Squares, Panels and Boxes of Siding | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "walls",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "gables",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "gableBase",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gableHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "windows",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "windowArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "doors",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "doorArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "exposure",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "boardLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boxCoverage",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "roofing-calculator",
+        "roof-pitch-calculator",
+        "paint-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

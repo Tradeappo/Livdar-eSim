@@ -275,3 +275,18 @@ SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,HOLD,low,true,,
 SC002,final-grade-calculator,Final Grade Calculator,EVERYDAY,scFinalGrade,HOLD,low,true,,false,
 SC003,german-grade-to-gpa-converter,German Grade to GPA Converter,EVERYDAY,scGermanGpa,HOLD,low,true,,false,
 DT001,day-of-the-year-calculator,Day of the Year Calculator,EVERYDAY,dtDayOfYear,HOLD,low,true,,false,
+MM001,cd-calculator,CD Calculator,EVERYDAY,mmCdCalculator,HOLD,low,true,,false,
+MM002,closing-cost-calculator,Closing Cost Calculator,EVERYDAY,mmClosingCosts,HOLD,low,true,,false,
+MM003,annuity-calculator,Annuity Calculator,EVERYDAY,mmAnnuityPayout,HOLD,low,true,,false,
+MM004,budget-calculator,Budget Calculator,EVERYDAY,mmBudget,HOLD,low,true,,false,
+TT001,jet-lag-calculator,Jet Lag Calculator,EVERYDAY,ttJetLag,HOLD,low,true,,false,iana-tz
+HO001,asphalt-calculator,Asphalt Calculator,EVERYDAY,hoAsphalt,HOLD,low,true,,false,nistUnits
+HO002,pool-volume-calculator,Pool Volume Calculator,EVERYDAY,hoPoolVolume,HOLD,low,true,,false,nistUnits
+HO003,deck-calculator,Deck Calculator,EVERYDAY,hoDeck,HOLD,low,true,,false,nistUnits
+HO004,paver-calculator,Paver Calculator,EVERYDAY,hoPaver,HOLD,low,true,,false,nistUnits
+HO005,fence-calculator,Fence Calculator,EVERYDAY,hoFence,HOLD,low,true,,false,nistUnits
+HO006,sod-calculator,Sod Calculator,EVERYDAY,hoSod,HOLD,low,true,,false,nistUnits
+HF001,board-foot-calculator,Board Foot Calculator,EVERYDAY,hfBoardFeet,HOLD,low,true,,false,nistUnits
+HF002,roof-pitch-calculator,Roof Pitch Calculator,EVERYDAY,hfRoofPitch,HOLD,low,true,,false,nistUnits
+HF003,drywall-calculator,Drywall Calculator,EVERYDAY,hfDrywall,HOLD,low,true,,false,nistUnits
+HF004,siding-calculator,Siding Calculator,EVERYDAY,hfSiding,HOLD,low,true,,false,nistUnits

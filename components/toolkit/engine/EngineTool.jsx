@@ -27,6 +27,7 @@ import { storedCurrency, detectCurrency, initialCurrency } from '../../../lib/to
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { clearedField } from '../../../lib/tools-engine/cleared.js';
 
 const TOOL_ERROR = 'tool_error';
 
@@ -339,6 +340,9 @@ export default function EngineTool({ slug, lang, def }) {
   const result = useMemo(() => {
     if (!state) return null;
     if (tool.needsPlaces && !places) return null;
+    // An emptied field asks to be filled in rather than fall back to its default.
+    const cleared = clearedField(tool, state);
+    if (cleared) return { ok: false, errorCode: 'required', field: cleared };
     return runTool(tool, state, { places });
   }, [tool, state, places]);
 
