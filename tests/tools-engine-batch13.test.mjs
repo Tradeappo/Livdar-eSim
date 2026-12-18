@@ -48,7 +48,7 @@ test('holiday entitlement: UK, Germany, France, Spain and Poland rules', () => {
   assert.equal(holidayEntitlement({ country: 'uk', daysPerWeek: 5 }).values.days, 28);
   assert.equal(holidayEntitlement({ country: 'uk', daysPerWeek: 6 }).values.days, 28, 'capped at 28');
   assert.equal(holidayEntitlement({ country: 'uk', daysPerWeek: 3 }).values.days, 16.8);
-  assert.equal(holidayEntitlement({ country: 'uk', daysPerWeek: 5, months: 7 }).values.days, 16.3);
+  assert.equal(holidayEntitlement({ country: 'uk', daysPerWeek: 5, months: 7 }).values.days, 16.5, '16.33 rounds up to the half day');
   assert.equal(holidayEntitlement({ country: 'de', daysPerWeek: 5 }).values.days, 20);
   assert.equal(holidayEntitlement({ country: 'de', daysPerWeek: 6 }).values.days, 24);
   assert.equal(holidayEntitlement({ country: 'de', daysPerWeek: 5, months: 7 }).values.days, 20, '7 months: full leave after the waiting period (BUrlG 5)');

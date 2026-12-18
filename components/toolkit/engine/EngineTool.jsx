@@ -23,7 +23,7 @@ import { localizeTool, translateAssumption, messageFor, UI } from '../../../lib/
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
-import { storedCurrency, detectCurrency } from '../../../lib/tools-engine/currencies.js';
+import { storedCurrency, detectCurrency, preferredCurrency } from '../../../lib/tools-engine/currencies.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 
 const TOOL_ERROR = 'tool_error';
@@ -313,7 +313,9 @@ export default function EngineTool({ slug, lang, def }) {
     // browser language) replaces the page default, unless the link sets one.
     const money = tool.inputs.find((f) => f.picker === 'currency');
     if (money && !params.has(money.name)) {
-      const mine = storedCurrency(window.localStorage) || detectCurrency(navigator.languages || [navigator.language]);
+      // Independent of the page language and of any country field: only the
+      // reader's own choice, then the browser region, change the currency.
+      const mine = preferredCurrency({ stored: storedCurrency(window.localStorage), detected: detectCurrency(navigator.languages || [navigator.language]), fallback: null });
       if (mine && money.options.some((o) => o.value === mine)) defaults[money.name] = mine;
     }
     setState(toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values }));
