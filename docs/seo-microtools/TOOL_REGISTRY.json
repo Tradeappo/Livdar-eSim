@@ -10683,6 +10683,96 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "K0021",
+      "slug": "kids-clothing-size-chart",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED",
+      "category": "everyday",
+      "family": "shopping",
+      "engine": "EVERYDAY",
+      "function": "kidsClothingSize",
+      "riskClass": "low",
+      "name": "Kids Clothing Size Chart",
+      "title": "Kids Clothing Size Chart by Height and Age (EU sizes) | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "room",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "shoe-size-converter",
+        "glove-size-chart",
+        "hat-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0022",
+      "slug": "emergency-fund-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "emergencyFund",
+      "riskClass": "low",
+      "name": "Emergency Fund Calculator",
+      "title": "Emergency Fund Calculator: How Much Should You Save? | LIVDAR",
+      "inputs": [
+        {
+          "name": "expenses",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "saved",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlySaving",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "savings-goal-calculator",
+        "net-worth-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
