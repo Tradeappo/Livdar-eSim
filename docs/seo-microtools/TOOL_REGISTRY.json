@@ -10255,6 +10255,265 @@
       "note": null
     },
     {
+      "id": "J0025",
+      "slug": "feet-to-miles",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "feetMiles",
+      "riskClass": "low",
+      "name": "Feet to Miles",
+      "title": "Feet to Miles Converter (ft to mi, and mi to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "km-to-miles",
+        "feet-to-meters",
+        "walking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0026",
+      "slug": "feet-to-yards",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "feetYards",
+      "riskClass": "low",
+      "name": "Feet to Yards",
+      "title": "Feet to Yards Converter (ft to yd, and yd to ft) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "meters-to-yards",
+        "feet-to-meters",
+        "feet-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0027",
+      "slug": "inches-to-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "inchesMetres",
+      "riskClass": "low",
+      "name": "Inches to Meters",
+      "title": "Inches to Meters Converter (in to m, and m to in) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cm-to-inches",
+        "inches-to-mm",
+        "feet-to-meters"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0028",
+      "slug": "meters-to-miles",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "metresMiles",
+      "riskClass": "low",
+      "name": "Meters to Miles",
+      "title": "Meters to Miles Converter (m to mi, and mi to m) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "km-to-miles",
+        "feet-to-miles",
+        "pace-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0029",
+      "slug": "hectares-to-square-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "hectaresSquareMetres",
+      "riskClass": "low",
+      "name": "Hectares to Square Meters",
+      "title": "Hectares to Square Meters Converter (ha to m², m² to ha) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "square-feet-to-square-meters",
+        "meters-to-miles",
+        "tile-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0030",
+      "slug": "miles-to-yards",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "milesYards",
+      "riskClass": "low",
+      "name": "Miles to Yards",
+      "title": "Miles to Yards Converter (mi to yd, and yd to mi) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "meters-to-yards",
+        "feet-to-miles",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0031",
+      "slug": "liters-to-quarts",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "litresQuarts",
+      "riskClass": "low",
+      "name": "Liters to Quarts",
+      "title": "Liters to Quarts Converter (L to qt, and qt to L) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "liters-to-gallons",
+        "liters-to-ounces",
+        "oz-to-cups"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "K0001",
       "slug": "ring-size-converter",
       "status": "HOLD",

@@ -2,7 +2,7 @@
 // edges a reader can reach from the form.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone, mlOunces, ouncesCups, tbspMl } from '../lib/tools-engine/engines/batch11.js';
+import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone, mlOunces, ouncesCups, tbspMl, feetMiles, feetYards, inchesMetres, metresMiles, hectaresSquareMetres, milesYards, litresQuarts } from '../lib/tools-engine/engines/batch11.js';
 
 test('unit price: per kg across units, cheapest pack and saving', () => {
   const r = unitPrice({ priceA: 2.49, qtyA: 500, unitA: 'g', priceB: 4.29, qtyB: 1, unitB: 'kg', priceC: 0, qtyC: 0, unitC: 'g' }).values;
@@ -145,4 +145,19 @@ test('kitchen volume pairs: ml and fl oz, fl oz and cups, tbsp and ml', () => {
   assert.equal(Math.round(tbspMl({ value: 2, from: 'tbspUs' }).values.headline.n * 10) / 10, 29.6);
   assert.equal(Math.round(tbspMl({ value: 3, from: 'tspUs' }).values.headline.n * 1e9) / 1e9, 14.786764781);
   assert.equal(tbspMl({ value: 50, from: 'ml' }).values.headline.u, 'US tbsp');
+});
+
+test('long distance, land and quart pairs', () => {
+  const r2 = (x) => Math.round(x * 100) / 100;
+  assert.equal(r2(feetMiles({ value: 10000, from: 'ft' }).values.headline.n), 1.89);
+  assert.equal(r2(feetMiles({ value: 0.25, from: 'mi' }).values.headline.n), 1320);
+  assert.equal(r2(feetYards({ value: 12, from: 'ft' }).values.headline.n), 4);
+  assert.equal(r2(inchesMetres({ value: 72, from: 'in' }).values.headline.n), 1.83);
+  assert.equal(r2(metresMiles({ value: 5000, from: 'm' }).values.headline.n), 3.11);
+  assert.equal(hectaresSquareMetres({ value: 1.5, from: 'ha' }).values.headline.n, 15000);
+  assert.equal(hectaresSquareMetres({ value: 2500, from: 'm2' }).values.headline.n, 0.25);
+  assert.equal(r2(hectaresSquareMetres({ value: 1, from: 'ha' }).values.acre.n), 2.47);
+  assert.equal(r2(milesYards({ value: 0.5, from: 'mi' }).values.headline.n), 880);
+  assert.equal(r2(litresQuarts({ value: 5, from: 'l' }).values.headline.n), 5.28);
+  assert.throws(() => hectaresSquareMetres({ value: -1, from: 'ha' }));
 });
