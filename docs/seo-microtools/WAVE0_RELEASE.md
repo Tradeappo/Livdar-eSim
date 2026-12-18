@@ -27,7 +27,7 @@ Wave 0 = 106 pages: the English hub, the 10 original tools, the 22 APPROVED engi
 4. Browser check of all 106 pages at 390 and 1280 px on the artifact served locally: status 200, no console error, no failed asset, no overflow, one h1, `html lang` of the page language, no preview note, no NaN; every tool page reacts to an input change. FAQ present, figures of the worked examples matching the engine.
 5. Sitemaps in the artifact: `en-toolkit` (hub, original tools, 22 tools: 33 URLs) and one per language (hub and approved pages: 73 URLs in all), with hreflang alternates only to approved pages.
 6. End to end before the upload (migration session, local, no cost): `wrangler dev` with the artifact as the assets Worker and v11 with the service binding, then the parity suite.
-7. Analytics: the pages load Google Tag Manager only after the Consent Mode defaults; the container forwards `tool_view`, `tool_start`, `tool_complete` and `internal_cta_click` with `tool_id` to GA4; Clarity and the affiliate loader wait for consent.
+7. Analytics: the pages load Google Tag Manager only after the Consent Mode defaults; the container forwards `tool_view`, `tool_start`, `tool_complete` and `internal_cta_click` with `tool_id` to GA4; the production export carries the same GTM and Clarity IDs as livdar.com (recorded in the manifest); Clarity loads only after statistics consent and the affiliate loader only after marketing consent. Before any choice, GTM sends cookieless Consent Mode pings (advanced mode), as livdar.com does today.
 8. Cost: assets-only Worker; static asset requests are free (FINOPS_COST_MODEL.md). No new resource, plan or binding.
 
 ## Upload and live checks
