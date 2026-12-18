@@ -325,7 +325,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-357 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+368 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -493,6 +493,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/kalkulator-zuzycia-pradu/` | electricity-cost-calculator | `public/toolkit/art/electricity-cost-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-refinansowania-kredytu-hipotecznego/` | refinance-calculator | `public/toolkit/art/refinance-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-kredytu-samochodowego/` | auto-loan-calculator | `public/toolkit/art/auto-loan-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-leasingu/` | car-lease-calculator | `public/toolkit/art/car-lease-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-nadgodzin/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
 | `/pl/toolkit/m-s-na-km-h/` | kmh-to-ms | `public/toolkit/art/kmh-to-ms.webp` (to be made) |
 | `/pl/toolkit/dag-na-g/` | decagrams-to-grams | `public/toolkit/art/decagrams-to-grams.webp` (to be made) |
 | `/pl/toolkit/oz-na-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
@@ -542,6 +544,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pt/toolkit/calculadora-dias-uteis/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-consumo-de-energia/` | electricity-cost-calculator | `public/toolkit/art/electricity-cost-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-minutos-em-horas/` | time-unit-converter | `public/toolkit/art/time-unit-converter.webp` (to be made) |
+| `/pt/toolkit/calculadora-reajuste-de-aluguel/` | rent-increase-calculator | `public/toolkit/art/rent-increase-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-aposentadoria/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (to be made) |
 | `/pt/toolkit/converter-oz-para-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
 | `/pt/toolkit/calculadora-metro-cubico/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-cdb/` | cdb-cdi-calculator | `public/toolkit/art/cdb-cdi-calculator.webp` (to be made) |
@@ -590,6 +594,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/kalkulator-tabungan/` | savings-goal-calculator | `public/toolkit/art/savings-goal-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-kredit-mobil/` | auto-loan-calculator | `public/toolkit/art/auto-loan-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-dana-pensiun/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-tanggal/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-lembur/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
 | `/ko/toolkit/sicha-gyesan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
 | `/ko/toolkit/man-nai-gyesangi/` | age-calculator | `public/toolkit/art/age-calculator.webp` (to be made) |
 | `/ko/toolkit/peosenteu-gyesangi/` | percentage-calculator | `public/toolkit/art/percentage-calculator.webp` (to be made) |
@@ -637,6 +643,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/fr/toolkit/calcul-interets-composes/` | compound-interest-calculator | `public/toolkit/art/compound-interest-calculator.webp` (to be made) |
 | `/fr/toolkit/calcul-inflation/` | inflation-calculator | `public/toolkit/art/inflation-calculator.webp` (to be made) |
 | `/fr/toolkit/calcul-taux-endettement/` | debt-to-income-ratio-calculator | `public/toolkit/art/debt-to-income-ratio-calculator.webp` (to be made) |
+| `/fr/toolkit/calcul-volume-m3/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
+| `/fr/toolkit/calcul-volume-cylindre/` | tank-volume-calculator | `public/toolkit/art/tank-volume-calculator.webp` (to be made) |
+| `/fr/toolkit/calcul-interets/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
+| `/fr/toolkit/calcul-heures-sup/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-m-s-en-km-h/` | kmh-to-ms | `public/toolkit/art/kmh-to-ms.webp` (to be made) |
 | `/fr/toolkit/convertir-cuillere-a-soupe-en-ml/` | tbsp-to-ml | `public/toolkit/art/tbsp-to-ml.webp` (to be made) |
 | `/fr/toolkit/convertir-oz-en-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
@@ -669,6 +679,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/it/toolkit/conversione-taglie-scarpe/` | shoe-size-converter | `public/toolkit/art/shoe-size-converter.webp` (to be made) |
 | `/it/toolkit/calcolo-mutuo/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/it/toolkit/calcolo-rata-prestito/` | loan-calculator | `public/toolkit/art/loan-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-interessi/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
 | `/it/toolkit/da-kelvin-a-celsius/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/it/toolkit/da-m-s-a-km-h/` | kmh-to-ms | `public/toolkit/art/kmh-to-ms.webp` (to be made) |
 | `/it/toolkit/da-kg-a-newton/` | kg-to-newtons | `public/toolkit/art/kg-to-newtons.webp` (to be made) |
