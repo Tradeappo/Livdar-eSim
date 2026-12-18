@@ -87,3 +87,13 @@ test('fuel economy: bad input codes', () => {
   throwsCode(() => auFuelEconomy({ units: 'km_l', distance: 300, fuel: 10, price: -1 }), 'below_min', 'price');
   throwsCode(() => auFuelEconomy({ units: 'km_l', distance: 300, fuel: 10, price: 1, priceUnit: 'barrel' }), 'invalid_option', 'priceUnit');
 });
+
+test('tire size: the verdict agrees with the one decimal headline', () => {
+  const v = tire([225, 45, 17], [245, 40, 18]).values;
+  assert.equal(v.diffPct, 2.98);
+  assert.equal(v.verdict, 'within');
+  // 3.01% is shown as +3.0%, so it must not be judged over 3%.
+  const edge = tire([155, 35, 16], [155, 40, 16]).values;
+  assert.equal(edge.diffPct, 3.01);
+  assert.equal(edge.verdict, 'within');
+});
