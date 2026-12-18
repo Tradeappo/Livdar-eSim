@@ -203,3 +203,19 @@ test('db-move: encrypted backup round trip, tamper and wrong passphrase refused,
   assert.deepEqual(compareStates(a, { ...a, sums: { 'public.t': { rows: 2, sum: 'z' } } }), ['table public.t: same row count, different content']);
   assert.deepEqual(compareStates(a, { ...a, sequences: ['public.s=4'] }), ['1 sequence values']);
 });
+
+test('secrets regeneration: only allowed internal names, CRON_SECRET kept in step with the dispatcher', async () => {
+  const s = await import('../scripts/cf-migrate/secrets.mjs');
+  const r = s.resolveRegeneration(['CRON_SECRET', 'ADMIN_SESSION_SECRET', 'STRIPE_SECRET_KEY', 'JWT_SECRET'], ['CRON_SECRET', 'ADMIN_SESSION_SECRET', 'JWT_SECRET']);
+  assert.deepEqual(r.regenerate, ['CRON_SECRET', 'ADMIN_SESSION_SECRET']);
+  assert.deepEqual(r.missing, ['STRIPE_SECRET_KEY', 'JWT_SECRET'], 'a name outside REGENERABLE is never regenerated, even if listed');
+  assert.deepEqual(s.resolveRegeneration(['CRON_SECRET'], []).missing, ['CRON_SECRET'], 'regeneration is opt-in per project');
+  const kept = s.resolveRegeneration(['CRON_SECRET', 'ADMIN_SESSION_SECRET'], ['CRON_SECRET', 'ADMIN_SESSION_SECRET'], new Set(['CRON_SECRET', 'ADMIN_SESSION_SECRET']), true);
+  assert.deepEqual(kept.keep, ['CRON_SECRET', 'ADMIN_SESSION_SECRET'], 'a second run keeps the values already on the Worker');
+  const resync = s.resolveRegeneration(['CRON_SECRET'], ['CRON_SECRET'], new Set(['CRON_SECRET']), false);
+  assert.deepEqual(resync.regenerate, ['CRON_SECRET'], 'a dispatcher without the mirror gets a fresh pair');
+  assert.equal(s.mirrorName('shop-app'), 'CRON_SECRET_SHOP_APP');
+  assert.ok(s.isBuildPublic('NEXT_PUBLIC_SITE_URL') && !s.isBuildPublic('STRIPE_SECRET_KEY'));
+  assert.match(s.PLACEHOLDER, /status: 503/);
+  assert.match(s.PLACEHOLDER, /noindex/);
+});

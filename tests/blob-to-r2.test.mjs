@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { copyStore, r2KeyPath, blobKey } from '../scripts/cf-migrate/blob-to-r2.mjs';
+import { copyStore, r2KeyPath, blobKey, withRetry } from '../scripts/cf-migrate/blob-to-r2.mjs';
 
 function fakes({ blobs, r2 = new Map(), failPut = false }) {
   const calls = [];
@@ -65,7 +65,7 @@ test('an existing different object is reported, not overwritten', async () => {
 
 test('a failed upload fails the run without touching Blob', async () => {
   const f = fakes({ blobs: [B('a.txt', 'x', 'text/plain')], failPut: true });
-  const rep = await copyStore({ token: 't', bucket: 'b', apply: true, fetchImpl: f.fetchImpl, apiBase: 'https://cf.test/client/v4' });
+  const rep = await copyStore({ token: 't', bucket: 'b', apply: true, fetchImpl: f.fetchImpl, retry: { sleep: async () => {} }, apiBase: 'https://cf.test/client/v4' });
   assert.equal(rep.failed, 1);
   assert.equal(rep.ok, false);
   assert.ok(!f.calls.some((c) => c.startsWith('DELETE')));
@@ -74,4 +74,32 @@ test('a failed upload fails the run without touching Blob', async () => {
 test('keys keep slashes and encode the rest', () => {
   assert.equal(r2KeyPath('a b/c#d.png'), 'a%20b/c%23d.png');
   assert.equal(blobKey({ url: 'https://x.public.blob.vercel-storage.com/a%20b/c.png' }), 'a b/c.png');
+});
+
+test('rate-limited R2 calls are retried with bounded backoff', async () => {
+  const f = fakes({ blobs: [B('a.txt', 'x', 'text/plain')] });
+  let limited = 2;
+  const flaky = async (input, init = {}) => {
+    if (new URL(String(input)).host === 'cf.test' && (init.method || 'GET') === 'GET' && limited-- > 0) return new Response('', { status: 429 });
+    return f.fetchImpl(input, init);
+  };
+  const rep = await copyStore({ token: 't', bucket: 'b', apply: true, fetchImpl: flaky, retry: { sleep: async () => {} }, apiBase: 'https://cf.test/client/v4' });
+  assert.equal(rep.copied, 1);
+  assert.equal(rep.ok, true);
+  let n = 0;
+  const always = withRetry(async () => { n++; return new Response('', { status: 429 }); }, { tries: 3, sleep: async () => {} });
+  assert.equal((await always('https://cf.test/x')).status, 429);
+  assert.equal(n, 3);
+  let m = 0;
+  const notFound = withRetry(async () => { m++; return new Response('', { status: 404 }); }, { sleep: async () => {} });
+  assert.equal((await notFound('https://cf.test/x')).status, 404);
+  assert.equal(m, 1);
+});
+
+test('only the listed keys are processed', async () => {
+  const f = fakes({ blobs: [B('a.txt', 'x', 'text/plain'), B('b.txt', 'y', 'text/plain')] });
+  const rep = await copyStore({ token: 't', bucket: 'b', apply: true, onlyKeys: new Set(['b.txt']), fetchImpl: f.fetchImpl, apiBase: 'https://cf.test/client/v4' });
+  assert.equal(rep.objects, 1);
+  assert.deepEqual([...f.r2.keys()], ['b.txt']);
+  assert.ok(!f.calls.some((c) => c.includes('/a.txt')));
 });

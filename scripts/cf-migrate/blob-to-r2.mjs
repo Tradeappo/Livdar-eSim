@@ -20,12 +20,16 @@
 //
 // Usage:
 //   node scripts/cf-migrate/blob-to-r2.mjs --blob-token-env BLOB_TOKEN --bucket NAME
-//        [--account ID] [--prefix p/] [--apply] [--overwrite] [--json report.json]
+//        [--account ID] [--prefix p/] [--only-keys file] [--apply] [--overwrite] [--json report.json]
+// --only-keys: a file with one pathname per line; every other object is left out of the run
+// (for example the failures of an earlier run, so the rest is not downloaded again).
+// R2 calls that hit the Cloudflare API rate limit (HTTP 429) or a 5xx are retried a bounded
+// number of times with backoff (Retry-After when given); anything else fails at once.
 // Exit codes: 0 everything present and identical in R2 (or dry run done), 1 differences or
 // failures, 2 usage.
 
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const BLOB_API = 'https://blob.vercel-storage.com';
 const DEFAULT_ACCOUNT = '6399a10eac8a470f6a2d98a589e767c4';
@@ -63,7 +67,20 @@ async function readBlob(blob, token, fetchImpl) {
   return { body: Buffer.from(await r.arrayBuffer()), contentType: r.headers.get('content-type'), cacheControl: r.headers.get('cache-control') };
 }
 
-function r2Client({ account, bucket, apiBase, fetchImpl }) {
+// Bounded retry for the Cloudflare API: 429 and 5xx only, at most `tries` attempts in all.
+export function withRetry(fetchImpl, { tries = 6, baseMs = 2000, maxMs = 60000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  return async (input, init) => {
+    for (let i = 1; ; i++) {
+      const r = await fetchImpl(input, init);
+      if ((r.status !== 429 && r.status < 500) || i >= tries) return r;
+      const after = Number(r.headers.get('retry-after'));
+      await sleep(Math.min(maxMs, after > 0 ? after * 1000 : baseMs * 2 ** (i - 1)));
+    }
+  };
+}
+
+function r2Client({ account, bucket, apiBase, fetchImpl: rawFetch, retry = {} }) {
+  const fetchImpl = withRetry(rawFetch, retry);
   const base = `${apiBase.replace(/\/$/, '')}/accounts/${account}/r2/buckets/${encodeURIComponent(bucket)}/objects/`;
   const auth = { authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN || 'injected-by-proxy'}` };
   return {
@@ -84,9 +101,10 @@ function r2Client({ account, bucket, apiBase, fetchImpl }) {
   };
 }
 
-export async function copyStore({ token, bucket, account = DEFAULT_ACCOUNT, prefix = '', apply = false, overwrite = false, apiBase = process.env.CLOUDFLARE_API_BASE_URL || 'https://api.cloudflare.com/client/v4', fetchImpl = fetch, log = () => {} }) {
-  const r2 = r2Client({ account, bucket, apiBase, fetchImpl });
-  const blobs = await listBlobs({ token, prefix, fetchImpl });
+export async function copyStore({ token, bucket, account = DEFAULT_ACCOUNT, prefix = '', onlyKeys = null, apply = false, overwrite = false, apiBase = process.env.CLOUDFLARE_API_BASE_URL || 'https://api.cloudflare.com/client/v4', fetchImpl = fetch, retry = {}, log = () => {} }) {
+  const r2 = r2Client({ account, bucket, apiBase, fetchImpl, retry });
+  const listed = await listBlobs({ token, prefix, fetchImpl });
+  const blobs = onlyKeys ? listed.filter((b) => onlyKeys.has(blobKey(b))) : listed;
   const report = { bucket, apply, objects: blobs.length, bytes: 0, copied: 0, identical: 0, wouldCopy: 0, differs: 0, failed: 0, items: [] };
   for (const blob of blobs) {
     const key = blobKey(blob);
@@ -125,11 +143,12 @@ if (isMain) {
   const tokenEnv = arg('--blob-token-env');
   const bucket = arg('--bucket');
   if (!tokenEnv || !bucket || !process.env[tokenEnv]) {
-    console.error('usage: --blob-token-env VAR --bucket NAME [--account ID] [--prefix p/] [--apply] [--overwrite] [--json file]');
+    console.error('usage: --blob-token-env VAR --bucket NAME [--account ID] [--prefix p/] [--only-keys file] [--apply] [--overwrite] [--json file]');
     process.exit(2);
   }
   const report = await copyStore({
     token: process.env[tokenEnv], bucket, account: arg('--account') || DEFAULT_ACCOUNT, prefix: arg('--prefix') || '',
+    onlyKeys: arg('--only-keys') ? new Set(readFileSync(arg('--only-keys'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)) : null,
     apply: argv.includes('--apply'), overwrite: argv.includes('--overwrite'), log: (l) => console.log(l),
   });
   const { items, ...summary } = report;

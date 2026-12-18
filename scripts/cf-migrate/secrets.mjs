@@ -15,7 +15,9 @@
 //      "project:KEY" overrides it for one project. Read once, never echoed.
 //   Vercel "sensitive" values are never extracted from Vercel by any route (no build-log
 //   tricks): `owner-list` prints the deduplicated names that only their providers can supply.
-//   Nothing is regenerated: some "internal" secrets sign links already sent to customers.
+//   4. regeneration, only for REGENERABLE names the map entry allows (secrets used only between
+//      our own systems). Everything else keeps its value: some sign links already sent to
+//      customers.
 //
 // Deduplication: values are compared through an HMAC keyed with a random per-run key, so the
 // report can say "these 5 names across 4 projects are one credential" without revealing it.
@@ -25,16 +27,31 @@
 //   owner-list --inventory env-inventory.json [--neon-projects a,b]  offline: what only the
 //              owner can supply, one line per credential name, grouped by provider
 //   migrate    --map portfolio.json [--project name]... [--values-file f] [--apply]
-//           [--public-env-dir dir]
+//           [--create-workers] [--public-env-dir dir]
 //
 // portfolio.json (keep it private, it names every project):
-//   [{ "project": "<vercel project id or name>", "worker": "<worker script name>", "skip": [],
+//   [{ "project": "<vercel project id or name>", "worker": "<worker script name>",
+//      "skip": [],        obsolete names: not read by the code any more, build-only, dev keys
+//      "cutover": [],     names set only at cutover from the new provider (database URLs from
+//                         the independent Neon project, Blob tokens replaced by R2 bindings)
+//      "regenerate": [],  names from REGENERABLE that may get a new random value when no
+//                         supported mechanism can read the current one
+//      "set": { "NAME": "value" },  non-secret values for write-only names, recovered from a
+//                         verified public source (a site URL from the production domain)
+//      "cronDispatcher": "<worker>",  optional: CRON_SECRET is mirrored there as
+//                         CRON_SECRET_<WORKER>, so the dispatcher and the app always agree
 //      "neon": { "projectId": "...", "branchId": "...", "database": "...", "role": "..." } }]
-// --public-env-dir writes <dir>/<worker>.env with NEXT_PUBLIC_* values only (public by design,
-// they ship in client JavaScript) for the Cloudflare build, which inlines them.
+// NEXT_PUBLIC_* values are never Worker secrets: the build inlines them, so --public-env-dir
+// writes <dir>/<worker>.env with them (public by design, they ship in client JavaScript).
+// --create-workers: a production Worker that does not exist yet gets an inert placeholder (503
+// to every request, workers.dev and preview URLs off, no route), only so that it can hold
+// secrets before the real deploy. It is not a cutover: no hostname reaches it. Secrets survive
+// the later deploy of the real application under the same name.
+// After --apply the Worker's secret names are read back and compared with what was written.
 //
 // Environment: VERCEL_TOKEN, VERCEL_TEAM_ID, NEON_API_KEY (when a map entry has neon), and for --apply CLOUDFLARE_API_TOKEN,
-// CLOUDFLARE_ACCOUNT_ID. Exit codes: 0 complete, 1 names still missing, 2 usage or API error.
+// CLOUDFLARE_ACCOUNT_ID. Exit codes: 0 complete, 1 names still missing, 2 usage or API error or a
+// name absent after apply.
 
 import crypto from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -110,6 +127,26 @@ export function suppliedValue(supplied, project, worker, key) {
   return undefined;
 }
 
+// Write-only names that a new random value may replace (only names in REGENERABLE that the map
+// entry allows). A name the Worker already holds keeps its value, unless it is CRON_SECRET and
+// the dispatcher lacks its mirror: then both get one new value, so they always agree.
+export function resolveRegeneration(missing, allowed = [], existing = new Set(), mirrorPresent = true) {
+  const out = { regenerate: [], keep: [], missing: [] };
+  for (const n of missing) {
+    if (!REGENERABLE.has(n) || !allowed.includes(n)) out.missing.push(n);
+    else if (existing.has(n) && (n !== 'CRON_SECRET' || mirrorPresent)) out.keep.push(n);
+    else out.regenerate.push(n);
+  }
+  return out;
+}
+
+// Names that become Worker secrets: everything except NEXT_PUBLIC_* (inlined at build time).
+export const isBuildPublic = (name) => name.startsWith('NEXT_PUBLIC_');
+export const mirrorName = (worker) => `CRON_SECRET_${worker.toUpperCase().replace(/[^A-Z0-9]/g, '_')}`;
+
+// The inert script a not-yet-deployed production Worker holds until the real deploy.
+export const PLACEHOLDER = "export default { fetch() { return new Response('Not deployed yet', { status: 503, headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } }); } };\n";
+
 // ---------------------------------------------------------------- dedup (pure, tested)
 
 // entries: [{ project, name, value }] -> groups of 2+ entries that hold the same value.
@@ -172,6 +209,25 @@ async function cloudflare(method, path, body) {
   return json.result;
 }
 
+async function workerExists(name) {
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/${name}/settings`, { headers: { authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` } });
+  if (res.status === 404) return false;
+  if (!res.ok) throw new Error(`Cloudflare GET /workers/scripts/${name}/settings -> HTTP ${res.status}`);
+  return true;
+}
+
+async function createPlaceholder(name) {
+  const form = new FormData();
+  form.append('metadata', JSON.stringify({ main_module: 'placeholder.mjs', compatibility_date: '2026-12-17' }));
+  form.append('placeholder.mjs', new Blob([PLACEHOLDER], { type: 'application/javascript+module' }), 'placeholder.mjs');
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/${name}`, { method: 'PUT', headers: { authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, body: form });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.success === false) throw new Error(`Cloudflare PUT /workers/scripts/${name} -> HTTP ${res.status} ${(json.errors || []).map((e) => e.code).join(',')}`);
+  await cloudflare('POST', `/workers/scripts/${name}/subdomain`, { enabled: false, previews_enabled: false });
+}
+
+const secretNames = async (worker) => new Set((await cloudflare('GET', `/workers/scripts/${worker}/secrets`)).map((x) => x.name));
+
 async function neonUris(n) {
   const q = (pooled) => new URLSearchParams({ branch_id: n.branchId, database_name: n.database, role_name: n.role, pooled: String(pooled) });
   const get = async (pooled) => {
@@ -224,11 +280,21 @@ async function cmdMigrate() {
   const runKey = crypto.randomBytes(32);
   const all = []; let missingTotal = 0;
 
+  const created = new Set();
+  const ensure = async (name) => {
+    if (created.has(name) || await workerExists(name)) return true;
+    if (!flag('--create-workers')) return false;
+    await createPlaceholder(name); created.add(name);
+    console.log(`created placeholder Worker ${name} (503, workers.dev off, no route)`);
+    return true;
+  };
+  let problems = 0;
+
   for (const m of map) {
     const proj = await vercel('GET', `/v9/projects/${encodeURIComponent(m.project)}`);
     const { envs } = await vercel('GET', `/v10/projects/${encodeURIComponent(m.project)}/env`);
-    const { readable, writeOnly } = classify(envs, { target: 'production', skip: m.skip || [] });
-    const values = new Map(); const source = { api: [], neon: [], file: [], missing: [] };
+    const { readable, writeOnly } = classify(envs, { target: 'production', skip: [...(m.skip || []), ...(m.cutover || [])] });
+    const values = new Map(); const source = { api: [], neon: [], set: [], file: [], regenerated: [], kept: [], missing: [] };
     for (const e of readable) {
       const { value } = await vercel('GET', `/v1/projects/${encodeURIComponent(m.project)}/env/${e.id}`);
       values.set(e.key, value ?? ''); source.api.push(e.key);
@@ -241,12 +307,39 @@ async function cmdMigrate() {
       need = need.filter((n) => !derived.has(n));
       derived.clear();
     }
+    // Non-secret values the map states, recovered from a verified public source (for example
+    // a site URL from the project's production domain and the live canonical link).
+    for (const n of need) if (m.set && m.set[n] !== undefined) { values.set(n, m.set[n]); source.set.push(n); }
+    need = need.filter((n) => !(m.set && m.set[n] !== undefined));
+    const unresolved = [];
     for (const n of need) {
       const v = suppliedValue(supplied, m.project, m.worker, n);
-      if (v !== undefined) { values.set(n, v); source.file.push(n); } else source.missing.push(n);
+      if (v !== undefined) { values.set(n, v); source.file.push(n); } else unresolved.push(n);
     }
 
-    if (apply) for (const [name, text] of values) await cloudflare('PUT', `/workers/scripts/${m.worker}/secrets`, { name, text, type: 'secret_text' });
+    const exists = apply ? await ensure(m.worker) : await workerExists(m.worker);
+    if (apply && !exists) { console.error(`${m.worker}: no such Worker (pass --create-workers)`); return 2; }
+    const existing = exists ? await secretNames(m.worker) : new Set();
+    const disp = m.cronDispatcher;
+    const dispExists = disp ? (apply ? await ensure(disp) : await workerExists(disp)) : false;
+    const dispHas = disp && dispExists ? (await secretNames(disp)).has(mirrorName(m.worker)) : !disp;
+    const r = resolveRegeneration(unresolved, m.regenerate || [], existing, dispHas);
+    for (const n of r.regenerate) { values.set(n, crypto.randomBytes(32).toString('hex')); source.regenerated.push(n); }
+    source.kept.push(...r.keep); source.missing.push(...r.missing);
+
+    const toWorker = [...values].filter(([k]) => !isBuildPublic(k));
+    if (apply) {
+      for (const [name, text] of toWorker) await cloudflare('PUT', `/workers/scripts/${m.worker}/secrets`, { name, text, type: 'secret_text' });
+      if (disp && values.has('CRON_SECRET')) await cloudflare('PUT', `/workers/scripts/${disp}/secrets`, { name: mirrorName(m.worker), text: values.get('CRON_SECRET'), type: 'secret_text' });
+      // Read the names back: every name written (or kept) must be there.
+      const now = await secretNames(m.worker);
+      const expected = [...toWorker.map(([k]) => k), ...source.kept];
+      const absent = expected.filter((k) => !now.has(k));
+      const extra = [...now].filter((k) => !expected.includes(k));
+      if (disp && (values.has('CRON_SECRET') || source.kept.includes('CRON_SECRET')) && !(await secretNames(disp)).has(mirrorName(m.worker))) absent.push(`${disp}:${mirrorName(m.worker)}`);
+      problems += absent.length;
+      console.log(`  verified ${m.worker}: ${now.size} secret names; absent ${absent.length}${absent.length ? ' (' + absent.join(' ') + ')' : ''}; not written by this run ${extra.length}${extra.length ? ' (' + extra.sort().join(' ') + ')' : ''}`);
+    }
     const pub = [...values].filter(([k]) => k.startsWith('NEXT_PUBLIC_'));
     if (arg('--public-env-dir') && pub.length) {
       mkdirSync(arg('--public-env-dir'), { recursive: true });
@@ -254,13 +347,15 @@ async function cmdMigrate() {
     }
     for (const [name, value] of values) all.push({ project: m.worker, name, value });
     missingTotal += source.missing.length;
-    console.log(`${apply ? 'APPLIED' : 'DRY RUN'} ${proj.name} -> ${m.worker}: api ${source.api.length}, neon ${source.neon.length}, file ${source.file.length}, missing ${source.missing.length}${source.missing.length ? ' (' + source.missing.sort().join(' ') + ')' : ''}`);
+    const pubCount = [...values.keys()].filter(isBuildPublic).length;
+    console.log(`${apply ? 'APPLIED' : 'DRY RUN'} ${proj.name} -> ${m.worker}${exists ? '' : ' (Worker not created yet)'}: worker secrets ${toWorker.length}, build-time public ${pubCount}; from api ${source.api.length}, neon ${source.neon.length}, set ${source.set.length}, file ${source.file.length}, regenerated ${source.regenerated.length}${source.regenerated.length ? ' (' + source.regenerated.join(' ') + ')' : ''}, kept ${source.kept.length}; excluded obsolete ${(m.skip || []).length}, at cutover ${(m.cutover || []).length}; missing ${source.missing.length}${source.missing.length ? ' (' + source.missing.sort().join(' ') + ')' : ''}`);
     values.clear();
   }
   const groups = sharedValueGroups(all, runKey);
   all.length = 0;
   console.log(`shared credentials (same value under several names or projects): ${groups.length}`);
   groups.forEach((g, i) => console.log(`  credential ${i + 1}: ${g.join(', ')}`));
+  if (problems) { console.error(`${problems} secret names absent after apply`); return 2; }
   return missingTotal ? 1 : 0;
 }
 
