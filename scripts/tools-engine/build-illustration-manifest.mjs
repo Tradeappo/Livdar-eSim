@@ -141,6 +141,7 @@ const C = {
   'glove-size-chart': ['Glove sizes', 'a tape measure wrapped around an open hand beside a pair of gloves'],
   'kids-clothing-size-chart': ['Kids clothing sizes', 'a height chart on a wall with a small child\'s shirt and trousers folded beside it'],
   'emergency-fund-calculator': ['Emergency fund', 'a glass jar of coins on a shelf next to a calendar with six months marked'],
+  'square-footage-calculator': ['Square footage', 'a floor plan of a small flat drawn on paper with a tape measure and a pencil lying across it'],
   'credit-card-interest-calculator': ['Card interest', 'a payment card above a downward stepping balance chart'],
   'compound-interest-calculator': ['Compound interest', 'a small plant growing from a jar of coins'],
   'moon-phase': ['Moon phases', 'a row of moon phases from crescent to full over a night sky'],
