@@ -276,7 +276,7 @@ HV003,btu-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication Breadcrum
 HV004,inches-to-fraction-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,5,pass
 AU001,tire-size-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
 AU002,fuel-economy-calculator,engine,HOLD,travel,low,en pl,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
-AU003,ethanol-vs-gasoline-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
+AU003,ethanol-vs-gasoline-calculator,engine,HOLD,everyday,low,en pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
 AU004,bike-gear-ratio-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,1,pulse + stay,7,pass
 DS001,data-size-converter,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,0,pulse + stay,2,pass
 DS002,download-time-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,2,pass
@@ -289,7 +289,7 @@ MM002,closing-cost-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB c
 MM003,annuity-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
 MM004,budget-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,22,pass
 MM005,pension-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
-MM006,prorated-salary-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,29,pass
+MM006,prorated-salary-calculator,engine,HOLD,work,low,en pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,29,pass
 MM007,dividend-yield-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,21,pass
 MM008,savings-rate-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
 MM009,break-even-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
