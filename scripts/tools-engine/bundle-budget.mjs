@@ -12,7 +12,7 @@
 // 2. No chunk carries the slug of a localized page: translations reach the
 //    browser only through the page of their own language.
 // 3. With --artifact, no file of the production export names a localized
-//    page: nothing unpublished ships.
+//    page that is not approved: nothing unpublished ships.
 // 4. With --artifact, Cloudflare Workers static asset limits with margin (agreed
 //    with the migration session): fewer than 10,000 files (Free plan limit
 //    20,000), no file over 5 MiB (limit 25 MiB), under 100 MiB in all.
@@ -22,7 +22,7 @@
 //    Vercel. They must go through /toolkit-assets/toolkit/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { LOCALIZED_PAGES } from '../../lib/tools-engine/i18n/index.js';
+import { LOCALIZED_PAGES, isLocalizationApproved } from '../../lib/tools-engine/i18n/index.js';
 
 const BUDGET_KB = 500;
 const MAX_FILES = 10000, MAX_FILE_MIB = 5, MAX_TOTAL_MIB = 100;
@@ -40,8 +40,11 @@ const files = (dir, re) => {
   return out;
 };
 // Slugs long and specific enough not to occur by chance in code or English.
-const slugs = LOCALIZED_PAGES.filter((p) => p.slug !== p.enSlug && p.slug.length > 8).map((p) => `${p.lang}/${p.slug}`);
-const slugHits = (text) => slugs.filter((s) => text.includes(s.split('/')[1]));
+const named = (pages) => pages.filter((p) => p.slug !== p.enSlug && p.slug.length > 8).map((p) => `${p.lang}/${p.slug}`);
+const slugs = named(LOCALIZED_PAGES);
+// The production export may name approved localizations (their pages and hreflang ship); never the others.
+const unpublished = named(LOCALIZED_PAGES.filter((p) => !isLocalizationApproved(p)));
+const slugHits = (text, list = slugs) => list.filter((s) => text.includes(s.split('/')[1]));
 
 const problems = [];
 const chunkDir = path.join(root, '.next/static/chunks');
@@ -62,7 +65,7 @@ if (process.argv.includes('--artifact')) {
   if (!art.length) problems.push('no artifacts/toolkit-static: run the production export first');
   let n = 0;
   for (const f of art) {
-    const hits = slugHits(fs.readFileSync(f, 'utf8'));
+    const hits = slugHits(fs.readFileSync(f, 'utf8'), unpublished);
     if (hits.length) { n += hits.length; problems.push(`${path.relative(root, f)} names unpublished localized pages: ${hits.slice(0, 3).join(', ')}`); }
   }
   const all = files(path.join(root, 'artifacts/toolkit-static'), /./);

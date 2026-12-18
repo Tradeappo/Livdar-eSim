@@ -120,13 +120,28 @@ test('the default currency follows the market when the tool asks for one', () =>
   assert.equal(engineToolBySlug('salary-converter').inputs.find((f) => f.name === 'currency').default, 'EUR');
 });
 
-test('publication: nothing localized is routed, indexable or in hreflang on production', () => {
-  assert.deepEqual(APPROVED_LOCALIZATIONS, []);
-  assert.deepEqual(routedLocalizedPages(PROD), []);
-  for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
-  for (const p of LOCALIZED_PAGES) assert.equal(toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD), null);
+// Production publishes exactly the approved localizations (none on the work
+// branch; the Wave 0 set on its release branch), and only of tools that are
+// themselves published: a HOLD tool never gets a localized page in production.
+test('publication: production routes, indexes and links in hreflang exactly the approved localizations', () => {
+  const key = (p) => `${p.lang}:${p.enSlug}`;
+  const approved = new Set(APPROVED_LOCALIZATIONS);
+  assert.equal(approved.size, APPROVED_LOCALIZATIONS.length, 'no duplicate approval');
+  for (const k of approved) {
+    const p = LOCALIZED_PAGES.find((x) => key(x) === k);
+    assert.ok(p, `approved localization without a page: ${k}`);
+    if (p.kind === 'engine') assert.equal(engineToolBySlug(p.enSlug).status, 'APPROVED', `${k}: its English tool is not published`);
+  }
+  assert.deepEqual(routedLocalizedPages(PROD).map(key).sort(), [...approved].sort());
+  for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: approved.has(key(p)), follow: true }, key(p));
+  for (const p of LOCALIZED_PAGES) {
+    const alt = toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD);
+    const langs = LOCALIZED_PAGES.filter((x) => x.enSlug === p.enSlug && approved.has(key(x))).map((x) => x.lang);
+    if (!langs.length) assert.equal(alt, null, key(p));
+    else assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...langs].sort(), key(p));
+  }
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 368);
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 0);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
 });
@@ -142,13 +157,23 @@ test('interface strings are complete in every language and carry no dash variant
   assert.ok(!DASH.test(all));
 });
 
-test('sitemaps: one English toolkit file today; a language file and hreflang appear only after approval', async () => {
+test('sitemaps: one English toolkit file, plus a language file and hreflang only for approved localizations', async () => {
   const { toolkitSitemapIds, localizedToolkitSitemapEntries, toolkitSitemapEntries } = await import('../lib/toolkit/sitemap.js');
-  assert.deepEqual(toolkitSitemapIds(PROD), ['en-toolkit']);
-  assert.deepEqual(localizedToolkitSitemapEntries('de', PROD), []);
-  const before = toolkitSitemapEntries();
-  assert.ok(before.every((e) => !e.alternates), 'no hreflang while nothing localized is published');
-  // Simulated approval of one page, then undone.
+  const langs = [...new Set(APPROVED_LOCALIZATIONS.map((k) => k.split(':')[0]))];
+  assert.deepEqual([...toolkitSitemapIds(PROD)].sort(), ['en-toolkit', ...langs.map((l) => `${l}-toolkit`)].sort());
+  for (const l of langs) assert.equal(localizedToolkitSitemapEntries(l, PROD).length - 1, APPROVED_LOCALIZATIONS.filter((k) => k.startsWith(l + ':')).length, l);
+  if (!APPROVED_LOCALIZATIONS.length) assert.ok(toolkitSitemapEntries().every((e) => !e.alternates), 'no hreflang while nothing localized is published');
+  if (APPROVED_LOCALIZATIONS.length) {
+    // Release state: every localized entry is an approved page with its hreflang cluster.
+    for (const l of langs) for (const e of localizedToolkitSitemapEntries(l, PROD).slice(1)) {
+      const p = LOCALIZED_PAGES.find((x) => x.lang === l && e.url === `https://livdar.com/${l}/toolkit/${x.slug}/`);
+      assert.ok(p && APPROVED_LOCALIZATIONS.includes(`${l}:${p.enSlug}`), e.url);
+      assert.equal(e.alternates.languages.en, `https://livdar.com/en/toolkit/${p.enSlug}/`);
+      assert.equal(e.alternates.languages['x-default'], `https://livdar.com/en/toolkit/${p.enSlug}/`);
+    }
+    return;
+  }
+  // Work branch: simulated approval of one page, then undone.
   APPROVED_LOCALIZATIONS.push('de:salary-converter');
   try {
     assert.deepEqual(toolkitSitemapIds(PROD), ['en-toolkit', 'de-toolkit']);
@@ -180,8 +205,8 @@ test('edge: the localized path list matches the packs, and the market redirect l
   const prod = { VERCEL_ENV: 'production' };
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', {}), true);
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/', {}), true);
-  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', prod), false);
-  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', { LIVDAR_ENGINE_PREVIEW: '0' }), false);
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', prod), edge.APPROVED_LOCALIZED_SLUGS.includes('ja:jisa-keisan'));
+  assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/jisa-keisan/', { LIVDAR_ENGINE_PREVIEW: '0' }), edge.APPROVED_LOCALIZED_SLUGS.includes('ja:jisa-keisan'));
   // On previews the edge checks the language only; the page (dynamicParams
   // false) answers 404 for a slug it does not have. Production is unchanged.
   assert.equal(edge.isLocalizedToolkitPath('/ja/toolkit/schengen-calculator/', {}), true);
@@ -189,7 +214,9 @@ test('edge: the localized path list matches the packs, and the market redirect l
   assert.deepEqual([...edge.TOOLKIT_LANGS].sort(), [...new Set(LOCALIZED_PAGES.map((p) => p.lang))].sort());
   assert.equal(edge.isLocalizedToolkitPath('/nl/toolkit/', {}), false);
   assert.equal(edge.isLocalizedToolkitPath('/fr/toolkit/convertir-kg-en-livres/', {}), true);
-  assert.equal(edge.isLocalizedToolkitPath('/it/toolkit/calcolo-ore-lavorate/', prod), false);
+  assert.equal(edge.isLocalizedToolkitPath('/it/toolkit/calcolo-ore-lavorate/', prod), edge.APPROVED_LOCALIZED_SLUGS.includes('it:calcolo-ore-lavorate'));
+  for (const k of edge.APPROVED_LOCALIZED_SLUGS) { const [l, sl] = k.split(':'); assert.equal(edge.isLocalizedToolkitPath(`/${l}/toolkit/${sl}/`, prod), true, k); }
+  assert.equal(edge.APPROVED_LOCALIZED_SLUGS.length, edge.APPROVED_LOCALIZATIONS.length);
   // decide() reads process.env; in tests that is a preview.
   if (process.env.VERCEL_ENV !== 'production' && process.env.LIVDAR_ENGINE_PREVIEW !== '0') {
     assert.equal(decide('/pt/toolkit/aeroporto-mais-proximo/', null).action, 'pass');
