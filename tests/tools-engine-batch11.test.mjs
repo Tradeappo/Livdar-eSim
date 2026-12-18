@@ -2,7 +2,7 @@
 // edges a reader can reach from the form.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces } from '../lib/tools-engine/engines/batch11.js';
+import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds } from '../lib/tools-engine/engines/batch11.js';
 
 test('unit price: per kg across units, cheapest pack and saving', () => {
   const r = unitPrice({ priceA: 2.49, qtyA: 500, unitA: 'g', priceB: 4.29, qtyB: 1, unitB: 'kg', priceC: 0, qtyC: 0, unitC: 'g' }).values;
@@ -114,4 +114,12 @@ test('unit pairs: cm and feet, litres and fluid ounces, pounds and ounces', () =
   assert.equal(poundsOunces({ value: 2.5, from: 'lb' }).values.headline.n, 40);
   assert.equal(poundsOunces({ value: 12, from: 'oz' }).values.headline.n, 0.75);
   assert.throws(() => poundsOunces({ value: -1, from: 'lb' }));
+});
+
+test('more unit pairs: inches and mm, feet and inches, metres and yards, grams and pounds', () => {
+  assert.equal(inchesMm({ value: 0.25, from: 'in' }).values.headline.n, 6.35);
+  assert.equal(feetInchesPair({ value: 5.5, from: 'ft' }).values.headline.n, 66);
+  assert.equal(feetInchesPair({ value: 70, from: 'in' }).values.feetInches, '5 ft 10 in');
+  assert.equal(Math.round(metresYards({ value: 100, from: 'm' }).values.headline.n * 100) / 100, 109.36);
+  assert.equal(gramsPounds({ value: 1, from: 'lb' }).values.headline.n, 453.59237);
 });

@@ -145,6 +145,10 @@ J0011,grams-to-ounces,Grams to Ounces,UNITS,massConvert,HOLD,low,true,,false,nis
 J0012,cm-to-feet,Cm to Feet,UNITS,cmFeet,HOLD,low,true,,false,nistUnits
 J0013,liters-to-ounces,Liters to Ounces,UNITS,litresOunces,HOLD,low,true,,false,nistUnits
 J0014,pounds-to-ounces,Pounds to Ounces,UNITS,poundsOunces,HOLD,low,true,,false,nistUnits
+J0015,inches-to-mm,Inches to mm,UNITS,inchesMm,HOLD,low,true,,false,nistUnits
+J0016,feet-to-inches,Feet to Inches,UNITS,feetInchesPair,HOLD,low,true,,false,nistUnits
+J0017,meters-to-yards,Meters to Yards,UNITS,metresYards,HOLD,low,true,,false,nistUnits
+J0018,grams-to-pounds,Grams to Pounds,UNITS,gramsPounds,HOLD,low,true,,false,nistUnits
 K0001,ring-size-converter,Ring Size Converter,EVERYDAY,ringSize,HOLD,low,true,,false,
 K0002,grams-to-cups-converter,Grams to Cups Converter,EVERYDAY,cookingConvert,HOLD,low,true,,false,
 K0003,hijri-date-converter,Hijri Date Converter,EVERYDAY,hijriDate,HOLD,low,true,,false,
