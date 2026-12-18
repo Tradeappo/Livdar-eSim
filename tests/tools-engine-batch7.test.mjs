@@ -53,3 +53,14 @@ test('land units: hectare and international acre', () => {
   assert.equal(v.headline.u, 'acre');
   assert.equal(floorArea({ area: 1, unit: 'acre', price: 0 }).values.m2.n, 4046.86);
 });
+
+test('units: feet and yards in the distance converter, US quart in volume (exact NIST factors)', async () => {
+  const { distanceConvert, volumeConvert } = await import('../lib/tools-engine/engines/units.js');
+  const mi = distanceConvert({ value: 1, from: 'mi' }).values;
+  assert.ok(Math.abs(mi.ft.n - 5280) < 1e-9 && Math.abs(mi.yd.n - 1760) < 1e-9);
+  const ft = distanceConvert({ value: 1000, from: 'ft' }).values;
+  assert.equal(ft.headline.u, 'm');
+  assert.ok(Math.abs(ft.headline.n - 304.8) < 1e-9 && Math.abs(ft.km.n - 0.3048) < 1e-12);
+  const qt = volumeConvert({ value: 4, from: 'qtUs' }).values;
+  assert.ok(Math.abs(qt.galUs.n - 1) < 1e-12 && Math.abs(qt.l.n - 3.785411784) < 1e-12);
+});
