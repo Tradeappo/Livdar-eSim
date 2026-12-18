@@ -73,10 +73,11 @@ function r2Client({ account, bucket, apiBase, fetchImpl }) {
       if (!r.ok) throw new Error(`r2 get failed: HTTP ${r.status}`);
       return Buffer.from(await r.arrayBuffer());
     },
-    async put(key, body, { contentType, cacheControl, blobUrl }) {
+    async put(key, body, { contentType, cacheControl, blobUrl, sha }) {
       const headers = { ...auth, 'content-type': contentType || 'application/octet-stream', 'content-length': String(body.length) };
       if (cacheControl) headers['cache-control'] = cacheControl;
       if (blobUrl) headers['x-amz-meta-blob-url'] = blobUrl;
+      if (sha) headers['x-amz-meta-blob-sha256'] = sha;
       const r = await fetchImpl(base + r2KeyPath(key), { method: 'PUT', headers, body });
       if (!r.ok) throw new Error(`r2 put failed: HTTP ${r.status}`);
     },
@@ -89,18 +90,20 @@ export async function copyStore({ token, bucket, account = DEFAULT_ACCOUNT, pref
   const report = { bucket, apply, objects: blobs.length, bytes: 0, copied: 0, identical: 0, wouldCopy: 0, differs: 0, failed: 0, items: [] };
   for (const blob of blobs) {
     const key = blobKey(blob);
-    const item = { key, size: blob.size ?? null, status: '' };
+    const item = { key, size: blob.size ?? null, contentType: blob.contentType ?? null, uploadedAt: blob.uploadedAt ?? null, status: '' };
     report.bytes += blob.size || 0;
     try {
       const src = await readBlob(blob, token, fetchImpl);
+      if (blob.size != null && src.body.length !== blob.size) throw new Error(`downloaded ${src.body.length} bytes, listing says ${blob.size}`);
       item.size = src.body.length;
+      item.contentType = src.contentType || item.contentType;
       item.sha256 = sha256(src.body);
       const existing = await r2.get(key);
       if (existing && sha256(existing) === item.sha256) { item.status = 'identical'; report.identical++; }
       else if (existing && !overwrite) { item.status = 'differs'; report.differs++; }
       else if (!apply) { item.status = existing ? 'would-overwrite' : 'would-copy'; report.wouldCopy++; }
       else {
-        await r2.put(key, src.body, { contentType: src.contentType || blob.contentType, cacheControl: src.cacheControl, blobUrl: blob.url });
+        await r2.put(key, src.body, { contentType: src.contentType || blob.contentType, cacheControl: src.cacheControl, blobUrl: blob.url, sha: item.sha256 });
         const back = await r2.get(key);
         if (!back || back.length !== src.body.length || sha256(back) !== item.sha256) throw new Error('read-back mismatch');
         item.status = 'copied'; report.copied++;
