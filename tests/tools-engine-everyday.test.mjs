@@ -110,3 +110,39 @@ test('localized results: keys, spans and years read in the page language', async
   assert.equal(show('japanese-era-converter', 'ja', 'western'), '1990');
   assert.equal(show('percentage-calculator', 'en', 'headline'), '12');
 });
+
+test('batch 8: discounts stack by multiplication, never by addition', () => {
+  const r = v(e.discount({ price: 80, pct: 30, extraPct: 20 }));
+  close(r.final, 44.8); close(r.effectivePct, 44); close(v(e.discount({ price: 80, pct: 30 })).final, 56);
+});
+
+test('batch 8: shoe sizes match the standard charts and round trip', () => {
+  const r = v(e.shoeSize({ system: 'eu', size: 42 }));
+  assert.equal(r.uk, 8); assert.equal(r.usM, 9); assert.equal(r.usW, 10.5);
+  const f = v(e.shoeSize({ system: 'footCm', size: 26 }));
+  assert.equal(f.uk, 7.5); assert.equal(f.usM, 8.5);
+  assert.equal(v(e.shoeSize({ system: 'uk', size: 8 })).eu, 42);
+  assert.throws(() => e.shoeSize({ system: 'eu', size: 5 }), /below_min/);
+});
+
+test('batch 8: prorated rent by each method, capped at one month', () => {
+  const r = v(e.proratedRent({ rent: 1200, date: '2026-02-20', mode: 'moveIn', method: 'actual' }));
+  assert.equal(r.days, 9); close(r.amount, 385.71);
+  close(v(e.proratedRent({ rent: 950, date: '2026-03-10', mode: 'moveOut', method: 'banker' })).amount, 316.67);
+  close(v(e.proratedRent({ rent: 1000, date: '2026-01-01', mode: 'moveIn', method: 'banker' })).amount, 1000);
+});
+
+test('batch 8: sleep cycles wrap around midnight', () => {
+  const r = v(e.sleepCycles({ mode: 'wakeAt', time: '06:30' }));
+  assert.equal(r.best, '22:45'); assert.equal(r.rows[2].time, '00:15');
+  assert.equal(v(e.sleepCycles({ mode: 'sleepAt', time: '23:00' })).best, '06:45');
+});
+
+test('batch 8 tools pass the gate and run their examples', () => {
+  const b8 = PAGE_TOOLS.filter((t) => t.batch === 8);
+  assert.equal(b8.length, 4);
+  for (const t of b8) {
+    assert.ok(checkTool(t, PAGE_TOOLS).passed, t.slug);
+    for (const ex of t.examples) assert.ok(runTool(t, { ...resolveDefaults(t, { today: '2026-12-18' }), ...ex.input }, {}).ok, `${t.slug} ${ex.id}`);
+  }
+});

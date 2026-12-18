@@ -8639,6 +8639,181 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "G0001",
+      "slug": "discount-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "shopping",
+      "engine": "EVERYDAY",
+      "function": "discount",
+      "riskClass": "low",
+      "name": "Discount Calculator",
+      "title": "Discount Calculator: Sale Price, % Off and Extra Discounts | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "percentage-calculator",
+        "sales-tax-vat-calculator",
+        "vat-refund-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "G0002",
+      "slug": "shoe-size-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "everyday",
+      "family": "shopping",
+      "engine": "EVERYDAY",
+      "function": "shoeSize",
+      "riskClass": "low",
+      "name": "Shoe Size Converter",
+      "title": "Shoe Size Converter: EU, UK, US and Japan Sizes | LIVDAR",
+      "inputs": [
+        {
+          "name": "system",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "discount-calculator",
+        "sales-tax-vat-calculator",
+        "vat-refund-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "G0003",
+      "slug": "prorated-rent-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "proratedRent",
+      "riskClass": "low",
+      "name": "Prorated Rent Calculator",
+      "title": "Prorated Rent Calculator: Rent for a Partial Month | LIVDAR",
+      "inputs": [
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "move-in-cost-calculator",
+        "rent-increase-calculator",
+        "rent-split-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "G0004",
+      "slug": "sleep-cycle-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_MEASURED",
+      "category": "travel",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "sleepCycles",
+      "riskClass": "low",
+      "name": "Sleep Cycle Calculator",
+      "title": "Sleep Cycle Calculator: Best Time to Sleep or Wake Up | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "time",
+          "advanced": false
+        },
+        {
+          "name": "fallAsleepMin",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "cycleMin",
+          "type": "integer",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "time-zone-converter",
+        "flight-arrival-time-calculator",
+        "week-number"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
