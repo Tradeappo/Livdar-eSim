@@ -68,9 +68,15 @@ const buildEnv = {
   // Defence in depth for the Tools Engine (feature branch): its routing still reads VERCEL_ENV,
   // which is empty here, so without this a production export would route HOLD/BLOCKED tools.
   ...(TARGET === 'production' ? { LIVDAR_ENGINE_PREVIEW: '0' } : {}),
+  // Toolkit public files (illustrations, place index) are served under the asset prefix, so the
+  // artifact never depends on the Vercel origin for /toolkit/* (lib/toolkit/public-base.js).
+  NEXT_PUBLIC_TOOLKIT_PUBLIC_BASE: `${ASSET_PREFIX}/toolkit`,
   NEXT_TELEMETRY_DISABLED: '1',
   NODE_ENV: 'production',
 };
+// The environment the Toolkit's own modules see when this script asks what the build publishes.
+const pubEnv = { LIVDAR_DEPLOY_ENV: TARGET, VERCEL_ENV: '', ...(TARGET === 'production' ? { LIVDAR_ENGINE_PREVIEW: '0' } : {}) };
+const tryImport = async (rel) => (existsSync(join(root, rel)) ? import(pathToFileURL(join(root, rel)).href) : null);
 
 async function copyIn(rel) {
   const dest = join(work, rel);
@@ -90,6 +96,8 @@ async function walk(dir) {
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
+const problems0 = [];
+
 async function main() {
   await rm(work, { recursive: true, force: true });
   await mkdir(work, { recursive: true });
@@ -102,13 +110,17 @@ async function main() {
   // which `output: 'export'` rejects. In the isolated copy only, that route-config export is
   // closed and the layout's params are narrowed to the Toolkit locale. The rendering code is
   // untouched. Fail closed if the layout no longer has the exact lines this relies on.
+  // Localized Toolkit languages: on production only those with an approved localization
+  // (APPROVED_LOCALIZATIONS + APPROVED English tool), on staging every routed one (noindex).
+  const i18n = await tryImport('lib/tools-engine/i18n/index.js');
+  const exportLangs = i18n ? (TARGET === 'production' ? i18n.publishedLocalizedLangs(pubEnv) : i18n.routedLocalizedLangs(pubEnv)).filter((l) => l !== 'en') : [];
   const layoutPath = join(work, 'app', '[lang]', 'layout.jsx');
   let layout = await readFile(layoutPath, 'utf8');
   const DYN = 'export const dynamicParams = true;';
   const GSP = 'export function generateStaticParams() {\n  return contentLocales().map((lang) => ({ lang }));\n}';
   if (!layout.includes(DYN) || !layout.includes(GSP)) throw new Error('app/[lang]/layout.jsx changed: update the export patch in scripts/finops/export-toolkit.mjs');
   layout = layout.replace(DYN, 'export const dynamicParams = false;')
-    .replace(GSP, "export function generateStaticParams() {\n  return [{ lang: 'en' }];\n}");
+    .replace(GSP, `export function generateStaticParams() {\n  return ${JSON.stringify(['en', ...exportLangs].map((lang) => ({ lang })))};\n}`);
   await writeFile(layoutPath, layout);
   // A Toolkit-styled 404 for the exported tree (Next's default not-found otherwise).
   await writeFile(join(work, 'app', 'not-found.jsx'), `export default function NotFound() {
@@ -168,7 +180,11 @@ export default {
 
   // The Toolkit's own public namespace is shipped whole: tool scripts fetch data from it at
   // run time (e.g. /toolkit/data/*.json in the Tools Engine), which no HTML attribute shows.
-  if (existsSync(join(root, 'public', 'toolkit'))) await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit'), { recursive: true });
+  const hasPublicBase = existsSync(join(root, 'lib', 'toolkit', 'public-base.js'));
+  if (existsSync(join(root, 'public', 'toolkit'))) {
+    await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit-assets', 'toolkit'), { recursive: true });
+    if (!hasPublicBase) await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit'), { recursive: true });
+  }
   // Other public files: copy exactly the ones the HTML references.
   const htmlFiles = (await walk(out)).filter((f) => f.endsWith('.html'));
   const referenced = new Set();
@@ -198,14 +214,21 @@ export default {
   }
 
   // The Toolkit sitemap, identical to what app/sitemap.js serves at /sitemap/en-toolkit.xml.
-  const { toolkitSitemapEntries } = await import(pathToFileURL(join(root, 'lib/toolkit/sitemap.js')).href);
-  const entries = toolkitSitemapEntries();
+  // Serialized with Next's own sitemap function, so the bytes equal what app/sitemap.js serves
+  // (including the xhtml:link hreflang alternates of tools with published localizations).
+  const smod = await import(pathToFileURL(join(root, 'lib/toolkit/sitemap.js')).href);
+  const { resolveSitemap } = await import(pathToFileURL(join(root, 'node_modules/next/dist/build/webpack/loaders/metadata/resolve-route-data.js')).href);
+  const sitemaps = { 'en-toolkit': smod.toolkitSitemapEntries() };
+  if (TARGET === 'production' && smod.localizedToolkitSitemapEntries && smod.toolkitSitemapIds) {
+    for (const id of smod.toolkitSitemapIds(pubEnv)) if (id !== 'en-toolkit') sitemaps[id] = smod.localizedToolkitSitemapEntries(id.slice(0, -'-toolkit'.length), pubEnv);
+  }
+  const entries = Object.values(sitemaps).flat();
   if (TARGET === 'production') {
-    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      entries.map((e) => `<url>\n<loc>${e.url}</loc>\n<lastmod>${e.lastModified.toISOString()}</lastmod>\n<changefreq>${e.changeFrequency}</changefreq>\n<priority>${e.priority}</priority>\n</url>`).join('\n') +
-      '\n</urlset>\n';
     await mkdir(join(out, 'sitemap'), { recursive: true });
-    await writeFile(join(out, 'sitemap', 'en-toolkit.xml'), xml);
+    for (const [id, list] of Object.entries(sitemaps)) {
+      if (!list.length) problems0.push('empty sitemap ' + id);
+      await writeFile(join(out, 'sitemap', `${id}.xml`), resolveSitemap(list));
+    }
   }
 
   // Headers. Staging is closed to crawlers at the HTTP layer as well as in the HTML.
@@ -219,11 +242,11 @@ export default {
   if (TARGET !== 'production') await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
   // Verification of the artifact itself.
+  const problems = [...problems0];
   const { TOOL_SLUGS, TOOLKIT_BASE, toolPath } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
   // Pages that must exist: the original registry, plus (production) every URL the production
   // sitemap publishes, which on the Tools Engine branch includes the APPROVED engine tools.
   const expectPaths = [...new Set([TOOLKIT_BASE, ...TOOL_SLUGS.map(toolPath), ...(TARGET === 'production' ? entries.map((e) => new URL(e.url).pathname) : [])])];
-  const problems = [];
   for (const p of expectPaths) {
     const f = join(out, p, 'index.html');
     if (!existsSync(f)) { problems.push('missing page ' + p); continue; }
@@ -234,6 +257,16 @@ export default {
     if (TARGET !== 'production' && !/noindex/.test(robots || '')) problems.push(`staging page not noindex: ${p}`);
     if (/(?:src|href)="\/_next\//.test(html)) problems.push('unprefixed /_next/ reference in ' + p);
     if (!/<h1[\s>]/.test(html)) problems.push('no h1 on ' + p);
+    if (TARGET === 'production') {
+      const e = entries.find((x) => new URL(x.url).pathname === p);
+      const want = Object.entries(e?.alternates?.languages || {}).map(([l, u]) => `${l} ${u}`).sort();
+      const got = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).filter((t) => /\brel="alternate"/i.test(t) && /\bhreflang="/i.test(t))
+        .map((t) => `${/\bhreflang="([^"]+)"/i.exec(t)[1]} ${/\bhref="([^"]+)"/i.exec(t)[1].replace(/&amp;/g, '&')}`).sort();
+      if (want.join('|') !== got.join('|')) problems.push(`hreflang differs from the sitemap on ${p}: page [${got.join(', ')}] sitemap [${want.join(', ')}]`);
+      const lang = p.split('/')[1];
+      if (!html.includes(`<html lang="${lang}"`) && !new RegExp(`<html lang="${lang}-`).test(html)) problems.push(`html lang is not ${lang} on ${p}`);
+    }
+    if (hasPublicBase && /(?:src|href)="\/toolkit\/(?:art|data)\//.test(html)) problems.push('Vercel-only /toolkit/ asset path in ' + p);
   }
   // Publication gate: a production artifact may contain exactly the pages the production
   // sitemap publishes (APPROVED registry entries), never a HOLD/BLOCKED/preview-only page.
