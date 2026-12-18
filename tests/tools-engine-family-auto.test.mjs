@@ -159,3 +159,54 @@ test('ethanol vs gasoline: bad input codes', () => {
   throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, monthlyKm: 100001 }), 'above_max', 'monthlyKm');
   throwsCode(() => auEthanolVsGasoline({ gasolinePrice: 6 }), 'required', 'ethanolPrice');
 });
+
+// ---- kW, PS, hp and W ------------------------------------------------------------
+import { auKwToHp } from '../lib/tools-engine/families/auto/engines.js';
+import { TOOLS as AUTO_TOOLS } from '../lib/tools-engine/families/auto/tools.js';
+import { runTool as runAuto } from '../lib/tools-engine/run.js';
+
+test('kW to hp: 100 kW from a registration certificate', () => {
+  // 100,000 W / 745.69987158227022 = 134.10220; / 735.49875 = 135.96216.
+  const v = auKwToHp({ value: 100, from: 'kw' }).values;
+  assert.deepEqual(v.headline, { n: 134.1022, u: 'hp' });
+  assert.deepEqual([v.kw, v.ps, v.hp, v.w], [{ n: 100, u: 'kW' }, { n: 135.9622, u: 'PS' }, { n: 134.1022, u: 'hp' }, { n: 100000, u: 'W' }]);
+  // 745.69987158 / 735.49875 = 1.013870: a PS figure is 1.39% larger than the hp figure.
+  assert.equal(v.psOverHpPct, 1.39);
+  assert.deepEqual(v.nearby.map((r) => [r.from.n, r.to.n]), [[80, 107.2818], [90, 120.692], [100, 134.1022], [110, 147.5124], [120, 160.9227]]);
+});
+
+test('kW to hp: PS, hp and W the other way', () => {
+  // 150 PS x 735.49875 = 110,324.8125 W = 110.3248 kW = 147.9480 hp.
+  const ps = auKwToHp({ value: 150, from: 'ps' }).values;
+  assert.deepEqual([ps.headline, ps.hp.n, ps.kw.n], [{ n: 110.3248, u: 'kW' }, 147.948, 110.3248]);
+  // 300 hp x 745.69987158 = 223,709.96 W = 223.71 kW = 300 x 1.013870 = 304.1609 PS.
+  const hp = auKwToHp({ value: 300, from: 'hp' }).values;
+  assert.deepEqual([hp.headline, hp.ps.n], [{ n: 223.71, u: 'kW' }, 304.1609]);
+  // 1 hp is 745.7 W: 750 W is 1.0058 hp and 1.0197 PS; the table steps by 100 W.
+  const w = auKwToHp({ value: 750, from: 'w' }).values;
+  assert.deepEqual([w.headline, w.ps.n, w.kw.n], [{ n: 1.0058, u: 'hp' }, 1.0197, 0.75]);
+  assert.deepEqual(w.nearby.map((r) => r.from.n), [550, 650, 750, 850, 950]);
+  // 0 is a valid power; the nearby table drops negative values.
+  const zero = auKwToHp({ value: 0, from: 'kw' }).values;
+  assert.deepEqual([zero.headline.n, zero.nearby.map((r) => r.from.n)], [0, [0, 10, 20]]);
+  // Exactly 1 PS and 1 hp.
+  assert.equal(auKwToHp({ value: 1, from: 'ps' }).values.kw.n, 0.7355);
+  assert.equal(auKwToHp({ value: 1, from: 'hp' }).values.w.n, 745.6999);
+});
+
+test('kW to hp: bad input codes', () => {
+  throwsCode(() => auKwToHp({ value: 100, from: 'bhp' }), 'invalid_option', 'from');
+  throwsCode(() => auKwToHp({ value: -1, from: 'kw' }), 'below_min', 'value');
+  throwsCode(() => auKwToHp({ value: 1e6 + 1, from: 'w' }), 'above_max', 'value');
+  throwsCode(() => auKwToHp({ from: 'kw' }), 'required', 'value');
+});
+
+test('kW to hp: the answer matches the engine', () => {
+  const t = AUTO_TOOLS(() => ({ name: 'currency', type: 'select', default: 'USD', options: [{ value: 'USD', label: 'USD' }] })).find((x) => x.slug === 'kw-to-hp');
+  const r = runAuto(t, { value: 100, from: 'kw' }).values;
+  assert.match(t.answer, /134\.10 hp or 135\.96 PS/);
+  assert.deepEqual([r.hp.n, r.ps.n].map((x) => x.toFixed(2)), ['134.10', '135.96']);
+  assert.match(t.answer, /110\.32 kW or 147\.95 hp/);
+  assert.match(t.answer, /300 hp is 223\.71 kW/);
+  assert.match(t.answer, /about 1\.4%/);
+});

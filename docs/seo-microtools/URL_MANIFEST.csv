@@ -215,6 +215,7 @@ HV004,/en/toolkit/inches-to-fraction-calculator/,tool,HOLD,qa_passed,"noindex,fo
 AU001,/en/toolkit/tire-size-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 AU002,/en/toolkit/fuel-economy-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 AU003,/en/toolkit/ethanol-vs-gasoline-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+AU004,/en/toolkit/kw-to-hp/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 DS001,/en/toolkit/data-size-converter/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 DS002,/en/toolkit/download-time-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 SC001,/en/toolkit/grade-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
@@ -227,6 +228,7 @@ MM003,/en/toolkit/annuity-calculator/,tool,HOLD,qa_passed,"noindex,follow",false
 MM004,/en/toolkit/budget-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 MM005,/en/toolkit/pension-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 MM006,/en/toolkit/prorated-salary-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+MM007,/en/toolkit/dividend-yield-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 TT001,/en/toolkit/jet-lag-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 TT002,/en/toolkit/world-clock/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HO001,/en/toolkit/asphalt-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
@@ -235,12 +237,15 @@ HO003,/en/toolkit/deck-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,fa
 HO004,/en/toolkit/paver-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HO005,/en/toolkit/fence-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HO006,/en/toolkit/sod-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+HO007,/en/toolkit/square-feet-to-acres/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+HO008,/en/toolkit/acres-to-hectares/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HF001,/en/toolkit/board-foot-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HF002,/en/toolkit/roof-pitch-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HF003,/en/toolkit/drywall-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 HF004,/en/toolkit/siding-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 LF001,/en/toolkit/cat-age-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 LF002,/en/toolkit/jeans-size-converter/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+LF003,/en/toolkit/gas-mark-converter/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
 T0018,,mode,MODE,candidate,,false,false,,mode of T0017
 T0165,,mode,MODE,candidate,,false,false,,mode of T0166
 T0056,,mode,MODE,candidate,,false,false,,mode of T0060

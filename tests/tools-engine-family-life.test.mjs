@@ -154,3 +154,87 @@ test('life tools: the answers match the engines', () => {
   assert.equal(runTool(jeans, { gender: 'men', waist: 32, length: 30 }).values.eu, '23');
   assert.equal(runTool(cat, { years: 0, months: 6 }).values.human, 10);
 });
+
+// ---- Gas mark ----
+import { lfGasMark, GAS_MARKS } from '../lib/tools-engine/families/life/engines.js';
+
+const gas = (value, from) => lfGasMark({ value, from }).values;
+
+test('gas mark: the scale, 250 + 25 x mark in °F, 1/2 and 1/4 below', () => {
+  assert.deepEqual(GAS_MARKS.map((r) => [r[0], r[2]]), [[0.25, 225], [0.5, 250], [1, 275], [2, 300], [3, 325], [4, 350], [5, 375], [6, 400], [7, 425], [8, 450], [9, 475], [10, 500]]);
+  // Gas mark 4: 350 °F = (350 - 32) x 5 / 9 = 176.67 °C, printed 180 °C, fan 160 °C.
+  const v = gas(4, 'gasMark');
+  assert.deepEqual(v.headline, { n: 177, u: '°C' });
+  assert.deepEqual([v.c, v.cFan, v.f, v.recipeC, v.recipeFan], [{ n: 177, u: '°C' }, { n: 157, u: '°C' }, { n: 350, u: '°F' }, { n: 180, u: '°C' }, { n: 160, u: '°C' }]);
+  assert.deepEqual([v.mark, v.markC, v.markF, v.range], [null, null, null, 'within']);
+  // The exact column: 107, 121, 135, 149, 163, 177, 191, 204, 218, 232, 246, 260 °C.
+  assert.deepEqual(v.table.map((r) => r.c), [107, 121, 135, 149, 163, 177, 191, 204, 218, 232, 246, 260]);
+  assert.deepEqual(v.table.map((r) => r.recipeC), [110, 130, 140, 150, 170, 180, 190, 200, 220, 230, 240, 260]);
+  assert.deepEqual(v.table.map((r) => r.mark).slice(0, 3), ['1/4', '1/2', '1']);
+  assert.deepEqual(v.table[11], { mark: '10', f: 500, c: 260, recipeC: 260, recipeFan: 240 });
+  // Gas mark 1/2: 250 °F = 121.1 °C; 1/4: 225 °F = 107.2 °C; 6: 400 °F = 204.4 °C.
+  assert.deepEqual([gas(0.5, 'gasMark').headline.n, gas(0.5, 'gasMark').recipeC.n], [121, 130]);
+  assert.deepEqual([gas(0.25, 'gasMark').headline.n, gas(0.25, 'gasMark').f.n], [107, 225]);
+  assert.deepEqual([gas(6, 'gasMark').headline.n, gas(6, 'gasMark').recipeC.n], [204, 200]);
+  assert.deepEqual([gas(1, 'gasMark').headline.n, gas(10, 'gasMark').f.n], [135, 500]);
+});
+
+test('gas mark: from °C, fan °C and °F to the nearest mark', () => {
+  // 180 °C = 356 °F: nearest 350 °F, gas mark 4 (176.67 °C).
+  const c = gas(180, 'c');
+  assert.deepEqual([c.headline, c.mark, c.f.n, c.cFan.n, c.markC.n, c.markF.n, c.recipeC.n], [{ n: 4, u: 'gas mark' }, 'm4', 356, 160, 177, 350, 180]);
+  // Fan 160 °C is 180 °C conventional: gas mark 4 again.
+  assert.deepEqual([gas(160, 'cFan').headline.n, gas(160, 'cFan').c.n], [4, 180]);
+  // 200 °C = 392 °F: gas mark 6 (400 °F); 375 °F is gas mark 5.
+  assert.equal(gas(200, 'c').headline.n, 6);
+  assert.deepEqual([gas(375, 'f').headline.n, gas(375, 'f').c.n], [5, 191]);
+  // 170 °C (338 °F) is 13 °F from gas mark 3 and 12 °F from gas mark 4, but recipes print it as gas mark 3.
+  const r = lfGasMark({ value: 170, from: 'c' });
+  assert.deepEqual([r.values.headline.n, r.values.mark], [3, 'm3']);
+  assert.equal(r.assumptions.length, 2);
+  assert.equal(gas(150, 'cFan').headline.n, 3);
+  // 171 °C is no recipe value: nearest by degrees, gas mark 4. In °F, 338 is gas mark 4 too.
+  assert.equal(gas(171, 'c').headline.n, 4);
+  assert.equal(gas(338, 'f').headline.n, 4);
+  // A tie at 237.5 °F goes to the cooler mark, 1/4; 238 °F reads 1/2.
+  assert.deepEqual([gas(237.5, 'f').headline.n, gas(237.5, 'f').mark], [0.25, 'quarter']);
+  assert.equal(gas(238, 'f').headline.n, 0.5);
+  assert.equal(gas(250, 'f').mark, 'half');
+});
+
+test('gas mark: outside the scale', () => {
+  // Half a step beyond the ends still reads as the end: 212.5 °F and 512.5 °F.
+  assert.equal(gas(212.5, 'f').headline.n, 0.25);
+  assert.equal(gas(512.5, 'f').headline.n, 10);
+  const lo = gas(100, 'c'); // 212 °F
+  assert.deepEqual([lo.headline, lo.mark, lo.range, lo.f.n, lo.recipeC, lo.markC], [null, 'below', 'below', 212, null, null]);
+  const hi = gas(270, 'c'); // 518 °F
+  assert.deepEqual([hi.headline, hi.mark, hi.range, hi.f.n, hi.recipeFan], [null, 'above', 'above', 518, null]);
+  // 260 °C is the recipe value of gas mark 10.
+  assert.equal(gas(260, 'c').headline.n, 10);
+  assert.deepEqual([gas(0, 'c').mark, gas(32, 'f').c.n, gas(575, 'f').mark], ['below', 0, 'above']);
+});
+
+test('gas mark: bad input', () => {
+  assert.throws(() => lfGasMark({ value: 4, from: 'k' }), code('invalid_option', 'from'));
+  assert.throws(() => lfGasMark({ value: 0, from: 'gasMark' }), code('below_min', 'value'));
+  assert.throws(() => lfGasMark({ value: 11, from: 'gasMark' }), code('above_max', 'value'));
+  assert.throws(() => lfGasMark({ value: 4.5, from: 'gasMark' }), code('not_an_integer', 'value'));
+  assert.throws(() => lfGasMark({ value: 0.75, from: 'gasMark' }), code('not_an_integer', 'value'));
+  assert.throws(() => lfGasMark({ value: -1, from: 'c' }), code('below_min', 'value'));
+  assert.throws(() => lfGasMark({ value: 301, from: 'cFan' }), code('above_max', 'value'));
+  assert.throws(() => lfGasMark({ value: 31, from: 'f' }), code('below_min', 'value'));
+  assert.throws(() => lfGasMark({ value: 576, from: 'f' }), code('above_max', 'value'));
+  assert.throws(() => lfGasMark({ from: 'c' }), code('required', 'value'));
+});
+
+test('gas mark: the answer matches the engine', () => {
+  const t = tool('gas-mark-converter');
+  assert.match(t.answer, /Gas mark 4 is 350 °F, which is about 177 °C; most UK recipes print it as 180 °C, or 160 °C for a fan oven/);
+  const v = runTool(t, { value: 4, from: 'gasMark' }).values;
+  assert.deepEqual([v.f.n, v.headline.n, v.recipeC.n, v.recipeFan.n], [350, 177, 180, 160]);
+  assert.match(t.answer, /gas mark 6 is 400 °F, about 204 °C, printed as 200 °C/);
+  assert.match(t.answer, /200 °C is gas mark 6 and 375 °F is gas mark 5/);
+  assert.equal(runTool(t, { value: 200, from: 'c' }).values.headline.n, 6);
+  assert.equal(runTool(t, { value: 375, from: 'f' }).values.headline.n, 5);
+});

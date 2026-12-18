@@ -246,7 +246,7 @@ test('sod: bad input names the field', () => {
 });
 
 test('tool answers match the engine on the first example', () => {
-  assert.deepEqual(tools.map((t) => t.id), ['HO001', 'HO002', 'HO003', 'HO004', 'HO005', 'HO006']);
+  assert.deepEqual(tools.map((t) => t.id), ['HO001', 'HO002', 'HO003', 'HO004', 'HO005', 'HO006', 'HO007', 'HO008']);
   const run = (slug) => {
     const t = bySlug(slug);
     return runTool(t, { ...defaults(t), ...t.examples[0].input }).values;
@@ -276,4 +276,66 @@ test('unit presets: metric defaults are realistic and compute', () => {
   assert.equal(metric('fence-calculator').posts, 14);
   // 40 m² x 1.05 = 42 rolls of 1 m²
   assert.equal(metric('sod-calculator').rolls, 42);
+});
+
+// ---- Land area: square feet to acres, acres to hectares ----------------------------
+import { hoLandArea } from '../lib/tools-engine/families/home_outdoor/engines.js';
+
+test('land area: a 10,000 sq ft lot in acres', () => {
+  // 10,000 / 43,560 = 0.22956841 ac; x 0.09290304 = 929.0304 m²; / 9 = 1,111.1111 yd²; side 100 ft = 30.48 m.
+  const v = hoLandArea({ value: 10000, from: 'ft2', to: 'acre' }).values;
+  assert.deepEqual(v.headline, { n: 0.22956841, u: 'ac' });
+  assert.deepEqual([v.acre.n, v.ft2.n, v.m2.n, v.ha.n, v.yd2.n, v.km2.n, v.mi2.n], [0.22956841, 10000, 929.0304, 0.09290304, 1111.1111, 0.0009290304, 0.00035870064]);
+  assert.deepEqual([v.sideFt, v.sideM], [100, 30.5]);
+  // Lot table: a quarter acre is 10,890 ft², a half acre 21,780 ft² and one acre 43,560 ft² = 4,840 yd² = 4,046.8564 m².
+  assert.deepEqual(v.lots.map((r) => r.acres), [0.125, 0.25, 0.5, 0.75, 1, 2, 5]);
+  assert.deepEqual(v.lots[1], { acres: 0.25, ft2: 10890, yd2: 1210, m2: 1011.7141, ha: 0.10117141 });
+  assert.deepEqual(v.lots[2], { acres: 0.5, ft2: 21780, yd2: 2420, m2: 2023.4282, ha: 0.20234282 });
+  assert.deepEqual(v.lots[4], { acres: 1, ft2: 43560, yd2: 4840, m2: 4046.8564, ha: 0.40468564 });
+});
+
+test('land area: acres to hectares and back, farm sizes', () => {
+  // 10 ac x 0.40468564224 = 4.0468564 ha; 10 ac = 1/64 mi² = 0.015625; side sqrt(435,600) = 660 ft.
+  const v = hoLandArea({ value: 10, from: 'acre', to: 'ha' }).values;
+  assert.deepEqual(v.headline, { n: 4.0468564, u: 'ha' });
+  assert.deepEqual([v.ft2.n, v.m2.n, v.km2.n, v.mi2.n, v.sideFt, v.sideM], [435600, 40468.564, 0.040468564, 0.015625, 660, 201.2]);
+  // 50 ha / 0.40468564224 = 123.55269 ac.
+  assert.deepEqual(hoLandArea({ value: 50, from: 'ha', to: 'acre' }).values.headline, { n: 123.55269, u: 'ac' });
+  // A quarter section: 160 ac = 64.749703 ha; a section of 640 ac is exactly 1 mi² = 258.99881 ha.
+  assert.deepEqual(hoLandArea({ value: 160, from: 'acre', to: 'ha' }).values.headline, { n: 64.749703, u: 'ha' });
+  const sec = hoLandArea({ value: 1, from: 'mi2', to: 'acre' }).values;
+  assert.deepEqual([sec.headline, sec.ha.n, sec.ft2.n], [{ n: 640, u: 'ac' }, 258.99881, 27878400]);
+  assert.deepEqual(v.farms.map((r) => [r.acres, r.ha]), [[1, 0.40468564], [5, 2.0234282], [10, 4.0468564], [20, 8.0937128], [40, 16.187426], [80, 32.374851], [160, 64.749703], [320, 129.49941], [640, 258.99881]]);
+  // 1 ha = 2.4710538 ac; 4,840 yd² = 1 ac; 1 km² = 100 ha; the same unit both sides is the value itself.
+  assert.equal(hoLandArea({ value: 1, from: 'ha', to: 'acre' }).values.headline.n, 2.4710538);
+  assert.equal(hoLandArea({ value: 4840, from: 'yd2', to: 'acre' }).values.headline.n, 1);
+  assert.equal(hoLandArea({ value: 1, from: 'km2', to: 'ha' }).values.headline.n, 100);
+  assert.deepEqual(hoLandArea({ value: 7, from: 'm2', to: 'm2' }).values.headline, { n: 7, u: 'm²' });
+  const zero = hoLandArea({ value: 0, from: 'acre', to: 'ha' }).values;
+  assert.deepEqual([zero.headline.n, zero.sideFt, zero.sideM], [0, 0, 0]);
+});
+
+test('land area: bad input names the field', () => {
+  assert.throws(() => hoLandArea({ value: 1, from: 'rood', to: 'acre' }), code('invalid_option', 'from'));
+  assert.throws(() => hoLandArea({ value: 1, from: 'acre', to: 'morgen' }), code('invalid_option', 'to'));
+  assert.throws(() => hoLandArea({ value: -1, from: 'acre', to: 'ha' }), code('below_min', 'value'));
+  assert.throws(() => hoLandArea({ value: 1e12 + 1, from: 'm2', to: 'ha' }), code('above_max', 'value'));
+  assert.throws(() => hoLandArea({ value: 'ten', from: 'acre', to: 'ha' }), code('required', 'value'));
+});
+
+test('land area: the two tools share one engine with their own defaults, and the answers match it', () => {
+  const sq = bySlug('square-feet-to-acres');
+  const ac = bySlug('acres-to-hectares');
+  assert.deepEqual([defaults(sq).from, defaults(sq).to, defaults(sq).value], ['ft2', 'acre', 10000]);
+  assert.deepEqual([defaults(ac).from, defaults(ac).to, defaults(ac).value], ['acre', 'ha', 10]);
+  const a = runTool(sq, defaults(sq)).values;
+  assert.match(sq.answer, /0\.2296 acres, or 929\.03 m²/);
+  assert.deepEqual([a.headline.n.toFixed(4), a.m2.n.toFixed(2), a.sideFt], ['0.2296', '929.03', 100]);
+  assert.match(sq.answer, /quarter acre is 10,890 sq ft, a half acre 21,780 sq ft and one acre 43,560 sq ft \(4,046\.86 m², 4,840 sq yd\)/);
+  const b = runTool(ac, defaults(ac)).values;
+  assert.match(ac.answer, /10 acre plot is 4\.05 ha \(40,468\.56 m²\)/);
+  assert.deepEqual([b.headline.n.toFixed(2), b.m2.n.toFixed(2), b.farms[6].ha.toFixed(2)], ['4.05', '40468.56', '64.75']);
+  const c = runTool(ac, { ...defaults(ac), from: 'ha', to: 'acre' }).values;
+  assert.match(ac.answer, /10 ha farm is 24\.71 acres/);
+  assert.equal(c.headline.n.toFixed(2), '24.71');
 });

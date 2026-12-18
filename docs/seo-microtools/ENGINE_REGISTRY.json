@@ -387,6 +387,7 @@
         "auTireSize",
         "auFuelEconomy",
         "auEthanolVsGasoline",
+        "auKwToHp",
         "dsDataSize",
         "dsDownloadTime",
         "scWeightedGrade",
@@ -399,6 +400,7 @@
         "mmBudget",
         "mmPension",
         "mmProratedSalary",
+        "mmDividendYield",
         "ttJetLag",
         "ttWorldClock",
         "hoAsphalt",
@@ -407,12 +409,14 @@
         "hoPaver",
         "hoFence",
         "hoSod",
+        "hoLandArea",
         "hfBoardFeet",
         "hfRoofPitch",
         "hfDrywall",
         "hfSiding",
         "lfCatAge",
-        "lfJeansSize"
+        "lfJeansSize",
+        "lfGasMark"
       ]
     },
     {
