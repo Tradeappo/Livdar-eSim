@@ -336,10 +336,11 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-368 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+373 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
+| `/de/toolkit/tapetenrechner/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
 | `/de/toolkit/quadratmeter-rechner/` | square-footage-calculator | `public/toolkit/art/square-footage-calculator.webp` (to be made) |
 | `/de/toolkit/kindergroessen-tabelle/` | kids-clothing-size-chart | `public/toolkit/art/kids-clothing-size-chart.webp` (to be made) |
 | `/de/toolkit/baufinanzierung-rechner/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
@@ -464,6 +465,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/es/toolkit/pasos-a-km/` | steps-to-miles-converter | `public/toolkit/art/steps-to-miles-converter.webp` (to be made) |
 | `/es/toolkit/calculadora-dias-habiles/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-cetes/` | cetes-calculator | `public/toolkit/art/cetes-calculator.webp` (to be made) |
+| `/pl/toolkit/rozmiary-dzieciece-tabela/` | kids-clothing-size-chart | `public/toolkit/art/kids-clothing-size-chart.webp` (to be made) |
 | `/pl/toolkit/kalkulator-urlopu/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-kredytu-hipotecznego/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-dat/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
@@ -481,6 +483,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/kalkulator-godzin-pracy/` | work-hours-calculator | `public/toolkit/art/work-hours-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-procentowy/` | percentage-calculator | `public/toolkit/art/percentage-calculator.webp` (to be made) |
 | `/pl/toolkit/ktory-tydzien-roku/` | week-number | `public/toolkit/art/week-number.webp` (to be made) |
+| `/pl/toolkit/ile-tygodni-ma-rok/` | weeks-in-a-year | `public/toolkit/art/weeks-in-a-year.webp` (to be made) |
 | `/pl/toolkit/przelicznik-er-japonskich/` | japanese-era-converter | `public/toolkit/art/japanese-era-converter.webp` (to be made) |
 | `/pl/toolkit/kalkulator-wieku/` | age-calculator | `public/toolkit/art/age-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-kredytu/` | loan-calculator | `public/toolkit/art/loan-calculator.webp` (to be made) |
@@ -619,6 +622,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/ko/toolkit/banji-saijeu/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
 | `/ko/toolkit/sumyeon-gyesangi/` | sleep-cycle-calculator | `public/toolkit/art/sleep-cycle-calculator.webp` (to be made) |
 | `/ko/toolkit/eumnyeok-yangnyeok-byeonhwan/` | lunar-calendar-converter | `public/toolkit/art/lunar-calendar-converter.webp` (to be made) |
+| `/fr/toolkit/calcul-papier-peint/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-kg-en-livres/` | kg-to-lbs | `public/toolkit/art/kg-to-lbs.webp` (to be made) |
 | `/fr/toolkit/convertir-cm-en-pouces/` | cm-to-inches | `public/toolkit/art/cm-to-inches.webp` (to be made) |
 | `/fr/toolkit/convertir-km-en-miles/` | km-to-miles | `public/toolkit/art/km-to-miles.webp` (to be made) |
@@ -667,6 +671,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/fr/toolkit/calculateur-vitesse-distance-temps/` | speed-distance-time-calculator | `public/toolkit/art/speed-distance-time-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-m2-en-pi2/` | square-feet-to-square-meters | `public/toolkit/art/square-feet-to-square-meters.webp` (to be made) |
 | `/fr/toolkit/convertir-pouces-en-pieds/` | feet-to-inches | `public/toolkit/art/feet-to-inches.webp` (to be made) |
+| `/fr/toolkit/cup-en-gramme/` | grams-to-cups-converter | `public/toolkit/art/grams-to-cups-converter.webp` (to be made) |
 | `/fr/toolkit/calcul-prix-unitaire/` | unit-price-calculator | `public/toolkit/art/unit-price-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-pas-en-km/` | steps-to-miles-converter | `public/toolkit/art/steps-to-miles-converter.webp` (to be made) |
 | `/fr/toolkit/calcul-interets-livret-a/` | livret-a-calculator | `public/toolkit/art/livret-a-calculator.webp` (to be made) |
