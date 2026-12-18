@@ -51,6 +51,7 @@ test('Spain: at least 30 calendar days (ET art. 38.1); part time the same (art. 
   assert.equal(days({ country: 'es', months: 6 }), 15, 'part year pro rata: practice, not in art. 38');
   assert.equal(days({ country: 'es', months: 7 }), 17.5);
   assert.equal(h({ country: 'es' }).values.workingDays, 21.4, '30 x 5 / 7, an approximation');
+  assert.match(h({ country: 'es' }).assumptions[0], /about 21 working days on a five day week/, 'the note matches the 21.4 working days shown');
 });
 
 test('Poland: 20 or 26 days, part time and part year rounded up (Kodeks pracy 154, 155 1; not re-verified)', () => {

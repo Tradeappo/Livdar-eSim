@@ -29,7 +29,7 @@ const rows = cand.map((t) => {
   if (t.status !== 'APPROVED') waits.push('owner approval (status to APPROVED)');
   if (t.riskClass !== 'low') waits.push('recorded domain review');
   if (!art) waits.push('approved illustration');
-  waits.push('hub and sitemap entry in the publishing change', 'final preview check');
+  waits.push('final preview check');
   return {
     id: t.id, slug: t.slug, name: t.name, status: t.status, risk: t.riskClass,
     code_ready: code.length === 0 ? 'yes' : 'no: ' + code.join(' '),
@@ -59,7 +59,7 @@ const md = [
   `| Need a recorded domain review (regulated) | ${n((r) => r.risk !== 'low')} |`,
   `| Illustration in place | ${n((r) => r.illustration === 'yes')} (engine pages have none by design until an approved asset exists; briefs in ILLUSTRATION_MANIFEST.md) |`,
   '',
-  'What every tool still waits on is in the column `waits_on` of PUBLICATION_READINESS.csv: owner approval of the status, a recorded domain review for regulated tools, an approved illustration, the hub and sitemap entry made in the publishing change itself, and a final preview check. None of these is a code task.',
+  'What every tool still waits on is in the column `waits_on` of PUBLICATION_READINESS.csv: owner approval of the status, a recorded domain review for regulated tools, an approved illustration, and a final preview check. None of these is a code task. Hub, sitemap, routing and indexing follow from the status alone: scripts/tools-engine/approve.mjs checks a tool and records the approval of the owner in lib/tools-engine/approvals.js (dry run by default; --list shows every HOLD tool that passes the automated checks).',
   '',
 ].join('\n');
 

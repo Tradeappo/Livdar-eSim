@@ -88,7 +88,7 @@ test('duty-free allowances: limits, low tobacco countries, combined shares, unde
   assert.equal(p2.dutyFree({ ...base, mode: 'air', country: 'PL' }).values.ok, true);
   assert.equal(p2.dutyFree({ ...base, country: 'RO' }).values.ok, false);
   assert.equal(p2.dutyFree({ ...base, age: 16, goodsValue: 0 }).values.ok, false);
-  assert.equal(p2.dutyFree({ ...base, age: 14, goodsValue: 151, cigarettes: 0, wine: 0, beer: 0, spirits: 0 }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...base, age: 14, goodsValue: 176, cigarettes: 0, wine: 0, beer: 0, spirits: 0 }).values.ok, false);
 });
 
 test('cash declaration: EU and UK at 10,000 or more, US above 10,000', () => {
@@ -144,6 +144,53 @@ test('EU261 amended rules apply to EU flights from 23 October 2027', async () =>
   assert.equal(p2.flightCompensation({ ...c, flightDate: '2027-01-10' }).values.due, 200);
   assert.equal(p2.flightCompensation({ ...c, flightDate: '2028-01-10' }).values.due, 400);
   assert.equal(p2.flightCompensation({ ...d, regime: 'uk', flightDate: '2028-01-10' }).values.due, 220);
+});
+
+test('domain review fixes (2026-12-18): Sturgeon reduction, entry date, flight arrival, under 15 limits', () => {
+  // EU261 and UK261, band (c): an arrival 3 to under 4 hours late is halved
+  // (CJEU C-402/07 Sturgeon, para. 63; CAA: 260 GBP for 3 to 4 hours, 520 from 4).
+  const LHR = places.get('LHR'), JFK = places.get('JFK'), CDG = places.get('CDG'), MAD = places.get('MAD'), BER = places.get('BER'), RUN = places.get('RUN');
+  const long = { origin: CDG, destination: JFK, regime: 'eu', problem: 'delay', rerouteDelayHours: 0, intraEu: false, flightDate: '2027-03-01' };
+  const half = p2.flightCompensation({ ...long, delayHours: 3.5 });
+  assert.equal(half.values.due, 300); assert.equal(half.values.amount, 600); assert.equal(half.values.reduced, true);
+  assert.ok(half.warnings.includes('compensation_halved'));
+  assert.equal(p2.flightCompensation({ ...long, delayHours: 3 }).values.due, 300);
+  assert.equal(p2.flightCompensation({ ...long, delayHours: 4 }).values.due, 600, 'from 4 hours the full amount');
+  assert.equal(p2.flightCompensation({ ...long, delayHours: 2.9 }).values.due, 0);
+  const uk = { ...long, origin: LHR, regime: 'uk' };
+  assert.equal(p2.flightCompensation({ ...uk, delayHours: 3.5 }).values.due, 260);
+  assert.equal(p2.flightCompensation({ ...uk, delayHours: 4 }).values.due, 520);
+  // Bands (a) and (b) are never halved for a delay, nor intra-EU flights over 3,500 km (band (b)).
+  assert.equal(p2.flightCompensation({ ...long, destination: BER, origin: MAD, intraEu: true, delayHours: 3.5 }).values.due, 400);
+  assert.equal(p2.flightCompensation({ ...long, destination: RUN, intraEu: true, delayHours: 3.5 }).values.due, 400);
+  // From 23 October 2027 (amended Art. 7(2)(b)): more than 3 and no more than 4 hours.
+  const amended = { ...long, flightDate: '2027-11-01' };
+  assert.equal(p2.flightCompensation({ ...amended, delayHours: 3 }).values.due, 0);
+  assert.equal(p2.flightCompensation({ ...amended, delayHours: 3.5 }).values.due, 300);
+  assert.equal(p2.flightCompensation({ ...amended, delayHours: 4 }).values.due, 300);
+  assert.equal(p2.flightCompensation({ ...amended, delayHours: 4.1 }).values.due, 600);
+
+  // Schengen Handbook, section 3.1(a), worked example: arrival 21.11.2022 for
+  // 20 days, passport issued 23.11.2012, valid until 23.03.2023: fulfilled.
+  const hb = { rule: 'schengen', issued: '2012-11-23', expiry: '2023-03-23', departure: '2022-12-11', extraMonths: 6 };
+  assert.equal(p2.passportValidity({ ...hb, entry: '2022-11-21' }).values.ok, true);
+  assert.equal(p2.passportValidity(hb).values.ok, false, 'without an entry date the day you leave is used');
+  assert.throws(() => p2.passportValidity({ ...hb, entry: '2022-12-12' }), /end_before_start/);
+
+  // Montreal Convention: action 2 years from the flight's arrival (Art. 35(1)); a delivered bag is not lost.
+  const late = p2.baggageClaim({ problem: 'delayed', received: '2027-03-10', arrived: '2027-03-03' }).values;
+  assert.equal(late.complaintBy, '2027-03-31'); assert.equal(late.actionBy, '2029-03-03'); assert.equal(late.lostFrom, null);
+  assert.equal(p2.baggageClaim({ problem: 'delayed', received: '2027-03-03' }).values.lostFrom, null);
+  assert.equal(p2.baggageClaim({ problem: 'lost', received: '2027-03-10', arrived: '2027-03-03' }).values.lostFrom, '2027-03-24');
+  assert.throws(() => p2.baggageClaim({ problem: 'damaged', received: '2027-03-01', arrived: '2027-03-03' }), /end_before_start/);
+
+  // Under 15: Germany 175 EUR (EF-VO section 2(1) no. 5 c), Austria and France 150, others the 150 EUR floor.
+  const kid = { mode: 'air', age: 14, goodsValue: 160, cigarettes: 0, cigarillos: 0, cigars: 0, tobaccoG: 0, wine: 0, beer: 0, spirits: 0, fortified: 0 };
+  assert.equal(p2.dutyFree({ ...kid, country: 'DE' }).values.valueLimit, 175);
+  assert.equal(p2.dutyFree({ ...kid, country: 'DE' }).values.ok, true);
+  assert.equal(p2.dutyFree({ ...kid, country: 'AT' }).values.ok, false);
+  assert.equal(p2.dutyFree({ ...kid, country: 'FR' }).values.valueLimit, 150);
+  assert.equal(p2.dutyFree({ ...kid, country: 'IT' }).values.valueLimit, 150);
 });
 
 test('country facts: driving side and travel adapter from the Wikidata snapshot', async () => {

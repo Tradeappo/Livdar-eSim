@@ -244,6 +244,7 @@ V0054,tons-to-metric-tons,Tons to Metric Tons,UNITS,cvTonsToMetricTons,HOLD,low,
 V0055,cubic-inches-to-gallons,Cubic Inches to Gallons,UNITS,cvCubicInchesToGallons,HOLD,low,true,,false,nistUnits
 V0056,length-converter,Length converter,UNITS,cvLengthConverter,HOLD,low,true,,false,nistUnits
 V0057,volume-converter,Volume converter,UNITS,cvVolumeConverter,HOLD,low,true,,false,nistUnits
+V0058,unit-converter,Unit converter,UNITS,cvUnitConverter,HOLD,low,true,,false,nistUnits
 MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
 MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,HOLD,low,true,,false,
 MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,

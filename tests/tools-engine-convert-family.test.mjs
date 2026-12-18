@@ -11,7 +11,7 @@ import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { UNIT_TABLES } from '../lib/tools-engine/engines/units.js';
 
 const close = (a, b, rel = 1e-9) => Math.abs(a - b) <= rel * Math.max(1, Math.abs(a), Math.abs(b));
-const PAIRS = CONVERT_SPECS.filter((s) => !s.hub);
+const PAIRS = CONVERT_SPECS.filter((s) => !s.hub && !s.universal);
 const run = (spec, value, from) => pairEngine(spec.dim, spec.a, spec.b)({ value, from }).values;
 
 test('every converter is registered once and passes the quality gate', () => {
@@ -110,4 +110,26 @@ test('a localized page can send the second unit back to another unit (kW to PS)'
   for (const lang of ['de', 'ja']) assert.equal(CONVERT_L10N[lang]['hp-to-kw'].defaults.back, 'ps');
   const field = buildConvertTool(spec).inputs.find((i) => i.name === 'back');
   assert.ok(field?.hidden && field.options.map((o) => o.value).join() === 'hp,ps');
+});
+
+test('universal unit converter: every unit of the kind, counterpart headline, temperature through kelvin, examples run', async () => {
+  const { universalEngine } = await import('../lib/tools-engine/families/convert.js');
+  const run = universalEngine();
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b)), `${a} vs ${b}`);
+  let r = run({ value: 10, from: 'length.m' }).values;
+  near(r.headline.n, 10 / 0.3048); assert.equal(r.headline.u, 'ft'); assert.ok(r.all.some((x) => x.code === 'mi'));
+  near(run({ value: 5, from: 'mass.kg' }).values.headline.n, 5 / 0.45359237);
+  near(run({ value: 1, from: 'volume.galUs' }).values.headline.n, 3.785411784);
+  near(run({ value: 30, from: 'temperature.c' }).values.headline.n, 86);
+  near(run({ value: -40, from: 'temperature.f' }).values.headline.n, -40);
+  assert.throws(() => run({ value: -300, from: 'temperature.c' }), /absolute/);
+  assert.throws(() => run({ value: -1, from: 'length.m' }));
+  assert.throws(() => run({ value: 1, from: 'length.parsec' }));
+  // every option of the select converts, and the round trip through each unit holds
+  const tool = ENGINE_TOOLS.find((t) => t.slug === 'unit-converter');
+  for (const o of tool.inputs.find((x) => x.name === 'from').options) {
+    const v = run({ value: 7, from: o.value }).values;
+    const own = v.all.find((x) => x.code === o.value.split('.')[1]);
+    near(own.value.n, 7);
+  }
 });

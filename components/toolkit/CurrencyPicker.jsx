@@ -22,6 +22,8 @@ const WORDS = {
   ko: { search: '이름 또는 코드로 검색', none: '통화를 찾을 수 없습니다', relabel: (c) => `금액은 이제 ${c}(으)로 계산됩니다. 환산하지 않으니 예시 숫자를 직접 입력한 금액으로 바꾸세요.` },
   fr: { search: 'Rechercher par nom ou code', none: 'Aucune devise trouvée', relabel: (c) => `Les montants sont maintenant lus en ${c}. Rien n'est converti : remplacez les chiffres de l'exemple par les vôtres.` },
   it: { search: 'Cerca per nome o codice', none: 'Nessuna valuta trovata', relabel: (c) => `Gli importi ora sono in ${c}. Non viene convertito nulla: sostituisci le cifre di esempio con le tue.` },
+  hu: { search: 'Keresés név vagy kód alapján', none: 'Nincs ilyen pénznem', relabel: (c) => `Az összegek most ${c} pénznemben értendők. Semmi sincs átváltva: cserélje a példaszámokat a saját összegeire.` },
+  ro: { search: 'Caută după nume sau cod', none: 'Nicio monedă găsită', relabel: (c) => `Sumele sunt acum în ${c}. Nu se face nicio conversie: înlocuiește cifrele din exemplu cu ale tale.` },
 };
 
 // The currency a hand-built tool should open on, by the global rule
