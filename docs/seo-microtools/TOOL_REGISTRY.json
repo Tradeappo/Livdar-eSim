@@ -13254,6 +13254,80 @@
       "note": null
     },
     {
+      "id": "V0060",
+      "slug": "grams-to-kg",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvGramsToKg",
+      "riskClass": "low",
+      "name": "Grams to Kilograms",
+      "title": "Grams to Kilograms Converter (g to kg, and kg to g) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "kg-to-lbs",
+        "pounds-to-grams",
+        "grams-to-ounces"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0061",
+      "slug": "pounds-to-stone",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvPoundsToStone",
+      "riskClass": "low",
+      "name": "Pounds to Stone",
+      "title": "Pounds to Stone Converter (lb to st, and st to lb) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "kg-to-lbs",
+        "pounds-to-grams",
+        "kg-to-ounces"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "V0041",
       "slug": "pounds-to-grams",
       "status": "HOLD",
