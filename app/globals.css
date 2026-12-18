@@ -728,6 +728,9 @@ a.tile:hover { border-color: var(--line-strong); }
   padding: 16px 18px;
   max-width: 460px;
 }
+/* Server-rendered banner: shown at first paint only when the layout script found no recorded choice. */
+.consent[data-ssr] { display: none; }
+html[data-consent="ask"] .consent[data-ssr] { display: block; }
 .consent h2 { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
 .consent p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 .consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }

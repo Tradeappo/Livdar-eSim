@@ -1,0 +1,13 @@
+{
+  "note": "Paths whose strategy findings are known and owned by the Atlas migration of the validation session (moving editorial weights, demand floors, commercial scoring and SEO prioritisation to seo-data). Each entry must be removed when its file is cleaned; the gate fails on any path not listed here. Nothing outside Atlas may be added. Release branch release/toolkit-wave0-2026-12-18 is cut from main, which does not carry the Atlas migration yet: these two main files are listed until it lands.",
+  "paths": [
+    {
+      "path": "lib/atlas/destinations.js",
+      "rule": "score_formula"
+    },
+    {
+      "path": "lib/atlas/sitemap-pages.js",
+      "rule": "score_formula"
+    }
+  ]
+}

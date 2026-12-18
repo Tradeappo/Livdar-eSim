@@ -1,0 +1,375 @@
+{
+"note": "Reference great-circle fixtures (independent Python reference implementation, R=6371.0088 km; hours = km/800 + 0.5). Coordinates and expected values only.",
+"rows": [
+{
+"origin": "JFK",
+"destination": "LHR",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 51.470748,
+"dlon": -0.459909,
+"km": 5539.833,
+"hours": 7.4248
+},
+{
+"origin": "JFK",
+"destination": "CDG",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 49.00896,
+"dlon": 2.554117,
+"km": 5834.146,
+"hours": 7.7927
+},
+{
+"origin": "LAX",
+"destination": "SYD",
+"olat": 33.942501,
+"olon": -118.407997,
+"dlat": -33.946098,
+"dlon": 151.177002,
+"km": 12061.144,
+"hours": 15.5764
+},
+{
+"origin": "JFK",
+"destination": "HND",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 35.549678,
+"dlon": 139.786958,
+"km": 10875.206,
+"hours": 14.094
+},
+{
+"origin": "DFW",
+"destination": "LAS",
+"olat": 32.896801,
+"olon": -97.038002,
+"dlat": 36.083361,
+"dlon": -115.151817,
+"km": 1694.829,
+"hours": 2.6185
+},
+{
+"origin": "LAX",
+"destination": "MEL",
+"olat": 33.942501,
+"olon": -118.407997,
+"dlat": -37.670732,
+"dlon": 144.837898,
+"km": 12758.202,
+"hours": 16.4478
+},
+{
+"origin": "LAX",
+"destination": "HNL",
+"olat": 33.942501,
+"olon": -118.407997,
+"dlat": 21.318387,
+"dlon": -157.92567,
+"km": 4108.48,
+"hours": 5.6356
+},
+{
+"origin": "SEA",
+"destination": "ANC",
+"olat": 47.447943,
+"olon": -122.310276,
+"dlat": 61.179004,
+"dlon": -149.992561,
+"km": 2325.756,
+"hours": 3.4072
+},
+{
+"origin": "JFK",
+"destination": "DXB",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 25.24979,
+"dlon": 55.370992,
+"km": 11002.246,
+"hours": 14.2528
+},
+{
+"origin": "JFK",
+"destination": "SIN",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 1.35019,
+"dlon": 103.994003,
+"km": 15340.621,
+"hours": 19.6758
+},
+{
+"origin": "JFK",
+"destination": "ORD",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 41.9786,
+"dlon": -87.9048,
+"km": 1187.811,
+"hours": 1.9848
+},
+{
+"origin": "DFW",
+"destination": "LAS",
+"olat": 32.896801,
+"olon": -97.038002,
+"dlat": 36.083361,
+"dlon": -115.151817,
+"km": 1694.829,
+"hours": 2.6185
+},
+{
+"origin": "BOS",
+"destination": "ORD",
+"olat": 42.36197,
+"olon": -71.0079,
+"dlat": 41.9786,
+"dlon": -87.9048,
+"km": 1390.877,
+"hours": 2.2386
+},
+{
+"origin": "JFK",
+"destination": "MIA",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 25.796011,
+"dlon": -80.289751,
+"km": 1756.751,
+"hours": 2.6959
+},
+{
+"origin": "DFW",
+"destination": "IAH",
+"olat": 32.896801,
+"olon": -97.038002,
+"dlat": 29.9844,
+"dlon": -95.3414,
+"km": 361.621,
+"hours": 0.952
+},
+{
+"origin": "BOS",
+"destination": "JFK",
+"olat": 42.36197,
+"olon": -71.0079,
+"dlat": 40.639447,
+"dlon": -73.779317,
+"km": 299.896,
+"hours": 0.8749
+},
+{
+"origin": "IAH",
+"destination": "LAS",
+"olat": 29.9844,
+"olon": -95.3414,
+"dlat": 36.083361,
+"dlon": -115.151817,
+"km": 1962.867,
+"hours": 2.9536
+},
+{
+"origin": "LAX",
+"destination": "MIA",
+"olat": 33.942501,
+"olon": -118.407997,
+"dlat": 25.796011,
+"dlon": -80.289751,
+"km": 3762.589,
+"hours": 5.2032
+},
+{
+"origin": "DFW",
+"destination": "MIA",
+"olat": 32.896801,
+"olon": -97.038002,
+"dlat": 25.796011,
+"dlon": -80.289751,
+"km": 1802.089,
+"hours": 2.7526
+},
+{
+"origin": "JFK",
+"destination": "YYZ",
+"olat": 40.639447,
+"olon": -73.779317,
+"dlat": 43.675935,
+"dlon": -79.629421,
+"km": 588.436,
+"hours": 1.2355
+},
+{
+"origin": "ORD",
+"destination": "CUN",
+"olat": 41.9786,
+"olon": -87.9048,
+"dlat": 21.040817,
+"dlon": -86.87347,
+"km": 2330.182,
+"hours": 3.4127
+},
+{
+"origin": "LHR",
+"destination": "CDG",
+"olat": 51.470748,
+"olon": -0.459909,
+"dlat": 49.00896,
+"dlon": 2.554117,
+"km": 347.613,
+"hours": 0.9345
+},
+{
+"origin": "DXB",
+"destination": "LHR",
+"olat": 25.24979,
+"olon": 55.370992,
+"dlat": 51.470748,
+"dlon": -0.459909,
+"km": 5498.493,
+"hours": 7.3731
+},
+{
+"origin": "SIN",
+"destination": "DPS",
+"olat": 1.35019,
+"olon": 103.994003,
+"dlat": -8.748409,
+"dlon": 115.167123,
+"km": 1671.528,
+"hours": 2.5894
+},
+{
+"origin": "ORD",
+"destination": "IAD",
+"olat": 41.9786,
+"olon": -87.9048,
+"dlat": 38.9445,
+"dlon": -77.455803,
+"km": 945.406,
+"hours": 1.6818
+},
+{
+"origin": "ORD",
+"destination": "YYZ",
+"olat": 41.9786,
+"olon": -87.9048,
+"dlat": 43.675935,
+"dlon": -79.629421,
+"km": 700.415,
+"hours": 1.3755
+},
+{
+"origin": "ATL",
+"destination": "IAH",
+"olat": 33.6367,
+"olon": -84.428101,
+"dlat": 29.9844,
+"dlon": -95.3414,
+"km": 1107.564,
+"hours": 1.8845
+},
+{
+"origin": "FRA",
+"destination": "CMB",
+"olat": 50.026706,
+"olon": 8.55835,
+"dlat": 7.180759906768799,
+"dlon": 79.88410186767578,
+"km": 8067.174,
+"hours": 10.584
+},
+{
+"origin": "HAM",
+"destination": "DPS",
+"olat": 53.630402,
+"olon": 9.98823,
+"dlat": -8.748409,
+"dlon": 115.167123,
+"km": 11788.603,
+"hours": 15.2358
+},
+{
+"origin": "DUS",
+"destination": "SEZ",
+"olat": 51.289501,
+"olon": 6.76678,
+"dlat": -4.67434,
+"dlon": 55.521801,
+"km": 7747.528,
+"hours": 10.1844
+},
+{
+"origin": "FRA",
+"destination": "PMI",
+"olat": 50.026706,
+"olon": 8.55835,
+"dlat": 39.551701,
+"dlon": 2.73881,
+"km": 1251.072,
+"hours": 2.0638
+},
+{
+"origin": "FRA",
+"destination": "CUR",
+"olat": 50.026706,
+"olon": 8.55835,
+"dlat": 12.1889,
+"dlon": -68.959801,
+"km": 8082.907,
+"hours": 10.6036
+},
+{
+"origin": "FRA",
+"destination": "MRU",
+"olat": 50.026706,
+"olon": 8.55835,
+"dlat": -20.430201,
+"dlon": 57.683601,
+"km": 9199.703,
+"hours": 11.9996
+},
+{
+"origin": "MUC",
+"destination": "HAM",
+"olat": 48.353802,
+"olon": 11.7861,
+"dlat": 53.630402,
+"dlon": 9.98823,
+"km": 600.021,
+"hours": 1.25
+},
+{
+"origin": "DUS",
+"destination": "HER",
+"olat": 51.289501,
+"olon": 6.76678,
+"dlat": 35.339699,
+"dlon": 25.1803,
+"km": 2302.822,
+"hours": 3.3785
+},
+{
+"origin": "DUS",
+"destination": "LHR",
+"olat": 51.289501,
+"olon": 6.76678,
+"dlat": 51.470748,
+"dlon": -0.459909,
+"km": 501.751,
+"hours": 1.1272
+},
+{
+"origin": "BER",
+"destination": "ZNZ",
+"olat": 52.361738,
+"olon": 13.502341,
+"dlat": -6.22202,
+"dlon": 39.224899,
+"km": 6954.393,
+"hours": 9.193
+}
+]
+}

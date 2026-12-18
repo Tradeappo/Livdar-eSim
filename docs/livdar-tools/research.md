@@ -1,9 +1,10 @@
 # LIVDAR Tools, phase 1: research and selection
 
-Reviewed 2026-12-15. This file is in a public repository, so it carries no
-Search Console or analytics figures. Keyword figures below come only from
-Ahrefs measurements already committed in `data/atlas/measurements/` (Ahrefs,
-September 2026) and from `reports/ahrefs-export-2026-09-28/`. Anything else
+Reviewed 2026-12-15; figures removed 2026-12-17. This file is in a public
+repository, so it carries no search volumes, keyword difficulty, CPC, Search
+Console or analytics figures. The measured values behind the Demand column
+(Ahrefs, September 2026) are in the private seo-data repository
+(`data-research/public-repo-redactions-2026-12-17/`). Anything not measured
 is marked **unverified**: the Ahrefs connection available to this work was on
 a plan with no API units, and the DataForSEO balance was below zero, so no new
 keyword metrics were bought or invented.
@@ -24,30 +25,30 @@ Atlas tools were replaced.
 
 ## Ideas considered (56)
 
-Legend. Volume and KD: Ahrefs US unless noted, from the committed
-measurements; `unv.` means unverified. Overlap: an existing LIVDAR or Atlas
+Legend. Demand: `measured` means Ahrefs measured it (US unless noted; values in
+seo-data); `unv.` means unverified. Overlap: an existing LIVDAR or Atlas
 page answers the same query. Data: what the tool needs and whether it is free
 and licensed for reuse.
 
-| # | Idea | Area | Volume / KD | Overlap | Data | Decision |
+| # | Idea | Area | Demand | Overlap | Data | Decision |
 |---|---|---|---|---|---|---|
-| 1 | Trip budget calculator | travel | trip cost calculator 1,700 / 49; travel budget calculator 150 / 9 | Atlas travel-budget-calculator | Atlas data | No: duplicate |
+| 1 | Trip budget calculator | travel | measured | Atlas travel-budget-calculator | Atlas data | No: duplicate |
 | 2 | Cost of living comparison | cost of living | measured in Atlas tools files | Atlas cost-of-living-comparison | Atlas | No: duplicate |
-| 3 | Relocation cost calculator | relocation | moving cost calculator 2,500 / 41 | Atlas moving-cost-calculator, cost-of-moving-abroad | Atlas | No: duplicate |
-| 4 | Rent affordability | relocation | rent calculator 14,000 / 38 (mixed intent) | Atlas how-much-rent-can-i-afford | none needed | No: duplicate |
-| 5 | Vacation destination finder (quiz) | city discovery | where should i live quiz 1,500 / 1 (nearest measured) | Atlas where-should-i-live, where-should-i-stay | | No: overlap |
+| 3 | Relocation cost calculator | relocation | measured | Atlas moving-cost-calculator, cost-of-moving-abroad | Atlas | No: duplicate |
+| 4 | Rent affordability | relocation | measured (mixed intent) | Atlas how-much-rent-can-i-afford | none needed | No: duplicate |
+| 5 | Vacation destination finder (quiz) | city discovery | measured (nearest variant) | Atlas where-should-i-live, where-should-i-stay | | No: overlap |
 | 6 | Digital nomad country finder | nomads | unv. | which-country-should-i-move-to | visa rules change often, no single open source | No: unverifiable legal data |
 | 7 | Retirement country finder | retirement | unv. | which-country-should-i-move-to | tax and residency rules, no open source | No: unverifiable legal data |
 | 8 | **Schengen 90/180 calculator** | travel | unv. (SERP: EC official calculator plus many niche tools) | none | EC rule text, local arithmetic | **Yes** |
 | 9 | **Packing list generator** | travel | unv. | none | rules of thumb, stated as such | **Yes** |
 | 10 | **Time zone overlap calculator** | remote work | unv. | none | browser IANA time zone database | **Yes** |
-| 11 | **Long weekend and bridge day planner** | travel | next long weekend 1,500 / 0 (US); DE brückentage 2026 18,000 / 1; CA long weekend 2026 18,000 / 18; FR ponts 2026 1,800 / 0; PL dlugie weekendy 2026 3,800 / 0 | Atlas holiday pages list dates but do not plan leave | OpenHolidays (ODbL), GOV.UK (OGL), 5 U.S.C. 6103 | **Yes**: strongest measured family |
+| 11 | **Long weekend and bridge day planner** | travel | measured (several markets) | Atlas holiday pages list dates but do not plan leave | OpenHolidays (ODbL), GOV.UK (OGL), 5 U.S.C. 6103 | **Yes**: strongest measured family |
 | 12 | **Where to go by weather** | city discovery | unv. (SERP: Kayak, editorial lists) | Atlas best-time pages per city, not across cities | NASA POWER normals already in the Atlas | **Yes** |
 | 13 | **Road trip fuel cost calculator** | transport | unv. (SERP: fuel-prices.eu, omni) | none | EC Weekly Oil Bulletin (reuse authorised) | **Yes** |
 | 14 | **Trip expense splitter** | travel | unv. (SERP: Splitwise, Splid) | none | none | **Yes** |
 | 15 | **Rent split calculator** | relocation | unv. | rent affordability is a different question | none | **Yes** |
-| 16 | **Commute cost calculator** | lifestyle | commute calculator 350 / 9, CPC 2 | none | none | **Yes** |
-| 17 | **Moving checklist generator** | relocation | relocation checklist 150 / 12, CPC 0.9 | Atlas moving cost estimates money, not tasks | none | **Yes** |
+| 16 | **Commute cost calculator** | lifestyle | measured | none | none | **Yes** |
+| 17 | **Moving checklist generator** | relocation | measured | Atlas moving cost estimates money, not tasks | none | **Yes** |
 | 18 | Salary after tax by country | relocation | measured family exists | Atlas salary-calculator | tax tables | No: duplicate |
 | 19 | Jet lag planner | travel | unv. | none | medical guidance | Later: medical claims need review |
 | 20 | Travel insurance need checker | travel | unv. | none | commercial | No: commercial bias |

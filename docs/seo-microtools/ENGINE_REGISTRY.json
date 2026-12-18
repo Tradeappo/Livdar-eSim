@@ -1,0 +1,556 @@
+{
+  "note": "Generated from lib/tools-engine/engines/index.js.",
+  "groups": [
+    {
+      "id": "GEO",
+      "status": "IMPLEMENTED",
+      "scope": "Great-circle distance, bearing, nearest airports; sunrise, sunset and daylight (lib/tools-engine/engines/sun.js); prayer times and golden hour (lib/tools-engine/engines/batch13.js)",
+      "module": "lib/tools-engine/engines/geo.js",
+      "also": [
+        "lib/atlas/geo.js"
+      ],
+      "sources": [
+        "ourairports",
+        "geonames"
+      ],
+      "functions": [
+        "airportInfo",
+        "placeDistance",
+        "nearestAirports",
+        "sunTimes",
+        "flightEmissions",
+        "prayerTimes",
+        "goldenHour"
+      ]
+    },
+    {
+      "id": "DURATION",
+      "status": "IMPLEMENTED",
+      "scope": "Illustrative air time and walking time from a distance and a speed",
+      "module": "lib/tools-engine/engines/geo.js",
+      "sources": [],
+      "functions": [
+        "walkingDuration",
+        "drivingTime",
+        "hikingTime",
+        "dayPlan",
+        "roadTripPlan"
+      ]
+    },
+    {
+      "id": "TIME",
+      "status": "IMPLEMENTED",
+      "scope": "Time zone conversion with DST, arrival local time, work hours",
+      "module": "lib/tools-engine/engines/time.js",
+      "also": [
+        "lib/toolkit/calc/time-zones.js"
+      ],
+      "sources": [
+        "iana-tz"
+      ],
+      "functions": [
+        "dstChanges",
+        "convertTime",
+        "arrivalTime",
+        "workHours",
+        "leaveBy",
+        "layover",
+        "journeyTime"
+      ]
+    },
+    {
+      "id": "CALENDAR",
+      "status": "IMPLEMENTED",
+      "scope": "Date difference, business days; Schengen and long weekends exist in the Toolkit",
+      "module": "lib/tools-engine/engines/time.js",
+      "also": [
+        "lib/toolkit/calc/schengen.js",
+        "lib/toolkit/calc/long-weekends.js"
+      ],
+      "sources": [],
+      "functions": [
+        "dateDifference",
+        "businessDays",
+        "dateAdd",
+        "daysAbroad",
+        "paymentPlan",
+        "overlapCheck"
+      ]
+    },
+    {
+      "id": "COMPENSATION",
+      "status": "IMPLEMENTED",
+      "scope": "Gross pay conversion, raise, overtime (no tax)",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/atlas/tools/salary.js"
+      ],
+      "sources": [],
+      "functions": [
+        "payConversion",
+        "payRaise",
+        "overtimePay",
+        "freelanceRate",
+        "vesting",
+        "bonusProration",
+        "leaveAccrual",
+        "retirementRunway",
+        "fireTarget",
+        "inflation",
+        "jobOffers",
+        "contractorVsEmployee"
+      ]
+    },
+    {
+      "id": "HOUSING",
+      "status": "IMPLEMENTED",
+      "scope": "Rent increase, move-in cash; rent split and rent affordability exist",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/toolkit/calc/rent-split.js",
+        "lib/atlas/tools/rent-affordability.js"
+      ],
+      "sources": [],
+      "functions": [
+        "rentIncrease",
+        "moveInCash",
+        "mortgage",
+        "rentalYield",
+        "movingVolume",
+        "rentVsBuy",
+        "incomeSplit"
+      ]
+    },
+    {
+      "id": "MOBILITY_COST",
+      "status": "IMPLEMENTED",
+      "scope": "Fuel economy units, EV against fuel, range, carpool, mileage; fuel and commute exist",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/toolkit/calc/fuel.js",
+        "lib/toolkit/calc/commute.js"
+      ],
+      "sources": [],
+      "functions": [
+        "fuelEconomy",
+        "evVsFuel",
+        "fuelRange",
+        "carpool",
+        "mileage",
+        "carCostPerKm",
+        "carRental",
+        "parkingCost",
+        "evCharging",
+        "evRange",
+        "taxiFare",
+        "bikeSavings"
+      ]
+    },
+    {
+      "id": "BUDGET",
+      "status": "IMPLEMENTED",
+      "scope": "Line-item budgets with reserve, tip split, per diem, electricity; travel and moving budgets exist in the Atlas",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/atlas/tools/moving-cost.js",
+        "lib/atlas/tools/relocation-budget.js",
+        "lib/toolkit/calc/expense-split.js"
+      ],
+      "sources": [],
+      "functions": [
+        "lineBudget",
+        "tipSplit",
+        "perDiem",
+        "electricityCost",
+        "hotelCost",
+        "powerBank",
+        "bagSize",
+        "presetBudget",
+        "savingsGoal",
+        "budgetPace",
+        "heatingCost",
+        "petCrate",
+        "packWeight",
+        "dataUsage",
+        "vatRefund",
+        "expenseReport"
+      ]
+    },
+    {
+      "id": "COMPARE",
+      "status": "IMPLEMENTED",
+      "scope": "Points value, weighted average, package break-even, user quote comparison; cost of living comparison exists in the Atlas",
+      "module": "lib/tools-engine/engines/money.js",
+      "also": [
+        "lib/atlas/tools/cost-of-living.js",
+        "lib/atlas/tools/country-comparison.js"
+      ],
+      "sources": [],
+      "functions": [
+        "pointsValue",
+        "weightedAverage",
+        "breakEven",
+        "compareQuotes",
+        "passBreakEven",
+        "fxMarkup",
+        "transferCompare",
+        "generalizedCost",
+        "stayCompare",
+        "refundableBreakEven",
+        "decisionMatrix"
+      ]
+    },
+    {
+      "id": "CLIMATE",
+      "status": "EXISTING",
+      "scope": "Climate normals by month",
+      "module": "lib/toolkit/calc/weather-finder.js",
+      "also": [
+        "lib/atlas/climate.js"
+      ],
+      "sources": [
+        "climate-normals-verified"
+      ],
+      "functions": []
+    },
+    {
+      "id": "CHECKLIST",
+      "status": "EXISTING",
+      "scope": "Packing and moving checklists",
+      "module": "lib/toolkit/calc/packing.js",
+      "also": [
+        "lib/toolkit/calc/moving-checklist.js"
+      ],
+      "sources": [],
+      "functions": []
+    },
+    {
+      "id": "MATCH",
+      "status": "EXISTING",
+      "scope": "Destination and stay matchers on verified attributes",
+      "module": "lib/atlas/tools/matcher.js",
+      "also": [
+        "lib/atlas/tools/stay-matcher.js"
+      ],
+      "sources": [
+        "cost-of-living-verified",
+        "climate-normals-verified"
+      ],
+      "functions": []
+    },
+    {
+      "id": "RULES_CITED",
+      "status": "IMPLEMENTED",
+      "scope": "A small set of travel rules taken from one cited official text each: EU261/UK261 compensation amounts, Schengen passport validity, EU duty-free allowances, cash declaration thresholds, Montreal Convention baggage deadlines. Tools using them are riskClass regulated and stay HOLD until a domain review.",
+      "module": "lib/tools-engine/engines/plan2.js",
+      "sources": [
+        "eu261",
+        "schengenCode",
+        "euAllowances",
+        "cashRules",
+        "montreal1999"
+      ],
+      "functions": [
+        "flightCompensation",
+        "passportValidity",
+        "dutyFree",
+        "cashDeclaration",
+        "baggageClaim"
+      ]
+    },
+    {
+      "id": "CHECKLIST_GEN",
+      "status": "IMPLEMENTED",
+      "scope": "Declarative checklists filtered by the reader's answers, and cards built from the reader's own entries (kept in the page)",
+      "module": "lib/tools-engine/engines/plan2.js",
+      "sources": [],
+      "functions": [
+        "emergencyCard",
+        "checklist"
+      ]
+    },
+    {
+      "id": "RULES",
+      "status": "BLOCKED",
+      "scope": "Visa, tax, social security and statutory entitlement rules",
+      "module": null,
+      "blocker": "No verified, dated, jurisdiction-scoped rule set is ingested (lib/atlas/sources/registry.js: visa-rules-verified, tax-rules-verified and work-rules-verified are not built). Schengen 90/180 is the one rule implemented, from the European Commission text.",
+      "sources": [
+        "visa-rules-verified",
+        "tax-rules-verified",
+        "work-rules-verified"
+      ],
+      "functions": []
+    },
+    {
+      "id": "COUNTRY_FACTS",
+      "status": "IMPLEMENTED",
+      "scope": "Driving side, plug types and mains voltage per country (Wikidata snapshot, CC0); tools stay HOLD until DATA_REVIEW is cleared",
+      "module": "lib/tools-engine/engines/country.js",
+      "also": [
+        "lib/tools-engine/data/countries.js"
+      ],
+      "sources": [
+        "wikidata"
+      ],
+      "functions": [
+        "drivingSide",
+        "travelAdapter"
+      ]
+    },
+    {
+      "id": "EVERYDAY",
+      "status": "IMPLEMENTED",
+      "scope": "Everyday arithmetic and calendars: percentages, ISO and US week numbers, Japanese era years, exact age, loan amortization, compound interest, sales tax and VAT, Moon phases (Meeus), discounts, shoe sizes, prorated rent, sleep cycles, unit prices, simple interest, margin and markup, tiles, speed and travel time, year length, German grade points, APR and APY, ring and hat sizes, kitchen measures, Hijri and lunar calendars, the Chinese zodiac, paint and wallpaper, net worth, US RMDs, statutory retirement ages, pet ages, and generic geometry and number conversions",
+      "module": "lib/tools-engine/engines/everyday.js",
+      "sources": [],
+      "functions": [
+        "percentage",
+        "weekNumber",
+        "japaneseEra",
+        "age",
+        "loanSchedule",
+        "compoundInterest",
+        "salesTax",
+        "moonPhase",
+        "circle",
+        "cylinder",
+        "romanNumerals",
+        "fractions",
+        "numberBase",
+        "discount",
+        "shoeSize",
+        "proratedRent",
+        "sleepCycles",
+        "braSize",
+        "roi",
+        "debtPayoff",
+        "timeCalc",
+        "clock24",
+        "runPace",
+        "homeAffordability",
+        "unitPrice",
+        "simpleInterest",
+        "marginMarkup",
+        "tiles",
+        "speedDistanceTime",
+        "yearLength",
+        "gradePoints",
+        "aprApy",
+        "ringSize",
+        "cookingConvert",
+        "hijriDate",
+        "lunarCalendar",
+        "chineseZodiac",
+        "netWorth",
+        "paintNeeded",
+        "wallpaperRolls",
+        "hatSize",
+        "rmd",
+        "retirementAge",
+        "petAge",
+        "holidayEntitlement",
+        "decimalHours",
+        "partTimeSalary",
+        "stepsToMiles",
+        "gloveSize",
+        "creditCardInterest",
+        "kidsClothingSize",
+        "emergencyFund",
+        "floorArea",
+        "mbAutoLoan",
+        "mbLoanApr",
+        "mbInterestRate",
+        "mbRefinance",
+        "mbConsolidation",
+        "mbCarLease",
+        "mbLeaseVsBuy",
+        "mpRentAffordability",
+        "mpDebtToIncome",
+        "mpRentalCashFlow",
+        "mpHomeEquityLoan",
+        "mpHeloc",
+        "mpMortgagePayoff",
+        "mpRetirementSavings",
+        "mpPresentValue",
+        "mpSip",
+        "mpRecurringDeposit",
+        "mpSwp",
+        "mpRentToIncome",
+        "hmConcrete",
+        "hmGravel",
+        "hmMulch",
+        "hmRoofing",
+        "hmStairs",
+        "hvCubicVolume",
+        "hvTankVolume",
+        "hvBtu",
+        "hvInchFraction",
+        "auTireSize",
+        "auFuelEconomy",
+        "auEthanolVsGasoline",
+        "auBikeGear",
+        "dsDataSize",
+        "dsDownloadTime",
+        "scWeightedGrade",
+        "scFinalGrade",
+        "scGermanGpa",
+        "dtDayOfYear",
+        "mmCdCalculator",
+        "mmClosingCosts",
+        "mmAnnuityPayout",
+        "mmBudget",
+        "mmPension",
+        "mmProratedSalary",
+        "mmDividendYield",
+        "mmSavingsRate",
+        "mmBreakEven",
+        "ttJetLag",
+        "ttWorldClock",
+        "hoAsphalt",
+        "hoPoolVolume",
+        "hoDeck",
+        "hoPaver",
+        "hoFence",
+        "hoSod",
+        "hfBoardFeet",
+        "hfRoofPitch",
+        "hfDrywall",
+        "hfSiding",
+        "lfCatAge",
+        "lfJeansSize",
+        "lfGasMark",
+        "lfRecipeScale",
+        "lfRoastTime",
+        "lfClothingSize",
+        "svLivretA",
+        "svCetes",
+        "svCdbCdi"
+      ]
+    },
+    {
+      "id": "UNITS",
+      "status": "IMPLEMENTED",
+      "scope": "Metric and US or imperial conversions: temperature, distance, length and height, weight, volume, speed and tyre pressure, with exact factors",
+      "module": "lib/tools-engine/engines/units.js",
+      "sources": [
+        "nistUnits"
+      ],
+      "functions": [
+        "cvCupsToQuarts",
+        "cvCelsiusToKelvin",
+        "cvGallonsToQuarts",
+        "cvMlToTeaspoons",
+        "cvCupsToTablespoons",
+        "cvCupsToLiters",
+        "cvGallonsToOunces",
+        "cvOuncesToQuarts",
+        "cvOuncesToTablespoons",
+        "cvCupsToMl",
+        "cvGallonsToPints",
+        "cvGallonsToMl",
+        "cvOuncesToPints",
+        "cvCupsToGallons",
+        "cvLitersToCubicMeters",
+        "cvMlToQuarts",
+        "cvOuncesToTeaspoons",
+        "cvCupsToTeaspoons",
+        "cvCupsToPints",
+        "cvClToLiters",
+        "cvLitersToMl",
+        "cvFeetToMm",
+        "cvInchesToYards",
+        "cvFeetToKm",
+        "cvKmhToMs",
+        "cvMphToMs",
+        "cvFahrenheitToKelvin",
+        "cvHpToKw",
+        "cvFootPoundsToNewtonMeters",
+        "cvPoundsToTons",
+        "cvKgToTonnes",
+        "cvKgToNewtons",
+        "cvPoundsToNewtons",
+        "cvKpaToPsi",
+        "cvDecagramsToGrams",
+        "cvGallonsToCubicMeters",
+        "cvMlToPints",
+        "cvKgToOunces",
+        "cvMilsToMm",
+        "cvAcresToHectares",
+        "cvCmToMm",
+        "cvGramsToKg",
+        "cvPoundsToStone",
+        "cvPoundsToGrams",
+        "cvFeetToCm",
+        "cvSquareFeetToAcres",
+        "cvUsToUkGallons",
+        "cvNauticalMilesToKm",
+        "cvCubicFeetToCubicYards",
+        "cvCubicFeetToGallons",
+        "cvMpaToPsi",
+        "cvBarToAtm",
+        "cvSquareFeetToSquareYards",
+        "cvSquareMilesToSquareKm",
+        "cvHectolitersToLiters",
+        "cvCubicCentimetersToLiters",
+        "cvTonsToMetricTons",
+        "cvCubicInchesToGallons",
+        "cvLengthConverter",
+        "cvVolumeConverter",
+        "cvUnitConverter",
+        "cmFeet",
+        "inchesMm",
+        "feetInchesPair",
+        "metresYards",
+        "gramsPounds",
+        "kmhKnots",
+        "knotsMph",
+        "kgStone",
+        "mlOunces",
+        "ouncesCups",
+        "tbspMl",
+        "feetMiles",
+        "feetYards",
+        "inchesMetres",
+        "metresMiles",
+        "hectaresSquareMetres",
+        "milesYards",
+        "litresQuarts",
+        "timeUnits",
+        "litresOunces",
+        "poundsOunces",
+        "floorArea",
+        "temperatureConvert",
+        "distanceConvert",
+        "lengthConvert",
+        "massConvert",
+        "volumeConvert",
+        "speedConvert",
+        "pressureConvert"
+      ]
+    },
+    {
+      "id": "WEATHER_INDEX",
+      "status": "IMPLEMENTED",
+      "scope": "Feels-like temperature: NWS heat index, NWS wind chill and the Magnus dew point and relative humidity, from conditions the reader enters (no forecast)",
+      "module": "lib/tools-engine/engines/weather.js",
+      "sources": [
+        "nwsHeatIndex",
+        "nwsWindChill"
+      ],
+      "functions": [
+        "feelsLike",
+        "dewPoint"
+      ]
+    },
+    {
+      "id": "LIVE",
+      "status": "BLOCKED",
+      "scope": "Live prices, schedules and availability",
+      "module": null,
+      "blocker": "Needs a contracted provider; no simulated schedules or prices are allowed.",
+      "sources": [],
+      "functions": []
+    }
+  ]
+}

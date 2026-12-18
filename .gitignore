@@ -86,3 +86,8 @@ public/img/v41/
 .atlas-cloudflare-export/
 cloudflare/dist/
 cloudflare/src/assets.generated.js
+
+# local static export of the Toolkit (scripts/finops/export-toolkit.mjs)
+/artifacts/
+/.toolkit-export-*/
+/.toolkit-export/

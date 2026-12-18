@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { compare, DEFAULT_WEEKS } from '../../../lib/toolkit/calc/commute.js';
 import { readNumber } from '../../../lib/toolkit/validate.js';
-import { formatMoney, formatNumber, CURRENCIES } from '../../../lib/toolkit/money.js';
+import { formatMoney, formatNumber } from '../../../lib/toolkit/money.js';
+import CurrencyPicker, { useInitialCurrency } from '../CurrencyPicker.jsx';
 import { NumberInput, Select, Segmented, Result, Stat, Notice, useToolAnalytics } from '../ui.jsx';
 
 const MODES = [{ value: 'car', label: 'Car' }, { value: 'transit', label: 'Transit' }, { value: 'bike', label: 'Bike' }, { value: 'walk', label: 'Walk' }];
@@ -84,6 +85,7 @@ export default function CommuteTool() {
   const [weeks, setWeeks] = useState(String(DEFAULT_WEEKS));
   const [hourly, setHourly] = useState('');
   const [currency, setCurrency] = useState('EUR');
+  useInitialCurrency(setCurrency);
 
   const pa = readOption(a);
   const pb = readOption(b);
@@ -122,7 +124,7 @@ export default function CommuteTool() {
         <details className="tk-more tk-options">
           <summary>Currency and value of your time</summary>
           <div className="tk-grid-2">
-            <Select label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
+            <CurrencyPicker label="Currency" value={currency} onChange={(v) => { touch('currency'); setCurrency(v); }} lang={'en'} pageCurrency="EUR" />
             <NumberInput label="What an hour of your time is worth (optional)" value={hourly} onChange={(v) => { touch('hourly'); setHourly(v); }} error={h.error} suffix={currency} name="hourly" />
           </div>
         </details>

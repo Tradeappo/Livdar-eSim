@@ -1,3 +1,4 @@
+import { toolkitPublic } from '../../lib/toolkit/public-base.js';
 // Presentation copy for LIVDAR Tools: the card title and line from the
 // approved Toolkit design, the one sentence shown above each tool, the search
 // keywords and the accent colour. SEO copy (title, description, H1, lead,
@@ -17,30 +18,76 @@ export const TOOL_UI = {
 };
 
 // The hub's groups, in the order of the approved design. Presentation only:
-// the registry categories (used by the structured data) are unchanged.
+// the registry categories (used by the structured data) are unchanged. The
+// first row of each original group is the approved design as it was; engine
+// tools join as subgroups and as new groups. A tool that is not routed in the
+// current build (not approved) is left out by the hub, so production lists
+// approved tools only.
 export const HUB_GROUPS = [
-  { key: 'travel', label: 'Travel planning', layout: 'row', tools: ['schengen-calculator', 'long-weekend-planner', 'packing-list-generator', 'where-to-go-by-weather'] },
-  { key: 'living', label: 'Living & relocation', layout: 'three', tools: ['rent-split-calculator', 'moving-checklist-generator', 'trip-expense-splitter'] },
-  { key: 'transport', label: 'Transport & mobility', layout: 'lower', tools: ['road-trip-fuel-cost-calculator', 'commute-cost-calculator'] },
-  { key: 'remote', label: 'Remote work', layout: 'lower', tools: ['time-zone-overlap-calculator'] },
+  { key: 'travel', label: 'Travel planning', layout: 'row', tools: ['schengen-calculator', 'long-weekend-planner', 'packing-list-generator', 'where-to-go-by-weather'],
+    subgroups: [
+      { key: 'flights', label: 'Flights & airports', tools: ['flight-distance-calculator', 'nearest-airport-finder', 'flight-arrival-time-calculator'] },
+      { key: 'trip-money', label: 'Trip money', tools: ['tip-calculator', 'points-value-calculator', 'cruise-drink-package-calculator'] },
+    ] },
+  { key: 'living', label: 'Living & relocation', layout: 'three', tools: ['rent-split-calculator', 'moving-checklist-generator', 'trip-expense-splitter'],
+    subgroups: [
+      { key: 'home', label: 'Home & bills', tools: ['rent-increase-calculator', 'move-in-cost-calculator', 'electricity-cost-calculator'] },
+      { key: 'study', label: 'Study abroad', tools: ['study-abroad-budget-calculator', 'gpa-calculator'] },
+    ] },
+  { key: 'transport', label: 'Transport & mobility', layout: 'lower', tools: ['road-trip-fuel-cost-calculator', 'commute-cost-calculator'],
+    subgroups: [
+      { key: 'driving', label: 'Driving & walking', tools: ['ev-vs-petrol-cost-calculator', 'fuel-range-calculator', 'carpool-cost-calculator', 'walking-time-calculator'] },
+    ] },
+  { key: 'remote', label: 'Remote work', layout: 'lower', tools: ['time-zone-overlap-calculator'],
+    subgroups: [
+      { key: 'time', label: 'Time & dates', tools: ['time-zone-converter', 'days-between-dates-calculator', 'business-days-calculator', 'work-hours-calculator'] },
+      { key: 'pay', label: 'Pay', tools: ['salary-converter', 'pay-raise-calculator', 'overtime-calculator'] },
+    ] },
 ];
 
+// Search words for the engine tools (their names and lines come from the
+// engine registry).
+export const ENGINE_KEYWORDS = {
+  'flight-distance-calculator': 'flight distance miles km airport plane how far',
+  'nearest-airport-finder': 'airport near me closest nearest fly',
+  'flight-arrival-time-calculator': 'flight arrival landing local time time zone',
+  'tip-calculator': 'tip gratuity restaurant bill split',
+  'points-value-calculator': 'points miles award redemption value cents',
+  'cruise-drink-package-calculator': 'cruise drink package beverage break even',
+  'rent-increase-calculator': 'rent increase percent landlord',
+  'move-in-cost-calculator': 'move in deposit advance rent fees cash',
+  'electricity-cost-calculator': 'electricity bill kwh energy power',
+  'study-abroad-budget-calculator': 'study abroad student budget tuition',
+  'gpa-calculator': 'gpa grade average credits weighted',
+  'ev-vs-petrol-cost-calculator': 'electric car ev petrol gasoline diesel charging',
+  'fuel-range-calculator': 'fuel range tank mpg km',
+  'carpool-cost-calculator': 'carpool ride share fuel split',
+  'walking-time-calculator': 'walking time walk pace km miles',
+  'time-zone-converter': 'time zone converter clock dst',
+  'days-between-dates-calculator': 'days between dates count calendar',
+  'business-days-calculator': 'business working days weekdays holidays',
+  'work-hours-calculator': 'work hours shift break timesheet',
+  'salary-converter': 'salary hourly annual monthly pay wage',
+  'pay-raise-calculator': 'raise salary increase percent',
+  'overtime-calculator': 'overtime pay time and a half',
+};
+
 // The illustrations of the approved design (supplied by the owner with it),
-// transparent WebP files under public/toolkit/art/.
+// transparent WebP files under public/toolkit/art/, loaded from TOOLKIT_PUBLIC_BASE.
 export const ART = {
-  hero: { src: '/toolkit/art/hero.webp', w: 281, h: 220 },
-  walkingTour: { src: '/toolkit/art/walking-tour.webp', w: 122, h: 105 },
-  explore: { src: '/toolkit/art/explore.webp', w: 142, h: 117 },
-  'schengen-calculator': { src: '/toolkit/art/schengen-calculator.webp', w: 199, h: 146 },
-  'long-weekend-planner': { src: '/toolkit/art/long-weekend-planner.webp', w: 193, h: 141 },
-  'packing-list-generator': { src: '/toolkit/art/packing-list-generator.webp', w: 152, h: 140 },
-  'where-to-go-by-weather': { src: '/toolkit/art/where-to-go-by-weather.webp', w: 157, h: 136 },
-  'rent-split-calculator': { src: '/toolkit/art/rent-split-calculator.webp', w: 134, h: 94 },
-  'moving-checklist-generator': { src: '/toolkit/art/moving-checklist-generator.webp', w: 117, h: 106 },
-  'trip-expense-splitter': { src: '/toolkit/art/trip-expense-splitter.webp', w: 104, h: 106 },
-  'road-trip-fuel-cost-calculator': { src: '/toolkit/art/road-trip-fuel-cost-calculator.webp', w: 196, h: 93 },
-  'commute-cost-calculator': { src: '/toolkit/art/commute-cost-calculator.webp', w: 167, h: 81 },
-  'time-zone-overlap-calculator': { src: '/toolkit/art/time-zone-overlap-calculator.webp', w: 161, h: 106 },
+  hero: { src: toolkitPublic('art/hero.webp'), w: 281, h: 220 },
+  walkingTour: { src: toolkitPublic('art/walking-tour.webp'), w: 122, h: 105 },
+  explore: { src: toolkitPublic('art/explore.webp'), w: 142, h: 117 },
+  'schengen-calculator': { src: toolkitPublic('art/schengen-calculator.webp'), w: 199, h: 146 },
+  'long-weekend-planner': { src: toolkitPublic('art/long-weekend-planner.webp'), w: 193, h: 141 },
+  'packing-list-generator': { src: toolkitPublic('art/packing-list-generator.webp'), w: 152, h: 140 },
+  'where-to-go-by-weather': { src: toolkitPublic('art/where-to-go-by-weather.webp'), w: 157, h: 136 },
+  'rent-split-calculator': { src: toolkitPublic('art/rent-split-calculator.webp'), w: 134, h: 94 },
+  'moving-checklist-generator': { src: toolkitPublic('art/moving-checklist-generator.webp'), w: 117, h: 106 },
+  'trip-expense-splitter': { src: toolkitPublic('art/trip-expense-splitter.webp'), w: 104, h: 106 },
+  'road-trip-fuel-cost-calculator': { src: toolkitPublic('art/road-trip-fuel-cost-calculator.webp'), w: 196, h: 93 },
+  'commute-cost-calculator': { src: toolkitPublic('art/commute-cost-calculator.webp'), w: 167, h: 81 },
+  'time-zone-overlap-calculator': { src: toolkitPublic('art/time-zone-overlap-calculator.webp'), w: 161, h: 106 },
 };
 
 // Links into the LIVDAR app always go to the public site, also from a Vercel

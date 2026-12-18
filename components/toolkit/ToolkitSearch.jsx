@@ -21,6 +21,9 @@ function apply(query) {
       li.hidden = !ok;
       if (ok) inGroup += 1;
     });
+    group.querySelectorAll('[data-tk-sub]').forEach((sub) => {
+      sub.hidden = ![...sub.querySelectorAll('[data-tk-search]')].some((li) => !li.hidden);
+    });
     group.hidden = inGroup === 0;
     shown += inGroup;
   });

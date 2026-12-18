@@ -1,0 +1,318 @@
+id,slug,name,engine,function,status,riskClass,gatePassed,gateFailed,indexable,sources
+T0017,flight-distance-calculator,Flight Distance,GEO,placeDistance,APPROVED,low,true,,true,ourairports geonames
+T0002,nearest-airport-finder,Nearest Airport,GEO,nearestAirports,APPROVED,low,true,,true,ourairports geonames
+T0075,walking-time-calculator,Walking Time,DURATION,walkingDuration,APPROVED,low,true,,true,
+T0300,time-zone-converter,Time Zone Converter,TIME,convertTime,APPROVED,low,true,,true,iana-tz
+T0019,flight-arrival-time-calculator,Arrival Time,TIME,arrivalTime,APPROVED,low,true,,true,iana-tz
+T0301,days-between-dates-calculator,Days Between Dates,CALENDAR,dateDifference,APPROVED,low,true,,true,
+T0178,business-days-calculator,Business Days,CALENDAR,businessDays,APPROVED,low,true,,true,
+T0177,work-hours-calculator,Work Hours,TIME,workHours,APPROVED,low,true,,true,
+T0166,salary-converter,Salary Converter,COMPENSATION,payConversion,APPROVED,low,true,,true,
+T0170,pay-raise-calculator,Pay Raise,COMPENSATION,payRaise,APPROVED,low,true,,true,
+T0169,overtime-calculator,Overtime Pay,COMPENSATION,overtimePay,APPROVED,low,true,,true,
+T0154,rent-increase-calculator,Rent Increase,HOUSING,rentIncrease,APPROVED,low,true,,true,
+T0128,move-in-cost-calculator,Move-In Cost,HOUSING,moveInCash,APPROVED,low,true,,true,
+T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,MOBILITY_COST,evVsFuel,APPROVED,low,true,,true,
+T0038,fuel-range-calculator,Fuel Range,MOBILITY_COST,fuelRange,APPROVED,low,true,,true,
+T0045,carpool-cost-calculator,Carpool Cost,MOBILITY_COST,carpool,APPROVED,low,true,,true,
+T0062,mileage-reimbursement-calculator,Mileage Claim,MOBILITY_COST,mileage,HOLD,regulated,false,risk.reviewed,false,
+T0143,electricity-cost-calculator,Electricity Cost,BUDGET,electricityCost,APPROVED,low,true,,true,
+T0121,tip-calculator,Tip and Split,BUDGET,tipSplit,APPROVED,low,true,,true,
+T0182,per-diem-calculator,Per Diem,BUDGET,perDiem,HOLD,regulated,false,risk.reviewed,false,
+T0264,study-abroad-budget-calculator,Study Abroad Budget,BUDGET,lineBudget,APPROVED,low,true,,true,
+T0231,medical-travel-budget-planner,Medical Trip Budget,BUDGET,lineBudget,BLOCKED,health,false,content.examples risk.reviewed,false,
+T0253,treatment-quote-comparison,Quote Comparison,COMPARE,compareQuotes,BLOCKED,health,false,content.examples risk.reviewed,false,
+T0022,points-value-calculator,Points Value,COMPARE,pointsValue,APPROVED,low,true,,true,
+T0337,cruise-drink-package-calculator,Drink Package,COMPARE,breakEven,APPROVED,low,true,,true,
+T0270,gpa-calculator,Weighted Grade,COMPARE,weightedAverage,APPROVED,low,true,,true,
+T0297,sunrise-sunset-calculator,Sunrise & Sunset,GEO,sunTimes,HOLD,low,true,,false,noaaSolar geonames iana-tz
+T0315,hiking-time-calculator,Hiking Time,DURATION,hikingTime,HOLD,low,true,,false,
+T0077,cycling-time-calculator,Cycling Time,DURATION,walkingDuration,HOLD,low,true,,false,
+T0043,driving-time-calculator,Driving Time,DURATION,drivingTime,HOLD,low,true,,false,
+T0040,car-cost-per-km-calculator,Car Cost per km,MOBILITY_COST,carCostPerKm,HOLD,low,true,,false,
+T0046,car-rental-cost-calculator,Car Rental Cost,MOBILITY_COST,carRental,HOLD,low,true,,false,
+T0052,parking-cost-calculator,Parking Cost,MOBILITY_COST,parkingCost,HOLD,low,true,,false,
+T0057,ev-charging-time-calculator,EV Charging Time,MOBILITY_COST,evCharging,HOLD,low,true,,false,
+T0058,ev-range-calculator,EV Range,MOBILITY_COST,evRange,HOLD,low,true,,false,
+T0080,taxi-fare-calculator,Taxi Fare,MOBILITY_COST,taxiFare,HOLD,low,true,,false,
+T0095,hotel-cost-calculator,Hotel Cost,BUDGET,hotelCost,HOLD,low,true,,false,
+T0066,pass-break-even-calculator,Pass Break-even,COMPARE,passBreakEven,HOLD,low,true,,false,
+T0119,currency-exchange-cost-calculator,Exchange Cost,COMPARE,fxMarkup,HOLD,low,true,,false,
+T0186,money-transfer-comparison,Money Transfer Comparison,COMPARE,transferCompare,HOLD,low,true,,false,
+T0141,mortgage-calculator,Mortgage,HOUSING,mortgage,HOLD,low,true,,false,
+T0139,rental-yield-calculator,Rental Yield,HOUSING,rentalYield,HOLD,low,true,,false,
+T0168,freelance-rate-calculator,Freelance Rate,COMPENSATION,freelanceRate,HOLD,low,true,,false,
+T0173,equity-vesting-calculator,Equity Vesting,COMPENSATION,vesting,HOLD,low,true,,false,
+T0174,bonus-proration-calculator,Bonus Proration,COMPENSATION,bonusProration,HOLD,low,true,,false,
+T0180,leave-accrual-calculator,Leave Accrual,COMPENSATION,leaveAccrual,HOLD,low,true,,false,
+T0196,retirement-runway-calculator,Savings Runway,COMPENSATION,retirementRunway,HOLD,low,true,,false,
+T0199,fire-calculator,FIRE Number,COMPENSATION,fireTarget,HOLD,low,true,,false,
+T0302,date-calculator,Add to a Date,CALENDAR,dateAdd,HOLD,low,true,,false,
+T0031,power-bank-wh-calculator,Power Bank Wh,BUDGET,powerBank,HOLD,low,true,,false,iataLithium
+T0028,baggage-size-calculator,Baggage Size,BUDGET,bagSize,HOLD,low,true,,false,
+T0041,road-trip-budget-calculator,Road Trip Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0335,cruise-budget-calculator,Cruise Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0114,destination-wedding-budget-calculator,Destination Wedding Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0126,relocation-budget-calculator,Relocation Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0261,international-school-cost-calculator,International School Cost,BUDGET,presetBudget,HOLD,low,true,,false,
+T0279,pet-travel-cost-calculator,Pet Travel Cost,BUDGET,presetBudget,HOLD,low,true,,false,
+T0318,camping-trip-budget-calculator,Camping Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0319,ski-trip-budget-calculator,Ski Trip Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0321,theme-park-budget-calculator,Theme Park Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0354,conference-trip-budget-calculator,Conference Trip Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0357,team-retreat-budget-calculator,Team Retreat Budget,BUDGET,presetBudget,HOLD,low,true,,false,
+T0021,flight-cost-calculator,Flight Total Cost,BUDGET,presetBudget,HOLD,low,true,,false,
+T0013,when-to-leave-for-the-airport-calculator,When to Leave for the Airport,TIME,leaveBy,HOLD,low,true,,false,
+T0014,layover-calculator,Layover Time,TIME,layover,HOLD,low,true,,false,
+T0325,sightseeing-day-planner,Sightseeing Day Planner,DURATION,dayPlan,HOLD,low,true,,false,
+T0216,days-abroad-calculator,Days Abroad,CALENDAR,daysAbroad,HOLD,low,true,,false,
+T0262,payment-plan-calculator,Payment Plan,CALENDAR,paymentPlan,HOLD,low,true,,false,
+T0088,travel-mode-comparison,"Train, Bus or Plane",COMPARE,generalizedCost,HOLD,low,true,,false,
+T0146,rent-vs-commute-calculator,Rent vs Commute,COMPARE,generalizedCost,HOLD,low,true,,false,
+T0097,accommodation-cost-comparison,Hotel vs Apartment,COMPARE,stayCompare,HOLD,low,true,,false,
+T0104,refundable-vs-non-refundable-calculator,Refundable or Not,COMPARE,refundableBreakEven,HOLD,low,true,,false,
+T0093,savings-goal-calculator,Savings Goal,BUDGET,savingsGoal,HOLD,low,true,,false,
+T0124,travel-budget-pace-calculator,Budget Pace,BUDGET,budgetPace,HOLD,low,true,,false,
+T0133,quote-comparison-calculator,Quote Comparison,COMPARE,compareQuotes,HOLD,low,true,,false,
+T0147,city-comparison-scorecard,City Scorecard,COMPARE,decisionMatrix,HOLD,low,true,,false,
+T0129,moving-volume-calculator,Moving Volume,HOUSING,movingVolume,HOLD,low,true,,false,
+T0138,rent-vs-buy-calculator,Rent vs Buy,HOUSING,rentVsBuy,HOLD,low,true,,false,
+T0144,heating-cost-calculator,Heating Cost,BUDGET,heatingCost,HOLD,low,true,,false,
+T0153,inflation-calculator,Inflation,COMPENSATION,inflation,HOLD,low,true,,false,
+T0171,job-offer-comparison,Job Offer Comparison,COMPENSATION,jobOffers,HOLD,low,true,,false,
+T0185,contractor-vs-employee-calculator,Contractor vs Employee,COMPENSATION,contractorVsEmployee,HOLD,low,true,,false,
+T0024,flight-emissions-calculator,Flight Emissions,GEO,flightEmissions,HOLD,low,true,,false,ukGhg2026 ourairports geonames
+T0280,pet-crate-size-calculator,Pet Crate Size,BUDGET,petCrate,HOLD,low,true,,false,iataPets
+T0317,pack-weight-calculator,Pack Weight,BUDGET,packWeight,HOLD,low,true,,false,
+T0329,travel-data-usage-calculator,Travel Data Usage,BUDGET,dataUsage,HOLD,low,true,,false,
+T0005,airport-information-lookup,Airport Information,GEO,airportInfo,HOLD,low,true,,false,ourairports geonames iana-tz
+T0020,total-travel-time-calculator,Total Travel Time,TIME,journeyTime,HOLD,low,true,,false,
+T0065,road-trip-planner,Road Trip Planner,DURATION,roadTripPlan,HOLD,low,true,,false,
+T0078,bike-commute-savings-calculator,Bike Commute Savings,MOBILITY_COST,bikeSavings,HOLD,low,true,,false,
+T0122,vat-refund-calculator,VAT Refund,BUDGET,vatRefund,HOLD,low,true,,false,
+T0183,travel-expense-report-calculator,Travel Expense Report,BUDGET,expenseReport,HOLD,low,true,,false,
+T0136,bill-split-by-income-calculator,Split by Income,HOUSING,incomeSplit,HOLD,low,true,,false,
+T0333,itinerary-overlap-checker,Itinerary Overlap Checker,CALENDAR,overlapCheck,HOLD,low,true,,false,
+T0227,emergency-contact-card-generator,Emergency Card,CHECKLIST_GEN,emergencyCard,HOLD,low,true,,false,
+T0289,accessible-travel-checklist,Accessible Travel Checklist,CHECKLIST_GEN,checklist,HOLD,low,true,,false,
+T0276,baby-travel-checklist,Baby Travel Checklist,CHECKLIST_GEN,checklist,HOLD,low,true,,false,
+T0025,flight-delay-compensation-calculator,Flight Delay Compensation,RULES_CITED,flightCompensation,HOLD,regulated,false,risk.reviewed,false,eu261 ourairports
+T0203,passport-validity-checker,Passport Validity Checker,RULES_CITED,passportValidity,HOLD,regulated,false,risk.reviewed,false,schengenCode
+T0223,eu-duty-free-allowance-checker,EU Duty-Free Allowance,RULES_CITED,dutyFree,HOLD,regulated,false,risk.reviewed,false,euAllowances
+T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclaration,HOLD,regulated,false,risk.reviewed,false,cashRules
+T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,false,risk.reviewed,false,montreal1999
+T0064,driving-side-by-country,Driving Side by Country,COUNTRY_FACTS,drivingSide,HOLD,low,true,,false,wikidata
+T0328,travel-adapter-checker,Travel Adapter Checker,COUNTRY_FACTS,travelAdapter,HOLD,low,true,,false,wikidata
+D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,HOLD,low,true,,false,nistUnits
+D0002,km-to-miles,Km to Miles,UNITS,distanceConvert,HOLD,low,true,,false,nistUnits
+D0003,cm-to-inches,Cm to Inches,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
+D0004,kg-to-lbs,Kg to Lbs,UNITS,massConvert,HOLD,low,true,,false,nistUnits
+D0005,liters-to-gallons,Liters to Gallons,UNITS,volumeConvert,HOLD,low,true,,false,nistUnits
+D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,HOLD,low,true,,false,nistUnits
+D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,HOLD,low,true,,false,nistUnits
+F0001,feels-like-temperature-calculator,Feels-like Temperature,WEATHER_INDEX,feelsLike,HOLD,low,true,,false,nwsHeatIndex nwsWindChill
+F0002,square-feet-to-square-meters,Square Feet to Square Metres,UNITS,floorArea,HOLD,low,true,,false,nistUnits
+E0001,percentage-calculator,Percentage Calculator,EVERYDAY,percentage,HOLD,low,true,,false,
+E0002,week-number,Week Number,EVERYDAY,weekNumber,HOLD,low,true,,false,
+E0003,japanese-era-converter,Japanese Era Converter,EVERYDAY,japaneseEra,HOLD,low,true,,false,
+E0004,age-calculator,Age Calculator,EVERYDAY,age,HOLD,low,true,,false,
+E0005,loan-calculator,Loan Calculator,EVERYDAY,loanSchedule,HOLD,low,true,,false,
+E0006,compound-interest-calculator,Compound Interest,EVERYDAY,compoundInterest,HOLD,low,true,,false,
+E0007,moon-phase,Moon Phase,EVERYDAY,moonPhase,HOLD,low,true,,false,
+E0014,sales-tax-vat-calculator,Sales Tax and VAT,EVERYDAY,salesTax,HOLD,low,true,,false,
+G0001,discount-calculator,Discount Calculator,EVERYDAY,discount,HOLD,low,true,,false,
+G0002,shoe-size-converter,Shoe Size Converter,EVERYDAY,shoeSize,HOLD,low,true,,false,
+G0003,prorated-rent-calculator,Prorated Rent Calculator,EVERYDAY,proratedRent,HOLD,low,true,,false,
+G0004,sleep-cycle-calculator,Sleep Cycle Calculator,EVERYDAY,sleepCycles,HOLD,low,true,,false,
+H0001,bra-size-calculator,Bra Size Calculator,EVERYDAY,braSize,HOLD,low,true,,false,
+H0002,roi-calculator,ROI Calculator,EVERYDAY,roi,HOLD,low,true,,false,
+H0003,debt-payoff-calculator,Debt Payoff Calculator,EVERYDAY,debtPayoff,HOLD,low,true,,false,
+I0001,time-calculator,Time Calculator,EVERYDAY,timeCalc,HOLD,low,true,,false,
+I0002,military-time-converter,24-Hour Clock Converter,EVERYDAY,clock24,HOLD,low,true,,false,
+I0003,pace-calculator,Pace Calculator,EVERYDAY,runPace,HOLD,low,true,,false,
+I0004,home-affordability-calculator,Home Affordability Calculator,EVERYDAY,homeAffordability,HOLD,low,true,,false,
+J0001,unit-price-calculator,Unit Price Calculator,EVERYDAY,unitPrice,HOLD,low,true,,false,euUnitPrice
+J0002,simple-interest-calculator,Simple Interest Calculator,EVERYDAY,simpleInterest,HOLD,low,true,,false,
+J0003,margin-calculator,Margin and Markup Calculator,EVERYDAY,marginMarkup,HOLD,low,true,,false,
+J0004,tile-calculator,Tile Calculator,EVERYDAY,tiles,HOLD,low,true,,false,
+J0005,dew-point-calculator,Dew Point Calculator,WEATHER_INDEX,dewPoint,HOLD,low,true,,false,
+J0006,speed-distance-time-calculator,"Speed, Distance and Time Calculator",EVERYDAY,speedDistanceTime,HOLD,low,true,,false,
+J0007,weeks-in-a-year,Weeks in a Year,EVERYDAY,yearLength,HOLD,low,true,,false,
+J0008,german-grade-points-converter,German Grade Points Converter,EVERYDAY,gradePoints,HOLD,low,true,,false,kmkOberstufe
+J0009,apr-apy-calculator,APR to APY Calculator,EVERYDAY,aprApy,HOLD,low,true,,false,
+J0010,feet-to-meters,Feet to Meters,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
+J0011,grams-to-ounces,Grams to Ounces,UNITS,massConvert,HOLD,low,true,,false,nistUnits
+J0012,cm-to-feet,Cm to Feet,UNITS,cmFeet,HOLD,low,true,,false,nistUnits
+J0013,liters-to-ounces,Liters to Ounces,UNITS,litresOunces,HOLD,low,true,,false,nistUnits
+J0014,pounds-to-ounces,Pounds to Ounces,UNITS,poundsOunces,HOLD,low,true,,false,nistUnits
+J0015,inches-to-mm,Inches to mm,UNITS,inchesMm,HOLD,low,true,,false,nistUnits
+J0016,feet-to-inches,Feet to Inches,UNITS,feetInchesPair,HOLD,low,true,,false,nistUnits
+J0017,meters-to-yards,Meters to Yards,UNITS,metresYards,HOLD,low,true,,false,nistUnits
+J0018,grams-to-pounds,Grams to Pounds,UNITS,gramsPounds,HOLD,low,true,,false,nistUnits
+J0019,kmh-to-knots,Km/h to Knots,UNITS,kmhKnots,HOLD,low,true,,false,nistUnits
+J0020,knots-to-mph,Knots to MPH,UNITS,knotsMph,HOLD,low,true,,false,nistUnits
+J0021,kg-to-stone,Kg to Stone,UNITS,kgStone,HOLD,low,true,,false,nistUnits
+J0022,ml-to-oz,ML to OZ,UNITS,mlOunces,HOLD,low,true,,false,nistUnits
+J0023,oz-to-cups,OZ to Cups,UNITS,ouncesCups,HOLD,low,true,,false,nistUnits
+J0024,tbsp-to-ml,Tbsp to ML,UNITS,tbspMl,HOLD,low,true,,false,nistUnits
+J0025,feet-to-miles,Feet to Miles,UNITS,feetMiles,HOLD,low,true,,false,nistUnits
+J0026,feet-to-yards,Feet to Yards,UNITS,feetYards,HOLD,low,true,,false,nistUnits
+J0027,inches-to-meters,Inches to Meters,UNITS,inchesMetres,HOLD,low,true,,false,nistUnits
+J0028,meters-to-miles,Meters to Miles,UNITS,metresMiles,HOLD,low,true,,false,nistUnits
+J0029,hectares-to-square-meters,Hectares to Square Meters,UNITS,hectaresSquareMetres,HOLD,low,true,,false,nistUnits
+J0030,miles-to-yards,Miles to Yards,UNITS,milesYards,HOLD,low,true,,false,nistUnits
+J0031,liters-to-quarts,Liters to Quarts,UNITS,litresQuarts,HOLD,low,true,,false,nistUnits
+J0032,time-unit-converter,Time Unit Converter,UNITS,timeUnits,HOLD,low,true,,false,nistUnits
+K0001,ring-size-converter,Ring Size Converter,EVERYDAY,ringSize,HOLD,low,true,,false,
+K0002,grams-to-cups-converter,Grams to Cups Converter,EVERYDAY,cookingConvert,HOLD,low,true,,false,
+K0003,hijri-date-converter,Hijri Date Converter,EVERYDAY,hijriDate,HOLD,low,true,,false,
+K0004,lunar-calendar-converter,Lunar Calendar Converter,EVERYDAY,lunarCalendar,HOLD,low,true,,false,
+K0005,chinese-zodiac-calculator,Chinese Zodiac Calculator,EVERYDAY,chineseZodiac,HOLD,low,true,,false,
+K0006,net-worth-calculator,Net Worth Calculator,EVERYDAY,netWorth,HOLD,low,true,,false,
+K0007,paint-calculator,Paint Calculator,EVERYDAY,paintNeeded,HOLD,low,true,,false,
+K0008,wallpaper-calculator,Wallpaper Calculator,EVERYDAY,wallpaperRolls,HOLD,low,true,,false,
+K0009,hat-size-calculator,Hat Size Calculator,EVERYDAY,hatSize,HOLD,low,true,,false,
+K0010,rmd-calculator,RMD Calculator,EVERYDAY,rmd,HOLD,low,true,,false,irsPub590b
+K0011,retirement-age-calculator,Retirement Age Calculator,EVERYDAY,retirementAge,HOLD,low,true,,false,ssaFra drvRegelaltersgrenze zusWiek
+K0012,dog-age-calculator,Dog Age Calculator,EVERYDAY,petAge,HOLD,low,true,,false,
+K0013,prayer-times-calculator,Prayer Times,GEO,prayerTimes,HOLD,low,true,,false,noaaSolar kemenagHisab geonames iana-tz
+K0014,holiday-entitlement-calculator,Holiday Entitlement Calculator,EVERYDAY,holidayEntitlement,HOLD,regulated,false,risk.reviewed,false,govUkHoliday burlg codeTravailConges estatutoArt38 kodeksPracyUrlop
+K0015,decimal-hours-converter,Decimal Hours Converter,EVERYDAY,decimalHours,HOLD,low,true,,false,
+K0016,part-time-salary-calculator,Part Time Salary Calculator,EVERYDAY,partTimeSalary,HOLD,low,true,,false,
+K0017,golden-hour-calculator,Golden Hour Calculator,GEO,goldenHour,HOLD,low,true,,false,noaaSolar geonames iana-tz
+K0018,steps-to-miles-converter,Steps to Miles Converter,EVERYDAY,stepsToMiles,HOLD,low,true,,false,
+K0019,glove-size-chart,Glove Size Chart,EVERYDAY,gloveSize,HOLD,low,true,,false,
+K0020,credit-card-interest-calculator,Credit Card Interest Calculator,EVERYDAY,creditCardInterest,HOLD,low,true,,false,
+K0021,kids-clothing-size-chart,Kids Clothing Size Chart,EVERYDAY,kidsClothingSize,HOLD,low,true,,false,
+K0022,emergency-fund-calculator,Emergency Fund Calculator,EVERYDAY,emergencyFund,HOLD,low,true,,false,
+K0024,daylight-saving-time-dates,Daylight Saving Time Dates,TIME,dstChanges,HOLD,low,true,,false,iana-tz
+K0023,square-footage-calculator,Square Footage Calculator,EVERYDAY,floorArea,HOLD,low,true,,false,nistUnits
+V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,HOLD,low,true,,false,nistUnits
+V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,HOLD,low,true,,false,nistUnits
+V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,HOLD,low,true,,false,nistUnits
+V0004,ml-to-teaspoons,Milliliters to Teaspoons,UNITS,cvMlToTeaspoons,HOLD,low,true,,false,nistUnits
+V0005,cups-to-tablespoons,Cups to Tablespoons,UNITS,cvCupsToTablespoons,HOLD,low,true,,false,nistUnits
+V0006,cups-to-liters,Cups to Liters,UNITS,cvCupsToLiters,HOLD,low,true,,false,nistUnits
+V0007,gallons-to-ounces,Gallons to Ounces,UNITS,cvGallonsToOunces,HOLD,low,true,,false,nistUnits
+V0008,ounces-to-quarts,Ounces to Quarts,UNITS,cvOuncesToQuarts,HOLD,low,true,,false,nistUnits
+V0009,ounces-to-tablespoons,Ounces to Tablespoons,UNITS,cvOuncesToTablespoons,HOLD,low,true,,false,nistUnits
+V0010,cups-to-ml,Cups to Milliliters,UNITS,cvCupsToMl,HOLD,low,true,,false,nistUnits
+V0011,gallons-to-pints,Gallons to Pints,UNITS,cvGallonsToPints,HOLD,low,true,,false,nistUnits
+V0012,gallons-to-ml,Gallons to Milliliters,UNITS,cvGallonsToMl,HOLD,low,true,,false,nistUnits
+V0013,ounces-to-pints,Ounces to Pints,UNITS,cvOuncesToPints,HOLD,low,true,,false,nistUnits
+V0014,cups-to-gallons,Cups to Gallons,UNITS,cvCupsToGallons,HOLD,low,true,,false,nistUnits
+V0015,liters-to-cubic-meters,Liters to Cubic Meters,UNITS,cvLitersToCubicMeters,HOLD,low,true,,false,nistUnits
+V0016,ml-to-quarts,Milliliters to Quarts,UNITS,cvMlToQuarts,HOLD,low,true,,false,nistUnits
+V0017,ounces-to-teaspoons,Ounces to Teaspoons,UNITS,cvOuncesToTeaspoons,HOLD,low,true,,false,nistUnits
+V0018,cups-to-teaspoons,Cups to Teaspoons,UNITS,cvCupsToTeaspoons,HOLD,low,true,,false,nistUnits
+V0019,cups-to-pints,Cups to Pints,UNITS,cvCupsToPints,HOLD,low,true,,false,nistUnits
+V0020,cl-to-liters,Centiliters to Liters,UNITS,cvClToLiters,HOLD,low,true,,false,nistUnits
+V0021,liters-to-ml,Liters to Milliliters,UNITS,cvLitersToMl,HOLD,low,true,,false,nistUnits
+V0022,feet-to-mm,Feet to Millimeters,UNITS,cvFeetToMm,HOLD,low,true,,false,nistUnits
+V0023,inches-to-yards,Inches to Yards,UNITS,cvInchesToYards,HOLD,low,true,,false,nistUnits
+V0024,feet-to-km,Feet to Kilometers,UNITS,cvFeetToKm,HOLD,low,true,,false,nistUnits
+V0025,kmh-to-ms,Km/h to Meters per Second,UNITS,cvKmhToMs,HOLD,low,true,,false,nistUnits
+V0026,mph-to-ms,Mph to Meters per Second,UNITS,cvMphToMs,HOLD,low,true,,false,nistUnits
+V0027,fahrenheit-to-kelvin,Fahrenheit to Kelvin,UNITS,cvFahrenheitToKelvin,HOLD,low,true,,false,nistUnits
+V0028,hp-to-kw,Horsepower to Kilowatts,UNITS,cvHpToKw,HOLD,low,true,,false,nistUnits
+V0029,foot-pounds-to-newton-meters,Foot-Pounds to Newton Meters,UNITS,cvFootPoundsToNewtonMeters,HOLD,low,true,,false,nistUnits
+V0030,pounds-to-tons,Pounds to Tons,UNITS,cvPoundsToTons,HOLD,low,true,,false,nistUnits
+V0031,kg-to-tonnes,Kilograms to Tonnes,UNITS,cvKgToTonnes,HOLD,low,true,,false,nistUnits
+V0032,kg-to-newtons,Kilograms to Newtons,UNITS,cvKgToNewtons,HOLD,low,true,,false,nistUnits
+V0033,pounds-to-newtons,Pounds to Newtons,UNITS,cvPoundsToNewtons,HOLD,low,true,,false,nistUnits
+V0034,kpa-to-psi,kPa to PSI,UNITS,cvKpaToPsi,HOLD,low,true,,false,nistUnits
+V0035,decagrams-to-grams,Decagrams to Grams,UNITS,cvDecagramsToGrams,HOLD,low,true,,false,nistUnits
+V0036,gallons-to-cubic-meters,Gallons to Cubic Meters,UNITS,cvGallonsToCubicMeters,HOLD,low,true,,false,nistUnits
+V0037,ml-to-pints,Milliliters to Pints,UNITS,cvMlToPints,HOLD,low,true,,false,nistUnits
+V0038,kg-to-ounces,Kilograms to Ounces,UNITS,cvKgToOunces,HOLD,low,true,,false,nistUnits
+V0039,mils-to-mm,Mils to Millimeters,UNITS,cvMilsToMm,HOLD,low,true,,false,nistUnits
+V0040,acres-to-hectares,Acres to Hectares,UNITS,cvAcresToHectares,HOLD,low,true,,false,nistUnits
+V0059,cm-to-mm,Centimeters to Millimeters,UNITS,cvCmToMm,HOLD,low,true,,false,nistUnits
+V0060,grams-to-kg,Grams to Kilograms,UNITS,cvGramsToKg,HOLD,low,true,,false,nistUnits
+V0061,pounds-to-stone,Pounds to Stone,UNITS,cvPoundsToStone,HOLD,low,true,,false,nistUnits
+V0041,pounds-to-grams,Pounds to Grams,UNITS,cvPoundsToGrams,HOLD,low,true,,false,nistUnits
+V0042,feet-to-cm,Feet to Centimeters,UNITS,cvFeetToCm,HOLD,low,true,,false,nistUnits
+V0043,square-feet-to-acres,Square Feet to Acres,UNITS,cvSquareFeetToAcres,HOLD,low,true,,false,nistUnits
+V0044,us-to-uk-gallons,US Gallons to UK Gallons,UNITS,cvUsToUkGallons,HOLD,low,true,,false,nistUnits
+V0045,nautical-miles-to-km,Nautical Miles to Kilometers,UNITS,cvNauticalMilesToKm,HOLD,low,true,,false,nistUnits
+V0046,cubic-feet-to-cubic-yards,Cubic Feet to Cubic Yards,UNITS,cvCubicFeetToCubicYards,HOLD,low,true,,false,nistUnits
+V0047,cubic-feet-to-gallons,Cubic Feet to Gallons,UNITS,cvCubicFeetToGallons,HOLD,low,true,,false,nistUnits
+V0048,mpa-to-psi,MPa to PSI,UNITS,cvMpaToPsi,HOLD,low,true,,false,nistUnits
+V0049,bar-to-atm,Bar to Atmospheres,UNITS,cvBarToAtm,HOLD,low,true,,false,nistUnits
+V0050,square-feet-to-square-yards,Square Feet to Square Yards,UNITS,cvSquareFeetToSquareYards,HOLD,low,true,,false,nistUnits
+V0051,square-miles-to-square-km,Square Miles to Square Kilometers,UNITS,cvSquareMilesToSquareKm,HOLD,low,true,,false,nistUnits
+V0052,hectoliters-to-liters,Hectoliters to Liters,UNITS,cvHectolitersToLiters,HOLD,low,true,,false,nistUnits
+V0053,cubic-centimeters-to-liters,Cubic Centimeters to Liters,UNITS,cvCubicCentimetersToLiters,HOLD,low,true,,false,nistUnits
+V0054,tons-to-metric-tons,Tons to Metric Tons,UNITS,cvTonsToMetricTons,HOLD,low,true,,false,nistUnits
+V0055,cubic-inches-to-gallons,Cubic Inches to Gallons,UNITS,cvCubicInchesToGallons,HOLD,low,true,,false,nistUnits
+V0056,length-converter,Length converter,UNITS,cvLengthConverter,HOLD,low,true,,false,nistUnits
+V0057,volume-converter,Volume converter,UNITS,cvVolumeConverter,HOLD,low,true,,false,nistUnits
+V0058,unit-converter,Unit converter,UNITS,cvUnitConverter,HOLD,low,true,,false,nistUnits
+MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
+MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,HOLD,low,true,,false,
+MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,
+MB004,refinance-calculator,Refinance Calculator,EVERYDAY,mbRefinance,HOLD,low,true,,false,
+MB005,debt-consolidation-calculator,Debt Consolidation Calculator,EVERYDAY,mbConsolidation,HOLD,low,true,,false,
+MB006,car-lease-calculator,Car Lease Calculator,EVERYDAY,mbCarLease,HOLD,low,true,,false,
+MB007,lease-vs-buy-car-calculator,Car Lease vs Buy Calculator,EVERYDAY,mbLeaseVsBuy,HOLD,low,true,,false,
+MP001,rent-affordability-calculator,Rent Affordability Calculator,EVERYDAY,mpRentAffordability,HOLD,low,true,,false,
+MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,EVERYDAY,mpDebtToIncome,HOLD,low,true,,false,
+MP003,rental-property-cash-flow-calculator,Rental Property Calculator,EVERYDAY,mpRentalCashFlow,HOLD,low,true,,false,
+MP004,home-equity-loan-calculator,Home Equity Loan Calculator,EVERYDAY,mpHomeEquityLoan,HOLD,low,true,,false,
+MP005,heloc-calculator,HELOC Calculator,EVERYDAY,mpHeloc,HOLD,low,true,,false,
+MP006,mortgage-payoff-calculator,Mortgage Payoff Calculator,EVERYDAY,mpMortgagePayoff,HOLD,low,true,,false,
+MP007,retirement-savings-calculator,Retirement Savings Calculator,EVERYDAY,mpRetirementSavings,HOLD,low,true,,false,
+MP008,present-value-calculator,Present Value Calculator,EVERYDAY,mpPresentValue,HOLD,low,true,,false,
+MP009,sip-calculator,SIP Calculator,EVERYDAY,mpSip,HOLD,low,true,,false,
+MP010,recurring-deposit-calculator,Recurring Deposit Calculator,EVERYDAY,mpRecurringDeposit,HOLD,low,true,,false,
+MP011,swp-calculator,SWP Calculator,EVERYDAY,mpSwp,HOLD,low,true,,false,
+MP012,rent-to-income-ratio-calculator,Rent to Income Ratio Calculator,EVERYDAY,mpRentToIncome,HOLD,low,true,,false,
+HM001,concrete-calculator,Concrete Calculator,EVERYDAY,hmConcrete,HOLD,low,true,,false,nistUnits
+HM002,gravel-calculator,Gravel Calculator,EVERYDAY,hmGravel,HOLD,low,true,,false,nistUnits
+HM003,mulch-calculator,Mulch Calculator,EVERYDAY,hmMulch,HOLD,low,true,,false,nistUnits
+HM004,roofing-calculator,Roofing Calculator,EVERYDAY,hmRoofing,HOLD,low,true,,false,nistUnits
+HM005,stair-calculator,Stair Calculator,EVERYDAY,hmStairs,HOLD,low,true,,false,nistUnits
+HV001,cubic-meter-calculator,Cubic Meter Calculator,EVERYDAY,hvCubicVolume,HOLD,low,true,,false,nistUnits
+HV002,tank-volume-calculator,Tank Volume Calculator,EVERYDAY,hvTankVolume,HOLD,low,true,,false,nistUnits
+HV003,btu-calculator,BTU Calculator,EVERYDAY,hvBtu,HOLD,low,true,,false,nistUnits
+HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,EVERYDAY,hvInchFraction,HOLD,low,true,,false,nistUnits
+AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,HOLD,low,true,,false,
+AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,HOLD,low,true,,false,
+AU003,ethanol-vs-gasoline-calculator,Ethanol vs Gasoline Calculator,EVERYDAY,auEthanolVsGasoline,HOLD,low,true,,false,
+AU004,bike-gear-ratio-calculator,Bike Gear Ratio Calculator,EVERYDAY,auBikeGear,HOLD,low,true,,false,
+DS001,data-size-converter,Data Size Converter,EVERYDAY,dsDataSize,HOLD,low,true,,false,
+DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,HOLD,low,true,,false,
+SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,HOLD,low,true,,false,
+SC002,final-grade-calculator,Final Grade Calculator,EVERYDAY,scFinalGrade,HOLD,low,true,,false,
+SC003,german-grade-to-gpa-converter,German Grade to GPA Converter,EVERYDAY,scGermanGpa,HOLD,low,true,,false,
+DT001,day-of-the-year-calculator,Day of the Year Calculator,EVERYDAY,dtDayOfYear,HOLD,low,true,,false,
+MM001,cd-calculator,CD Calculator,EVERYDAY,mmCdCalculator,HOLD,low,true,,false,
+MM002,closing-cost-calculator,Closing Cost Calculator,EVERYDAY,mmClosingCosts,HOLD,low,true,,false,
+MM003,annuity-calculator,Annuity Calculator,EVERYDAY,mmAnnuityPayout,HOLD,low,true,,false,
+MM004,budget-calculator,Budget Calculator,EVERYDAY,mmBudget,HOLD,low,true,,false,
+MM005,pension-calculator,Pension Calculator,EVERYDAY,mmPension,HOLD,low,true,,false,
+MM006,prorated-salary-calculator,Prorated Salary Calculator,EVERYDAY,mmProratedSalary,HOLD,low,true,,false,
+MM007,dividend-yield-calculator,Dividend Yield Calculator,EVERYDAY,mmDividendYield,HOLD,low,true,,false,
+MM008,savings-rate-calculator,Savings Rate Calculator,EVERYDAY,mmSavingsRate,HOLD,low,true,,false,
+MM009,break-even-calculator,Break Even Calculator,EVERYDAY,mmBreakEven,HOLD,low,true,,false,
+TT001,jet-lag-calculator,Jet Lag Calculator,EVERYDAY,ttJetLag,HOLD,low,true,,false,iana-tz
+TT002,world-clock,World Clock,EVERYDAY,ttWorldClock,HOLD,low,true,,false,iana-tz
+HO001,asphalt-calculator,Asphalt Calculator,EVERYDAY,hoAsphalt,HOLD,low,true,,false,nistUnits
+HO002,pool-volume-calculator,Pool Volume Calculator,EVERYDAY,hoPoolVolume,HOLD,low,true,,false,nistUnits
+HO003,deck-calculator,Deck Calculator,EVERYDAY,hoDeck,HOLD,low,true,,false,nistUnits
+HO004,paver-calculator,Paver Calculator,EVERYDAY,hoPaver,HOLD,low,true,,false,nistUnits
+HO005,fence-calculator,Fence Calculator,EVERYDAY,hoFence,HOLD,low,true,,false,nistUnits
+HO006,sod-calculator,Sod Calculator,EVERYDAY,hoSod,HOLD,low,true,,false,nistUnits
+HF001,board-foot-calculator,Board Foot Calculator,EVERYDAY,hfBoardFeet,HOLD,low,true,,false,nistUnits
+HF002,roof-pitch-calculator,Roof Pitch Calculator,EVERYDAY,hfRoofPitch,HOLD,low,true,,false,nistUnits
+HF003,drywall-calculator,Drywall Calculator,EVERYDAY,hfDrywall,HOLD,low,true,,false,nistUnits
+HF004,siding-calculator,Siding Calculator,EVERYDAY,hfSiding,HOLD,low,true,,false,nistUnits
+LF001,cat-age-calculator,Cat Age Calculator,EVERYDAY,lfCatAge,HOLD,low,true,,false,
+LF002,jeans-size-converter,Jeans Size Converter,EVERYDAY,lfJeansSize,HOLD,low,true,,false,nistUnits
+LF003,gas-mark-converter,Gas Mark Converter,EVERYDAY,lfGasMark,HOLD,low,true,,false,
+LF004,recipe-scaler,Recipe Scaler,EVERYDAY,lfRecipeScale,HOLD,low,true,,false,
+LF005,roast-cooking-time-calculator,Roast Cooking Time Calculator,EVERYDAY,lfRoastTime,HOLD,low,true,,false,
+LF006,clothing-size-converter,Clothing Size Converter,EVERYDAY,lfClothingSize,HOLD,low,true,,false,
+SV001,livret-a-calculator,Livret A Interest Calculator,EVERYDAY,svLivretA,HOLD,low,true,,false,
+SV002,cetes-calculator,CETES Calculator,EVERYDAY,svCetes,HOLD,low,true,,false,
+SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),EVERYDAY,svCdbCdi,HOLD,low,true,,false,

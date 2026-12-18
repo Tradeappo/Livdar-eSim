@@ -1,0 +1,69 @@
+// Checks a Toolkit static export before it goes to production (read only).
+//
+//   node scripts/tools-engine/verify-toolkit-artifact.mjs [artifact dir] [--expect-localized] [--staging]
+//
+// Default dir: artifacts/toolkit-static/production (scripts/finops/export-toolkit.mjs --env production).
+// For every HTML page: one self canonical on https://livdar.com, robots meta that indexes,
+// hreflang alternates that all point at pages present in the artifact (or English only),
+// JSON-LD that parses, and every internal /xx/toolkit/ link resolving to a page in the
+// artifact (a link to a HOLD tool would be a 404 in production). The page set must be the
+// published tools: the original Toolkit tools, the hub, the APPROVED engine tools and, only
+// with --expect-localized, their approved localized pages. Exit 1 on any finding.
+import fs from 'node:fs';
+import path from 'node:path';
+import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
+
+const args = process.argv.slice(2);
+const dir = path.resolve(args.find((a) => !a.startsWith('--')) || 'artifacts/toolkit-static/production');
+const expectLocalized = args.includes('--expect-localized');
+const staging = args.includes('--staging'); // the staging export is noindex by design
+const SITE = 'https://livdar.com';
+const findings = [];
+const bad = (p, m) => findings.push(`${p}: ${m}`);
+
+const pages = [];
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    if (e.isDirectory()) walk(f);
+    else if (e.name === 'index.html') pages.push('/' + path.relative(dir, path.dirname(f)).split(path.sep).join('/') + '/');
+  }
+})(dir);
+const present = new Set(pages);
+
+const approved = PAGE_TOOLS.filter((t) => t.status === 'APPROVED').map((t) => `/en/toolkit/${t.slug}/`);
+const hold = PAGE_TOOLS.filter((t) => t.status !== 'APPROVED').map((t) => `/en/toolkit/${t.slug}/`);
+for (const u of approved) if (!present.has(u)) bad(u, 'APPROVED tool missing from the artifact');
+for (const u of hold) if (present.has(u)) bad(u, 'HOLD or BLOCKED tool present in the artifact');
+const localized = pages.filter((p) => !p.startsWith('/en/'));
+if (localized.length && !expectLocalized) bad('artifact', `${localized.length} localized pages present without --expect-localized`);
+
+const attr = (tag, name) => { const m = tag.match(new RegExp(name + '="([^"]*)"')); return m ? m[1] : null; };
+for (const p of pages) {
+  const html = fs.readFileSync(path.join(dir, p, 'index.html'), 'utf8');
+  const links = html.match(/<link[^>]+>/g) || [];
+  const canon = links.filter((l) => /rel="canonical"/.test(l)).map((l) => attr(l, 'href'));
+  if (canon.length !== 1 || canon[0] !== SITE + p) bad(p, `canonical ${JSON.stringify(canon)}`);
+  const robots = (html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
+  if (/noindex/.test(robots) !== staging) bad(p, `robots ${robots || 'missing'}`);
+  for (const l of links.filter((x) => /rel="alternate"/.test(x) && /hreflang=/.test(x))) {
+    const href = attr(l, 'href') || '';
+    const rel = href.replace(SITE, '');
+    if (!href.startsWith(SITE) || !present.has(rel)) bad(p, `hreflang ${attr(l, 'hreflang')} -> ${href} not in the artifact`);
+  }
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch { bad(p, 'JSON-LD does not parse'); }
+  }
+  for (const m of html.matchAll(/href="((?:https:\/\/livdar\.com)?\/[a-z]{2}\/toolkit\/[^"#?]*)"/g)) {
+    let u = m[1].replace(SITE, '');
+    if (!u.endsWith('/')) u += '/';
+    if (!present.has(u)) bad(p, `link to ${u}, not in the artifact (404 in production)`);
+  }
+}
+const headers = path.join(dir, '_headers');
+if (fs.existsSync(headers) && /X-Robots-Tag:\s*noindex/i.test(fs.readFileSync(headers, 'utf8'))) {
+  console.log('note: _headers sets X-Robots-Tag noindex for /*; production must not serve it (check the live response headers after the upload).');
+}
+console.log(`artifact ${dir}: ${pages.length} pages (${pages.length - localized.length} English, ${localized.length} localized); APPROVED engine tools ${approved.length}`);
+console.log(findings.length ? findings.join('\n') + `\n${findings.length} finding(s)` : '0 findings');
+process.exit(findings.length ? 1 : 0);

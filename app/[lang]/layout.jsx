@@ -2,12 +2,13 @@ import '../globals.css';
 import '../shop.css';
 import Script from 'next/script';
 import { contentLocales, ui } from '../../lib/content/index.js';
-import { consentStrings } from '../../lib/content/ui.js';
+import { consentStrings, chromeStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
-import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
+import { CONSENT_DEFAULT, CONSENT_COOKIE, CONSENT_VERSION, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
+import { LOCALIZED_TOOLKIT_TOOL_SLUGS } from '../../lib/tools-engine/i18n/edge-paths.js';
 
 // Child routes decide which paths they serve. Atlas uses dynamicParams so
 // approved preview pages and published pages beyond the static build cap can
@@ -39,6 +40,9 @@ export const viewport = {
 export default async function LangLayout({ children, params }) {
   const { lang } = await params;
   const locale = getLocale(lang) ? lang : 'en';
+  // A language with only localized toolkit pages (hu) is not a site locale:
+  // the chrome stays English, the document language is the page's own.
+  const htmlLang = getLocale(lang) || !LOCALIZED_TOOLKIT_TOOL_SLUGS[lang] ? locale : lang;
   const t = ui(locale);
 
   // Consent defaults are written synchronously, before anything else can run.
@@ -48,10 +52,19 @@ export default async function LangLayout({ children, params }) {
     'gtag("consent","default",' + JSON.stringify(CONSENT_DEFAULT) + ');',
     'gtag("set","ads_data_redaction",true);',
     'gtag("set","url_passthrough",true);',
+    // No valid recorded choice: mark the document so the banner in the server
+    // HTML shows at first paint, not after the script has run (Largest
+    // Contentful Paint). Same test as readConsent(); it only shows the banner,
+    // it grants nothing.
+    'try{var m=document.cookie.split("; ").find(function(r){return r.indexOf(' + JSON.stringify(CONSENT_COOKIE + '=') + ')===0});',
+    'var c=m&&JSON.parse(decodeURIComponent(m.split("=").slice(1).join("=")));',
+    'if(!c||c.v!==' + CONSENT_VERSION + ')document.documentElement.setAttribute("data-consent","ask")}',
+    'catch(e){document.documentElement.setAttribute("data-consent","ask")}',
   ].join('');
 
   return (
-    <html lang={locale} dir={localeDir(locale)}>
+    // suppressHydrationWarning: the consent script above sets data-consent on this element before hydration.
+    <html lang={htmlLang} dir={localeDir(locale)} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -64,9 +77,9 @@ export default async function LangLayout({ children, params }) {
         <script dangerouslySetInnerHTML={{ __html: consentBoot }} />
       </head>
       <body>
-        <a className="skip" href="#main">{t.skipToContent}</a>
+        <a className="skip" href="#main">{chromeStrings(htmlLang).skipToContent}</a>
         {children}
-        <ConsentBanner strings={consentStrings(locale)} />
+        <ConsentBanner strings={consentStrings(htmlLang)} />
         {GTM_ID ? (
           <Script id="livdar-gtm" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}

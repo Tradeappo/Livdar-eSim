@@ -9,13 +9,13 @@
 import { pushEvent, EVENTS } from '../../lib/analytics.js';
 import { appUrl } from './catalog.js';
 
-export default function AppLink({ slug, path, label, className, children, ariaLabel }) {
+export default function AppLink({ slug, path, label, className, children, ariaLabel, pagePath }) {
   return (
     <a
       className={className}
       href={appUrl(path)}
       aria-label={ariaLabel}
-      onClick={() => pushEvent(EVENTS.internalCtaClick, { tool_id: slug, surface: 'toolkit', cta_target: path, cta_label: label, page_path: slug === 'hub' ? '/en/toolkit/' : '/en/toolkit/' + slug + '/' })}
+      onClick={() => pushEvent(EVENTS.internalCtaClick, { tool_id: slug, surface: 'toolkit', cta_target: path, cta_label: label, page_path: pagePath || (slug === 'hub' ? '/en/toolkit/' : '/en/toolkit/' + slug + '/') })}
     >
       {children}
     </a>

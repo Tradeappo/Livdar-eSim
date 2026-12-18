@@ -38,7 +38,7 @@ test('the consent banner receives exactly the keys it reads', () => {
   const used = [...new Set([...banner.matchAll(/strings\.(\w+)/g)].map((m) => m[1]))].sort();
   assert.deepEqual([...CONSENT_KEYS].sort(), used,
     'CONSENT_KEYS and the strings ConsentBanner.jsx reads have drifted apart');
-  for (const locale of ['en', 'de', 'ro', 'es']) {
+  for (const locale of ['en', 'de', 'ro', 'es', 'pl', 'ja', 'hu']) {
     const s = consentStrings(locale);
     assert.deepEqual(Object.keys(s).sort(), used);
     for (const k of used) assert.equal(typeof s[k], 'string', locale + ' has no ' + k);
@@ -46,8 +46,10 @@ test('the consent banner receives exactly the keys it reads', () => {
     assert.ok(!JSON.stringify(s).includes('eSIM'), locale + ' consent props mention eSIM');
   }
   const layout = read('app/[lang]/layout.jsx');
-  assert.match(layout, /<ConsentBanner strings=\{consentStrings\(locale\)\} \/>/,
-    'the layout hands the banner something other than consentStrings(locale)');
+  // The banner speaks the page's language (htmlLang), which for a toolkit only
+  // language such as hu or pl is not a site locale with its own chrome.
+  assert.match(layout, /<ConsentBanner strings=\{consentStrings\(htmlLang\)\} \/>/,
+    'the layout hands the banner something other than consentStrings(htmlLang)');
 });
 
 test('header and footer carry no eSIM brand suffix, count or product promotion', () => {

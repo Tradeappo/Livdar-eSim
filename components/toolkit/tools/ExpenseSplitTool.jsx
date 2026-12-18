@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { splitTrip, MAX_PEOPLE, MAX_EXPENSES } from '../../../lib/toolkit/calc/expense-split.js';
 import { readNumber, clampText } from '../../../lib/toolkit/validate.js';
-import { formatMoney, toMinor, fromMinor, CURRENCIES } from '../../../lib/toolkit/money.js';
+import { formatMoney, toMinor, fromMinor } from '../../../lib/toolkit/money.js';
+import CurrencyPicker from '../CurrencyPicker.jsx';
 import { Select, TextInput, NumberInput, Result, Stat, Notice, RemoveButton, AddButton, SavedLocally, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
 import { restoreExpenseSplit, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
@@ -100,7 +101,7 @@ export default function ExpenseSplitTool() {
           ))}
           <AddButton onClick={addExpense} disabled={expenses.length >= MAX_EXPENSES}>Add an expense</AddButton>
         </fieldset>
-        <Select label="Currency" value={currency} onChange={(v) => patch((s) => { s.currency = v; return s; }, 'currency')} options={CURRENCIES.map(([c, n]) => ({ value: c, label: `${c}, ${n}` }))} name="currency" />
+        <CurrencyPicker label="Currency" value={currency} onChange={(v) => patch((s) => { s.currency = v; return s; }, 'currency')} lang={'en'} pageCurrency="EUR" />
       </div>
       <Result title="Who owes whom">
         {!result ? <Notice>Enter an amount to see who owes whom.</Notice> : (

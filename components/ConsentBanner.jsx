@@ -7,8 +7,12 @@ import { readConsent, writeConsent, applyConsent } from '../lib/analytics.js';
 // in the layout, so nothing can fire ahead of a decision. This component only
 // records the decision and pushes the update.
 
+// The server renders the banner in its first state, hidden by CSS unless the
+// inline script of the layout found no recorded choice (html[data-consent=ask]),
+// so it paints with the page instead of after hydration. The browser then
+// decides as before: a stored choice hides it, otherwise it stays.
 export default function ConsentBanner({ strings }) {
-  const [state, setState] = useState('loading');
+  const [state, setState] = useState('ssr');
   const [stats, setStats] = useState(false);
   const [marketing, setMarketing] = useState(false);
 
@@ -28,10 +32,10 @@ export default function ConsentBanner({ strings }) {
     setState('hidden');
   };
 
-  if (state === 'loading' || state === 'hidden') return null;
+  if (state === 'hidden') return null;
 
   return (
-    <div className="consent" role="dialog" aria-label={strings.consentTitle}>
+    <div className="consent" role="dialog" aria-label={strings.consentTitle} data-ssr={state === 'ssr' ? '' : undefined}>
       <h2>{strings.consentTitle}</h2>
       <p>{strings.consentBody}</p>
 
@@ -68,7 +72,7 @@ export default function ConsentBanner({ strings }) {
         <button type="button" className="btn btn-ghost" onClick={() => decide({ statistics: false, marketing: false })}>
           {strings.consentReject}
         </button>
-        {state === 'ask' ? (
+        {state === 'ask' || state === 'ssr' ? (
           <button type="button" className="btn btn-ghost" onClick={() => setState('prefs')}>
             {strings.consentSettings}
           </button>

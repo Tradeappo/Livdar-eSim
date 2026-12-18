@@ -11,7 +11,8 @@ import ToolkitFooter from './ToolkitFooter.jsx';
 import QuickLinks from './QuickLinks.jsx';
 import AppDock from './AppDock.jsx';
 import { HUB_GROUPS, ART } from './catalog.js';
-import { TOOLKIT_BASE, getTool } from '../../lib/toolkit/registry.js';
+import { TOOLKIT_BASE } from '../../lib/toolkit/registry.js';
+import { hubTool } from '../../lib/tools-engine/hub.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
@@ -20,13 +21,41 @@ export const HUB = {
   h1: 'Free tools for travel, moving and remote work',
 };
 
-function Group({ g }) {
+const toolsOf = (slugs) => slugs.map((slug) => hubTool(slug)).filter(Boolean);
+
+// A subgroup: a small heading and its cards, three across (two on a phone).
+function Sub({ sub }) {
+  const tools = toolsOf(sub.tools);
+  if (!tools.length) return null;
+  return (
+    <div className="tk-sub tk-group-three" data-tk-sub>
+      <h3>{sub.label}</h3>
+      <ul className="tk-cards">{tools.map((t) => <ToolCard key={t.slug} tool={t} />)}</ul>
+    </div>
+  );
+}
+
+function Group({ g, withSubs = true }) {
   return (
     <section className={'tk-group tk-group-' + g.layout} data-tk-group={g.key} aria-labelledby={'tk-cat-' + g.key}>
       <h2 id={'tk-cat-' + g.key}>{g.label}</h2>
       <ul className="tk-cards">
-        {g.tools.map(getTool).filter(Boolean).map((t) => <ToolCard key={t.slug} tool={t} />)}
+        {toolsOf(g.tools).map((t) => <ToolCard key={t.slug} tool={t} />)}
       </ul>
+      {withSubs ? (g.subgroups || []).map((sub) => <Sub key={sub.key} sub={sub} />) : null}
+    </section>
+  );
+}
+
+// The subgroups of the paired lower groups (transport, remote work) follow
+// the pair, so the approved two-column pair keeps its shape.
+function PairSubs({ g }) {
+  const subs = (g.subgroups || []).filter((sub) => toolsOf(sub.tools).length);
+  if (!subs.length) return null;
+  return (
+    <section className="tk-group tk-group-subs" data-tk-group={g.key + '-more'} aria-labelledby={'tk-cat-' + g.key + '-more'}>
+      <h2 id={'tk-cat-' + g.key + '-more'}>{g.label}: more tools</h2>
+      {subs.map((sub) => <Sub key={sub.key} sub={sub} />)}
     </section>
   );
 }
@@ -50,8 +79,9 @@ export default function ToolkitHub() {
         <div className="tk-catalog">
           {HUB_GROUPS.filter((g) => g.layout !== 'lower').map((g) => <Group key={g.key} g={g} />)}
           <div className="tk-lower" data-tk-pair>
-            {lower.map((g) => <Group key={g.key} g={g} />)}
+            {lower.map((g) => <Group key={g.key} g={g} withSubs={false} />)}
           </div>
+          {lower.map((g) => <PairSubs key={g.key} g={g} />)}
         </div>
         <ToolkitFooter slug="hub" />
       </main>

@@ -1,0 +1,441 @@
+'use client';
+
+// The form and result of one engine tool, drawn from its declarative entry in
+// lib/tools-engine/tools.js. Inputs marked `advanced` sit under "More
+// options"; everything recalculates as the reader types, with no submit
+// button. The calculation is runTool(), the same function the tests and the
+// quality gate run.
+//
+// Analytics: tool_view, tool_start and tool_complete as in every Toolkit
+// tool, plus tool_error with the error code and the field name only. No
+// event carries a value the reader typed, a place or a location.
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { runTool, resolveDefaults } from '../../../lib/tools-engine/run.js';
+import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
+import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
+import { pushEvent } from '../../../lib/analytics.js';
+import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
+import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
+import { assumptionIn, messageIn, fill } from '../../../lib/tools-engine/i18n/browser.js';
+
+// Tells the page's LIVDAR button which app destination this result is about.
+export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
+import CurrencyPicker from '../CurrencyPicker.jsx';
+import CurrencyCompare from '../CurrencyCompare.jsx';
+import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '../../../lib/tools-engine/currencies.js';
+import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
+import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
+import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { clearedField } from '../../../lib/tools-engine/cleared.js';
+import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
+
+const TOOL_ERROR = 'tool_error';
+
+// Interface words. English is the default and matches the published pages; a
+// localized page (lang) reads lib/tools-engine/i18n/ui.js.
+const EN = {
+  noGeo: 'Location is not available in this browser.', yourLocation: 'Your location', geoDenied: 'Location was not shared. Type a place instead.', city: 'City',
+  locating: 'Finding you…', useLocation: 'Use my location', checkValue: 'Check this value.', checkValues: 'Check the values above.', addRow: 'Add a row',
+  removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
+  simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice. Binding figures come from your bank, lender or tax authority.',
+};
+function strings(l10n) {
+  if (!l10n) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
+  const u = l10n.ui;
+  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
+}
+
+// The place file is fetched once per page, only by tools that need it.
+let placesPromise = null;
+function loadPlaces() {
+  if (!placesPromise) {
+    placesPromise = fetch(toolkitPublic('data/places.json'))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(placeIndex)
+      .catch((e) => { placesPromise = null; throw e; });
+  }
+  return placesPromise;
+}
+
+function zoneList() {
+  try {
+    return Intl.supportedValuesOf('timeZone');
+  } catch {
+    return ['UTC'];
+  }
+}
+
+// Inputs are kept as the reader typed them (strings for numbers); validate()
+// reads them.
+function toState(tool, values) {
+  const out = {};
+  for (const f of tool.inputs) {
+    const v = values[f.name];
+    if (f.type === 'number' || f.type === 'integer') out[f.name] = v === undefined || v === null ? '' : String(v);
+    else if (f.type === 'list') out[f.name] = (v || []).map((row) => Object.fromEntries(f.item.map((i) => [i.name, row[i.name] === undefined ? '' : (i.type === 'number' || i.type === 'integer' ? String(row[i.name]) : row[i.name])])));
+    else out[f.name] = v;
+  }
+  return out;
+}
+
+function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
+  const [q, setQ] = useState(value ? placeLabel(value) : '');
+  const [open, setOpen] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [geoError, setGeoError] = useState('');
+  const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q, field.kinds ? { kinds: field.kinds } : undefined) : []), [places, q, open]);
+  const listId = 'pl-' + field.name;
+
+  const choose = (p) => {
+    onChange(p);
+    setQ(placeLabel(p));
+    setOpen(false);
+  };
+  const locate = () => {
+    if (!navigator.geolocation) { setGeoError(t.noGeo); return; }
+    setLocating(true);
+    setGeoError('');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLocating(false);
+        const p = { kind: 'point', name: t.yourLocation, lat: Math.round(pos.coords.latitude * 1000) / 1000, lon: Math.round(pos.coords.longitude * 1000) / 1000 };
+        onChange(p);
+        setQ(t.yourLocation);
+      },
+      () => { setLocating(false); setGeoError(t.geoDenied); },
+      { maximumAge: 600000, timeout: 10000 },
+    );
+  };
+
+  return (
+    <Field label={field.label} error={error || geoError || (placesError ? t.msg('data_unavailable') : '')}>
+      {({ id, describedBy, invalid }) => (
+        <div className="tk-place">
+          <input
+            id={id}
+            type="text"
+            role="combobox"
+            aria-expanded={list.length > 0}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-invalid={invalid || undefined}
+            aria-describedby={describedBy}
+            autoComplete="off"
+            placeholder={field.placeholder}
+            value={q}
+            onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+            onFocus={(e) => { e.target.select(); setOpen(true); }}
+            onBlur={() => setTimeout(() => setOpen(false), 150)}
+          />
+          {list.length ? (
+            <ul className="tk-place-list" id={listId} role="listbox">
+              {list.map((p) => (
+                <li key={p.kind + (p.iata || p.id)} role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); choose(p); }}>
+                  <span className="tk-place-kind">{p.kind === 'airport' ? p.iata : t.city}</span>
+                  <span>{p.kind === 'airport' ? `${p.name}${p.municipality ? ', ' + p.municipality : ''}` : p.name} <small>{p.country}</small></span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {field.geolocate ? (
+            <button type="button" className="tk-link-btn tk-locate" onClick={locate} disabled={locating}>
+              {locating ? t.locating : t.useLocation}
+            </button>
+          ) : null}
+        </div>
+      )}
+    </Field>
+  );
+}
+
+function ZoneInput({ field, value, onChange, error, zones }) {
+  const options = (zones.includes(value) ? zones : [value, ...zones]).map((z) => ({ value: z, label: z.replace(/_/g, ' ') }));
+  return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
+}
+
+function ListInput({ field, rows, onChange, errorField, t }) {
+  const blank = () => Object.fromEntries(field.item.map((i) => {
+    if (i.type === 'select') {
+      const used = new Set(rows.map((r) => r[i.name]));
+      return [i.name, (i.options.find((o) => !used.has(o.value)) || i.options[0]).value];
+    }
+    return [i.name, i.default === undefined ? '' : String(i.default)];
+  }));
+  const set = (idx, name, v) => onChange(rows.map((r, j) => (j === idx ? { ...r, [name]: v } : r)));
+  const full = field.maxItems !== undefined && rows.length >= field.maxItems;
+  const min = field.minItems || 0;
+  return (
+    <fieldset className="tk-list">
+      <legend>{field.label}</legend>
+      {rows.map((row, idx) => (
+        <div className="tk-card tk-engine-row" key={idx}>
+          <div className="tk-grid-2 tk-keep-2">
+            {field.item.map((i) => {
+              const err = errorField === `${field.name}.${idx}.${i.name}` ? 'x' : '';
+              const label = `${i.label}`;
+              if (i.type === 'select') return <Select key={i.name} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
+              if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
+              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} />;
+            })}
+          </div>
+          <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={t.removeRow(idx + 1)} disabled={rows.length <= min} />
+        </div>
+      ))}
+      <AddButton onClick={() => onChange([...rows, blank()])} disabled={full}>{t.addRow}</AddButton>
+    </fieldset>
+  );
+}
+
+function Input({ field, value, onChange, error, ctx }) {
+  const t = ctx.t;
+  const common = { label: field.label, error, name: field.name };
+  switch (field.type) {
+    case 'number':
+    case 'integer':
+      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={field.hint} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} />;
+    case 'date':
+      return <DateInput {...common} value={value || ''} onChange={onChange} />;
+    case 'datetime-local':
+    case 'time':
+      return (
+        <Field label={field.label} error={error}>
+          {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type={field.type} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
+        </Field>
+      );
+    case 'text':
+      return (
+        <Field label={field.label} error={error}>
+          {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={field.maxLength || 80} placeholder={field.placeholder} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
+        </Field>
+      );
+    case 'select':
+      // A national financial product: its one currency, shown, not chosen.
+      if (field.picker === 'currency' && field.fixed) {
+        return (
+          <Field label={field.label} error={error}>
+            {({ id }) => <output id={id} className="tk-fixed-currency">{currencyLabel(value, ctx.t.lang || 'en')}</output>}
+          </Field>
+        );
+      }
+      if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
+      return <Select {...common} value={value} options={field.options} onChange={onChange} />;
+    case 'boolean':
+      return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
+    case 'zone':
+      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} />;
+    case 'place':
+      return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} />;
+    default:
+      return null;
+  }
+}
+
+// A plain CSS bar chart of rows { label, value }: no chart library, readable
+// without colour, and the same figures are in the table below it.
+function BarChart({ rows, label, format, opts }) {
+  const max = Math.max(0, ...rows.map((r) => Math.abs(r.value) || 0));
+  if (!rows.length || !max) return null;
+  return (
+    <figure className="tk-engine-bars">
+      <figcaption>{label}</figcaption>
+      <ol>
+        {rows.map((r) => (
+          <li key={r.label}>
+            <span className="tk-engine-bars-label">{r.label}</span>
+            <span className="tk-engine-bars-track" aria-hidden="true"><span style={{ width: `${(Math.abs(r.value) / max) * 100}%` }} /></span>
+            <span className="tk-engine-bars-value">{formatValue(format || 'num2', r.value, opts)}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
+function ResultView({ tool, result, t }) {
+  const values = result.values;
+  const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
+  const o = tool.output;
+  // 'term' values are keys the tool names in its own words (tool.terms).
+  const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
+  return (
+    <Result title={t.resultOf(tool.name)}>
+      <div className="tk-stats">
+        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
+      </div>
+      {o.lines && Array.isArray(values[o.lines]) ? (
+        <ul className="tk-engine-lines">
+          {values[o.lines].filter((l) => l.amount).map((l) => (
+            <li key={l.label}><span>{l.label}</span><strong>{formatValue('money', l.amount, opts)}</strong></li>
+          ))}
+        </ul>
+      ) : null}
+      {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
+      {o.table ? (
+        <div className="tk-engine-table-wrap">
+          <table className="tk-engine-table">
+            <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
+            <tbody>
+              {(pick(values, o.table.path) || []).map((row, i) => (
+                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
+      {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
+      {result.assumptions.length ? (
+        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{t.asm(a)}</li>)}</ul>
+      ) : null}
+    </Result>
+  );
+}
+
+// The server renders the form and the default result, so nothing moves when
+// the script runs (layout shift). Tools whose defaults are the browser's own
+// (today, now, the reader's zone) are rendered with a fixed stand-in date and
+// zone, hidden until the browser has set its own: the box keeps its size and
+// the reader never sees a stale date.
+const STAND_IN = { today: '2026-01-01', nowTime: '09:00', nowExact: '09:00', localZone: 'UTC' };
+const browserDefaults = (tool) => tool.inputs.some((f) => f.type === 'zone' || (typeof f.default === 'string' && f.default.startsWith('@')));
+function staticState(tool, lang) {
+  const d = resolveDefaults(tool, browserDefaults(tool) ? STAND_IN : {});
+  const money = tool.inputs.find((f) => f.picker === 'currency');
+  if (money) {
+    const L = lang && lang !== 'en' ? languageOf(lang) : null;
+    const pick = tool.productCurrency || (L && L.market ? L.currency : null);
+    if (pick && money.options.some((o) => o.value === pick)) d[money.name] = pick;
+  }
+  return toState(tool, d);
+}
+
+// `def` is the tool definition, already in the language of the page, and
+// `l10n` the strings of that language (null on English pages), both passed by
+// the server page: the browser never loads the registry or the language packs.
+export default function EngineTool({ slug, lang, def, l10n = null }) {
+  const tool = def;
+  const t = useMemo(() => strings(lang && lang !== 'en' ? l10n : null), [lang, l10n]);
+  const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
+  const { box, touch, complete } = useToolAnalytics(slug, { lang: t.lang || 'en', path: pagePath });
+  const [state, setState] = useState(() => staticState(tool, lang));
+  const rendered = useRef(state);
+  const [settled, setSettled] = useState(() => !browserDefaults(tool));
+  const [zones, setZones] = useState([]);
+  const [places, setPlaces] = useState(null);
+  const [placesError, setPlacesError] = useState(false);
+  const [formKey, setFormKey] = useState(0);
+  const lastError = useRef('');
+
+  // Dynamic defaults (today, now, the reader's zone) are the browser's own,
+  // so they are set after mount and the server never renders a stale date.
+  useEffect(() => {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const nowTime = `${pad(now.getHours())}:00`;
+    const nowExact = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    let localZone = 'UTC';
+    try { localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { /* keep UTC */ }
+    // A city or country in the address fills the form (prefill.js); the page
+    // and its canonical stay the same.
+    const params = new URLSearchParams(window.location.search);
+    const defaults = resolveDefaults(tool, { today, nowTime, nowExact, localZone });
+    // The global currency rule (lib/tools-engine/currencies.js): the link,
+    // then the reader's explicit choice, then the one currency of a product
+    // (tool.productCurrency), then the market of a localized page,
+    // then (pages with no market only) the browser region, then the default.
+    const money = tool.inputs.find((f) => f.picker === 'currency');
+    if (money && !params.has(money.name)) {
+      const L = lang && lang !== 'en' ? languageOf(lang) : null;
+      defaults[money.name] = initialCurrency({
+        stored: storedCurrency(window.localStorage),
+        product: tool.productCurrency || null,
+        marketCurrency: L && L.market ? L.currency : null,
+        detected: detectCurrency(navigator.languages || [navigator.language]),
+        fallback: defaults[money.name],
+        allowed: money.options.map((o) => o.value),
+      });
+    }
+    const next = toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values });
+    // Same as the server render (the usual case): keep it. Otherwise (a saved
+    // currency, a link that fills the form) replace it and remount the inputs.
+    if (!rendered.current || JSON.stringify(rendered.current) !== JSON.stringify(next)) {
+      setState(next);
+      if (rendered.current) setFormKey((k) => k + 1);
+    }
+    setSettled(true);
+    if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
+    if (tool.needsPlaces) {
+      loadPlaces().then((idx) => {
+        setPlaces(idx);
+        const fromLink = prefillFromQuery(tool, params, { places: idx }).values;
+        if (Object.keys(fromLink).length) { setState((s) => ({ ...s, ...toState(tool, { ...defaults, ...fromLink }) })); setFormKey((k) => k + 1); }
+      }, () => setPlacesError(true));
+    }
+  }, [tool, lang]);
+
+  const result = useMemo(() => {
+    if (!state) return null;
+    // Before the place index arrives, the default places carry their own
+    // coordinates: a tool that needs no search shows its result at once.
+    if (tool.needsPlaces && !places) {
+      const r = runTool(tool, state, { places: null });
+      return r.ok ? r : null;
+    }
+    // An emptied field asks to be filled in rather than fall back to its default.
+    const cleared = clearedField(tool, state);
+    if (cleared) return { ok: false, errorCode: 'required', field: cleared };
+    return runTool(tool, state, { places });
+  }, [tool, state, places]);
+
+  useEffect(() => {
+    if (!result) return;
+    if (result.ok) {
+      lastError.current = '';
+      const placeField = [...tool.inputs].reverse().find((f) => f.type === 'place');
+      const dest = placeField ? appDestinationFor(state[placeField.name]) : null;
+      window.dispatchEvent(new CustomEvent(TOOL_DESTINATION_EVENT, { detail: { destination: dest ? dest.name : null } }));
+      complete(JSON.stringify(result.values).slice(0, 200));
+    } else if (lastError.current !== result.errorCode + result.field) {
+      lastError.current = result.errorCode + result.field;
+      pushEvent(TOOL_ERROR, { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_path: pagePath, error_code: result.errorCode, tool_field: String(result.field).split('.')[0] });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result]);
+
+  const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
+  const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
+  const ctx = { zones, places, placesError, t };
+  const basic = tool.inputs.filter((f) => !f.advanced && !f.hidden);
+  const advanced = tool.inputs.filter((f) => f.advanced && !f.hidden);
+  const render = (f) => (f.type === 'list'
+    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
+    : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
+  const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : '';
+  const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
+
+  return (
+    <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
+      <div className="tk-inputs">
+        <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
+        {advanced.length ? (
+          <details className="tk-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="tk-inputs tk-more-body">{advanced.map(render)}</div>
+          </details>
+        ) : null}
+      </div>
+      {result && result.ok ? <ResultView tool={tool} result={result} t={t} /> : null}
+      {result && result.ok && tool.output.headline?.format === 'money' && result.input.currency ? (
+        <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
+      ) : null}
+      {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
+      {tool.needsPlaces && !places && !placesError ? (
+        // The result waits for the place index: its room is kept so the page does not move.
+        <div className={result ? undefined : 'tk-result-pending'}><p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p></div>
+      ) : null}
+    </div>
+  );
+}

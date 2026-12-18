@@ -1,11 +1,11 @@
 // One tool card (hub and related tools), as in the approved design: the
 // tool's illustration, its name and a few words. A plain crawlable link;
 // the art is decorative. data-tk-search feeds the hub search.
-import { TOOL_UI, ART } from './catalog.js';
+import { TOOL_UI, ART, ENGINE_KEYWORDS } from './catalog.js';
 import { toolPath } from '../../lib/toolkit/registry.js';
 
 export default function ToolCard({ tool }) {
-  const ui = TOOL_UI[tool.slug] || { short: tool.name, line: '', keywords: '' };
+  const ui = TOOL_UI[tool.slug] || { short: tool.name, line: tool.line || '', keywords: ENGINE_KEYWORDS[tool.slug] || '' };
   const art = ART[tool.slug];
   const search = [ui.short, tool.name, ui.line, ui.keywords].join(' ');
   return (

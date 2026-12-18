@@ -4,6 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { V41_FOOTER, addV41FooterToolkitLink, depromoteV41Footer, enhanceV41Markup } from '../lib/v41-source.js';
 import { TOOLKIT_BASE, TOOLKIT_LOCALE } from '../lib/toolkit/registry.js';
 import { contentLocales } from '../lib/content/index.js';
+import { LOCALIZED_TOOLKIT_SLUGS, LOCALIZED_TOOLKIT_TOOL_SLUGS, APPROVED_LOCALIZATIONS } from '../lib/tools-engine/i18n/edge-paths.js';
+// A hub is routed for a language with localized engine tools or localized Toolkit tools.
+const LOCALIZED_HUB_LANGS = [...new Set([...Object.keys(LOCALIZED_TOOLKIT_SLUGS), ...Object.keys(LOCALIZED_TOOLKIT_TOOL_SLUGS)])];
 
 // The V41 homepage footer links the LIVDAR Tools hub, but only in the one
 // locale where the toolkit is published. Every other locale must not get a
@@ -54,6 +57,17 @@ test('built homepages: /en/ footer links /en/toolkit/, /de/ and /ro/ link no too
     const html = readFileSync(path, 'utf8');
     assert.ok(footerOf(html), '/' + locale + '/ has no V41 footer');
     assert.deepEqual(toolkitLinks(html), [], '/' + locale + '/ links a toolkit route');
-    assert.ok(!existsSync(new URL(locale + '/toolkit.html', BUILT)), 'a ' + locale + ' toolkit hub was built; revisit this rule');
+    // A localized hub is built only for a language with routed localized pages.
+    // It is noindex with a preview note until the language has an approved
+    // localization; an indexable hub must belong to one and carry no note.
+    const hub = new URL(locale + '/toolkit.html', BUILT);
+    if (existsSync(hub)) {
+      assert.ok(LOCALIZED_HUB_LANGS.includes(locale), 'a ' + locale + ' toolkit hub was built; revisit this rule');
+      const h = readFileSync(hub, 'utf8');
+      if (!/<meta name="robots" content="noindex/.test(h)) {
+        assert.ok(APPROVED_LOCALIZATIONS.some((k) => k.startsWith(locale + ':')), locale + ' hub is indexable without an approved page');
+        assert.doesNotMatch(h, /tk-preview-banner/, locale + ' published hub shows the preview note');
+      }
+    }
   }
 });

@@ -9,6 +9,7 @@ import { useRef } from 'react';
 import AppLink from './AppLink.jsx';
 import { QUICK_LINKS, APP_TABS } from './catalog.js';
 import { TOOLKIT_BASE } from '../../lib/toolkit/registry.js';
+import { chrome } from '../../lib/tools-engine/i18n/chrome.js';
 
 const SEARCH_ID = 'tk-search-input';
 
@@ -35,8 +36,11 @@ export function Brand({ href = TOOLKIT_BASE }) {
   );
 }
 
-export default function ToolkitHeader({ slug = 'hub' }) {
+export default function ToolkitHeader({ slug = 'hub', lang = 'en', pagePath }) {
   const menu = useRef(null);
+  const c = chrome(lang);
+  // A localized page keeps the reader in its language: the menu and search lead to its hub.
+  const hub = lang === 'en' ? TOOLKIT_BASE : `/${lang}/toolkit/`;
   const onSearch = (e) => {
     const box = document.getElementById(SEARCH_ID);
     if (!box) return; // tool page: the link opens the hub's search
@@ -47,29 +51,29 @@ export default function ToolkitHeader({ slug = 'hub' }) {
   return (
     <header className="tk-topbar">
       <div className="tk-topbar-in">
-        <button type="button" className="tk-iconbtn" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
+        <button type="button" className="tk-iconbtn" aria-label={c.openMenu} aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
           <Icon d="M4 6h16M4 12h16M4 18h16" />
         </button>
         <Brand />
         <span className="tk-push" />
-        <a className="tk-iconbtn" href={TOOLKIT_BASE + '#find'} aria-label="Search tools" onClick={onSearch}>
+        <a className="tk-iconbtn" href={lang === 'en' ? TOOLKIT_BASE + '#find' : hub} aria-label={c.searchTools} onClick={onSearch}>
           <Icon><circle cx="11" cy="11" r="7" /><path d="m16 16 5 5" /></Icon>
         </a>
       </div>
       <dialog
         ref={menu}
         className="tk-menu"
-        aria-label="Explore LIVDAR"
+        aria-label={c.explore}
         onClick={(e) => { if (e.target === menu.current || e.target.closest('a')) menu.current.close(); }}
       >
         <div className="tk-menu-head">
-          <h2>Explore LIVDAR</h2>
-          <button type="button" className="tk-menu-close" onClick={() => menu.current?.close()}>Close</button>
+          <h2>{c.explore}</h2>
+          <button type="button" className="tk-menu-close" onClick={() => menu.current?.close()}>{c.close}</button>
         </div>
         <nav aria-label="LIVDAR">
-          <a href={TOOLKIT_BASE}>Toolkit</a>
-          {QUICK_LINKS.map((q) => <AppLink key={q.key} slug={slug} path={q.path} label={q.label}>{q.label}</AppLink>)}
-          {APP_TABS.map((t) => <AppLink key={t.tab} slug={slug} path={t.path} label={t.tab}>{t.tab}</AppLink>)}
+          <a href={hub}>{c.toolkit}</a>
+          {QUICK_LINKS.map((q) => <AppLink key={q.key} slug={slug} pagePath={pagePath} path={q.path} label={q.label}>{c.quick[q.key][0]}</AppLink>)}
+          {APP_TABS.map((t) => <AppLink key={t.tab} slug={slug} pagePath={pagePath} path={t.path} label={t.tab}>{c.tabs[t.tab]}</AppLink>)}
         </nav>
       </dialog>
     </header>
