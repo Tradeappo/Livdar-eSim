@@ -19,9 +19,9 @@ const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/
 const DASH = /[\u2010-\u2015\u2212]/;
 const PROD = { VERCEL_ENV: 'production' };
 
-test('localized pages: 158 pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.length, 158);
-  assert.equal(LOCALIZED_PAGES.length, 164);
+test('localized pages: 171 pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.length, 171);
+  assert.equal(LOCALIZED_PAGES.length, 177);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -125,7 +125,7 @@ test('publication: nothing localized is routed, indexable or in hreflang on prod
   assert.deepEqual(routedLocalizedPages(PROD), []);
   for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
   for (const p of LOCALIZED_PAGES) assert.equal(toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD), null);
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 164);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 177);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 0);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
