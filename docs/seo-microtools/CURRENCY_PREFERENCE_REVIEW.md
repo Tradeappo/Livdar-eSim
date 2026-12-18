@@ -37,3 +37,14 @@ preview are recorded below.
 
 Tests: `tests/tools-engine-currencies.test.mjs` ("global currency rule" and
 "language and country are set independently of the currency").
+
+## Checked on the consolidated preview bf312e2d (2026-12-18, global rule)
+
+| Case | Result |
+|---|---|
+| a. German hourly wage page, US English browser, `livdarLang=en` | EUR (page market) |
+| b. Same page, saved choice USD | USD |
+| c. Pick JPY on a German page, then open the Polish mortgage page | JPY kept, JPY saved |
+| d. Polish mortgage page, US English browser, nothing saved | PLN |
+| e. English salary page, Australian English browser | AUD (also commute cost and rent split) |
+| f. `?currency=GBP` with USD saved | GBP shown; USD still saved |
