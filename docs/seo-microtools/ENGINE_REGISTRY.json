@@ -298,7 +298,7 @@
     {
       "id": "EVERYDAY",
       "status": "IMPLEMENTED",
-      "scope": "Everyday arithmetic and calendars: percentages, ISO and US week numbers, Japanese era years, exact age, loan amortization, compound interest, sales tax and VAT, Moon phases (Meeus), discounts, shoe sizes, prorated rent, sleep cycles, unit prices, simple interest, margin and markup, tiles, speed and travel time, year length, German grade points, APR and APY, and generic geometry and number conversions",
+      "scope": "Everyday arithmetic and calendars: percentages, ISO and US week numbers, Japanese era years, exact age, loan amortization, compound interest, sales tax and VAT, Moon phases (Meeus), discounts, shoe sizes, prorated rent, sleep cycles, unit prices, simple interest, margin and markup, tiles, speed and travel time, year length, German grade points, APR and APY, ring and hat sizes, kitchen measures, Hijri and lunar calendars, the Chinese zodiac, paint and wallpaper, net worth, US RMDs, statutory retirement ages, pet ages, and generic geometry and number conversions",
       "module": "lib/tools-engine/engines/everyday.js",
       "sources": [],
       "functions": [
@@ -333,7 +333,19 @@
         "speedDistanceTime",
         "yearLength",
         "gradePoints",
-        "aprApy"
+        "aprApy",
+        "ringSize",
+        "cookingConvert",
+        "hijriDate",
+        "lunarCalendar",
+        "chineseZodiac",
+        "netWorth",
+        "paintNeeded",
+        "wallpaperRolls",
+        "hatSize",
+        "rmd",
+        "retirementAge",
+        "petAge"
       ]
     },
     {
