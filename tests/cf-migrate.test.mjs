@@ -214,6 +214,9 @@ test('secrets regeneration: only allowed internal names, CRON_SECRET kept in ste
   assert.deepEqual(kept.keep, ['CRON_SECRET', 'ADMIN_SESSION_SECRET'], 'a second run keeps the values already on the Worker');
   const resync = s.resolveRegeneration(['CRON_SECRET'], ['CRON_SECRET'], new Set(['CRON_SECRET']), false);
   assert.deepEqual(resync.regenerate, ['CRON_SECRET'], 'a dispatcher without the mirror gets a fresh pair');
+  const owner = s.resolveRegeneration(['STRIPE_SECRET_KEY', 'RESEND_API_KEY'], [], new Set(['STRIPE_SECRET_KEY']));
+  assert.deepEqual(owner.keep, ['STRIPE_SECRET_KEY'], 'a value the owner entered on the Worker counts as present');
+  assert.deepEqual(owner.missing, ['RESEND_API_KEY']);
   assert.equal(s.mirrorName('shop-app'), 'CRON_SECRET_SHOP_APP');
   assert.ok(s.isBuildPublic('NEXT_PUBLIC_SITE_URL') && !s.isBuildPublic('STRIPE_SECRET_KEY'));
   assert.match(s.PLACEHOLDER, /status: 503/);
