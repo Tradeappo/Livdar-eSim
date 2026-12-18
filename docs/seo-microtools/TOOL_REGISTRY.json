@@ -17236,6 +17236,204 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "SV001",
+      "slug": "livret-a-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "svLivretA",
+      "riskClass": "low",
+      "name": "Livret A Interest Calculator",
+      "title": "Livret A Interest Calculator: Fortnight Rule and LDDS | LIVDAR",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "opening",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthly",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlyDay",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "moveType",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "moveAmount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "moveMonth",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "moveDay",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "rateChangeMonth",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "rate2Pct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "compound-interest-calculator",
+        "savings-goal-calculator",
+        "simple-interest-calculator",
+        "inflation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SV002",
+      "slug": "cetes-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "svCetes",
+      "riskClass": "low",
+      "name": "CETES Calculator",
+      "title": "CETES Calculator: Price, Titles and Gain at Maturity | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "reinvest",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "cd-calculator",
+        "compound-interest-calculator",
+        "simple-interest-calculator",
+        "apr-apy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SV003",
+      "slug": "cdb-cdi-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "svCdbCdi",
+      "riskClass": "low",
+      "name": "CDB Calculator (Percentage of the CDI)",
+      "title": "CDB Calculator: Yield at a Percentage of the CDI | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cdiPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pctOfCdi",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "termUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "term",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "cd-calculator",
+        "compound-interest-calculator",
+        "apr-apy-calculator",
+        "inflation-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

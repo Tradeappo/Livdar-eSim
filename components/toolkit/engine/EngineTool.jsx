@@ -314,13 +314,15 @@ export default function EngineTool({ slug, lang, def }) {
     const params = new URLSearchParams(window.location.search);
     const defaults = resolveDefaults(tool, { today, nowTime, nowExact, localZone });
     // The global currency rule (lib/tools-engine/currencies.js): the link,
-    // then the reader's explicit choice, then the market of a localized page,
+    // then the reader's explicit choice, then the one currency of a product
+    // (tool.productCurrency), then the market of a localized page,
     // then (pages with no market only) the browser region, then the default.
     const money = tool.inputs.find((f) => f.picker === 'currency');
     if (money && !params.has(money.name)) {
       const L = lang && lang !== 'en' ? languageOf(lang) : null;
       defaults[money.name] = initialCurrency({
         stored: storedCurrency(window.localStorage),
+        product: tool.productCurrency || null,
         marketCurrency: L && L.market ? L.currency : null,
         detected: detectCurrency(navigator.languages || [navigator.language]),
         fallback: defaults[money.name],

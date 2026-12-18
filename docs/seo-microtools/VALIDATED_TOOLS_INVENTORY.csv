@@ -295,3 +295,6 @@ HF003,drywall-calculator,Drywall Calculator,EVERYDAY,hfDrywall,HOLD,low,true,,fa
 HF004,siding-calculator,Siding Calculator,EVERYDAY,hfSiding,HOLD,low,true,,false,nistUnits
 LF001,cat-age-calculator,Cat Age Calculator,EVERYDAY,lfCatAge,HOLD,low,true,,false,
 LF002,jeans-size-converter,Jeans Size Converter,EVERYDAY,lfJeansSize,HOLD,low,true,,false,nistUnits
+SV001,livret-a-calculator,Livret A Interest Calculator,EVERYDAY,svLivretA,HOLD,low,true,,false,
+SV002,cetes-calculator,CETES Calculator,EVERYDAY,svCetes,HOLD,low,true,,false,
+SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),EVERYDAY,svCdbCdi,HOLD,low,true,,false,

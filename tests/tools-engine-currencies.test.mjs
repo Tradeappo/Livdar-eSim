@@ -68,6 +68,24 @@ test('every money field of the engine and the Toolkit offers every currency', ()
   assert.equal(TOOLKIT_CURRENCIES.length, ISO_4217.length);
 });
 
+test('a product issued in one currency opens in it on every page; a link or the reader\'s choice still wins', async () => {
+  const { initialCurrency } = await import('../lib/tools-engine/currencies.js');
+  assert.equal(initialCurrency({ product: 'MXN', marketCurrency: 'EUR', detected: 'USD', fallback: 'MXN' }), 'MXN');
+  assert.equal(initialCurrency({ product: 'BRL', marketCurrency: null, detected: 'USD', fallback: 'BRL' }), 'BRL');
+  assert.equal(initialCurrency({ stored: 'USD', product: 'MXN', marketCurrency: 'EUR', fallback: 'MXN' }), 'USD');
+  assert.equal(initialCurrency({ fromLink: 'GBP', stored: 'USD', product: 'MXN', fallback: 'MXN' }), 'GBP');
+  const bound = { 'livret-a-calculator': 'EUR', 'cetes-calculator': 'MXN', 'cdb-cdi-calculator': 'BRL' };
+  for (const [slug, code] of Object.entries(bound)) {
+    const t = ENGINE_TOOLS.find((x) => x.slug === slug);
+    assert.equal(t.productCurrency, code, slug);
+    assert.equal(t.inputs.find((f) => f.name === 'currency').default, code, slug);
+  }
+  const { localizeTool } = await import('../lib/tools-engine/i18n/index.js');
+  const es = localizeTool(ENGINE_TOOLS.find((x) => x.slug === 'cetes-calculator'), 'es');
+  assert.equal(es.inputs.find((f) => f.name === 'currency').default, 'MXN', 'the Spain market does not turn CETES into euros');
+  assert.equal(es.inputs.find((f) => f.name === 'currency').options.length, ISO_4217.length, 'every currency stays selectable');
+});
+
 test('money uses the currency\'s own minor units, in English and in every language', async () => {
   const { formatValue } = await import('../lib/tools-engine/format.js');
   assert.equal(formatValue('money', 2496000, { currency: 'JPY' }), 'JP¥2,496,000');

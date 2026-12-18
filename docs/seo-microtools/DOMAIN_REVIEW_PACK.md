@@ -623,12 +623,18 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
   exceed ... by four hours"; the CAA says "more than three hours" and
   "between three and four hours ... £260"; Regulation (EU) 2026/2202 (from
   23 October 2027) says "exceeding three hours" and "does not exceed ... by
-  four hours". The amounts keep following Sturgeon for flights before
-  23 October 2027 and the amended text after it. At exactly 4 hours on a
-  band (c) flight, and at exactly 3 hours under UK261, the result adds the
-  warning `delay_exact_boundary` (10 languages) saying the texts differ and
-  delays count to the minute at arrival. Sign-off should still confirm this
-  reading; the tool stays HOLD.
+  four hours". Second independent check (2026-12-18): exactly 4 hours on a
+  band (c) flight now gives the REDUCED amount under both rule sets (EUR 300,
+  GBP 260), because Art 7(2)(c) and the CAA ("If you arrive more than four
+  hours late, ... £520") both put 4:00 in the reduced band and it is the
+  amount the airline cannot dispute; only Sturgeon para. 63 ("less than four
+  hours") supports the full amount, so the result says it may be claimed.
+  Exactly 3 hours under UK261 keeps the Sturgeon amount ("three hours or
+  more"). Each boundary has its own note in 10 languages, worded for its rule
+  set (the EU note does not mention the CAA): `delay_exact_boundary_eu_4h`,
+  `delay_exact_boundary_uk_4h`, `delay_exact_boundary_uk_3h`. The default delay
+  is 5 hours and the UK example 5 hours, clear of any boundary. Sign-off should
+  still confirm this reading; the tool stays HOLD.
 - Default route changed on 2026-12-18 from London Heathrow to Frankfurt am
   Main Airport (FRA to JFK), so the default EU261 rule set matches an EU departure;
   the UK261 example (LHR to JFK) is unchanged.
@@ -640,10 +646,12 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
 |---|---|---|---|
 | CDG to JFK, EU, delay 3.5 h, 2027-03-01 | EUR 300 (full 600), warning compensation_halved | 300 (Sturgeon para. 63) | yes |
 | CDG to JFK, EU, delay 3 h | EUR 300 | 300 | yes |
-| CDG to JFK, EU, delay 4 h | EUR 600 | 600 ("less than four hours") | yes |
+| CDG to JFK, EU, delay 4 h | EUR 300, note eu_4h | 300 (Art 7(2)(c) "does not exceed"; full 600 claimable per Sturgeon) | yes |
+| CDG to JFK, EU, delay 4.01 h | EUR 600 | 600 | yes |
 | CDG to JFK, EU, delay 2.9 h | EUR 0 | 0 | yes |
 | LHR to JFK, UK, delay 3.5 h | GBP 260 | 260 (CAA) | yes |
-| LHR to JFK, UK, delay 4 h (page example) | GBP 520 | 520 | yes |
+| LHR to JFK, UK, delay 4 h | GBP 260, note uk_4h | 260 (CAA: 520 only for more than four hours) | yes |
+| LHR to JFK, UK, delay 5 h (page example) | GBP 520 | 520 | yes |
 | MAD to BER, intra-EU, delay 3.5 h | EUR 400 | 400 (band (b), no reduction) | yes |
 | CDG to RUN, intra-EU over 3,500 km, delay 3.5 h | EUR 400 | 400 (band (b)) | yes |
 | CDG to JFK, EU, 2027-11-01, delay 3 h | EUR 0 | 0 (must exceed 3 h) | yes |
@@ -655,10 +663,9 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
 | LHR to CDG, EU, delay 3 h | EUR 250 | 250 | yes |
 | CDG to RUN denied boarding, intra-EU | EUR 400 | 400 | yes |
 
-Open for the reviewer: at exactly 4 hours the CAA wording ("between three and
-four" / "more than four") does not settle the boundary; the tool follows
-Sturgeon ("less than four hours", so 4 h gives the full amount) for UK261 and
-for EU flights before 23.10.2027.
+Open for the reviewer: confirm the reduced amount at exactly 4 hours (Art
+7(2)(c) and CAA wording over Sturgeon para. 63, with the note that the full
+amount may be claimed) and the Sturgeon amount at exactly 3 hours under UK261.
 
 ### T0203 passport validity
 
