@@ -11587,6 +11587,101 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "K0024",
+      "slug": "daylight-saving-time-dates",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_D_COMPETITOR_GAP",
+      "category": "travel",
+      "family": "time",
+      "engine": "TIME",
+      "function": "dstChanges",
+      "riskClass": "low",
+      "name": "Daylight Saving Time Dates",
+      "title": "When Does the Time Change? Daylight Saving Time Dates | LIVDAR",
+      "inputs": [
+        {
+          "name": "zone",
+          "type": "zone",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "iana-tz"
+      ],
+      "cta": "pulse",
+      "related": [
+        "time-zone-converter",
+        "flight-arrival-time-calculator",
+        "date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0023",
+      "slug": "square-footage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_17_B_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "floorArea",
+      "riskClass": "low",
+      "name": "Square Footage Calculator",
+      "title": "Square Footage Calculator: Room and Floor Area in ft² and m² | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areas",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "square-feet-to-square-meters",
+        "tile-calculator",
+        "paint-calculator",
+        "moving-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

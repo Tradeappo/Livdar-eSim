@@ -49,6 +49,7 @@
         "iana-tz"
       ],
       "functions": [
+        "dstChanges",
         "convertTime",
         "arrivalTime",
         "workHours",
@@ -355,7 +356,8 @@
         "gloveSize",
         "creditCardInterest",
         "kidsClothingSize",
-        "emergencyFund"
+        "emergencyFund",
+        "floorArea"
       ]
     },
     {
