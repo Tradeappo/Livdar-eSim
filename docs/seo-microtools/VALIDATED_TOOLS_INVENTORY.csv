@@ -215,7 +215,6 @@ HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,EVERYDAY,hvInc
 AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,HOLD,low,true,,false,
 AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,HOLD,low,true,,false,
 AU003,ethanol-vs-gasoline-calculator,Ethanol vs Gasoline Calculator,EVERYDAY,auEthanolVsGasoline,HOLD,low,true,,false,
-AU004,kw-to-hp,kW to HP Converter,EVERYDAY,auKwToHp,HOLD,low,true,,false,nistUnits
 DS001,data-size-converter,Data Size Converter,EVERYDAY,dsDataSize,HOLD,low,true,,false,
 DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,HOLD,low,true,,false,
 SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,HOLD,low,true,,false,
@@ -237,8 +236,6 @@ HO003,deck-calculator,Deck Calculator,EVERYDAY,hoDeck,HOLD,low,true,,false,nistU
 HO004,paver-calculator,Paver Calculator,EVERYDAY,hoPaver,HOLD,low,true,,false,nistUnits
 HO005,fence-calculator,Fence Calculator,EVERYDAY,hoFence,HOLD,low,true,,false,nistUnits
 HO006,sod-calculator,Sod Calculator,EVERYDAY,hoSod,HOLD,low,true,,false,nistUnits
-HO007,square-feet-to-acres,Square Feet to Acres,EVERYDAY,hoLandArea,HOLD,low,true,,false,nistUnits
-HO008,acres-to-hectares,Acres to Hectares,EVERYDAY,hoLandArea,HOLD,low,true,,false,nistUnits
 HF001,board-foot-calculator,Board Foot Calculator,EVERYDAY,hfBoardFeet,HOLD,low,true,,false,nistUnits
 HF002,roof-pitch-calculator,Roof Pitch Calculator,EVERYDAY,hfRoofPitch,HOLD,low,true,,false,nistUnits
 HF003,drywall-calculator,Drywall Calculator,EVERYDAY,hfDrywall,HOLD,low,true,,false,nistUnits

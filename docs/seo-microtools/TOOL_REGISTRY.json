@@ -13551,44 +13551,6 @@
       "note": null
     },
     {
-      "id": "AU004",
-      "slug": "kw-to-hp",
-      "status": "HOLD",
-      "parent": null,
-      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
-      "category": "travel",
-      "family": "auto",
-      "engine": "EVERYDAY",
-      "function": "auKwToHp",
-      "riskClass": "low",
-      "name": "kW to HP Converter",
-      "title": "kW to HP Converter: kW, PS (CV) and Horsepower | LIVDAR",
-      "inputs": [
-        {
-          "name": "value",
-          "type": "number",
-          "advanced": false
-        },
-        {
-          "name": "from",
-          "type": "select",
-          "advanced": false
-        }
-      ],
-      "sourceIds": [
-        "nistUnits"
-      ],
-      "cta": "move",
-      "related": [
-        "tire-size-calculator",
-        "kph-to-mph",
-        "fuel-economy-calculator",
-        "car-rental-cost-calculator"
-      ],
-      "blocked": null,
-      "note": null
-    },
-    {
       "id": "DS001",
       "slug": "data-size-converter",
       "status": "HOLD",
@@ -14956,91 +14918,6 @@
         "gravel-calculator",
         "paver-calculator",
         "square-footage-calculator"
-      ],
-      "blocked": null,
-      "note": null
-    },
-    {
-      "id": "HO007",
-      "slug": "square-feet-to-acres",
-      "status": "HOLD",
-      "parent": null,
-      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
-      "category": "relocation",
-      "family": "home",
-      "engine": "EVERYDAY",
-      "function": "hoLandArea",
-      "riskClass": "low",
-      "name": "Square Feet to Acres",
-      "title": "Square Feet to Acres Converter (and Acres to Sq Ft) | LIVDAR",
-      "inputs": [
-        {
-          "name": "value",
-          "type": "number",
-          "advanced": false
-        },
-        {
-          "name": "from",
-          "type": "select",
-          "advanced": false
-        },
-        {
-          "name": "to",
-          "type": "select",
-          "advanced": false
-        }
-      ],
-      "sourceIds": [
-        "nistUnits"
-      ],
-      "cta": "move",
-      "related": [
-        "square-feet-to-square-meters",
-        "hectares-to-square-meters",
-        "square-footage-calculator",
-        "acres-to-hectares"
-      ],
-      "blocked": null,
-      "note": null
-    },
-    {
-      "id": "HO008",
-      "slug": "acres-to-hectares",
-      "status": "HOLD",
-      "parent": null,
-      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
-      "category": "relocation",
-      "family": "home",
-      "engine": "EVERYDAY",
-      "function": "hoLandArea",
-      "riskClass": "low",
-      "name": "Acres to Hectares",
-      "title": "Acres to Hectares Converter (and Hectares to Acres) | LIVDAR",
-      "inputs": [
-        {
-          "name": "value",
-          "type": "number",
-          "advanced": false
-        },
-        {
-          "name": "from",
-          "type": "select",
-          "advanced": false
-        },
-        {
-          "name": "to",
-          "type": "select",
-          "advanced": false
-        }
-      ],
-      "sourceIds": [
-        "nistUnits"
-      ],
-      "cta": "move",
-      "related": [
-        "square-feet-to-acres",
-        "hectares-to-square-meters",
-        "square-feet-to-square-meters"
       ],
       "blocked": null,
       "note": null
