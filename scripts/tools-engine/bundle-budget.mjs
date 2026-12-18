@@ -4,7 +4,7 @@
 // Run after a build (and, with --artifact, after
 // `node scripts/finops/export-toolkit.mjs --env production`):
 //   node scripts/tools-engine/bundle-budget.mjs            checks .next
-//   node scripts/tools-engine/bundle-budget.mjs --artifact also checks artifacts/toolkit-static
+//   node scripts/tools-engine/bundle-budget.mjs --artifact also checks artifacts/toolkit-static/production
 //
 // 1. No JavaScript chunk is larger than BUDGET_KB. The engine chunk was
 //    1,295 KB while it carried every language pack; since the page sends
@@ -62,14 +62,14 @@ for (const f of chunks) {
 console.log(`Chunks: ${chunks.length}, largest ${largest.kb.toFixed(0)} KB (${path.relative(root, largest.f)}), budget ${BUDGET_KB} KB.`);
 
 if (process.argv.includes('--artifact')) {
-  const art = files(path.join(root, 'artifacts/toolkit-static'), /\.(js|html|txt|json|xml|css)$/);
-  if (!art.length) problems.push('no artifacts/toolkit-static: run the production export first');
+  const art = files(path.join(root, 'artifacts/toolkit-static/production'), /\.(js|html|txt|json|xml|css)$/);
+  if (!art.length) problems.push('no artifacts/toolkit-static/production: run the production export first');
   let n = 0;
   for (const f of art) {
     const hits = slugHits(fs.readFileSync(f, 'utf8'), unpublished);
     if (hits.length) { n += hits.length; problems.push(`${path.relative(root, f)} names unpublished localized pages: ${hits.slice(0, 3).join(', ')}`); }
   }
-  const all = files(path.join(root, 'artifacts/toolkit-static'), /./);
+  const all = files(path.join(root, 'artifacts/toolkit-static/production'), /./);
   let total = 0, vercel = 0;
   for (const f of all) {
     const size = fs.statSync(f).size; total += size;

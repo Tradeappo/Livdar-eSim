@@ -2,7 +2,7 @@
 //
 //   node scripts/tools-engine/verify-toolkit-artifact.mjs [artifact dir] [--expect-localized] [--staging]
 //
-// Default dir: artifacts/toolkit-static (scripts/finops/export-toolkit.mjs --env production).
+// Default dir: artifacts/toolkit-static/production (scripts/finops/export-toolkit.mjs --env production).
 // For every HTML page: one self canonical on https://livdar.com, robots meta that indexes,
 // hreflang alternates that all point at pages present in the artifact (or English only),
 // JSON-LD that parses, and every internal /xx/toolkit/ link resolving to a page in the
@@ -14,7 +14,7 @@ import path from 'node:path';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 
 const args = process.argv.slice(2);
-const dir = path.resolve(args.find((a) => !a.startsWith('--')) || 'artifacts/toolkit-static');
+const dir = path.resolve(args.find((a) => !a.startsWith('--')) || 'artifacts/toolkit-static/production');
 const expectLocalized = args.includes('--expect-localized');
 const staging = args.includes('--staging'); // the staging export is noindex by design
 const SITE = 'https://livdar.com';

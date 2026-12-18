@@ -1,39 +1,45 @@
-# Wave 0 release runbook (Toolkit, 22 APPROVED engine tools)
+# Wave 0 release runbook (Toolkit: 22 APPROVED engine tools and 64 localized pages)
 
-Owner approval: 2026-12-18, Wave 0 only (22 APPROVED engine tools and their eligible localized pages), one production deployment, after the checks below. No other wave, tool or page is covered.
+Owner approval (2026-12-18): prepare Wave 0 on a release branch cut from `main` without the unapproved Atlas changes (`release/toolkit-wave0-2026-12-18`); ship the 22 APPROVED engine tools and the 64 localized pages together, not English alone; prepare and test the Cloudflare routing for every language at no extra cost. The production upload still needs the owner's explicit approval after independent verification. No other wave, tool or page is covered.
+
+Wave 0 = 106 pages: the English hub, the 10 original tools, the 22 APPROVED engine tools, 64 localized pages (de 14, es 9, pl 9, pt 12, ja 8, id 4, ko 1, fr 5, it 2) and the 9 localized hubs; 10 sitemaps (`en-toolkit` and `{lang}-toolkit`).
 
 ## How production serves the Toolkit (read from Cloudflare, 2026-12-18)
 
 - `livdar.com/*` runs through the Worker `livdar-origin-fallback`. On the apex host it sends `/en/toolkit`, `/en/toolkit/*`, `/toolkit-assets/*` and `/sitemap/en-toolkit.xml` to the assets-only Worker `livdar-toolkit` (service binding `TOOLKIT`); everything else goes to the Vercel origin, with an R2 snapshot fallback.
 - Localized Toolkit paths (`/de/toolkit/...`, `/fr/toolkit/...` and the rest) are not sent to `livdar-toolkit`. Locales that are not a live eSIM market (es, fr, it, pl, pt, ja, ko, id) answer 307 to `/en/` in the front Worker; `/de/toolkit/...` reaches Vercel.
-- So the English part of Wave 0 is a new static export uploaded to `livdar-toolkit`. A merge to `main` is not needed and is not part of this release (it would ship unrelated changes).
-- The localized pages need, in the same release or a later one: the front Worker routing those paths and their language sitemaps to `livdar-toolkit`, the sitemap index listing them, and the approvals in `APPROVED_LOCALIZATIONS`. Until then the export must keep `APPROVED_LOCALIZATIONS` empty, so no English page carries hreflang to a URL that redirects.
+- The 307 on localized paths comes from the Vercel middleware, not the front Worker. The migration session prepared `livdar-origin-fallback` v11 (private branch, not deployed): on the apex host, GET/HEAD of `/{de,es,fr,it,pl,pt,ja,id,ko}/toolkit/*` and `/sitemap/{lang}-toolkit.xml` go to `livdar-toolkit` ahead of Vercel, with the same trailing-slash, HSTS and charset handling as English; a 404 from `livdar-toolkit` on a non-English path falls back to today's answer. No new binding, route or Worker.
+- Wave 0 is therefore two uploads by the migration session, in this order: the static export to `livdar-toolkit`, then v11 of `livdar-origin-fallback`. Shipping the export without v11 would put hreflang on the English pages to localized URLs that still redirect, so the two go together (or the export waits).
+- The sitemap index `/sitemap.xml` is rendered by `app/sitemap.js` on Vercel from `main`. Without a merge to `main` it keeps listing only `en-toolkit`; the 9 language sitemaps are still served and reachable through the hreflang of the English pages, and can be submitted in Search Console. Listing them in the index needs the release merged to `main`, a separate owner decision (it also deploys the consent banner change site-wide).
 
 ## Roles
 
-- Release branch, approvals (`scripts/tools-engine/approve.mjs --write`) and the export: the integration session, on the owner's confirmation in its own session.
+- Release branch, approvals (`scripts/tools-engine/approve.mjs --slugs <22> --with-localizations --write`, 64 keys) and the export: the integration session.
 - Upload to `livdar-toolkit` and any change to `livdar-origin-fallback`: the Cloudflare migration session only.
 - Independent verification and the post-release checks: the research session.
 
 ## Checks before the upload
 
 1. Exact commit of the release branch, recorded with the artifact.
-2. `node scripts/tools-engine/verify-toolkit-artifact.mjs <artifact>`: 0 findings. It checks that the page set is the original tools, the hub and the 22 APPROVED tools (no HOLD or BLOCKED page), one self canonical on livdar.com per page, indexable robots meta, hreflang only to pages in the artifact, JSON-LD that parses and no internal Toolkit link to a page outside the artifact.
+2. `node scripts/finops/export-toolkit.mjs --env production` writes `artifacts/toolkit-static/production/` and `production.manifest.json` (commit, file list with sha256, sitemap counts). It builds English plus every language with an approved localization, renders the 10 sitemaps with Next's own serializer from `lib/toolkit/sitemap.js` (byte-identical to `app/sitemap.js` in the production build), and fails on any page outside the union of those sitemaps.
+   Then `node scripts/tools-engine/verify-toolkit-artifact.mjs artifacts/toolkit-static/production --expect-localized`: 0 findings. It checks that the page set is the original tools, the hub, the 22 APPROVED tools and the approved localized pages (no HOLD or BLOCKED page), one self canonical on livdar.com per page, indexable robots meta, hreflang only to pages in the artifact, JSON-LD that parses and no internal Toolkit link to a page outside the artifact.
 3. `npm test`, the quality gate, dashcheck, i18n audit, strategic data gate on the build output, bundle budget (integration session).
-4. Browser check of the 22 pages and the hub at 390 and 1280 px on the artifact served locally: result rendered, no console error, no overflow, FAQ present, figures of the worked examples matching the engine.
-5. Sitemap `/sitemap/en-toolkit.xml` in the artifact: the hub, the original tools and the 22 tools, nothing else.
-6. Analytics: the pages load Google Tag Manager only after the Consent Mode defaults; the container forwards `tool_view`, `tool_start`, `tool_complete` and `internal_cta_click` with `tool_id` to GA4; Clarity and the affiliate loader wait for consent.
-7. Cost: assets-only Worker; static asset requests are free (FINOPS_COST_MODEL.md). No new resource, plan or binding.
+4. Browser check of all 106 pages at 390 and 1280 px on the artifact served locally: status 200, no console error, no failed asset, no overflow, one h1, `html lang` of the page language, no preview note, no NaN; every tool page reacts to an input change. FAQ present, figures of the worked examples matching the engine.
+5. Sitemaps in the artifact: `en-toolkit` (hub, original tools, 22 tools: 33 URLs) and one per language (hub and approved pages: 73 URLs in all), with hreflang alternates only to approved pages.
+6. End to end before the upload (migration session, local, no cost): `wrangler dev` with the artifact as the assets Worker and v11 with the service binding, then the parity suite.
+7. Analytics: the pages load Google Tag Manager only after the Consent Mode defaults; the container forwards `tool_view`, `tool_start`, `tool_complete` and `internal_cta_click` with `tool_id` to GA4; Clarity and the affiliate loader wait for consent.
+8. Cost: assets-only Worker; static asset requests are free (FINOPS_COST_MODEL.md). No new resource, plan or binding.
 
 ## Upload and live checks
 
 1. Record the current `livdar-toolkit` version before the upload (2026-12-18 16:11 UTC: version 1 at 100 percent).
 2. Upload the artifact as a new version; deploy it at 100 percent (assets-only, no canary needed for static files, or a short canary if the migration session prefers).
-3. Live checks on livdar.com: the 22 URLs and the hub answer 200 from `x-livdar-origin: toolkit`, no `x-robots-tag: noindex`, robots meta `index, follow`, canonical self; the 10 original tools unchanged; a HOLD URL (for example `/en/toolkit/sip-calculator/`) still 404; `/sitemap/en-toolkit.xml` lists the new URLs; one tool event reaches GA4 DebugView or Realtime after consent.
+3. Deploy `livdar-origin-fallback` v11 (record v10 as the rollback version).
+4. Live checks on livdar.com: the 106 URLs answer 200 from `x-livdar-origin: toolkit`, no `x-robots-tag: noindex`, robots meta `index, follow`, canonical self, hreflang as in the artifact; the 10 original tools unchanged; a HOLD URL (for example `/en/toolkit/sip-calculator/`) and an unapproved localized URL still answer as before (404 or the previous redirect); the 10 `/sitemap/*-toolkit.xml` files match the artifact; one tool event reaches GA4 DebugView or Realtime after consent.
 
 ## Rollback
 
 - Toolkit content: redeploy the previous `livdar-toolkit` version at 100 percent (`wrangler versions deploy <previous version id>@100%`, run by the migration session). Static files only: the rollback is immediate and needs no rebuild.
-- Front Worker (only if the localized routing was changed): redeploy its previous version at 100 percent; the cutover version notes already name the version to return to.
+- Front Worker: redeploy v10 at 100 percent; localized paths return to today's answers. When both are rolled back, roll back `livdar-toolkit` first: its previous version has no localized pages or hreflang, and v11 already falls back to today's answer on their 404, so no English page points at a route that is gone.
 - Any error or 5xx from `livdar-toolkit` already falls back to the previous path (Vercel), where the 22 tools answer 404: a failure removes the new pages, it does not break the site.
 - After a rollback: resubmit nothing; the sitemap returns to its previous content with the old version.
