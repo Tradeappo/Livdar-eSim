@@ -4,6 +4,7 @@
 // language variant of that tool. Run: node scripts/tools-engine/build-illustration-manifest.mjs
 import { writeFileSync } from 'node:fs';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
+import { FAMILY_ART } from '../../lib/tools-engine/families/index.js';
 import { ART } from '../../components/toolkit/catalog.js';
 import { LOCALIZED_PAGES, localizedPath } from '../../lib/tools-engine/i18n/index.js';
 
@@ -209,7 +210,7 @@ const C = {
 const rows = [];
 for (const [slug, a] of Object.entries(ART)) if (!PAGE_TOOLS.some((t) => t.slug === slug)) rows.push({ id: '', slug, name: slug, status: 'EXISTING', concept: 'Approved illustration, keep as is', description: '', file: a.src.replace(/^\//, 'public/'), size: `${a.w}x${a.h} WebP (existing)`, display: `w: ${a.w}, h: ${a.h}`, integration: 'Already in ART (components/toolkit/catalog.js)', reuse: reuseNote(slug, 'yes') });
 for (const t of PAGE_TOOLS) {
-  const c = C[t.slug];
+  const c = C[t.slug] || FAMILY_ART[t.slug];
   if (!c) throw new Error(`no concept for ${t.slug}`);
   rows.push({
     id: t.id, slug: t.slug, name: t.name, status: t.status, concept: c[0],
