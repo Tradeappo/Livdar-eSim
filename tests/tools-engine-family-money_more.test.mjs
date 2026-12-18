@@ -262,7 +262,7 @@ test('prorated salary: bad input codes', () => {
   code(() => prorate(3000, '2026-02-01', '2026-02-29', 'calendar'), 'invalid_date', 'end');
   code(() => prorate(3000, '2026-03-01', '2026-03-31', 'weekly'), 'invalid_option', 'basis');
   code(() => prorate(0, '2026-03-01', '2026-03-31', 'calendar'), 'below_min', 'salary');
-  code(() => prorate(2e9, '2026-03-01', '2026-03-31', 'calendar'), 'above_max', 'salary');
+  code(() => prorate(1e12 + 1, '2026-03-01', '2026-03-31', 'calendar'), 'above_max', 'salary');
   code(() => prorate(Number.NaN, '2026-03-01', '2026-03-31', 'calendar'), 'required', 'salary');
 });
 
@@ -315,11 +315,11 @@ test('dividend yield: fractional shares, whole shares with cash left, frequencie
 test('dividend yield: bad input codes', () => {
   const ok = { price: 50, dividend: 0.5, frequency: 'quarterly', invested: 10000 };
   code(() => mmDividendYield({ ...ok, price: 0 }), 'below_min', 'price');
-  code(() => mmDividendYield({ ...ok, price: 1e6 + 1 }), 'above_max', 'price');
+  code(() => mmDividendYield({ ...ok, price: 1e12 + 1 }), 'above_max', 'price');
   code(() => mmDividendYield({ ...ok, dividend: -0.1 }), 'below_min', 'dividend');
   code(() => mmDividendYield({ ...ok, frequency: 'weekly' }), 'invalid_option', 'frequency');
   code(() => mmDividendYield({ ...ok, invested: -1 }), 'below_min', 'invested');
-  code(() => mmDividendYield({ ...ok, invested: 1e9 + 1 }), 'above_max', 'invested');
+  code(() => mmDividendYield({ ...ok, invested: 1e12 + 1 }), 'above_max', 'invested');
   code(() => mmDividendYield({ ...ok, costPrice: -1 }), 'below_min', 'costPrice');
   code(() => mmDividendYield({ ...ok, price: undefined }), 'required', 'price');
 });
