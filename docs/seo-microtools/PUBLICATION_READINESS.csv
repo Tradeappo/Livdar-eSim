@@ -101,12 +101,12 @@ T0224,cash-declaration-checker,Cash Declaration Checker,HOLD,regulated,yes,2,1,,
 T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,HOLD,regulated,yes,1,1,,,8,2,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 T0064,driving-side-by-country,Driving Side by Country,HOLD,low,yes,2,1,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 T0328,travel-adapter-checker,Travel Adapter Checker,HOLD,low,yes,2,1,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,HOLD,low,yes,3,1,,,8,73,en de es fr it pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0002,km-to-miles,Km to Miles,HOLD,low,yes,2,1,,yes,8,75,en de es fr it pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0003,cm-to-inches,Cm to Inches,HOLD,low,yes,3,1,,yes,8,74,en de es fr it pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
+D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,HOLD,low,yes,3,1,,,8,74,en de es fr it pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
+D0002,km-to-miles,Km to Miles,HOLD,low,yes,2,1,,yes,8,76,en de es fr it pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
+D0003,cm-to-inches,Cm to Inches,HOLD,low,yes,3,1,,yes,8,75,en de es fr it pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
 D0004,kg-to-lbs,Kg to Lbs,HOLD,low,yes,3,1,,yes,8,64,en de es fr it pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0005,liters-to-gallons,Liters to Gallons,HOLD,low,yes,2,1,,,8,60,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0006,kph-to-mph,Km/h to Mph,HOLD,low,yes,2,1,,yes,8,31,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
+D0005,liters-to-gallons,Liters to Gallons,HOLD,low,yes,2,1,,,8,61,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
+D0006,kph-to-mph,Km/h to Mph,HOLD,low,yes,2,1,,yes,8,32,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 D0007,psi-to-bar,PSI to Bar,HOLD,low,yes,2,1,,,8,9,en de pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
 F0001,feels-like-temperature-calculator,Feels-like Temperature,HOLD,low,yes,3,2,,,3,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 F0002,square-feet-to-square-meters,Square Feet to Square Metres,HOLD,low,yes,3,1,yes,,8,20,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -143,7 +143,7 @@ J0011,grams-to-ounces,Grams to Ounces,HOLD,low,yes,3,1,,yes,8,8,en de es fr it p
 J0012,cm-to-feet,Cm to Feet,HOLD,low,yes,3,1,,yes,8,5,en de es fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0013,liters-to-ounces,Liters to Ounces,HOLD,low,yes,3,1,,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0014,pounds-to-ounces,Pounds to Ounces,HOLD,low,yes,3,1,,yes,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-J0015,inches-to-mm,Inches to mm,HOLD,low,yes,3,1,,yes,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+J0015,inches-to-mm,Inches to mm,HOLD,low,yes,3,1,,yes,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0016,feet-to-inches,Feet to Inches,HOLD,low,yes,3,1,,yes,8,6,en fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0017,meters-to-yards,Meters to Yards,HOLD,low,yes,3,1,,,8,6,en de,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0018,grams-to-pounds,Grams to Pounds,HOLD,low,yes,3,1,,yes,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -225,6 +225,7 @@ V0037,ml-to-pints,Milliliters to Pints,HOLD,low,yes,3,1,,yes,8,1,en,missing,owne
 V0038,kg-to-ounces,Kilograms to Ounces,HOLD,low,yes,3,1,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 V0039,mils-to-mm,Mils to Millimeters,HOLD,low,yes,3,1,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 V0040,acres-to-hectares,Acres to Hectares,HOLD,low,yes,3,1,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+V0059,cm-to-mm,Centimeters to Millimeters,HOLD,low,yes,3,1,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 V0041,pounds-to-grams,Pounds to Grams,HOLD,low,yes,3,1,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 V0042,feet-to-cm,Feet to Centimeters,HOLD,low,yes,3,1,,yes,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 V0043,square-feet-to-acres,Square Feet to Acres,HOLD,low,yes,3,1,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check

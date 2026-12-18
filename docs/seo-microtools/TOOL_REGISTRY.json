@@ -13217,6 +13217,43 @@
       "note": null
     },
     {
+      "id": "V0059",
+      "slug": "cm-to-mm",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvCmToMm",
+      "riskClass": "low",
+      "name": "Centimeters to Millimeters",
+      "title": "Centimeters to Millimeters Converter (cm to mm, and mm to cm) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "length-converter",
+        "inches-to-mm",
+        "cm-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "V0041",
       "slug": "pounds-to-grams",
       "status": "HOLD",
