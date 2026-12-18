@@ -149,6 +149,9 @@ J0015,inches-to-mm,Inches to mm,UNITS,inchesMm,HOLD,low,true,,false,nistUnits
 J0016,feet-to-inches,Feet to Inches,UNITS,feetInchesPair,HOLD,low,true,,false,nistUnits
 J0017,meters-to-yards,Meters to Yards,UNITS,metresYards,HOLD,low,true,,false,nistUnits
 J0018,grams-to-pounds,Grams to Pounds,UNITS,gramsPounds,HOLD,low,true,,false,nistUnits
+J0019,kmh-to-knots,Km/h to Knots,UNITS,kmhKnots,HOLD,low,true,,false,nistUnits
+J0020,knots-to-mph,Knots to MPH,UNITS,knotsMph,HOLD,low,true,,false,nistUnits
+J0021,kg-to-stone,Kg to Stone,UNITS,kgStone,HOLD,low,true,,false,nistUnits
 K0001,ring-size-converter,Ring Size Converter,EVERYDAY,ringSize,HOLD,low,true,,false,
 K0002,grams-to-cups-converter,Grams to Cups Converter,EVERYDAY,cookingConvert,HOLD,low,true,,false,
 K0003,hijri-date-converter,Hijri Date Converter,EVERYDAY,hijriDate,HOLD,low,true,,false,

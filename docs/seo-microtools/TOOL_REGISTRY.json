@@ -10033,6 +10033,117 @@
       "note": null
     },
     {
+      "id": "J0019",
+      "slug": "kmh-to-knots",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "kmhKnots",
+      "riskClass": "low",
+      "name": "Km/h to Knots",
+      "title": "Km/h to Knots Converter (km/h to kn, and kn to km/h) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "kph-to-mph",
+        "knots-to-mph",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0020",
+      "slug": "knots-to-mph",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "knotsMph",
+      "riskClass": "low",
+      "name": "Knots to MPH",
+      "title": "Knots to MPH Converter (kn to mph, and mph to kn) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "kmh-to-knots",
+        "kph-to-mph",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0021",
+      "slug": "kg-to-stone",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "kgStone",
+      "riskClass": "low",
+      "name": "Kg to Stone",
+      "title": "Kg to Stone Converter (kg to st and lb, and stone to kg) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "kg-to-lbs",
+        "pounds-to-ounces",
+        "grams-to-pounds"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "K0001",
       "slug": "ring-size-converter",
       "status": "HOLD",
