@@ -315,7 +315,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-308 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+331 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -378,6 +378,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/teilzeit-gehalt-rechner/` | part-time-salary-calculator | `public/toolkit/art/part-time-salary-calculator.webp` (to be made) |
 | `/de/toolkit/goldene-stunde/` | golden-hour-calculator | `public/toolkit/art/golden-hour-calculator.webp` (to be made) |
 | `/de/toolkit/hektar-in-quadratmeter/` | hectares-to-square-meters | `public/toolkit/art/hectares-to-square-meters.webp` (to be made) |
+| `/de/toolkit/zinsrechner/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
+| `/de/toolkit/autokredit-rechner/` | auto-loan-calculator | `public/toolkit/art/auto-loan-calculator.webp` (to be made) |
 | `/de/toolkit/cup-in-ml/` | cups-to-ml | `public/toolkit/art/cups-to-ml.webp` (to be made) |
 | `/de/toolkit/liter-in-kubikmeter/` | liters-to-cubic-meters | `public/toolkit/art/liters-to-cubic-meters.webp` (to be made) |
 | `/de/toolkit/kelvin-in-celsius/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
@@ -420,6 +422,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/es/toolkit/convertir-kg-a-stone/` | kg-to-stone | `public/toolkit/art/kg-to-stone.webp` (to be made) |
 | `/es/toolkit/calcular-vacaciones/` | holiday-entitlement-calculator | `public/toolkit/art/holiday-entitlement-calculator.webp` (to be made) |
 | `/es/toolkit/hora-dorada/` | golden-hour-calculator | `public/toolkit/art/golden-hour-calculator.webp` (to be made) |
+| `/es/toolkit/calculadora-amortizacion-anticipada-hipoteca/` | mortgage-payoff-calculator | `public/toolkit/art/mortgage-payoff-calculator.webp` (to be made) |
+| `/es/toolkit/calculadora-gastos-coche-compartido/` | carpool-cost-calculator | `public/toolkit/art/carpool-cost-calculator.webp` (to be made) |
+| `/es/toolkit/calculadora-subida-alquiler/` | rent-increase-calculator | `public/toolkit/art/rent-increase-calculator.webp` (to be made) |
+| `/es/toolkit/calculadora-salario-por-hora/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
 | `/es/toolkit/convertir-kg-a-newtons/` | kg-to-newtons | `public/toolkit/art/kg-to-newtons.webp` (to be made) |
 | `/es/toolkit/convertir-cl-a-litros/` | cl-to-liters | `public/toolkit/art/cl-to-liters.webp` (to be made) |
 | `/es/toolkit/convertir-onzas-a-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
@@ -463,6 +469,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/rozmiar-pierscionka/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
 | `/pl/toolkit/wiek-emerytalny/` | retirement-age-calculator | `public/toolkit/art/retirement-age-calculator.webp` (to be made) |
 | `/pl/toolkit/wymiar-urlopu/` | holiday-entitlement-calculator | `public/toolkit/art/holiday-entitlement-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-lokat/` | cd-calculator | `public/toolkit/art/cd-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-spalania/` | fuel-economy-calculator | `public/toolkit/art/fuel-economy-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-nadplaty-kredytu/` | mortgage-payoff-calculator | `public/toolkit/art/mortgage-payoff-calculator.webp` (to be made) |
 | `/pl/toolkit/m-s-na-km-h/` | kmh-to-ms | `public/toolkit/art/kmh-to-ms.webp` (to be made) |
 | `/pl/toolkit/dag-na-g/` | decagrams-to-grams | `public/toolkit/art/decagrams-to-grams.webp` (to be made) |
 | `/pl/toolkit/oz-na-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
@@ -505,6 +514,11 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pt/toolkit/calculadora-de-pace/` | pace-calculator | `public/toolkit/art/pace-calculator.webp` (to be made) |
 | `/pt/toolkit/calcular-roi/` | roi-calculator | `public/toolkit/art/roi-calculator.webp` (to be made) |
 | `/pt/toolkit/tamanho-de-anel/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
+| `/pt/toolkit/calculadora-de-horas-extras/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
+| `/pt/toolkit/calcular-taxa-de-juros/` | interest-rate-calculator | `public/toolkit/art/interest-rate-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-juros-simples/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
+| `/pt/toolkit/simulador-financiamento-de-veiculos/` | auto-loan-calculator | `public/toolkit/art/auto-loan-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-dias-uteis/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
 | `/pt/toolkit/converter-oz-para-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
 | `/pt/toolkit/calculadora-metro-cubico/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/ja/toolkit/jisa-keisan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
@@ -528,6 +542,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/ja/toolkit/yubiwa-saizu/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
 | `/ja/toolkit/pace-keisan/` | pace-calculator | `public/toolkit/art/pace-calculator.webp` (to be made) |
 | `/ja/toolkit/bura-saizu-keisan/` | bra-size-calculator | `public/toolkit/art/bra-size-calculator.webp` (to be made) |
+| `/ja/toolkit/zangyodai-keisan/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
+| `/ja/toolkit/tanri-keisan/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
+| `/ja/toolkit/teiki-yokin-keisan/` | cd-calculator | `public/toolkit/art/cd-calculator.webp` (to be made) |
 | `/ja/toolkit/kw-bariki-kansan/` | hp-to-kw | `public/toolkit/art/hp-to-kw.webp` (to be made) |
 | `/id/toolkit/bandara-terdekat/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
 | `/id/toolkit/kalkulator-persen/` | percentage-calculator | `public/toolkit/art/percentage-calculator.webp` (to be made) |
@@ -540,6 +557,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/kalkulator-ppn/` | sales-tax-vat-calculator | `public/toolkit/art/sales-tax-vat-calculator.webp` (to be made) |
 | `/id/toolkit/kalender-hijriyah/` | hijri-date-converter | `public/toolkit/art/hijri-date-converter.webp` (to be made) |
 | `/id/toolkit/jadwal-sholat/` | prayer-times-calculator | `public/toolkit/art/prayer-times-calculator.webp` (to be made) |
+| `/id/toolkit/hitung-hari/` | days-between-dates-calculator | `public/toolkit/art/days-between-dates-calculator.webp` (to be made) |
 | `/ko/toolkit/sicha-gyesan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
 | `/ko/toolkit/man-nai-gyesangi/` | age-calculator | `public/toolkit/art/age-calculator.webp` (to be made) |
 | `/ko/toolkit/peosenteu-gyesangi/` | percentage-calculator | `public/toolkit/art/percentage-calculator.webp` (to be made) |
@@ -582,6 +600,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/fr/toolkit/calcul-conges-payes/` | holiday-entitlement-calculator | `public/toolkit/art/holiday-entitlement-calculator.webp` (to be made) |
 | `/fr/toolkit/heure-doree/` | golden-hour-calculator | `public/toolkit/art/golden-hour-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-hectare-en-m2/` | hectares-to-square-meters | `public/toolkit/art/hectares-to-square-meters.webp` (to be made) |
+| `/fr/toolkit/simulateur-pret-immobilier/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
+| `/fr/toolkit/simulateur-credit/` | loan-calculator | `public/toolkit/art/loan-calculator.webp` (to be made) |
+| `/fr/toolkit/calcul-interets-composes/` | compound-interest-calculator | `public/toolkit/art/compound-interest-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-m-s-en-km-h/` | kmh-to-ms | `public/toolkit/art/kmh-to-ms.webp` (to be made) |
 | `/fr/toolkit/convertir-cuillere-a-soupe-en-ml/` | tbsp-to-ml | `public/toolkit/art/tbsp-to-ml.webp` (to be made) |
 | `/fr/toolkit/convertir-oz-en-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
@@ -611,6 +632,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/it/toolkit/calcolo-roi/` | roi-calculator | `public/toolkit/art/roi-calculator.webp` (to be made) |
 | `/it/toolkit/misura-anello/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
 | `/it/toolkit/conversione-taglie-scarpe/` | shoe-size-converter | `public/toolkit/art/shoe-size-converter.webp` (to be made) |
+| `/it/toolkit/calcolo-mutuo/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/it/toolkit/da-kelvin-a-celsius/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/it/toolkit/da-m-s-a-km-h/` | kmh-to-ms | `public/toolkit/art/kmh-to-ms.webp` (to be made) |
 | `/it/toolkit/da-kg-a-newton/` | kg-to-newtons | `public/toolkit/art/kg-to-newtons.webp` (to be made) |
@@ -627,3 +649,4 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/hu/toolkit/uzemanyag-kalkulator/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/ro/toolkit/calculator-combustibil/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/fr/toolkit/calcul-essence-trajet/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
+| `/ja/toolkit/gasorin-dai-keisan/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |

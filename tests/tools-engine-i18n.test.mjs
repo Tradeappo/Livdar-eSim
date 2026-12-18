@@ -19,9 +19,9 @@ const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/
 const DASH = /[\u2010-\u2015\u2212]/;
 const PROD = { VERCEL_ENV: 'production' };
 
-test('localized pages: 302 pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.length, 302);
-  assert.equal(LOCALIZED_PAGES.length, 308);
+test('localized pages: 324 pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.length, 324);
+  assert.equal(LOCALIZED_PAGES.length, 331);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -125,7 +125,7 @@ test('publication: nothing localized is routed, indexable or in hreflang on prod
   assert.deepEqual(routedLocalizedPages(PROD), []);
   for (const p of LOCALIZED_PAGES) assert.deepEqual(localizedRobots(p, PROD), { index: false, follow: true });
   for (const p of LOCALIZED_PAGES) assert.equal(toolAlternates(p.enSlug, `/en/toolkit/${p.enSlug}/`, PROD), null);
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 308);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 331);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 0);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
@@ -200,7 +200,7 @@ test('fuel cost calculator: de, pl, pt, hu, ro and fr versions complete, routed 
   const { FUEL_L10N } = await import('../lib/tools-engine/i18n/toolkit-fuel.js');
   const fuel = JSON.parse(fs.readFileSync(new URL('../lib/toolkit/data/fuel-prices.json', import.meta.url)));
   const { tripCost } = await import('../lib/toolkit/calc/fuel.js');
-  assert.deepEqual(Object.keys(FUEL_L10N).sort(), ['de', 'fr', 'hu', 'pl', 'pt', 'ro']);
+  assert.deepEqual(Object.keys(FUEL_L10N).sort(), ['de', 'fr', 'hu', 'ja', 'pl', 'pt', 'ro']);
   assert.equal(FUEL_L10N.fr.slug, 'calcul-essence-trajet');
   assert.deepEqual([FUEL_L10N.pt.slug, FUEL_L10N.hu.slug, FUEL_L10N.ro.slug], ['calculadora-de-combustivel', 'uzemanyag-kalkulator', 'calculator-combustibil']);
   assert.equal(FUEL_L10N.de.slug, 'spritkostenrechner');
@@ -215,6 +215,7 @@ test('fuel cost calculator: de, pl, pt, hu, ro and fr versions complete, routed 
     assert.ok(!DASH.test(all), `${lang} dash`);
     // Brazil is not in the bulletin: no start country, an example price said to be one.
     if (lang === 'pt') { assert.equal(t.defaults.country, ''); assert.equal(t.defaults.units, 'kmpl'); assert.ok(t.answer.includes('exemplo') && t.tool.hint('x').includes('exemplo')); }
+    else if (lang === 'ja') { assert.equal(t.defaults.country, ''); assert.equal(t.defaults.units, 'kmpl'); }
     else assert.ok(fuel.countries[t.defaults.country].petrol95 > 0);
     if (t.hub) { const { hubUi } = await import('../lib/tools-engine/i18n/index.js'); for (const k of ['hubTitle', 'hubDescription', 'hubH1', 'hubIntro', 'allTools', 'tools', 'previewHold', 'continueIn']) assert.ok(hubUi(lang)[k], `${lang} hub ${k}`); }
     const p = LOCALIZED_PAGES.find((x) => x.kind === 'toolkit' && x.lang === lang);
@@ -226,7 +227,7 @@ test('fuel cost calculator: de, pl, pt, hu, ro and fr versions complete, routed 
   const a = tripCost({ distance: 300, consumption: 6.5, price: fuel.countries.DE.petrol95, roundTrip: true, people: 2 });
   assert.ok(FUEL_L10N.de.examples[0].result.includes(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(a.total)));
   assert.equal(toolAlternates('road-trip-fuel-cost-calculator', '/en/toolkit/road-trip-fuel-cost-calculator/', PROD), null);
-  assert.deepEqual(toolAlternates('road-trip-fuel-cost-calculator', '/en/toolkit/road-trip-fuel-cost-calculator/', {}).map((x) => x[0]), ['en', 'de', 'pl', 'pt', 'hu', 'ro', 'fr']);
+  assert.deepEqual(toolAlternates('road-trip-fuel-cost-calculator', '/en/toolkit/road-trip-fuel-cost-calculator/', {}).map((x) => x[0]), ['en', 'de', 'pl', 'pt', 'hu', 'ro', 'fr', 'ja']);
   // Brazil, km/l: 430 km each way at 12 km/l and R$ 6 is 71,7 litres and R$ 430,00.
   const b = tripCost({ distance: 430, consumption: 12, consumptionUnit: 'kmpl', price: 6, roundTrip: true, people: 2 });
   assert.ok(FUEL_L10N.pt.examples[0].result.includes(new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(b.total)));

@@ -616,6 +616,15 @@ title, description and H1 of each page are unchanged (`npm run -s regression`:
   (same wording in the UK text, legislation.gov.uk article 5) and amended Art.
   5(5) for EU flights from 23.10.2027, with a line that the tool does not ask
   when the passenger was told.
+- Open question for the reviewer (raised by the independent preview check,
+  2026-12-18): at exactly 3 hours the engine pays half and at exactly 4 hours
+  the full amount, following Sturgeon ("three hours or more", "less than
+  four"). The CAA page reads "more than three hours" and "three to four
+  hours", so the exact-hour cases under UK261 are ambiguous. Sign-off should
+  confirm or change the boundaries.
+- Default route changed on 2026-12-18 from London Heathrow to Frankfurt am
+  Main Airport (FRA to JFK), so the default EU261 rule set matches an EU departure;
+  the UK261 example (LHR to JFK) is unchanged.
 - Answer, method and the `eu261_amended_2027` warning updated; the warning and
   the new `compensation_halved` message are translated in all 9 languages of
   `lib/tools-engine/i18n/messages.js` (the tool has no localized pages).
