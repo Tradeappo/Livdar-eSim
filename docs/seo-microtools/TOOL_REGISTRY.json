@@ -425,6 +425,8 @@
       "sourceIds": [],
       "cta": "work",
       "related": [
+        "contractor-vs-employee-calculator",
+        "job-offer-comparison",
         "pay-raise-calculator",
         "overtime-calculator",
         "work-hours-calculator"
@@ -834,6 +836,7 @@
       "sourceIds": [],
       "cta": "move",
       "related": [
+        "bike-commute-savings-calculator",
         "road-trip-fuel-cost-calculator",
         "commute-cost-calculator",
         "trip-expense-splitter"
@@ -928,6 +931,8 @@
       "sourceIds": [],
       "cta": "stay",
       "related": [
+        "bill-split-by-income-calculator",
+        "heating-cost-calculator",
         "rent-increase-calculator",
         "ev-vs-petrol-cost-calculator"
       ],
@@ -1094,6 +1099,7 @@
       "sourceIds": [],
       "cta": "areas",
       "related": [
+        "gpa-calculator",
         "moving-checklist-generator",
         "rent-split-calculator"
       ],
@@ -1953,6 +1959,7 @@
       "sourceIds": [],
       "cta": "stay",
       "related": [
+        "destination-wedding-budget-calculator",
         "tip-calculator",
         "pass-break-even-calculator"
       ],
@@ -2228,6 +2235,7 @@
       "sourceIds": [],
       "cta": "work",
       "related": [
+        "contractor-vs-employee-calculator",
         "salary-converter",
         "pay-raise-calculator"
       ],
@@ -2617,6 +2625,7 @@
       "sourceIds": [],
       "cta": "move",
       "related": [
+        "baby-travel-checklist",
         "power-bank-wh-calculator",
         "packing-list-generator"
       ],
@@ -3262,6 +3271,7 @@
       "sourceIds": [],
       "cta": "areas",
       "related": [
+        "heating-cost-calculator",
         "moving-checklist-generator",
         "move-in-cost-calculator",
         "moving-volume-calculator"
@@ -3337,6 +3347,7 @@
       "sourceIds": [],
       "cta": "areas",
       "related": [
+        "gpa-calculator",
         "study-abroad-budget-calculator",
         "relocation-budget-calculator",
         "payment-plan-calculator"
@@ -4218,6 +4229,7 @@
       "sourceIds": [],
       "cta": "areas",
       "related": [
+        "bike-commute-savings-calculator",
         "commute-cost-calculator",
         "rent-increase-calculator",
         "rent-vs-buy-calculator"
@@ -6515,6 +6527,7 @@
       ],
       "cta": "move",
       "related": [
+        "accessible-travel-checklist",
         "nearest-airport-finder",
         "flight-distance-calculator",
         "time-zone-converter"
@@ -6610,6 +6623,7 @@
       "sourceIds": [],
       "cta": "move",
       "related": [
+        "emergency-contact-card-generator",
         "driving-time-calculator",
         "road-trip-budget-calculator",
         "road-trip-fuel-cost-calculator"
@@ -7398,6 +7412,7 @@
       ],
       "cta": "move",
       "related": [
+        "travel-data-usage-calculator",
         "power-bank-wh-calculator",
         "pack-weight-calculator",
         "driving-side-by-country"

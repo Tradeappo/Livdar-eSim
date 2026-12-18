@@ -140,7 +140,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-163 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+164 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -307,3 +307,4 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pt/toolkit/calculadora-de-combustivel/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/hu/toolkit/uzemanyag-kalkulator/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/ro/toolkit/calculator-combustibil/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
+| `/fr/toolkit/calcul-essence-trajet/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
