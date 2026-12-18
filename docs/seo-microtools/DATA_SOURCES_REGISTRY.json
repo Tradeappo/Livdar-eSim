@@ -167,6 +167,36 @@
       "state": "built"
     },
     {
+      "id": "kmkOberstufe",
+      "provider": "Kultusministerkonferenz (KMK)",
+      "dataset": "Vereinbarung zur Gestaltung der gymnasialen Oberstufe und der Abiturpruefung: the 15 point scale and the formula for the Abitur average (Anlage)",
+      "url": "https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1972/1972_07_07-Vereinbarung-Gestaltung-Sek2.pdf",
+      "licence": "official text (public body)",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Grade scale and Abitur formula: KMK agreement on the upper secondary school.",
+      "store": "scale and formula in lib/tools-engine/engines/batch11.js",
+      "derived": null,
+      "refresh": "fixed rule; check when the KMK amends the agreement",
+      "cost": 0,
+      "state": "built"
+    },
+    {
+      "id": "euUnitPrice",
+      "provider": "European Union",
+      "dataset": "Directive 98/6/EC on consumer protection in the indication of the prices of products (unit price per kilogram, litre or piece)",
+      "url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj",
+      "licence": "EU legal text (reuse allowed)",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Unit price basis: Directive 98/6/EC.",
+      "store": "units in lib/tools-engine/engines/batch11.js",
+      "derived": null,
+      "refresh": "fixed rule",
+      "cost": 0,
+      "state": "built"
+    },
+    {
       "id": "nistUnits",
       "provider": "NIST",
       "dataset": "Special Publication 811, Appendix B conversion factors",

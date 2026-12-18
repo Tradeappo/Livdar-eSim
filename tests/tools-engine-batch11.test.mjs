@@ -1,0 +1,105 @@
+// Batch 11 engines: worked examples from each tool's answer text, plus the
+// edges a reader can reach from the form.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade } from '../lib/tools-engine/engines/batch11.js';
+
+test('unit price: per kg across units, cheapest pack and saving', () => {
+  const r = unitPrice({ priceA: 2.49, qtyA: 500, unitA: 'g', priceB: 4.29, qtyB: 1, unitB: 'kg', priceC: 0, qtyC: 0, unitC: 'g' }).values;
+  assert.equal(r.best, 'b');
+  assert.equal(r.rows[0].unitPrice, 4.98);
+  assert.equal(r.rows[1].unitPrice, 4.29);
+  assert.equal(r.savingPct, 13.9);
+  const oz = unitPrice({ priceA: 3.99, qtyA: 16, unitA: 'oz', priceB: 6.49, qtyB: 2, unitB: 'lb' }).values;
+  assert.equal(oz.best, 'b'); // 16 oz = 1 lb, so 3.99 against 3.245 per lb
+  assert.throws(() => unitPrice({ priceA: 1, qtyA: 1, unitA: 'kg', priceB: 1, qtyB: 1, unitB: 'l' }), /invalid_option|unitB/);
+  const pcs = unitPrice({ priceA: 3, qtyA: 6, unitA: 'pc', priceB: 5, qtyB: 10, unitB: 'pc' }).values;
+  assert.equal(pcs.per, 'perPiece');
+  assert.equal(pcs.rows[0].per100, null);
+});
+
+test('simple interest: I = P r t and the compounded comparison', () => {
+  const r = simpleInterest({ principal: 10000, ratePct: 5, years: 3, months: 0 }).values;
+  assert.equal(r.interest, 1500);
+  assert.equal(r.total, 11500);
+  assert.equal(r.compoundTotal, 11576.25);
+  assert.equal(r.difference, 76.25);
+  assert.equal(r.table.length, 3);
+  assert.equal(simpleInterest({ principal: 2500, ratePct: 3.5, years: 1, months: 6 }).values.interest, 131.25);
+  assert.throws(() => simpleInterest({ principal: 100, ratePct: 5, years: 0, months: 0 }));
+});
+
+test('margin and markup: both directions agree', () => {
+  const m = marginMarkup({ mode: 'margin', cost: 60, value: 40 }).values;
+  assert.equal(m.price, 100);
+  assert.equal(m.markupPct, 66.67);
+  const k = marginMarkup({ mode: 'markup', cost: 60, value: 40 }).values;
+  assert.equal(k.price, 84);
+  assert.equal(k.marginPct, 28.57);
+  assert.equal(marginMarkup({ mode: 'price', cost: 25, value: 39.9 }).values.profit, 14.9);
+  assert.throws(() => marginMarkup({ mode: 'margin', cost: 60, value: 100 }));
+});
+
+test('tiles: joint, waste and boxes, metric and imperial', () => {
+  const r = tiles({ system: 'metric', length: 4, width: 3, tileL: 60, tileW: 30, jointMm: 3, wastePct: 10 }).values;
+  assert.equal(r.exact, 65.7);
+  assert.equal(r.tiles, 73);
+  assert.equal(r.boxes, null);
+  const us = tiles({ system: 'imperial', length: 10, width: 8, tileL: 12, tileW: 12, jointMm: 3, wastePct: 10, perBox: 10, boxPrice: 24.99 }).values;
+  assert.equal(us.area, 80);
+  assert.equal(us.boxes, Math.ceil(us.tiles / 10));
+  assert.equal(us.cost, Math.round(us.boxes * 24.99 * 100) / 100);
+});
+
+test('dew point: Magnus both ways, °C and °F', () => {
+  const r = dewPoint({ mode: 'dew', unit: 'c', temperature: 25, humidity: 60 }).values;
+  assert.equal(r.dewPoint.n, 16.7);
+  assert.equal(r.comfort, 'sticky');
+  const back = dewPoint({ mode: 'rh', unit: 'c', temperature: 25, dew: 16.69 }).values;
+  assert.ok(Math.abs(back.humidity - 60) < 0.2);
+  const f = dewPoint({ mode: 'rh', unit: 'f', temperature: 85, dew: 70 }).values;
+  assert.ok(f.humidity > 60 && f.humidity < 62);
+  assert.throws(() => dewPoint({ mode: 'rh', unit: 'c', temperature: 20, dew: 25 }));
+});
+
+test('speed, distance and time', () => {
+  assert.equal(speedDistanceTime({ mode: 'time', unit: 'km', distance: 450, speed: 90 }).values.minutes, 300);
+  assert.equal(speedDistanceTime({ mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 }).values.speed, 66.67);
+  assert.equal(speedDistanceTime({ mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 }).values.distance, 270);
+  assert.throws(() => speedDistanceTime({ mode: 'time', unit: 'km', distance: 10, speed: 0 }));
+});
+
+test('year length: leap years, ISO weeks and weekdays', () => {
+  const y26 = yearLength({ year: 2026 }).values;
+  assert.equal(y26.isoWeeks, 53);
+  assert.deepEqual(y26.weeks, [52, 1]);
+  assert.equal(y26.hours, 8760);
+  const y28 = yearLength({ year: 2028 }).values;
+  assert.equal(y28.days, 366);
+  assert.equal(y28.leap, 'leap');
+  assert.equal(yearLength({ year: 2027 }).values.weekdays, 261);
+  assert.equal(yearLength({ year: 2100 }).values.days, 365);
+  assert.equal(yearLength({ year: 2000 }).values.days, 366);
+});
+
+test('German grade points and the Abitur formula', () => {
+  assert.equal(gradePoints({ mode: 'points', points: 11 }).values.grade, '2');
+  assert.equal(gradePoints({ mode: 'points', points: 15 }).values.grade, '1+');
+  assert.equal(gradePoints({ mode: 'points', points: 4 }).values.status, 'deficit');
+  assert.equal(gradePoints({ mode: 'points', points: 0 }).values.grade, '6');
+  assert.equal(abiturGrade(600), 2.3);
+  assert.equal(abiturGrade(822), 1.1);
+  assert.equal(abiturGrade(823), 1.0);
+  assert.equal(abiturGrade(300), 4.0);
+  assert.equal(gradePoints({ mode: 'abitur', points: 600 }).values.grade, '2.3');
+  assert.throws(() => gradePoints({ mode: 'points', points: 16 }));
+  assert.throws(() => gradePoints({ mode: 'abitur', points: 299 }));
+});
+
+test('APR and APY', () => {
+  assert.equal(aprApy({ mode: 'toApy', ratePct: 5, compounding: 'monthly' }).values.apy, 5.1162);
+  assert.equal(aprApy({ mode: 'toApy', ratePct: 5, compounding: 'daily' }).values.apy, 5.1267);
+  assert.equal(aprApy({ mode: 'toApy', ratePct: 5, compounding: 'annual' }).values.apy, 5);
+  const back = aprApy({ mode: 'toApr', ratePct: 5.1162, compounding: 'monthly' }).values;
+  assert.ok(Math.abs(back.apr - 5) < 0.001);
+});

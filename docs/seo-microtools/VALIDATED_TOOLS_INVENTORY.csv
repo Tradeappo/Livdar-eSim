@@ -131,3 +131,12 @@ I0001,time-calculator,Time Calculator,EVERYDAY,timeCalc,HOLD,low,true,,false,
 I0002,military-time-converter,24-Hour Clock Converter,EVERYDAY,clock24,HOLD,low,true,,false,
 I0003,pace-calculator,Pace Calculator,EVERYDAY,runPace,HOLD,low,true,,false,
 I0004,home-affordability-calculator,Home Affordability Calculator,EVERYDAY,homeAffordability,HOLD,low,true,,false,
+J0001,unit-price-calculator,Unit Price Calculator,EVERYDAY,unitPrice,HOLD,low,true,,false,euUnitPrice
+J0002,simple-interest-calculator,Simple Interest Calculator,EVERYDAY,simpleInterest,HOLD,low,true,,false,
+J0003,margin-calculator,Margin and Markup Calculator,EVERYDAY,marginMarkup,HOLD,low,true,,false,
+J0004,tile-calculator,Tile Calculator,EVERYDAY,tiles,HOLD,low,true,,false,
+J0005,dew-point-calculator,Dew Point Calculator,WEATHER_INDEX,dewPoint,HOLD,low,true,,false,
+J0006,speed-distance-time-calculator,"Speed, Distance and Time Calculator",EVERYDAY,speedDistanceTime,HOLD,low,true,,false,
+J0007,weeks-in-a-year,Weeks in a Year,EVERYDAY,yearLength,HOLD,low,true,,false,
+J0008,german-grade-points-converter,German Grade Points Converter,EVERYDAY,gradePoints,HOLD,low,true,,false,kmkOberstufe
+J0009,apr-apy-calculator,APR to APY Calculator,EVERYDAY,aprApy,HOLD,low,true,,false,

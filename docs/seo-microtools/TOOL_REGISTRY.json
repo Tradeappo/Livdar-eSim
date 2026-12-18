@@ -9239,6 +9239,465 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "J0001",
+      "slug": "unit-price-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "shopping",
+      "engine": "EVERYDAY",
+      "function": "unitPrice",
+      "riskClass": "low",
+      "name": "Unit Price Calculator",
+      "title": "Unit Price Calculator: Compare Price per kg, Litre or Piece | LIVDAR",
+      "inputs": [
+        {
+          "name": "priceA",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qtyA",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unitA",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "priceB",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qtyB",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unitB",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "priceC",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "qtyC",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "unitC",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "euUnitPrice"
+      ],
+      "cta": "stay",
+      "related": [
+        "discount-calculator",
+        "sales-tax-vat-calculator",
+        "currency-exchange-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0002",
+      "slug": "simple-interest-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "simpleInterest",
+      "riskClass": "low",
+      "name": "Simple Interest Calculator",
+      "title": "Simple Interest Calculator: Interest, Total and Yearly Table | LIVDAR",
+      "inputs": [
+        {
+          "name": "principal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "compound-interest-calculator",
+        "loan-calculator",
+        "apr-apy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0003",
+      "slug": "margin-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "marginMarkup",
+      "riskClass": "low",
+      "name": "Margin and Markup Calculator",
+      "title": "Margin Calculator: Profit Margin, Markup and Selling Price | LIVDAR",
+      "inputs": [
+        {
+          "name": "cost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "freelance-rate-calculator",
+        "sales-tax-vat-calculator",
+        "roi-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0004",
+      "slug": "tile-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "tiles",
+      "riskClass": "low",
+      "name": "Tile Calculator",
+      "title": "Tile Calculator: How Many Tiles and Boxes Do I Need? | LIVDAR",
+      "inputs": [
+        {
+          "name": "system",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tileL",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tileW",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "jointMm",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "perBox",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "boxPrice",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "square-feet-to-square-meters",
+        "move-in-cost-calculator",
+        "moving-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0005",
+      "slug": "dew-point-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "weather",
+      "engine": "WEATHER_INDEX",
+      "function": "dewPoint",
+      "riskClass": "low",
+      "name": "Dew Point Calculator",
+      "title": "Dew Point Calculator: Dew Point and Relative Humidity | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "temperature",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "humidity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dew",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "feels-like-temperature-calculator",
+        "celsius-to-fahrenheit",
+        "sunrise-sunset-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0006",
+      "slug": "speed-distance-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "travel",
+      "family": "driving",
+      "engine": "EVERYDAY",
+      "function": "speedDistanceTime",
+      "riskClass": "low",
+      "name": "Speed, Distance and Time Calculator",
+      "title": "Speed Distance Time Calculator: km/h, mph and Travel Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "minutes",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "driving-time-calculator",
+        "kph-to-mph",
+        "km-to-miles"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0007",
+      "slug": "weeks-in-a-year",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "yearLength",
+      "riskClass": "low",
+      "name": "Weeks in a Year",
+      "title": "How Many Weeks in a Year? Days, Hours and ISO Weeks | LIVDAR",
+      "inputs": [
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "week-number",
+        "days-between-dates-calculator",
+        "business-days-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0008",
+      "slug": "german-grade-points-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "relocation",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "gradePoints",
+      "riskClass": "low",
+      "name": "German Grade Points Converter",
+      "title": "German Grade Points Converter: Points to Grades and Abitur | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "points",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "kmkOberstufe"
+      ],
+      "cta": "move",
+      "related": [
+        "gpa-calculator",
+        "study-abroad-budget-calculator",
+        "international-school-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0009",
+      "slug": "apr-apy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "aprApy",
+      "riskClass": "low",
+      "name": "APR to APY Calculator",
+      "title": "APR to APY Calculator: Effective Annual Rate by Compounding | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compounding",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "compound-interest-calculator",
+        "simple-interest-calculator",
+        "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
