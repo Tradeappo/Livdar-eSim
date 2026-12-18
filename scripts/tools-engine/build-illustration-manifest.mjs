@@ -210,7 +210,7 @@ const C = {
 const rows = [];
 for (const [slug, a] of Object.entries(ART)) if (!PAGE_TOOLS.some((t) => t.slug === slug)) rows.push({ id: '', slug, name: slug, status: 'EXISTING', concept: 'Approved illustration, keep as is', description: '', file: a.src.replace(/^\//, 'public/'), size: `${a.w}x${a.h} WebP (existing)`, display: `w: ${a.w}, h: ${a.h}`, integration: 'Already in ART (components/toolkit/catalog.js)', reuse: reuseNote(slug, 'yes') });
 for (const t of PAGE_TOOLS) {
-  const c = C[t.slug];
+  const c = C[t.slug] || t.art;
   if (!c) throw new Error(`no concept for ${t.slug}`);
   rows.push({
     id: t.id, slug: t.slug, name: t.name, status: t.status, concept: c[0],
@@ -243,7 +243,7 @@ const md = [
   '',
   '| ID | Tool | Status | Concept | Subject (3D objects) | File |',
   '|---|---|---|---|---|---|',
-  ...PAGE_TOOLS.map((t) => `| ${t.id} | ${t.name} | ${t.status} | ${C[t.slug][0]} | ${C[t.slug][1]} | \`public/toolkit/art/${t.slug}.webp\` |`),
+  ...PAGE_TOOLS.map((t) => `| ${t.id} | ${t.name} | ${t.status} | ${(C[t.slug] || t.art)[0]} | ${(C[t.slug] || t.art)[1]} | \`public/toolkit/art/${t.slug}.webp\` |`),
   '',
   '## Localized pages (no new image)',
   '',

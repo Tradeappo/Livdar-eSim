@@ -1,0 +1,87 @@
+// The converter family is generated from declarative specs, so these checks
+// cover every pair at once: the gate, the stated factor against the engine,
+// round trips, a few independent reference values, and the localized pages.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CONVERT_SPECS } from '../lib/tools-engine/families/convert-specs/index.js';
+import { buildConvertTool, pairEngine, TEMPERATURE } from '../lib/tools-engine/families/convert.js';
+import { CONVERT_L10N } from '../lib/tools-engine/i18n/families/convert.js';
+import { checkTool } from '../lib/tools-engine/quality-gate.js';
+import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
+import { UNIT_TABLES } from '../lib/tools-engine/engines/units.js';
+
+const close = (a, b, rel = 1e-9) => Math.abs(a - b) <= rel * Math.max(1, Math.abs(a), Math.abs(b));
+const run = (spec, value, from) => pairEngine(spec.dim, spec.a, spec.b)({ value, from }).values;
+
+test('every converter is registered once and passes the quality gate', () => {
+  const ids = new Set(); const slugs = new Set();
+  for (const spec of CONVERT_SPECS) {
+    assert.ok(/^V\d{4}$/.test(spec.id), spec.id);
+    assert.ok(!ids.has(spec.id) && !slugs.has(spec.slug), `duplicate ${spec.id} ${spec.slug}`);
+    ids.add(spec.id); slugs.add(spec.slug);
+    const registered = ENGINE_TOOLS.filter((t) => t.slug === spec.slug);
+    assert.equal(registered.length, 1, spec.slug);
+    assert.ok(registered[0].art?.length === 2, `${spec.slug} has no illustration brief`);
+    const { failed } = checkTool(registered[0]);
+    assert.deepEqual(failed, [], `${spec.slug}: ${failed.join(', ')}`);
+  }
+  assert.ok(CONVERT_SPECS.length >= 30, `only ${CONVERT_SPECS.length} converters`);
+});
+
+test('the factor stated on each page is the factor the engine uses', () => {
+  for (const spec of CONVERT_SPECS.filter((s) => s.dim !== 'temperature')) {
+    const tool = buildConvertTool(spec);
+    const m = tool.method[0].match(/^1 .+? = ([\d.]+(?: x 10\^-?\d+)?) /);
+    assert.ok(m, `${spec.slug}: ${tool.method[0]}`);
+    const stated = Number(m[1].replace(' x 10^', 'e'));
+    assert.ok(close(stated, run(spec, 1, spec.a).headline.n, 1e-9), `${spec.slug}: ${stated}`);
+  }
+});
+
+test('both directions are inverse and each example runs', () => {
+  for (const spec of CONVERT_SPECS) {
+    const there = run(spec, spec.value, spec.a).headline;
+    assert.equal(there.u, (spec.dim === 'temperature' ? TEMPERATURE : UNIT_TABLES[spec.dim].units)[spec.b][1]);
+    assert.ok(close(run(spec, there.n, spec.b).headline.n, spec.value, 1e-9), spec.slug);
+    for (const ex of buildConvertTool(spec).examples) assert.ok(Number.isFinite(run(spec, ex.input.value, ex.input.from).headline.n), `${spec.slug} ${ex.id}`);
+  }
+});
+
+test('independent reference values', () => {
+  const by = Object.fromEntries(CONVERT_SPECS.map((s) => [s.slug, s]));
+  const ref = [
+    ['cups-to-quarts', 4, 'cupUs', 1],
+    ['cups-to-ml', 1, 'cupUs', 236.5882365],
+    ['gallons-to-ounces', 1, 'galUs', 128],
+    ['cups-to-tablespoons', 1, 'cupUs', 16],
+    ['liters-to-cubic-meters', 1000, 'l', 1],
+    ['hp-to-kw', 1, 'hp', 0.745699872],
+    ['foot-pounds-to-newton-meters', 1, 'lbft', 1.355817948],
+    ['pounds-to-tons', 2000, 'lb', 1],
+    ['kg-to-newtons', 1, 'kgf', 9.80665],
+    ['kpa-to-psi', 100, 'kpa', 14.50377377],
+    ['kmh-to-ms', 36, 'kmh', 10],
+    ['celsius-to-kelvin', 25, 'c', 298.15],
+    ['fahrenheit-to-kelvin', 32, 'f', 273.15],
+    ['decagrams-to-grams', 1, 'dag', 10],
+  ];
+  for (const [slug, value, from, want] of ref) {
+    if (!by[slug]) continue;
+    assert.ok(close(run(by[slug], value, from).headline.n, want, 1e-8), `${slug}: ${run(by[slug], value, from).headline.n} vs ${want}`);
+  }
+  assert.throws(() => run(by['celsius-to-kelvin'], -300, 'c'), /below_absolute_zero/);
+});
+
+test('localized converter pages cover every option, stat and example', () => {
+  const pages = Object.entries(CONVERT_L10N).flatMap(([lang, tools]) => Object.entries(tools).map(([slug, e]) => [lang, slug, e]));
+  for (const [lang, slug, e] of pages) {
+    const tool = ENGINE_TOOLS.find((t) => t.slug === slug);
+    assert.ok(tool, `${lang} ${slug} has no English tool`);
+    const codes = tool.inputs.find((i) => i.name === 'from')?.options.map((o) => o.value) || [];
+    for (const c of codes) assert.ok(e.options?.from?.[c], `${lang} ${slug} option ${c}`);
+    for (const s of tool.output.stats) assert.ok(e.out?.[s.path], `${lang} ${slug} stat ${s.path}`);
+    for (const ex of tool.examples) assert.ok(e.examples?.[ex.id], `${lang} ${slug} example ${ex.id}`);
+    assert.ok(e.title.length <= 70 && e.description.length >= 70 && e.description.length <= 170, `${lang} ${slug} metadata`);
+    if (e.defaults?.from) assert.ok(codes.includes(e.defaults.from), `${lang} ${slug} default`);
+  }
+});
