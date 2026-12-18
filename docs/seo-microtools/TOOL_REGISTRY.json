@@ -13838,6 +13838,1894 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "MB001",
+      "slug": "auto-loan-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbAutoLoan",
+      "riskClass": "low",
+      "name": "Auto Loan Calculator",
+      "title": "Auto Loan Calculator: Car Payment with Tax and Trade-In | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tradeIn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "owed",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "down",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxBase",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rollIn",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "aprPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "loan-calculator",
+        "car-lease-calculator",
+        "car-cost-per-km-calculator",
+        "loan-apr-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MB002",
+      "slug": "loan-apr-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbLoanApr",
+      "riskClass": "low",
+      "name": "Loan APR Calculator",
+      "title": "APR Calculator: Real APR of a Loan with Fees | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "term",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "termUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "feeMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "apr-apy-calculator",
+        "loan-calculator",
+        "interest-rate-calculator",
+        "mortgage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MB003",
+      "slug": "interest-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbInterestRate",
+      "riskClass": "low",
+      "name": "Interest Rate Calculator",
+      "title": "Interest Rate Calculator: Find the Rate from the Payment | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "term",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "termUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "loan-calculator",
+        "loan-apr-calculator",
+        "auto-loan-calculator",
+        "apr-apy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MB004",
+      "slug": "refinance-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbRefinance",
+      "riskClass": "low",
+      "name": "Refinance Calculator",
+      "title": "Refinance Calculator: Monthly Saving and Break-Even | LIVDAR",
+      "inputs": [
+        {
+          "name": "balance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "remaining",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "newRatePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "costs",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "loan-calculator",
+        "loan-apr-calculator",
+        "interest-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MB005",
+      "slug": "debt-consolidation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbConsolidation",
+      "riskClass": "low",
+      "name": "Debt Consolidation Calculator",
+      "title": "Debt Consolidation Loan Calculator: Will It Save You Money? | LIVDAR",
+      "inputs": [
+        {
+          "name": "debts",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "loanApr",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "loanMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "feePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "debt-payoff-calculator",
+        "credit-card-interest-calculator",
+        "loan-apr-calculator",
+        "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MB006",
+      "slug": "car-lease-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "loans",
+      "engine": "EVERYDAY",
+      "function": "mbCarLease",
+      "riskClass": "low",
+      "name": "Car Lease Calculator",
+      "title": "Car Lease Calculator: Monthly Payment and Money Factor | LIVDAR",
+      "inputs": [
+        {
+          "name": "msrp",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "down",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "residualPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rateMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "feesMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "auto-loan-calculator",
+        "car-cost-per-km-calculator",
+        "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP001",
+      "slug": "rent-affordability-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpRentAffordability",
+      "riskClass": "low",
+      "name": "Rent Affordability Calculator",
+      "title": "Rent Affordability Calculator: How Much Rent Can I Afford | LIVDAR",
+      "inputs": [
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "debts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rule",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "targetRent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "netMonthly",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "otherNeeds",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "home-affordability-calculator",
+        "debt-to-income-ratio-calculator",
+        "rent-vs-buy-calculator",
+        "move-in-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP002",
+      "slug": "debt-to-income-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpDebtToIncome",
+      "riskClass": "low",
+      "name": "Debt to Income Ratio Calculator",
+      "title": "DTI Calculator: Debt to Income Ratio, Front and Back End | LIVDAR",
+      "inputs": [
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "housing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "car",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "student",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cards",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "other",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "home-affordability-calculator",
+        "rent-affordability-calculator",
+        "mortgage-calculator",
+        "debt-payoff-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP003",
+      "slug": "rental-property-cash-flow-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpRentalCashFlow",
+      "riskClass": "low",
+      "name": "Rental Property Calculator",
+      "title": "Rental Property Calculator: Cash Flow and Cap Rate | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "downPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vacancyPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "closing",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "maintPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "mgmtPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "hoa",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "rental-yield-calculator",
+        "mortgage-calculator",
+        "rent-vs-buy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP004",
+      "slug": "home-equity-loan-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpHomeEquityLoan",
+      "riskClass": "low",
+      "name": "Home Equity Loan Calculator",
+      "title": "Home Equity Loan Calculator: How Much Can I Borrow | LIVDAR",
+      "inputs": [
+        {
+          "name": "homeValue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "balance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cltvPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "heloc-calculator",
+        "mortgage-calculator",
+        "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP005",
+      "slug": "heloc-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpHeloc",
+      "riskClass": "low",
+      "name": "HELOC Calculator",
+      "title": "HELOC Calculator: Draw and Repayment Payments | LIVDAR",
+      "inputs": [
+        {
+          "name": "drawn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "drawYears",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "repayYears",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "homeValue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mortgageBalance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cltvPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "home-equity-loan-calculator",
+        "mortgage-calculator",
+        "loan-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP006",
+      "slug": "mortgage-payoff-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "mpMortgagePayoff",
+      "riskClass": "low",
+      "name": "Mortgage Payoff Calculator",
+      "title": "Mortgage Payoff Calculator: Pay Off Your Mortgage Early | LIVDAR",
+      "inputs": [
+        {
+          "name": "balance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extra",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lump",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetYears",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "loan-calculator",
+        "home-equity-loan-calculator",
+        "rent-vs-buy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP007",
+      "slug": "retirement-savings-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mpRetirementSavings",
+      "riskClass": "low",
+      "name": "Retirement Savings Calculator",
+      "title": "Retirement Calculator: How Much Will I Have Saved | LIVDAR",
+      "inputs": [
+        {
+          "name": "age",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "retireAge",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "savings",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthly",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "growthPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inflationPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "fire-calculator",
+        "retirement-runway-calculator",
+        "compound-interest-calculator",
+        "present-value-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP008",
+      "slug": "present-value-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mpPresentValue",
+      "riskClass": "low",
+      "name": "Present Value Calculator",
+      "title": "Present Value Calculator: PV of a Future Sum or Annuity | LIVDAR",
+      "inputs": [
+        {
+          "name": "fv",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compounding",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "timing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "compound-interest-calculator",
+        "retirement-savings-calculator",
+        "inflation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HM001",
+      "slug": "concrete-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hmConcrete",
+      "riskClass": "low",
+      "name": "Concrete Calculator",
+      "title": "Concrete Calculator: Cubic Yards, m³ and Bags Needed | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inner",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "gravel-calculator",
+        "square-footage-calculator",
+        "tile-calculator",
+        "stair-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HM002",
+      "slug": "gravel-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hmGravel",
+      "riskClass": "low",
+      "name": "Gravel Calculator",
+      "title": "Gravel Calculator: Cubic Yards, m³, Tons and Tonnes | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areaMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "mulch-calculator",
+        "concrete-calculator",
+        "square-footage-calculator",
+        "moving-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HM003",
+      "slug": "mulch-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hmMulch",
+      "riskClass": "low",
+      "name": "Mulch Calculator",
+      "title": "Mulch Calculator: How Many Bags or Cubic Yards | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areaMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bag",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "gravel-calculator",
+        "square-footage-calculator",
+        "paint-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HM004",
+      "slug": "roofing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hmRoofing",
+      "riskClass": "low",
+      "name": "Roofing Calculator",
+      "title": "Roofing Calculator: Roof Area, Squares and Bundles | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overhang",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bundlesPerSquare",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "priceBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "square-footage-calculator",
+        "paint-calculator",
+        "concrete-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HM005",
+      "slug": "stair-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "hmStairs",
+      "riskClass": "low",
+      "name": "Stair Calculator",
+      "title": "Stair Calculator: Risers, Treads, Run and Stringer | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "totalRise",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetRiser",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tread",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "square-footage-calculator",
+        "tile-calculator",
+        "concrete-calculator",
+        "roofing-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HV001",
+      "slug": "cubic-meter-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "relocation",
+      "family": "home_volume",
+      "engine": "EVERYDAY",
+      "function": "hvCubicVolume",
+      "riskClass": "low",
+      "name": "Cubic Meter Calculator",
+      "title": "Cubic Meter and Cubic Feet Calculator for Boxes | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "moving-volume-calculator",
+        "square-footage-calculator",
+        "tank-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HV002",
+      "slug": "tank-volume-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home_volume",
+      "engine": "EVERYDAY",
+      "function": "hvTankVolume",
+      "riskClass": "low",
+      "name": "Tank Volume Calculator",
+      "title": "Tank Volume Calculator: Litres and Gallons | LIVDAR",
+      "inputs": [
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fill",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cubic-meter-calculator",
+        "square-footage-calculator",
+        "inches-to-mm"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HV003",
+      "slug": "btu-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home_volume",
+      "engine": "EVERYDAY",
+      "function": "hvBtu",
+      "riskClass": "low",
+      "name": "BTU Calculator",
+      "title": "BTU Calculator: What Size Air Conditioner for a Room | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ceiling",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sun",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "insulation",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "occupants",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "kitchen",
+          "type": "boolean",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "electricity-cost-calculator",
+        "heating-cost-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HV004",
+      "slug": "inches-to-fraction-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "home_volume",
+      "engine": "EVERYDAY",
+      "function": "hvInchFraction",
+      "riskClass": "low",
+      "name": "Inches to Fraction Calculator",
+      "title": "Inches to Fraction Calculator: Decimal to 1/16 Inch | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "precision",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "inches-to-mm",
+        "square-footage-calculator",
+        "cubic-meter-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AU001",
+      "slug": "tire-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "travel",
+      "family": "auto",
+      "engine": "EVERYDAY",
+      "function": "auTireSize",
+      "riskClass": "low",
+      "name": "Tire Size Calculator",
+      "title": "Tire Size Calculator: Compare Two Tire Sizes | LIVDAR",
+      "inputs": [
+        {
+          "name": "origWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "origAspect",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "origRim",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newAspect",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newRim",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "fuel-economy-calculator",
+        "kph-to-mph",
+        "car-cost-per-km-calculator",
+        "driving-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AU002",
+      "slug": "fuel-economy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "travel",
+      "family": "auto",
+      "engine": "EVERYDAY",
+      "function": "auFuelEconomy",
+      "riskClass": "low",
+      "name": "Fuel Economy Calculator",
+      "title": "MPG Calculator: Measure Your Fuel Economy | LIVDAR",
+      "inputs": [
+        {
+          "name": "units",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "priceUnit",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "fuel-range-calculator",
+        "car-cost-per-km-calculator",
+        "ev-range-calculator",
+        "tire-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "DS001",
+      "slug": "data-size-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "travel",
+      "family": "data",
+      "engine": "EVERYDAY",
+      "function": "dsDataSize",
+      "riskClass": "low",
+      "name": "Data Size Converter",
+      "title": "MB to GB Converter: Data Size in Decimal and Binary Units | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "travel-data-usage-calculator",
+        "download-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "DS002",
+      "slug": "download-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "travel",
+      "family": "data",
+      "engine": "EVERYDAY",
+      "function": "dsDownloadTime",
+      "riskClass": "low",
+      "name": "Download Time Calculator",
+      "title": "Download Time Calculator: File Size and Internet Speed | LIVDAR",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sizeUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "speedUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "overheadPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "travel-data-usage-calculator",
+        "data-size-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SC001",
+      "slug": "grade-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "scWeightedGrade",
+      "riskClass": "low",
+      "name": "Grade Calculator",
+      "title": "Grade Calculator: Weighted Average and Letter Grade | LIVDAR",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "final-grade-calculator",
+        "gpa-calculator",
+        "german-grade-to-gpa-converter",
+        "study-abroad-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SC002",
+      "slug": "final-grade-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "scFinalGrade",
+      "riskClass": "low",
+      "name": "Final Grade Calculator",
+      "title": "Final Grade Calculator: What Do I Need on My Final? | LIVDAR",
+      "inputs": [
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "finalWeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "grade-calculator",
+        "gpa-calculator",
+        "german-grade-to-gpa-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SC003",
+      "slug": "german-grade-to-gpa-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "scGermanGpa",
+      "riskClass": "low",
+      "name": "German Grade to GPA Converter",
+      "title": "German Grade to GPA Converter: Bavarian Formula | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "german",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gpa",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "best",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "pass",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "german-grade-points-converter",
+        "gpa-calculator",
+        "study-abroad-budget-calculator",
+        "grade-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "DT001",
+      "slug": "day-of-the-year-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_E_COMPETITOR_PAGES",
+      "category": "everyday",
+      "family": "time",
+      "engine": "EVERYDAY",
+      "function": "dtDayOfYear",
+      "riskClass": "low",
+      "name": "Day of the Year Calculator",
+      "title": "What Day of the Year Is It? Day Number Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "dayNumber",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "week-number",
+        "weeks-in-a-year",
+        "days-between-dates-calculator",
+        "date-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
