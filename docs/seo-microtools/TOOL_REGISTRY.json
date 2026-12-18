@@ -12604,6 +12604,174 @@
       "note": null
     },
     {
+      "id": "MP009",
+      "slug": "sip-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_G_GLOBAL_SUGGESTIONS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mpSip",
+      "riskClass": "low",
+      "name": "SIP Calculator",
+      "title": "SIP Calculator: Systematic Investment Plan Returns | LIVDAR",
+      "inputs": [
+        {
+          "name": "monthly",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "stepUpPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "costPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "timing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "swp-calculator",
+        "recurring-deposit-calculator",
+        "compound-interest-calculator",
+        "retirement-savings-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP010",
+      "slug": "recurring-deposit-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_G_GLOBAL_SUGGESTIONS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mpRecurringDeposit",
+      "riskClass": "low",
+      "name": "Recurring Deposit Calculator",
+      "title": "Recurring Deposit Calculator: RD Maturity and Interest | LIVDAR",
+      "inputs": [
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "compounding",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "sip-calculator",
+        "cd-calculator",
+        "compound-interest-calculator",
+        "swp-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP011",
+      "slug": "swp-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_G_GLOBAL_SUGGESTIONS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "mpSwp",
+      "riskClass": "low",
+      "name": "SWP Calculator",
+      "title": "SWP Calculator: Systematic Withdrawal Plan | LIVDAR",
+      "inputs": [
+        {
+          "name": "balance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "withdrawal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "increasePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "sip-calculator",
+        "retirement-runway-calculator",
+        "annuity-calculator",
+        "recurring-deposit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "HM001",
       "slug": "concrete-calculator",
       "status": "HOLD",
@@ -13322,6 +13490,67 @@
       "note": null
     },
     {
+      "id": "AU003",
+      "slug": "ethanol-vs-gasoline-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_G_GLOBAL_SUGGESTIONS",
+      "category": "everyday",
+      "family": "auto",
+      "engine": "EVERYDAY",
+      "function": "auEthanolVsGasoline",
+      "riskClass": "low",
+      "name": "Ethanol vs Gasoline Calculator",
+      "title": "Ethanol vs Gasoline Calculator: Which Fuel Is Cheaper | LIVDAR",
+      "inputs": [
+        {
+          "name": "ethanolPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gasolinePrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ethanolKml",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gasolineKml",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthlyKm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "thresholdPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "fuel-economy-calculator",
+        "car-cost-per-km-calculator",
+        "ev-vs-petrol-cost-calculator",
+        "fuel-range-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "DS001",
       "slug": "data-size-converter",
       "status": "HOLD",
@@ -13958,6 +14187,57 @@
         "present-value-calculator",
         "retirement-savings-calculator",
         "retirement-runway-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MM006",
+      "slug": "prorated-salary-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_G_GLOBAL_SUGGESTIONS",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "mmProratedSalary",
+      "riskClass": "low",
+      "name": "Prorated Salary Calculator",
+      "title": "Prorated Salary Calculator: Pay for a Partial Month | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "end",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "prorated-rent-calculator",
+        "business-days-calculator",
+        "bonus-proration-calculator"
       ],
       "blocked": null,
       "note": null

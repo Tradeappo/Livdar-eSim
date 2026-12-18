@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   mpRentAffordability, mpDebtToIncome, mpRentalCashFlow, mpHomeEquityLoan, mpHeloc, mpMortgagePayoff, mpRetirementSavings, mpPresentValue,
+  mpSip, mpRecurringDeposit, mpSwp,
 } from '../lib/tools-engine/families/money_plan/engines.js';
 
 const code = (fn, c, field) => assert.throws(fn, (e) => e.code === c && (field === undefined || e.field === field));
@@ -164,4 +165,107 @@ test('present value: lump sum, annuity, annuity due and nearby rates', () => {
   code(() => mpPresentValue({ fv: 100, ratePct: 5, years: 0 }), 'below_min', 'years');
   code(() => mpPresentValue({ fv: 100, ratePct: 5, years: 1, compounding: 'hourly' }), 'invalid_option', 'compounding');
   code(() => mpPresentValue({ fv: 100, ratePct: 5, years: 1, timing: 'middle' }), 'invalid_option', 'timing');
+});
+
+test('SIP: closed form, end of month, yearly cost and step-up', () => {
+  // FV = P x ((1 + i)^n - 1) / i x (1 + i), i = 0.01, n = 120: 10,000 x 230.0386895 x 1.01 = 2,323,390.76.
+  const v = mpSip({ monthly: 10000, returnPct: 12, years: 10 }).values;
+  assert.deepEqual([v.finalValue, v.invested, v.gains, v.gainPct, v.months], [2323390.76, 1200000, 1123390.76, 93.62, 120]);
+  assert.equal(v.costDrag, null, 'no cost: hidden');
+  assert.equal(v.valueBeforeCost, null);
+  assert.equal(v.lastMonthly, null, 'no step-up: hidden');
+  assert.equal(v.rows.length, 10);
+  assert.deepEqual(v.rows[0], { year: 1, invested: 120000, value: 128093.28, gains: 8093.28 }, '10,000 x (1.01^12 - 1) / 0.01 x 1.01');
+  assert.deepEqual(v.rows[9], { year: 10, invested: 1200000, value: 2323390.76, gains: 1123390.76 });
+  // End of month: without the last (1 + i) factor, 2,300,386.89.
+  assert.equal(mpSip({ monthly: 10000, returnPct: 12, years: 10, timing: 'end' }).values.finalValue, 2300386.89);
+  // 1% cost: net 11% / 12; closed form at 11% gives 2,189,872.88; drag 2,323,390.76 - 2,189,872.88.
+  const c = mpSip({ monthly: 10000, returnPct: 12, years: 10, costPct: 1 }).values;
+  assert.deepEqual([c.finalValue, c.costDrag, c.valueBeforeCost, c.invested], [2189872.88, 133517.88, 2323390.76, 1200000]);
+  // 10% step-up: invested 120,000 x (1.1^10 - 1) / 0.1 = 1,912,490.95; last year 10,000 x 1.1^9 = 23,579.48.
+  const s = mpSip({ monthly: 10000, returnPct: 12, years: 10, stepUpPct: 10 }).values;
+  assert.deepEqual([s.finalValue, s.invested, s.lastMonthly, s.rows[1].invested], [3374326.26, 1912490.95, 23579.48, 252000]);
+  // 0% return: value = amounts paid in, 6,000 + 6,600 + 7,260.
+  const z = mpSip({ monthly: 500, returnPct: 0, years: 3, stepUpPct: 10 }).values;
+  assert.deepEqual([z.finalValue, z.invested, z.gains, z.gainPct, z.lastMonthly], [19860, 19860, 0, 0, 605]);
+  // Cost above the return: the plan loses value.
+  const l = mpSip({ monthly: 100, returnPct: 0, years: 1, costPct: 2 });
+  assert.ok(l.values.finalValue < 1200 && l.values.gains < 0);
+  assert.equal(l.assumptions.length, 2);
+  code(() => mpSip({ monthly: 0, returnPct: 10, years: 5 }), 'below_min', 'monthly');
+  code(() => mpSip({ monthly: 100, returnPct: -1, years: 5 }), 'below_min', 'returnPct');
+  code(() => mpSip({ monthly: 100, returnPct: 51, years: 5 }), 'above_max', 'returnPct');
+  code(() => mpSip({ monthly: 100, returnPct: 10, years: 0 }), 'below_min', 'years');
+  code(() => mpSip({ monthly: 100, returnPct: 10, years: 51 }), 'above_max', 'years');
+  code(() => mpSip({ monthly: 100, returnPct: 10, years: 2.5 }), 'not_an_integer', 'years');
+  code(() => mpSip({ monthly: 100, returnPct: 10, years: 5, costPct: 11 }), 'above_max', 'costPct');
+  code(() => mpSip({ monthly: 100, returnPct: 10, years: 5, stepUpPct: -1 }), 'below_min', 'stepUpPct');
+  code(() => mpSip({ monthly: 100, returnPct: 10, years: 5, timing: 'middle' }), 'invalid_option', 'timing');
+  code(() => mpSip({ returnPct: 10, years: 5 }), 'required', 'monthly');
+});
+
+test('recurring deposit: quarterly closed form, monthly compounding and 0%', () => {
+  // M = P x ((1 + i)^N - 1) / (1 - (1 + i)^(-1/3)), i = 7 / 400 = 0.0175, N = 20 quarters: 359,663.95.
+  const closed = (P, r, N) => { const i = r / 400; return P * ((1 + i) ** N - 1) / (1 - (1 + i) ** (-1 / 3)); };
+  assert.equal(Math.round(closed(5000, 7, 20) * 100) / 100, 359663.95);
+  const v = mpRecurringDeposit({ deposit: 5000, ratePct: 7, months: 60, compounding: 'quarterly' }).values;
+  assert.deepEqual([v.maturity, v.deposited, v.interest, v.interestPct, v.effectivePct], [359663.95, 300000, 59663.95, 19.89, 7.19]);
+  assert.deepEqual(v.rows.map((r) => r.month), [12, 24, 36, 48, 60]);
+  assert.deepEqual(v.rows[4], { month: 60, deposited: 300000, value: 359663.95, interest: 59663.95 });
+  // 1,000 a month, 12 months, 6%: closed form with i = 0.015, N = 4 gives 12,395.23.
+  assert.equal(Math.round(closed(1000, 6, 4) * 100) / 100, 12395.23);
+  assert.equal(mpRecurringDeposit({ deposit: 1000, ratePct: 6, months: 12 }).values.maturity, 12395.23);
+  // Monthly: an annuity due at 0.5%, 1,000 x (1.005^12 - 1) / 0.005 x 1.005 = 12,397.24; effective (1.005)^12 - 1 = 6.17%.
+  const m = mpRecurringDeposit({ deposit: 1000, ratePct: 6, months: 12, compounding: 'monthly' }).values;
+  assert.deepEqual([m.maturity, m.interest, m.effectivePct, m.rows.length], [12397.24, 397.24, 6.17, 1]);
+  // 0%: the deposits only; a term that is not whole years ends the table at maturity.
+  const z = mpRecurringDeposit({ deposit: 1000, ratePct: 0, months: 18 }).values;
+  assert.deepEqual([z.maturity, z.interest, z.effectivePct], [18000, 0, 0]);
+  assert.deepEqual(z.rows.map((r) => [r.month, r.value]), [[12, 12000], [18, 18000]]);
+  code(() => mpRecurringDeposit({ deposit: 0, ratePct: 6, months: 12 }), 'below_min', 'deposit');
+  code(() => mpRecurringDeposit({ deposit: 100, ratePct: 31, months: 12 }), 'above_max', 'ratePct');
+  code(() => mpRecurringDeposit({ deposit: 100, ratePct: 6, months: 5 }), 'below_min', 'months');
+  code(() => mpRecurringDeposit({ deposit: 100, ratePct: 6, months: 121 }), 'above_max', 'months');
+  code(() => mpRecurringDeposit({ deposit: 100, ratePct: 6, months: 12.5 }), 'not_an_integer', 'months');
+  code(() => mpRecurringDeposit({ deposit: 100, ratePct: 6, months: 12, compounding: 'daily' }), 'invalid_option', 'compounding');
+});
+
+test('SWP: depletion month, sustainable withdrawal, increase and 0%', () => {
+  // 0%: 10,000 at 1,500 a month: six full withdrawals (9,000), 1,000 in month 7.
+  const d = mpSwp({ balance: 10000, withdrawal: 1500, returnPct: 0, years: 1 }).values;
+  assert.deepEqual([d.endBalance, d.totalWithdrawn, d.growth, d.lasts, d.runsOutYear, d.runsOutMonth, d.sustainable], [0, 10000, 0, 'runsOut', 1, 7, 833.33]);
+  assert.equal(d.sustainableRising, null);
+  // 0%: 120,000 at 1,000 a month lasts exactly 10 years; over 15 it runs out in year 10, month 12.
+  const e = mpSwp({ balance: 120000, withdrawal: 1000, returnPct: 0, years: 10 }).values;
+  assert.deepEqual([e.lasts, e.endBalance, e.runsOutYear, e.sustainable], ['whole', 0, null, 1000]);
+  const e15 = mpSwp({ balance: 120000, withdrawal: 1000, returnPct: 0, years: 15 }).values;
+  assert.deepEqual([e15.lasts, e15.runsOutYear, e15.runsOutMonth, e15.sustainable, e15.rows.length], ['runsOut', 10, 12, 666.66, 10]);
+  // 12%, 1 year: W = 100,000 x 0.01 / (1.01 x (1 - 1.01^-12)) = 8,796.91, rounded down to 8,796.90.
+  const s = mpSwp({ balance: 100000, withdrawal: 5000, returnPct: 12, years: 1 }).values;
+  assert.deepEqual([s.sustainable, s.endBalance, s.totalWithdrawn, s.growth, s.lasts], [8796.9, 48635.86, 60000, 8635.86, 'whole']);
+  const w = mpSwp({ balance: 100000, withdrawal: 8796.9, returnPct: 12, years: 1 }).values;
+  assert.deepEqual([w.lasts, w.endBalance], ['whole', 0.13], 'the sustainable withdrawal lasts and leaves almost nothing');
+  assert.equal(mpSwp({ balance: 100000, withdrawal: 8900, returnPct: 12, years: 1 }).values.lasts, 'runsOut');
+  // Default: 4,000 from 500,000 at 7%: B / W = 125 < a-due(k) when 1.0058333^-k < 0.27507, k > 221.9: month 222, year 19 month 6.
+  const t = mpSwp({ balance: 500000, withdrawal: 4000, returnPct: 7, years: 20 }).values;
+  assert.deepEqual([t.endBalance, t.totalWithdrawn, t.growth, t.lasts, t.runsOutYear, t.runsOutMonth, t.sustainable], [0, 887671.27, 387671.27, 'runsOut', 19, 6, 3854.01]);
+  assert.equal(t.rows.length, 19, 'table stops in the year the money runs out');
+  assert.deepEqual(t.rows[18].balance, 0);
+  // 5% increase: runs out sooner; the largest rising start is lower than the level one.
+  const r = mpSwp({ balance: 500000, withdrawal: 4000, increasePct: 5, returnPct: 7, years: 20 }).values;
+  assert.deepEqual([r.runsOutYear, r.runsOutMonth, r.totalWithdrawn, r.sustainableRising], [13, 1, 767709.49, 2606.46]);
+  assert.deepEqual(r.rows.slice(0, 2).map((x) => x.withdrawn), [48000, 50400]);
+  // 0% with a 10% increase: 12 x 1,000 > 10,000, runs out in month 10; rising start = 10,000 / (12 + 12 x 1.1).
+  const z = mpSwp({ balance: 10000, withdrawal: 1000, increasePct: 10, returnPct: 0, years: 2 }).values;
+  assert.deepEqual([z.runsOutYear, z.runsOutMonth, z.sustainable, z.sustainableRising], [1, 10, 416.66, 396.82]);
+  // A balance that grows: lasts, end balance above the start.
+  const g = mpSwp({ balance: 1000000, withdrawal: 6000, returnPct: 8, years: 20 }).values;
+  assert.deepEqual([g.lasts, g.endBalance, g.totalWithdrawn, g.runsOutYear, g.runsOutMonth], ['whole', 1369119.46, 1440000, null, null]);
+  code(() => mpSwp({ balance: 0, withdrawal: 100, returnPct: 5, years: 10 }), 'below_min', 'balance');
+  code(() => mpSwp({ balance: 1000, withdrawal: 0, returnPct: 5, years: 10 }), 'below_min', 'withdrawal');
+  code(() => mpSwp({ balance: 1000, withdrawal: 10, increasePct: 51, returnPct: 5, years: 10 }), 'above_max', 'increasePct');
+  code(() => mpSwp({ balance: 1000, withdrawal: 10, returnPct: -2, years: 10 }), 'below_min', 'returnPct');
+  code(() => mpSwp({ balance: 1000, withdrawal: 10, returnPct: 5, years: 0 }), 'below_min', 'years');
+  code(() => mpSwp({ balance: 1000, withdrawal: 10, returnPct: 5, years: 1.5 }), 'not_an_integer', 'years');
+  code(() => mpSwp({ balance: 1000, returnPct: 5, years: 10 }), 'required', 'withdrawal');
 });

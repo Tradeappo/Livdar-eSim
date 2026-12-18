@@ -200,6 +200,9 @@ MP005,heloc-calculator,HELOC Calculator,EVERYDAY,mpHeloc,HOLD,low,true,,false,
 MP006,mortgage-payoff-calculator,Mortgage Payoff Calculator,EVERYDAY,mpMortgagePayoff,HOLD,low,true,,false,
 MP007,retirement-savings-calculator,Retirement Savings Calculator,EVERYDAY,mpRetirementSavings,HOLD,low,true,,false,
 MP008,present-value-calculator,Present Value Calculator,EVERYDAY,mpPresentValue,HOLD,low,true,,false,
+MP009,sip-calculator,SIP Calculator,EVERYDAY,mpSip,HOLD,low,true,,false,
+MP010,recurring-deposit-calculator,Recurring Deposit Calculator,EVERYDAY,mpRecurringDeposit,HOLD,low,true,,false,
+MP011,swp-calculator,SWP Calculator,EVERYDAY,mpSwp,HOLD,low,true,,false,
 HM001,concrete-calculator,Concrete Calculator,EVERYDAY,hmConcrete,HOLD,low,true,,false,nistUnits
 HM002,gravel-calculator,Gravel Calculator,EVERYDAY,hmGravel,HOLD,low,true,,false,nistUnits
 HM003,mulch-calculator,Mulch Calculator,EVERYDAY,hmMulch,HOLD,low,true,,false,nistUnits
@@ -211,6 +214,7 @@ HV003,btu-calculator,BTU Calculator,EVERYDAY,hvBtu,HOLD,low,true,,false,nistUnit
 HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,EVERYDAY,hvInchFraction,HOLD,low,true,,false,nistUnits
 AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,HOLD,low,true,,false,
 AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,HOLD,low,true,,false,
+AU003,ethanol-vs-gasoline-calculator,Ethanol vs Gasoline Calculator,EVERYDAY,auEthanolVsGasoline,HOLD,low,true,,false,
 DS001,data-size-converter,Data Size Converter,EVERYDAY,dsDataSize,HOLD,low,true,,false,
 DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,HOLD,low,true,,false,
 SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,HOLD,low,true,,false,
@@ -222,6 +226,7 @@ MM002,closing-cost-calculator,Closing Cost Calculator,EVERYDAY,mmClosingCosts,HO
 MM003,annuity-calculator,Annuity Calculator,EVERYDAY,mmAnnuityPayout,HOLD,low,true,,false,
 MM004,budget-calculator,Budget Calculator,EVERYDAY,mmBudget,HOLD,low,true,,false,
 MM005,pension-calculator,Pension Calculator,EVERYDAY,mmPension,HOLD,low,true,,false,
+MM006,prorated-salary-calculator,Prorated Salary Calculator,EVERYDAY,mmProratedSalary,HOLD,low,true,,false,
 TT001,jet-lag-calculator,Jet Lag Calculator,EVERYDAY,ttJetLag,HOLD,low,true,,false,iana-tz
 TT002,world-clock,World Clock,EVERYDAY,ttWorldClock,HOLD,low,true,,false,iana-tz
 HO001,asphalt-calculator,Asphalt Calculator,EVERYDAY,hoAsphalt,HOLD,low,true,,false,nistUnits

@@ -195,3 +195,73 @@ test('pension: a pension deferred by 5 years', () => {
   const c = mmPension({ lumpSum: 250000, monthlyPension: 1400, years: 25, ratePct: 4, colaPct: 2, deferYears: 5 }).values;
   assert.deepEqual([c.pensionValue, c.difference, c.verdict, c.matchTime, c.breakEvenRatePct], [270355.46, 20355.46, 'pension', [18, 2, 0], 4.5]);
 });
+
+// ---- MM006 Prorated salary ----------------------------------------------------------
+import { mmProratedSalary } from '../lib/tools-engine/families/money_more/engines.js';
+
+const prorate = (salary, start, end, basis) => mmProratedSalary({ salary, start, end, basis }).values;
+const byBasis = (v) => Object.fromEntries(v.rows.map((r) => [r.basis, [r.counted, r.inBasis, r.daily, r.pay]]));
+
+test('prorated salary: starting on 18 January 2027, three methods', () => {
+  // 18 to 31 January = 14 days of 31: 3,000 x 14 / 31 = 1,354.84; daily 96.77; share 45.16%.
+  const v = prorate(3000, '2027-01-18', '2027-01-31', 'calendar');
+  assert.deepEqual([v.pay, v.daysCounted, v.daysInBasis, v.dailyRate, v.sharePct, v.calendarDays], [1354.84, 14, 31, 96.77, 45.16, null]);
+  // 30 day month: 3,000 x 14 / 30 = 1,400. January 2027 starts on a Friday: 21 weekdays,
+  // 10 of them from Monday 18 to Sunday 31: 3,000 x 10 / 21 = 1,428.57.
+  assert.deepEqual(byBasis(v), { calendar: [14, 31, 96.77, 1354.84], commercial30: [14, 30, 100, 1400], workdays: [10, 21, 142.86, 1428.57] });
+  const w = prorate(3000, '2027-01-18', '2027-01-31', 'workdays');
+  assert.deepEqual([w.pay, w.daysCounted, w.daysInBasis, w.dailyRate, w.sharePct, w.calendarDays], [1428.57, 10, 21, 142.86, 47.62, 14]);
+  const c = prorate(3000, '2027-01-18', '2027-01-31', 'commercial30');
+  assert.deepEqual([c.pay, c.daysCounted, c.daysInBasis, c.dailyRate, c.sharePct, c.calendarDays], [1400, 14, 30, 100, 46.67, 14]);
+});
+
+test('prorated salary: February of a leap year and leaving mid month', () => {
+  // February 2028 has 29 days: 10 to 29 = 20 days, 2,900 x 20 / 29 = 2,000.
+  // It starts on a Tuesday: 21 weekdays, 14 from Thursday 10 to Tuesday 29: 2,900 x 14 / 21 = 1,933.33.
+  const v = prorate(2900, '2028-02-10', '2028-02-29', 'calendar');
+  assert.deepEqual([v.pay, v.daysCounted, v.daysInBasis, v.dailyRate, v.sharePct], [2000, 20, 29, 100, 68.97]);
+  assert.deepEqual(byBasis(v), { calendar: [20, 29, 100, 2000], commercial30: [20, 30, 96.67, 1933.33], workdays: [14, 21, 138.1, 1933.33] });
+  // A common year: February 2026 has 28 days, 3,000 x 14 / 28 = 1,500 for 15 to 28 February.
+  assert.equal(prorate(3000, '2026-02-15', '2026-02-28', 'calendar').pay, 1500);
+  // Leaving on Friday 12 June 2026: June starts on a Monday, 22 weekdays, 10 worked: 4,200 x 10 / 22 = 1,909.09.
+  const l = prorate(4200, '2026-06-01', '2026-06-12', 'workdays');
+  assert.deepEqual([l.pay, l.daysCounted, l.daysInBasis, l.dailyRate, l.sharePct, l.calendarDays], [1909.09, 10, 22, 190.91, 45.45, 12]);
+  assert.deepEqual(byBasis(l).calendar, [12, 30, 140, 1680]); // 4,200 x 12 / 30
+  // One day only: Wednesday 4 March 2026 of 31 days and 22 weekdays.
+  const one = prorate(3100, '2026-03-04', '2026-03-04', 'calendar');
+  assert.deepEqual([one.pay, one.daysCounted], [100, 1]);
+  // A weekend only, by working days: nothing to pay.
+  const we = prorate(3000, '2026-03-07', '2026-03-08', 'workdays');
+  assert.deepEqual([we.pay, we.daysCounted, we.daysInBasis, we.calendarDays], [0, 0, 22, 2]);
+});
+
+test('prorated salary: the 30 day month is capped at one salary', () => {
+  // 31 days worked count as 30: one salary, never more.
+  const full = prorate(3000, '2026-03-01', '2026-03-31', 'commercial30');
+  assert.deepEqual([full.pay, full.daysCounted, full.daysInBasis, full.sharePct, full.calendarDays], [3000, 30, 30, 100, 31]);
+  // A whole February counts as 30 days too.
+  const feb = prorate(3000, '2026-02-01', '2026-02-28', 'commercial30');
+  assert.deepEqual([feb.pay, feb.daysCounted, feb.calendarDays], [3000, 30, 28]);
+  const leapFeb = prorate(3000, '2028-02-01', '2028-02-29', 'commercial30');
+  assert.deepEqual([leapFeb.pay, leapFeb.daysCounted], [3000, 30]);
+  // 30 of 31 days (2 to 31 March) also reach the cap; 15 days are 15 / 30.
+  assert.equal(prorate(3000, '2026-03-02', '2026-03-31', 'commercial30').pay, 3000);
+  assert.equal(prorate(3000, '2026-01-01', '2026-01-15', 'commercial30').pay, 1500);
+  // Part of February: 15 to 28 February 2026 = 14 days, 3,000 x 14 / 30 = 1,400.
+  assert.equal(prorate(3000, '2026-02-15', '2026-02-28', 'commercial30').pay, 1400);
+  // A whole month is one salary by every method.
+  assert.deepEqual(full.rows.map((r) => r.pay), [3000, 3000, 3000]);
+});
+
+test('prorated salary: bad input codes', () => {
+  code(() => prorate(3000, '2026-03-20', '2026-03-10', 'calendar'), 'end_before_start', 'end');
+  code(() => prorate(3000, '2026-03-20', '2026-04-05', 'calendar'), 'above_max', 'end');
+  code(() => prorate(3000, '2026-12-20', '2027-12-25', 'calendar'), 'above_max', 'end');
+  code(() => prorate(3000, '2026-03-20', '2026-02-25', 'calendar'), 'end_before_start', 'end');
+  code(() => prorate(3000, '2026-02-30', '2026-02-28', 'calendar'), 'invalid_date', 'start');
+  code(() => prorate(3000, '2026-02-01', '2026-02-29', 'calendar'), 'invalid_date', 'end');
+  code(() => prorate(3000, '2026-03-01', '2026-03-31', 'weekly'), 'invalid_option', 'basis');
+  code(() => prorate(0, '2026-03-01', '2026-03-31', 'calendar'), 'below_min', 'salary');
+  code(() => prorate(2e9, '2026-03-01', '2026-03-31', 'calendar'), 'above_max', 'salary');
+  code(() => prorate(Number.NaN, '2026-03-01', '2026-03-31', 'calendar'), 'required', 'salary');
+});
