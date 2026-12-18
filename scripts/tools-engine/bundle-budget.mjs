@@ -13,11 +13,20 @@
 //    browser only through the page of their own language.
 // 3. With --artifact, no file of the production export names a localized
 //    page: nothing unpublished ships.
+// 4. With --artifact, Cloudflare Workers static asset limits with margin (agreed
+//    with the migration session): fewer than 10,000 files (Free plan limit
+//    20,000), no file over 5 MiB (limit 25 MiB), under 100 MiB in all.
+// 5. With --artifact, no page or script loads an asset from /toolkit/art/ or
+//    /toolkit/data/: the production Worker serves only /en/toolkit/*,
+//    /toolkit-assets/* and the toolkit sitemap, so those paths would still hit
+//    Vercel. They must go through /toolkit-assets/toolkit/.
 import fs from 'node:fs';
 import path from 'node:path';
 import { LOCALIZED_PAGES } from '../../lib/tools-engine/i18n/index.js';
 
 const BUDGET_KB = 500;
+const MAX_FILES = 10000, MAX_FILE_MIB = 5, MAX_TOTAL_MIB = 100;
+const VERCEL_ONLY = /["'(=]\/(toolkit\/art|toolkit\/data)\//;
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const files = (dir, re) => {
   const out = [];
@@ -56,7 +65,16 @@ if (process.argv.includes('--artifact')) {
     const hits = slugHits(fs.readFileSync(f, 'utf8'));
     if (hits.length) { n += hits.length; problems.push(`${path.relative(root, f)} names unpublished localized pages: ${hits.slice(0, 3).join(', ')}`); }
   }
-  console.log(`Production artifact: ${art.length} text files, ${n} localized slug(s).`);
+  const all = files(path.join(root, 'artifacts/toolkit-static'), /./);
+  let total = 0, vercel = 0;
+  for (const f of all) {
+    const size = fs.statSync(f).size; total += size;
+    if (size > MAX_FILE_MIB * 1048576) problems.push(`${path.relative(root, f)} is ${(size / 1048576).toFixed(1)} MiB, over ${MAX_FILE_MIB} MiB`);
+  }
+  for (const f of art) if (VERCEL_ONLY.test(fs.readFileSync(f, 'utf8'))) { vercel++; if (vercel <= 5) problems.push(`${path.relative(root, f)} loads /toolkit/art or /toolkit/data, which only Vercel serves`); }
+  if (all.length >= MAX_FILES) problems.push(`${all.length} files, limit ${MAX_FILES}`);
+  if (total > MAX_TOTAL_MIB * 1048576) problems.push(`${(total / 1048576).toFixed(1)} MiB in all, limit ${MAX_TOTAL_MIB} MiB`);
+  console.log(`Production artifact: ${art.length} text files, ${n} localized slug(s); ${all.length} files, ${(total / 1048576).toFixed(1)} MiB; ${vercel} file(s) loading Vercel-only paths.`);
 }
 
 if (problems.length) {

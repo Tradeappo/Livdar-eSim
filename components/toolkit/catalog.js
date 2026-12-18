@@ -1,3 +1,4 @@
+import { toolkitPublic } from '../../lib/toolkit/public-base.js';
 // Presentation copy for LIVDAR Tools: the card title and line from the
 // approved Toolkit design, the one sentence shown above each tool, the search
 // keywords and the accent colour. SEO copy (title, description, H1, lead,
@@ -72,21 +73,21 @@ export const ENGINE_KEYWORDS = {
 };
 
 // The illustrations of the approved design (supplied by the owner with it),
-// transparent WebP files under public/toolkit/art/.
+// transparent WebP files under public/toolkit/art/, loaded from TOOLKIT_PUBLIC_BASE.
 export const ART = {
-  hero: { src: '/toolkit/art/hero.webp', w: 281, h: 220 },
-  walkingTour: { src: '/toolkit/art/walking-tour.webp', w: 122, h: 105 },
-  explore: { src: '/toolkit/art/explore.webp', w: 142, h: 117 },
-  'schengen-calculator': { src: '/toolkit/art/schengen-calculator.webp', w: 199, h: 146 },
-  'long-weekend-planner': { src: '/toolkit/art/long-weekend-planner.webp', w: 193, h: 141 },
-  'packing-list-generator': { src: '/toolkit/art/packing-list-generator.webp', w: 152, h: 140 },
-  'where-to-go-by-weather': { src: '/toolkit/art/where-to-go-by-weather.webp', w: 157, h: 136 },
-  'rent-split-calculator': { src: '/toolkit/art/rent-split-calculator.webp', w: 134, h: 94 },
-  'moving-checklist-generator': { src: '/toolkit/art/moving-checklist-generator.webp', w: 117, h: 106 },
-  'trip-expense-splitter': { src: '/toolkit/art/trip-expense-splitter.webp', w: 104, h: 106 },
-  'road-trip-fuel-cost-calculator': { src: '/toolkit/art/road-trip-fuel-cost-calculator.webp', w: 196, h: 93 },
-  'commute-cost-calculator': { src: '/toolkit/art/commute-cost-calculator.webp', w: 167, h: 81 },
-  'time-zone-overlap-calculator': { src: '/toolkit/art/time-zone-overlap-calculator.webp', w: 161, h: 106 },
+  hero: { src: toolkitPublic('art/hero.webp'), w: 281, h: 220 },
+  walkingTour: { src: toolkitPublic('art/walking-tour.webp'), w: 122, h: 105 },
+  explore: { src: toolkitPublic('art/explore.webp'), w: 142, h: 117 },
+  'schengen-calculator': { src: toolkitPublic('art/schengen-calculator.webp'), w: 199, h: 146 },
+  'long-weekend-planner': { src: toolkitPublic('art/long-weekend-planner.webp'), w: 193, h: 141 },
+  'packing-list-generator': { src: toolkitPublic('art/packing-list-generator.webp'), w: 152, h: 140 },
+  'where-to-go-by-weather': { src: toolkitPublic('art/where-to-go-by-weather.webp'), w: 157, h: 136 },
+  'rent-split-calculator': { src: toolkitPublic('art/rent-split-calculator.webp'), w: 134, h: 94 },
+  'moving-checklist-generator': { src: toolkitPublic('art/moving-checklist-generator.webp'), w: 117, h: 106 },
+  'trip-expense-splitter': { src: toolkitPublic('art/trip-expense-splitter.webp'), w: 104, h: 106 },
+  'road-trip-fuel-cost-calculator': { src: toolkitPublic('art/road-trip-fuel-cost-calculator.webp'), w: 196, h: 93 },
+  'commute-cost-calculator': { src: toolkitPublic('art/commute-cost-calculator.webp'), w: 167, h: 81 },
+  'time-zone-overlap-calculator': { src: toolkitPublic('art/time-zone-overlap-calculator.webp'), w: 161, h: 106 },
 };
 
 // Links into the LIVDAR app always go to the public site, also from a Vercel

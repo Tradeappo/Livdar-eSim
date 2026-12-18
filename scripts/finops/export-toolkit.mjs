@@ -11,7 +11,10 @@ const out = join(root, 'artifacts', 'toolkit-static');
 if (process.env.CI || process.env.VERCEL || process.env.CF_PAGES) { await rm(temp,{recursive:true,force:true}); throw new Error('Local execution only'); }
 const env = { ...process.env, VERCEL_ENV: 'production', LIVDAR_ENGINE_PREVIEW: '0',
   NEXT_PUBLIC_ALLOW_INDEXING: 'false', NEXT_PUBLIC_SITE_URL: 'https://livdar.com',
-  NEXT_TELEMETRY_DISABLED: '1' };
+  NEXT_TELEMETRY_DISABLED: '1',
+  // Illustrations and the place index load from /toolkit-assets/toolkit, the asset path the
+  // production Worker serves, never from a path that only Vercel answers.
+  NEXT_PUBLIC_TOOLKIT_PUBLIC_BASE: '/toolkit-assets/toolkit' };
 async function copy(src, dest = src) {
   await mkdir(dirname(join(temp, dest)), {recursive:true});
   await cp(join(root, src), join(temp, dest), {recursive:true});
@@ -48,6 +51,7 @@ try {
   }
   await mkdir(join(stage,'toolkit-assets'),{recursive:true});
   await cp(join(built,'_next'),join(stage,'toolkit-assets','_next'),{recursive:true});
+  await cp(join(root,'public','toolkit'),join(stage,'toolkit-assets','toolkit'),{recursive:true});
   // Keep public assets used by the existing toolkit, including its illustrations and social cards.
   await cp(join(root,'public'),stage,{recursive:true,filter:(src)=>!src.endsWith('/robots.txt')&&!/\/sitemap[^/]*\.xml$/.test(src)});
   // Staging is intentionally closed to crawlers. Production indexing is a separate reviewed release.

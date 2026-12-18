@@ -28,6 +28,7 @@ import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { clearedField } from '../../../lib/tools-engine/cleared.js';
+import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
 
@@ -49,7 +50,7 @@ function strings(l10n) {
 let placesPromise = null;
 function loadPlaces() {
   if (!placesPromise) {
-    placesPromise = fetch('/toolkit/data/places.json')
+    placesPromise = fetch(toolkitPublic('data/places.json'))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then(placeIndex)
       .catch((e) => { placesPromise = null; throw e; });
