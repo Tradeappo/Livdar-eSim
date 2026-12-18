@@ -2,7 +2,7 @@
 // edges a reader can reach from the form.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone } from '../lib/tools-engine/engines/batch11.js';
+import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone, mlOunces, ouncesCups, tbspMl } from '../lib/tools-engine/engines/batch11.js';
 
 test('unit price: per kg across units, cheapest pack and saving', () => {
   const r = unitPrice({ priceA: 2.49, qtyA: 500, unitA: 'g', priceB: 4.29, qtyB: 1, unitB: 'kg', priceC: 0, qtyC: 0, unitC: 'g' }).values;
@@ -135,4 +135,14 @@ test('speed and body weight pairs: km/h and knots, knots and mph, kg and stone',
   assert.equal(Math.round(kgStone({ value: 11, from: 'st' }).values.headline.n * 100) / 100, 69.85);
   assert.equal(kgStone({ value: 175, from: 'lb' }).values.headline.u, 'st');
   assert.throws(() => kgStone({ value: -1, from: 'kg' }));
+});
+
+test('kitchen volume pairs: ml and fl oz, fl oz and cups, tbsp and ml', () => {
+  assert.equal(Math.round(mlOunces({ value: 100, from: 'ml' }).values.headline.n * 100) / 100, 3.38);
+  assert.equal(Math.round(mlOunces({ value: 12, from: 'flozUs' }).values.headline.n * 10) / 10, 354.9);
+  assert.equal(ouncesCups({ value: 20, from: 'flozUs' }).values.headline.n, 2.5);
+  assert.equal(Math.round(ouncesCups({ value: 0.75, from: 'cupUs' }).values.headline.n * 1e9) / 1e9, 6);
+  assert.equal(Math.round(tbspMl({ value: 2, from: 'tbspUs' }).values.headline.n * 10) / 10, 29.6);
+  assert.equal(Math.round(tbspMl({ value: 3, from: 'tspUs' }).values.headline.n * 1e9) / 1e9, 14.786764781);
+  assert.equal(tbspMl({ value: 50, from: 'ml' }).values.headline.u, 'US tbsp');
 });

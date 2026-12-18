@@ -152,6 +152,9 @@ J0018,grams-to-pounds,Grams to Pounds,UNITS,gramsPounds,HOLD,low,true,,false,nis
 J0019,kmh-to-knots,Km/h to Knots,UNITS,kmhKnots,HOLD,low,true,,false,nistUnits
 J0020,knots-to-mph,Knots to MPH,UNITS,knotsMph,HOLD,low,true,,false,nistUnits
 J0021,kg-to-stone,Kg to Stone,UNITS,kgStone,HOLD,low,true,,false,nistUnits
+J0022,ml-to-oz,ML to OZ,UNITS,mlOunces,HOLD,low,true,,false,nistUnits
+J0023,oz-to-cups,OZ to Cups,UNITS,ouncesCups,HOLD,low,true,,false,nistUnits
+J0024,tbsp-to-ml,Tbsp to ML,UNITS,tbspMl,HOLD,low,true,,false,nistUnits
 K0001,ring-size-converter,Ring Size Converter,EVERYDAY,ringSize,HOLD,low,true,,false,
 K0002,grams-to-cups-converter,Grams to Cups Converter,EVERYDAY,cookingConvert,HOLD,low,true,,false,
 K0003,hijri-date-converter,Hijri Date Converter,EVERYDAY,hijriDate,HOLD,low,true,,false,

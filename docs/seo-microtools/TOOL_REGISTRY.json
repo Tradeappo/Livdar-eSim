@@ -10144,6 +10144,117 @@
       "note": null
     },
     {
+      "id": "J0022",
+      "slug": "ml-to-oz",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "mlOunces",
+      "riskClass": "low",
+      "name": "ML to OZ",
+      "title": "ML to OZ Converter (ml to fl oz, and fl oz to ml) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "liters-to-ounces",
+        "oz-to-cups",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0023",
+      "slug": "oz-to-cups",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "ouncesCups",
+      "riskClass": "low",
+      "name": "OZ to Cups",
+      "title": "OZ to Cups Converter (fl oz to cups, and cups to oz) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "ml-to-oz",
+        "tbsp-to-ml",
+        "grams-to-cups-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "J0024",
+      "slug": "tbsp-to-ml",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_18_C_MEASURED_B",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "tbspMl",
+      "riskClass": "low",
+      "name": "Tbsp to ML",
+      "title": "Tbsp to ML Converter (tablespoons to ml, and ml to tbsp) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "oz-to-cups",
+        "ml-to-oz",
+        "grams-to-cups-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "K0001",
       "slug": "ring-size-converter",
       "status": "HOLD",
