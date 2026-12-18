@@ -124,7 +124,7 @@ export default function EngineToolPage({ slug, lang }) {
             <h2 id="tk-continue">{L.continueIn}</h2>
             {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
             {cta2 ? <EngineCtaIsland slug={slug} path={cta2.path} label={cta2.label} line={cta2.line} secondary {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
-            <QuickLinks slug={slug} {...(local ? { lang, pagePath } : {})} />
+            <QuickLinks slug={slug} exclude={[tool.cta, second]} {...(local ? { lang, pagePath } : {})} />
           </section>
 
           <div className="tk-folds">

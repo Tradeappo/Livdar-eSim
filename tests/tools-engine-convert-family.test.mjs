@@ -100,3 +100,14 @@ test('localized converter pages cover every option, stat and example', () => {
     if (e.defaults?.from) assert.ok(codes.includes(e.defaults.from), `${lang} ${slug} default`);
   }
 });
+
+test('a localized page can send the second unit back to another unit (kW to PS)', async () => {
+  const spec = CONVERT_SPECS.find((s) => s.slug === 'hp-to-kw');
+  const run2 = pairEngine(spec.dim, spec.a, spec.b);
+  assert.equal(run2({ value: 77, from: 'kw' }).values.headline.u, 'hp');
+  assert.ok(close(run2({ value: 77, from: 'kw', back: 'ps' }).values.headline.n, 104.6908645, 1e-8));
+  assert.equal(run2({ value: 77, from: 'kw', back: 'kw' }).values.headline.u, 'hp');
+  for (const lang of ['de', 'ja']) assert.equal(CONVERT_L10N[lang]['hp-to-kw'].defaults.back, 'ps');
+  const field = buildConvertTool(spec).inputs.find((i) => i.name === 'back');
+  assert.ok(field?.hidden && field.options.map((o) => o.value).join() === 'hp,ps');
+});

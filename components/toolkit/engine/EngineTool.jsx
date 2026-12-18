@@ -362,8 +362,8 @@ export default function EngineTool({ slug, lang, def }) {
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
-  const basic = tool.inputs.filter((f) => !f.advanced);
-  const advanced = tool.inputs.filter((f) => f.advanced);
+  const basic = tool.inputs.filter((f) => !f.advanced && !f.hidden);
+  const advanced = tool.inputs.filter((f) => f.advanced && !f.hidden);
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);

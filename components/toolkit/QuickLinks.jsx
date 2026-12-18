@@ -4,11 +4,11 @@ import AppLink from './AppLink.jsx';
 import { QUICK_LINKS, ART } from './catalog.js';
 import { chrome } from '../../lib/tools-engine/i18n/chrome.js';
 
-export default function QuickLinks({ slug = 'hub', eager = false, lang = 'en', pagePath }) {
+export default function QuickLinks({ slug = 'hub', eager = false, lang = 'en', pagePath, exclude = [] }) {
   const c = chrome(lang);
   return (
     <div className="tk-quick">
-      {QUICK_LINKS.map((q) => {
+      {QUICK_LINKS.filter((q) => !exclude.includes(q.key)).map((q) => {
         const art = ART[q.art];
         return (
           <AppLink key={q.key} slug={slug} pagePath={pagePath} path={q.path} label={q.label} className={'tk-quick-card tk-quick-' + q.key}>
