@@ -250,7 +250,7 @@ function ResultView({ tool, result, t }) {
     <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
         {o.headline ? <Stat big tone="brand" label={o.headline.label} value={fv(o.headline.format, pick(values, o.headline.path))} /> : null}
-        {(o.stats || []).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
+        {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
         <ul className="tk-engine-lines">

@@ -146,3 +146,37 @@ test('batch 8 tools pass the gate and run their examples', () => {
     for (const ex of t.examples) assert.ok(runTool(t, { ...resolveDefaults(t, { today: '2026-12-18' }), ...ex.input }, {}).ok, `${t.slug} ${ex.id}`);
   }
 });
+
+test('batch 9: bra size by EN 13402-3 and the label conversions', () => {
+  const r = v(e.braSize({ unit: 'cm', underbust: 73, bust: 89 }));
+  assert.equal(r.eu, '75C'); assert.equal(r.uk, '34C'); assert.equal(r.us, '34C'); assert.equal(r.fr, '90C'); assert.equal(r.it, '2C'); assert.equal(r.au, '12C');
+  assert.deepEqual(r.sisters.map((s) => s.eu), ['70D', '80B']);
+  const big = v(e.braSize({ unit: 'cm', underbust: 80, bust: 102 }));
+  assert.equal(big.eu, '80F'); assert.equal(big.uk, '36E'); assert.equal(big.us, '36DDD (F)');
+  assert.equal(v(e.braSize({ unit: 'in', underbust: 31, bust: 36 })).eu, '80A');
+  assert.throws(() => e.braSize({ unit: 'cm', underbust: 80, bust: 85 }), /below_min/);
+});
+
+test('batch 9: ROI and annualized return', () => {
+  const r = v(e.roi({ invested: 10000, returned: 15000, years: 5 }));
+  close(r.roiPct, 50); close(r.cagrPct, 8.45); assert.equal(r.yearly.length, 5); close(r.yearly[4].value, 15000);
+  assert.equal(v(e.roi({ invested: 2000, returned: 2600, years: 0 })).cagrPct, null);
+  close(v(e.roi({ invested: 1000, returned: 500, years: 1 })).roiPct, -50);
+});
+
+test('batch 9: debt payoff months and interest', () => {
+  const r = v(e.debtPayoff({ balance: 5000, aprPct: 22, payment: 150, extra: 50 }));
+  assert.deepEqual(r.payoff, [4, 4, 0]); close(r.interest, 2798.05, 0.01);
+  assert.deepEqual(r.extraPayoff, [2, 10, 0]); close(r.extraInterestSaved, 1048.17, 0.01);
+  assert.deepEqual(v(e.debtPayoff({ balance: 1200, aprPct: 0, payment: 100 })).payoff, [1, 0, 0]);
+  assert.throws(() => e.debtPayoff({ balance: 5000, aprPct: 22, payment: 90 }), /below_min/);
+});
+
+test('batch 9 tools pass the gate and run their examples', () => {
+  const b9 = PAGE_TOOLS.filter((t) => t.batch === 9);
+  assert.equal(b9.length, 3);
+  for (const t of b9) {
+    assert.ok(checkTool(t, PAGE_TOOLS).passed, t.slug);
+    for (const ex of t.examples) assert.ok(runTool(t, { ...resolveDefaults(t, {}), ...ex.input }, {}).ok, `${t.slug} ${ex.id}`);
+  }
+});
