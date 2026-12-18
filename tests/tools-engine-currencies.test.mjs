@@ -150,3 +150,12 @@ test('language and country are set independently of the currency', async () => {
   assert.equal(pick(holiday, 'country'), 'uk');
   assert.equal(holiday.inputs.some((f) => f.name === 'currency'), false, 'a country choice does not carry a currency');
 });
+
+test('units: the week symbol is localized, SI symbols and the English page are unchanged', async () => {
+  const { formatValue } = await import('../lib/tools-engine/format.js');
+  assert.equal(formatValue('qty', { n: 2, u: 'wk' }, { locale: 'pt' }), '2 sem.');
+  assert.equal(formatValue('qty', { n: 2, u: 'wk' }, { locale: 'de' }), '2 Wo.');
+  assert.equal(formatValue('qty', { n: 2, u: 'wk' }, { locale: 'en' }), '2 wk');
+  assert.equal(formatValue('qty', { n: 1.5, u: 'h' }, { locale: 'pt' }), '1,5 h');
+  assert.equal(formatValue('unitPair', '1 wk 2 d', { locale: 'pl' }), '1 tyg. 2 d');
+});
