@@ -1,6 +1,6 @@
 # Engine tool pages: automated QA audit
 
-Crawl: 2026-12-18T18:34:02.534Z, production build for preview (VERCEL_ENV=preview, `next start`), headless Chromium, locale en, time zone UTC. Script: `scripts/tools-engine/qa-audit.mjs` (re-run the report alone with `--report-only`). Row-level data: `QA_AUDIT.csv` (one row per page and viewport).
+Crawl: 2026-12-18T18:59:33.181Z, production build for preview (VERCEL_ENV=preview, `next start`), headless Chromium, locale en, time zone UTC. Script: `scripts/tools-engine/qa-audit.mjs` (re-run the report alone with `--report-only`). Row-level data: `QA_AUDIT.csv` (one row per page and viewport).
 
 ## Totals
 
