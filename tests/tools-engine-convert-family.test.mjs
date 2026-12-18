@@ -4,13 +4,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CONVERT_SPECS } from '../lib/tools-engine/families/convert-specs/index.js';
-import { buildConvertTool, pairEngine, TEMPERATURE } from '../lib/tools-engine/families/convert.js';
+import { buildConvertTool, pairEngine, hubEngine, buildHubTool, TEMPERATURE } from '../lib/tools-engine/families/convert.js';
 import { CONVERT_L10N } from '../lib/tools-engine/i18n/families/convert.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { UNIT_TABLES } from '../lib/tools-engine/engines/units.js';
 
 const close = (a, b, rel = 1e-9) => Math.abs(a - b) <= rel * Math.max(1, Math.abs(a), Math.abs(b));
+const PAIRS = CONVERT_SPECS.filter((s) => !s.hub);
 const run = (spec, value, from) => pairEngine(spec.dim, spec.a, spec.b)({ value, from }).values;
 
 test('every converter is registered once and passes the quality gate', () => {
@@ -29,7 +30,7 @@ test('every converter is registered once and passes the quality gate', () => {
 });
 
 test('the factor stated on each page is the factor the engine uses', () => {
-  for (const spec of CONVERT_SPECS.filter((s) => s.dim !== 'temperature')) {
+  for (const spec of PAIRS.filter((s) => s.dim !== 'temperature')) {
     const tool = buildConvertTool(spec);
     const m = tool.method[0].match(/^1 .+? = ([\d.]+(?: x 10\^-?\d+)?) /);
     assert.ok(m, `${spec.slug}: ${tool.method[0]}`);
@@ -39,12 +40,26 @@ test('the factor stated on each page is the factor the engine uses', () => {
 });
 
 test('both directions are inverse and each example runs', () => {
-  for (const spec of CONVERT_SPECS) {
+  for (const spec of PAIRS) {
     const there = run(spec, spec.value, spec.a).headline;
     assert.equal(there.u, (spec.dim === 'temperature' ? TEMPERATURE : UNIT_TABLES[spec.dim].units)[spec.b][1]);
     assert.ok(close(run(spec, there.n, spec.b).headline.n, spec.value, 1e-9), spec.slug);
     for (const ex of buildConvertTool(spec).examples) assert.ok(Number.isFinite(run(spec, ex.input.value, ex.input.from).headline.n), `${spec.slug} ${ex.id}`);
   }
+});
+
+test('hubs convert any unit to any other and back', () => {
+  for (const spec of CONVERT_SPECS.filter((s) => s.hub)) {
+    const run2 = hubEngine(spec.dim);
+    for (const a of spec.units) for (const b of spec.units) {
+      const there = run2({ value: 7, from: a, to: b }).values.headline.n;
+      assert.ok(close(run2({ value: there, from: b, to: a }).values.headline.n, 7), `${spec.slug} ${a} ${b}`);
+    }
+    for (const ex of buildHubTool(spec).examples) assert.ok(Number.isFinite(run2(ex.input).values.headline.n), `${spec.slug} ${ex.id}`);
+  }
+  const len = hubEngine('length');
+  assert.ok(close(len({ value: 6, from: 'ft', to: 'cm' }).values.headline.n, 182.88));
+  assert.throws(() => len({ value: 1, from: 'ft', to: 'lightyear' }), /unknown_unit/);
 });
 
 test('independent reference values', () => {

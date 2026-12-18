@@ -106,7 +106,7 @@ D0002,km-to-miles,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es 
 D0003,cm-to-inches,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 D0004,kg-to-lbs,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 D0005,liters-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-D0006,kph-to-mph,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+D0006,kph-to-mph,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 D0007,psi-to-bar,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 F0001,feels-like-temperature-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 F0002,square-feet-to-square-meters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,3 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
@@ -138,8 +138,8 @@ J0006,speed-distance-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass
 J0007,weeks-in-a-year,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0008,german-grade-points-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0009,apr-apy-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-J0010,feet-to-meters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-J0011,grams-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+J0010,feet-to-meters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr it,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+J0011,grams-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de es fr pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0012,cm-to-feet,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0013,liters-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0014,pounds-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
@@ -147,10 +147,10 @@ J0015,inches-to-mm,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not n
 J0016,feet-to-inches,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0017,meters-to-yards,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0018,grams-to-pounds,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-J0019,kmh-to-knots,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+J0019,kmh-to-knots,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0020,knots-to-mph,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0021,kg-to-stone,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-J0022,ml-to-oz,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+J0022,ml-to-oz,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es fr it pl pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0023,oz-to-cups,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0024,tbsp-to-ml,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 J0025,feet-to-miles,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
@@ -204,7 +204,7 @@ V0016,ml-to-quarts,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not n
 V0017,ounces-to-teaspoons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0018,cups-to-teaspoons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0019,cups-to-pints,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-V0020,cl-to-liters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es it,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0020,cl-to-liters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en es fr it,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0021,liters-to-ml,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0022,feet-to-mm,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0023,inches-to-yards,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
@@ -225,3 +225,20 @@ V0037,ml-to-pints,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not ne
 V0038,kg-to-ounces,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0039,mils-to-mm,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 V0040,acres-to-hectares,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0041,pounds-to-grams,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0042,feet-to-cm,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0043,square-feet-to-acres,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0044,us-to-uk-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en pl,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0045,nautical-miles-to-km,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0046,cubic-feet-to-cubic-yards,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0047,cubic-feet-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0048,mpa-to-psi,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0049,bar-to-atm,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0050,square-feet-to-square-yards,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0051,square-miles-to-square-km,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0052,hectoliters-to-liters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en de,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0053,cubic-centimeters-to-liters,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0054,tons-to-metric-tons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0055,cubic-inches-to-gallons,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0056,length-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+V0057,volume-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
