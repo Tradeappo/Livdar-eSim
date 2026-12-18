@@ -52,9 +52,10 @@ if (process.env.VERCEL || process.env.CF_PAGES || process.env.WORKERS_CI) {
 const ASSET_PREFIX = '/toolkit-assets';
 const SITE = 'https://livdar.com';
 // Production analytics ids are public (they are printed in every page). The values are
-// what livdar.com serves today; they can be overridden by the environment.
+// what livdar.com serves today (GTM and Clarity, both in its live HTML); they can be
+// overridden by the environment. Clarity loads only after statistics consent.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-WKGXHXWC';
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? '';
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? 'ynyhu4a8l1';
 
 const work = join(root, '.toolkit-export');
 const outRoot = join(root, 'artifacts', 'toolkit-static');
@@ -305,7 +306,7 @@ export default {
   const manifest = {
     target: TARGET, commit, generatedAt: new Date().toISOString(), buildSeconds,
     pages: expectPaths, fileCount: inventory.length, totalBytes: bytes,
-    indexable: TARGET === 'production', assetPrefix: ASSET_PREFIX, languages: langs, sitemaps: Object.fromEntries(Object.entries(sitemaps).map(([id, l]) => [id, l.length])), droppedNotFound, problems, files: inventory,
+    indexable: TARGET === 'production', analytics: { gtm: buildEnv.NEXT_PUBLIC_GTM_ID || null, clarity: buildEnv.NEXT_PUBLIC_CLARITY_ID || null }, assetPrefix: ASSET_PREFIX, languages: langs, sitemaps: Object.fromEntries(Object.entries(sitemaps).map(([id, l]) => [id, l.length])), droppedNotFound, problems, files: inventory,
   };
   await writeFile(join(outRoot, `${TARGET}.manifest.json`), JSON.stringify(manifest, null, 2) + '\n');
   await rm(work, { recursive: true, force: true });
