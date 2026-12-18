@@ -44,3 +44,38 @@ for (const t of registered) {
     }
   });
 }
+
+// Unit presets and form bounds: every unit option works with its preset
+// defaults, and every number the form accepts (its min and max) is accepted by
+// the engine in every unit option, so the reader never meets an error for a
+// value the field allows. A field the engine checks against another field
+// (a trade in above the price, a fill above the tank) sets crossCheck: true.
+const units = (t) => t.inputs.filter((f) => f.type === 'select' && f.presets);
+for (const t of registered) {
+  test(`family tool ${t.slug}: unit presets and form bounds`, () => {
+    const d = resolveDefaults(t, ctx);
+    const variants = [{}];
+    for (const u of units(t)) {
+      for (const [opt, preset] of Object.entries(u.presets)) {
+        assert.ok(u.options.some((o) => o.value === opt), `${u.name} preset ${opt} is an option`);
+        for (const k of Object.keys(preset)) assert.ok(t.inputs.some((f) => f.name === k), `${u.name}.${opt}: field ${k}`);
+        assert.ok(!u.default || u.default !== opt || Object.entries(preset).every(([k, v]) => JSON.stringify(d[k], (_, x) => (typeof x === 'number' ? String(x) : x)) === JSON.stringify(v, (_, x) => (typeof x === 'number' ? String(x) : x))), `${u.name}: preset of the default option equals the field defaults`);
+        variants.push({ [u.name]: opt, ...preset });
+      }
+    }
+    for (const v of variants) {
+      const base = { ...d, ...v };
+      const r = runTool(t, base);
+      assert.equal(r.ok, true, `preset ${JSON.stringify(v)}: ${r.errorCode} ${r.field}`);
+      assert.ok(!empty(r.values[t.output.headline.path]) && r.values[t.output.headline.path] !== null, `preset ${JSON.stringify(v)}: headline`);
+      for (const f of t.inputs.filter((x) => (x.type === 'number' || x.type === 'integer') && !x.optional && !x.crossCheck)) {
+        for (const edge of ['min', 'max']) {
+          if (typeof f[edge] !== 'number') continue;
+          const r2 = runTool(t, { ...base, [f.name]: f[edge] });
+          const own = !r2.ok && r2.field === f.name && (r2.errorCode === 'below_min' || r2.errorCode === 'above_max');
+          assert.ok(!own, `${f.name}=${f[edge]} (form ${edge}) rejected by the engine with ${JSON.stringify(v)}`);
+        }
+      }
+    }
+  });
+}

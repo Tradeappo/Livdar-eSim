@@ -186,3 +186,34 @@ K0021,kids-clothing-size-chart,Kids Clothing Size Chart,EVERYDAY,kidsClothingSiz
 K0022,emergency-fund-calculator,Emergency Fund Calculator,EVERYDAY,emergencyFund,HOLD,low,true,,false,
 K0024,daylight-saving-time-dates,Daylight Saving Time Dates,TIME,dstChanges,HOLD,low,true,,false,iana-tz
 K0023,square-footage-calculator,Square Footage Calculator,EVERYDAY,floorArea,HOLD,low,true,,false,nistUnits
+MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
+MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,HOLD,low,true,,false,
+MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,
+MB004,refinance-calculator,Refinance Calculator,EVERYDAY,mbRefinance,HOLD,low,true,,false,
+MB005,debt-consolidation-calculator,Debt Consolidation Calculator,EVERYDAY,mbConsolidation,HOLD,low,true,,false,
+MB006,car-lease-calculator,Car Lease Calculator,EVERYDAY,mbCarLease,HOLD,low,true,,false,
+MP001,rent-affordability-calculator,Rent Affordability Calculator,EVERYDAY,mpRentAffordability,HOLD,low,true,,false,
+MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,EVERYDAY,mpDebtToIncome,HOLD,low,true,,false,
+MP003,rental-property-cash-flow-calculator,Rental Property Calculator,EVERYDAY,mpRentalCashFlow,HOLD,low,true,,false,
+MP004,home-equity-loan-calculator,Home Equity Loan Calculator,EVERYDAY,mpHomeEquityLoan,HOLD,low,true,,false,
+MP005,heloc-calculator,HELOC Calculator,EVERYDAY,mpHeloc,HOLD,low,true,,false,
+MP006,mortgage-payoff-calculator,Mortgage Payoff Calculator,EVERYDAY,mpMortgagePayoff,HOLD,low,true,,false,
+MP007,retirement-savings-calculator,Retirement Savings Calculator,EVERYDAY,mpRetirementSavings,HOLD,low,true,,false,
+MP008,present-value-calculator,Present Value Calculator,EVERYDAY,mpPresentValue,HOLD,low,true,,false,
+HM001,concrete-calculator,Concrete Calculator,EVERYDAY,hmConcrete,HOLD,low,true,,false,nistUnits
+HM002,gravel-calculator,Gravel Calculator,EVERYDAY,hmGravel,HOLD,low,true,,false,nistUnits
+HM003,mulch-calculator,Mulch Calculator,EVERYDAY,hmMulch,HOLD,low,true,,false,nistUnits
+HM004,roofing-calculator,Roofing Calculator,EVERYDAY,hmRoofing,HOLD,low,true,,false,nistUnits
+HM005,stair-calculator,Stair Calculator,EVERYDAY,hmStairs,HOLD,low,true,,false,nistUnits
+HV001,cubic-meter-calculator,Cubic Meter Calculator,EVERYDAY,hvCubicVolume,HOLD,low,true,,false,nistUnits
+HV002,tank-volume-calculator,Tank Volume Calculator,EVERYDAY,hvTankVolume,HOLD,low,true,,false,nistUnits
+HV003,btu-calculator,BTU Calculator,EVERYDAY,hvBtu,HOLD,low,true,,false,nistUnits
+HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,EVERYDAY,hvInchFraction,HOLD,low,true,,false,nistUnits
+AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,HOLD,low,true,,false,
+AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,HOLD,low,true,,false,
+DS001,data-size-converter,Data Size Converter,EVERYDAY,dsDataSize,HOLD,low,true,,false,
+DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,HOLD,low,true,,false,
+SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,HOLD,low,true,,false,
+SC002,final-grade-calculator,Final Grade Calculator,EVERYDAY,scFinalGrade,HOLD,low,true,,false,
+SC003,german-grade-to-gpa-converter,German Grade to GPA Converter,EVERYDAY,scGermanGpa,HOLD,low,true,,false,
+DT001,day-of-the-year-calculator,Day of the Year Calculator,EVERYDAY,dtDayOfYear,HOLD,low,true,,false,

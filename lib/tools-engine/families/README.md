@@ -24,3 +24,13 @@ Rules for every family tool (docs/seo-microtools/PRODUCT_STANDARDS.md):
   `simulation: true`; no per tool currency default.
 - No research figures in this public repository.
 - One tool per distinct function: no duplicate or variant pages.
+
+## Unit presets and form bounds
+- A unit select carries `presets: { <option>: { <field>: value } }` so that
+  untouched defaults switch to sensible values when the reader changes the unit
+  (lib/tools-engine/presets.js; values the reader typed are kept). The preset
+  of the default option must equal the field defaults.
+- Every min and max a number field shows must be accepted by the engine in
+  every unit option. A field the engine checks against another field (trade in
+  above price, fill above tank height) carries `crossCheck: true`.
+- Both rules are checked by tests/tools-engine-families.test.mjs.

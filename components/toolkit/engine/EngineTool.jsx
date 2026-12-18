@@ -26,6 +26,7 @@ import CurrencyCompare from '../CurrencyCompare.jsx';
 import { storedCurrency, detectCurrency, initialCurrency } from '../../../lib/tools-engine/currencies.js';
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
+import { applyPresets } from '../../../lib/tools-engine/presets.js';
 
 const TOOL_ERROR = 'tool_error';
 
@@ -358,7 +359,7 @@ export default function EngineTool({ slug, lang, def }) {
 
   if (!state) return <div className="tk-tool" ref={box} aria-busy="true"><p className="tk-hint">{t.loading}</p></div>;
 
-  const set = (name) => (v) => { touch(name); setState((s) => ({ ...s, [name]: v })); };
+  const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
   const basic = tool.inputs.filter((f) => !f.advanced);

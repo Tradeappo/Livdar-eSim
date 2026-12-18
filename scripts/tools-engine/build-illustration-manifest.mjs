@@ -243,7 +243,7 @@ const md = [
   '',
   '| ID | Tool | Status | Concept | Subject (3D objects) | File |',
   '|---|---|---|---|---|---|',
-  ...PAGE_TOOLS.map((t) => `| ${t.id} | ${t.name} | ${t.status} | ${C[t.slug][0]} | ${C[t.slug][1]} | \`public/toolkit/art/${t.slug}.webp\` |`),
+  ...PAGE_TOOLS.map((t) => `| ${t.id} | ${t.name} | ${t.status} | ${(C[t.slug] || FAMILY_ART[t.slug])[0]} | ${(C[t.slug] || FAMILY_ART[t.slug])[1]} | \`public/toolkit/art/${t.slug}.webp\` |`),
   '',
   '## Localized pages (no new image)',
   '',
