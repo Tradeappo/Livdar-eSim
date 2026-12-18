@@ -336,7 +336,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-373 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+375 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -563,6 +563,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pt/toolkit/converter-oz-para-ml/` | ml-to-oz | `public/toolkit/art/ml-to-oz.webp` (to be made) |
 | `/pt/toolkit/calculadora-metro-cubico/` | cubic-meter-calculator | `public/toolkit/art/cubic-meter-calculator.webp` (to be made) |
 | `/pt/toolkit/calculadora-cdb/` | cdb-cdi-calculator | `public/toolkit/art/cdb-cdi-calculator.webp` (to be made) |
+| `/pt/toolkit/calculadora-dias-trabalhados/` | prorated-salary-calculator | `public/toolkit/art/prorated-salary-calculator.webp` (to be made) |
+| `/pt/toolkit/etanol-ou-gasolina/` | ethanol-vs-gasoline-calculator | `public/toolkit/art/ethanol-vs-gasoline-calculator.webp` (to be made) |
 | `/ja/toolkit/jisa-keisan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
 | `/ja/toolkit/saiyori-no-kuko/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
 | `/ja/toolkit/nissu-keisan/` | days-between-dates-calculator | `public/toolkit/art/days-between-dates-calculator.webp` (to be made) |
