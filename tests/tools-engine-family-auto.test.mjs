@@ -97,3 +97,65 @@ test('tire size: the verdict agrees with the one decimal headline', () => {
   assert.equal(edge.diffPct, 3.01);
   assert.equal(edge.verdict, 'within');
 });
+
+// ---- Ethanol or gasoline ------------------------------------------------------------
+import { auEthanolVsGasoline } from '../lib/tools-engine/families/auto/engines.js';
+
+const flex = (o) => auEthanolVsGasoline(o).values;
+
+test('ethanol vs gasoline: the 70% rule of thumb', () => {
+  // 4.00 / 6.00 = 66.67% < 70%: ethanol; break-even 6.00 x 0.70 = 4.20.
+  const v = flex({ ethanolPrice: 4, gasolinePrice: 6, monthlyKm: 1000 });
+  assert.deepEqual(v, {
+    cheaper: 'ethanol', basis: 'rule', ratioPct: 66.67, breakEvenPrice: 4.2, carSharePct: null, ruleVerdict: null,
+    ethanolPer100: null, gasolinePer100: null, savingPer100: null, monthlySaving: null,
+  });
+  // Exactly 70%: both cost the same per km.
+  const same = flex({ ethanolPrice: 4.2, gasolinePrice: 6 });
+  assert.deepEqual([same.cheaper, same.ratioPct, same.breakEvenPrice], ['same', 70, 4.2]);
+  // 4.59 / 6.19 = 74.15%: gasoline; break-even 6.19 x 0.70 = 4.333.
+  const gas = flex({ ethanolPrice: 4.59, gasolinePrice: 6.19 });
+  assert.deepEqual([gas.cheaper, gas.ratioPct, gas.breakEvenPrice], ['gasoline', 74.15, 4.33]);
+  // A threshold of 75% turns 74.15% into ethanol; 60% turns 66.67% into gasoline.
+  assert.equal(flex({ ethanolPrice: 4.59, gasolinePrice: 6.19, thresholdPct: 75 }).cheaper, 'ethanol');
+  const low = flex({ ethanolPrice: 4, gasolinePrice: 6, thresholdPct: 60 });
+  assert.deepEqual([low.cheaper, low.breakEvenPrice], ['gasoline', 3.6]);
+  // 69.99% is still below 70%.
+  assert.equal(flex({ ethanolPrice: 6.999, gasolinePrice: 10 }).cheaper, 'ethanol');
+  assert.equal(flex({ ethanolPrice: 7.001, gasolinePrice: 10 }).cheaper, 'gasoline');
+  // One consumption only: the rule of thumb is used, no costs.
+  const half = auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, ethanolKml: 8 });
+  assert.deepEqual([half.values.basis, half.values.ethanolPer100, half.assumptions.length], ['rule', null, 2]);
+});
+
+test('ethanol vs gasoline: measured consumption', () => {
+  // 4.00 / 8 x 100 = 50.00 per 100 km; 6.00 / 11.5 x 100 = 52.17. Saving 2.17 per 100 km,
+  // 1,000 km x 2.1739 / 100 = 21.74 a month. Car share 8 / 11.5 = 69.57%; break-even 6 x 8 / 11.5 = 4.17.
+  const v = flex({ ethanolPrice: 4, gasolinePrice: 6, ethanolKml: 8, gasolineKml: 11.5, monthlyKm: 1000 });
+  assert.deepEqual(v, {
+    cheaper: 'ethanol', basis: 'measured', ratioPct: 66.67, breakEvenPrice: 4.17, carSharePct: 69.57, ruleVerdict: 'ethanol',
+    ethanolPer100: 50, gasolinePer100: 52.17, savingPer100: 2.17, monthlySaving: 21.74,
+  });
+  // Above 70% (4.40 / 6.00 = 73.33%), yet a car at 9 / 12 = 75% makes ethanol cheaper:
+  // 48.89 against 50.00 per 100 km; 1,500 km x 1.1111 / 100 = 16.67; break-even 6 x 0.75 = 4.50.
+  const c = flex({ ethanolPrice: 4.4, gasolinePrice: 6, ethanolKml: 9, gasolineKml: 12, monthlyKm: 1500 });
+  assert.deepEqual([c.cheaper, c.ruleVerdict, c.ratioPct, c.carSharePct, c.breakEvenPrice, c.ethanolPer100, c.gasolinePer100, c.savingPer100, c.monthlySaving], ['ethanol', 'gasoline', 73.33, 75, 4.5, 48.89, 50, 1.11, 16.67]);
+  // At the car's own break-even both cost 50.00 per 100 km.
+  const s = flex({ ethanolPrice: 4.5, gasolinePrice: 6, ethanolKml: 9, gasolineKml: 12, monthlyKm: 1500 });
+  assert.deepEqual([s.cheaper, s.savingPer100, s.monthlySaving], ['same', 0, 0]);
+  // Gasoline wins: 5.00 / 7 x 100 = 71.43 against 6.00 / 10 x 100 = 60.00; no distance, no monthly figure.
+  const g = flex({ ethanolPrice: 5, gasolinePrice: 6, ethanolKml: 7, gasolineKml: 10, monthlyKm: 0 });
+  assert.deepEqual([g.cheaper, g.ethanolPer100, g.gasolinePer100, g.savingPer100, g.monthlySaving, g.carSharePct], ['gasoline', 71.43, 60, 11.43, null, 70]);
+});
+
+test('ethanol vs gasoline: bad input codes', () => {
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 0, gasolinePrice: 6 }), 'below_min', 'ethanolPrice');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 0 }), 'below_min', 'gasolinePrice');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 2e6 }), 'above_max', 'gasolinePrice');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, thresholdPct: 59 }), 'below_min', 'thresholdPct');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, thresholdPct: 81 }), 'above_max', 'thresholdPct');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, ethanolKml: -1 }), 'below_min', 'ethanolKml');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, gasolineKml: 51 }), 'above_max', 'gasolineKml');
+  throwsCode(() => auEthanolVsGasoline({ ethanolPrice: 4, gasolinePrice: 6, monthlyKm: 100001 }), 'above_max', 'monthlyKm');
+  throwsCode(() => auEthanolVsGasoline({ gasolinePrice: 6 }), 'required', 'ethanolPrice');
+});
