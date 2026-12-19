@@ -103,10 +103,10 @@ T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclarat
 T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,false,risk.reviewed,false,montreal1999
 T0064,driving-side-by-country,Driving Side by Country,COUNTRY_FACTS,drivingSide,APPROVED,low,true,,true,wikidata
 T0328,travel-adapter-checker,Travel Adapter Checker,COUNTRY_FACTS,travelAdapter,APPROVED,low,true,,true,wikidata
-D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,HOLD,low,true,,false,nistUnits
-D0002,km-to-miles,Km to Miles,UNITS,distanceConvert,HOLD,low,true,,false,nistUnits
-D0003,cm-to-inches,Cm to Inches,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
-D0004,kg-to-lbs,Kg to Lbs,UNITS,massConvert,HOLD,low,true,,false,nistUnits
+D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,APPROVED,low,true,,true,nistUnits
+D0002,km-to-miles,Km to Miles,UNITS,distanceConvert,APPROVED,low,true,,true,nistUnits
+D0003,cm-to-inches,Cm to Inches,UNITS,lengthConvert,APPROVED,low,true,,true,nistUnits
+D0004,kg-to-lbs,Kg to Lbs,UNITS,massConvert,APPROVED,low,true,,true,nistUnits
 D0005,liters-to-gallons,Liters to Gallons,UNITS,volumeConvert,HOLD,low,true,,false,nistUnits
 D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,HOLD,low,true,,false,nistUnits
 D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,HOLD,low,true,,false,nistUnits
@@ -141,7 +141,7 @@ J0007,weeks-in-a-year,Weeks in a Year,EVERYDAY,yearLength,HOLD,low,true,,false,
 J0008,german-grade-points-converter,German Grade Points Converter,EVERYDAY,gradePoints,APPROVED,low,true,,true,kmkOberstufe
 J0009,apr-apy-calculator,APR to APY Calculator,EVERYDAY,aprApy,HOLD,low,true,,false,
 J0010,feet-to-meters,Feet to Meters,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
-J0011,grams-to-ounces,Grams to Ounces,UNITS,massConvert,HOLD,low,true,,false,nistUnits
+J0011,grams-to-ounces,Grams to Ounces,UNITS,massConvert,APPROVED,low,true,,true,nistUnits
 J0012,cm-to-feet,Cm to Feet,UNITS,cmFeet,HOLD,low,true,,false,nistUnits
 J0013,liters-to-ounces,Liters to Ounces,UNITS,litresOunces,HOLD,low,true,,false,nistUnits
 J0014,pounds-to-ounces,Pounds to Ounces,UNITS,poundsOunces,HOLD,low,true,,false,nistUnits

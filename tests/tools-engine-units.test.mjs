@@ -68,17 +68,19 @@ test('qty format rounds for display, not in the engine', () => {
   assert.equal(formatValue('qty', { n: 0, u: 'km' }), '0 km');
 });
 
-test('batch 5: every converter is HOLD, passes the gate, and is not routed in production', () => {
+test('batch 5: the Wave 2 pilot converters are approved and routed in production, the rest stay HOLD', () => {
+  const pilot = ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces'];
   const b5 = PAGE_TOOLS.filter((t) => t.batch === 5);
   assert.equal(b5.length, 7);
   const prod = routedEngineTools({ VERCEL_ENV: 'production' }).map((t) => t.slug);
   for (const t of b5) {
-    assert.equal(t.status, 'HOLD', t.slug);
+    const live = pilot.includes(t.slug);
+    assert.equal(t.status, live ? 'APPROVED' : 'HOLD', t.slug);
     assert.ok(/^D\d{4}$/.test(t.id), t.id);
     const g = checkTool(t);
     assert.ok(g.passed, `${t.slug}: ${g.failed.join(', ')}`);
-    assert.equal(g.indexable, false);
-    assert.ok(!prod.includes(t.slug));
+    assert.equal(g.indexable, live, t.slug);
+    assert.equal(prod.includes(t.slug), live, t.slug);
     for (const ex of t.examples) assert.ok(runTool(t, ex.input, {}).ok, `${t.slug} example ${ex.id}`);
     assert.equal(runTool(t, { value: 'abc', from: t.inputs[1].default }, {}).errorCode, 'not_a_number');
   }

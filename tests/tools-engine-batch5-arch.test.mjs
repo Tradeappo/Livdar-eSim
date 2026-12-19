@@ -13,9 +13,12 @@ import { localizeTool, messageFor, TOOL_LOCALES } from '../lib/tools-engine/i18n
 
 const B5 = ENGINE_TOOLS.filter((t) => t.batch === 5);
 
-test('batch 5 has its 7 tools, all HOLD', () => {
+// Wave 2 pilot (owner approval 2026-12-19): five converters are published, the other batch 5 tools stay HOLD.
+const WAVE2_PILOT = ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces'];
+
+test('batch 5 has its 7 tools: the Wave 2 pilot APPROVED, the rest HOLD', () => {
   assert.equal(B5.length, 7);
-  for (const t of B5) assert.equal(t.status, 'HOLD', t.id);
+  for (const t of B5) assert.equal(t.status, WAVE2_PILOT.includes(t.slug) ? 'APPROVED' : 'HOLD', t.id);
 });
 
 test('batch 5 tools are in the catalog, searchable and pass the gate', () => {
@@ -24,7 +27,7 @@ test('batch 5 tools are in the catalog, searchable and pass the gate', () => {
     assert.ok(findTools({ q: t.slug.replace(/-/g, ' ').split(' ')[0] }).some((x) => x.slug === t.slug), `${t.slug} not found by search`);
     const g = checkTool(t);
     assert.ok(g.passed, `${t.id}: ${g.failed.join(', ')}`);
-    assert.equal(g.indexable, false);
+    assert.equal(g.indexable, WAVE2_PILOT.includes(t.slug), t.slug);
   }
 });
 
