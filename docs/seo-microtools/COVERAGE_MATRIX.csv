@@ -169,8 +169,8 @@ K0003,hijri-date-converter,engine,HOLD,travel,low,en id,,,,en,WebApplication Bre
 K0004,lunar-calendar-converter,engine,HOLD,travel,low,en ko,,,,,WebApplication BreadcrumbList,0,stay + pulse,20,pass
 K0005,chinese-zodiac-calculator,engine,HOLD,everyday,low,en,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + stay,20,pass
 K0006,net-worth-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + work,22,pass
-K0007,paint-calculator,engine,HOLD,relocation,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,20,pass
-K0008,wallpaper-calculator,engine,HOLD,relocation,low,en de fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,16,pass
+K0007,paint-calculator,engine,HOLD,relocation,low,en de es pl fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,20,pass
+K0008,wallpaper-calculator,engine,HOLD,relocation,low,en de pl fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,16,pass
 K0009,hat-size-calculator,engine,HOLD,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,8,pass
 K0010,rmd-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + areas,21,pass
 K0011,retirement-age-calculator,engine,HOLD,finance,low,en de pl,,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,21,pass

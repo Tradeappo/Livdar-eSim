@@ -336,10 +336,11 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-375 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+380 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
+| `/de/toolkit/farbrechner/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
 | `/de/toolkit/tapetenrechner/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
 | `/de/toolkit/quadratmeter-rechner/` | square-footage-calculator | `public/toolkit/art/square-footage-calculator.webp` (to be made) |
 | `/de/toolkit/kindergroessen-tabelle/` | kids-clothing-size-chart | `public/toolkit/art/kids-clothing-size-chart.webp` (to be made) |
@@ -416,6 +417,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/schritte-in-km/` | steps-to-miles-converter | `public/toolkit/art/steps-to-miles-converter.webp` (to be made) |
 | `/de/toolkit/katzenjahre-rechner/` | cat-age-calculator | `public/toolkit/art/cat-age-calculator.webp` (to be made) |
 | `/de/toolkit/jeansgroessen-umrechnen/` | jeans-size-converter | `public/toolkit/art/jeans-size-converter.webp` (to be made) |
+| `/es/toolkit/calcular-pintura/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-hipoteca/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-de-fechas/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/es/toolkit/medidas-equipaje-de-mano/` | baggage-size-calculator | `public/toolkit/art/baggage-size-calculator.webp` (to be made) |
@@ -465,6 +467,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/es/toolkit/pasos-a-km/` | steps-to-miles-converter | `public/toolkit/art/steps-to-miles-converter.webp` (to be made) |
 | `/es/toolkit/calculadora-dias-habiles/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-cetes/` | cetes-calculator | `public/toolkit/art/cetes-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-farby/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
+| `/pl/toolkit/kalkulator-tapet/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
 | `/pl/toolkit/rozmiary-dzieciece-tabela/` | kids-clothing-size-chart | `public/toolkit/art/kids-clothing-size-chart.webp` (to be made) |
 | `/pl/toolkit/kalkulator-urlopu/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
 | `/pl/toolkit/kalkulator-kredytu-hipotecznego/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
@@ -624,6 +628,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/ko/toolkit/banji-saijeu/` | ring-size-converter | `public/toolkit/art/ring-size-converter.webp` (to be made) |
 | `/ko/toolkit/sumyeon-gyesangi/` | sleep-cycle-calculator | `public/toolkit/art/sleep-cycle-calculator.webp` (to be made) |
 | `/ko/toolkit/eumnyeok-yangnyeok-byeonhwan/` | lunar-calendar-converter | `public/toolkit/art/lunar-calendar-converter.webp` (to be made) |
+| `/fr/toolkit/calcul-peinture/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
 | `/fr/toolkit/calcul-papier-peint/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
 | `/fr/toolkit/convertir-kg-en-livres/` | kg-to-lbs | `public/toolkit/art/kg-to-lbs.webp` (to be made) |
 | `/fr/toolkit/convertir-cm-en-pouces/` | cm-to-inches | `public/toolkit/art/cm-to-inches.webp` (to be made) |
