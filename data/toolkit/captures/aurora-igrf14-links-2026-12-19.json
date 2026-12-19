@@ -1,0 +1,51 @@
+{
+ "capturedOn": "2026-12-19",
+ "igrfUrl": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+ "igrfLines": [
+  "# 14th Generation International Geomagnetic Reference Field Schmidt semi-normalised spherical harmonic coefficients, degree n=1,13",
+  "# in units nanoTesla for IGRF and definitive DGRF main-field models (degree n=1,8 nanoTesla/year for secular variation (SV))",
+  "c/s deg ord IGRF IGRF   IGRF   IGRF   IGRF   IGRF   IGRF   IGRF   IGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF   DGRF     DGRF      DGRF      DGRF      IGRF        SV",
+  "g/h n m 1900.0 1905.0 1910.0 1915.0 1920.0 1925.0 1930.0 1935.0 1940.0 1945.0 1950.0 1955.0 1960.0 1965.0 1970.0 1975.0 1980.0 1985.0 1990.0 1995.0   2000.0    2005.0    2010.0    2015.0    2020.0   2025.0 2025-30",
+  "g  1  0 -31543 -31464 -31354 -31212 -31060 -30926 -30805 -30715 -30654 -30594 -30554 -30500 -30421 -30334 -30220 -30100 -29992 -29873 -29775 -29692 -29619.4 -29554.63 -29496.57 -29441.46 -29403.41 -29350.0    12.6",
+  "g  1  1  -2298  -2298  -2297  -2306  -2317  -2318  -2316  -2306  -2292  -2285  -2250  -2215  -2169  -2119  -2068  -2013  -1956  -1905  -1848  -1784  -1728.2  -1669.05  -1586.42  -1501.77  -1451.37  -1410.3    10.0",
+  "h  1  1   5922   5909   5898   5875   5845   5817   5808   5812   5821   5810   5815   5820   5791   5776   5737   5675   5604   5500   5406   5306   5186.1   5077.99   4944.26   4795.99   4653.35   4545.5   -21.5"
+ ],
+ "linkChecks": [
+  {
+   "url": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast",
+   "status": 200
+  },
+  {
+   "url": "https://www.swpc.noaa.gov/products/planetary-k-index",
+   "status": 200
+  },
+  {
+   "url": "https://www.swpc.noaa.gov/products/3-day-forecast",
+   "status": 200
+  },
+  {
+   "url": "https://www.swpc.noaa.gov/phenomena/aurora",
+   "status": 200
+  },
+  {
+   "url": "https://www.metoffice.gov.uk/weather/specialist-forecasts/space-weather",
+   "status": 200
+  },
+  {
+   "url": "https://en.ilmatieteenlaitos.fi/auroras-and-space-weather",
+   "status": 200
+  },
+  {
+   "url": "https://www.spaceweather.gc.ca/forecast-prevision/short-court/zone-en.php",
+   "status": 200
+  },
+  {
+   "url": "https://www.sws.bom.gov.au/Aurora",
+   "status": 200
+  },
+  {
+   "url": "https://en.vedur.is/weather/forecasts/aurora/",
+   "status": "error: TimeoutError"
+  }
+ ]
+}

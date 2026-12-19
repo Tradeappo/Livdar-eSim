@@ -38606,6 +38606,316 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "OD001",
+      "slug": "selic-monetary-correction-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "OPENDATA_2026_12_19",
+      "category": "finance",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odSelic",
+      "riskClass": "regulated",
+      "name": "Selic Monetary Correction Calculator",
+      "title": "Selic Correction Calculator: Amount Updated by Selic | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "end",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "bcbSgs4390"
+      ],
+      "cta": "move",
+      "related": [
+        "cdb-cdi-calculator",
+        "tesouro-direto-calculator",
+        "poupanca-calculator",
+        "inflation-calculator",
+        "compound-interest-calculator",
+        "embassy-finder"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD002",
+      "slug": "sea-temperature-by-month",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "OPENDATA_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odSeaTemperature",
+      "riskClass": "low",
+      "name": "Sea Temperature by Month",
+      "title": "Sea Temperature by Month: Average Water Temperature | LIVDAR",
+      "inputs": [
+        {
+          "name": "city",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "month",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "noaaOisst",
+        "geonames"
+      ],
+      "cta": "stay",
+      "related": [
+        "feels-like-temperature-calculator",
+        "sunrise-sunset-calculator",
+        "jet-lag-calculator",
+        "school-holidays-by-country",
+        "aurora-viewing-planner"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD003",
+      "slug": "frost-date-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "OPENDATA_2026_12_19",
+      "category": "everyday",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odFrostDates",
+      "riskClass": "low",
+      "name": "Frost Date Calculator (US)",
+      "title": "Frost Date Calculator US: Last and First Freeze Dates | LIVDAR",
+      "inputs": [
+        {
+          "name": "station",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "threshold",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "risk",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nceiNormals"
+      ],
+      "cta": "areas",
+      "related": [
+        "soil-calculator",
+        "grass-seed-calculator",
+        "mulch-calculator",
+        "sunrise-sunset-calculator",
+        "sea-temperature-by-month"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD004",
+      "slug": "school-holidays-by-country",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "OPENDATA_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odSchoolHolidays",
+      "riskClass": "low",
+      "name": "School Holidays by Country",
+      "title": "School Holidays by Country 2026 to 2028: Dates by Region | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "window",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionAT",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionBE",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionCZ",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionFR",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionDE",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionNL",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionPL",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "regionSK",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "openHolidaysSchool"
+      ],
+      "cta": "stay",
+      "related": [
+        "holiday-entitlement-calculator",
+        "school-year-by-birthday-calculator",
+        "road-trip-budget-calculator",
+        "sea-temperature-by-month",
+        "embassy-finder"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD005",
+      "slug": "embassy-finder",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "OPENDATA_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odEmbassy",
+      "riskClass": "low",
+      "name": "British Embassy Finder",
+      "title": "British Embassy Finder: UK Embassies and Consulates | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "govukWorldOrgs"
+      ],
+      "cta": "move",
+      "related": [
+        "passport-validity-checker",
+        "emergency-contact-card-generator",
+        "travel-adapter-checker",
+        "driving-side-by-country",
+        "school-holidays-by-country",
+        "selic-monetary-correction-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD006",
+      "slug": "aurora-viewing-planner",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "OPENDATA_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odAurora",
+      "riskClass": "low",
+      "name": "Aurora Viewing Planner",
+      "title": "Aurora Viewing Planner: Dark Hours by Month | LIVDAR",
+      "inputs": [
+        {
+          "name": "city",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "lat",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lon",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "month",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "darkness",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "noaaSolar",
+        "igrf14",
+        "geonames"
+      ],
+      "cta": "walkingTour",
+      "related": [
+        "golden-hour-calculator",
+        "sunrise-sunset-calculator",
+        "moon-phase",
+        "jet-lag-calculator",
+        "sea-temperature-by-month",
+        "frost-date-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

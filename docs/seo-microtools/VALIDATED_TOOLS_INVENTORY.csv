@@ -691,3 +691,9 @@ RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDA
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,HOLD,regulated,false,risk.reviewed,false,
 RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",EVERYDAY,ruBikeLeasing,HOLD,regulated,false,risk.reviewed,false,
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",EVERYDAY,ruPlusvalia,HOLD,regulated,false,risk.reviewed,false,
+OD001,selic-monetary-correction-calculator,Selic Monetary Correction Calculator,EVERYDAY,odSelic,HOLD,regulated,false,risk.reviewed,false,bcbSgs4390
+OD002,sea-temperature-by-month,Sea Temperature by Month,EVERYDAY,odSeaTemperature,HOLD,low,true,,false,noaaOisst geonames
+OD003,frost-date-calculator,Frost Date Calculator (US),EVERYDAY,odFrostDates,HOLD,low,true,,false,nceiNormals
+OD004,school-holidays-by-country,School Holidays by Country,EVERYDAY,odSchoolHolidays,HOLD,low,true,,false,openHolidaysSchool
+OD005,embassy-finder,British Embassy Finder,EVERYDAY,odEmbassy,HOLD,low,true,,false,govukWorldOrgs
+OD006,aurora-viewing-planner,Aurora Viewing Planner,EVERYDAY,odAurora,HOLD,low,true,,false,noaaSolar igrf14 geonames
