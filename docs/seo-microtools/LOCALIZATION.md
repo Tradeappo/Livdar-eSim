@@ -242,3 +242,10 @@ node scripts/tools-engine/i18n-tm.mjs --report                                  
 
 Memory pages are marked `generated: 'tm'` and are HOLD; `approve.mjs` leaves generated pages out unless `--include-generated`.
 A localized page is a version of a tool, never a new tool.
+
+Ambiguous English strings: a memory key `<enSlug>::<English>` translates that string for one tool only
+(German "Length" is "Länge" for a room and "Dauer" for a booking in `itinerary-overlap-checker`).
+Words that are correctly the same in one language only ("Date" in French, "Markup" in Spanish and
+Portuguese) are listed per language in `KEEP_LANG` in `i18n/audit.js`, so other languages are still audited.
+Status on 2026-12-19: de, es, fr, pl and pt memories cover every APPROVED tool whose engine does not write
+English text (see `I18N_COVERAGE.md`); it, id, ja and ko follow through the same `--export`/`--import` flow.

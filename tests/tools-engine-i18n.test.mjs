@@ -152,7 +152,7 @@ test('publication: production routes, indexes and links in hreflang exactly the 
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 380 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
-  assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);
+  assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id', 'fr']);
 });
 
 test('interface strings are complete in every language and carry no dash variants', () => {
