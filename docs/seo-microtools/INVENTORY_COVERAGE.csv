@@ -11,7 +11,7 @@ T0009,MODE,MODE,T0002,A city's airports are the nearest airports to it.
 T0010,MODE,MODE,T0017,Straight-line distance from an airport to a city with the flight distance calculator.
 T0011,MODE,MODE,T0080,A taxi or transfer to the airport is the taxi fare calculation.
 T0012,MODE,MODE,T0052,Airport parking is the same calculation with the car park's tariff.
-T0013,PAGE,HOLD,/en/toolkit/when-to-leave-for-the-airport-calculator/,
+T0013,PAGE,APPROVED,/en/toolkit/when-to-leave-for-the-airport-calculator/,
 T0014,PAGE,HOLD,/en/toolkit/layover-calculator/,
 T0015,MODE,MODE,T0014,A larger minimum connection time in the layover calculator.
 T0016,MODE,MODE,T0014,The spare time from the layover calculator tells whether there is time to go out.
@@ -26,10 +26,10 @@ T0024,PAGE,HOLD,/en/toolkit/flight-emissions-calculator/,
 T0025,PAGE,HOLD,/en/toolkit/flight-delay-compensation-calculator/,riskClass regulated
 T0026,MODE,MODE,T0025,"Refunds are due within seven days (EU261 Article 8), noted in the compensation calculator."
 T0027,MODE,MODE,T0028,The cabin box check of the baggage size calculator.
-T0028,PAGE,HOLD,/en/toolkit/baggage-size-calculator/,
+T0028,PAGE,APPROVED,/en/toolkit/baggage-size-calculator/,
 T0029,MODE,MODE,T0021,Bag fees per passenger from each airline compared in the flight cost calculator.
 T0030,MODE,MODE,T0021,The extra bag line of the flight cost calculator.
-T0031,PAGE,HOLD,/en/toolkit/power-bank-wh-calculator/,
+T0031,PAGE,APPROVED,/en/toolkit/power-bank-wh-calculator/,
 T0032,MODE,MODE,T0280,Pet crate size against the airline's limit.
 T0033,BLOCKED,BLOCKED,,"No current, licensed route dataset is available free of charge. Unblock: An approved route data provider."
 T0034,BLOCKED,BLOCKED,,"Needs live prices, schedules or availability from a provider. Unblock: An approved data provider (owner decision; may have a cost)."
@@ -41,7 +41,7 @@ T0039,MODE,MODE,T0038,Range per tank from the fuel range calculator divides the 
 T0040,PAGE,HOLD,/en/toolkit/car-cost-per-km-calculator/,
 T0041,PAGE,HOLD,/en/toolkit/road-trip-budget-calculator/,
 T0042,MODE,MODE,T0041,Nights and driving days are inputs of the road trip budget; driving time per day comes from the driving time calculator.
-T0043,PAGE,HOLD,/en/toolkit/driving-time-calculator/,
+T0043,PAGE,APPROVED,/en/toolkit/driving-time-calculator/,
 T0044,EXISTING,EXISTING,/en/toolkit/trip-expense-splitter/,
 T0045,PAGE,APPROVED,/en/toolkit/carpool-cost-calculator/,
 T0046,PAGE,HOLD,/en/toolkit/car-rental-cost-calculator/,
@@ -56,14 +56,14 @@ T0054,BLOCKED,BLOCKED,,"Toll tariffs per road and vehicle class are not in an op
 T0055,MODE,MODE,T0066,"A vignette against tolls per trip is the pass break-even calculation, with prices you enter."
 T0056,MODE,MODE,T0060,The electric half of the EV vs petrol calculator.
 T0057,PAGE,HOLD,/en/toolkit/ev-charging-time-calculator/,
-T0058,PAGE,HOLD,/en/toolkit/ev-range-calculator/,
+T0058,PAGE,APPROVED,/en/toolkit/ev-range-calculator/,
 T0059,MODE,MODE,T0058,Range per charge from the EV range calculator divides the route into stops.
 T0060,PAGE,APPROVED,/en/toolkit/ev-vs-petrol-cost-calculator/,
 T0061,MODE,MODE,T0088,A ferry crossing as an option in the travel mode comparison.
 T0062,PAGE,HOLD,/en/toolkit/mileage-reimbursement-calculator/,riskClass regulated
 T0063,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
-T0064,PAGE,HOLD,/en/toolkit/driving-side-by-country/,
-T0065,PAGE,HOLD,/en/toolkit/road-trip-planner/,
+T0064,PAGE,APPROVED,/en/toolkit/driving-side-by-country/,
+T0065,PAGE,APPROVED,/en/toolkit/road-trip-planner/,
 T0066,PAGE,HOLD,/en/toolkit/pass-break-even-calculator/,
 T0067,MODE,MODE,T0066,A national rail pass against single tickets is the pass break-even calculation.
 T0068,MODE,MODE,T0066,Single fares against day tickets in the pass break-even calculator; fares are entered by the reader.
@@ -78,7 +78,7 @@ T0076,MODE,MODE,T0075,The walking time calculator read the other way: distance f
 T0077,PAGE,HOLD,/en/toolkit/cycling-time-calculator/,
 T0078,PAGE,HOLD,/en/toolkit/bike-commute-savings-calculator/,
 T0079,MODE,MODE,T0080,Unlock fee plus price per minute is the taxi fare formula with no distance charge.
-T0080,PAGE,HOLD,/en/toolkit/taxi-fare-calculator/,
+T0080,PAGE,APPROVED,/en/toolkit/taxi-fare-calculator/,
 T0081,MODE,MODE,T0080,"Each app's base, per km and per minute rates in the taxi fare calculator."
 T0082,MODE,MODE,T0014,A train or bus connection is the same layover calculation.
 T0083,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
@@ -136,10 +136,10 @@ T0134,EXISTING,EXISTING,/en/tools/how-much-rent-can-i-afford/,Atlas tool lib/atl
 T0135,EXISTING,EXISTING,/en/toolkit/rent-split-calculator/,
 T0136,PAGE,HOLD,/en/toolkit/bill-split-by-income-calculator/,
 T0137,EXISTING,EXISTING,/en/tools/how-much-rent-can-i-afford/,
-T0138,PAGE,HOLD,/en/toolkit/rent-vs-buy-calculator/,
+T0138,PAGE,APPROVED,/en/toolkit/rent-vs-buy-calculator/,
 T0139,PAGE,HOLD,/en/toolkit/rental-yield-calculator/,
 T0140,MODE,MODE,T0138,Buying and selling costs in percent in the rent vs buy calculator.
-T0141,PAGE,HOLD,/en/toolkit/mortgage-calculator/,
+T0141,PAGE,APPROVED,/en/toolkit/mortgage-calculator/,
 T0142,MODE,MODE,T0126,The utilities line of the relocation budget calculator.
 T0143,PAGE,APPROVED,/en/toolkit/electricity-cost-calculator/,
 T0144,PAGE,HOLD,/en/toolkit/heating-cost-calculator/,
@@ -151,7 +151,7 @@ T0149,EXISTING,EXISTING,LIVDAR Areas (/#areas),
 T0150,EXISTING,EXISTING,/en/tools/cost-of-living-comparison/,
 T0151,EXISTING,EXISTING,/en/tools/cost-of-living-comparison/,
 T0152,EXISTING,EXISTING,/en/tools/cost-of-living-comparison/,
-T0153,PAGE,HOLD,/en/toolkit/inflation-calculator/,
+T0153,PAGE,APPROVED,/en/toolkit/inflation-calculator/,
 T0154,PAGE,APPROVED,/en/toolkit/rent-increase-calculator/,
 T0155,MODE,MODE,T0126,Raising monthly lines and the reserve in the relocation budget calculator.
 T0156,EXISTING,EXISTING,/en/toolkit/moving-checklist-generator/,
@@ -169,19 +169,19 @@ T0167,MODE,MODE,T0168,The day rate is the headline of the freelance rate calcula
 T0168,PAGE,HOLD,/en/toolkit/freelance-rate-calculator/,
 T0169,PAGE,APPROVED,/en/toolkit/overtime-calculator/,
 T0170,PAGE,APPROVED,/en/toolkit/pay-raise-calculator/,
-T0171,PAGE,HOLD,/en/toolkit/job-offer-comparison/,
+T0171,PAGE,APPROVED,/en/toolkit/job-offer-comparison/,
 T0172,MODE,MODE,T0171,Total yearly pay in the job offer comparison.
 T0173,PAGE,HOLD,/en/toolkit/equity-vesting-calculator/,
-T0174,PAGE,HOLD,/en/toolkit/bonus-proration-calculator/,
+T0174,PAGE,APPROVED,/en/toolkit/bonus-proration-calculator/,
 T0175,EXISTING,EXISTING,/en/toolkit/time-zone-overlap-calculator/,
 T0176,EXISTING,EXISTING,/en/toolkit/time-zone-overlap-calculator/,
 T0177,PAGE,APPROVED,/en/toolkit/work-hours-calculator/,
 T0178,PAGE,APPROVED,/en/toolkit/business-days-calculator/,
 T0179,MODE,MODE,T0180,The balance is the headline of the leave accrual calculator.
-T0180,PAGE,HOLD,/en/toolkit/leave-accrual-calculator/,
+T0180,PAGE,APPROVED,/en/toolkit/leave-accrual-calculator/,
 T0181,EXISTING,EXISTING,/en/toolkit/long-weekend-planner/,The long weekend planner optimises leave against verified holidays.
 T0182,PAGE,HOLD,/en/toolkit/per-diem-calculator/,riskClass regulated
-T0183,PAGE,HOLD,/en/toolkit/travel-expense-report-calculator/,
+T0183,PAGE,APPROVED,/en/toolkit/travel-expense-report-calculator/,
 T0184,MODE,MODE,T0354,The cost side comes from the conference trip budget; the value side is the reader's estimate.
 T0185,PAGE,HOLD,/en/toolkit/contractor-vs-employee-calculator/,
 T0186,PAGE,HOLD,/en/toolkit/money-transfer-comparison/,
@@ -194,10 +194,10 @@ T0192,EXISTING,EXISTING,/en/toolkit/commute-cost-calculator/,
 T0193,EXISTING,EXISTING,/en/toolkit/commute-cost-calculator/,
 T0194,MODE,MODE,T0171,The relocation package and cost index in the job offer comparison.
 T0195,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
-T0196,PAGE,HOLD,/en/toolkit/retirement-runway-calculator/,
+T0196,PAGE,APPROVED,/en/toolkit/retirement-runway-calculator/,
 T0197,MODE,MODE,T0196,Spending at the destination in the savings runway calculator.
 T0198,MODE,MODE,T0196,Lowering the real return in the runway calculator is the stress test.
-T0199,PAGE,HOLD,/en/toolkit/fire-calculator/,
+T0199,PAGE,APPROVED,/en/toolkit/fire-calculator/,
 T0200,MODE,MODE,T0196,A pension paid in another currency is lower or higher income in the runway calculator.
 T0201,EXISTING,EXISTING,/en/toolkit/schengen-calculator/,
 T0202,MODE,MODE,T0301,Days until a date from the days between dates calculator.
@@ -295,12 +295,12 @@ T0293,EXISTING,EXISTING,/en/toolkit/where-to-go-by-weather/,
 T0294,EXISTING,EXISTING,/en/toolkit/where-to-go-by-weather/,
 T0295,EXISTING,EXISTING,/en/toolkit/where-to-go-by-weather/,
 T0296,EXISTING,EXISTING,/en/toolkit/where-to-go-by-weather/,
-T0297,PAGE,HOLD,/en/toolkit/sunrise-sunset-calculator/,
+T0297,PAGE,APPROVED,/en/toolkit/sunrise-sunset-calculator/,
 T0298,MODE,MODE,T0297,Golden hour times are shown by the sunrise and sunset calculator.
 T0299,MODE,MODE,T0297,The daylight figure of the sunrise and sunset calculator.
 T0300,PAGE,APPROVED,/en/toolkit/time-zone-converter/,
 T0301,PAGE,APPROVED,/en/toolkit/days-between-dates-calculator/,
-T0302,PAGE,HOLD,/en/toolkit/date-calculator/,
+T0302,PAGE,APPROVED,/en/toolkit/date-calculator/,
 T0303,MODE,MODE,T0301,Days until the trip from the days between dates calculator.
 T0304,EXISTING,EXISTING,/en/toolkit/long-weekend-planner/,
 T0305,HOLD_ATLAS_COLLISION,HOLD_ATLAS_COLLISION,/en/public-holidays/{country}/,"The Atlas holiday pages (for example /en/public-holidays/germany/, 200 on 2026-12-16) own this intent; a Toolkit page would compete with them."
@@ -326,12 +326,12 @@ T0324,MODE,MODE,T0325,Stops and walks of a tour in the sightseeing day planner.
 T0325,PAGE,HOLD,/en/toolkit/sightseeing-day-planner/,
 T0326,MODE,MODE,T0297,Golden hour and first and last light are shown by the sunrise and sunset calculator.
 T0327,EXISTING,EXISTING,/en/toolkit/packing-list-generator/,
-T0328,PAGE,HOLD,/en/toolkit/travel-adapter-checker/,
+T0328,PAGE,APPROVED,/en/toolkit/travel-adapter-checker/,
 T0329,PAGE,HOLD,/en/toolkit/travel-data-usage-calculator/,
 T0330,MODE,MODE,T0329,Download maps on Wi-Fi; the maps rate of the data usage calculator shows what that saves.
 T0331,MODE,MODE,T0332,Claim steps and deadlines; cancellation rights in the compensation calculator.
 T0332,PAGE,HOLD,/en/toolkit/baggage-claim-deadline-calculator/,riskClass regulated
-T0333,PAGE,HOLD,/en/toolkit/itinerary-overlap-checker/,
+T0333,PAGE,APPROVED,/en/toolkit/itinerary-overlap-checker/,
 T0334,REJECTED,REJECTED,,Content generation from personal trip data; no calculation and a privacy risk.
 T0335,PAGE,HOLD,/en/toolkit/cruise-budget-calculator/,
 T0336,MODE,MODE,T0335,The per day figure of the cruise budget calculator.

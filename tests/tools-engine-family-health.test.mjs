@@ -11,11 +11,12 @@ import { runTool } from '../lib/tools-engine/run.js';
 const code = (c, field) => (e) => e.code === c && e.field === field;
 const tool = (slug) => TOOLS().find((t) => t.slug === slug);
 
-test('health tools: HOLD, riskClass health, no domain review recorded, general information limits', () => {
+test('health tools: BLOCKED (owner rule for medical tools), riskClass health, no domain review recorded, general information limits', () => {
   const tools = TOOLS();
   assert.equal(tools.length, 12);
   for (const t of tools) {
-    assert.equal(t.status, 'HOLD', t.slug);
+    assert.equal(t.status, 'BLOCKED', t.slug);
+    assert.match(t.blocked, /qualified health professional/, t.slug);
     assert.equal(t.riskClass, 'health', t.slug);
     assert.notEqual(t.domainReview, true, t.slug);
     assert.match(t.limits[0], /not medical advice/);

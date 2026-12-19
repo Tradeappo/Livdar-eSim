@@ -76,7 +76,7 @@ test('a national financial product always uses its own currency; generic calcula
   assert.equal(initialCurrency({ stored: 'USD', product: 'MXN', marketCurrency: 'EUR', fallback: 'MXN' }), 'MXN');
   assert.equal(initialCurrency({ fromLink: 'GBP', stored: 'USD', product: 'MXN', fallback: 'MXN' }), 'MXN');
   assert.equal(initialCurrency({ stored: 'USD', marketCurrency: 'EUR', fallback: 'EUR' }), 'USD', 'a generic tool keeps the reader choice');
-  const bound = { 'livret-a-calculator': 'EUR', 'cetes-calculator': 'MXN', 'cdb-cdi-calculator': 'BRL', 'rmd-calculator': 'USD', 'ppf-calculator': 'INR', 'savings-bond-calculator': 'USD' };
+  const bound = { 'livret-a-calculator': 'EUR', 'cetes-calculator': 'MXN', 'cdb-cdi-calculator': 'BRL', 'rmd-calculator': 'USD', 'ppf-calculator': 'INR', 'savings-bond-calculator': 'USD', 'tesouro-direto-calculator': 'BRL', 'poupanca-calculator': 'BRL' };
   for (const [slug, code] of Object.entries(bound)) {
     const t = ENGINE_TOOLS.find((x) => x.slug === slug);
     const f = t.inputs.find((x) => x.name === 'currency');
