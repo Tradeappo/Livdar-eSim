@@ -178,5 +178,5 @@ test('tools: defaults and examples run through the form', () => {
   assert.deepEqual(ex(ski, 'skate').length, { n: 195, u: 'cm' });
   assert.deepEqual(ex(bike, 'mtb').size, { n: 18.4, u: 'in' });
   assert.deepEqual(ex(bike, 'kids').size, { n: 20, u: 'in' });
-  for (const t of tools) assert.equal(t.batch, 29);
+  for (const t of tools) assert.equal(t.batch, 30);
 });

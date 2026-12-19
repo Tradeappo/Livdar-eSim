@@ -186,7 +186,7 @@ test('tools: defaults reproduce the answers, money tools are simulations, ids an
   const all = TOOLS(currency);
   assert.deepEqual(all.map((t) => t.id), ['HE001', 'HE002', 'HE003', 'HE004', 'HE005', 'HE006']);
   assert.deepEqual(all.filter((t) => t.simulation).map((t) => t.slug), ['solar-panel-calculator', 'led-savings-calculator']);
-  for (const t of all) assert.deepEqual([t.status, t.batch, t.riskClass, t.category], ['HOLD', 29, 'low', 'relocation']);
+  for (const t of all) assert.deepEqual([t.status, t.batch, t.riskClass, t.category], ['HOLD', 30, 'low', 'relocation']);
   const run = (slug, input = {}) => { const t = tool(slug); return runTool(t, { ...resolveDefaults(t, {}), ...input }); };
   assert.equal(run('solar-panel-calculator').values.panels, 18);
   assert.deepEqual(run('insulation-calculator').values.thickness, { n: 11.88, u: 'in' });

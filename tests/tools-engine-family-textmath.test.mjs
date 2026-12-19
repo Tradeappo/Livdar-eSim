@@ -26,7 +26,7 @@ test('textmath: four tools, ids TM001 to TM004, art for each', () => {
   assert.deepEqual(t.map((x) => x.id), ['TM001', 'TM002', 'TM003', 'TM004']);
   for (const x of t) {
     assert.ok(ART[x.slug], x.slug);
-    assert.equal(x.batch, 29);
+    assert.equal(x.batch, 30);
     assert.equal(x.status, 'HOLD');
   }
 });
