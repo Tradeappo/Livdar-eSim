@@ -25599,6 +25599,990 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "AC001",
+      "slug": "future-value-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acFutureValue",
+      "riskClass": "low",
+      "name": "Future Value Calculator",
+      "title": "Future Value Calculator: Lump Sum and Regular Payments | LIVDAR",
+      "inputs": [
+        {
+          "name": "pv",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payFreq",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "timing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compounding",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "present-value-calculator",
+        "compound-interest-calculator",
+        "annuity-calculator",
+        "rule-of-72-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC002",
+      "slug": "npv-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acNpv",
+      "riskClass": "low",
+      "name": "NPV Calculator",
+      "title": "NPV Calculator: Net Present Value and IRR | LIVDAR",
+      "inputs": [
+        {
+          "name": "initial",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "flows",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "payback-period-calculator",
+        "present-value-calculator",
+        "roi-calculator",
+        "future-value-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC003",
+      "slug": "depreciation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acDepreciation",
+      "riskClass": "low",
+      "name": "Depreciation Calculator",
+      "title": "Depreciation Calculator: Straight Line, DDB, SYD | LIVDAR",
+      "inputs": [
+        {
+          "name": "cost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salvage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "life",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "factorPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "break-even-calculator",
+        "roi-calculator",
+        "payback-period-calculator",
+        "npv-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC004",
+      "slug": "basis-point-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acBasisPoints",
+      "riskClass": "low",
+      "name": "Basis Point Calculator",
+      "title": "Basis Point Calculator: bps to Percent and Back | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fromPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "toPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bps",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "apr-apy-calculator",
+        "interest-rate-calculator",
+        "bond-yield-calculator",
+        "percentage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC005",
+      "slug": "rule-of-72-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acRuleOf72",
+      "riskClass": "low",
+      "name": "Rule of 72 Calculator",
+      "title": "Rule of 72 Calculator: Years to Double vs Exact | LIVDAR",
+      "inputs": [
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "compound-interest-calculator",
+        "future-value-calculator",
+        "inflation-calculator",
+        "apr-apy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC006",
+      "slug": "payback-period-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acPayback",
+      "riskClass": "low",
+      "name": "Payback Period Calculator",
+      "title": "Payback Period Calculator: Simple and Discounted | LIVDAR",
+      "inputs": [
+        {
+          "name": "initial",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "flows",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "npv-calculator",
+        "roi-calculator",
+        "break-even-calculator",
+        "depreciation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC007",
+      "slug": "bond-yield-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "acBondYield",
+      "riskClass": "low",
+      "name": "Bond Yield Calculator",
+      "title": "Bond Yield Calculator: Current Yield and YTM | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "face",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "couponPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "freq",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dividend-yield-calculator",
+        "present-value-calculator",
+        "basis-point-calculator",
+        "savings-bond-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC008",
+      "slug": "friction-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acFriction",
+      "riskClass": "low",
+      "name": "Friction Calculator",
+      "title": "Friction Calculator: F = μN, Static and Kinetic | LIVDAR",
+      "inputs": [
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mu",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "surface",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "force-calculator",
+        "kg-to-newtons",
+        "work-calculator",
+        "acceleration-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC009",
+      "slug": "pressure-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acPressure",
+      "riskClass": "low",
+      "name": "Pressure Calculator",
+      "title": "Pressure Calculator: P = F / A in Pa, bar, psi | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pressure",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "psi-to-bar",
+        "kpa-to-psi",
+        "force-calculator",
+        "ideal-gas-law-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC010",
+      "slug": "kva-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acKva",
+      "riskClass": "low",
+      "name": "kVA Calculator",
+      "title": "kVA Calculator: kVA, kW and Amps, 1 or 3 Phase | LIVDAR",
+      "inputs": [
+        {
+          "name": "phase",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "volts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "amps",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kva",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pf",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "power-factor-calculator",
+        "ohms-law-calculator",
+        "voltage-drop-calculator",
+        "hp-to-kw"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC011",
+      "slug": "molarity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acMolarity",
+      "riskClass": "low",
+      "name": "Molarity Calculator",
+      "title": "Molarity Calculator: Mass, Volume and Dilution | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "massUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "molarMass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "conc",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "cUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "molecular-weight-calculator",
+        "density-calculator",
+        "ideal-gas-law-calculator",
+        "mixing-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC012",
+      "slug": "specific-heat-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acSpecificHeat",
+      "riskClass": "low",
+      "name": "Specific Heat Calculator",
+      "title": "Specific Heat Calculator: Q = mcΔT for Any Value | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "dt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dtUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "q",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "energy-converter",
+        "heating-cost-calculator",
+        "watt-hour-calculator",
+        "density-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC013",
+      "slug": "power-factor-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acPowerFactor",
+      "riskClass": "low",
+      "name": "Power Factor Calculator",
+      "title": "Power Factor Calculator: kvar and Capacitor Sizing | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "kw",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kva",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pf",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetPf",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "kva-calculator",
+        "ohms-law-calculator",
+        "voltage-drop-calculator",
+        "watt-hour-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC014",
+      "slug": "work-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acWork",
+      "riskClass": "low",
+      "name": "Work Calculator",
+      "title": "Work Calculator: W = F d cos θ and W = P t | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "power",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "potential-energy-calculator",
+        "kinetic-energy-calculator",
+        "energy-converter",
+        "force-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC015",
+      "slug": "voltage-divider-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acVoltageDivider",
+      "riskClass": "low",
+      "name": "Voltage Divider Calculator",
+      "title": "Voltage Divider Calculator: Vout, R2 and Load | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "vin",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "r1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "r2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vout",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "load",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "resistor-color-code-calculator",
+        "voltage-drop-calculator",
+        "kva-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AC016",
+      "slug": "flow-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "appliedcalc",
+      "engine": "EVERYDAY",
+      "function": "acFlowRate",
+      "riskClass": "low",
+      "name": "Flow Rate Calculator",
+      "title": "Flow Rate Calculator: Pipe Size or Volume and Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "velocity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "volUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "out",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "liters-to-gallons",
+        "cubic-meter-calculator",
+        "aquarium-volume-calculator",
+        "pressure-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
