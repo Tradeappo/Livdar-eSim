@@ -103,10 +103,10 @@ T0224,cash-declaration-checker,engine,HOLD,travel,regulated,en,,,,,WebApplicatio
 T0332,baggage-claim-deadline-calculator,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,1,move + stay,14,fail: risk.reviewed
 T0064,driving-side-by-country,engine,APPROVED,travel,low,en,,,countries,en,WebApplication BreadcrumbList FAQPage,1,move + stay,13,pass
 T0328,travel-adapter-checker,engine,APPROVED,travel,low,en,,,countries,en,WebApplication BreadcrumbList FAQPage,1,move + stay,21,pass
-D0001,celsius-to-fahrenheit,engine,HOLD,travel,low,en de es pl pt fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,107,pass
-D0002,km-to-miles,engine,HOLD,transport,low,en de es pt fr it,,yes,,,WebApplication BreadcrumbList,1,move + pulse,104,pass
-D0003,cm-to-inches,engine,HOLD,relocation,low,en de es pl fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,104,pass
-D0004,kg-to-lbs,engine,HOLD,travel,low,en de es pl pt fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,108,pass
+D0001,celsius-to-fahrenheit,engine,HOLD,travel,low,en de es pl pt fr it,,yes,,en de es pl pt fr it,WebApplication BreadcrumbList FAQPage,1,pulse + stay,107,pass
+D0002,km-to-miles,engine,HOLD,transport,low,en de es pt fr it,,yes,,en de es pt fr it,WebApplication BreadcrumbList FAQPage,1,move + pulse,104,pass
+D0003,cm-to-inches,engine,HOLD,relocation,low,en de es pl fr it,,yes,,en de es pl fr it,WebApplication BreadcrumbList FAQPage,1,move + areas,104,pass
+D0004,kg-to-lbs,engine,HOLD,travel,low,en de es pl pt fr it,,yes,,en de es pl pt fr it,WebApplication BreadcrumbList FAQPage,1,move + stay,108,pass
 D0005,liters-to-gallons,engine,HOLD,transport,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + pulse,107,pass
 D0006,kph-to-mph,engine,HOLD,transport,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + stay,108,pass
 D0007,psi-to-bar,engine,HOLD,transport,low,en de pl,,yes,,,WebApplication BreadcrumbList,1,move + stay,101,pass
@@ -141,7 +141,7 @@ J0007,weeks-in-a-year,engine,HOLD,everyday,low,en pl pt,,,,,WebApplication Bread
 J0008,german-grade-points-converter,engine,APPROVED,relocation,low,en de,,,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,10,pass
 J0009,apr-apy-calculator,engine,HOLD,work,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,38,pass
 J0010,feet-to-meters,engine,HOLD,travel,low,en de es fr it,,yes,,,WebApplication BreadcrumbList,1,move + walkingTour,100,pass
-J0011,grams-to-ounces,engine,HOLD,everyday,low,en de es pl fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,100,pass
+J0011,grams-to-ounces,engine,HOLD,everyday,low,en de es pl fr it,,yes,,en de es pl fr it,WebApplication BreadcrumbList FAQPage,1,stay + move,100,pass
 J0012,cm-to-feet,engine,HOLD,relocation,low,en de es fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,102,pass
 J0013,liters-to-ounces,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,99,pass
 J0014,pounds-to-ounces,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,99,pass
@@ -351,7 +351,7 @@ MA012,completing-the-square-calculator,engine,HOLD,everyday,low,en,,,,,WebApplic
 MA013,decimal-to-fraction-converter,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,18,pass
 MA014,exponent-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,24,pass
 GS001,mean-median-mode-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,25,pass
-GS002,standard-deviation-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,29,pass
+GS002,standard-deviation-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,28,pass
 GS003,z-score-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,25,pass
 GS004,average-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,22,pass
 GS005,slope-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,move + areas,22,pass
@@ -422,7 +422,7 @@ NW006,factor-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication Breadcrum
 NW007,lcd-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,9,pass
 NW008,fraction-converter,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,11,pass
 SH001,area-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,24,pass
-SH002,perimeter-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,20,pass
+SH002,perimeter-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,19,pass
 SH003,rectangle-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,16,pass
 SH004,regular-polygon-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,15,pass
 SH005,cuboid-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,19,pass
@@ -491,12 +491,12 @@ MP104,exponential-growth-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplic
 MP105,pyramid-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,18,pass
 MP106,surface-area-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,19,pass
 MP107,angle-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,18,pass
-MP108,circle-sector-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,18,pass
+MP108,circle-sector-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,19,pass
 MP109,arithmetic-sequence-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,17,pass
-MP110,p-value-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,17,pass
+MP110,p-value-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,18,pass
 MP111,percentile-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,18,pass
 MP112,quartile-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,17,pass
-MP113,ellipse-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,17,pass
+MP113,ellipse-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,18,pass
 MP114,expected-value-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,17,pass
 MP115,vector-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,18,pass
 SX001,t-test-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,17,pass
@@ -547,7 +547,7 @@ CG004,boiling-point-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication
 CG005,mole-fraction-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,13,pass
 CG006,annulus-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,14,pass
 CG007,capsule-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,14,pass
-CG008,stadium-shape-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,14,pass
+CG008,stadium-shape-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,15,pass
 CG009,tube-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,15,pass
 CG010,frustum-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,15,pass
 CG011,quadrilateral-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,15,pass
