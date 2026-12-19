@@ -2,7 +2,7 @@
 // worked examples and the generated tracker files.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 import { PAGE_TOOLS, ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
@@ -124,7 +124,8 @@ test('format: values the pages print', () => {
 });
 
 test('format: every engine error and warning code has a message', () => {
-  const src = ['core.js', 'engines/geo.js', 'engines/time.js', 'engines/money.js'].map((f) => readFileSync(new URL(`../lib/tools-engine/${f}`, import.meta.url), 'utf8')).join('\n');
+  const fams = readdirSync(new URL('../lib/tools-engine/families/', import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `families/${d.name}/engines.js`).filter((f) => existsSync(new URL(`../lib/tools-engine/${f}`, import.meta.url)));
+  const src = ['core.js', 'engines/geo.js', 'engines/time.js', 'engines/money.js', ...fams].map((f) => readFileSync(new URL(`../lib/tools-engine/${f}`, import.meta.url), 'utf8')).join('\n');
   const codes = new Set([...src.matchAll(/EngineInputError\('([a-z_]+)'/g)].map((m) => m[1]));
   for (const m of src.matchAll(/'([a-z_]+)'\]\s*:\s*\[\]/g)) codes.add(m[1]);
   for (const w of ['same_place', 'ambiguous_local_time', 'fees_above_cash_price']) codes.add(w);
