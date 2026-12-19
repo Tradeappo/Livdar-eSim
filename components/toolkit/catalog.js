@@ -62,6 +62,7 @@ export const HUB_GROUPS = [
   { key: 'everyday', label: 'Everyday calculators', layout: 'three', tail: true, tools: ['percentage-calculator', 'discount-calculator', 'age-calculator'],
     subgroups: [
       { key: 'sizes', label: 'Size converters', tools: ['shoe-size-converter', 'bra-size-calculator', 'ring-size-converter', 'hat-size-calculator'] },
+      { key: 'units', label: 'Unit converters', tools: ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces'] },
       { key: 'fun', label: 'Just for fun', tools: ['chinese-zodiac-calculator', 'dog-age-calculator'] },
     ] },
 ];

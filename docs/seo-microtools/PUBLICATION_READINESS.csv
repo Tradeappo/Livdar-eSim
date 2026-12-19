@@ -101,10 +101,10 @@ T0224,cash-declaration-checker,Cash Declaration Checker,HOLD,regulated,yes,2,1,,
 T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,HOLD,regulated,yes,1,1,,,8,2,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 T0064,driving-side-by-country,Driving Side by Country,APPROVED,low,yes,2,1,,,8,5,en,missing,approved illustration; final preview check
 T0328,travel-adapter-checker,Travel Adapter Checker,APPROVED,low,yes,2,1,,,8,4,en,missing,approved illustration; final preview check
-D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,HOLD,low,yes,3,1,,,8,77,en de es fr it pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0002,km-to-miles,Km to Miles,HOLD,low,yes,2,1,,yes,8,78,en de es fr it pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0003,cm-to-inches,Cm to Inches,HOLD,low,yes,3,1,,yes,8,75,en de es fr it pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
-D0004,kg-to-lbs,Kg to Lbs,HOLD,low,yes,3,1,,yes,8,67,en de es fr it pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
+D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,APPROVED,low,yes,3,1,,,8,77,en de es fr it pl pt,missing,approved illustration; final preview check
+D0002,km-to-miles,Km to Miles,APPROVED,low,yes,2,1,,yes,8,78,en de es fr it pt,missing,approved illustration; final preview check
+D0003,cm-to-inches,Cm to Inches,APPROVED,low,yes,3,1,,yes,8,75,en de es fr it pl,missing,approved illustration; final preview check
+D0004,kg-to-lbs,Kg to Lbs,APPROVED,low,yes,3,1,,yes,8,67,en de es fr it pl pt,missing,approved illustration; final preview check
 D0005,liters-to-gallons,Liters to Gallons,HOLD,low,yes,2,1,,,8,61,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 D0006,kph-to-mph,Km/h to Mph,HOLD,low,yes,2,1,,yes,8,34,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 D0007,psi-to-bar,PSI to Bar,HOLD,low,yes,2,1,,,8,9,en de pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -139,7 +139,7 @@ J0007,weeks-in-a-year,Weeks in a Year,HOLD,low,yes,3,0,,,8,4,en pl pt,missing,ow
 J0008,german-grade-points-converter,German Grade Points Converter,APPROVED,low,yes,3,1,,,6,6,en de,missing,approved illustration; final preview check
 J0009,apr-apy-calculator,APR to APY Calculator,HOLD,low,yes,3,0,,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0010,feet-to-meters,Feet to Meters,HOLD,low,yes,3,1,,yes,8,14,en de es fr it,missing,owner approval (status to APPROVED); approved illustration; final preview check
-J0011,grams-to-ounces,Grams to Ounces,HOLD,low,yes,3,1,,yes,8,9,en de es fr it pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
+J0011,grams-to-ounces,Grams to Ounces,APPROVED,low,yes,3,1,,yes,8,9,en de es fr it pl,missing,approved illustration; final preview check
 J0012,cm-to-feet,Cm to Feet,HOLD,low,yes,3,1,,yes,8,5,en de es fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0013,liters-to-ounces,Liters to Ounces,HOLD,low,yes,3,1,,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0014,pounds-to-ounces,Pounds to Ounces,HOLD,low,yes,3,1,,yes,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check

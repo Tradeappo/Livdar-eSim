@@ -120,10 +120,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | T0332 | Baggage Claim Deadlines | HOLD | Baggage claim deadline | a suitcase on a carousel with a calendar | `public/toolkit/art/baggage-claim-deadline-calculator.webp` |
 | T0064 | Driving Side by Country | APPROVED | Driving side | a two-lane road seen from above with one car on the left lane and one on the right, split by a dashed line | `public/toolkit/art/driving-side-by-country.webp` |
 | T0328 | Travel Adapter Checker | APPROVED | Travel adapter | a wall socket and a travel adapter with interchangeable plug pins | `public/toolkit/art/travel-adapter-checker.webp` |
-| D0001 | Celsius to Fahrenheit | HOLD | Two temperature scales | a rounded thermometer with a green bulb between a small sun and a snowflake | `public/toolkit/art/celsius-to-fahrenheit.webp` |
-| D0002 | Km to Miles | HOLD | Distance on a road sign | a blank green road sign on a short post beside a winding road segment with a dashed centre line | `public/toolkit/art/km-to-miles.webp` |
-| D0003 | Cm to Inches | HOLD | Measuring a length | a curled green tape measure next to a folding ruler, no markings or digits | `public/toolkit/art/cm-to-inches.webp` |
-| D0004 | Kg to Lbs | HOLD | Weighing a suitcase | a hand-held luggage scale lifting a small suitcase | `public/toolkit/art/kg-to-lbs.webp` |
+| D0001 | Celsius to Fahrenheit | APPROVED | Two temperature scales | a rounded thermometer with a green bulb between a small sun and a snowflake | `public/toolkit/art/celsius-to-fahrenheit.webp` |
+| D0002 | Km to Miles | APPROVED | Distance on a road sign | a blank green road sign on a short post beside a winding road segment with a dashed centre line | `public/toolkit/art/km-to-miles.webp` |
+| D0003 | Cm to Inches | APPROVED | Measuring a length | a curled green tape measure next to a folding ruler, no markings or digits | `public/toolkit/art/cm-to-inches.webp` |
+| D0004 | Kg to Lbs | APPROVED | Weighing a suitcase | a hand-held luggage scale lifting a small suitcase | `public/toolkit/art/kg-to-lbs.webp` |
 | D0005 | Liters to Gallons | HOLD | Fuel volume | a green fuel canister next to a round measuring jug | `public/toolkit/art/liters-to-gallons.webp` |
 | D0006 | Km/h to Mph | HOLD | Speed on a dial | a rounded car speedometer dial with a green needle, no numbers | `public/toolkit/art/kph-to-mph.webp` |
 | D0007 | PSI to Bar | HOLD | Tyre pressure | a car tyre with a small round pressure gauge attached to its valve | `public/toolkit/art/psi-to-bar.webp` |
@@ -158,7 +158,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | J0008 | German Grade Points Converter | APPROVED | Grade points | a school report sheet with a column of point circles, one circled in green | `public/toolkit/art/german-grade-points-converter.webp` |
 | J0009 | APR to APY Calculator | HOLD | Nominal and effective rate | two percentage cards side by side, the second slightly taller with a green arrow | `public/toolkit/art/apr-apy-calculator.webp` |
 | J0010 | Feet to Meters | HOLD | Feet and metres | a mountain trail with a small altitude marker showing a green ruler beside it | `public/toolkit/art/feet-to-meters.webp` |
-| J0011 | Grams to Ounces | HOLD | Grams and ounces | a small kitchen scale with a block of butter and a green dial needle | `public/toolkit/art/grams-to-ounces.webp` |
+| J0011 | Grams to Ounces | APPROVED | Grams and ounces | a small kitchen scale with a block of butter and a green dial needle | `public/toolkit/art/grams-to-ounces.webp` |
 | J0012 | Cm to Feet | HOLD | Height in feet | a person silhouette beside a tall green measuring stick marked in feet | `public/toolkit/art/cm-to-feet.webp` |
 | J0013 | Liters to Ounces | HOLD | Litres and fluid ounces | a water bottle beside a small measuring jug with a green level line | `public/toolkit/art/liters-to-ounces.webp` |
 | J0014 | Pounds to Ounces | HOLD | Pounds and ounces | a hanging luggage scale with a small parcel and a green needle | `public/toolkit/art/pounds-to-ounces.webp` |
