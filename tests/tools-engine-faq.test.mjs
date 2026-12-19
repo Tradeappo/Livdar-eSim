@@ -103,3 +103,21 @@ test('worked figures in the FAQ answers match the engine', async () => {
   has('gpa-calculator', 0, `= ${w}`);
   has('gpa-calculator', 3, String(eq), String(w));
 });
+
+// The questions of the tools that wait for approval (written 2026-12-19): each
+// figure quoted in an answer is derived again from the engine, as above.
+test('worked figures in the FAQ answers of the waiting tools match the engine', async () => {
+  const { runTool } = await import('../lib/tools-engine/run.js');
+  const run = (slug, input = {}, ctx) => {
+    const t = engineToolBySlug(slug);
+    const r = runTool(t, { ...Object.fromEntries(t.inputs.map((i) => [i.name, i.default])), ...input }, ctx);
+    assert.ok(r.ok, `${slug} ${r.errorCode}`);
+    return r.values;
+  };
+  const n = (v, d = 2) => v.toLocaleString('en-US', { maximumFractionDigits: d });
+  const has = (slug, i, ...parts) => { for (const p of parts) assert.ok(ENGINE_FAQ[slug][i].a.includes(String(p)), `${slug} #${i}: ${p}`); };
+  for (const part of ['part1', 'part2', 'part3']) {
+    const checks = (await import(`./helpers/faq-figures/${part}.mjs`)).default;
+    checks({ run, has, n, runTool, engineToolBySlug });
+  }
+});
