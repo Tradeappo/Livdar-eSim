@@ -481,7 +481,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-1110 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+1225 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -1273,6 +1273,63 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/sentimeter-kubik-ke-liter/` | cubic-centimeters-to-liters | `public/toolkit/art/cubic-centimeters-to-liters.webp` (to be made) |
 | `/id/toolkit/ton-pendek-as-ke-ton/` | tons-to-metric-tons | `public/toolkit/art/tons-to-metric-tons.webp` (to be made) |
 | `/id/toolkit/inci-kubik-ke-galon-as/` | cubic-inches-to-gallons | `public/toolkit/art/cubic-inches-to-gallons.webp` (to be made) |
+| `/id/toolkit/jarak-penerbangan/` | flight-distance-calculator | `public/toolkit/art/flight-distance-calculator.webp` (to be made) |
+| `/id/toolkit/waktu-jalan-kaki/` | walking-time-calculator | `public/toolkit/art/walking-time-calculator.webp` (to be made) |
+| `/id/toolkit/konversi-zona-waktu/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
+| `/id/toolkit/waktu-tiba-pesawat/` | flight-arrival-time-calculator | `public/toolkit/art/flight-arrival-time-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-jam-kerja/` | work-hours-calculator | `public/toolkit/art/work-hours-calculator.webp` (to be made) |
+| `/id/toolkit/konversi-gaji/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
+| `/id/toolkit/kalkulator-kenaikan-gaji/` | pay-raise-calculator | `public/toolkit/art/pay-raise-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-kenaikan-sewa/` | rent-increase-calculator | `public/toolkit/art/rent-increase-calculator.webp` (to be made) |
+| `/id/toolkit/biaya-awal-sewa-rumah/` | move-in-cost-calculator | `public/toolkit/art/move-in-cost-calculator.webp` (to be made) |
+| `/id/toolkit/mobil-listrik-vs-bensin/` | ev-vs-petrol-cost-calculator | `public/toolkit/art/ev-vs-petrol-cost-calculator.webp` (to be made) |
+| `/id/toolkit/jarak-tempuh-bensin/` | fuel-range-calculator | `public/toolkit/art/fuel-range-calculator.webp` (to be made) |
+| `/id/toolkit/patungan-bensin/` | carpool-cost-calculator | `public/toolkit/art/carpool-cost-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-biaya-listrik/` | electricity-cost-calculator | `public/toolkit/art/electricity-cost-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-tip/` | tip-calculator | `public/toolkit/art/tip-calculator.webp` (to be made) |
+| `/id/toolkit/biaya-kuliah-di-luar-negeri/` | study-abroad-budget-calculator | `public/toolkit/art/study-abroad-budget-calculator.webp` (to be made) |
+| `/id/toolkit/nilai-poin-miles/` | points-value-calculator | `public/toolkit/art/points-value-calculator.webp` (to be made) |
+| `/id/toolkit/paket-minuman-kapal-pesiar/` | cruise-drink-package-calculator | `public/toolkit/art/cruise-drink-package-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-ipk/` | gpa-calculator | `public/toolkit/art/gpa-calculator.webp` (to be made) |
+| `/id/toolkit/jam-matahari-terbit-terbenam/` | sunrise-sunset-calculator | `public/toolkit/art/sunrise-sunset-calculator.webp` (to be made) |
+| `/id/toolkit/waktu-tempuh-mobil/` | driving-time-calculator | `public/toolkit/art/driving-time-calculator.webp` (to be made) |
+| `/id/toolkit/jarak-tempuh-mobil-listrik/` | ev-range-calculator | `public/toolkit/art/ev-range-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-tarif-taksi/` | taxi-fare-calculator | `public/toolkit/art/taxi-fare-calculator.webp` (to be made) |
+| `/id/toolkit/bonus-prorata/` | bonus-proration-calculator | `public/toolkit/art/bonus-proration-calculator.webp` (to be made) |
+| `/id/toolkit/hitung-sisa-cuti/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
+| `/id/toolkit/ukuran-bagasi-kabin/` | baggage-size-calculator | `public/toolkit/art/baggage-size-calculator.webp` (to be made) |
+| `/id/toolkit/perencana-road-trip/` | road-trip-planner | `public/toolkit/art/road-trip-planner.webp` (to be made) |
+| `/id/toolkit/laporan-biaya-perjalanan-dinas/` | travel-expense-report-calculator | `public/toolkit/art/travel-expense-report-calculator.webp` (to be made) |
+| `/id/toolkit/cek-jadwal-bentrok/` | itinerary-overlap-checker | `public/toolkit/art/itinerary-overlap-checker.webp` (to be made) |
+| `/id/toolkit/suhu-terasa-seperti/` | feels-like-temperature-calculator | `public/toolkit/art/feels-like-temperature-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-diskon/` | discount-calculator | `public/toolkit/art/discount-calculator.webp` (to be made) |
+| `/id/toolkit/konversi-ukuran-sepatu/` | shoe-size-converter | `public/toolkit/art/shoe-size-converter.webp` (to be made) |
+| `/id/toolkit/kalkulator-roi/` | roi-calculator | `public/toolkit/art/roi-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-pelunasan-utang/` | debt-payoff-calculator | `public/toolkit/art/debt-payoff-calculator.webp` (to be made) |
+| `/id/toolkit/kemampuan-beli-rumah/` | home-affordability-calculator | `public/toolkit/art/home-affordability-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-bunga-tunggal/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-margin/` | margin-calculator | `public/toolkit/art/margin-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-keramik/` | tile-calculator | `public/toolkit/art/tile-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-titik-embun/` | dew-point-calculator | `public/toolkit/art/dew-point-calculator.webp` (to be made) |
+| `/id/toolkit/kecepatan-jarak-waktu/` | speed-distance-time-calculator | `public/toolkit/art/speed-distance-time-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-shio/` | chinese-zodiac-calculator | `public/toolkit/art/chinese-zodiac-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-kekayaan-bersih/` | net-worth-calculator | `public/toolkit/art/net-worth-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-cat-tembok/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-wallpaper/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
+| `/id/toolkit/umur-anjing-dalam-tahun-manusia/` | dog-age-calculator | `public/toolkit/art/dog-age-calculator.webp` (to be made) |
+| `/id/toolkit/bunga-kartu-kredit/` | credit-card-interest-calculator | `public/toolkit/art/credit-card-interest-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-luas-lantai/` | square-footage-calculator | `public/toolkit/art/square-footage-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-sip/` | sip-calculator | `public/toolkit/art/sip-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-tabungan-berjangka/` | recurring-deposit-calculator | `public/toolkit/art/recurring-deposit-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-swp/` | swp-calculator | `public/toolkit/art/swp-calculator.webp` (to be made) |
+| `/id/toolkit/biaya-akad-beli-rumah/` | closing-cost-calculator | `public/toolkit/art/closing-cost-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-anuitas/` | annuity-calculator | `public/toolkit/art/annuity-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-aspal/` | asphalt-calculator | `public/toolkit/art/asphalt-calculator.webp` (to be made) |
+| `/id/toolkit/volume-kolam-renang/` | pool-volume-calculator | `public/toolkit/art/pool-volume-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-dek-kayu/` | deck-calculator | `public/toolkit/art/deck-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-pagar/` | fence-calculator | `public/toolkit/art/fence-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-rumput-gulung/` | sod-calculator | `public/toolkit/art/sod-calculator.webp` (to be made) |
+| `/id/toolkit/kalkulator-gipsum/` | drywall-calculator | `public/toolkit/art/drywall-calculator.webp` (to be made) |
 | `/ko/toolkit/sicha-gyesan/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
 | `/ko/toolkit/man-nai-gyesangi/` | age-calculator | `public/toolkit/art/age-calculator.webp` (to be made) |
 | `/ko/toolkit/peosenteu-gyesangi/` | percentage-calculator | `public/toolkit/art/percentage-calculator.webp` (to be made) |
@@ -1588,6 +1645,64 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/it/toolkit/centimetri-cubi-in-litri/` | cubic-centimeters-to-liters | `public/toolkit/art/cubic-centimeters-to-liters.webp` (to be made) |
 | `/it/toolkit/tonnellate-corte-us-in-tonnellate/` | tons-to-metric-tons | `public/toolkit/art/tons-to-metric-tons.webp` (to be made) |
 | `/it/toolkit/pollici-cubi-in-galloni-us/` | cubic-inches-to-gallons | `public/toolkit/art/cubic-inches-to-gallons.webp` (to be made) |
+| `/it/toolkit/calcolo-distanza-volo/` | flight-distance-calculator | `public/toolkit/art/flight-distance-calculator.webp` (to be made) |
+| `/it/toolkit/aeroporto-piu-vicino/` | nearest-airport-finder | `public/toolkit/art/nearest-airport-finder.webp` (to be made) |
+| `/it/toolkit/calcolo-tempo-a-piedi/` | walking-time-calculator | `public/toolkit/art/walking-time-calculator.webp` (to be made) |
+| `/it/toolkit/convertitore-fusi-orari/` | time-zone-converter | `public/toolkit/art/time-zone-converter.webp` (to be made) |
+| `/it/toolkit/calcolo-orario-arrivo-volo/` | flight-arrival-time-calculator | `public/toolkit/art/flight-arrival-time-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-giorni-lavorativi/` | business-days-calculator | `public/toolkit/art/business-days-calculator.webp` (to be made) |
+| `/it/toolkit/convertitore-stipendio/` | salary-converter | `public/toolkit/art/salary-converter.webp` (to be made) |
+| `/it/toolkit/calcolo-aumento-stipendio/` | pay-raise-calculator | `public/toolkit/art/pay-raise-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-straordinari/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-aumento-affitto/` | rent-increase-calculator | `public/toolkit/art/rent-increase-calculator.webp` (to be made) |
+| `/it/toolkit/costi-ingresso-affitto/` | move-in-cost-calculator | `public/toolkit/art/move-in-cost-calculator.webp` (to be made) |
+| `/it/toolkit/auto-elettrica-o-benzina-costi/` | ev-vs-petrol-cost-calculator | `public/toolkit/art/ev-vs-petrol-cost-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-autonomia-carburante/` | fuel-range-calculator | `public/toolkit/art/fuel-range-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-costo-carpooling/` | carpool-cost-calculator | `public/toolkit/art/carpool-cost-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-costo-elettricita/` | electricity-cost-calculator | `public/toolkit/art/electricity-cost-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-mancia/` | tip-calculator | `public/toolkit/art/tip-calculator.webp` (to be made) |
+| `/it/toolkit/budget-studiare-all-estero/` | study-abroad-budget-calculator | `public/toolkit/art/study-abroad-budget-calculator.webp` (to be made) |
+| `/it/toolkit/valore-miglia-aeree/` | points-value-calculator | `public/toolkit/art/points-value-calculator.webp` (to be made) |
+| `/it/toolkit/pacchetto-bevande-crociera/` | cruise-drink-package-calculator | `public/toolkit/art/cruise-drink-package-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-media-ponderata/` | gpa-calculator | `public/toolkit/art/gpa-calculator.webp` (to be made) |
+| `/it/toolkit/orari-alba-tramonto/` | sunrise-sunset-calculator | `public/toolkit/art/sunrise-sunset-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-tempo-di-guida/` | driving-time-calculator | `public/toolkit/art/driving-time-calculator.webp` (to be made) |
+| `/it/toolkit/autonomia-auto-elettrica/` | ev-range-calculator | `public/toolkit/art/ev-range-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-tariffa-taxi/` | taxi-fare-calculator | `public/toolkit/art/taxi-fare-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-bonus-pro-rata/` | bonus-proration-calculator | `public/toolkit/art/bonus-proration-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-ferie-maturate/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
+| `/it/toolkit/misure-bagaglio/` | baggage-size-calculator | `public/toolkit/art/baggage-size-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-inflazione/` | inflation-calculator | `public/toolkit/art/inflation-calculator.webp` (to be made) |
+| `/it/toolkit/pianificatore-viaggio-in-auto/` | road-trip-planner | `public/toolkit/art/road-trip-planner.webp` (to be made) |
+| `/it/toolkit/nota-spese-trasferta/` | travel-expense-report-calculator | `public/toolkit/art/travel-expense-report-calculator.webp` (to be made) |
+| `/it/toolkit/controllo-sovrapposizioni-itinerario/` | itinerary-overlap-checker | `public/toolkit/art/itinerary-overlap-checker.webp` (to be made) |
+| `/it/toolkit/temperatura-percepita/` | feels-like-temperature-calculator | `public/toolkit/art/feels-like-temperature-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-iva-scorporo/` | sales-tax-vat-calculator | `public/toolkit/art/sales-tax-vat-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-estinzione-debito/` | debt-payoff-calculator | `public/toolkit/art/debt-payoff-calculator.webp` (to be made) |
+| `/it/toolkit/quanto-posso-spendere-per-casa/` | home-affordability-calculator | `public/toolkit/art/home-affordability-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-margine-ricarico/` | margin-calculator | `public/toolkit/art/margin-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-piastrelle/` | tile-calculator | `public/toolkit/art/tile-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-punto-di-rugiada/` | dew-point-calculator | `public/toolkit/art/dew-point-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-velocita-distanza-tempo/` | speed-distance-time-calculator | `public/toolkit/art/speed-distance-time-calculator.webp` (to be made) |
+| `/it/toolkit/oroscopo-cinese-calcolo/` | chinese-zodiac-calculator | `public/toolkit/art/chinese-zodiac-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-patrimonio-netto/` | net-worth-calculator | `public/toolkit/art/net-worth-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-pittura-pareti/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-carta-da-parati/` | wallpaper-calculator | `public/toolkit/art/wallpaper-calculator.webp` (to be made) |
+| `/it/toolkit/eta-cane-anni-umani/` | dog-age-calculator | `public/toolkit/art/dog-age-calculator.webp` (to be made) |
+| `/it/toolkit/orari-preghiera/` | prayer-times-calculator | `public/toolkit/art/prayer-times-calculator.webp` (to be made) |
+| `/it/toolkit/interessi-carta-di-credito/` | credit-card-interest-calculator | `public/toolkit/art/credit-card-interest-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-sip-pac/` | sip-calculator | `public/toolkit/art/sip-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-deposito-ricorrente/` | recurring-deposit-calculator | `public/toolkit/art/recurring-deposit-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-swp-decumulo/` | swp-calculator | `public/toolkit/art/swp-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-certificato-di-deposito/` | cd-calculator | `public/toolkit/art/cd-calculator.webp` (to be made) |
+| `/it/toolkit/spese-chiusura-acquisto-casa/` | closing-cost-calculator | `public/toolkit/art/closing-cost-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-rendita/` | annuity-calculator | `public/toolkit/art/annuity-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-asfalto/` | asphalt-calculator | `public/toolkit/art/asphalt-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-volume-piscina/` | pool-volume-calculator | `public/toolkit/art/pool-volume-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-decking/` | deck-calculator | `public/toolkit/art/deck-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-recinzione/` | fence-calculator | `public/toolkit/art/fence-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-prato-a-rotoli/` | sod-calculator | `public/toolkit/art/sod-calculator.webp` (to be made) |
+| `/it/toolkit/calcolo-cartongesso/` | drywall-calculator | `public/toolkit/art/drywall-calculator.webp` (to be made) |
 | `/de/toolkit/spritkostenrechner/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-paliwa/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |
 | `/pt/toolkit/calculadora-de-combustivel/` | road-trip-fuel-cost-calculator | `public/toolkit/art/road-trip-fuel-cost-calculator.webp` (existing) |

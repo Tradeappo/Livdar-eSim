@@ -152,7 +152,11 @@ test('publication: production routes, indexes and links in hreflang exactly the 
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 380 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
-  assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id', 'fr']);
+  // In preview every localized page is linked: English first, then each language with a page.
+  const withPage = LOCALIZED_PAGES.filter((p) => p.enSlug === 'nearest-airport-finder').map((p) => p.lang);
+  assert.equal(alt[0][0], 'en');
+  assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...withPage].sort());
+  assert.ok(['de', 'es', 'pl', 'pt', 'ja', 'id'].every((l) => withPage.includes(l)), 'hand-written languages stay');
 });
 
 test('interface strings are complete in every language and carry no dash variants', () => {
