@@ -34013,6 +34013,7 @@
       "cta": "work",
       "related": [
         "board-foot-calculator",
+        "cord-wood-calculator",
         "density-calculator",
         "deck-calculator",
         "metal-weight-calculator"
@@ -42507,6 +42508,3306 @@
         "molecular-weight-calculator",
         "percent-yield-calculator",
         "molarity-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF001",
+      "slug": "density-altitude-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "travel",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfDensityAltitude",
+      "riskClass": "low",
+      "name": "Density Altitude Calculator",
+      "title": "Density Altitude Calculator: From Altimeter and Temperature | LIVDAR",
+      "inputs": [
+        {
+          "name": "elevUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "elevation",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "altUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "altInHg",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "altHpa",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tempUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "tempC",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tempF",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "humidity",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "dewC",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dewF",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "air-pressure-at-altitude-calculator",
+        "crosswind-calculator",
+        "dew-point-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF002",
+      "slug": "air-pressure-at-altitude-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "travel",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfAirPressure",
+      "riskClass": "low",
+      "name": "Air Pressure at Altitude Calculator",
+      "title": "Air Pressure at Altitude Calculator: hPa, psi and inHg | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "altM",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "altFt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "seaLevel",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "seaTemp",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "density-altitude-calculator",
+        "boiling-point-calculator",
+        "pressure-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF003",
+      "slug": "crosswind-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "travel",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfCrosswind",
+      "riskClass": "low",
+      "name": "Crosswind Calculator",
+      "title": "Crosswind Calculator: Runway Crosswind and Headwind | LIVDAR",
+      "inputs": [
+        {
+          "name": "runway",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "windDir",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "windSpeed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gust",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "speedUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "density-altitude-calculator",
+        "flight-distance-calculator",
+        "angle-of-elevation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF004",
+      "slug": "absolute-humidity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfAbsoluteHumidity",
+      "riskClass": "low",
+      "name": "Absolute Humidity Calculator",
+      "title": "Absolute Humidity Calculator: g/m³ from Temperature and RH | LIVDAR",
+      "inputs": [
+        {
+          "name": "tempUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "tempC",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tempF",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pressure",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dew-point-calculator",
+        "feels-like-temperature-calculator",
+        "density-altitude-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF005",
+      "slug": "activation-energy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfActivationEnergy",
+      "riskClass": "low",
+      "name": "Activation Energy Calculator",
+      "title": "Activation Energy Calculator: Arrhenius Equation | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "tempUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "t1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "t1k",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "k1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "t2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "t2k",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "k2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ea",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "half-life-calculator",
+        "ideal-gas-law-calculator",
+        "beer-lambert-law-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF006",
+      "slug": "beer-lambert-law-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBeerLambert",
+      "riskClass": "low",
+      "name": "Beer-Lambert Law Calculator",
+      "title": "Beer-Lambert Law Calculator: Absorbance and Concentration | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "epsilon",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "l",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "concentration-calculator",
+        "molarity-calculator",
+        "activation-energy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF007",
+      "slug": "annealing-temperature-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfAnnealing",
+      "riskClass": "low",
+      "name": "Annealing Temperature Calculator",
+      "title": "Annealing Temperature Calculator: PCR Primer Tm and Ta | LIVDAR",
+      "inputs": [
+        {
+          "name": "forward",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "reverse",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "productLength",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "productGc",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "saltMm",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "molarity-calculator",
+        "concentration-calculator",
+        "activation-energy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF008",
+      "slug": "angle-of-impact-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfAngleOfImpact",
+      "riskClass": "low",
+      "name": "Angle of Impact Calculator",
+      "title": "Angle of Impact Calculator: Stain Width and Length | LIVDAR",
+      "inputs": [
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "angle-of-elevation-calculator",
+        "angle-of-incidence-calculator",
+        "law-of-sines-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF009",
+      "slug": "bit-shift-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBitShift",
+      "riskClass": "low",
+      "name": "Bit Shift Calculator",
+      "title": "Bit Shift Calculator: Left, Right, Arithmetic and Rotate | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "op",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "number-base-converter",
+        "chmod-calculator",
+        "binary-to-text-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF010",
+      "slug": "chmod-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfChmod",
+      "riskClass": "low",
+      "name": "Chmod Calculator",
+      "title": "Chmod Calculator: Octal and Symbolic File Permissions | LIVDAR",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "octal",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "symbolic",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "number-base-converter",
+        "bit-shift-calculator",
+        "ip-subnet-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF011",
+      "slug": "birthday-paradox-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBirthday",
+      "riskClass": "low",
+      "name": "Birthday Paradox Calculator",
+      "title": "Birthday Paradox Calculator: Chance of a Shared Birthday | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "targetPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "probability-calculator",
+        "leap-year-checker",
+        "age-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF012",
+      "slug": "bc-to-ad-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBcToAd",
+      "riskClass": "low",
+      "name": "BC to AD Calculator",
+      "title": "BC to AD Calculator: Years Between BC and AD Dates | LIVDAR",
+      "inputs": [
+        {
+          "name": "fromYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "fromEra",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "toYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "toEra",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "age-calculator",
+        "leap-year-checker",
+        "easter-date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF013",
+      "slug": "easter-date-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfEaster",
+      "riskClass": "low",
+      "name": "Easter Date Calculator",
+      "title": "Easter Date Calculator: Western and Orthodox Easter | LIVDAR",
+      "inputs": [
+        {
+          "name": "year",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "day-of-the-week-calculator",
+        "days-between-dates-calculator",
+        "bc-to-ad-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF014",
+      "slug": "alcohol-by-volume-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfAbv",
+      "riskClass": "low",
+      "name": "Alcohol by Volume Calculator",
+      "title": "Alcohol by Volume Calculator: ABV, Mixing and Dilution | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "og",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fg",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "a1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "a2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v3",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "a3",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fromAbv",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "toAbv",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "mixing-ratio-calculator",
+        "concentration-calculator",
+        "brine-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF015",
+      "slug": "brine-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBrine",
+      "riskClass": "low",
+      "name": "Brine Calculator",
+      "title": "Brine Calculator: Salt for a Percentage Brine | LIVDAR",
+      "inputs": [
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "waterUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "water",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "meatUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "meat",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "bacon-curing-calculator",
+        "recipe-scaler",
+        "pool-salt-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF016",
+      "slug": "bacon-curing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBaconCure",
+      "riskClass": "regulated",
+      "name": "Bacon Curing Calculator",
+      "title": "Bacon Curing Calculator: Cure #1, Salt and Sugar by Weight | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "saltPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "nitritePpm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "curePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sugarPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "brine-calculator",
+        "roast-cooking-time-calculator",
+        "recipe-scaler"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF017",
+      "slug": "bakers-percentage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBakers",
+      "riskClass": "low",
+      "name": "Baker’s Percentage Calculator",
+      "title": "Baker’s Percentage Calculator: Hydration and Weights | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "flour",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "water",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "yeast",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "other",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dough",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "waterPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "saltPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "yeastPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "recipe-scaler",
+        "coffee-ratio-calculator",
+        "percentage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF018",
+      "slug": "coffee-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfCoffeeRatio",
+      "riskClass": "low",
+      "name": "Coffee Ratio Calculator",
+      "title": "Coffee Ratio Calculator: Coffee to Water for Any Brew | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "waterUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "water",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "coffee",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratio",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "ratio-calculator",
+        "bakers-percentage-calculator",
+        "recipe-scaler"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF019",
+      "slug": "audiobook-speed-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfAudiobook",
+      "riskClass": "low",
+      "name": "Audiobook Speed Calculator",
+      "title": "Audiobook Speed Calculator: Listening Time at 1.5x or 2x | LIVDAR",
+      "inputs": [
+        {
+          "name": "hours",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "minutes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perDay",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "time-calculator",
+        "bpm-calculator",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF020",
+      "slug": "bowling-average-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBowling",
+      "riskClass": "low",
+      "name": "Bowling Average Calculator",
+      "title": "Bowling Average Calculator: Average and League Handicap | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "scores",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "totalPins",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "games",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "average-calculator",
+        "batting-average-calculator",
+        "earned-run-average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF021",
+      "slug": "earned-run-average-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfEra",
+      "riskClass": "low",
+      "name": "Earned Run Average Calculator",
+      "title": "ERA Calculator: Earned Run Average and WHIP | LIVDAR",
+      "inputs": [
+        {
+          "name": "earnedRuns",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "innings",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "outs",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gameInnings",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hits",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "walks",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "batting-average-calculator",
+        "bowling-average-calculator",
+        "average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF022",
+      "slug": "dunk-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfDunk",
+      "riskClass": "low",
+      "name": "Dunk Calculator",
+      "title": "Dunk Calculator: Vertical Jump Needed to Dunk | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "reach",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rim",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "clearance",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "bowling-average-calculator",
+        "feet-to-inches",
+        "free-fall-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QF023",
+      "slug": "bpm-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2sci",
+      "engine": "EVERYDAY",
+      "function": "qfBpm",
+      "riskClass": "low",
+      "name": "BPM Calculator",
+      "title": "BPM Calculator: Tempo and Delay Times in ms | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "beats",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bpm",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "musical-note-frequency-calculator",
+        "audiobook-speed-calculator",
+        "time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE001",
+      "slug": "pool-shock-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qePoolShock",
+      "riskClass": "low",
+      "name": "Pool Shock Calculator",
+      "title": "Pool Shock Calculator: How Much Shock for Your Pool | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "product",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "pool-volume-calculator",
+        "pool-salt-calculator",
+        "water-heating-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE002",
+      "slug": "pool-table-room-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qePoolTableRoom",
+      "riskClass": "low",
+      "name": "Pool Table Room Size Calculator",
+      "title": "Pool Table Room Size Calculator: Room for a Full Stroke | LIVDAR",
+      "inputs": [
+        {
+          "name": "table",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "roomLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "roomWidth",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "area-calculator",
+        "rectangle-calculator",
+        "feet-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE003",
+      "slug": "roof-truss-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeRoofTruss",
+      "riskClass": "low",
+      "name": "Roof Truss Calculator",
+      "title": "Roof Truss Calculator: Chords, Webs and Number of Trusses | LIVDAR",
+      "inputs": [
+        {
+          "name": "type",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "span",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overhang",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buildingLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "roof-pitch-calculator",
+        "roofing-calculator",
+        "gambrel-roof-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE004",
+      "slug": "gambrel-roof-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeGambrel",
+      "riskClass": "low",
+      "name": "Gambrel Roof Calculator",
+      "title": "Gambrel Roof Calculator: Barn Rafters, Angles and Height | LIVDAR",
+      "inputs": [
+        {
+          "name": "layout",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "span",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lowerAngle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "upperAngle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "breakRun",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "roof-truss-calculator",
+        "roof-pitch-calculator",
+        "regular-polygon-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE005",
+      "slug": "birdsmouth-cut-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBirdsmouth",
+      "riskClass": "low",
+      "name": "Birdsmouth Cut Calculator",
+      "title": "Birdsmouth Cut Calculator: Seat Cut, Heel Cut and Depth | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "seat",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "roof-pitch-calculator",
+        "roof-truss-calculator",
+        "right-triangle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE006",
+      "slug": "water-heating-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeWaterHeating",
+      "riskClass": "low",
+      "name": "Water Heating Calculator",
+      "title": "Water Heating Calculator: Time, kWh and Cost to Heat Water | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tempUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "startC",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetC",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "startF",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetF",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "power",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "specific-heat-calculator",
+        "electricity-cost-calculator",
+        "heating-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE007",
+      "slug": "beam-deflection-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBeamDeflection",
+      "riskClass": "low",
+      "name": "Beam Deflection Calculator",
+      "title": "Beam Deflection Calculator: Simply Supported and Cantilever | LIVDAR",
+      "inputs": [
+        {
+          "name": "support",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "span",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "load",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "e",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "section",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "h",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dOuter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dInner",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inertia",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "bending-stress-calculator",
+        "lumber-weight-calculator",
+        "metal-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE008",
+      "slug": "bending-stress-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBendingStress",
+      "riskClass": "low",
+      "name": "Bending Stress Calculator",
+      "title": "Bending Stress Calculator: σ = Mc/I for Beams and Bars | LIVDAR",
+      "inputs": [
+        {
+          "name": "moment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "section",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "h",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dOuter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dInner",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inertia",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "allowable",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "beam-deflection-calculator",
+        "pressure-calculator",
+        "metal-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE009",
+      "slug": "bolt-torque-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBoltTorque",
+      "riskClass": "low",
+      "name": "Bolt Torque Calculator",
+      "title": "Bolt Torque Calculator: Tightening Torque from Preload | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameterMm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameterIn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tpi",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "k",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "proofMpa",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "proofKsi",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pctProof",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "preloadKn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "preloadLbf",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "bolt-circle-calculator",
+        "pressure-calculator",
+        "metal-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE010",
+      "slug": "bolt-circle-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBoltCircle",
+      "riskClass": "low",
+      "name": "Bolt Circle Calculator",
+      "title": "Bolt Circle Calculator: Hole Coordinates and Spacing | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "holes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cx",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cy",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "circle-calculator",
+        "regular-polygon-calculator",
+        "bolt-torque-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE011",
+      "slug": "cord-wood-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeCordWood",
+      "riskClass": "low",
+      "name": "Cord Wood Calculator",
+      "title": "Cord Wood Calculator: Cords and Face Cords in a Stack | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depthIn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depthCm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "board-foot-calculator",
+        "volume-converter",
+        "lumber-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE012",
+      "slug": "balloon-arch-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBalloonArch",
+      "riskClass": "low",
+      "name": "Balloon Arch Calculator",
+      "title": "Balloon Arch Calculator: How Many Balloons for an Arch | LIVDAR",
+      "inputs": [
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pitch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perCluster",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "ellipse-calculator",
+        "arch-calculator",
+        "circle-skirt-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE013",
+      "slug": "bowl-segment-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBowlSegment",
+      "riskClass": "low",
+      "name": "Segmented Bowl Calculator",
+      "title": "Segmented Bowl Calculator: Miter Angle and Segment Size | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "segments",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kerf",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "regular-polygon-calculator",
+        "circle-calculator",
+        "board-foot-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE014",
+      "slug": "circle-skirt-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeCircleSkirt",
+      "riskClass": "low",
+      "name": "Circle Skirt Calculator",
+      "title": "Circle Skirt Calculator: Waist Radius and Fabric Size | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "type",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "waist",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "seam",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hem",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "circle-calculator",
+        "circle-sector-calculator",
+        "cross-stitch-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE015",
+      "slug": "cross-stitch-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeCrossStitch",
+      "riskClass": "low",
+      "name": "Cross Stitch Calculator",
+      "title": "Cross Stitch Calculator: Design Size and Fabric to Cut | LIVDAR",
+      "inputs": [
+        {
+          "name": "stitchesW",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "stitchesH",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "over",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "margin",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "ppi-calculator",
+        "aspect-ratio-calculator",
+        "circle-skirt-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE016",
+      "slug": "clay-shrinkage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeClayShrinkage",
+      "riskClass": "low",
+      "name": "Clay Shrinkage Calculator",
+      "title": "Clay Shrinkage Calculator: Shrinkage Rate and Size to Make | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wet",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fired",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shrink",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "percent-difference-calculator",
+        "percentage-calculator",
+        "bowl-segment-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE017",
+      "slug": "carburetor-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeCarbSize",
+      "riskClass": "low",
+      "name": "Carburetor Size Calculator",
+      "title": "Carburetor Size Calculator: Engine CFM from Size and RPM | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "displacement",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rpm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ve",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "engine-displacement-calculator",
+        "cfm-calculator",
+        "engine-horsepower-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE018",
+      "slug": "chain-length-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeChainLength",
+      "riskClass": "low",
+      "name": "Chain Length Calculator",
+      "title": "Chain Length Calculator: Roller Chain Links and Length | LIVDAR",
+      "inputs": [
+        {
+          "name": "pitch",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "teeth1",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "teeth2",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "centre",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "bike-gear-ratio-calculator",
+        "rpm-converter",
+        "bolt-circle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE019",
+      "slug": "curtain-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeCurtainSize",
+      "riskClass": "low",
+      "name": "Curtain Size Calculator",
+      "title": "Curtain Size Calculator: Rod Width, Panels and Length | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "windowWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extension",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fullness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "panelWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rodHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "clearance",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "wallpaper-calculator",
+        "paint-calculator",
+        "area-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE020",
+      "slug": "depth-of-field-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeDepthOfField",
+      "riskClass": "low",
+      "name": "Depth of Field Calculator",
+      "title": "Depth of Field Calculator: Near, Far and Hyperfocal | LIVDAR",
+      "inputs": [
+        {
+          "name": "focal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aperture",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sensor",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "coc",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "focal-length-calculator",
+        "exposure-calculator",
+        "aspect-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QE021",
+      "slug": "battery-charge-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2build",
+      "engine": "EVERYDAY",
+      "function": "qeBatteryCharge",
+      "riskClass": "low",
+      "name": "Battery Charge Time Calculator",
+      "title": "Battery Charge Time Calculator: How Long to Charge | LIVDAR",
+      "inputs": [
+        {
+          "name": "capUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "chargeUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "charger",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fromPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "toPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "battery-life-calculator",
+        "watt-hour-calculator",
+        "ev-charging-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD001",
+      "slug": "mortgage-points-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdMortgagePoints",
+      "riskClass": "low",
+      "name": "Mortgage Points Calculator",
+      "title": "Mortgage Points Calculator: Break Even on Discount Points | LIVDAR",
+      "inputs": [
+        {
+          "name": "loan",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pointRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "points",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "keepYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "refinance-calculator",
+        "arm-mortgage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD002",
+      "slug": "arm-mortgage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdArm",
+      "riskClass": "low",
+      "name": "ARM Mortgage Calculator",
+      "title": "ARM Calculator: Adjustable Rate Mortgage Payments and Caps | LIVDAR",
+      "inputs": [
+        {
+          "name": "loan",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "initialRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fixedYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "adjustYears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "margin",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "capFirst",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "capPeriodic",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "capLife",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "mortgage-points-calculator",
+        "refinance-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD003",
+      "slug": "price-to-sales-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdPriceToSales",
+      "riskClass": "low",
+      "name": "Price to Sales Ratio Calculator",
+      "title": "Price to Sales Ratio Calculator: P/S and EV to Sales | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shares",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "marketCap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "revenue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "debt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cash",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "financial-ratios-calculator",
+        "dividend-yield-calculator",
+        "stock-profit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD004",
+      "slug": "revenue-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdRevenue",
+      "riskClass": "low",
+      "name": "Revenue Calculator",
+      "title": "Revenue Calculator: Sales Revenue from Price and Units | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "units",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "discountPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "returnsPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "profit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "marginPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "break-even-calculator",
+        "ebit-calculator",
+        "price-to-sales-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD005",
+      "slug": "future-salary-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdFutureSalary",
+      "riskClass": "low",
+      "name": "Future Salary Calculator",
+      "title": "Future Salary Calculator: Pay After Yearly Raises | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "raisePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "inflationPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "pay-raise-calculator",
+        "inflation-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD006",
+      "slug": "commercial-lease-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdCommercialLease",
+      "riskClass": "low",
+      "name": "Commercial Lease Calculator",
+      "title": "Commercial Lease Calculator: Rent per Square Foot and NNN | LIVDAR",
+      "inputs": [
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "nnn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "escalationPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "freeMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "net-effective-rent-calculator",
+        "square-footage-calculator",
+        "cap-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD007",
+      "slug": "lease-mileage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdLeaseMileage",
+      "riskClass": "low",
+      "name": "Lease Mileage Calculator",
+      "title": "Lease Mileage Calculator: Over the Miles and Excess Fee | LIVDAR",
+      "inputs": [
+        {
+          "name": "allowance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "term",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "elapsed",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "driven",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fee",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "car-lease-calculator",
+        "lease-vs-buy-car-calculator",
+        "car-cost-per-km-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD008",
+      "slug": "lead-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdLeadTime",
+      "riskClass": "low",
+      "name": "Lead Time Calculator",
+      "title": "Lead Time Calculator: Lead Time and Reorder Point | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "processing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "production",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "transit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "receiving",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "demand",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "safety",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wip",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "throughput",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cycle-time-calculator",
+        "takt-time-calculator",
+        "dimensional-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD009",
+      "slug": "cycle-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdCycleTime",
+      "riskClass": "low",
+      "name": "Cycle Time Calculator",
+      "title": "Cycle Time Calculator: Seconds per Unit and Output per Hour | LIVDAR",
+      "inputs": [
+        {
+          "name": "shift",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "breaks",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "downtime",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "units",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ideal",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "takt-time-calculator",
+        "lead-time-calculator",
+        "time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD010",
+      "slug": "takt-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdTakt",
+      "riskClass": "low",
+      "name": "Takt Time Calculator",
+      "title": "Takt Time Calculator: Production Pace and Operators | LIVDAR",
+      "inputs": [
+        {
+          "name": "shifts",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "shiftMinutes",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "breaks",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "demand",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "workContent",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cycle-time-calculator",
+        "lead-time-calculator",
+        "time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD011",
+      "slug": "dimensional-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdDimWeight",
+      "riskClass": "low",
+      "name": "Dimensional Weight Calculator",
+      "title": "Dimensional Weight Calculator: Billable Parcel Weight | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "actual",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "divisor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pieces",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "baggage-size-calculator",
+        "moving-volume-calculator",
+        "volume-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD012",
+      "slug": "3d-printing-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qd3dPrint",
+      "riskClass": "low",
+      "name": "3D Printing Cost Calculator",
+      "title": "3D Printing Cost Calculator: Filament and Power per Print | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "grams",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "metres",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spoolPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spoolGrams",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "watts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "energyPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "failPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extra",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "electricity-cost-calculator",
+        "cylinder-volume-calculator",
+        "water-heating-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QD013",
+      "slug": "floor-area-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "j2money",
+      "engine": "EVERYDAY",
+      "function": "qdFar",
+      "riskClass": "low",
+      "name": "Floor Area Ratio Calculator",
+      "title": "Floor Area Ratio Calculator: FAR and Buildable Area | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "lot",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "floorArea",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "far",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "floors",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "square-footage-calculator",
+        "area-calculator",
+        "commercial-lease-calculator"
       ],
       "blocked": null,
       "note": null
