@@ -37457,6 +37457,599 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "RU001",
+      "slug": "capital-gains-tax-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "finance",
+      "family": "uk-tax",
+      "engine": "EVERYDAY",
+      "function": "ruCapitalGains",
+      "riskClass": "regulated",
+      "name": "Capital Gains Tax Calculator (UK, 2026 to 2027)",
+      "title": "Capital Gains Tax Calculator UK 2026/27: 18% and 24% | LIVDAR",
+      "inputs": [
+        {
+          "name": "taxableIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gains",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "lossesYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lossesBf",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "take-home-pay-calculator",
+        "stamp-duty-calculator",
+        "stock-profit-calculator",
+        "plusvalia-municipal-calculator",
+        "car-tax-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU002",
+      "slug": "car-tax-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "transport",
+      "family": "uk-tax",
+      "engine": "EVERYDAY",
+      "function": "ruCarTax",
+      "riskClass": "regulated",
+      "name": "Car Tax Calculator (UK vehicle tax, VED)",
+      "title": "Car Tax Calculator UK: VED by CO2 and List Price | LIVDAR",
+      "inputs": [
+        {
+          "name": "payment",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fuel",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "co2",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "listPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "registered",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "altThreshold",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "company-car-tax-calculator",
+        "car-cost-per-km-calculator",
+        "ev-vs-petrol-cost-calculator",
+        "capital-gains-tax-calculator",
+        "bike-leasing-calculator",
+        "etias-eta-checker"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU003",
+      "slug": "maternity-leave-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "uk-work",
+      "engine": "EVERYDAY",
+      "function": "ruMaternity",
+      "riskClass": "regulated",
+      "name": "Maternity Leave Calculator (UK)",
+      "title": "Maternity Leave Calculator UK: Dates and SMP | LIVDAR",
+      "inputs": [
+        {
+          "name": "due",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "awe",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "service",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "smpRate",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "lel",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "sick-pay-calculator",
+        "due-date-calculator",
+        "pregnancy-week-calculator",
+        "holiday-entitlement-calculator",
+        "parental-benefit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU004",
+      "slug": "notice-period-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "uk-work",
+      "engine": "EVERYDAY",
+      "function": "ruNotice",
+      "riskClass": "regulated",
+      "name": "Notice Period Calculator (UK statutory minimum)",
+      "title": "Notice Period Calculator UK: Statutory Minimum Notice | LIVDAR",
+      "inputs": [
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "given",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "by",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "sick-pay-calculator",
+        "maternity-leave-calculator",
+        "holiday-entitlement-calculator",
+        "leave-accrual-calculator",
+        "business-days-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU005",
+      "slug": "sick-pay-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "uk-work",
+      "engine": "EVERYDAY",
+      "function": "ruSickPay",
+      "riskClass": "regulated",
+      "name": "Sick Pay Calculator (UK Statutory Sick Pay)",
+      "title": "Sick Pay Calculator UK: Statutory Sick Pay (SSP) | LIVDAR",
+      "inputs": [
+        {
+          "name": "awe",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qd",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "daysOff",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "paidWeeks",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "part",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": true
+        },
+        {
+          "name": "earlierEnd",
+          "type": "date",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "maternity-leave-calculator",
+        "notice-period-calculator",
+        "take-home-pay-calculator",
+        "holiday-entitlement-calculator",
+        "overtime-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU006",
+      "slug": "etias-eta-checker",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "travel",
+      "family": "travel-rules",
+      "engine": "EVERYDAY",
+      "function": "ruEta",
+      "riskClass": "regulated",
+      "name": "UK ETA Checker (Electronic Travel Authorisation)",
+      "title": "UK ETA Checker: Who Needs One, Cost and Validity | LIVDAR",
+      "inputs": [
+        {
+          "name": "passport",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "nationality",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "permission",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "irish",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
+          "name": "purpose",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "route",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "travellers",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "apply",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "expiry",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "passport-validity-checker",
+        "international-driving-permit-checker",
+        "pet-travel-document-checklist",
+        "days-between-dates-calculator",
+        "car-tax-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU007",
+      "slug": "inheritance-share-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "finance",
+      "family": "germany-law",
+      "engine": "EVERYDAY",
+      "function": "ruInheritance",
+      "riskClass": "regulated",
+      "name": "Inheritance Share Calculator (Germany, no will)",
+      "title": "Inheritance Share Calculator Germany: Spouse Share | LIVDAR",
+      "inputs": [
+        {
+          "name": "law",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "will",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "regime",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "relatives",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "children",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "bike-leasing-calculator",
+        "plusvalia-municipal-calculator",
+        "statutory-pension-calculator",
+        "commuter-allowance-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU008",
+      "slug": "bike-leasing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "germany-tax",
+      "engine": "EVERYDAY",
+      "function": "ruBikeLeasing",
+      "riskClass": "regulated",
+      "name": "Bike Leasing Calculator (Germany, Dienstrad)",
+      "title": "Bike Leasing Calculator Germany: Dienstrad Benefit | LIVDAR",
+      "inputs": [
+        {
+          "name": "setup",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "listPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "benefitPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "insurance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "subsidy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "buyout",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "company-car-tax-calculator",
+        "commuter-allowance-calculator",
+        "bike-commute-savings-calculator",
+        "car-tax-calculator",
+        "inheritance-share-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RU009",
+      "slug": "plusvalia-municipal-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "ruPlusvalia",
+      "riskClass": "regulated",
+      "name": "Plusvalía Municipal Calculator (Spain, IIVTNU)",
+      "title": "Plusvalía Municipal Calculator Spain: IIVTNU | LIVDAR",
+      "inputs": [
+        {
+          "name": "acquired",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "transfer",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "land",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "reduction",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "coefSource",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "coefficient",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bonus",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "useReal",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "purchase",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sale",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "landShare",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "capital-gains-tax-calculator",
+        "stamp-duty-calculator",
+        "inheritance-share-calculator",
+        "deposit-return-deadline-calculator",
+        "late-payment-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
