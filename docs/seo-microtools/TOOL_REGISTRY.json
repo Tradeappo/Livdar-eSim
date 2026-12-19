@@ -4546,7 +4546,8 @@
       "related": [
         "quote-comparison-calculator",
         "relocation-budget-calculator",
-        "moving-checklist-generator"
+        "moving-checklist-generator",
+        "container-loading-calculator"
       ],
       "blocked": null,
       "note": null
@@ -51175,6 +51176,1946 @@
         "jet-lag-calculator",
         "sea-temperature-by-month",
         "frost-date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR001",
+      "slug": "acres-per-hour-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khAcresPerHour",
+      "riskClass": "low",
+      "name": "Acres per Hour Calculator",
+      "title": "Acres per Hour Calculator: Field Capacity | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "price-per-acre-calculator",
+        "square-feet-to-acres",
+        "round-pen-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR002",
+      "slug": "pond-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khPond",
+      "riskClass": "low",
+      "name": "Pond Calculator",
+      "title": "Pond Calculator: Volume, Liner Size and Pump Flow | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overlap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "turnover",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "pool-volume-calculator",
+        "bean-bag-filling-calculator",
+        "psi-to-gpm-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR003",
+      "slug": "draw-length-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khDrawLength",
+      "riskClass": "low",
+      "name": "Draw Length Calculator",
+      "title": "Draw Length Calculator: Archery Draw from Arm Span | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "span",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "fishing-reel-line-capacity-calculator",
+        "cm-to-inches",
+        "length-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR004",
+      "slug": "cake-pricing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "finance",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khCakePrice",
+      "riskClass": "low",
+      "name": "Cake Pricing Calculator",
+      "title": "Cake Pricing Calculator: What to Charge for a Cake | LIVDAR",
+      "inputs": [
+        {
+          "name": "ingredients",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "packaging",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overheadPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "markupPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "servings",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "margin-calculator",
+        "recipe-scaler",
+        "popcorn-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR005",
+      "slug": "toilet-paper-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khToiletPaper",
+      "riskClass": "low",
+      "name": "Toilet Paper Calculator",
+      "title": "Toilet Paper Calculator: How Long Will It Last? | LIVDAR",
+      "inputs": [
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "perDay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sheetsPerRoll",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "rolls",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "diaper-calculator",
+        "unit-price-calculator",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR006",
+      "slug": "popcorn-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khPopcorn",
+      "riskClass": "low",
+      "name": "Popcorn Calculator",
+      "title": "Popcorn Calculator: Kernels for Your Crowd | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "perPerson",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratio",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "pizza-party-calculator",
+        "bbq-party-calculator",
+        "egg-boiling-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR007",
+      "slug": "fishing-reel-line-capacity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khReelCapacity",
+      "riskClass": "low",
+      "name": "Fishing Reel Line Capacity Calculator",
+      "title": "Fishing Reel Line Capacity Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "lenUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diaUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rated",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratedDia",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newDia",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "draw-length-calculator",
+        "meters-to-yards",
+        "cylinder-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR008",
+      "slug": "round-pen-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khRoundPen",
+      "riskClass": "low",
+      "name": "Round Pen Calculator",
+      "title": "Round Pen Calculator: Panels and Diameter | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "panels",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "panelLength",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "fence-calculator",
+        "circle-calculator",
+        "acres-per-hour-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR009",
+      "slug": "sealant-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khSealant",
+      "riskClass": "low",
+      "name": "Sealant Calculator",
+      "title": "Sealant Calculator: Caulk Cartridges for a Joint | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "profile",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cartridge",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "tile-calculator",
+        "gallons-per-square-foot-calculator",
+        "half-square-triangle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR010",
+      "slug": "bbq-party-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khBbq",
+      "riskClass": "low",
+      "name": "BBQ Party Calculator",
+      "title": "BBQ Party Calculator: Meat and Sides per Person | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "adults",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "children",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "childPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "meat",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "yieldPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sides",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buns",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "taco-bar-calculator",
+        "popcorn-calculator",
+        "cake-pricing-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR011",
+      "slug": "diaper-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "finance",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khDiaper",
+      "riskClass": "low",
+      "name": "Diaper Calculator",
+      "title": "Diaper Calculator: How Many Diapers and What They Cost | LIVDAR",
+      "inputs": [
+        {
+          "name": "perDay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "packSize",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "packPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "toilet-paper-calculator",
+        "unit-price-calculator",
+        "budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR012",
+      "slug": "bean-bag-filling-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khBeanBag",
+      "riskClass": "low",
+      "name": "Bean Bag Filling Calculator",
+      "title": "Bean Bag Filling Calculator: Litres of Beads | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fillPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bagUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bagSize",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "cylinder-volume-calculator",
+        "sphere-volume-calculator",
+        "pond-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR013",
+      "slug": "egg-boiling-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khEggBoil",
+      "riskClass": "low",
+      "name": "Egg Boiling Time Calculator",
+      "title": "Egg Boiling Time Calculator: Soft or Hard Boiled | LIVDAR",
+      "inputs": [
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "startTemp",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "yolk",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "altUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "altitude",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "boiling-point-calculator",
+        "vapor-pressure-of-water-calculator",
+        "popcorn-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR014",
+      "slug": "gallons-per-square-foot-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khCoverage",
+      "riskClass": "low",
+      "name": "Gallons per Square Foot Calculator",
+      "title": "Gallons per Square Foot Calculator: Coverage Rate | LIVDAR",
+      "inputs": [
+        {
+          "name": "rateUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "areaUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "paint-calculator",
+        "square-footage-calculator",
+        "sealant-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QR015",
+      "slug": "half-square-triangle-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2home",
+      "engine": "EVERYDAY",
+      "function": "khHst",
+      "riskClass": "low",
+      "name": "Half Square Triangle Calculator",
+      "title": "Half Square Triangle Calculator: HST Cut Size | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "finished",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "seam",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "trim",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "quilt-calculator",
+        "quilt-binding-calculator",
+        "sealant-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS001",
+      "slug": "speed-of-light-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksLight",
+      "riskClass": "low",
+      "name": "Speed of Light Calculator",
+      "title": "Speed of Light Calculator: Light Travel Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "speed-of-sound-calculator",
+        "wavelength-frequency-calculator",
+        "antipode-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS002",
+      "slug": "antipode-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksAntipode",
+      "riskClass": "low",
+      "name": "Antipode Calculator",
+      "title": "Antipode Calculator: Opposite Side of the Earth | LIVDAR",
+      "inputs": [
+        {
+          "name": "lat",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lon",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "flight-distance-calculator",
+        "time-zone-converter",
+        "speed-of-light-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS003",
+      "slug": "cell-doubling-time-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksDoubling",
+      "riskClass": "low",
+      "name": "Cell Doubling Time Calculator",
+      "title": "Cell Doubling Time Calculator: Growth Rate | LIVDAR",
+      "inputs": [
+        {
+          "name": "n0",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "exponential-growth-calculator",
+        "half-life-calculator",
+        "dpmo-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS004",
+      "slug": "countersink-depth-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksCountersink",
+      "riskClass": "low",
+      "name": "Countersink Depth Calculator",
+      "title": "Countersink Depth Calculator: Depth for a Diameter | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hole",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "clearance-hole-calculator",
+        "thread-pitch-calculator",
+        "taper-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS005",
+      "slug": "natural-gas-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksNatGas",
+      "riskClass": "low",
+      "name": "Natural Gas Converter",
+      "title": "Natural Gas Converter: m³, ccf, kWh and Therms | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hvUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hv",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "correction",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "energy-converter",
+        "heating-cost-calculator",
+        "btu-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS006",
+      "slug": "psi-to-gpm-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksPsiGpm",
+      "riskClass": "low",
+      "name": "PSI to GPM Calculator",
+      "title": "PSI to GPM Calculator: Flow from Pressure | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pressure",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "flow",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cd",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "flow-rate-calculator",
+        "psi-to-bar",
+        "pipe-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS007",
+      "slug": "vapor-pressure-of-water-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksVaporPressure",
+      "riskClass": "low",
+      "name": "Vapour Pressure of Water Calculator",
+      "title": "Vapour Pressure of Water Calculator (IAPWS-IF97) | LIVDAR",
+      "inputs": [
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "temp",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rh",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "boiling-point-calculator",
+        "natural-gas-converter",
+        "psi-to-gpm-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS008",
+      "slug": "capacitor-energy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksCapEnergy",
+      "riskClass": "low",
+      "name": "Capacitor Energy Calculator",
+      "title": "Capacitor Energy Calculator: E = ½ C V² | LIVDAR",
+      "inputs": [
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "v",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vMin",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "battery-life-calculator",
+        "duty-cycle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS009",
+      "slug": "diamond-carat-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksDiamond",
+      "riskClass": "low",
+      "name": "Diamond Carat Calculator",
+      "title": "Diamond Carat Calculator: Weight from mm Size | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "carat",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "gold-value-calculator",
+        "ring-size-converter",
+        "mesh-to-micron-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS010",
+      "slug": "mesh-to-micron-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksMesh",
+      "riskClass": "low",
+      "name": "Mesh to Micron Converter",
+      "title": "Mesh to Micron Converter: Sieve Size Chart | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mesh",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "micron",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "soil-calculator",
+        "diamond-carat-calculator",
+        "length-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS011",
+      "slug": "carbon-equivalent-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksCarbonEq",
+      "riskClass": "low",
+      "name": "Carbon Equivalent Calculator",
+      "title": "Carbon Equivalent Calculator: CE, Pcm and CET | LIVDAR",
+      "inputs": [
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "si",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cr",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mo",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ni",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cu",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "clearance-hole-calculator",
+        "thermal-expansion-calculator",
+        "density-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS012",
+      "slug": "clearance-hole-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksClearance",
+      "riskClass": "low",
+      "name": "Clearance Hole Calculator",
+      "title": "Clearance Hole Calculator: Metric Bolts (ISO 273) | LIVDAR",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "thread-pitch-calculator",
+        "countersink-depth-calculator",
+        "carbon-equivalent-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QS013",
+      "slug": "container-loading-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2sci",
+      "engine": "EVERYDAY",
+      "function": "ksContainer",
+      "riskClass": "low",
+      "name": "Container Loading Calculator",
+      "title": "Container Loading Calculator: Boxes per Container | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "cl",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cw",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ch",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payload",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bl",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bw",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boxWeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "upright",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "moving-volume-calculator",
+        "cubic-meter-calculator",
+        "baggage-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT001",
+      "slug": "impact-factor-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktImpactFactor",
+      "riskClass": "low",
+      "name": "Impact Factor Calculator",
+      "title": "Impact Factor Calculator: Journal Impact Factor | LIVDAR",
+      "inputs": [
+        {
+          "name": "cites1",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cites2",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "items1",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "items2",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cites5",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "items5",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cell-doubling-time-calculator",
+        "number-to-million-converter",
+        "dpmo-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT002",
+      "slug": "number-to-million-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktMillion",
+      "riskClass": "low",
+      "name": "Number to Million Converter",
+      "title": "Number to Million Converter: Billion, Lakh, Crore | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "place-value-calculator",
+        "number-to-words-converter",
+        "scientific-notation-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT003",
+      "slug": "ram-latency-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktRamLatency",
+      "riskClass": "low",
+      "name": "RAM Latency Calculator",
+      "title": "RAM Latency Calculator: True Latency in ns | LIVDAR",
+      "inputs": [
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cl",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "trcd",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "trp",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cl2",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "data-transfer-rate-converter",
+        "frequency-converter",
+        "audio-file-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT004",
+      "slug": "audio-file-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktAudioSize",
+      "riskClass": "low",
+      "name": "Audio File Size Calculator",
+      "title": "Audio File Size Calculator: WAV and MP3 Size | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sampleRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bitDepth",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "channels",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "bitrate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "minutes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "video-file-size-calculator",
+        "ram-latency-calculator",
+        "data-size-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT005",
+      "slug": "dpmo-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktDpmo",
+      "riskClass": "low",
+      "name": "DPMO Calculator",
+      "title": "DPMO Calculator: Defects per Million and Sigma Level | LIVDAR",
+      "inputs": [
+        {
+          "name": "defects",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "opportunities",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "shift",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "z-score-calculator",
+        "impact-factor-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT006",
+      "slug": "ip-address-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktIpConvert",
+      "riskClass": "low",
+      "name": "IP Address Converter",
+      "title": "IP Address Converter: IPv4 to Decimal, Binary, Hex | LIVDAR",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ip-subnet-calculator",
+        "number-base-converter",
+        "morse-code-translator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT007",
+      "slug": "morse-code-translator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktMorse",
+      "riskClass": "low",
+      "name": "Morse Code Translator",
+      "title": "Morse Code Translator: Text to Morse and Back | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "wpm",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "binary-to-text-converter",
+        "reverse-text-generator",
+        "ip-address-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT008",
+      "slug": "resolution-scale-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktResScale",
+      "riskClass": "low",
+      "name": "Resolution Scale Calculator",
+      "title": "Resolution Scale Calculator: Render Resolution | LIVDAR",
+      "inputs": [
+        {
+          "name": "width",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "aspect-ratio-calculator",
+        "ppi-calculator",
+        "camera-field-of-view-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT009",
+      "slug": "camera-field-of-view-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktFov",
+      "riskClass": "low",
+      "name": "Camera Field of View Calculator",
+      "title": "Camera Field of View Calculator: Angle and Coverage | LIVDAR",
+      "inputs": [
+        {
+          "name": "sensor",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sw",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "focal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "depth-of-field-calculator",
+        "resolution-scale-calculator",
+        "angle-of-elevation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QT010",
+      "slug": "duty-cycle-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_K_MEASURED",
+      "category": "everyday",
+      "family": "k2tech",
+      "engine": "EVERYDAY",
+      "function": "ktDutyCycle",
+      "riskClass": "low",
+      "name": "Duty Cycle Calculator",
+      "title": "Duty Cycle Calculator: PWM Duty, Frequency and Voltage | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "on",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "off",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vHigh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vLow",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "rms-voltage-calculator",
+        "ohms-law-calculator",
+        "capacitor-energy-calculator"
       ],
       "blocked": null,
       "note": null
