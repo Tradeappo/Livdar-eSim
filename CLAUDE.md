@@ -44,6 +44,14 @@ republication, and never blanket deletion, noindex or redirect. Documentation:
 `docs/atlas.md`, `docs/atlas-scale.md`, `docs/atlas-scale-limits.md`,
 `docs/atlas-private-publication-gate.md`.
 
+## FinOps and deployment guardrails
+
+@AGENTS.md
+
+Apply the FinOps and deployment guardrails before performing infrastructure or build operations.
+The mandatory portfolio rule set is `docs/finops/AGENT-GUARDRAILS.md`: read it before any database, secret or production operation.
+Read `docs/finops/TOOLKIT-CLOUDFLARE.md` before touching the Toolkit's hosting.
+
 ## Portfolio rules (do not restate them here - read them where they live)
 
 - `Tradeappo/seo-data` is the private department repository and holds the shared engineering
