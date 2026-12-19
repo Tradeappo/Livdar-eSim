@@ -12007,6 +12007,253 @@
       "note": null
     },
     {
+      "id": "K0030",
+      "slug": "mg-to-mcg",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "mgMcg",
+      "riskClass": "low",
+      "name": "Milligrams to Micrograms",
+      "title": "Milligrams to Micrograms Converter (mg to µg, and µg to mg) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "bipmSi"
+      ],
+      "cta": "pulse",
+      "related": [
+        "grams-to-kg",
+        "decagrams-to-grams",
+        "grams-to-ounces",
+        "unit-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0031",
+      "slug": "international-grade-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "internationalGrade",
+      "riskClass": "low",
+      "name": "International Grade Converter (German Scale)",
+      "title": "International Grade Converter to the German Scale | LIVDAR",
+      "inputs": [
+        {
+          "name": "best",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "grade",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "kmkGradeFormula"
+      ],
+      "cta": "move",
+      "related": [
+        "german-grade-to-gpa-converter",
+        "german-grade-points-converter",
+        "study-abroad-budget-calculator",
+        "gpa-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0032",
+      "slug": "school-year-by-birthday-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "schoolYear",
+      "riskClass": "low",
+      "name": "School Year by Birthday",
+      "title": "School Year by Birthday Calculator: Japan and England | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "birth",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "at",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "jpSchoolLaw",
+        "govukSchoolYear"
+      ],
+      "cta": "move",
+      "related": [
+        "age-calculator",
+        "japanese-era-converter",
+        "international-school-cost-calculator",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0033",
+      "slug": "tesouro-direto-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "tesouroDireto",
+      "riskClass": "low",
+      "name": "Tesouro Direto Calculator",
+      "title": "Tesouro Direto Calculator: Net Return After IR and Custody | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "title",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ipcaPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "custodyPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "b3TesouroCustody",
+        "brFixedIncomeTax"
+      ],
+      "cta": "move",
+      "related": [
+        "cdb-cdi-calculator",
+        "poupanca-calculator",
+        "compound-interest-calculator",
+        "inflation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0034",
+      "slug": "poupanca-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "poupanca",
+      "riskClass": "low",
+      "name": "Poupanca Calculator",
+      "title": "Poupanca Calculator: Savings Account Yield in Brazil | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthly",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "selicPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "trPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "poupancaRule"
+      ],
+      "cta": "move",
+      "related": [
+        "cdb-cdi-calculator",
+        "tesouro-direto-calculator",
+        "compound-interest-calculator",
+        "savings-goal-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "V0001",
       "slug": "cups-to-quarts",
       "status": "HOLD",
