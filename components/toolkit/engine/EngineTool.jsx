@@ -11,7 +11,9 @@
 // event carries a value the reader typed, a place or a location.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { runTool, resolveDefaults } from '../../../lib/tools-engine/run.js';
+import { resolveDefaults, resultFor } from '../../../lib/tools-engine/run-core.js';
+import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
+import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
@@ -27,7 +29,6 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
-import { clearedField } from '../../../lib/tools-engine/cleared.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -66,18 +67,6 @@ function zoneList() {
   }
 }
 
-// Inputs are kept as the reader typed them (strings for numbers); validate()
-// reads them.
-function toState(tool, values) {
-  const out = {};
-  for (const f of tool.inputs) {
-    const v = values[f.name];
-    if (f.type === 'number' || f.type === 'integer') out[f.name] = v === undefined || v === null ? '' : String(v);
-    else if (f.type === 'list') out[f.name] = (v || []).map((row) => Object.fromEntries(f.item.map((i) => [i.name, row[i.name] === undefined ? '' : (i.type === 'number' || i.type === 'integer' ? String(row[i.name]) : row[i.name])])));
-    else out[f.name] = v;
-  }
-  return out;
-}
 
 function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
   const [q, setQ] = useState(value ? placeLabel(value) : '');
@@ -325,31 +314,15 @@ function ResultView({ tool, result, t }) {
   );
 }
 
-// The server renders the form and the default result, so nothing moves when
-// the script runs (layout shift). Tools whose defaults are the browser's own
-// (today, now, the reader's zone) are rendered with a fixed stand-in date and
-// zone, hidden until the browser has set its own: the box keeps its size and
-// the reader never sees a stale date.
-const STAND_IN = { today: '2026-01-01', nowTime: '09:00', nowExact: '09:00', localZone: 'UTC', seed: '0'.repeat(64) };
 // A fresh 256-bit seed for a random tool (families/random), from the
 // browser's cryptographic generator; it never leaves the page.
 const newSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
-const browserDefaults = (tool) => tool.inputs.some((f) => f.type === 'zone' || (typeof f.default === 'string' && f.default.startsWith('@')));
-function staticState(tool, lang) {
-  const d = resolveDefaults(tool, browserDefaults(tool) ? STAND_IN : {});
-  const money = tool.inputs.find((f) => f.picker === 'currency');
-  if (money) {
-    const L = lang && lang !== 'en' ? languageOf(lang) : null;
-    const pick = tool.productCurrency || (L && L.market ? L.currency : null);
-    if (pick && money.options.some((o) => o.value === pick)) d[money.name] = pick;
-  }
-  return toState(tool, d);
-}
+
 
 // `def` is the tool definition, already in the language of the page, and
 // `l10n` the strings of that language (null on English pages), both passed by
 // the server page: the browser never loads the registry or the language packs.
-export default function EngineTool({ slug, lang, def, l10n = null }) {
+export default function EngineTool({ slug, lang, def, l10n = null, initial = null }) {
   const tool = def;
   const t = useMemo(() => strings(lang && lang !== 'en' ? l10n : null), [lang, l10n]);
   const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
@@ -411,19 +384,21 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
     }
   }, [tool, lang]);
 
+  // The engine function: the core ones are bundled, a family's arrive in its
+  // own chunk. Until then the result is the one the server rendered, as long
+  // as the form still holds the state that result was computed for.
+  const [fn, setFn] = useState(() => engineNow(tool));
+  useEffect(() => {
+    if (fn) return undefined;
+    let live = true;
+    loadEngine(tool).then((f) => { if (live) setFn(() => f); });
+    return () => { live = false; };
+  }, [tool, fn]);
+
   const result = useMemo(() => {
-    if (!state) return null;
-    // Before the place index arrives, the default places carry their own
-    // coordinates: a tool that needs no search shows its result at once.
-    if (tool.needsPlaces && !places) {
-      const r = runTool(tool, state, { places: null });
-      return r.ok ? r : null;
-    }
-    // An emptied field asks to be filled in rather than fall back to its default.
-    const cleared = clearedField(tool, state);
-    if (cleared) return { ok: false, errorCode: 'required', field: cleared };
-    return runTool(tool, state, { places });
-  }, [tool, state, places]);
+    if (!fn) return state === rendered.current ? initial : null;
+    return resultFor(fn, tool, state, places);
+  }, [fn, tool, state, places, initial]);
 
   useEffect(() => {
     if (!result) return;
