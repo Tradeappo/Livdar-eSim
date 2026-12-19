@@ -192,6 +192,11 @@ K0026,meeting-cost-calculator,Meeting Cost,COMPENSATION,meetingCost,HOLD,low,tru
 K0027,commute-time-value-calculator,Commute Time Value,MOBILITY_COST,commuteTimeValue,HOLD,low,true,,false,
 K0028,ev-trip-charging-cost-calculator,EV Trip Charging Cost,MOBILITY_COST,evTripCost,HOLD,low,true,,false,
 K0029,gallons-to-pounds,Gallons to Pounds,UNITS,gallonsPounds,HOLD,low,true,,false,nistUnits usgsWaterDensity greetFuelDensity
+K0030,mg-to-mcg,Milligrams to Micrograms,UNITS,mgMcg,HOLD,low,true,,false,bipmSi
+K0031,international-grade-converter,International Grade Converter (German Scale),EVERYDAY,internationalGrade,HOLD,low,true,,false,kmkGradeFormula
+K0032,school-year-by-birthday-calculator,School Year by Birthday,EVERYDAY,schoolYear,HOLD,low,true,,false,jpSchoolLaw govukSchoolYear
+K0033,tesouro-direto-calculator,Tesouro Direto Calculator,EVERYDAY,tesouroDireto,HOLD,low,true,,false,b3TesouroCustody brFixedIncomeTax
+K0034,poupanca-calculator,Poupanca Calculator,EVERYDAY,poupanca,HOLD,low,true,,false,poupancaRule
 V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,HOLD,low,true,,false,nistUnits
 V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,HOLD,low,true,,false,nistUnits
 V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,HOLD,low,true,,false,nistUnits
