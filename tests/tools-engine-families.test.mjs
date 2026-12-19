@@ -26,9 +26,13 @@ test('families: every family tool is registered once, with a unique id and slug'
 
 for (const t of registered) {
   test(`family tool ${t.slug}: gate, engine, defaults, examples, art, text`, () => {
-    assert.ok(heldOrRecorded(t), `${t.slug} is ${t.status} without a recorded approval`);
+    assert.ok(heldOrRecorded(t) || (t.status === 'BLOCKED' && t.blocked), `${t.slug} is ${t.status} without a recorded approval`);
     assert.ok(ENGINE_FUNCTIONS[t.engineId]?.[t.fn], `engine function ${t.engineId}.${t.fn}`);
-    assert.deepEqual(checkTool(t).checks.filter((c) => !c.pass).map((c) => `${c.id}: ${c.detail}`), []);
+    // risk.reviewed is the publication gate for regulated and health tools: it
+    // may stay open only while the tool is HOLD or BLOCKED (approve.mjs refuses it then).
+    const open = checkTool(t).checks.filter((c) => !c.pass && !(c.id === 'risk.reviewed' && ['HOLD', 'BLOCKED'].includes(t.status)));
+    assert.deepEqual(open.map((c) => `${c.id}: ${c.detail}`), []);
+    if (t.riskClass !== 'low' && t.domainReview !== true) assert.ok(['HOLD', 'BLOCKED'].includes(t.status), `${t.slug}: unreviewed ${t.riskClass} tool must stay HOLD or BLOCKED`);
     assert.ok(FAMILY_ART[t.slug], 'illustration brief');
     for (const r of t.related || []) assert.ok(slugs.has(r), `related ${r}`);
     assert.ok(!DASH.test(JSON.stringify(t)), 'no dash variants');
