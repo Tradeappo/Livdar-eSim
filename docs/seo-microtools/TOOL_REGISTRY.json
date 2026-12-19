@@ -53119,6 +53119,2054 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "QN001",
+      "slug": "futures-contract-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmFutures",
+      "riskClass": "low",
+      "name": "Futures Contract Calculator",
+      "title": "Futures Contract Calculator: Profit, Ticks and Margin | LIVDAR",
+      "inputs": [
+        {
+          "name": "side",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "contracts",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "entry",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "exit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tick",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "margin",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "stock-profit-calculator",
+        "margin-call-calculator",
+        "pivot-point-calculator",
+        "black-scholes-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN002",
+      "slug": "leasingfaktor-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmLeasingFactor",
+      "riskClass": "low",
+      "name": "Leasingfaktor Calculator",
+      "title": "Leasingfaktor Calculator: Compare Car Lease Offers | LIVDAR",
+      "inputs": [
+        {
+          "name": "listPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "down",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extras",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "car-lease-calculator",
+        "lease-vs-buy-car-calculator",
+        "lease-mileage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN003",
+      "slug": "biweekly-mortgage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmBiweekly",
+      "riskClass": "low",
+      "name": "Biweekly Mortgage Calculator",
+      "title": "Biweekly Mortgage Payment Calculator: Interest Saved | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "mortgage-calculator",
+        "mortgage-payoff-calculator",
+        "loan-calculator",
+        "refinance-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN004",
+      "slug": "checkbook-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmCheckbook",
+      "riskClass": "low",
+      "name": "Checkbook Calculator",
+      "title": "Checkbook Calculator: Balance and Reconcile Your Register | LIVDAR",
+      "inputs": [
+        {
+          "name": "start",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deposits",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "withdrawals",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "fees",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "interest",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "statement",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inTransit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "outstanding",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "adding-machine",
+        "budget-calculator",
+        "money-counter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN005",
+      "slug": "pivot-point-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmPivot",
+      "riskClass": "low",
+      "name": "Pivot Point Calculator",
+      "title": "Pivot Point Calculator: Support and Resistance Levels | LIVDAR",
+      "inputs": [
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "high",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "low",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "close",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "moving-average-calculator",
+        "futures-contract-calculator",
+        "stock-profit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN006",
+      "slug": "real-interest-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmRealRate",
+      "riskClass": "low",
+      "name": "Real Interest Rate Calculator",
+      "title": "Real Interest Rate Calculator: Fisher Equation | LIVDAR",
+      "inputs": [
+        {
+          "name": "nominalPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inflationPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "inflation-calculator",
+        "interest-rate-calculator",
+        "apr-apy-calculator",
+        "compound-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN007",
+      "slug": "residual-income-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmResidualIncome",
+      "riskClass": "low",
+      "name": "Residual Income Calculator",
+      "title": "Residual Income Calculator: Division and Equity | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "opIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "assets",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "netIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "equity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "roic-calculator",
+        "wacc-calculator",
+        "economic-profit-calculator",
+        "market-value-added-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN008",
+      "slug": "free-cash-flow-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmFreeCashFlow",
+      "riskClass": "low",
+      "name": "Free Cash Flow Calculator",
+      "title": "Free Cash Flow Calculator: FCF, FCFF and FCFE | LIVDAR",
+      "inputs": [
+        {
+          "name": "ebit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "da",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "capex",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dNwc",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "interest",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "netBorrowing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "discounted-cash-flow-calculator",
+        "price-to-cash-flow-calculator",
+        "ebit-calculator",
+        "net-operating-working-capital-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN009",
+      "slug": "margin-call-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmMarginCall",
+      "riskClass": "low",
+      "name": "Margin Call Calculator",
+      "title": "Margin Call Calculator: Trigger Price and Cash Needed | LIVDAR",
+      "inputs": [
+        {
+          "name": "buyPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shares",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "initialPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "maintenancePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "stock-profit-calculator",
+        "futures-contract-calculator",
+        "daily-interest-calculator",
+        "stock-average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN010",
+      "slug": "stock-beta-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmBeta",
+      "riskClass": "low",
+      "name": "Stock Beta Calculator",
+      "title": "Stock Beta Calculator: Beta from Returns | LIVDAR",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "market",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "capm-calculator",
+        "portfolio-beta-calculator",
+        "correlation-coefficient-calculator",
+        "sharpe-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN011",
+      "slug": "market-value-added-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmMva",
+      "riskClass": "low",
+      "name": "Market Value Added Calculator",
+      "title": "Market Value Added (MVA) Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shares",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "debt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bookEquity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "price-to-book-ratio-calculator",
+        "enterprise-value-calculator",
+        "residual-income-calculator",
+        "roic-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QN012",
+      "slug": "portfolio-beta-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "finance",
+      "family": "k1money",
+      "engine": "EVERYDAY",
+      "function": "kmPortfolioBeta",
+      "riskClass": "low",
+      "name": "Portfolio Beta Calculator",
+      "title": "Portfolio Beta Calculator: Weighted Beta of Holdings | LIVDAR",
+      "inputs": [
+        {
+          "name": "holdings",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "stock-beta-calculator",
+        "capm-calculator",
+        "sharpe-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO001",
+      "slug": "unemployment-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbUnemployment",
+      "riskClass": "low",
+      "name": "Unemployment Rate Calculator",
+      "title": "Unemployment Rate Calculator: Labour Force Participation | LIVDAR",
+      "inputs": [
+        {
+          "name": "employed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unemployed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "population",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "gdp-calculator",
+        "attrition-rate-calculator",
+        "mpc-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO002",
+      "slug": "parking-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbParking",
+      "riskClass": "low",
+      "name": "Parking Ratio Calculator",
+      "title": "Parking Ratio Calculator: Spaces per 1,000 sq ft | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spaces",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "floor-area-ratio-calculator",
+        "square-footage-calculator",
+        "commercial-lease-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO003",
+      "slug": "marginal-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbMarginalCost",
+      "riskClass": "low",
+      "name": "Marginal Cost Calculator",
+      "title": "Marginal Cost Calculator: Cost of One More Unit | LIVDAR",
+      "inputs": [
+        {
+          "name": "q1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cost1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "q2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cost2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "break-even-calculator",
+        "margin-calculator",
+        "economic-profit-calculator",
+        "eoq-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO004",
+      "slug": "net-operating-working-capital-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbNowc",
+      "riskClass": "low",
+      "name": "Net Operating Working Capital Calculator",
+      "title": "Net Operating Working Capital Calculator (NOWC) | LIVDAR",
+      "inputs": [
+        {
+          "name": "currentAssets",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cash",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currentLiabilities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shortDebt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "revenue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "financial-ratios-calculator",
+        "free-cash-flow-calculator",
+        "days-payable-outstanding-calculator",
+        "receivables-turnover-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO005",
+      "slug": "churn-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbChurn",
+      "riskClass": "low",
+      "name": "Churn Rate Calculator",
+      "title": "Churn Rate Calculator: Customer Churn and Retention | LIVDAR",
+      "inputs": [
+        {
+          "name": "start",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "lost",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "added",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cac-calculator",
+        "nps-calculator",
+        "attrition-rate-calculator",
+        "revenue-growth-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO006",
+      "slug": "eoq-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbEoq",
+      "riskClass": "low",
+      "name": "EOQ Calculator",
+      "title": "EOQ Calculator: Economic Order Quantity and Reorder Point | LIVDAR",
+      "inputs": [
+        {
+          "name": "demand",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "orderCost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "holdingCost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "leadDays",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "workDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "safety",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "lead-time-calculator",
+        "cogs-calculator",
+        "ending-inventory-calculator",
+        "marginal-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO007",
+      "slug": "grp-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbGrp",
+      "riskClass": "low",
+      "name": "GRP Calculator",
+      "title": "GRP Calculator: Gross Rating Points, CPP and CPM | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "reachPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratings",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "audience",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cpa-calculator",
+        "engagement-rate-calculator",
+        "website-ad-revenue-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO008",
+      "slug": "mpc-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbMpc",
+      "riskClass": "low",
+      "name": "MPC Calculator",
+      "title": "MPC Calculator: Marginal Propensity to Consume and MPS | LIVDAR",
+      "inputs": [
+        {
+          "name": "income1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "consumption1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "income2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "consumption2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "gdp-calculator",
+        "savings-rate-calculator",
+        "unemployment-rate-calculator",
+        "elasticity-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO009",
+      "slug": "receivables-turnover-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbReceivables",
+      "riskClass": "low",
+      "name": "Receivables Turnover Calculator",
+      "title": "Receivables Turnover Calculator: AR Turnover and DSO | LIVDAR",
+      "inputs": [
+        {
+          "name": "creditSales",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "arStart",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "arEnd",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "terms",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "days-payable-outstanding-calculator",
+        "financial-ratios-calculator",
+        "net-operating-working-capital-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO010",
+      "slug": "revenue-growth-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbRevenueGrowth",
+      "riskClass": "low",
+      "name": "Revenue Growth Calculator",
+      "title": "Revenue Growth Calculator: Period over Period and CAGR | LIVDAR",
+      "inputs": [
+        {
+          "name": "values",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "roi-calculator",
+        "revenue-calculator",
+        "churn-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO011",
+      "slug": "sales-commission-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbCommission",
+      "riskClass": "low",
+      "name": "Sales Commission Calculator",
+      "title": "Sales Commission Calculator: Flat and Tiered Plans | LIVDAR",
+      "inputs": [
+        {
+          "name": "sales",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "plan",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate2Pct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "base",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "quota",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "real-estate-commission-calculator",
+        "pay-raise-calculator",
+        "take-home-pay-calculator",
+        "revenue-growth-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO012",
+      "slug": "hhi-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbHhi",
+      "riskClass": "low",
+      "name": "HHI Calculator",
+      "title": "HHI Calculator: Herfindahl Hirschman Index and Mergers | LIVDAR",
+      "inputs": [
+        {
+          "name": "shares",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "mergeA",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "mergeB",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "gini-coefficient-calculator",
+        "percentage-calculator",
+        "sum-of-squares-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO013",
+      "slug": "occupancy-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbOccupancy",
+      "riskClass": "low",
+      "name": "Occupancy Rate Calculator",
+      "title": "Occupancy Rate Calculator: Occupancy, ADR and RevPAR | LIVDAR",
+      "inputs": [
+        {
+          "name": "units",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "sold",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "revenue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "rental-yield-calculator",
+        "cap-rate-calculator",
+        "hotel-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO014",
+      "slug": "attrition-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbAttrition",
+      "riskClass": "low",
+      "name": "Attrition Rate Calculator",
+      "title": "Attrition Rate Calculator: Employee Turnover Rate | LIVDAR",
+      "inputs": [
+        {
+          "name": "startCount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "endCount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "leavers",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "voluntary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "fte-calculator",
+        "churn-rate-calculator",
+        "labor-cost-calculator",
+        "unemployment-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO015",
+      "slug": "deadweight-loss-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbDeadweight",
+      "riskClass": "low",
+      "name": "Deadweight Loss Calculator",
+      "title": "Deadweight Loss Calculator: Tax on Supply and Demand | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tax",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "consumer-surplus-calculator",
+        "elasticity-calculator",
+        "economic-profit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO016",
+      "slug": "economic-profit-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbEconomicProfit",
+      "riskClass": "low",
+      "name": "Economic Profit Calculator",
+      "title": "Economic Profit Calculator: Accounting vs Economic Profit | LIVDAR",
+      "inputs": [
+        {
+          "name": "revenue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "explicit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "capital",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "other",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "opportunity-cost-calculator",
+        "roic-calculator",
+        "break-even-calculator",
+        "marginal-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO017",
+      "slug": "ending-inventory-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbEndingInventory",
+      "riskClass": "low",
+      "name": "Ending Inventory Calculator",
+      "title": "Ending Inventory Calculator: Gross Profit and Retail Methods | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "beginning",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "purchases",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cogs",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "netSales",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gmPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "begRetail",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "purRetail",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cogs-calculator",
+        "eoq-calculator",
+        "financial-ratios-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO018",
+      "slug": "gini-coefficient-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbGini",
+      "riskClass": "low",
+      "name": "Gini Coefficient Calculator",
+      "title": "Gini Coefficient Calculator: Income Inequality | LIVDAR",
+      "inputs": [
+        {
+          "name": "values",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "hhi-calculator",
+        "standard-deviation-calculator",
+        "coefficient-of-variation-calculator",
+        "percentile-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QO019",
+      "slug": "website-ad-revenue-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "work",
+      "family": "k1biz",
+      "engine": "EVERYDAY",
+      "function": "kbAdRevenue",
+      "riskClass": "low",
+      "name": "Website Ad Revenue Calculator",
+      "title": "Website Ad Revenue Calculator: Page RPM, CPC and CPM | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pageviews",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rpm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "adsPerPage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ctrPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cpc",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cpm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sharePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "streaming-royalties-calculator",
+        "cpa-calculator",
+        "engagement-rate-calculator",
+        "grp-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QP001",
+      "slug": "corn-yield-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "k1home",
+      "engine": "EVERYDAY",
+      "function": "khCornYield",
+      "riskClass": "low",
+      "name": "Corn Yield Calculator",
+      "title": "Corn Yield Calculator: Bushels per Acre from Ear Counts | LIVDAR",
+      "inputs": [
+        {
+          "name": "rowSpacing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ears",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "kernelRows",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kernelsPerRow",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "factor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "acres",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "acres-to-hectares",
+        "price-per-acre-calculator",
+        "square-feet-to-acres",
+        "lawn-mowing-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QP002",
+      "slug": "distributive-property-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "k1home",
+      "engine": "EVERYDAY",
+      "function": "khDistributive",
+      "riskClass": "low",
+      "name": "Distributive Property Calculator",
+      "title": "Distributive Property Calculator: Expand and Factor | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "outside",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "inside",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "expression",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "foil-calculator",
+        "gcf-lcm-calculator",
+        "factor-calculator",
+        "expanded-form-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QP003",
+      "slug": "lawn-mowing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "k1home",
+      "engine": "EVERYDAY",
+      "function": "khLawnMowing",
+      "riskClass": "low",
+      "name": "Lawn Mowing Calculator",
+      "title": "Lawn Mowing Calculator: Mowing Time and Price | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "setup",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "grass-seed-calculator",
+        "square-feet-to-acres",
+        "corn-yield-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QP004",
+      "slug": "roof-snow-load-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "k1home",
+      "engine": "EVERYDAY",
+      "function": "khSnowLoad",
+      "riskClass": "regulated",
+      "name": "Roof Snow Load Calculator",
+      "title": "Roof Snow Load Calculator: ASCE 7 and Eurocode | LIVDAR",
+      "inputs": [
+        {
+          "name": "standard",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pg",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ceAsce",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ctAsce",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "riskCat",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "surface",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sk",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ceEn",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "slope",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "roof-pitch-calculator",
+        "roofing-calculator",
+        "roof-truss-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QP005",
+      "slug": "phase-shift-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "k1home",
+      "engine": "EVERYDAY",
+      "function": "khPhaseShift",
+      "riskClass": "low",
+      "name": "Phase Shift Calculator",
+      "title": "Phase Shift Calculator: Sine, Cosine and Signals | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fn",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angleUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amplitude",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "trig-calculator",
+        "wavelength-frequency-calculator",
+        "frequency-converter",
+        "trig-identities-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "QP006",
+      "slug": "shower-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_J_MEASURED",
+      "category": "everyday",
+      "family": "k1home",
+      "engine": "EVERYDAY",
+      "function": "khShowerCost",
+      "riskClass": "low",
+      "name": "Shower Cost Calculator",
+      "title": "Shower Cost Calculator: Energy and Water per Shower | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "flow",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "showers",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inlet",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "energyPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "waterPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "water-heating-calculator",
+        "electricity-cost-calculator",
+        "water-density-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
