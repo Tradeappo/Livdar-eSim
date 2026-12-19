@@ -229,3 +229,10 @@ test('country data review: Poland corrected to 230 V from IEC 60038, 12 countrie
   assert.equal(DATA_REVIEW.includes('PL'), false);
   assert.equal(DATA_REVIEW.length, 12);
 });
+
+test('itinerary overlap: a long booking covering shorter ones leaves no gap between them', async () => {
+  const { overlapCheck } = await import('../lib/tools-engine/engines/plan2.js');
+  const at = (h) => `2027-01-01T${String(h).padStart(2, '0')}:00`;
+  const rows = overlapCheck({ bookings: [{ label: 'A', start: at(10), end: at(20) }, { label: 'B', start: at(11), end: at(12) }, { label: 'C', start: at(15), end: at(16) }, { label: 'D', start: at(21), end: at(22) }] }).values.rows;
+  assert.deepEqual(rows.filter((r) => r.kind === 'Gap'), [{ pair: 'A to D', kind: 'Gap', minutes: 60 }]);
+});
