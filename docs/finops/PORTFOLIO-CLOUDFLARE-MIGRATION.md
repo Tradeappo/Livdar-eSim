@@ -91,6 +91,32 @@ are served from the prerendered cache. Its Stripe webhook verified a signed test
 rejected a tampered one (400) with the synchronous `stripe.webhooks.constructEvent` under
 `nodejs_compat`: no code change needed.
 
+## livdar.com production topology on Workers (prepared 2026-12-19, not live)
+
+- `livdar-site` Worker: production build of `main` (`build-livdar-site.sh production`, which now
+  fails when `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GTM_ID` or `NEXT_PUBLIC_CLARITY_ID` is missing),
+  `workers_dev` false, no route. Its only entry point is the service binding `SITE` of the front
+  Worker `livdar-origin-fallback`.
+- The front Worker sends every request it does not route elsewhere (Toolkit, LIVDAR app; Atlas
+  paths never reach it) to `SITE`. A throw or a 5xx on GET/HEAD is retried once on the Vercel
+  origin while it still exists; a plain-text var `ORIGIN_MODE=vercel` restores the Vercel path
+  without a code change.
+- Edge cache in the front Worker (Cache API of the zone, no KV/R2/D1): only GET on the apex host,
+  no Authorization, Range or Next.js RSC/router/action request header, not `/api/*`; only 200
+  answers without Set-Cookie, without private/no-store/no-cache, with `s-maxage` > 0 and no Vary
+  beyond the Next.js router headers. Fresh for `s-maxage` capped at 300 s, then served stale for up
+  to `stale-while-revalidate` (capped at one day) while one background refresh runs, so a release
+  is visible within one request after 5 minutes. `EDGE_CACHE_GEN` in the cache key drops every
+  entry at once. Browsers get `public, max-age=0, must-revalidate` for Next.js generated
+  `s-maxage` headers, as Vercel sends them.
+- Measured on 30 front-routed sitemap URLs through the real binding, warm: parity 30/30 (status,
+  canonical, title, meta robots, description, H1, hreflang) and robots.txt, sitemaps, llms.txt and
+  the IndexNow key byte-identical to Vercel. The 30-URL sample of the staging run is 29/30 Atlas
+  pages, which the zone routes to `livdar-atlas`: that sample does not measure this origin.
+- Version overrides (`Cloudflare-Workers-Version-Overrides`) only reach versions that are part of
+  the active deployment, so an uploaded but undeployed version cannot be tested on the real route;
+  the first on-route test of a candidate is a canary.
+
 ## Migration gates for every app (no step skips the one before)
 
 1. `scan.mjs`: resolve blockers (native modules, headless browser, Node middleware).
