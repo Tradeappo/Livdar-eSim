@@ -1,0 +1,268 @@
+{
+ "builtFrom": "scripts/toolkit/aurora-links.py",
+ "capture": "data/toolkit/captures/aurora-igrf14-links-2026-12-19.json",
+ "asOf": "2026-12-19",
+ "source": {
+  "name": "Official live aurora and space weather products (links only); IGRF-14 (IAGA, served by NOAA NCEI) dipole coefficients; NOAA solar equations",
+  "url": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+  "licence": "Links only, nothing copied from the linked services. IGRF coefficients: published model of the International Association of Geomagnetism and Aeronomy, served by NOAA NCEI (US federal work). City coordinates: GeoNames (CC BY 4.0).",
+  "attribution": "Geomagnetic latitude: IGRF-14 dipole (IAGA, NOAA NCEI). Darkness: NOAA solar equations. City coordinates: GeoNames."
+ },
+ "meaning": "Links to official live aurora forecasts that answered on the capture date, the degree 1 coefficients of IGRF-14 at epoch 2025.0 (nT) for the centred dipole, and the cities offered in the planner.",
+ "caution": "No aurora forecast or probability is stored or computed here: the aurora depends on live space weather and clouds. Use the linked live services.",
+ "referenceYear": 2027,
+ "dipole": {
+  "epoch": "IGRF-14 2025.0",
+  "g10": -29350.0,
+  "g11": -1410.3,
+  "h11": 4545.5
+ },
+ "links": [
+  {
+   "id": "swpcOval",
+   "provider": "NOAA Space Weather Prediction Center (US)",
+   "name": "Aurora, 30 minute forecast",
+   "url": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "swpcKp",
+   "provider": "NOAA Space Weather Prediction Center (US)",
+   "name": "Planetary K index",
+   "url": "https://www.swpc.noaa.gov/products/planetary-k-index",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "swpc3day",
+   "provider": "NOAA Space Weather Prediction Center (US)",
+   "name": "3 day forecast",
+   "url": "https://www.swpc.noaa.gov/products/3-day-forecast",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "swpcAurora",
+   "provider": "NOAA Space Weather Prediction Center (US)",
+   "name": "Aurora dashboard",
+   "url": "https://www.swpc.noaa.gov/phenomena/aurora",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "metOffice",
+   "provider": "Met Office (UK)",
+   "name": "Space weather forecast",
+   "url": "https://www.metoffice.gov.uk/weather/specialist-forecasts/space-weather",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "fmi",
+   "provider": "Finnish Meteorological Institute",
+   "name": "Auroras and space weather",
+   "url": "https://en.ilmatieteenlaitos.fi/auroras-and-space-weather",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "canada",
+   "provider": "Natural Resources Canada, Space Weather Canada",
+   "name": "Short term forecast by zone",
+   "url": "https://www.spaceweather.gc.ca/forecast-prevision/short-court/zone-en.php",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "bom",
+   "provider": "Australian Bureau of Meteorology, Space Weather Forecasting Centre",
+   "name": "Aurora",
+   "url": "https://www.sws.bom.gov.au/Aurora",
+   "checked": "2026-12-19"
+  }
+ ],
+ "linksLeftOut": [
+  {
+   "url": "https://en.vedur.is/weather/forecasts/aurora/",
+   "status": "error: TimeoutError"
+  }
+ ],
+ "cities": [
+  {
+   "id": "524305",
+   "name": "Murmansk",
+   "country": "RU",
+   "lat": 68.968,
+   "lon": 33.099
+  },
+  {
+   "id": "643492",
+   "name": "Oulu",
+   "country": "FI",
+   "lat": 65.012,
+   "lon": 25.468
+  },
+  {
+   "id": "3133880",
+   "name": "Trondheim",
+   "country": "NO",
+   "lat": 63.43,
+   "lon": 10.395
+  },
+  {
+   "id": "634963",
+   "name": "Tampere",
+   "country": "FI",
+   "lat": 61.499,
+   "lon": 23.787
+  },
+  {
+   "id": "5879400",
+   "name": "Anchorage",
+   "country": "US",
+   "lat": 61.218,
+   "lon": -149.9
+  },
+  {
+   "id": "633679",
+   "name": "Turku",
+   "country": "FI",
+   "lat": 60.451,
+   "lon": 22.269
+  },
+  {
+   "id": "3161732",
+   "name": "Bergen",
+   "country": "NO",
+   "lat": 60.393,
+   "lon": 5.324
+  },
+  {
+   "id": "658225",
+   "name": "Helsinki",
+   "country": "FI",
+   "lat": 60.17,
+   "lon": 24.935
+  },
+  {
+   "id": "498817",
+   "name": "Saint Petersburg",
+   "country": "RU",
+   "lat": 59.939,
+   "lon": 30.314
+  },
+  {
+   "id": "3143244",
+   "name": "Oslo",
+   "country": "NO",
+   "lat": 59.913,
+   "lon": 10.746
+  },
+  {
+   "id": "588409",
+   "name": "Tallinn",
+   "country": "EE",
+   "lat": 59.437,
+   "lon": 24.754
+  },
+  {
+   "id": "2673730",
+   "name": "Stockholm",
+   "country": "SE",
+   "lat": 59.329,
+   "lon": 18.069
+  },
+  {
+   "id": "2711537",
+   "name": "Gothenburg",
+   "country": "SE",
+   "lat": 57.707,
+   "lon": 11.967
+  },
+  {
+   "id": "2657832",
+   "name": "Aberdeen",
+   "country": "GB",
+   "lat": 57.144,
+   "lon": -2.098
+  },
+  {
+   "id": "456172",
+   "name": "Riga",
+   "country": "LV",
+   "lat": 56.946,
+   "lon": 24.106
+  },
+  {
+   "id": "2650225",
+   "name": "Edinburgh",
+   "country": "GB",
+   "lat": 55.952,
+   "lon": -3.196
+  },
+  {
+   "id": "2648579",
+   "name": "Glasgow",
+   "country": "GB",
+   "lat": 55.865,
+   "lon": -4.258
+  },
+  {
+   "id": "2618425",
+   "name": "Copenhagen",
+   "country": "DK",
+   "lat": 55.676,
+   "lon": 12.566
+  },
+  {
+   "id": "5946768",
+   "name": "Edmonton",
+   "country": "CA",
+   "lat": 53.55,
+   "lon": -113.469
+  },
+  {
+   "id": "6141256",
+   "name": "Saskatoon",
+   "country": "CA",
+   "lat": 52.132,
+   "lon": -106.669
+  },
+  {
+   "id": "5913490",
+   "name": "Calgary",
+   "country": "CA",
+   "lat": 51.05,
+   "lon": -114.085
+  },
+  {
+   "id": "6183235",
+   "name": "Winnipeg",
+   "country": "CA",
+   "lat": 49.884,
+   "lon": -97.147
+  },
+  {
+   "id": "5809844",
+   "name": "Seattle",
+   "country": "US",
+   "lat": 47.606,
+   "lon": -122.332
+  },
+  {
+   "id": "5037649",
+   "name": "Minneapolis",
+   "country": "US",
+   "lat": 44.98,
+   "lon": -93.264
+  },
+  {
+   "id": "2192362",
+   "name": "Christchurch",
+   "country": "NZ",
+   "lat": -43.533,
+   "lon": 172.633
+  },
+  {
+   "id": "2163355",
+   "name": "Hobart",
+   "country": "AU",
+   "lat": -42.879,
+   "lon": 147.329
+  }
+ ]
+}
