@@ -36020,6 +36020,599 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "RE001",
+      "slug": "commuter-allowance-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "germany-tax",
+      "engine": "EVERYDAY",
+      "function": "reCommuterAllowance",
+      "riskClass": "regulated",
+      "name": "Commuter Allowance Calculator (Germany, Pendlerpauschale)",
+      "title": "Commuter Allowance Calculator Germany: Pendlerpauschale | LIVDAR",
+      "inputs": [
+        {
+          "name": "distanceKm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "lumpSum",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherCosts",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "company-car-tax-calculator",
+        "trade-tax-calculator",
+        "commute-time-value-calculator",
+        "car-cost-per-km-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE002",
+      "slug": "company-car-tax-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "germany-tax",
+      "engine": "EVERYDAY",
+      "function": "reCompanyCar",
+      "riskClass": "regulated",
+      "name": "Company Car Tax Calculator (Germany, 1% rule)",
+      "title": "Company Car Tax Calculator Germany: 1% Rule, EV, Hybrid | LIVDAR",
+      "inputs": [
+        {
+          "name": "listPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "drive",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "provided",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "co2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rangeKm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "emog",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "commuteKm",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "commuteRatePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "commuter-allowance-calculator",
+        "ev-vs-petrol-cost-calculator",
+        "car-lease-calculator",
+        "car-cost-per-km-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE003",
+      "slug": "parental-benefit-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "finance",
+      "family": "germany-benefits",
+      "engine": "EVERYDAY",
+      "function": "reParentalBenefit",
+      "riskClass": "regulated",
+      "name": "Parental Benefit Calculator (Germany, Elterngeld)",
+      "title": "Parental Benefit Calculator Germany: Basiselterngeld | LIVDAR",
+      "inputs": [
+        {
+          "name": "netto",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "steps",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "survivor-pension-calculator",
+        "due-date-calculator",
+        "statutory-pension-calculator",
+        "part-time-salary-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE004",
+      "slug": "statutory-pension-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "finance",
+      "family": "germany-benefits",
+      "engine": "EVERYDAY",
+      "function": "reStatutoryPension",
+      "riskClass": "regulated",
+      "name": "Statutory Pension Calculator (Germany, Altersrente)",
+      "title": "Statutory Pension Calculator Germany: Rente from Points | LIVDAR",
+      "inputs": [
+        {
+          "name": "points",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "timing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "earlyPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "latePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "survivor-pension-calculator",
+        "pension-calculator",
+        "retirement-age-calculator",
+        "parental-benefit-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE005",
+      "slug": "survivor-pension-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "finance",
+      "family": "germany-benefits",
+      "engine": "EVERYDAY",
+      "function": "reSurvivorPension",
+      "riskClass": "regulated",
+      "name": "Survivor Pension Calculator (Germany, Witwenrente)",
+      "title": "Survivor Pension Calculator Germany: Witwenrente | LIVDAR",
+      "inputs": [
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "points",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pension",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sharePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "children",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "statutory-pension-calculator",
+        "parental-benefit-calculator",
+        "pension-calculator",
+        "retirement-runway-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE006",
+      "slug": "trade-tax-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "work",
+      "family": "germany-tax",
+      "engine": "EVERYDAY",
+      "function": "reTradeTax",
+      "riskClass": "regulated",
+      "name": "Trade Tax Calculator (Germany, Gewerbesteuer)",
+      "title": "Trade Tax Calculator Germany: Gewerbesteuer and Hebesatz | LIVDAR",
+      "inputs": [
+        {
+          "name": "profit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "form",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hebesatz",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "commuter-allowance-calculator",
+        "break-even-calculator",
+        "sales-tax-vat-calculator",
+        "late-payment-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE007",
+      "slug": "train-delay-compensation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "travel",
+      "family": "travel-rules",
+      "engine": "EVERYDAY",
+      "function": "reTrainDelay",
+      "riskClass": "regulated",
+      "name": "Train Delay Compensation Calculator (EU rail)",
+      "title": "Train Delay Compensation Calculator: EU Rail Rights | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "delay",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cause",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "informed",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "refund",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "flight-delay-compensation-calculator",
+        "baggage-claim-deadline-calculator",
+        "international-driving-permit-checker",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE008",
+      "slug": "deposit-return-deadline-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "reDepositReturn",
+      "riskClass": "regulated",
+      "name": "Deposit Return Deadline Calculator (France, Spain, England and Wales)",
+      "title": "Deposit Return Deadline Calculator: France, Spain, UK | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "furnished",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "keys",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "match",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "agreed",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "due",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "paid",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "address",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "prorated-rent-calculator",
+        "rent-increase-calculator",
+        "late-payment-interest-calculator",
+        "days-between-dates-calculator",
+        "pet-travel-document-checklist"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE009",
+      "slug": "international-driving-permit-checker",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "travel",
+      "family": "travel-rules",
+      "engine": "EVERYDAY",
+      "function": "reIdp",
+      "riskClass": "regulated",
+      "name": "International Driving Permit Checker (UK licence holders)",
+      "title": "International Driving Permit Checker for UK Licences | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "licence",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "stay",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "hire",
+          "type": "boolean",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "driving-side-by-country",
+        "passport-validity-checker",
+        "pet-travel-document-checklist",
+        "train-delay-compensation-calculator",
+        "car-rental-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RE010",
+      "slug": "pet-travel-document-checklist",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
+      "category": "travel",
+      "family": "travel-rules",
+      "engine": "EVERYDAY",
+      "function": "rePetTravel",
+      "riskClass": "regulated",
+      "name": "Pet Travel Document Checklist (into Great Britain)",
+      "title": "Pet Travel Checklist: Dog, Cat or Ferret into Great Britain | LIVDAR",
+      "inputs": [
+        {
+          "name": "species",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "chip",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "vacc",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "blood",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "arrival",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "arrivalTime",
+          "type": "time",
+          "advanced": false
+        },
+        {
+          "name": "tapeworm",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "pets",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "show",
+          "type": "boolean",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "pet-travel-cost-calculator",
+        "pet-crate-size-calculator",
+        "international-driving-permit-checker",
+        "passport-validity-checker",
+        "deposit-return-deadline-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
