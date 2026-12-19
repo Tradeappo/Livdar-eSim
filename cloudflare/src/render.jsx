@@ -30,6 +30,7 @@ import { consentStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
 import { CONSENT_DEFAULT } from '../../lib/analytics.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
+import { gtmConsentLoader } from '../../lib/gtm-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { island, beginIslands, islandsReferencedModel } from './islands/server.jsx';
 import { ASSETS } from './assets.generated.js';
@@ -60,7 +61,9 @@ export const ISLANDS_SCRIPT = ASSETS.islands.path;
 // layout uses as well: no clarity.ms request until statistics consent at the current
 // version, and stop + cookie purge on withdrawal. The ConsentBanner island drives it
 // through applyConsent() -> window.__livdarClarity, exactly as on the Next.js pages.
-const gtmSnippet = (id) => `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(id)});`;
+// GTM is the consent-GATED loader from lib/gtm-consent.js, shared with the layout in the
+// same way: no googletagmanager.com request until statistics consent.
+const gtmSnippet = (id) => gtmConsentLoader(id);
 
 function headHtml(record, { noindex }) {
   const h = record.head;
@@ -100,12 +103,10 @@ function headHtml(record, { noindex }) {
   out.push('<meta name="twitter:title" content="' + esc(tw.title) + '"/>');
   out.push('<meta name="twitter:description" content="' + esc(tw.description) + '"/>');
   if (tw.image) out.push('<meta name="twitter:image" content="' + esc(tw.image) + '"/>');
-  // The preconnects and the web font, from app/[lang]/layout.jsx.
-  out.push('<link rel="preconnect" href="https://fonts.googleapis.com"/>');
-  out.push('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>');
+  // The preconnects, from app/[lang]/layout.jsx. The web fonts are self-hosted: the
+  // stylesheet's @font-face rules point at /_atlas/assets/fonts/ (cloudflare/build.mjs).
   out.push('<link rel="preconnect" href="https://images.unsplash.com" crossorigin="anonymous"/>');
   out.push('<link rel="dns-prefetch" href="https://images.unsplash.com"/>');
-  out.push('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"/>');
   for (const href of STYLESHEETS) out.push('<link rel="stylesheet" href="' + esc(href) + '"/>');
   // Consent defaults are written before anything else can run, exactly as the layout does.
   const consentBoot = [
@@ -113,7 +114,6 @@ function headHtml(record, { noindex }) {
     'function gtag(){dataLayer.push(arguments);}',
     'gtag("consent","default",' + jsonForScript(CONSENT_DEFAULT) + ');',
     'gtag("set","ads_data_redaction",true);',
-    'gtag("set","url_passthrough",true);',
   ].join('');
   out.push('<script>' + consentBoot + '</script>');
   void locale;

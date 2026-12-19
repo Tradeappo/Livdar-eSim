@@ -112,7 +112,8 @@ async function main() {
 
   // The isolated app: root layout + Toolkit routes + their CSS. lib/ and components/ are
   // symlinked, not copied, so the export compiles the repository's exact source.
-  for (const f of ['app/globals.css', 'app/shop.css', 'app/toolkit.css', 'app/[lang]/layout.jsx', 'app/[lang]/toolkit']) await copyIn(f);
+  // app/fonts: the self-hosted web fonts that app/globals.css references with relative urls.
+  for (const f of ['app/globals.css', 'app/fonts', 'app/shop.css', 'app/toolkit.css', 'app/[lang]/layout.jsx', 'app/[lang]/toolkit']) await copyIn(f);
   for (const d of ['lib', 'components', 'public', 'node_modules', 'package.json']) await symlink(join(root, d), join(work, d));
   // The root layout declares dynamicParams = true for the Atlas (on-demand pages on Vercel),
   // which `output: 'export'` rejects. In the isolated copy only, that route-config export is
