@@ -19,9 +19,13 @@ const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/
 const DASH = /[\u2010-\u2015\u2212]/;
 const PROD = { VERCEL_ENV: 'production' };
 
-test('localized pages: 373 pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.length, 373);
-  assert.equal(LOCALIZED_PAGES.length, 380);
+// Hand-written pages, plus the converter pages built by the central generator
+// (i18n/auto): one per pair converter and language without a hand-written one.
+const GENERATED = 503;
+test('localized pages: 373 hand-written and 503 generated pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 373);
+  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, GENERATED);
+  assert.equal(LOCALIZED_PAGES.length, 380 + GENERATED);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -140,7 +144,7 @@ test('publication: production routes, indexes and links in hreflang exactly the 
     if (!langs.length) assert.equal(alt, null, key(p));
     else assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...langs].sort(), key(p));
   }
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 380);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 380 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   assert.deepEqual(alt.map(([l]) => l), ['en', 'de', 'es', 'pl', 'pt', 'ja', 'id']);

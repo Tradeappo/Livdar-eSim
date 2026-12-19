@@ -190,6 +190,20 @@ and fixed "John F Kennedy" against the index's "John F. Kennedy"), localized
 pages open on the home place and compute, and the pt and pl defaults match
 their own worked examples.
 
+## Central generator (2026-12-19)
+
+Localized pages are no longer written one by one where a family can be described once. `lib/tools-engine/i18n/auto/` builds them from three parts:
+
+- a glossary (`units-glossary.js`): every unit of the converter family, named once in each of the 9 languages (de, fr, es, it, pt, pl, id, ja, ko), plus the dimension labels; ja and ko add a romanized slug token;
+- sentence templates per language (`convert.js`): name, slug, title, description, H1, intro, labels, options, results, worked answer, method, limits and example titles;
+- the engine's own unit table: every factor and every worked example in the text is computed from it and formatted with Intl for the language, so a page cannot state a number the engine does not use.
+
+`auto/index.js` merges the generated entries under the hand-written packs (`client.js`). Rules: a hand-written entry for the same tool and language wins; a generated slug already used in the language is skipped (none today); hubs, the universal converter and specs with extra method lines are not generated (listed in `AUTO_SKIPPED`).
+
+Result: every one of the 58 pair converters has a page in all 9 languages: 19 hand-written, 503 generated. Generated pages are marked `generated: 'convert'` in `LOCALIZED_PAGES`. They are HOLD like every localized page: preview only, noindex, outside sitemaps and hreflang. `approve.mjs --with-localizations` leaves them out unless `--include-generated` is given, so generated text is approved by the owner explicitly, never as a side effect. A translation is not a tool: the tool count does not change.
+
+To add a family: write a generator `(spec, lang) => entry | null` in `auto/`, list it in `GENERATORS`, and extend the glossary. To add a language: one glossary column and one template block. Checks: `tests/tools-engine-i18n-auto.test.mjs` (glossary coverage, engine numbers, precedence, no approval), the i18n completeness tests and `scripts/tools-engine/i18n-audit.mjs` (0 untranslated strings).
+
 ## Not localized (remaining work)
 
 - Regulated, medical and HOLD-only tools are not translated until approved in
