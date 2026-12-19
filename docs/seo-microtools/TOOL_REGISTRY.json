@@ -12254,6 +12254,162 @@
       "note": null
     },
     {
+      "id": "K0035",
+      "slug": "late-payment-interest-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "latePaymentInterest",
+      "riskClass": "regulated",
+      "name": "Late Payment Interest Calculator",
+      "title": "Late Payment Interest Calculator: EU, Germany and UK | LIVDAR",
+      "inputs": [
+        {
+          "name": "regime",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dueDate",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "paidDate",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "refRatePct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "euLatePayment",
+        "deVerzugszins",
+        "ukLatePayment"
+      ],
+      "cta": "work",
+      "related": [
+        "simple-interest-calculator",
+        "business-days-calculator",
+        "days-between-dates-calculator",
+        "sales-tax-vat-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0036",
+      "slug": "stamp-duty-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "stampDuty",
+      "riskClass": "regulated",
+      "name": "Stamp Duty Calculator (England and Northern Ireland)",
+      "title": "Stamp Duty Calculator: SDLT in England and Northern Ireland | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "buyer",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "nonResident",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "ukSdltResidential"
+      ],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "closing-cost-calculator",
+        "home-affordability-calculator",
+        "rent-vs-buy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0037",
+      "slug": "take-home-pay-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "takeHomePay",
+      "riskClass": "regulated",
+      "name": "Take-Home Pay Calculator (UK)",
+      "title": "Take-Home Pay Calculator UK 2026/27: Salary After Tax | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gross",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "ukPaye2627"
+      ],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "pay-raise-calculator",
+        "part-time-salary-calculator",
+        "holiday-entitlement-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "V0001",
       "slug": "cups-to-quarts",
       "status": "HOLD",

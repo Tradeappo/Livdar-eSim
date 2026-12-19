@@ -197,6 +197,9 @@ K0031,international-grade-converter,International Grade Converter (German Scale)
 K0032,school-year-by-birthday-calculator,School Year by Birthday,EVERYDAY,schoolYear,HOLD,low,true,,false,jpSchoolLaw govukSchoolYear
 K0033,tesouro-direto-calculator,Tesouro Direto Calculator,EVERYDAY,tesouroDireto,HOLD,low,true,,false,b3TesouroCustody brFixedIncomeTax
 K0034,poupanca-calculator,Poupanca Calculator,EVERYDAY,poupanca,HOLD,low,true,,false,poupancaRule
+K0035,late-payment-interest-calculator,Late Payment Interest Calculator,EVERYDAY,latePaymentInterest,HOLD,regulated,false,risk.reviewed,false,euLatePayment deVerzugszins ukLatePayment
+K0036,stamp-duty-calculator,Stamp Duty Calculator (England and Northern Ireland),EVERYDAY,stampDuty,HOLD,regulated,false,risk.reviewed,false,ukSdltResidential
+K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),EVERYDAY,takeHomePay,HOLD,regulated,false,risk.reviewed,false,ukPaye2627
 V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,HOLD,low,true,,false,nistUnits
 V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,HOLD,low,true,,false,nistUnits
 V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,HOLD,low,true,,false,nistUnits
