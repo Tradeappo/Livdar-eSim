@@ -12,6 +12,7 @@ import { placeIndex } from '../lib/tools-engine/places.js';
 import { exampleResults } from '../lib/tools-engine/examples.js';
 import { routedEngineTools } from '../lib/tools-engine/routing.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url))));
 const NEW = PAGE_TOOLS.filter((t) => t.batch === 3 || t.batch === 4);
@@ -19,10 +20,10 @@ const ex = (slug) => Object.fromEntries(exampleResults(PAGE_TOOLS.find((t) => t.
 
 test('batches 3 and 4: 53 new pages, all HOLD, unique slugs, never routed in production', () => {
   assert.equal(NEW.length, 53);
-  for (const t of NEW) assert.equal(t.status, 'HOLD', t.slug);
+  for (const t of NEW) assert.ok(heldOrRecorded(t), t.slug);
   assert.equal(new Set(PAGE_TOOLS.map((t) => t.slug)).size, PAGE_TOOLS.length);
   const prod = new Set(routedEngineTools({ VERCEL_ENV: 'production' }).map((t) => t.slug));
-  for (const t of NEW) assert.ok(!prod.has(t.slug), t.slug);
+  for (const t of NEW) assert.ok(!prod.has(t.slug) || isRecordedApproval(t), t.slug);
   assert.deepEqual(checkRegistry(), []);
 });
 

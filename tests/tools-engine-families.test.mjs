@@ -7,6 +7,7 @@ import { ENGINE_TOOLS, PAGE_TOOLS } from '../lib/tools-engine/tools.js';
 import { ENGINE_FUNCTIONS } from '../lib/tools-engine/engines/index.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 const tools = familyTools((o = {}) => ({ name: 'currency', type: 'select', label: 'Currency', default: 'USD', options: [{ value: 'USD', label: 'USD' }], ...o }));
 const registered = PAGE_TOOLS.filter((t) => tools.some((x) => x.id === t.id));
@@ -25,7 +26,7 @@ test('families: every family tool is registered once, with a unique id and slug'
 
 for (const t of registered) {
   test(`family tool ${t.slug}: gate, engine, defaults, examples, art, text`, () => {
-    assert.equal(t.status, 'HOLD');
+    assert.ok(heldOrRecorded(t), `${t.slug} is ${t.status} without a recorded approval`);
     assert.ok(ENGINE_FUNCTIONS[t.engineId]?.[t.fn], `engine function ${t.engineId}.${t.fn}`);
     assert.deepEqual(checkTool(t).checks.filter((c) => !c.pass).map((c) => `${c.id}: ${c.detail}`), []);
     assert.ok(FAMILY_ART[t.slug], 'illustration brief');

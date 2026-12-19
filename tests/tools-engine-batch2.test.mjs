@@ -11,6 +11,7 @@ import { placeIndex } from '../lib/tools-engine/places.js';
 import { exampleResults } from '../lib/tools-engine/examples.js';
 import { routedEngineTools } from '../lib/tools-engine/routing.js';
 import { EngineInputError } from '../lib/tools-engine/core.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 const places = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url))));
 const BATCH2 = PAGE_TOOLS.filter((t) => t.batch === 2);
@@ -147,11 +148,11 @@ test('power bank bands and bag size', () => {
 
 test('batch 2: 25 pages on HOLD, every one passes the gate and its examples run', () => {
   assert.equal(BATCH2.length, 25);
-  assert.ok(BATCH2.every((t) => t.status === 'HOLD'));
+  assert.ok(BATCH2.every(heldOrRecorded));
   assert.deepEqual(checkRegistry(), []);
   const gate = runGate({ places }).filter((r) => BATCH2.some((t) => t.id === r.id));
   for (const r of gate) assert.equal(r.passed, true, `${r.slug}: ${r.failed}`);
-  assert.ok(gate.every((r) => r.indexable === false));
+  assert.ok(gate.every((r) => r.indexable === false || isRecordedApproval(BATCH2.find((t) => t.id === r.id))));
   for (const t of BATCH2) for (const e of exampleResults(t, places)) assert.equal(e.ok, true, `${t.slug} ${e.id} ${e.errorCode}`);
 });
 
@@ -160,7 +161,7 @@ test('batch 2: not routed in production, ids unique, modes point at batch 2 page
   process.env.VERCEL_ENV = 'production';
   try {
     const prod = routedEngineTools().map((t) => t.slug);
-    for (const t of BATCH2) assert.ok(!prod.includes(t.slug), t.slug);
+    for (const t of BATCH2) assert.ok(!prod.includes(t.slug) || isRecordedApproval(t), t.slug);
   } finally {
     if (prev === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = prev;
   }

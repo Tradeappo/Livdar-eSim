@@ -14,6 +14,7 @@ import { exampleResults } from '../lib/tools-engine/examples.js';
 import { placeIndex } from '../lib/tools-engine/places.js';
 import { TOOL_SLUGS } from '../lib/toolkit/registry.js';
 import { toolkitSitemapEntries } from '../lib/toolkit/sitemap.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
 const ctx = { places, today: '2026-12-16' };
@@ -24,7 +25,7 @@ test('gate: registry is consistent', () => {
 
 test('gate: every approved tool passes and is indexable; regulated and health tools wait for review', () => {
   const gate = runGate(ctx);
-  assert.equal(gate.filter((g) => g.indexable).length, 22);
+  assert.equal(gate.filter((g) => g.indexable).length, APPROVED_TOOL_COUNT);
   for (const g of gate) {
     const t = PAGE_TOOLS.find((x) => x.id === g.id);
     if (t.status === 'APPROVED') {
@@ -65,19 +66,19 @@ test('manifest: approved tools are indexable and routed; the others are not', ()
     assert.equal(r.state, approved ? 'indexable' : r.state, r.url);
     if (!approved) assert.ok(['generated', 'qa_passed', 'blocked'].includes(r.state), `${r.url} ${r.state}`);
   }
-  assert.equal(productionSlugs().length, 22);
+  assert.equal(productionSlugs().length, APPROVED_TOOL_COUNT);
   assert.equal(new Set(tools.map((r) => r.url)).size, tools.length, 'unique URLs');
   for (const t of PAGE_TOOLS.filter((x) => x.status === 'BLOCKED')) assert.equal(rows.find((r) => r.id === t.id).state, 'blocked');
 });
 
 test('routing: production routes the approved tools only; previews add the held ones, noindex', () => {
   const prod = routedEngineTools({ VERCEL_ENV: 'production' });
-  assert.equal(prod.length, 22);
+  assert.equal(prod.length, APPROVED_TOOL_COUNT);
   assert.ok(prod.every((t) => t.status === 'APPROVED'));
   assert.equal(isRoutedEngineSlug('per-diem-calculator', { VERCEL_ENV: 'production' }), false);
   assert.equal(isRoutedEngineSlug('medical-travel-budget-planner', { VERCEL_ENV: 'production' }), false);
   assert.equal(routedEngineTools({ VERCEL_ENV: 'preview' }).length, PAGE_TOOLS.length);
-  assert.equal(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, 22);
+  assert.equal(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_TOOL_COUNT);
   for (const t of PAGE_TOOLS) {
     assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'preview' }), { index: false, follow: true });
     assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'production' }), t.status === 'APPROVED' ? { index: true, follow: true } : { index: false, follow: true });
@@ -86,16 +87,26 @@ test('routing: production routes the approved tools only; previews add the held 
 
 test('routing: the Toolkit sitemap lists the hub, the 10 tools and only the approved engine tools', () => {
   const urls = toolkitSitemapEntries().map((e) => e.url);
-  assert.equal(urls.length, 33);
+  assert.equal(urls.length, 1 + TOOL_SLUGS.length + APPROVED_TOOL_COUNT);
   for (const t of PAGE_TOOLS) assert.equal(urls.some((u) => u.endsWith(`/${t.slug}/`)), t.status === 'APPROVED', t.slug);
 });
 
-test('hub: every approved engine tool is in a hub group, no held tool is', async () => {
+// The hub's groups are curated ahead of approval: a held tool may have its
+// place in a group, but the hub only shows tools routed in the build, so a
+// held tool never reaches the page, on production or on a preview.
+test('hub: every approved engine tool is in a hub group; a held tool listed there is never shown', async () => {
   const { HUB_GROUPS } = await import('../components/toolkit/catalog.js');
+  const { hubTool } = await import('../lib/tools-engine/hub.js');
   const listed = HUB_GROUPS.flatMap((g) => [...g.tools, ...(g.subgroups || []).flatMap((s) => s.tools)]);
   assert.equal(new Set(listed).size, listed.length, 'no tool listed twice');
-  for (const t of PAGE_TOOLS) assert.equal(listed.includes(t.slug), t.status === 'APPROVED', t.slug);
+  const known = new Set([...TOOL_SLUGS, ...PAGE_TOOLS.map((t) => t.slug)]);
+  for (const s of listed) assert.ok(known.has(s), 'unknown slug in the hub: ' + s);
+  for (const t of PAGE_TOOLS) if (t.status === 'APPROVED') assert.ok(listed.includes(t.slug), t.slug);
   for (const s of TOOL_SLUGS) assert.ok(listed.includes(s), s);
+  const envs = [{ VERCEL_ENV: 'production' }, { VERCEL_ENV: 'preview' }, { VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '1' }];
+  for (const t of PAGE_TOOLS.filter((x) => x.status !== 'APPROVED' && listed.includes(x.slug))) {
+    for (const env of envs) assert.equal(hubTool(t.slug, env), null, t.slug);
+  }
 });
 
 test('format: values the pages print', () => {
