@@ -401,12 +401,12 @@ HL002,bmr-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication Bre
 HL003,tdee-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + areas,11,fail: risk.reviewed
 HL004,body-fat-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + areas,12,fail: risk.reviewed
 HL005,ideal-weight-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + areas,13,fail: risk.reviewed
-HL006,due-date-calculator,engine,BLOCKED,everyday,health,en,,,,,WebApplication BreadcrumbList,0,areas + move,15,fail: risk.reviewed
+HL006,due-date-calculator,engine,BLOCKED,everyday,health,en,,,,,WebApplication BreadcrumbList,0,areas + move,13,fail: risk.reviewed
 HL007,ovulation-calculator,engine,BLOCKED,everyday,health,en,,,,,WebApplication BreadcrumbList,0,areas + move,12,fail: risk.reviewed
-HL008,pregnancy-week-calculator,engine,BLOCKED,everyday,health,en,,,,,WebApplication BreadcrumbList,0,areas + move,14,fail: risk.reviewed
+HL008,pregnancy-week-calculator,engine,BLOCKED,everyday,health,en,,,,,WebApplication BreadcrumbList,0,areas + move,13,fail: risk.reviewed
 HL009,target-heart-rate-calculator,engine,BLOCKED,everyday,health,en,,,,,WebApplication BreadcrumbList,0,walkingTour + pulse,13,fail: risk.reviewed
-HL010,water-intake-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + pulse,14,fail: risk.reviewed
-HL011,calories-burned-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + pulse,15,fail: risk.reviewed
+HL010,water-intake-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + pulse,13,fail: risk.reviewed
+HL011,calories-burned-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + pulse,14,fail: risk.reviewed
 HL012,body-surface-area-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + areas,13,fail: risk.reviewed
 DF001,gold-value-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,pulse + areas,11,pass
 DF002,passport-photo-size-by-country,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,13,stay + pulse,8,pass
@@ -601,12 +601,12 @@ BZ014,moving-average-calculator,engine,HOLD,finance,low,en,,,,,WebApplication Br
 BZ015,elasticity-calculator,engine,HOLD,work,low,en,,,,,WebApplication BreadcrumbList,1,work + areas,11,pass
 BZ016,winning-percentage-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,3,work + areas,9,pass
 BZ017,batting-average-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,4,work + areas,9,pass
-BZ018,cycling-power-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,2,work + areas,11,pass
+BZ018,cycling-power-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,2,work + areas,10,pass
 BZ019,cooked-rice-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,3,stay + work,4,pass
 BZ020,turkey-size-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,stay + work,5,pass
 BZ021,dog-pregnancy-calculator,engine,HOLD,everyday,health,en,,,,,WebApplication BreadcrumbList,1,work + areas,6,fail: risk.reviewed
 BZ022,dog-calorie-calculator,engine,HOLD,everyday,health,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,5,fail: risk.reviewed
-BZ023,dog-water-intake-calculator,engine,HOLD,everyday,health,en,,yes,,,WebApplication BreadcrumbList,3,work + areas,6,fail: risk.reviewed
+BZ023,dog-water-intake-calculator,engine,HOLD,everyday,health,en,,yes,,,WebApplication BreadcrumbList,3,work + areas,5,fail: risk.reviewed
 BZ024,paper-weight-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,10,pass
 BZ025,money-weight-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,10,pass
 BZ026,wheel-offset-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,1,work + areas,6,pass
@@ -656,7 +656,7 @@ RA004,ptu-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,
 RA005,ike-ikze-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + areas,45,fail: risk.reviewed
 RE001,commuter-allowance-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,6,fail: risk.reviewed
 RE002,company-car-tax-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,7,fail: risk.reviewed
-RE003,parental-benefit-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,5,fail: risk.reviewed
+RE003,parental-benefit-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,4,fail: risk.reviewed
 RE004,statutory-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,6,fail: risk.reviewed
 RE005,survivor-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,work + move,4,fail: risk.reviewed
 RE006,trade-tax-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,work + move,6,fail: risk.reviewed
@@ -684,7 +684,7 @@ RL007,poland-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + 
 RL008,ppk-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + areas,45,fail: risk.reviewed
 RU001,capital-gains-tax-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
 RU002,car-tax-calculator,engine,HOLD,transport,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + work,6,fail: risk.reviewed
-RU003,maternity-leave-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,6,fail: risk.reviewed
+RU003,maternity-leave-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,4,fail: risk.reviewed
 RU004,notice-period-calculator,engine,HOLD,work,regulated,en,,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
 RU005,sick-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
 RU006,etias-eta-checker,engine,HOLD,travel,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,move + stay,6,fail: risk.reviewed
