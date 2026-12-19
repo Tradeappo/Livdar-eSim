@@ -21480,6 +21480,3447 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "AL001",
+      "slug": "scientific-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alScientific",
+      "riskClass": "low",
+      "name": "Scientific Calculator",
+      "title": "Scientific Calculator with Steps: Powers, Logs, Trig | LIVDAR",
+      "inputs": [
+        {
+          "name": "expr",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "exponent-calculator",
+        "square-root-calculator",
+        "fraction-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL002",
+      "slug": "log-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alLog",
+      "riskClass": "low",
+      "name": "Log Calculator",
+      "title": "Log Calculator: Any Base, ln, log2 and Change of Base | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "base",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "customBase",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "exponent-calculator",
+        "scientific-notation-converter",
+        "scientific-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL003",
+      "slug": "trig-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alTrig",
+      "riskClass": "low",
+      "name": "Trig Calculator",
+      "title": "Trig Calculator: sin, cos, tan, Exact Values, Inverses | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fn",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "right-triangle-calculator",
+        "triangle-calculator",
+        "pythagorean-theorem-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL004",
+      "slug": "rounding-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alRound",
+      "riskClass": "low",
+      "name": "Rounding Calculator",
+      "title": "Rounding Calculator: Decimals, Sig Figs, Nearest 5 or 10 | LIVDAR",
+      "inputs": [
+        {
+          "name": "number",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "places",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "sigfigs",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "multiple",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "significant-figures-calculator",
+        "scientific-notation-converter",
+        "percentage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL005",
+      "slug": "significant-figures-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alSigFigs",
+      "riskClass": "low",
+      "name": "Significant Figures Calculator",
+      "title": "Significant Figures Calculator: Count and Round Sig Figs | LIVDAR",
+      "inputs": [
+        {
+          "name": "number",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "round",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "rounding-calculator",
+        "scientific-notation-converter",
+        "percent-error-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL006",
+      "slug": "big-number-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alBigNumber",
+      "riskClass": "low",
+      "name": "Big Number Calculator",
+      "title": "Big Number Calculator: Exact Large Integer Arithmetic | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "op",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "prime-factorization-calculator",
+        "gcf-lcm-calculator",
+        "exponent-calculator",
+        "number-to-words-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL007",
+      "slug": "long-multiplication-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alLongMult",
+      "riskClass": "low",
+      "name": "Long Multiplication Calculator",
+      "title": "Long Multiplication Calculator with Steps and Carries | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "long-division-calculator",
+        "big-number-calculator",
+        "decimal-to-fraction-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL008",
+      "slug": "expanded-form-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alExpanded",
+      "riskClass": "low",
+      "name": "Expanded Form Calculator",
+      "title": "Expanded Form Calculator: Expanded Notation and Word Form | LIVDAR",
+      "inputs": [
+        {
+          "name": "number",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "style",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "number-to-words-converter",
+        "scientific-notation-converter",
+        "roman-numeral-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL009",
+      "slug": "matrix-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alMatrix",
+      "riskClass": "low",
+      "name": "Matrix Calculator",
+      "title": "Matrix Calculator: Determinant, Inverse, Rank with Steps | LIVDAR",
+      "inputs": [
+        {
+          "name": "op",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "k",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cubic-equation-solver",
+        "fraction-calculator",
+        "scientific-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "AL010",
+      "slug": "cubic-equation-solver",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "algebra",
+      "engine": "EVERYDAY",
+      "function": "alCubic",
+      "riskClass": "low",
+      "name": "Cubic Equation Solver",
+      "title": "Cubic Equation Solver: Real and Complex Roots with Steps | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "quadratic-equation-solver",
+        "completing-the-square-calculator",
+        "matrix-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW001",
+      "slug": "combinations-permutations-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwCombinations",
+      "riskClass": "low",
+      "name": "Combinations and Permutations Calculator",
+      "title": "Combinations and Permutations Calculator (nCr, nPr) | LIVDAR",
+      "inputs": [
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "r",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "probability-calculator",
+        "factor-calculator",
+        "exponent-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW002",
+      "slug": "probability-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwProbability",
+      "riskClass": "low",
+      "name": "Probability Calculator",
+      "title": "Probability Calculator: Events, At Least Once, Binomial | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pa",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "pb",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "p",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "combinations-permutations-calculator",
+        "z-score-calculator",
+        "confidence-interval-calculator",
+        "percentage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW003",
+      "slug": "confidence-interval-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwConfidenceInterval",
+      "riskClass": "low",
+      "name": "Confidence Interval Calculator",
+      "title": "Confidence Interval Calculator: Mean and Proportion | LIVDAR",
+      "inputs": [
+        {
+          "name": "type",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "level",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "customLevel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mean",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sd",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "dist",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "successes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "trials",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "standard-deviation-calculator",
+        "z-score-calculator",
+        "mean-median-mode-calculator",
+        "probability-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW004",
+      "slug": "deviation-score-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwHensachi",
+      "riskClass": "low",
+      "name": "Deviation Value (Hensachi) Calculator",
+      "title": "Deviation Value (Hensachi) Calculator with Percentile | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mean",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sd",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "takers",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "z-score-calculator",
+        "standard-deviation-calculator",
+        "grade-calculator",
+        "gpa-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW005",
+      "slug": "stem-and-leaf-plot-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwStemLeaf",
+      "riskClass": "low",
+      "name": "Stem and Leaf Plot Generator",
+      "title": "Stem and Leaf Plot Generator with Five Number Summary | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "leafUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "split",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "mean-median-mode-calculator",
+        "standard-deviation-calculator",
+        "average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW006",
+      "slug": "factor-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwFactors",
+      "riskClass": "low",
+      "name": "Factor Calculator",
+      "title": "Factor Calculator: All Factors, Factor Pairs, Multiples | LIVDAR",
+      "inputs": [
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "multiples",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "prime-factorization-calculator",
+        "gcf-lcm-calculator",
+        "lcd-calculator",
+        "square-root-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW007",
+      "slug": "lcd-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwLcd",
+      "riskClass": "low",
+      "name": "Least Common Denominator Calculator",
+      "title": "Least Common Denominator (LCD) Calculator with Steps | LIVDAR",
+      "inputs": [
+        {
+          "name": "fractions",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "simplify",
+          "type": "boolean",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "gcf-lcm-calculator",
+        "fraction-calculator",
+        "fraction-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NW008",
+      "slug": "fraction-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numberwork",
+      "engine": "EVERYDAY",
+      "function": "nwFractionConvert",
+      "riskClass": "low",
+      "name": "Fraction Converter",
+      "title": "Fraction Converter: Decimal, Percent, Mixed Number | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "readAs",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "fraction-calculator",
+        "decimal-to-fraction-converter",
+        "percentage-calculator",
+        "lcd-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH001",
+      "slug": "area-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shArea",
+      "riskClass": "low",
+      "name": "Area Calculator",
+      "title": "Area Calculator for 12 Shapes with Formulas | LIVDAR",
+      "inputs": [
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "h",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "angle2",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "perimeter-calculator",
+        "square-footage-calculator",
+        "circle-calculator",
+        "triangle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH002",
+      "slug": "perimeter-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shPerimeter",
+      "riskClass": "low",
+      "name": "Perimeter Calculator",
+      "title": "Perimeter Calculator: Rectangle, Circle, Ellipse and More | LIVDAR",
+      "inputs": [
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "area-calculator",
+        "fence-calculator",
+        "circle-calculator",
+        "rectangle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH003",
+      "slug": "rectangle-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shRectangle",
+      "riskClass": "low",
+      "name": "Rectangle Calculator",
+      "title": "Rectangle Calculator: Area, Perimeter, Diagonal | LIVDAR",
+      "inputs": [
+        {
+          "name": "given",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perimeter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diagonal",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "area-calculator",
+        "perimeter-calculator",
+        "square-footage-calculator",
+        "aspect-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH004",
+      "slug": "regular-polygon-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shPolygon",
+      "riskClass": "low",
+      "name": "Regular Polygon Calculator",
+      "title": "Regular Polygon Calculator: Hexagon, Octagon, n Sides | LIVDAR",
+      "inputs": [
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "known",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "area-calculator",
+        "perimeter-calculator",
+        "circle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH005",
+      "slug": "cuboid-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shCuboid",
+      "riskClass": "low",
+      "name": "Cuboid Calculator",
+      "title": "Cuboid Calculator: Volume, Surface Area, Diagonal | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cube-calculator",
+        "cubic-meter-calculator",
+        "tank-volume-calculator",
+        "moving-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH006",
+      "slug": "cube-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shCube",
+      "riskClass": "low",
+      "name": "Cube Calculator",
+      "title": "Cube Calculator: Volume, Surface Area, Diagonals | LIVDAR",
+      "inputs": [
+        {
+          "name": "known",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cuboid-calculator",
+        "cubic-meter-calculator",
+        "volume-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH007",
+      "slug": "triangular-prism-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shTriPrism",
+      "riskClass": "low",
+      "name": "Triangular Prism Calculator",
+      "title": "Triangular Prism Calculator: Volume and Surface Area | LIVDAR",
+      "inputs": [
+        {
+          "name": "given",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "base",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "cuboid-calculator",
+        "triangle-calculator",
+        "area-calculator",
+        "roof-pitch-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH008",
+      "slug": "hemisphere-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shHemisphere",
+      "riskClass": "low",
+      "name": "Hemisphere Calculator",
+      "title": "Hemisphere Calculator: Volume and Surface Area | LIVDAR",
+      "inputs": [
+        {
+          "name": "known",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "sphere-volume-calculator",
+        "cylinder-volume-calculator",
+        "cone-volume-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH009",
+      "slug": "rhombus-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shRhombus",
+      "riskClass": "low",
+      "name": "Rhombus Calculator",
+      "title": "Rhombus Calculator: Area, Side, Angles and Diagonals | LIVDAR",
+      "inputs": [
+        {
+          "name": "given",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "p",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "q",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "side",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "parallelogram-area-calculator",
+        "area-calculator",
+        "perimeter-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH010",
+      "slug": "distance-between-points-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shDistance",
+      "riskClass": "low",
+      "name": "Distance Between Points Calculator",
+      "title": "Distance Between Two Points Calculator (2D and 3D) | LIVDAR",
+      "inputs": [
+        {
+          "name": "dims",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "x1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "y1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "z1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "x2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "y2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "z2",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "midpoint-calculator",
+        "slope-calculator",
+        "line-intersection-calculator",
+        "pythagorean-theorem-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH011",
+      "slug": "line-intersection-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shLines",
+      "riskClass": "low",
+      "name": "Line Intersection Calculator",
+      "title": "Line Intersection Calculator: Point and Angle | LIVDAR",
+      "inputs": [
+        {
+          "name": "line1",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "line2",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "slope-calculator",
+        "distance-between-points-calculator",
+        "midpoint-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH012",
+      "slug": "coordinate-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shCoordinates",
+      "riskClass": "low",
+      "name": "Coordinate Converter",
+      "title": "Coordinate Converter: Decimal Degrees to DMS and Back | LIVDAR",
+      "inputs": [
+        {
+          "name": "lat",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "lon",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "bearing-calculator",
+        "flight-distance-calculator",
+        "sunrise-sunset-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH013",
+      "slug": "bearing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shBearing",
+      "riskClass": "low",
+      "name": "Bearing Calculator",
+      "title": "Bearing Calculator: Azimuth and Distance Between Points | LIVDAR",
+      "inputs": [
+        {
+          "name": "lat1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lon1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lat2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lon2",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "flight-distance-calculator",
+        "coordinate-converter",
+        "distance-between-points-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SH014",
+      "slug": "scale-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "shScale",
+      "riskClass": "low",
+      "name": "Scale Calculator",
+      "title": "Scale Calculator for Maps, Plans and Models (1:n) | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "scaled",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "scaledUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "real",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "realUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "ratio-calculator",
+        "unit-converter",
+        "walking-time-calculator",
+        "hiking-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH001",
+      "slug": "potential-energy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phPotentialEnergy",
+      "riskClass": "low",
+      "name": "Potential Energy Calculator",
+      "title": "Potential Energy Calculator: PE = mgh and 1/2 kx² | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "energy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "eUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "body",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "findSpring",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "k",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "xUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "kinetic-energy-calculator",
+        "force-calculator",
+        "energy-converter",
+        "free-fall-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH002",
+      "slug": "free-fall-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phFreeFall",
+      "riskClass": "low",
+      "name": "Free Fall Calculator",
+      "title": "Free Fall Calculator: Time, Impact Speed, Distance | LIVDAR",
+      "inputs": [
+        {
+          "name": "given",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "units",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "body",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "potential-energy-calculator",
+        "kinetic-energy-calculator",
+        "acceleration-calculator",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH003",
+      "slug": "average-velocity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phAverageVelocity",
+      "riskClass": "low",
+      "name": "Average Velocity Calculator",
+      "title": "Average Velocity Calculator: Trips, Legs and (u + v) / 2 | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "u",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "legs",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "speed-distance-time-calculator",
+        "acceleration-calculator",
+        "pace-calculator",
+        "kph-to-mph"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH004",
+      "slug": "acceleration-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phAcceleration",
+      "riskClass": "low",
+      "name": "Acceleration Calculator",
+      "title": "Acceleration Calculator: a = (v - u) / t and 0 to 60 | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "u",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bench",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "force-calculator",
+        "average-velocity-calculator",
+        "kinetic-energy-calculator",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH005",
+      "slug": "voltage-drop-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phVoltageDrop",
+      "riskClass": "low",
+      "name": "Voltage Drop Calculator",
+      "title": "Voltage Drop Calculator: Copper or Aluminium, mm² or AWG | LIVDAR",
+      "inputs": [
+        {
+          "name": "phase",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sizeUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "awg",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "temp",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "watt-hour-calculator",
+        "electricity-cost-calculator",
+        "resistor-color-code-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH006",
+      "slug": "resistor-color-code-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phResistorColor",
+      "riskClass": "low",
+      "name": "Resistor Color Code Calculator",
+      "title": "Resistor Color Code Calculator: 4, 5 and 6 Bands | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bands",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b1",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b2",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b3",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mult",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "tol",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "tcr",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "voltage-drop-calculator",
+        "watt-hour-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH007",
+      "slug": "mixing-ratio-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phMixingRatio",
+      "riskClass": "low",
+      "name": "Mixing Ratio Calculator",
+      "title": "Mixing Ratio Calculator: 50:1 Fuel, Epoxy, Dilution | LIVDAR",
+      "inputs": [
+        {
+          "name": "ratioType",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ratio-calculator",
+        "percentage-calculator",
+        "liters-to-gallons",
+        "ml-to-oz"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH008",
+      "slug": "pool-salt-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phPoolSalt",
+      "riskClass": "low",
+      "name": "Pool Salt Calculator",
+      "title": "Pool Salt Calculator: kg, lb and Bags to Reach Target ppm | LIVDAR",
+      "inputs": [
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "massUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bag",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "pool-volume-calculator",
+        "mixing-ratio-calculator",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "PH009",
+      "slug": "aquarium-volume-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "physics",
+      "engine": "EVERYDAY",
+      "function": "phAquariumVolume",
+      "riskClass": "low",
+      "name": "Aquarium Volume Calculator",
+      "title": "Aquarium Volume Calculator: Litres, Gallons, Water Weight | LIVDAR",
+      "inputs": [
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "centre",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "side",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "substrate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "water",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "tank-volume-calculator",
+        "pool-volume-calculator",
+        "liters-to-gallons",
+        "us-to-uk-gallons"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX001",
+      "slug": "money-counter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exMoneyCount",
+      "riskClass": "low",
+      "name": "Money Counter",
+      "title": "Money Counter: Count Cash by Notes and Coins | LIVDAR",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "tip-calculator",
+        "currency-exchange-cost-calculator",
+        "cash-declaration-checker"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX002",
+      "slug": "attendance-percentage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exAttendance",
+      "riskClass": "low",
+      "name": "Attendance Percentage Calculator",
+      "title": "Attendance Percentage Calculator: Classes Needed for 75% | LIVDAR",
+      "inputs": [
+        {
+          "name": "attended",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "total",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "remaining",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "grade-calculator",
+        "gpa-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX003",
+      "slug": "test-grade-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exTestGrade",
+      "riskClass": "low",
+      "name": "Test Grade Calculator",
+      "title": "Test Grade Calculator: Score, Percent and Letter Grade | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wrong",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "earned",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "scale",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "grade-calculator",
+        "final-grade-calculator",
+        "percentage-calculator",
+        "gpa-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX004",
+      "slug": "weton-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exWeton",
+      "riskClass": "low",
+      "name": "Weton Calculator",
+      "title": "Weton Calculator: Javanese Day, Pasaran and Neptu | LIVDAR",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "walkingTour",
+      "related": [
+        "selamatan-calculator",
+        "hijri-date-converter",
+        "chinese-zodiac-calculator",
+        "date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX005",
+      "slug": "selamatan-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exSelamatan",
+      "riskClass": "low",
+      "name": "Selamatan Calculator",
+      "title": "Selamatan Calculator: 3, 7, 40, 100 and 1000 Days | LIVDAR",
+      "inputs": [
+        {
+          "name": "death",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "convention",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mendak",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "date",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "weton-calculator",
+        "days-between-dates-calculator",
+        "date-calculator",
+        "hijri-date-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX006",
+      "slug": "t9-text-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exT9",
+      "riskClass": "low",
+      "name": "T9 Text Converter",
+      "title": "T9 Text Converter: Text to Phone Keypad Numbers | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "digits",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "keypad",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "binary-to-text-converter",
+        "character-counter",
+        "roman-numeral-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX007",
+      "slug": "zodiac-sign-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exZodiac",
+      "riskClass": "low",
+      "name": "Zodiac Sign Calculator",
+      "title": "Zodiac Sign Calculator: Star Sign by Birth Date | LIVDAR",
+      "inputs": [
+        {
+          "name": "birth",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "chinese-zodiac-calculator",
+        "age-calculator",
+        "weton-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX008",
+      "slug": "todays-date",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exTodaysDate",
+      "riskClass": "low",
+      "name": "Today's Date",
+      "title": "Today's Date: Week, Day Number and World Calendars | LIVDAR",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "day-of-the-year-calculator",
+        "week-number",
+        "hijri-date-converter",
+        "japanese-era-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX009",
+      "slug": "plywood-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exPlywood",
+      "riskClass": "low",
+      "name": "Plywood Calculator",
+      "title": "Plywood Calculator: Sheets of Plywood or OSB Needed | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "surface",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "slope",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "openings",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sheet",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "drywall-calculator",
+        "roofing-calculator",
+        "square-footage-calculator",
+        "board-and-batten-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "EX010",
+      "slug": "board-and-batten-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "extras",
+      "engine": "EVERYDAY",
+      "function": "exBoardBatten",
+      "riskClass": "low",
+      "name": "Board and Batten Calculator",
+      "title": "Board and Batten Calculator: Spacing and Battens | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wallWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wallHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "batten",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "board",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boardGap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ends",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "rails",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "stock",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "siding-calculator",
+        "paint-calculator",
+        "board-foot-calculator",
+        "plywood-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF001",
+      "slug": "savings-bond-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfSavingsBond",
+      "riskClass": "low",
+      "name": "Savings Bond Calculator (Series I and EE)",
+      "title": "Savings Bond Calculator: I Bond and EE Bond Value | LIVDAR",
+      "inputs": [
+        {
+          "name": "series",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "fixedPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inflationPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "eeRatePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "cd-calculator",
+        "inflation-calculator",
+        "compound-interest-calculator",
+        "savings-goal-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF002",
+      "slug": "ppf-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfPpf",
+      "riskClass": "low",
+      "name": "PPF Calculator",
+      "title": "PPF Calculator: Maturity Value, Interest and Extensions | LIVDAR",
+      "inputs": [
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pattern",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "month",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "day",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "openingYear",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "extensions",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "extDeposits",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "recurring-deposit-calculator",
+        "sip-calculator",
+        "compound-interest-calculator",
+        "retirement-savings-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF003",
+      "slug": "poland-e8-points-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "nfE8Points",
+      "riskClass": "low",
+      "name": "Polish Secondary School Admission Points Calculator (E8)",
+      "title": "Poland E8 Points Calculator: Secondary School Admission | LIVDAR",
+      "inputs": [
+        {
+          "name": "examMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "polishPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mathsPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "langPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gradePolish",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gradeMaths",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gradeSubject1",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gradeSubject2",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gradeLanguage",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distinction",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "volunteering",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "contestPoints",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "grade-calculator",
+        "gpa-calculator",
+        "final-grade-calculator",
+        "international-school-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD001",
+      "slug": "coin-flipper",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdCoin",
+      "riskClass": "low",
+      "name": "Coin Flipper",
+      "title": "Coin Flip: Heads or Tails, One Flip or Many | LIVDAR",
+      "inputs": [
+        {
+          "name": "flips",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "dice-roller",
+        "random-number-generator",
+        "random-name-picker"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD002",
+      "slug": "random-number-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdNumbers",
+      "riskClass": "low",
+      "name": "Random Number Generator",
+      "title": "Random Number Generator: Any Range, No Repeats | LIVDAR",
+      "inputs": [
+        {
+          "name": "min",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "unique",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "sort",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "decimals",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "coin-flipper",
+        "dice-roller",
+        "lottery-number-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD003",
+      "slug": "dice-roller",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdDice",
+      "riskClass": "low",
+      "name": "Dice Roller",
+      "title": "Dice Roller: d6, d20 and Any Dice With a Modifier | LIVDAR",
+      "inputs": [
+        {
+          "name": "dice",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "sides",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "customSides",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "modifier",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "coin-flipper",
+        "random-number-generator",
+        "random-card-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD004",
+      "slug": "random-name-picker",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdPicker",
+      "riskClass": "low",
+      "name": "Random Name Picker",
+      "title": "Random Name Picker: Winners, Order and Teams | LIVDAR",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "winners",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "teams",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "random-number-generator",
+        "coin-flipper",
+        "random-letter-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD005",
+      "slug": "random-letter-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdLetters",
+      "riskClass": "low",
+      "name": "Random Letter Generator",
+      "title": "Random Letter Generator: Any Alphabet, Vowels or Consonants | LIVDAR",
+      "inputs": [
+        {
+          "name": "alphabet",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "unique",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "case",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "random-name-picker",
+        "character-counter",
+        "random-number-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD006",
+      "slug": "random-card-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdCards",
+      "riskClass": "low",
+      "name": "Random Card Generator",
+      "title": "Random Card Generator: Draw From a Shuffled Deck | LIVDAR",
+      "inputs": [
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "jokers",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "dice-roller",
+        "coin-flipper",
+        "random-number-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD007",
+      "slug": "lottery-number-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdLottery",
+      "riskClass": "low",
+      "name": "Lottery Number Generator",
+      "title": "Lottery Number Generator With the Real Odds | LIVDAR",
+      "inputs": [
+        {
+          "name": "pick",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "pool",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "bonusPick",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "bonusPool",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "lines",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "random-number-generator",
+        "combinations-permutations-calculator",
+        "bingo-number-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD008",
+      "slug": "bingo-number-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdBingo",
+      "riskClass": "low",
+      "name": "Bingo Number Generator",
+      "title": "Bingo Number Generator: 75 and 90 Ball Caller | LIVDAR",
+      "inputs": [
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "drawn",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "random-number-generator",
+        "lottery-number-generator",
+        "coin-flipper"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RD009",
+      "slug": "password-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "random",
+      "engine": "EVERYDAY",
+      "function": "rdPassword",
+      "riskClass": "low",
+      "name": "Password Generator",
+      "title": "Password Generator: Strong Random Passwords | LIVDAR",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "lower",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "upper",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "digits",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "symbols",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "noAmbiguous",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "seed",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "random-number-generator",
+        "character-counter",
+        "random-letter-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "CD001",
+      "slug": "qr-code-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "codes",
+      "engine": "EVERYDAY",
+      "function": "cdQr",
+      "riskClass": "low",
+      "name": "QR Code Generator",
+      "title": "QR Code Generator: Links, Wi-Fi and Text, Free SVG | LIVDAR",
+      "inputs": [
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "ssid",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "password",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "security",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
+          "name": "level",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "barcode-generator",
+        "character-counter",
+        "password-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "CD002",
+      "slug": "barcode-generator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "codes",
+      "engine": "EVERYDAY",
+      "function": "cdBarcode",
+      "riskClass": "low",
+      "name": "Barcode Generator",
+      "title": "Barcode Generator: EAN-13, UPC-A, Code 128 as SVG | LIVDAR",
+      "inputs": [
+        {
+          "name": "type",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "qr-code-generator",
+        "number-base-converter",
+        "character-counter"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

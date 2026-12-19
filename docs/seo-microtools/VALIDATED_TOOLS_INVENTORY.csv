@@ -383,3 +383,68 @@ DF003,motorway-vignette-checker,Motorway Vignette Checker,EVERYDAY,dfVignette,HO
 DF004,minimum-wage-by-country,Minimum Wage by Country,EVERYDAY,dfMinimumWage,HOLD,regulated,false,risk.reviewed,false,
 DF005,eu-import-vat-calculator,EU Import VAT Calculator,EVERYDAY,dfEuImport,HOLD,regulated,false,risk.reviewed,false,
 DF006,city-tourist-tax-calculator,City Tourist Tax Calculator,EVERYDAY,dfCityTax,HOLD,regulated,false,risk.reviewed,false,
+AL001,scientific-calculator,Scientific Calculator,EVERYDAY,alScientific,HOLD,low,true,,false,
+AL002,log-calculator,Log Calculator,EVERYDAY,alLog,HOLD,low,true,,false,
+AL003,trig-calculator,Trig Calculator,EVERYDAY,alTrig,HOLD,low,true,,false,
+AL004,rounding-calculator,Rounding Calculator,EVERYDAY,alRound,HOLD,low,true,,false,
+AL005,significant-figures-calculator,Significant Figures Calculator,EVERYDAY,alSigFigs,HOLD,low,true,,false,
+AL006,big-number-calculator,Big Number Calculator,EVERYDAY,alBigNumber,HOLD,low,true,,false,
+AL007,long-multiplication-calculator,Long Multiplication Calculator,EVERYDAY,alLongMult,HOLD,low,true,,false,
+AL008,expanded-form-calculator,Expanded Form Calculator,EVERYDAY,alExpanded,HOLD,low,true,,false,
+AL009,matrix-calculator,Matrix Calculator,EVERYDAY,alMatrix,HOLD,low,true,,false,
+AL010,cubic-equation-solver,Cubic Equation Solver,EVERYDAY,alCubic,HOLD,low,true,,false,
+NW001,combinations-permutations-calculator,Combinations and Permutations Calculator,EVERYDAY,nwCombinations,HOLD,low,true,,false,
+NW002,probability-calculator,Probability Calculator,EVERYDAY,nwProbability,HOLD,low,true,,false,
+NW003,confidence-interval-calculator,Confidence Interval Calculator,EVERYDAY,nwConfidenceInterval,HOLD,low,true,,false,
+NW004,deviation-score-calculator,Deviation Value (Hensachi) Calculator,EVERYDAY,nwHensachi,HOLD,low,true,,false,
+NW005,stem-and-leaf-plot-generator,Stem and Leaf Plot Generator,EVERYDAY,nwStemLeaf,HOLD,low,true,,false,
+NW006,factor-calculator,Factor Calculator,EVERYDAY,nwFactors,HOLD,low,true,,false,
+NW007,lcd-calculator,Least Common Denominator Calculator,EVERYDAY,nwLcd,HOLD,low,true,,false,
+NW008,fraction-converter,Fraction Converter,EVERYDAY,nwFractionConvert,HOLD,low,true,,false,
+SH001,area-calculator,Area Calculator,EVERYDAY,shArea,HOLD,low,true,,false,nistUnits
+SH002,perimeter-calculator,Perimeter Calculator,EVERYDAY,shPerimeter,HOLD,low,true,,false,nistUnits
+SH003,rectangle-calculator,Rectangle Calculator,EVERYDAY,shRectangle,HOLD,low,true,,false,nistUnits
+SH004,regular-polygon-calculator,Regular Polygon Calculator,EVERYDAY,shPolygon,HOLD,low,true,,false,nistUnits
+SH005,cuboid-calculator,Cuboid Calculator,EVERYDAY,shCuboid,HOLD,low,true,,false,nistUnits
+SH006,cube-calculator,Cube Calculator,EVERYDAY,shCube,HOLD,low,true,,false,nistUnits
+SH007,triangular-prism-calculator,Triangular Prism Calculator,EVERYDAY,shTriPrism,HOLD,low,true,,false,nistUnits
+SH008,hemisphere-calculator,Hemisphere Calculator,EVERYDAY,shHemisphere,HOLD,low,true,,false,nistUnits
+SH009,rhombus-calculator,Rhombus Calculator,EVERYDAY,shRhombus,HOLD,low,true,,false,nistUnits
+SH010,distance-between-points-calculator,Distance Between Points Calculator,EVERYDAY,shDistance,HOLD,low,true,,false,
+SH011,line-intersection-calculator,Line Intersection Calculator,EVERYDAY,shLines,HOLD,low,true,,false,
+SH012,coordinate-converter,Coordinate Converter,EVERYDAY,shCoordinates,HOLD,low,true,,false,
+SH013,bearing-calculator,Bearing Calculator,EVERYDAY,shBearing,HOLD,low,true,,false,
+SH014,scale-calculator,Scale Calculator,EVERYDAY,shScale,HOLD,low,true,,false,nistUnits
+PH001,potential-energy-calculator,Potential Energy Calculator,EVERYDAY,phPotentialEnergy,HOLD,low,true,,false,nistUnits
+PH002,free-fall-calculator,Free Fall Calculator,EVERYDAY,phFreeFall,HOLD,low,true,,false,nistUnits
+PH003,average-velocity-calculator,Average Velocity Calculator,EVERYDAY,phAverageVelocity,HOLD,low,true,,false,nistUnits
+PH004,acceleration-calculator,Acceleration Calculator,EVERYDAY,phAcceleration,HOLD,low,true,,false,nistUnits
+PH005,voltage-drop-calculator,Voltage Drop Calculator,EVERYDAY,phVoltageDrop,HOLD,low,true,,false,nistUnits
+PH006,resistor-color-code-calculator,Resistor Color Code Calculator,EVERYDAY,phResistorColor,HOLD,low,true,,false,
+PH007,mixing-ratio-calculator,Mixing Ratio Calculator,EVERYDAY,phMixingRatio,HOLD,low,true,,false,nistUnits
+PH008,pool-salt-calculator,Pool Salt Calculator,EVERYDAY,phPoolSalt,HOLD,low,true,,false,nistUnits
+PH009,aquarium-volume-calculator,Aquarium Volume Calculator,EVERYDAY,phAquariumVolume,HOLD,low,true,,false,nistUnits
+EX001,money-counter,Money Counter,EVERYDAY,exMoneyCount,HOLD,low,true,,false,
+EX002,attendance-percentage-calculator,Attendance Percentage Calculator,EVERYDAY,exAttendance,HOLD,low,true,,false,
+EX003,test-grade-calculator,Test Grade Calculator,EVERYDAY,exTestGrade,HOLD,low,true,,false,
+EX004,weton-calculator,Weton Calculator,EVERYDAY,exWeton,HOLD,low,true,,false,
+EX005,selamatan-calculator,Selamatan Calculator,EVERYDAY,exSelamatan,HOLD,low,true,,false,
+EX006,t9-text-converter,T9 Text Converter,EVERYDAY,exT9,HOLD,low,true,,false,
+EX007,zodiac-sign-calculator,Zodiac Sign Calculator,EVERYDAY,exZodiac,HOLD,low,true,,false,
+EX008,todays-date,Today's Date,EVERYDAY,exTodaysDate,HOLD,low,true,,false,
+EX009,plywood-calculator,Plywood Calculator,EVERYDAY,exPlywood,HOLD,low,true,,false,
+EX010,board-and-batten-calculator,Board and Batten Calculator,EVERYDAY,exBoardBatten,HOLD,low,true,,false,
+NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,HOLD,low,true,,false,
+NF002,ppf-calculator,PPF Calculator,EVERYDAY,nfPpf,HOLD,low,true,,false,
+NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),EVERYDAY,nfE8Points,HOLD,low,true,,false,
+RD001,coin-flipper,Coin Flipper,EVERYDAY,rdCoin,HOLD,low,true,,false,
+RD002,random-number-generator,Random Number Generator,EVERYDAY,rdNumbers,HOLD,low,true,,false,
+RD003,dice-roller,Dice Roller,EVERYDAY,rdDice,HOLD,low,true,,false,
+RD004,random-name-picker,Random Name Picker,EVERYDAY,rdPicker,HOLD,low,true,,false,
+RD005,random-letter-generator,Random Letter Generator,EVERYDAY,rdLetters,HOLD,low,true,,false,
+RD006,random-card-generator,Random Card Generator,EVERYDAY,rdCards,HOLD,low,true,,false,
+RD007,lottery-number-generator,Lottery Number Generator,EVERYDAY,rdLottery,HOLD,low,true,,false,
+RD008,bingo-number-generator,Bingo Number Generator,EVERYDAY,rdBingo,HOLD,low,true,,false,
+RD009,password-generator,Password Generator,EVERYDAY,rdPassword,HOLD,low,true,,false,
+CD001,qr-code-generator,QR Code Generator,EVERYDAY,cdQr,HOLD,low,true,,false,
+CD002,barcode-generator,Barcode Generator,EVERYDAY,cdBarcode,HOLD,low,true,,false,
