@@ -63,3 +63,5 @@ Live checks after the release (integration session, 07:22 to 07:27 UTC):
 - Browser, 106 pages at 390 and 1280 px: 0 failures (status, console errors, failed requests, overflow, h1, html lang, preview note, NaN). All 96 tool pages react to input.
 - Consent and analytics: no choice sets no cookie and loads no Clarity (GTM sends cookieless Consent Mode pings, gcs=G100, as livdar.com did before); Reject sets only `livdar_consent`; Accept all loads Clarity and the affiliate script and sets the GA cookies. `tool_view`, `tool_start` and `tool_complete` reach GA4 after consent.
 - Search Console: the `atlas-search-console` workflow (run 50459854193, public repository, standard runner, $0) submitted `/sitemap.xml` and the 10 Toolkit sitemaps at 07:27 UTC; the response stays out of the public log.
+- IndexNow: the growth session submitted the 106 Wave 0 URLs once, at about 07:35 UTC, with the existing key (api.indexnow.org answered 200). It also checked all 106 live pages independently (SEO fields, structure, browser, consent): 0 blocking findings.
+- Bing Webmaster sitemap submission: open, for the owner.
