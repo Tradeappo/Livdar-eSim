@@ -14686,6 +14686,300 @@
       "note": null
     },
     {
+      "id": "V0231",
+      "slug": "rpm-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvRpmConverter",
+      "riskClass": "low",
+      "name": "Rotational speed converter",
+      "title": "RPM Converter: rpm to rad/s, rev/s and Degrees per Second | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "unit-converter",
+        "bike-gear-ratio-calculator",
+        "wavelength-frequency-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0232",
+      "slug": "frequency-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvFrequencyConverter",
+      "riskClass": "low",
+      "name": "Frequency converter",
+      "title": "Frequency Converter: Hz, kHz, MHz, GHz and THz | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "wavelength-frequency-calculator",
+        "unit-converter",
+        "rpm-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0233",
+      "slug": "electric-current-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvElectricCurrentConverter",
+      "riskClass": "low",
+      "name": "Electric current converter",
+      "title": "Electric Current Converter: A, mA, µA, kA, abA, statA | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "voltage-unit-converter",
+        "electric-charge-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0234",
+      "slug": "electric-charge-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvElectricChargeConverter",
+      "riskClass": "low",
+      "name": "Electric charge converter",
+      "title": "Electric Charge Converter: C, mAh, Ah and Electrons | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "watt-hour-calculator",
+        "electric-current-converter",
+        "ohms-law-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0235",
+      "slug": "voltage-unit-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvVoltageUnitConverter",
+      "riskClass": "low",
+      "name": "Voltage converter",
+      "title": "Voltage Unit Converter: V, mV, µV, kV, MV and CGS | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "voltage-drop-calculator",
+        "electric-current-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0236",
+      "slug": "light-units-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvLightUnitsConverter",
+      "riskClass": "low",
+      "name": "Illuminance converter",
+      "title": "Light Units Converter: Lux, Foot-candles and Phots | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "unit-converter",
+        "square-feet-to-square-meters",
+        "wavelength-frequency-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0237",
+      "slug": "data-transfer-rate-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvDataTransferRateConverter",
+      "riskClass": "low",
+      "name": "Data transfer rate converter",
+      "title": "Data Transfer Rate Converter: Mbps to MB/s and More | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "download-time-calculator",
+        "data-size-converter",
+        "unit-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "MB001",
       "slug": "auto-loan-calculator",
       "status": "HOLD",
@@ -30359,7 +30653,8 @@
         "cylinder-volume-calculator",
         "annulus-calculator",
         "density-calculator",
-        "tank-volume-calculator"
+        "tank-volume-calculator",
+        "torus-calculator"
       ],
       "blocked": null,
       "note": null
@@ -31530,6 +31825,1485 @@
         "square-root-calculator",
         "quadratic-equation-solver",
         "pascals-triangle-generator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ001",
+      "slug": "bond-price-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzBondPrice",
+      "riskClass": "low",
+      "name": "Bond Price Calculator",
+      "title": "Bond Price Calculator: Price from Yield to Maturity | LIVDAR",
+      "inputs": [
+        {
+          "name": "face",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "couponPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ytmPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "freq",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "present-value-calculator",
+        "compound-interest-calculator",
+        "interest-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ002",
+      "slug": "cap-rate-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "bzCapRate",
+      "riskClass": "low",
+      "name": "Cap Rate Calculator",
+      "title": "Cap Rate Calculator: Capitalization Rate and Value | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "noi",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "rental-property-cash-flow-calculator",
+        "rental-yield-calculator",
+        "roi-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ003",
+      "slug": "gross-rent-multiplier-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "bzGrm",
+      "riskClass": "low",
+      "name": "Gross Rent Multiplier Calculator",
+      "title": "Gross Rent Multiplier Calculator (GRM) | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "annualRent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "grm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "rental-yield-calculator",
+        "rental-property-cash-flow-calculator",
+        "cap-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ004",
+      "slug": "loan-to-value-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "bzLtv",
+      "riskClass": "low",
+      "name": "Loan to Value Calculator",
+      "title": "Loan to Value Calculator: LTV and Combined LTV | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "loan",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "loan2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "mortgage-calculator",
+        "home-equity-loan-calculator",
+        "heloc-calculator",
+        "home-affordability-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ005",
+      "slug": "net-effective-rent-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "bzNetEffectiveRent",
+      "riskClass": "low",
+      "name": "Net Effective Rent Calculator",
+      "title": "Net Effective Rent Calculator: Rent After Free Months | LIVDAR",
+      "inputs": [
+        {
+          "name": "rent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "termMonths",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "freeMonths",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherConcessions",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "prorated-rent-calculator",
+        "rent-increase-calculator",
+        "rent-affordability-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ006",
+      "slug": "real-estate-commission-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "housing",
+      "engine": "EVERYDAY",
+      "function": "bzCommission",
+      "riskClass": "low",
+      "name": "Real Estate Commission Calculator",
+      "title": "Real Estate Commission Calculator: Fee and Split | LIVDAR",
+      "inputs": [
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "flatFee",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "listingSharePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "agentSplitPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "closing-cost-calculator",
+        "home-affordability-calculator",
+        "percentage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ007",
+      "slug": "stock-profit-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzStockProfit",
+      "riskClass": "low",
+      "name": "Stock Profit Calculator",
+      "title": "Stock Profit Calculator: Gain, Return and Break Even | LIVDAR",
+      "inputs": [
+        {
+          "name": "shares",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buyPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sellPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buyFee",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sellFee",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "roi-calculator",
+        "dividend-yield-calculator",
+        "stock-average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ008",
+      "slug": "stock-average-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzStockAverage",
+      "riskClass": "low",
+      "name": "Stock Average Calculator",
+      "title": "Stock Average Calculator: Average Cost per Share | LIVDAR",
+      "inputs": [
+        {
+          "name": "lots",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "currentPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "stock-profit-calculator",
+        "average-calculator",
+        "dividend-yield-calculator",
+        "moving-average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ009",
+      "slug": "pvifa-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzPvifa",
+      "riskClass": "low",
+      "name": "PVIFA Calculator",
+      "title": "PVIFA Calculator: Present Value Annuity Factor | LIVDAR",
+      "inputs": [
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "periods",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "timing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "present-value-calculator",
+        "annuity-calculator",
+        "compound-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ010",
+      "slug": "ebit-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzEbit",
+      "riskClass": "low",
+      "name": "EBIT Calculator",
+      "title": "EBIT Calculator: Operating Income, EBITDA and Margins | LIVDAR",
+      "inputs": [
+        {
+          "name": "revenue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cogs",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "opex",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "da",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "interest",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tax",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "margin-calculator",
+        "break-even-calculator",
+        "financial-ratios-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ011",
+      "slug": "financial-ratios-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzRatios",
+      "riskClass": "low",
+      "name": "Financial Ratios Calculator",
+      "title": "Financial Ratios Calculator: Liquidity, Debt and ROE | LIVDAR",
+      "inputs": [
+        {
+          "name": "currentAssets",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inventory",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cash",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currentLiabilities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "totalAssets",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "totalLiabilities",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "revenue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cogs",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ebit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "interest",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "netIncome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ebit-calculator",
+        "debt-to-income-ratio-calculator",
+        "margin-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ012",
+      "slug": "gdp-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzGdp",
+      "riskClass": "low",
+      "name": "GDP Calculator",
+      "title": "GDP Calculator: Expenditure Approach C + I + G + (X - M) | LIVDAR",
+      "inputs": [
+        {
+          "name": "consumption",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "investment",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "government",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "exports",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "imports",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "population",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "inflation-calculator",
+        "percentage-calculator",
+        "average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ013",
+      "slug": "wacc-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzWacc",
+      "riskClass": "low",
+      "name": "WACC Calculator",
+      "title": "WACC Calculator: Weighted Average Cost of Capital | LIVDAR",
+      "inputs": [
+        {
+          "name": "equity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "debt",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "preferred",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "costEquityPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "costDebtPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "costPreferredPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "present-value-calculator",
+        "roi-calculator",
+        "interest-rate-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ014",
+      "slug": "moving-average-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "bzMovingAverage",
+      "riskClass": "low",
+      "name": "Moving Average Calculator",
+      "title": "Moving Average Calculator: Simple (SMA) and EMA | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "window",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "average-calculator",
+        "mean-median-mode-calculator",
+        "standard-deviation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ015",
+      "slug": "elasticity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "work",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzElasticity",
+      "riskClass": "low",
+      "name": "Price Elasticity of Demand Calculator",
+      "title": "Price Elasticity of Demand Calculator (Midpoint) | LIVDAR",
+      "inputs": [
+        {
+          "name": "p1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "q1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "p2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "q2",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "break-even-calculator",
+        "margin-calculator",
+        "gdp-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ016",
+      "slug": "winning-percentage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzWinningPct",
+      "riskClass": "low",
+      "name": "Winning Percentage Calculator",
+      "title": "Winning Percentage Calculator with Ties and Games Behind | LIVDAR",
+      "inputs": [
+        {
+          "name": "wins",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "losses",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "ties",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "tieMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "leaderWins",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "leaderLosses",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "batting-average-calculator",
+        "ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ017",
+      "slug": "batting-average-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzBatting",
+      "riskClass": "low",
+      "name": "Batting Average Calculator",
+      "title": "Batting Average Calculator: AVG, OBP, SLG and OPS | LIVDAR",
+      "inputs": [
+        {
+          "name": "atBats",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "hits",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "doubles",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "triples",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "homeRuns",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "walks",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "hitByPitch",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "sacFlies",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "winning-percentage-calculator",
+        "percentage-calculator",
+        "average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ018",
+      "slug": "cycling-power-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzCyclingPower",
+      "riskClass": "low",
+      "name": "Cycling Power Calculator",
+      "title": "Cycling Power Calculator: Watts, Speed, Climbs, Wind | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "speedKmh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "powerW",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "riderKg",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bikeKg",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gradePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "windKmh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "crr",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cda",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rho",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficiencyPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "cycling-time-calculator",
+        "bike-gear-ratio-calculator",
+        "calories-burned-calculator",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ019",
+      "slug": "cooked-rice-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "kitchen",
+      "engine": "EVERYDAY",
+      "function": "bzCookedRice",
+      "riskClass": "low",
+      "name": "Cooked Rice Calculator",
+      "title": "Cooked Rice Calculator: Dry Rice and Water per Person | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "people",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "cookedPerPerson",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dryCups",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "yieldRatio",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "waterRatio",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "recipe-scaler",
+        "grams-to-cups-converter",
+        "cups-to-ml"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ020",
+      "slug": "turkey-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "kitchen",
+      "engine": "EVERYDAY",
+      "function": "bzTurkey",
+      "riskClass": "low",
+      "name": "Turkey Size Calculator",
+      "title": "Turkey Size Calculator: How Much Turkey per Person | LIVDAR",
+      "inputs": [
+        {
+          "name": "guests",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "perPersonLb",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "leftoversPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "roast-cooking-time-calculator",
+        "recipe-scaler",
+        "kg-to-lbs"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ021",
+      "slug": "dog-pregnancy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "pets",
+      "engine": "EVERYDAY",
+      "function": "bzDogPregnancy",
+      "riskClass": "health",
+      "name": "Dog Pregnancy Calculator",
+      "title": "Dog Pregnancy Calculator: Due Date and Whelping Window | LIVDAR",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "today",
+          "type": "date",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dog-age-calculator",
+        "dog-calorie-calculator",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ022",
+      "slug": "dog-calorie-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "pets",
+      "engine": "EVERYDAY",
+      "function": "bzDogCalories",
+      "riskClass": "health",
+      "name": "Dog Calorie Calculator",
+      "title": "Dog Calorie Calculator: Daily Calories by Weight | LIVDAR",
+      "inputs": [
+        {
+          "name": "weight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "stage",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "kcalPerCup",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dog-water-intake-calculator",
+        "dog-age-calculator",
+        "pet-crate-size-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ023",
+      "slug": "dog-water-intake-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "pets",
+      "engine": "EVERYDAY",
+      "function": "bzDogWater",
+      "riskClass": "health",
+      "name": "Dog Water Intake Calculator",
+      "title": "Dog Water Intake Calculator: How Much Should a Dog Drink | LIVDAR",
+      "inputs": [
+        {
+          "name": "weight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "stage",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dog-calorie-calculator",
+        "dog-age-calculator",
+        "water-intake-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ024",
+      "slug": "paper-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzPaperWeight",
+      "riskClass": "low",
+      "name": "Paper Weight Calculator",
+      "title": "Paper Weight Calculator: gsm to lb Bond, Text, Cover | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sheet",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sheets",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "unit-converter",
+        "grams-to-pounds",
+        "pack-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ025",
+      "slug": "money-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzMoneyWeight",
+      "riskClass": "low",
+      "name": "Money Weight Calculator",
+      "title": "Money Weight Calculator: Weight of US Dollar Bills and Coins | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "piece",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "money-counter",
+        "grams-to-pounds",
+        "kg-to-lbs"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ026",
+      "slug": "wheel-offset-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "auto",
+      "engine": "EVERYDAY",
+      "function": "bzWheelOffset",
+      "riskClass": "low",
+      "name": "Wheel Offset Calculator",
+      "title": "Wheel Offset Calculator: Clearance and Poke (ET) | LIVDAR",
+      "inputs": [
+        {
+          "name": "width1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "offset1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "offset2",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "tire-size-calculator",
+        "inches-to-mm",
+        "mils-to-mm"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ027",
+      "slug": "age-difference-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzAgeDifference",
+      "riskClass": "low",
+      "name": "Age Difference Calculator",
+      "title": "Age Difference Calculator: Age Gap Between Two People | LIVDAR",
+      "inputs": [
+        {
+          "name": "birth1",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "birth2",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "today",
+          "type": "date",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "age-calculator",
+        "days-between-dates-calculator",
+        "date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ028",
+      "slug": "long-addition-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "bizcalc",
+      "engine": "EVERYDAY",
+      "function": "bzLongAddition",
+      "riskClass": "low",
+      "name": "Long Addition Calculator",
+      "title": "Long Addition Calculator with Carries and Steps | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "long-multiplication-calculator",
+        "long-division-calculator",
+        "big-number-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BZ029",
+      "slug": "torus-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DISCOVERY_2026_12_19_H_FORMULAS",
+      "category": "everyday",
+      "family": "shapes",
+      "engine": "EVERYDAY",
+      "function": "bzTorus",
+      "riskClass": "low",
+      "name": "Torus Calculator",
+      "title": "Torus Calculator: Volume and Surface Area of a Ring | LIVDAR",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "major",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "minor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "sphere-volume-calculator",
+        "cylinder-volume-calculator",
+        "circle-calculator"
       ],
       "blocked": null,
       "note": null

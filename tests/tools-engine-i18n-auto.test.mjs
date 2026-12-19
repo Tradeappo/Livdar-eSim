@@ -21,7 +21,7 @@ test('the glossary names every unit of every pair converter in every language', 
 test('every pair converter has a page in every language, hand-written or generated', () => {
   for (const lang of AUTO_LANGS) for (const s of PAIRS) assert.ok(LOCALE_PACKS[lang].tools[s.slug], `${lang}:${s.slug}`);
   assert.deepEqual(AUTO_SKIPPED.filter((x) => x.reason === 'slug_taken'), []);
-  assert.deepEqual([...new Set(AUTO_SKIPPED.map((x) => x.enSlug))].sort(), ['length-converter', 'unit-converter', 'volume-converter']);
+  assert.deepEqual([...new Set(AUTO_SKIPPED.map((x) => x.enSlug))].sort(), ['data-transfer-rate-converter', 'electric-charge-converter', 'electric-current-converter', 'frequency-converter', 'length-converter', 'light-units-converter', 'rpm-converter', 'unit-converter', 'voltage-unit-converter', 'volume-converter']);
 });
 
 test('hand-written pages win over generated ones', () => {

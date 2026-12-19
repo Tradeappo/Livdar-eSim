@@ -261,6 +261,13 @@ V0055,cubic-inches-to-gallons,Cubic Inches to Gallons,UNITS,cvCubicInchesToGallo
 V0056,length-converter,Length converter,UNITS,cvLengthConverter,HOLD,low,true,,false,nistUnits
 V0057,volume-converter,Volume converter,UNITS,cvVolumeConverter,HOLD,low,true,,false,nistUnits
 V0058,unit-converter,Unit converter,UNITS,cvUnitConverter,HOLD,low,true,,false,nistUnits
+V0231,rpm-converter,Rotational speed converter,UNITS,cvRpmConverter,HOLD,low,true,,false,nistUnits
+V0232,frequency-converter,Frequency converter,UNITS,cvFrequencyConverter,HOLD,low,true,,false,nistUnits
+V0233,electric-current-converter,Electric current converter,UNITS,cvElectricCurrentConverter,HOLD,low,true,,false,nistUnits
+V0234,electric-charge-converter,Electric charge converter,UNITS,cvElectricChargeConverter,HOLD,low,true,,false,nistUnits
+V0235,voltage-unit-converter,Voltage converter,UNITS,cvVoltageUnitConverter,HOLD,low,true,,false,nistUnits
+V0236,light-units-converter,Illuminance converter,UNITS,cvLightUnitsConverter,HOLD,low,true,,false,nistUnits
+V0237,data-transfer-rate-converter,Data transfer rate converter,UNITS,cvDataTransferRateConverter,HOLD,low,true,,false,nistUnits
 MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
 MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,HOLD,low,true,,false,
 MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,
@@ -566,3 +573,32 @@ XB007,place-value-calculator,Place Value Calculator,EVERYDAY,xbPlaceValue,HOLD,l
 XB008,subset-calculator,Subset Calculator,EVERYDAY,xbSubsets,HOLD,low,true,,false,
 XB009,sum-product-calculator,Sum and Product Calculator,EVERYDAY,xbSumProduct,HOLD,low,true,,false,
 XB010,triangular-number-calculator,Triangular Number Calculator,EVERYDAY,xbTriangular,HOLD,low,true,,false,
+BZ001,bond-price-calculator,Bond Price Calculator,EVERYDAY,bzBondPrice,HOLD,low,true,,false,
+BZ002,cap-rate-calculator,Cap Rate Calculator,EVERYDAY,bzCapRate,HOLD,low,true,,false,
+BZ003,gross-rent-multiplier-calculator,Gross Rent Multiplier Calculator,EVERYDAY,bzGrm,HOLD,low,true,,false,
+BZ004,loan-to-value-calculator,Loan to Value Calculator,EVERYDAY,bzLtv,HOLD,low,true,,false,
+BZ005,net-effective-rent-calculator,Net Effective Rent Calculator,EVERYDAY,bzNetEffectiveRent,HOLD,low,true,,false,
+BZ006,real-estate-commission-calculator,Real Estate Commission Calculator,EVERYDAY,bzCommission,HOLD,low,true,,false,
+BZ007,stock-profit-calculator,Stock Profit Calculator,EVERYDAY,bzStockProfit,HOLD,low,true,,false,
+BZ008,stock-average-calculator,Stock Average Calculator,EVERYDAY,bzStockAverage,HOLD,low,true,,false,
+BZ009,pvifa-calculator,PVIFA Calculator,EVERYDAY,bzPvifa,HOLD,low,true,,false,
+BZ010,ebit-calculator,EBIT Calculator,EVERYDAY,bzEbit,HOLD,low,true,,false,
+BZ011,financial-ratios-calculator,Financial Ratios Calculator,EVERYDAY,bzRatios,HOLD,low,true,,false,
+BZ012,gdp-calculator,GDP Calculator,EVERYDAY,bzGdp,HOLD,low,true,,false,
+BZ013,wacc-calculator,WACC Calculator,EVERYDAY,bzWacc,HOLD,low,true,,false,
+BZ014,moving-average-calculator,Moving Average Calculator,EVERYDAY,bzMovingAverage,HOLD,low,true,,false,
+BZ015,elasticity-calculator,Price Elasticity of Demand Calculator,EVERYDAY,bzElasticity,HOLD,low,true,,false,
+BZ016,winning-percentage-calculator,Winning Percentage Calculator,EVERYDAY,bzWinningPct,HOLD,low,true,,false,
+BZ017,batting-average-calculator,Batting Average Calculator,EVERYDAY,bzBatting,HOLD,low,true,,false,
+BZ018,cycling-power-calculator,Cycling Power Calculator,EVERYDAY,bzCyclingPower,HOLD,low,true,,false,
+BZ019,cooked-rice-calculator,Cooked Rice Calculator,EVERYDAY,bzCookedRice,HOLD,low,true,,false,
+BZ020,turkey-size-calculator,Turkey Size Calculator,EVERYDAY,bzTurkey,HOLD,low,true,,false,
+BZ021,dog-pregnancy-calculator,Dog Pregnancy Calculator,EVERYDAY,bzDogPregnancy,HOLD,health,false,risk.reviewed,false,
+BZ022,dog-calorie-calculator,Dog Calorie Calculator,EVERYDAY,bzDogCalories,HOLD,health,false,risk.reviewed,false,
+BZ023,dog-water-intake-calculator,Dog Water Intake Calculator,EVERYDAY,bzDogWater,HOLD,health,false,risk.reviewed,false,
+BZ024,paper-weight-calculator,Paper Weight Calculator,EVERYDAY,bzPaperWeight,HOLD,low,true,,false,
+BZ025,money-weight-calculator,Money Weight Calculator,EVERYDAY,bzMoneyWeight,HOLD,low,true,,false,
+BZ026,wheel-offset-calculator,Wheel Offset Calculator,EVERYDAY,bzWheelOffset,HOLD,low,true,,false,
+BZ027,age-difference-calculator,Age Difference Calculator,EVERYDAY,bzAgeDifference,HOLD,low,true,,false,
+BZ028,long-addition-calculator,Long Addition Calculator,EVERYDAY,bzLongAddition,HOLD,low,true,,false,
+BZ029,torus-calculator,Torus Calculator,EVERYDAY,bzTorus,HOLD,low,true,,false,
