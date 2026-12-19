@@ -8,6 +8,7 @@ import { PAGE_TOOLS } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { MESSAGES } from '../lib/tools-engine/format.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 const close = (a, b, eps = 0.005) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 const v = (r) => r.values || r;
@@ -78,7 +79,7 @@ test('batch 6 tools pass the gate, run their defaults and examples, and every er
   const b6 = PAGE_TOOLS.filter((t) => t.batch === 6);
   assert.equal(b6.length, 8);
   for (const t of b6) {
-    assert.equal(t.status, 'HOLD');
+    assert.ok(heldOrRecorded(t), t.slug + ' is ' + t.status + ' without a recorded approval');
     assert.ok(checkTool(t, PAGE_TOOLS).passed, t.slug);
     for (const ex of t.examples) {
       const r = runTool(t, { ...resolveDefaults(t, { today: '2026-12-17' }), ...ex.input }, {});
