@@ -38606,6 +38606,925 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "HE001",
+      "slug": "solar-panel-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "heSolarPanels",
+      "riskClass": "low",
+      "name": "Solar Panel Calculator",
+      "title": "Solar Panel Calculator: How Many Panels Do I Need? | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "period",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "usage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sunHours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "panelWatts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lossesPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "panelArea",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "costPerWatt",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "electricity-cost-calculator",
+        "led-savings-calculator",
+        "payback-period-calculator",
+        "roofing-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HE002",
+      "slug": "insulation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "heInsulation",
+      "riskClass": "low",
+      "name": "Insulation Calculator",
+      "title": "Insulation Calculator: Thickness, R-Value and Bags | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "areaMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rValue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "uValue",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "existingR",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "custom",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "coverage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unitThickness",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "heating-cost-calculator",
+        "btu-calculator",
+        "drywall-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HE003",
+      "slug": "grout-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "heGrout",
+      "riskClass": "low",
+      "name": "Grout Calculator",
+      "title": "Grout Calculator: How Much Grout Do I Need? | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tileLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tileWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tileThickness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "joint",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bagSize",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "tile-calculator",
+        "flooring-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HE004",
+      "slug": "lumber-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "heLumber",
+      "riskClass": "low",
+      "name": "Lumber Calculator",
+      "title": "Lumber Calculator: Boards and Linear Feet to Cover an Area | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "courses",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "boardWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boardLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "board-foot-calculator",
+        "deck-calculator",
+        "shiplap-calculator",
+        "lumber-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HE005",
+      "slug": "shiplap-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "heShiplap",
+      "riskClass": "low",
+      "name": "Shiplap Calculator",
+      "title": "Shiplap Calculator: Boards and Linear Feet for a Wall | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wallWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wallHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "walls",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "doors",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "doorWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "doorHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "windows",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "windowWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "windowHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boardWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overlap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "boardLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "board-and-batten-calculator",
+        "siding-calculator",
+        "paint-calculator",
+        "lumber-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "HE006",
+      "slug": "led-savings-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "relocation",
+      "family": "home",
+      "engine": "EVERYDAY",
+      "function": "heLedSavings",
+      "riskClass": "low",
+      "name": "LED Savings Calculator",
+      "title": "LED Savings Calculator: Energy and Money Saved by LEDs | LIVDAR",
+      "inputs": [
+        {
+          "name": "bulbs",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "oldWatts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ledWatts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ledCost",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gridFactor",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "electricity-cost-calculator",
+        "lumens-to-watts-calculator",
+        "solar-panel-calculator",
+        "watt-hour-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SZ001",
+      "slug": "vo2-max-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "sportsize",
+      "engine": "EVERYDAY",
+      "function": "szVo2Max",
+      "riskClass": "low",
+      "name": "VO2 Max Calculator",
+      "title": "VO2 Max Calculator: Cooper, Rockport and Heart Rate | LIVDAR",
+      "inputs": [
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hrRest",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "hrMax",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "runMinutes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "runSeconds",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sex",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "walkMinutes",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "walkSeconds",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hrEnd",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "pace-calculator",
+        "walking-time-calculator",
+        "cycling-power-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SZ002",
+      "slug": "ski-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "travel",
+      "family": "sportsize",
+      "engine": "EVERYDAY",
+      "function": "szSkiSize",
+      "riskClass": "low",
+      "name": "Ski Size Calculator",
+      "title": "Ski Size Calculator: Ski Length by Height and Level | LIVDAR",
+      "inputs": [
+        {
+          "name": "skiType",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "skier",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "heightCm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "heightFt",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "heightIn",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "offLow",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "offHigh",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "typeAdj",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "xcLow",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "xcHigh",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "ski-trip-budget-calculator",
+        "shoe-size-converter",
+        "cm-to-feet"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "SZ003",
+      "slug": "bike-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "sportsize",
+      "engine": "EVERYDAY",
+      "function": "szBikeSize",
+      "riskClass": "low",
+      "name": "Bike Size Calculator",
+      "title": "Bike Size Calculator: Frame Size by Inseam and Height | LIVDAR",
+      "inputs": [
+        {
+          "name": "bikeType",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "inseam",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "factor",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "inseamRatio",
+          "type": "number",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "bike-gear-ratio-calculator",
+        "cycling-time-calculator",
+        "bike-commute-savings-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "TM001",
+      "slug": "wet-bulb-temperature-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "textmath",
+      "engine": "EVERYDAY",
+      "function": "tmWetBulb",
+      "riskClass": "low",
+      "name": "Wet Bulb Temperature Calculator",
+      "title": "Wet Bulb Temperature Calculator: °C and °F (Stull) | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "temperature",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "humidity",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "pulse",
+      "related": [
+        "dew-point-calculator",
+        "feels-like-temperature-calculator",
+        "celsius-to-fahrenheit"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "TM002",
+      "slug": "letters-to-numbers-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "textmath",
+      "engine": "EVERYDAY",
+      "function": "tmLettersNumbers",
+      "riskClass": "low",
+      "name": "Letters to Numbers Converter",
+      "title": "Letters to Numbers Converter: A1Z26 Both Ways | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "separator",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "other",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "t9-text-converter",
+        "binary-to-text-converter",
+        "random-letter-generator",
+        "character-counter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "TM003",
+      "slug": "digit-sum-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "textmath",
+      "engine": "EVERYDAY",
+      "function": "tmDigitSum",
+      "riskClass": "low",
+      "name": "Digit Sum Calculator",
+      "title": "Digit Sum Calculator: Digital Root and Divisibility | LIVDAR",
+      "inputs": [
+        {
+          "name": "number",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "big-number-calculator",
+        "factor-calculator",
+        "prime-factorization-calculator",
+        "long-division-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "TM004",
+      "slug": "long-subtraction-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "textmath",
+      "engine": "EVERYDAY",
+      "function": "tmLongSubtraction",
+      "riskClass": "low",
+      "name": "Long Subtraction Calculator",
+      "title": "Long Subtraction Calculator with Borrowing and Steps | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "long-addition-calculator",
+        "long-multiplication-calculator",
+        "long-division-calculator",
+        "big-number-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
