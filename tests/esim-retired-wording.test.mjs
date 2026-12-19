@@ -63,11 +63,9 @@ test('privacy policy in every locale describes no notify-me or waitlist offer', 
     /If and when we start collecting an email/i,
     /Sobald dafür eine E.?Mail.?Adresse erhoben wird/i,
     /Dacă și când vom colecta o adresă de email/i,
-    // Analytics events are not consent-gated: GTM loads for everyone with Consent Mode
-    // defaults denied, so the click is sent cookieless without consent.
-    /only if you allowed statistics cookies/i,
-    /nur, wenn Sie Statistik-Cookies erlaubt haben/i,
-    /doar dacă ai acceptat cookie-urile de statistică/i,
+    // Since strict consent (lib/gtm-consent.js) the click IS consent-gated: GTM is not
+    // loaded without statistics consent, so "only if you allowed statistics cookies" is
+    // now the true statement and is required below, not forbidden here.
     /Analyse Ereignis/,
   ];
   const NO_CONTACT = {
@@ -91,12 +89,12 @@ test('privacy policy in every locale describes no notify-me or waitlist offer', 
     'PROCESSING.waitlist.purpose still describes a notification purpose');
 });
 
-// EL-F1 / EL-F2: GTM loads for every visitor with Consent Mode v2 defaults denied and
-// pushEvent() has no consent check, so Google tags may send cookieless pings before
-// consent. The privacy policy must not claim that nothing measurement related runs
-// before the visitor's choice, and must say so truthfully. The eSIM shop is retired, so
-// neither policy may describe a future supplier, checkout or basket as coming.
-test('privacy and cookie policies describe cookieless pings and no future eSIM shop', async () => {
+// EL-F1 / EL-F2, revised for strict consent: GTM (and through it GA4) is loaded only
+// after statistics consent (lib/gtm-consent.js), so no cookieless ping is sent before a
+// choice. The policies must say exactly that, must no longer describe cookieless pings,
+// and must offer the in-page withdrawal link rather than "delete the cookie". The eSIM
+// shop is retired, so neither policy may describe a future supplier, checkout or basket.
+test('privacy and cookie policies describe strict consent loading and no future eSIM shop', async () => {
   const legalOf = async (l) => (await import('../lib/content/' + l + '/legal.js')).legal;
   const FALSE_CLAIMS = {
     en: [/Nothing measurement related runs ahead of your choice/, /travel connectivity site/,
@@ -111,19 +109,29 @@ test('privacy and cookie policies describe cookieless pings and no future eSIM s
       /când începem să vindem/, /și doar dacă permiți cookie-urile/, /oprește doar măsurarea/, /Nimic de analiză\./],
   };
   const REQUIRED = {
-    en: [/Google tags may send cookieless measurement pings/, /These pings set no cookies and store no identifier/,
-      /No analytics or advertising cookies are set before you consent/, /Livdar sells nothing\. The eSIM offer is retired/,
+    en: [/the tag manager is not requested at all/, /The click is sent to analytics only if you allowed statistics cookies/,
+      /No analytics or advertising cookies are set before you consent/, /Your choice on cookies/,
+      /Google Analytics cookies on this site are deleted/, /Livdar sells nothing\. The eSIM offer is retired/,
       /If a paid feature is ever added, this policy will be updated before it goes live/, /There is no shop and no basket/,
       /Urban Life OS/, /notification service or a waitlist/],
-    de: [/cookielose Mess-Pings senden/, /keine Cookies und speichern keine Kennung/,
-      /Vor Ihrer Einwilligung werden keine Analyse- oder Werbe-Cookies gesetzt/, /Livdar verkauft nichts\. Das eSIM-Angebot ist eingestellt/,
+    de: [/wird der Tag Manager gar nicht angefordert/, /nur dann an die Analyse übermittelt, wenn Sie Statistik erlaubt haben/,
+      /Vor Ihrer Einwilligung werden keine Analyse- oder Werbe-Cookies gesetzt/, /Deine Cookie Entscheidung/,
+      /Livdar verkauft nichts\. Das eSIM-Angebot ist eingestellt/,
       /Sollte jemals eine kostenpflichtige Funktion hinzukommen, wird diese Erklärung aktualisiert, bevor sie live geht/,
       /keinen Shop und keinen Warenkorb/, /Urban Life OS/],
-    ro: [/ping-uri de măsurare fără cookie-uri/, /nu setează cookie-uri și nu stochează niciun identificator/,
-      /Înainte de acordul tău nu se setează niciun cookie de analiză sau de publicitate/, /Livdar nu vinde nimic\. Oferta eSIM a fost retrasă/,
+    ro: [/managerul de etichete nu este cerut deloc/, /Clicul este transmis către analiză doar dacă ai permis cookie-urile de statistică/,
+      /Înainte de acordul tău nu se setează niciun cookie de analiză sau de publicitate/, /Alegerea ta despre cookie-uri/,
+      /Livdar nu vinde nimic\. Oferta eSIM a fost retrasă/,
       /Dacă se va adăuga vreodată o funcție plătită, politica va fi actualizată înainte de lansarea ei/,
       /Nu există magazin și nici coș/, /Urban Life OS/],
   };
+  // The old advanced-mode wording must be gone: it would now overstate what is sent.
+  const STALE = [/cookieless/i, /cookielose/i, /ping-uri de măsurare fără cookie-uri/, /delete the livdar_consent cookie in your browser settings\. The banner will ask/i];
+  for (const l of ['en', 'de', 'ro']) {
+    const legal = await legalOf(l);
+    const text = JSON.stringify({ privacy: legal.privacy, cookies: legal.cookies });
+    for (const re of STALE) assert.ok(!re.test(text), l + ' legal text still describes advanced mode: ' + re);
+  }
   for (const l of ['en', 'de', 'ro']) {
     const legal = await legalOf(l);
     const text = JSON.stringify({ privacy: legal.privacy, cookies: legal.cookies });
@@ -153,15 +161,15 @@ test('privacy and cookie policies describe active Clarity and the Travelpayouts 
       /Microsoft, as the provider of Clarity, only if you allow statistics cookies/,
       /Travelpayouts, a travel affiliate partner, only if you allow marketing cookies/,
       /Without marketing consent it does not load/, /We do not sell your data/,
-      /an event without a cookie identifier/],
+      /nothing about the click is sent to Google/],
     de: [/Microsoft Clarity ist aktiv\. Das Skript lädt erst, nachdem Sie Statistik erlaubt haben/,
       /Microsoft als Anbieter von Clarity, nur wenn Sie Statistik erlauben/,
       /Travelpayouts, ein Reise-Affiliate-Partner/, /Ohne Einwilligung in Marketing lädt es nicht/,
-      /Wir verkaufen Ihre Daten nicht/, /Ereignis ohne Cookie-Kennung/],
+      /Wir verkaufen Ihre Daten nicht/, /nichts über den Klick an Google gesendet/],
     ro: [/Microsoft Clarity este activ\. Scriptul se încarcă doar după ce permiți cookie-urile de statistică/,
       /Microsoft, ca furnizor de Clarity, doar dacă permiți cookie-urile de statistică/,
       /Travelpayouts, un partener de afiliere pentru călătorii/, /Fără acordul tău pentru marketing nu se încarcă/,
-      /Nu vindem datele tale/, /eveniment fără identificator de cookie/, /o politică scurtă/],
+      /Nu vindem datele tale/, /nu se trimite către Google nimic despre clic/, /o politică scurtă/],
   };
   for (const l of ['en', 'de', 'ro']) {
     const legal = await legalOf(l);

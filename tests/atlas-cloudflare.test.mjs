@@ -223,7 +223,11 @@ test('production on livdar.com is indexable, carries HSTS and the tag container,
   assert.ok(!/noindex|nofollow|noarchive/.test(page.body.slice(0, page.body.indexOf('</head>'))), 'noindex in the production head');
   assert.equal(page.headers['strict-transport-security'], 'max-age=63072000');
   assert.equal(page.headers['x-frame-options'], 'SAMEORIGIN');
-  assert.ok(page.body.includes("'dataLayer',\"GTM-WKGXHXWC\""), 'the tag container is missing in production');
+  // The container is printed as the consent-gated loader (lib/gtm-consent.js): its id is
+  // in the page, and it is requested only after statistics consent.
+  assert.ok(page.body.includes('<script id="livdar-gtm">(function(){var id="GTM-WKGXHXWC"'), 'the tag container is missing in production');
+  assert.ok(page.body.includes('window.__livdarGtm='), 'the production tag container is not consent-gated');
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(page.body), 'a production page still loads fonts from Google');
   assert.ok(page.body.includes('<script type="module" src="/_atlas/assets/islands.'), 'the islands script is missing');
   assert.equal(r['/de/wetter/muenchen'].status, 308);
   assert.equal(r['/de/wetter/muenchen'].headers.location, '/de/wetter/muenchen/');
