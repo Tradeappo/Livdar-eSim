@@ -151,9 +151,26 @@ await writeFile(join(DIST, 'islands.' + islandsHash + '.js'), islandsJs);
 //    so the cascade is the production cascade, plus the one rule the islands need.
 // ---------------------------------------------------------------------------
 const CSS_FILES = ['app/globals.css', 'app/shop.css', 'app/atlas.css'];
-const css = (await Promise.all(CSS_FILES.map(async (rel) => '/* ' + rel + ' */\n' + await readFile(join(REPO, rel), 'utf8')))).join('\n')
+// The self-hosted web fonts: app/globals.css names them with relative urls
+// (./fonts/<name>.woff2), which Next.js resolves for the Vercel and Toolkit pages. Here
+// each one becomes a content-addressed asset of this Worker, embedded in the bundle like
+// the stylesheet, so no page asks fonts.googleapis.com or fonts.gstatic.com for anything.
+const FONTS = {};
+async function selfHostFonts(cssText) {
+  const refs = [...new Set([...cssText.matchAll(/url\('\.\/fonts\/([a-z0-9-]+\.woff2)'\)/g)].map((m) => m[1]))];
+  for (const name of refs) {
+    const bytes = await readFile(join(REPO, 'app', 'fonts', name));
+    const hash = sha(bytes).slice(0, 16);
+    const path = '/_atlas/assets/fonts/' + name.replace(/\.woff2$/, '') + '.' + hash + '.woff2';
+    FONTS[path] = { path, type: 'font/woff2', etag: '"' + hash + '"', bytes: bytes.length, base64: bytes.toString('base64') };
+    cssText = cssText.split("url('./fonts/" + name + "')").join("url('" + path + "')");
+  }
+  if (/url\('\.\/fonts\//.test(cssText)) throw new Error('a ./fonts/ url in the stylesheet was not self-hosted');
+  return cssText;
+}
+const css = await selfHostFonts((await Promise.all(CSS_FILES.map(async (rel) => '/* ' + rel + ' */\n' + await readFile(join(REPO, rel), 'utf8')))).join('\n')
   // An island must not create a box: it wraps markup the page already laid out.
-  + '\n/* cloudflare/build.mjs */\natlas-island{display:contents}\n';
+  + '\n/* cloudflare/build.mjs */\natlas-island{display:contents}\n');
 const cssHash = sha(css).slice(0, 16);
 
 const ASSETS = {
@@ -167,6 +184,8 @@ await writeFile(join(HERE, 'src', 'assets.generated.js'),
   + '  ' + JSON.stringify(ASSETS.css.path) + ': ' + JSON.stringify(css) + ',\n'
   + '  ' + JSON.stringify(ASSETS.islands.path) + ': ' + JSON.stringify(islandsJs) + ',\n'
   + '};\n'
+  // The fonts, base64 in the bundle and decoded once per isolate by the Worker.
+  + 'export const FONT_ASSETS = ' + JSON.stringify(FONTS, null, 1) + ';\n'
   // A build id the Worker puts in its ETags, so a deploy that changes the markup never
   // answers 304 to a crawler holding the previous version's ETag.
   + 'export const BUILD_ID = ' + JSON.stringify(sha(css + islandsJs + Date.now()).slice(0, 12)) + ';\n');

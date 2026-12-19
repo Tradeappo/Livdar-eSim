@@ -6,12 +6,15 @@ import {
   V41_MARKETPLACE_MARKUP,
   V41_VERSION,
   addV41FooterAtlasLink,
+  addV41FooterConsentLink,
   addV41FooterToolkitLink,
   applyRetiredHubCopy,
   depromoteV41Footer,
   enhanceV41Markup,
 } from '../lib/v41-source.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
+import { consentStrings } from '../lib/content/ui.js';
+import { CONSENT_OPEN_HASH } from '../lib/analytics.js';
 
 // Exact pinned file and its SRI hash. The hash was computed from dist/jsQR.js in the
 // npm tarball jsqr@1.4.0 (registry integrity sha512-dxLob7q6...) and is byte-identical
@@ -58,10 +61,12 @@ function localize(markup, locale) {
 // de-promotion had to be applied to it here as well: depromoteV41Footer takes out the
 // "Livdar eSIM" brand lockup and the Shop column, leaves one quiet legacy link to the hub,
 // and localize() then gives that link its locale's hub URL. Atlas and the LIVDAR Tools hub
-// are appended only where those surfaces exist in this language.
+// are appended only where those surfaces exist in this language. The cookie choice link
+// is appended everywhere (lib/v41-source.js addV41FooterConsentLink).
 export function v41Footer(locale) {
   const footer = localize(depromoteV41Footer(V41_FOOTER), locale);
-  return addV41FooterToolkitLink(addV41FooterAtlasLink(footer, locale, languagesServed()), locale);
+  const linked = addV41FooterToolkitLink(addV41FooterAtlasLink(footer, locale, languagesServed()), locale);
+  return addV41FooterConsentLink(linked, consentStrings(locale).consentTitle, CONSENT_OPEN_HASH);
 }
 
 // `hub` is the eSIM hub (/{locale}/esim/): the same marketplace without its

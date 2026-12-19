@@ -6,6 +6,7 @@ import { consentStrings, chromeStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
 import { CONSENT_DEFAULT, CONSENT_COOKIE, CONSENT_VERSION, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
+import { gtmConsentLoader } from '../../lib/gtm-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
 import { LOCALIZED_TOOLKIT_TOOL_SLUGS } from '../../lib/tools-engine/i18n/edge-paths.js';
@@ -50,8 +51,9 @@ export default async function LangLayout({ children, params }) {
     'window.dataLayer=window.dataLayer||[];',
     'function gtag(){dataLayer.push(arguments);}',
     'gtag("consent","default",' + JSON.stringify(CONSENT_DEFAULT) + ');',
+    // No url_passthrough: with strict consent nothing measures a visitor who
+    // has not chosen, so ad click ids are not carried through the URLs either.
     'gtag("set","ads_data_redaction",true);',
-    'gtag("set","url_passthrough",true);',
     // No valid recorded choice: mark the document so the banner in the server
     // HTML shows at first paint, not after the script has run (Largest
     // Contentful Paint). Same test as readConsent(); it only shows the banner,
@@ -66,14 +68,10 @@ export default async function LangLayout({ children, params }) {
     // suppressHydrationWarning: the consent script above sets data-consent on this element before hydration.
     <html lang={htmlLang} dir={localeDir(locale)} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
-        />
+        {/* The web fonts are served from this site (@font-face in app/globals.css): no
+            request to Google before a consent choice. */}
         <script dangerouslySetInnerHTML={{ __html: consentBoot }} />
       </head>
       <body>
@@ -81,8 +79,12 @@ export default async function LangLayout({ children, params }) {
         {children}
         <ConsentBanner strings={consentStrings(htmlLang)} />
         {GTM_ID ? (
+          // Strict consent: the container (GA4) is requested only after statistics
+          // consent, now or on an earlier visit. Before a choice or after a refusal no
+          // request goes to Google. The script comes from lib/gtm-consent.js, which the
+          // Atlas Worker prints too.
           <Script id="livdar-gtm" strategy="afterInteractive">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+            {gtmConsentLoader(GTM_ID)}
           </Script>
         ) : null}
         {CLARITY_ID ? (
