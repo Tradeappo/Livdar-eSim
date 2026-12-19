@@ -492,3 +492,77 @@ MP112,quartile-calculator,Quartile Calculator,EVERYDAY,mplQuartiles,HOLD,low,tru
 MP113,ellipse-calculator,Ellipse Calculator,EVERYDAY,mplEllipse,HOLD,low,true,,false,nistUnits
 MP114,expected-value-calculator,Expected Value Calculator,EVERYDAY,mplExpectedValue,HOLD,low,true,,false,
 MP115,vector-calculator,Vector Calculator,EVERYDAY,mplVector,HOLD,low,true,,false,
+SX001,t-test-calculator,T-Test Calculator,EVERYDAY,sxTTest,HOLD,low,true,,false,
+SX002,odds-calculator,Odds Calculator,EVERYDAY,sxOdds,HOLD,low,true,,false,
+SX003,bayes-theorem-calculator,Bayes’ Theorem Calculator,EVERYDAY,sxBayes,HOLD,low,true,,false,
+SX004,central-limit-theorem-calculator,Central Limit Theorem Calculator,EVERYDAY,sxClt,HOLD,low,true,,false,
+SX005,coefficient-of-variation-calculator,Coefficient of Variation Calculator,EVERYDAY,sxCv,HOLD,low,true,,false,
+SX006,correlation-coefficient-calculator,Correlation Coefficient Calculator,EVERYDAY,sxCorrelation,HOLD,low,true,,false,
+SX007,linear-regression-calculator,Linear Regression Calculator,EVERYDAY,sxRegression,HOLD,low,true,,false,
+SX008,empirical-rule-calculator,Empirical Rule Calculator,EVERYDAY,sxEmpiricalRule,HOLD,low,true,,false,
+SX009,margin-of-error-calculator,Margin of Error Calculator,EVERYDAY,sxMarginOfError,HOLD,low,true,,false,
+SX010,sample-size-calculator,Sample Size Calculator,EVERYDAY,sxSampleSize,HOLD,low,true,,false,
+SX011,standard-error-calculator,Standard Error Calculator,EVERYDAY,sxStandardError,HOLD,low,true,,false,
+SX012,sum-of-squares-calculator,Sum of Squares Calculator,EVERYDAY,sxSumOfSquares,HOLD,low,true,,false,
+SX013,outlier-calculator,Outlier Calculator,EVERYDAY,sxOutliers,HOLD,low,true,,false,
+SX014,poisson-distribution-calculator,Poisson Distribution Calculator,EVERYDAY,sxPoisson,HOLD,low,true,,false,
+SX015,number-sorter,Number Sorter,EVERYDAY,sxSortNumbers,HOLD,low,true,,false,
+PM001,gravitational-force-calculator,Gravitational Force Calculator,EVERYDAY,pmGravForce,HOLD,low,true,,false,nistUnits
+PM002,pendulum-calculator,Pendulum Calculator,EVERYDAY,pmPendulum,HOLD,low,true,,false,nistUnits
+PM003,angular-velocity-calculator,Angular Velocity Calculator,EVERYDAY,pmAngularVelocity,HOLD,low,true,,false,nistUnits
+PM004,efficiency-calculator,Efficiency Calculator,EVERYDAY,pmEfficiency,HOLD,low,true,,false,nistUnits
+PM005,momentum-calculator,Momentum Calculator,EVERYDAY,pmMomentum,HOLD,low,true,,false,nistUnits
+PM006,centripetal-force-calculator,Centripetal Force Calculator,EVERYDAY,pmCentripetal,HOLD,low,true,,false,nistUnits
+PM007,angular-acceleration-calculator,Angular Acceleration Calculator,EVERYDAY,pmAngularAccel,HOLD,low,true,,false,nistUnits
+PM008,braking-distance-calculator,Braking Distance Calculator,EVERYDAY,pmBraking,HOLD,low,true,,false,nistUnits
+PM009,engine-displacement-calculator,Engine Displacement Calculator,EVERYDAY,pmDisplacement,HOLD,low,true,,false,nistUnits
+PM010,escape-velocity-calculator,Escape Velocity Calculator,EVERYDAY,pmEscape,HOLD,low,true,,false,nistUnits
+PM011,lever-calculator,Lever Calculator,EVERYDAY,pmLever,HOLD,low,true,,false,nistUnits
+PM012,terminal-velocity-calculator,Terminal Velocity Calculator,EVERYDAY,pmTerminal,HOLD,low,true,,false,nistUnits
+PM013,thermal-expansion-calculator,Thermal Expansion Calculator,EVERYDAY,pmThermal,HOLD,low,true,,false,nistUnits
+PW001,earth-curvature-calculator,Earth Curvature Calculator,EVERYDAY,pwEarthCurvature,HOLD,low,true,,false,nistUnits
+PW002,three-phase-current-calculator,Three Phase Current Calculator,EVERYDAY,pwThreePhase,HOLD,low,true,,false,nistUnits
+PW003,wire-size-calculator,Wire Size Calculator,EVERYDAY,pwWireSize,HOLD,regulated,false,risk.reviewed,false,nistUnits
+PW004,time-dilation-calculator,Time Dilation Calculator,EVERYDAY,pwTimeDilation,HOLD,low,true,,false,
+PW005,mass-energy-calculator,Mass Energy Calculator,EVERYDAY,pwMassEnergy,HOLD,low,true,,false,nistUnits
+PW006,schwarzschild-radius-calculator,Schwarzschild Radius Calculator,EVERYDAY,pwSchwarzschild,HOLD,low,true,,false,
+PW007,angle-of-incidence-calculator,Angle of Incidence Calculator,EVERYDAY,pwSnell,HOLD,low,true,,false,
+PW008,carnot-efficiency-calculator,Carnot Efficiency Calculator,EVERYDAY,pwCarnot,HOLD,low,true,,false,nistUnits
+PW009,doppler-effect-calculator,Doppler Effect Calculator,EVERYDAY,pwDoppler,HOLD,low,true,,false,
+PW010,redshift-calculator,Redshift Calculator,EVERYDAY,pwRedshift,HOLD,low,true,,false,
+PW011,rlc-impedance-calculator,RLC Impedance Calculator,EVERYDAY,pwRlc,HOLD,low,true,,false,
+PW012,rms-voltage-calculator,RMS Voltage Calculator,EVERYDAY,pwRms,HOLD,low,true,,false,
+PW013,tnt-equivalent-calculator,TNT Equivalent Calculator,EVERYDAY,pwTnt,HOLD,low,true,,false,nistUnits
+CG001,concentration-calculator,Concentration Calculator,EVERYDAY,cgConcentration,HOLD,low,true,,false,nistUnits
+CG002,percent-yield-calculator,Percent Yield Calculator,EVERYDAY,cgPercentYield,HOLD,low,true,,false,nistUnits
+CG003,molality-calculator,Molality Calculator,EVERYDAY,cgMolality,HOLD,low,true,,false,nistUnits
+CG004,boiling-point-calculator,Boiling Point Calculator,EVERYDAY,cgBoilingPoint,HOLD,low,true,,false,nistUnits
+CG005,mole-fraction-calculator,Mole Fraction Calculator,EVERYDAY,cgMoleFraction,HOLD,low,true,,false,nistUnits
+CG006,annulus-calculator,Annulus Calculator,EVERYDAY,cgAnnulus,HOLD,low,true,,false,nistUnits
+CG007,capsule-calculator,Capsule Calculator,EVERYDAY,cgCapsule,HOLD,low,true,,false,nistUnits
+CG008,stadium-shape-calculator,Stadium Shape Calculator,EVERYDAY,cgStadium,HOLD,low,true,,false,nistUnits
+CG009,tube-calculator,Tube and Pipe Weight Calculator,EVERYDAY,cgTube,HOLD,low,true,,false,nistUnits
+CG010,frustum-calculator,Frustum Calculator,EVERYDAY,cgFrustum,HOLD,low,true,,false,nistUnits
+CG011,quadrilateral-calculator,Quadrilateral Calculator,EVERYDAY,cgQuadrilateral,HOLD,low,true,,false,nistUnits
+CG012,cycloid-calculator,Cycloid Calculator,EVERYDAY,cgCycloid,HOLD,low,true,,false,nistUnits
+XA001,average-rate-of-change-calculator,Average Rate of Change Calculator,EVERYDAY,xaAvgRate,HOLD,low,true,,false,
+XA002,coterminal-angle-calculator,Coterminal Angle Calculator,EVERYDAY,xaCoterminal,HOLD,low,true,,false,
+XA003,parabola-calculator,Parabola Calculator,EVERYDAY,xaParabola,HOLD,low,true,,false,
+XA004,point-slope-form-calculator,Point Slope Form Calculator,EVERYDAY,xaPointSlope,HOLD,low,true,,false,
+XA005,law-of-sines-calculator,Law of Sines Calculator,EVERYDAY,xaLawOfSines,HOLD,low,true,,false,
+XA006,absolute-value-calculator,Absolute Value Calculator,EVERYDAY,xaAbsolute,HOLD,low,true,,false,
+XA007,foil-calculator,FOIL Calculator,EVERYDAY,xaFoil,HOLD,low,true,,false,
+XA008,hyperbolic-functions-calculator,Hyperbolic Functions Calculator,EVERYDAY,xaHyperbolic,HOLD,low,true,,false,
+XA009,quaternion-calculator,Quaternion Calculator,EVERYDAY,xaQuaternion,HOLD,low,true,,false,
+XA010,rotation-calculator,Rotation Calculator,EVERYDAY,xaRotation,HOLD,low,true,,false,
+XA011,trig-identities-calculator,Trig Identities Calculator,EVERYDAY,xaTrigIdentities,HOLD,low,true,,false,
+XB001,geometric-sequence-calculator,Geometric Sequence Calculator,EVERYDAY,xbGeometric,HOLD,low,true,,false,
+XB002,fibonacci-calculator,Fibonacci Calculator,EVERYDAY,xbFibonacci,HOLD,low,true,,false,
+XB003,reciprocal-calculator,Reciprocal Calculator,EVERYDAY,xbReciprocal,HOLD,low,true,,false,
+XB004,clock-angle-calculator,Clock Angle Calculator,EVERYDAY,xbClockAngle,HOLD,low,true,,false,
+XB005,pascals-triangle-generator,Pascal's Triangle Generator,EVERYDAY,xbPascal,HOLD,low,true,,false,
+XB006,convolution-calculator,Convolution Calculator,EVERYDAY,xbConvolution,HOLD,low,true,,false,
+XB007,place-value-calculator,Place Value Calculator,EVERYDAY,xbPlaceValue,HOLD,low,true,,false,
+XB008,subset-calculator,Subset Calculator,EVERYDAY,xbSubsets,HOLD,low,true,,false,
+XB009,sum-product-calculator,Sum and Product Calculator,EVERYDAY,xbSumProduct,HOLD,low,true,,false,
+XB010,triangular-number-calculator,Triangular Number Calculator,EVERYDAY,xbTriangular,HOLD,low,true,,false,
