@@ -218,3 +218,27 @@ nothing, preview routes 31, sitemaps and alternates under a simulated
 approval, edge path list equal to the packs, no dash variants. Browser check at
 390 px on a local preview build: 26 engine pages, the 5 fuel pages and 9 hubs answer 200 with
 `lang` set, result shown, noindex, no overflow and no console error.
+
+## Translation memory (2026-12-19)
+
+The second central generator covers every family, not only converters. `lib/tools-engine/i18n/auto/tm.js` reads the English
+strings of a tool definition (name, title, description, intro, labels, hints, options, result labels, table columns, answer,
+method, limits, example titles, terms) and looks each one up in one memory per language, `lib/tools-engine/i18n/tm/<lang>.js`,
+keyed by the English text. A string shared by many tools is translated once. A page exists only when every string and the slug
+are in the memory and the page passes the checks of a hand-written page (title ends with `| LIVDAR` and is at most 75
+characters, description 50 to 175, valid slug, same number of method and limit lines); otherwise the tool is listed in
+`TM_PENDING` with the reason. Tools whose engine writes English sentences into the result (outputs of format `text`) stay with
+hand-written packs. BLOCKED tools are never localized.
+
+Order of precedence for a tool and a language: hand-written pack, then the converter generator, then the memory.
+
+Pipeline, no page-by-page work:
+
+```
+node scripts/tools-engine/i18n-tm.mjs --export de --scope approved --out de.json   # what the memory still needs
+node scripts/tools-engine/i18n-tm.mjs --import de de.out.json                      # merge { slugs, strings }
+node scripts/tools-engine/i18n-tm.mjs --report                                     # I18N_COVERAGE.md
+```
+
+Memory pages are marked `generated: 'tm'` and are HOLD; `approve.mjs` leaves generated pages out unless `--include-generated`.
+A localized page is a version of a tool, never a new tool.

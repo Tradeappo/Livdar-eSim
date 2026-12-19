@@ -413,7 +413,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-883 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+920 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -546,6 +546,43 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/kubikzentimeter-in-liter/` | cubic-centimeters-to-liters | `public/toolkit/art/cubic-centimeters-to-liters.webp` (to be made) |
 | `/de/toolkit/us-tonnen-in-tonnen/` | tons-to-metric-tons | `public/toolkit/art/tons-to-metric-tons.webp` (to be made) |
 | `/de/toolkit/kubikzoll-in-us-gallonen/` | cubic-inches-to-gallons | `public/toolkit/art/cubic-inches-to-gallons.webp` (to be made) |
+| `/de/toolkit/gehzeit-berechnen/` | walking-time-calculator | `public/toolkit/art/walking-time-calculator.webp` (to be made) |
+| `/de/toolkit/ankunftszeit-flug-berechnen/` | flight-arrival-time-calculator | `public/toolkit/art/flight-arrival-time-calculator.webp` (to be made) |
+| `/de/toolkit/gehaltserhoehung-berechnen/` | pay-raise-calculator | `public/toolkit/art/pay-raise-calculator.webp` (to be made) |
+| `/de/toolkit/elektroauto-vs-benziner-kosten/` | ev-vs-petrol-cost-calculator | `public/toolkit/art/ev-vs-petrol-cost-calculator.webp` (to be made) |
+| `/de/toolkit/trinkgeld-rechner/` | tip-calculator | `public/toolkit/art/tip-calculator.webp` (to be made) |
+| `/de/toolkit/auslandsstudium-kosten-rechner/` | study-abroad-budget-calculator | `public/toolkit/art/study-abroad-budget-calculator.webp` (to be made) |
+| `/de/toolkit/meilen-wert-rechner/` | points-value-calculator | `public/toolkit/art/points-value-calculator.webp` (to be made) |
+| `/de/toolkit/getraenkepaket-kreuzfahrt-rechner/` | cruise-drink-package-calculator | `public/toolkit/art/cruise-drink-package-calculator.webp` (to be made) |
+| `/de/toolkit/fahrzeit-berechnen/` | driving-time-calculator | `public/toolkit/art/driving-time-calculator.webp` (to be made) |
+| `/de/toolkit/e-auto-reichweite-rechner/` | ev-range-calculator | `public/toolkit/art/ev-range-calculator.webp` (to be made) |
+| `/de/toolkit/bonus-anteilig-berechnen/` | bonus-proration-calculator | `public/toolkit/art/bonus-proration-calculator.webp` (to be made) |
+| `/de/toolkit/resturlaub-berechnen/` | leave-accrual-calculator | `public/toolkit/art/leave-accrual-calculator.webp` (to be made) |
+| `/de/toolkit/roadtrip-planer/` | road-trip-planner | `public/toolkit/art/road-trip-planner.webp` (to be made) |
+| `/de/toolkit/reisekostenabrechnung-rechner/` | travel-expense-report-calculator | `public/toolkit/art/travel-expense-report-calculator.webp` (to be made) |
+| `/de/toolkit/reiseplan-ueberschneidungen-pruefen/` | itinerary-overlap-checker | `public/toolkit/art/itinerary-overlap-checker.webp` (to be made) |
+| `/de/toolkit/gefuehlte-temperatur-berechnen/` | feels-like-temperature-calculator | `public/toolkit/art/feels-like-temperature-calculator.webp` (to be made) |
+| `/de/toolkit/schuldenabbau-rechner/` | debt-payoff-calculator | `public/toolkit/art/debt-payoff-calculator.webp` (to be made) |
+| `/de/toolkit/wie-viel-haus-kann-ich-mir-leisten/` | home-affordability-calculator | `public/toolkit/art/home-affordability-calculator.webp` (to be made) |
+| `/de/toolkit/marge-berechnen/` | margin-calculator | `public/toolkit/art/margin-calculator.webp` (to be made) |
+| `/de/toolkit/fliesenrechner/` | tile-calculator | `public/toolkit/art/tile-calculator.webp` (to be made) |
+| `/de/toolkit/taupunkt-berechnen/` | dew-point-calculator | `public/toolkit/art/dew-point-calculator.webp` (to be made) |
+| `/de/toolkit/chinesisches-sternzeichen-berechnen/` | chinese-zodiac-calculator | `public/toolkit/art/chinese-zodiac-calculator.webp` (to be made) |
+| `/de/toolkit/nettovermoegen-berechnen/` | net-worth-calculator | `public/toolkit/art/net-worth-calculator.webp` (to be made) |
+| `/de/toolkit/hundejahre-rechner/` | dog-age-calculator | `public/toolkit/art/dog-age-calculator.webp` (to be made) |
+| `/de/toolkit/gebetszeiten/` | prayer-times-calculator | `public/toolkit/art/prayer-times-calculator.webp` (to be made) |
+| `/de/toolkit/kreditkartenzinsen-rechner/` | credit-card-interest-calculator | `public/toolkit/art/credit-card-interest-calculator.webp` (to be made) |
+| `/de/toolkit/ratensparvertrag-rechner/` | recurring-deposit-calculator | `public/toolkit/art/recurring-deposit-calculator.webp` (to be made) |
+| `/de/toolkit/entnahmeplan-rechner/` | swp-calculator | `public/toolkit/art/swp-calculator.webp` (to be made) |
+| `/de/toolkit/festgeld-rechner/` | cd-calculator | `public/toolkit/art/cd-calculator.webp` (to be made) |
+| `/de/toolkit/kaufnebenkosten-rechner/` | closing-cost-calculator | `public/toolkit/art/closing-cost-calculator.webp` (to be made) |
+| `/de/toolkit/auszahlplan-rechner/` | annuity-calculator | `public/toolkit/art/annuity-calculator.webp` (to be made) |
+| `/de/toolkit/asphalt-rechner/` | asphalt-calculator | `public/toolkit/art/asphalt-calculator.webp` (to be made) |
+| `/de/toolkit/poolvolumen-berechnen/` | pool-volume-calculator | `public/toolkit/art/pool-volume-calculator.webp` (to be made) |
+| `/de/toolkit/terrassendielen-rechner/` | deck-calculator | `public/toolkit/art/deck-calculator.webp` (to be made) |
+| `/de/toolkit/zaunrechner/` | fence-calculator | `public/toolkit/art/fence-calculator.webp` (to be made) |
+| `/de/toolkit/rollrasen-rechner/` | sod-calculator | `public/toolkit/art/sod-calculator.webp` (to be made) |
+| `/de/toolkit/gipskartonplatten-berechnen/` | drywall-calculator | `public/toolkit/art/drywall-calculator.webp` (to be made) |
 | `/es/toolkit/calcular-pintura/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-hipoteca/` | mortgage-calculator | `public/toolkit/art/mortgage-calculator.webp` (to be made) |
 | `/es/toolkit/calculadora-de-fechas/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
