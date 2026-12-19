@@ -443,8 +443,11 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
-  const basic = tool.inputs.filter((f) => !f.advanced && !f.hidden);
-  const advanced = tool.inputs.filter((f) => f.advanced && !f.hidden);
+  // `showWhen: { field, in: [...] }` shows an input only while another input
+  // holds one of the listed values (the Wi-Fi fields of the QR code tool).
+  const shown = (f) => !f.hidden && (!f.showWhen || f.showWhen.in.includes(String(state[f.showWhen.field])));
+  const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
+  const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
