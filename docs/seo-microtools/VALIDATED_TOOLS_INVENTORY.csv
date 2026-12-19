@@ -268,6 +268,17 @@ V0234,electric-charge-converter,Electric charge converter,UNITS,cvElectricCharge
 V0235,voltage-unit-converter,Voltage converter,UNITS,cvVoltageUnitConverter,HOLD,low,true,,false,nistUnits
 V0236,light-units-converter,Illuminance converter,UNITS,cvLightUnitsConverter,HOLD,low,true,,false,nistUnits
 V0237,data-transfer-rate-converter,Data transfer rate converter,UNITS,cvDataTransferRateConverter,HOLD,low,true,,false,nistUnits
+V0238,barrels-to-liters,Barrels to Liters,UNITS,cvBarrelsToLiters,HOLD,low,true,,false,nistUnits
+V0239,cc-to-ml,CC to Milliliters,UNITS,cvCcToMl,HOLD,low,true,,false,nistUnits
+V0240,dm-to-meters,Decimeters to Meters,UNITS,cvDmToMeters,HOLD,low,true,,false,nistUnits
+V0241,grams-to-mg,Grams to Milligrams,UNITS,cvGramsToMg,HOLD,low,true,,false,nistUnits
+V0242,mg-to-lbs,Milligrams to Pounds,UNITS,cvMgToLbs,HOLD,low,true,,false,nistUnits
+V0243,mg-to-ounces,Milligrams to Ounces,UNITS,cvMgToOunces,HOLD,low,true,,false,nistUnits
+V0244,nanometers-to-meters,Nanometers to Meters,UNITS,cvNanometersToMeters,HOLD,low,true,,false,nistUnits
+V0245,mmhg-to-atm,Millimeters of Mercury to Atmospheres,UNITS,cvMmhgToAtm,HOLD,low,true,,false,nistUnits
+V0246,torr-to-atm,Torr to Atmospheres,UNITS,cvTorrToAtm,HOLD,low,true,,false,nistUnits
+V0247,mph-to-km-per-second,Miles per Hour to Kilometers per Second,UNITS,cvMphToKmPerSecond,HOLD,low,true,,false,nistUnits
+V0248,inch-pounds-to-newton-meters,Inch-Pounds to Newton Meters,UNITS,cvInchPoundsToNewtonMeters,HOLD,low,true,,false,nistUnits
 MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
 MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,HOLD,low,true,,false,
 MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,
@@ -653,3 +664,13 @@ RE007,train-delay-compensation-calculator,Train Delay Compensation Calculator (E
 RE008,deposit-return-deadline-calculator,"Deposit Return Deadline Calculator (France, Spain, England and Wales)",EVERYDAY,reDepositReturn,HOLD,regulated,false,risk.reviewed,false,
 RE009,international-driving-permit-checker,International Driving Permit Checker (UK licence holders),EVERYDAY,reIdp,HOLD,regulated,false,risk.reviewed,false,
 RE010,pet-travel-document-checklist,Pet Travel Document Checklist (into Great Britain),EVERYDAY,rePetTravel,HOLD,regulated,false,risk.reviewed,false,
+NU001,pixels-to-inches,Pixels to Inches Converter,EVERYDAY,nuPixelsToInches,HOLD,low,true,,false,nistUnits
+NU002,law-of-cosines-calculator,Law of Cosines Calculator,EVERYDAY,nuLawOfCosines,HOLD,low,true,,false,
+NU003,inch-fraction-calculator,Inch Fraction Calculator,EVERYDAY,nuInchFraction,HOLD,low,true,,false,nistUnits
+NU004,integer-calculator,Integer Calculator,EVERYDAY,nuInteger,HOLD,low,true,,false,
+NU005,multiples-calculator,Multiples Calculator,EVERYDAY,nuMultiples,HOLD,low,true,,false,
+NU006,square-number-calculator,Square Number Calculator,EVERYDAY,nuSquareNumber,HOLD,low,true,,false,
+NU007,sum-calculator,Sum Calculator,EVERYDAY,nuSum,HOLD,low,true,,false,
+NU008,number-comparison-calculator,Number Comparison Calculator,EVERYDAY,nuCompare,HOLD,low,true,,false,
+NU009,zero-to-sixty-calculator,0 to 60 Calculator,EVERYDAY,nuZeroToSixty,HOLD,low,true,,false,nistUnits
+NU010,adding-machine,Adding Machine,EVERYDAY,nuAddingMachine,HOLD,low,true,,false,

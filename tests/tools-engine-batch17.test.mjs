@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mgMcg, internationalGrade, schoolYear, tesouroDireto, poupanca, bavarian, truncate1, irRate } from '../lib/tools-engine/engines/batch17.js';
-import { UNIT_TABLES } from '../lib/tools-engine/engines/units.js';
+import { PAIR_ONLY_UNITS } from '../lib/tools-engine/engines/units.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
@@ -23,7 +23,10 @@ test('mg to mcg: SI prefixes both ways, exact powers of ten', () => {
   assert.deepEqual(v(mgMcg({ value: 1, from: 'mg' })).nearby.map((r) => [r.from.n, r.to.n]), [[0, 0], [1, 1000], [2, 2000], [3, 3000]]);
   assert.throws(() => mgMcg({ value: -1, from: 'mg' }), /negative_value/);
   assert.throws(() => mgMcg({ value: 1, from: 'oz' }), /unknown_unit/);
-  assert.equal(UNIT_TABLES.mass.units.mg, undefined, 'mass table unchanged: the universal converter lists every unit of it');
+  // Batch 27 added mg to the mass table for pair converters only; the universal converter must still not list it.
+  assert.ok(PAIR_ONLY_UNITS.has('mass.mg'), 'mg is a pair-only unit of the mass table');
+  const universal = engineToolBySlug('unit-converter').inputs.find((i) => i.name === 'from').options.map((o) => o.value);
+  assert.ok(universal.includes('mass.g') && !universal.includes('mass.mg'), 'universal converter unchanged: it does not list mg');
 });
 
 test('international grade: modified Bavarian formula, one decimal cut off (KMK)', () => {

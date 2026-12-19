@@ -25,10 +25,10 @@ const PROD = { VERCEL_ENV: 'production' };
 // is filled, so it is counted from the packs (tests/tools-engine-i18n-tm.test.mjs
 // checks those pages).
 const MEMORY = Object.values(LOCALE_PACKS).reduce((n, p) => n + Object.values(p.tools).filter((t) => t.auto === 'tm').length, 0);
-const GENERATED = 503 + MEMORY;
-test('localized pages: 373 hand-written, 503 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
+const GENERATED = 602 + MEMORY;
+test('localized pages: 373 hand-written, 602 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
   assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 373);
-  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 503);
+  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 602);
   assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'tm').length, MEMORY);
   assert.equal(LOCALIZED_PAGES.length, 380 + GENERATED);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);

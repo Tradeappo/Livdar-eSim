@@ -41,7 +41,8 @@ test('numbers in the generated text are the engine factors, in the language form
     const e = autoConvertEntry(s, 'ja');
     if (!e) continue;
     const t = UNIT_TABLES[s.dim].units;
-    const x = Number((t[s.a][2] / t[s.b][2]).toPrecision(10));
+    // Written out in plain decimals, as on the page (1 nm = 0.000000001 m, not 1e-9).
+    const x = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 10, useGrouping: false }).format(Number((t[s.a][2] / t[s.b][2]).toPrecision(10)));
     assert.ok(e.method[0].replace(/,/g, '').includes(` = ${x} `), `${s.slug}: ${e.method[0]} vs ${x}`);
   }
 });

@@ -8251,7 +8251,8 @@
       "related": [
         "road-trip-fuel-cost-calculator",
         "fuel-range-calculator",
-        "km-to-miles"
+        "km-to-miles",
+        "barrels-to-liters"
       ],
       "blocked": null,
       "note": null
@@ -9778,7 +9779,8 @@
       "related": [
         "kg-to-lbs",
         "unit-price-calculator",
-        "liters-to-gallons"
+        "liters-to-gallons",
+        "mg-to-ounces"
       ],
       "blocked": null,
       "note": null
@@ -10037,7 +10039,8 @@
       "related": [
         "grams-to-ounces",
         "pounds-to-ounces",
-        "kg-to-lbs"
+        "kg-to-lbs",
+        "mg-to-lbs"
       ],
       "blocked": null,
       "note": null
@@ -10370,7 +10373,8 @@
       "related": [
         "cm-to-inches",
         "inches-to-mm",
-        "feet-to-meters"
+        "feet-to-meters",
+        "dm-to-meters"
       ],
       "blocked": null,
       "note": null
@@ -12039,7 +12043,8 @@
         "grams-to-kg",
         "decagrams-to-grams",
         "grams-to-ounces",
-        "unit-converter"
+        "unit-converter",
+        "grams-to-mg"
       ],
       "blocked": null,
       "note": null
@@ -13366,7 +13371,8 @@
       "related": [
         "kph-to-mph",
         "knots-to-mph",
-        "speed-distance-time-calculator"
+        "speed-distance-time-calculator",
+        "mph-to-km-per-second"
       ],
       "blocked": null,
       "note": null
@@ -13482,7 +13488,8 @@
       "related": [
         "psi-to-bar",
         "kg-to-lbs",
-        "inches-to-mm"
+        "inches-to-mm",
+        "inch-pounds-to-newton-meters"
       ],
       "blocked": null,
       "note": null
@@ -14333,7 +14340,9 @@
       "related": [
         "psi-to-bar",
         "kpa-to-psi",
-        "feet-to-meters"
+        "feet-to-meters",
+        "mmhg-to-atm",
+        "torr-to-atm"
       ],
       "blocked": null,
       "note": null
@@ -14481,7 +14490,8 @@
       "related": [
         "liters-to-ml",
         "cl-to-liters",
-        "ml-to-oz"
+        "ml-to-oz",
+        "cc-to-ml"
       ],
       "blocked": null,
       "note": null
@@ -14974,6 +14984,413 @@
       "related": [
         "download-time-calculator",
         "data-size-converter",
+        "unit-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0238",
+      "slug": "barrels-to-liters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvBarrelsToLiters",
+      "riskClass": "low",
+      "name": "Barrels to Liters",
+      "title": "Barrels to Liters Converter (bbl to L, and L to bbl) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "liters-to-gallons",
+        "liters-to-cubic-meters",
+        "volume-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0239",
+      "slug": "cc-to-ml",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvCcToMl",
+      "riskClass": "low",
+      "name": "CC to Milliliters",
+      "title": "CC to mL Converter: Cubic Centimeters to Milliliters | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "cubic-centimeters-to-liters",
+        "engine-displacement-calculator",
+        "liters-to-ml"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0240",
+      "slug": "dm-to-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvDmToMeters",
+      "riskClass": "low",
+      "name": "Decimeters to Meters",
+      "title": "Decimeters to Meters Converter (dm to m, and m to dm) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "move",
+      "related": [
+        "length-converter",
+        "cm-to-inches",
+        "inches-to-meters"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0241",
+      "slug": "grams-to-mg",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvGramsToMg",
+      "riskClass": "low",
+      "name": "Grams to Milligrams",
+      "title": "Grams to Milligrams Converter (g to mg, and mg to g) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "mg-to-mcg",
+        "grams-to-kg",
+        "grams-to-ounces"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0242",
+      "slug": "mg-to-lbs",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvMgToLbs",
+      "riskClass": "low",
+      "name": "Milligrams to Pounds",
+      "title": "Milligrams to Pounds Converter (mg to lb, and lb to mg) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "grams-to-pounds",
+        "kg-to-lbs",
+        "mg-to-mcg"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0243",
+      "slug": "mg-to-ounces",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvMgToOunces",
+      "riskClass": "low",
+      "name": "Milligrams to Ounces",
+      "title": "Milligrams to Ounces Converter (mg to oz, and oz to mg) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "stay",
+      "related": [
+        "grams-to-ounces",
+        "mg-to-mcg",
+        "gold-value-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0244",
+      "slug": "nanometers-to-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvNanometersToMeters",
+      "riskClass": "low",
+      "name": "Nanometers to Meters",
+      "title": "Nanometers to Meters Converter (nm to m, and m to nm) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "wavelength-frequency-calculator",
+        "length-converter",
+        "scientific-notation-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0245",
+      "slug": "mmhg-to-atm",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvMmhgToAtm",
+      "riskClass": "low",
+      "name": "Millimeters of Mercury to Atmospheres",
+      "title": "mmHg to atm Converter: Millimeters of Mercury to Atmospheres | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "bar-to-atm",
+        "pressure-calculator",
+        "kpa-to-psi"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0246",
+      "slug": "torr-to-atm",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvTorrToAtm",
+      "riskClass": "low",
+      "name": "Torr to Atmospheres",
+      "title": "Torr to Atmospheres Converter (Torr to atm, and atm to Torr) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "bar-to-atm",
+        "ideal-gas-law-calculator",
+        "pressure-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0247",
+      "slug": "mph-to-km-per-second",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "travel",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvMphToKmPerSecond",
+      "riskClass": "low",
+      "name": "Miles per Hour to Kilometers per Second",
+      "title": "mph to km/s Converter: Miles per Hour to km per Second | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "pulse",
+      "related": [
+        "mph-to-ms",
+        "kph-to-mph",
+        "escape-velocity-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "V0248",
+      "slug": "inch-pounds-to-newton-meters",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "MEASURED_CONVERT_FAMILY",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "cvInchPoundsToNewtonMeters",
+      "riskClass": "low",
+      "name": "Inch-Pounds to Newton Meters",
+      "title": "Inch-Pounds to Newton Meters Converter (lbf·in to N·m) | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "foot-pounds-to-newton-meters",
+        "bike-gear-ratio-calculator",
         "unit-converter"
       ],
       "blocked": null,
@@ -16832,7 +17249,8 @@
       "related": [
         "inches-to-mm",
         "square-footage-calculator",
-        "cubic-meter-calculator"
+        "cubic-meter-calculator",
+        "inch-fraction-calculator"
       ],
       "blocked": null,
       "note": null
@@ -19385,7 +19803,8 @@
         "decimal-to-fraction-converter",
         "inches-to-fraction-calculator",
         "gcf-lcm-calculator",
-        "percentage-calculator"
+        "percentage-calculator",
+        "number-comparison-calculator"
       ],
       "blocked": null,
       "note": null
@@ -19585,7 +20004,8 @@
       "related": [
         "prime-factorization-calculator",
         "fraction-calculator",
-        "ratio-calculator"
+        "ratio-calculator",
+        "multiples-calculator"
       ],
       "blocked": null,
       "note": null
@@ -19650,7 +20070,8 @@
       "related": [
         "exponent-calculator",
         "pythagorean-theorem-calculator",
-        "prime-factorization-calculator"
+        "prime-factorization-calculator",
+        "square-number-calculator"
       ],
       "blocked": null,
       "note": null
@@ -19916,7 +20337,8 @@
         "standard-deviation-calculator",
         "average-calculator",
         "percentage-calculator",
-        "grade-calculator"
+        "grade-calculator",
+        "sum-calculator"
       ],
       "blocked": null,
       "note": null
@@ -20848,7 +21270,8 @@
       "related": [
         "speed-of-sound-calculator",
         "energy-converter",
-        "unit-converter"
+        "unit-converter",
+        "nanometers-to-meters"
       ],
       "blocked": null,
       "note": null
@@ -22715,7 +23138,8 @@
         "prime-factorization-calculator",
         "gcf-lcm-calculator",
         "exponent-calculator",
-        "number-to-words-converter"
+        "number-to-words-converter",
+        "integer-calculator"
       ],
       "blocked": null,
       "note": null
@@ -24299,7 +24723,8 @@
         "force-calculator",
         "average-velocity-calculator",
         "kinetic-energy-calculator",
-        "speed-distance-time-calculator"
+        "speed-distance-time-calculator",
+        "zero-to-sixty-calculator"
       ],
       "blocked": null,
       "note": null
@@ -31104,7 +31529,8 @@
       "related": [
         "triangle-calculator",
         "right-triangle-calculator",
-        "trig-calculator"
+        "trig-calculator",
+        "law-of-cosines-calculator"
       ],
       "blocked": null,
       "note": null
@@ -33258,7 +33684,8 @@
       "related": [
         "long-multiplication-calculator",
         "long-division-calculator",
-        "big-number-calculator"
+        "big-number-calculator",
+        "adding-machine"
       ],
       "blocked": null,
       "note": null
@@ -35533,7 +35960,8 @@
         "aspect-ratio-calculator",
         "image-file-size-calculator",
         "projector-throw-calculator",
-        "cm-to-inches"
+        "cm-to-inches",
+        "pixels-to-inches"
       ],
       "blocked": null,
       "note": null
@@ -36610,6 +37038,422 @@
         "international-driving-permit-checker",
         "passport-validity-checker",
         "deposit-return-deadline-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU001",
+      "slug": "pixels-to-inches",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuPixelsToInches",
+      "riskClass": "low",
+      "name": "Pixels to Inches Converter",
+      "title": "Pixels to Inches Converter: Print Size from PPI or DPI | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pixels",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lengthUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ppi",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ppi-calculator",
+        "image-file-size-calculator",
+        "aspect-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU002",
+      "slug": "law-of-cosines-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuLawOfCosines",
+      "riskClass": "low",
+      "name": "Law of Cosines Calculator",
+      "title": "Law of Cosines Calculator: SAS and SSS with Steps | LIVDAR",
+      "inputs": [
+        {
+          "name": "given",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "C",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "law-of-sines-calculator",
+        "triangle-calculator",
+        "pythagorean-theorem-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU003",
+      "slug": "inch-fraction-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuInchFraction",
+      "riskClass": "low",
+      "name": "Inch Fraction Calculator",
+      "title": "Inch Fraction Calculator: Add and Subtract Feet and Inches | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "op",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "precision",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "inches-to-fraction-calculator",
+        "fraction-calculator",
+        "feet-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU004",
+      "slug": "integer-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuInteger",
+      "riskClass": "low",
+      "name": "Integer Calculator",
+      "title": "Integer Calculator: Negative Numbers with the Sign Rules | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "op",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "big-number-calculator",
+        "absolute-value-calculator",
+        "long-division-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU005",
+      "slug": "multiples-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuMultiples",
+      "riskClass": "low",
+      "name": "Multiples Calculator",
+      "title": "Multiples Calculator: List Multiples and Common Multiples | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "gcf-lcm-calculator",
+        "factor-calculator",
+        "lcd-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU006",
+      "slug": "square-number-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuSquareNumber",
+      "riskClass": "low",
+      "name": "Square Number Calculator",
+      "title": "Square Number Calculator: n Squared and Perfect Squares | LIVDAR",
+      "inputs": [
+        {
+          "name": "n",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "square-root-calculator",
+        "exponent-calculator",
+        "factor-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU007",
+      "slug": "sum-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuSum",
+      "riskClass": "low",
+      "name": "Sum Calculator",
+      "title": "Sum Calculator: Add Up a List of Numbers | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "mean-median-mode-calculator",
+        "average-calculator",
+        "long-addition-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU008",
+      "slug": "number-comparison-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuCompare",
+      "riskClass": "low",
+      "name": "Number Comparison Calculator",
+      "title": "Compare Numbers and Fractions: Greater, Less or Equal | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "fraction-calculator",
+        "fraction-converter",
+        "lcd-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU009",
+      "slug": "zero-to-sixty-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuZeroToSixty",
+      "riskClass": "low",
+      "name": "0 to 60 Calculator",
+      "title": "0 to 60 Calculator: 0 to 60 mph and 0 to 100 km/h Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "target",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "accel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "accelUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "power",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "powerUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "massUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "acceleration-calculator",
+        "horsepower-calculator",
+        "kinetic-energy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NU010",
+      "slug": "adding-machine",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "numutil",
+      "engine": "EVERYDAY",
+      "function": "nuAddingMachine",
+      "riskClass": "low",
+      "name": "Adding Machine",
+      "title": "Adding Machine Online: Running Total Tape with Subtotals | LIVDAR",
+      "inputs": [
+        {
+          "name": "entries",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "long-addition-calculator",
+        "money-counter",
+        "budget-calculator"
       ],
       "blocked": null,
       "note": null
