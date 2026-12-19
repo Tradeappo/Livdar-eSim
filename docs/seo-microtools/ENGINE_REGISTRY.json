@@ -98,7 +98,8 @@
         "fireTarget",
         "inflation",
         "jobOffers",
-        "contractorVsEmployee"
+        "contractorVsEmployee",
+        "meetingCost"
       ]
     },
     {
@@ -143,7 +144,9 @@
         "evCharging",
         "evRange",
         "taxiFare",
-        "bikeSavings"
+        "bikeSavings",
+        "commuteTimeValue",
+        "evTripCost"
       ]
     },
     {
@@ -358,6 +361,7 @@
         "kidsClothingSize",
         "emergencyFund",
         "floorArea",
+        "languageHours",
         "mbAutoLoan",
         "mbLoanApr",
         "mbInterestRate",
@@ -519,6 +523,7 @@
         "timeUnits",
         "litresOunces",
         "poundsOunces",
+        "gallonsPounds",
         "floorArea",
         "temperatureConvert",
         "distanceConvert",
