@@ -143,3 +143,21 @@ test('pet ages: the cat mode agrees with the cat age calculator', async () => {
   assert.equal(petAge({ species: 'cat', years: 11, months: 0 }).values.stage, 'senior');
   assert.equal(petAge({ species: 'dog', years: 10, months: 6 }).values.stage, 'senior');
 });
+
+// Ages reached on the 1st of a month, on 1 January and at the end of a month
+// (Social Security counts an age as reached the day before the birthday, German
+// law completes it at the end of that day, and a shorter month ends early).
+test('retirement age: births on the 1st, on 1 January and at the end of a month', async () => {
+  const { retirementAge } = await import('../lib/tools-engine/engines/batch12.js');
+  const v = (country, birth) => retirementAge({ country, birth, sex: 'female' }).values;
+  assert.deepEqual([v('us', '1962-05-01').reachDate, v('us', '1962-05-01').pensionFrom], ['2029-04-30', '2029-04-01']);
+  assert.deepEqual([v('us', '1962-05-10').reachDate, v('us', '1962-05-10').pensionFrom], ['2029-05-10', '2029-05-01']);
+  const jan = v('us', '1960-01-01');
+  assert.deepEqual([jan.ageYears, jan.ageMonths, jan.reachDate], [66, 10, '2026-10-31']);
+  assert.equal(v('us', '1957-08-31').reachDate, '2024-02-29');
+  assert.equal(v('us', '1958-08-31').reachDate, '2025-04-30');
+  assert.deepEqual([v('de', '1958-03-01').reachDate, v('de', '1958-03-01').pensionFrom], ['2024-02-29', '2024-03-01']);
+  assert.deepEqual([v('de', '1958-03-02').reachDate, v('de', '1958-03-02').pensionFrom], ['2024-03-02', '2024-04-01']);
+  assert.deepEqual([v('de', '1962-05-10').reachDate, v('de', '1962-05-10').pensionFrom], ['2029-01-10', '2029-02-01']);
+  assert.equal(v('pl', '1970-09-01').reachDate, '2030-09-01');
+});
