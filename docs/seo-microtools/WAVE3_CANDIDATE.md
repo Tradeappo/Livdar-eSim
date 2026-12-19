@@ -1,4 +1,4 @@
-# Wave 3a candidate: 50 tools (prepared, not approved)
+# Wave 3a candidate: 59 tools (prepared, not approved)
 
 Status: prepared on 2026-12-19, waiting for the owner's explicit approval. Nothing here is published.
 Wave 3a comes after the Wave 2 pilot. It holds the tools of the refreshed launch classification (private, 2026-12-19) that are
@@ -60,7 +60,28 @@ have no relevance or ranking hold, have measured demand and a recorded strategic
 | 49 | /en/toolkit/lease-vs-buy-car-calculator/ | MEDIUM | none |
 | 50 | /en/toolkit/freelance-rate-calculator/ | MEDIUM | none |
 
-50 tools, 27 localized pages, 77 pages in all. The live Toolkit would go from 368 pages (after the Wave 2 pilot) to 445.
+## Added after the Wave 3b relevance review (2026-12-19)
+
+The private relevance review of the 127 Wave 3b tools recorded 10 of them as HIGH or MEDIUM. Nine join this candidate;
+savings-bond-calculator stays out until its demand is checked again, because the tool models US Series I and EE bonds while
+the validated demand row it is linked to is about other countries' treasury savings bonds.
+
+| # | English page | Relevance | Localized pages (hand-written, already in the code) |
+| --- | --- | --- | --- |
+| 51 | /en/toolkit/passport-photo-size-by-country/ | HIGH | none |
+| 52 | /en/toolkit/international-grade-converter/ | HIGH | none |
+| 53 | /en/toolkit/ppf-calculator/ | MEDIUM | none |
+| 54 | /en/toolkit/tesouro-direto-calculator/ | MEDIUM | none |
+| 55 | /en/toolkit/poupanca-calculator/ | MEDIUM | none |
+| 56 | /en/toolkit/bond-price-calculator/ | MEDIUM | none |
+| 57 | /en/toolkit/gold-value-calculator/ | MEDIUM | none |
+| 58 | /en/toolkit/plywood-calculator/ | MEDIUM | none |
+| 59 | /en/toolkit/board-and-batten-calculator/ | MEDIUM | none |
+
+The money tools among them are simulations and keep the product's national currency (INR for PPF, BRL for Tesouro Direto
+and poupanca), as approved for CETES, CDB and Livret A. `approve.mjs` dry run on d94e5a2e: 9 of 9 pass.
+
+59 tools, 27 localized pages, 86 pages in all. The live Toolkit would go from 368 pages (after the Wave 2 pilot) to 454.
 
 ## Checks already run (2026-12-19)
 
@@ -76,5 +97,5 @@ have no relevance or ranking hold, have measured demand and a recorded strategic
 
 ## Not in this candidate
 
-- Wave 3b: 127 tools with measured demand whose strategic relevance is not recorded yet (mostly generic maths, random and geometry tools); a relevance review comes first.
+- The rest of Wave 3b: the relevance review kept 11 generic tools with a LIVDAR use (they go to Wave 4) and held 106 as low relevance (school maths, statistics, geometry, randomizers, developer utilities); held tools stay in the code as HOLD and are not deleted.
 - Wave 4 (27 tools with weaker evidence), the conditional converter wave (after the pilot verdict), tools waiting for a domain review, tools that need demand evidence, and BLOCKED tools.
