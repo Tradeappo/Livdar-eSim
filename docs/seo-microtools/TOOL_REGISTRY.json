@@ -37457,6 +37457,565 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "RL001",
+      "slug": "13th-month-pay-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "rl13thMonth",
+      "riskClass": "regulated",
+      "name": "13th Month Pay Calculator (Brazil and Mexico)",
+      "title": "13th Month Pay Calculator: Brazil 13º and Mexico Aguinaldo | LIVDAR",
+      "inputs": [
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "end",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "monthsLost",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "dailySalary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aguinaldoDays",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "daysWorked",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "yearDays",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "vacation-pay-calculator",
+        "social-security-contributions-calculator",
+        "fgts-calculator",
+        "ptu-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL002",
+      "slug": "social-security-contributions-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "rlInss",
+      "riskClass": "regulated",
+      "name": "INSS Contribution Calculator (Brazil)",
+      "title": "INSS Calculator 2026: Brazil Social Security Contribution | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "otherJobs",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "base20",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "13th-month-pay-calculator",
+        "unemployment-benefit-calculator",
+        "dsr-calculator",
+        "fgts-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL003",
+      "slug": "unemployment-benefit-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "rlSeguro",
+      "riskClass": "regulated",
+      "name": "Unemployment Benefit Calculator (Brazil, Seguro-Desemprego)",
+      "title": "Unemployment Benefit Calculator: Brazil Seguro-Desemprego | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salary2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salary3",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "instalments",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "social-security-contributions-calculator",
+        "fgts-calculator",
+        "severance-pay-calculator",
+        "vacation-pay-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL004",
+      "slug": "vacation-pay-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "rlVacationPay",
+      "riskClass": "regulated",
+      "name": "Vacation Pay Calculator (UK and Brazil)",
+      "title": "Vacation Pay Calculator: UK Holiday Pay and Brazil Férias | LIVDAR",
+      "inputs": [
+        {
+          "name": "module",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "weekPay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "daysPerWeek",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "monthsWorked",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "daysTaken",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hoursWorked",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hourlyPay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "absences",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "extraDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "abono",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "bonus",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bonusPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bonusOnAbono",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "holiday-entitlement-calculator",
+        "leave-accrual-calculator",
+        "13th-month-pay-calculator",
+        "severance-pay-calculator",
+        "dsr-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL005",
+      "slug": "severance-pay-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "rlSeverance",
+      "riskClass": "regulated",
+      "name": "Severance Pay Calculator (France and Spain)",
+      "title": "Severance Pay Calculator: France and Spain Statutory Minimum | LIVDAR",
+      "inputs": [
+        {
+          "name": "module",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "avg12",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "avg3",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "misconduct",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "annualSalary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "yearDays",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "vacation-pay-calculator",
+        "holiday-entitlement-calculator",
+        "unemployment-benefit-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL006",
+      "slug": "dsr-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "rlDsr",
+      "riskClass": "regulated",
+      "name": "DSR Calculator: Paid Weekly Rest on Overtime (Brazil)",
+      "title": "DSR Calculator: Paid Weekly Rest on Overtime in Brazil | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "divisor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours50",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "premiumPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hours100",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "workingDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "restDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "habitual",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "overtime-calculator",
+        "social-security-contributions-calculator",
+        "vacation-pay-calculator",
+        "13th-month-pay-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL007",
+      "slug": "poland-pension-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "rlPlPension",
+      "riskClass": "regulated",
+      "name": "Poland Pension Indexation Calculator (Waloryzacja 2026)",
+      "title": "Poland Pension Calculator: Waloryzacja from 1 March 2026 | LIVDAR",
+      "inputs": [
+        {
+          "name": "gross",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "granted",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "guarantee",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ppk-calculator",
+        "ike-ikze-calculator",
+        "statutory-pension-calculator",
+        "pension-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RL008",
+      "slug": "ppk-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "rlPpk",
+      "riskClass": "regulated",
+      "name": "PPK Calculator (Poland)",
+      "title": "PPK Calculator: Employee Capital Plan Contributions | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "employeePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "employeeExtraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "employerPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "employerExtraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pitPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "welcome",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "annual",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "annualEligible",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "poland-pension-calculator",
+        "ike-ikze-calculator",
+        "retirement-savings-calculator",
+        "compound-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
