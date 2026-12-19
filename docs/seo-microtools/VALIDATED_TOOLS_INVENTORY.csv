@@ -691,3 +691,16 @@ RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDA
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,HOLD,regulated,false,risk.reviewed,false,
 RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",EVERYDAY,ruBikeLeasing,HOLD,regulated,false,risk.reviewed,false,
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",EVERYDAY,ruPlusvalia,HOLD,regulated,false,risk.reviewed,false,
+HE001,solar-panel-calculator,Solar Panel Calculator,EVERYDAY,heSolarPanels,HOLD,low,true,,false,nistUnits
+HE002,insulation-calculator,Insulation Calculator,EVERYDAY,heInsulation,HOLD,low,true,,false,nistUnits
+HE003,grout-calculator,Grout Calculator,EVERYDAY,heGrout,HOLD,low,true,,false,nistUnits
+HE004,lumber-calculator,Lumber Calculator,EVERYDAY,heLumber,HOLD,low,true,,false,nistUnits
+HE005,shiplap-calculator,Shiplap Calculator,EVERYDAY,heShiplap,HOLD,low,true,,false,nistUnits
+HE006,led-savings-calculator,LED Savings Calculator,EVERYDAY,heLedSavings,HOLD,low,true,,false,
+SZ001,vo2-max-calculator,VO2 Max Calculator,EVERYDAY,szVo2Max,HOLD,low,true,,false,nistUnits
+SZ002,ski-size-calculator,Ski Size Calculator,EVERYDAY,szSkiSize,HOLD,low,true,,false,nistUnits
+SZ003,bike-size-calculator,Bike Size Calculator,EVERYDAY,szBikeSize,HOLD,low,true,,false,nistUnits
+TM001,wet-bulb-temperature-calculator,Wet Bulb Temperature Calculator,EVERYDAY,tmWetBulb,HOLD,low,true,,false,
+TM002,letters-to-numbers-converter,Letters to Numbers Converter,EVERYDAY,tmLettersNumbers,HOLD,low,true,,false,
+TM003,digit-sum-calculator,Digit Sum Calculator,EVERYDAY,tmDigitSum,HOLD,low,true,,false,
+TM004,long-subtraction-calculator,Long Subtraction Calculator,EVERYDAY,tmLongSubtraction,HOLD,low,true,,false,
