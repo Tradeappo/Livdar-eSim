@@ -602,3 +602,39 @@ BZ026,wheel-offset-calculator,Wheel Offset Calculator,EVERYDAY,bzWheelOffset,HOL
 BZ027,age-difference-calculator,Age Difference Calculator,EVERYDAY,bzAgeDifference,HOLD,low,true,,false,
 BZ028,long-addition-calculator,Long Addition Calculator,EVERYDAY,bzLongAddition,HOLD,low,true,,false,
 BZ029,torus-calculator,Torus Calculator,EVERYDAY,bzTorus,HOLD,low,true,,false,
+BP001,pipe-volume-calculator,Pipe Volume Calculator,EVERYDAY,bpPipeVolume,HOLD,low,true,,false,nistUnits usgsWaterDensity
+BP002,concrete-block-calculator,Concrete Block Calculator,EVERYDAY,bpConcreteBlock,HOLD,low,true,,false,nistUnits
+BP003,flooring-calculator,Flooring Calculator,EVERYDAY,bpFlooring,HOLD,low,true,,false,nistUnits
+BP004,grade-percentage-calculator,Grade Percentage Calculator,EVERYDAY,bpGrade,HOLD,low,true,,false,
+BP005,lumber-weight-calculator,Lumber Weight Calculator,EVERYDAY,bpLumberWeight,HOLD,low,true,,false,nistUnits
+BP006,retaining-wall-calculator,Retaining Wall Calculator,EVERYDAY,bpRetainingWall,HOLD,low,true,,false,nistUnits
+BP007,wall-framing-calculator,Wall Framing Calculator,EVERYDAY,bpWallFraming,HOLD,low,true,,false,nistUnits
+BP008,angle-of-elevation-calculator,Angle of Elevation Calculator,EVERYDAY,bpAngleElevation,HOLD,low,true,,false,
+BP009,cfm-calculator,CFM Calculator,EVERYDAY,bpCfm,HOLD,low,true,,false,nistUnits
+BP010,concrete-weight-calculator,Concrete Weight Calculator,EVERYDAY,bpConcreteWeight,HOLD,low,true,,false,nistUnits
+BP011,spiral-staircase-calculator,Spiral Staircase Calculator,EVERYDAY,bpSpiralStair,HOLD,low,true,,false,nistUnits
+BP012,arch-calculator,Arch Calculator,EVERYDAY,bpArch,HOLD,low,true,,false,
+BP013,baluster-calculator,Baluster Calculator,EVERYDAY,bpBaluster,HOLD,low,true,,false,
+BP014,carpet-calculator,Carpet Calculator,EVERYDAY,bpCarpet,HOLD,low,true,,false,nistUnits
+BP015,deck-stain-calculator,Deck Stain Calculator,EVERYDAY,bpDeckStain,HOLD,low,true,,false,nistUnits
+BP016,metal-weight-calculator,Metal Weight Calculator,EVERYDAY,bpMetalWeight,HOLD,low,true,,false,nistUnits
+BP017,soil-calculator,Soil Calculator,EVERYDAY,bpSoil,HOLD,low,true,,false,nistUnits
+BP018,grass-seed-calculator,Grass Seed Calculator,EVERYDAY,bpGrassSeed,HOLD,low,true,,false,nistUnits
+BP019,capacitance-calculator,Capacitance Calculator,EVERYDAY,bpCapacitance,HOLD,low,true,,false,nistUnits
+BP020,impulse-calculator,Impulse Calculator,EVERYDAY,bpImpulse,HOLD,low,true,,false,nistUnits
+BP021,normal-force-calculator,Normal Force Calculator,EVERYDAY,bpNormalForce,HOLD,low,true,,false,nistUnits
+BP022,displacement-calculator,Displacement Calculator,EVERYDAY,bpDisplacement,HOLD,low,true,,false,nistUnits
+BP023,joules-to-volts-calculator,Joules to Volts Calculator,EVERYDAY,bpJoulesVolts,HOLD,low,true,,false,nistUnits
+BP024,lumens-to-watts-calculator,Lumens to Watts Calculator,EVERYDAY,bpLumensWatts,HOLD,low,true,,false,
+BP025,resistance-calculator,Resistance Calculator,EVERYDAY,bpResistance,HOLD,low,true,,false,nistUnits
+BP026,engine-horsepower-calculator,Engine Horsepower Calculator,EVERYDAY,bpEngineHp,HOLD,low,true,,false,nistUnits
+BP027,horsepower-calculator,Horsepower Calculator,EVERYDAY,bpHorsepower,HOLD,low,true,,false,nistUnits
+BP028,earthquake-energy-calculator,Earthquake Energy Calculator,EVERYDAY,bpQuakeEnergy,HOLD,low,true,,false,
+BP029,battery-life-calculator,Battery Life Calculator,EVERYDAY,bpBatteryLife,HOLD,low,true,,false,
+BP030,musical-note-frequency-calculator,Musical Note Frequency Calculator,EVERYDAY,bpNoteFrequency,HOLD,low,true,,false,
+BP031,image-file-size-calculator,Image File Size Calculator,EVERYDAY,bpImageSize,HOLD,low,true,,false,
+BP032,focal-length-calculator,Focal Length Calculator,EVERYDAY,bpFocalLength,HOLD,low,true,,false,
+BP033,exposure-calculator,Exposure Calculator,EVERYDAY,bpExposure,HOLD,low,true,,false,
+BP034,film-exposure-calculator,Film Exposure Calculator,EVERYDAY,bpFilmExposure,HOLD,low,true,,false,
+BP035,ppi-calculator,PPI Calculator,EVERYDAY,bpPpi,HOLD,low,true,,false,
+BP036,projector-throw-calculator,Projector Throw Calculator,EVERYDAY,bpProjectorThrow,HOLD,low,true,,false,nistUnits

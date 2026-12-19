@@ -33307,6 +33307,2304 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "BP001",
+      "slug": "pipe-volume-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpPipeVolume",
+      "riskClass": "low",
+      "name": "Pipe Volume Calculator",
+      "title": "Pipe Volume Calculator: Litres, Gallons, Water Weight | LIVDAR",
+      "inputs": [
+        {
+          "name": "measure",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wall",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits",
+        "usgsWaterDensity"
+      ],
+      "cta": "work",
+      "related": [
+        "cylinder-volume-calculator",
+        "tank-volume-calculator",
+        "pool-volume-calculator",
+        "liters-to-gallons"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP002",
+      "slug": "concrete-block-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpConcreteBlock",
+      "riskClass": "low",
+      "name": "Concrete Block Calculator",
+      "title": "Concrete Block Calculator: Blocks for a Wall | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "block",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "openings",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "concrete-calculator",
+        "paver-calculator",
+        "retaining-wall-calculator",
+        "concrete-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP003",
+      "slug": "flooring-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpFlooring",
+      "riskClass": "low",
+      "name": "Flooring Calculator",
+      "title": "Flooring Calculator: Boxes of Laminate, Vinyl or Wood | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rooms",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perBox",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "square-footage-calculator",
+        "tile-calculator",
+        "carpet-calculator",
+        "plywood-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP004",
+      "slug": "grade-percentage-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpGrade",
+      "riskClass": "low",
+      "name": "Grade Percentage Calculator",
+      "title": "Grade Percentage Calculator: Slope %, Degrees, 1 in n | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rise",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "run",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "slopeLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "percent",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "slope-calculator",
+        "roof-pitch-calculator",
+        "angle-of-elevation-calculator",
+        "right-triangle-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP005",
+      "slug": "lumber-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpLumberWeight",
+      "riskClass": "low",
+      "name": "Lumber Weight Calculator",
+      "title": "Lumber Weight Calculator by Wood Species | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "species",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "moisture",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mc",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pieces",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "board-foot-calculator",
+        "density-calculator",
+        "deck-calculator",
+        "metal-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP006",
+      "slug": "retaining-wall-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpRetainingWall",
+      "riskClass": "low",
+      "name": "Retaining Wall Calculator",
+      "title": "Retaining Wall Calculator: Blocks, Caps and Gravel | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "blockL",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "blockH",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "blockD",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "buried",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "caps",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "baseWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "baseDepth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "drainWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "gravel-calculator",
+        "concrete-block-calculator",
+        "paver-calculator",
+        "fence-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP007",
+      "slug": "wall-framing-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpWallFraming",
+      "riskClass": "low",
+      "name": "Wall Framing Calculator",
+      "title": "Wall Framing Calculator: Studs and Plates | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "corners",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "perCorner",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "openings",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "perOpening",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "topPlates",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "bottomPlates",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "stock",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "wastePct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "board-foot-calculator",
+        "drywall-calculator",
+        "plywood-calculator",
+        "lumber-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP008",
+      "slug": "angle-of-elevation-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpAngleElevation",
+      "riskClass": "low",
+      "name": "Angle of Elevation Calculator",
+      "title": "Angle of Elevation Calculator: Height of a Tree | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "eye",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "right-triangle-calculator",
+        "trig-calculator",
+        "grade-percentage-calculator",
+        "bearing-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP009",
+      "slug": "cfm-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpCfm",
+      "riskClass": "low",
+      "name": "CFM Calculator",
+      "title": "CFM Calculator: Airflow from Air Changes per Hour | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ach",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "airflow",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "btu-calculator",
+        "cubic-meter-calculator",
+        "heating-cost-calculator",
+        "square-footage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP010",
+      "slug": "concrete-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpConcreteWeight",
+      "riskClass": "low",
+      "name": "Concrete Weight Calculator",
+      "title": "Concrete Weight Calculator: kg, Tonnes, Pounds | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "type",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "concrete-calculator",
+        "concrete-block-calculator",
+        "density-calculator",
+        "kg-to-lbs"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP011",
+      "slug": "spiral-staircase-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpSpiralStair",
+      "riskClass": "low",
+      "name": "Spiral Staircase Calculator",
+      "title": "Spiral Staircase Calculator: Treads and Headroom | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "totalRise",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "targetRiser",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pole",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rotation",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "walkline",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "treadThick",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "stair-calculator",
+        "circle-calculator",
+        "baluster-calculator",
+        "arch-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP012",
+      "slug": "arch-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpArch",
+      "riskClass": "low",
+      "name": "Arch Calculator",
+      "title": "Arch Calculator: Radius, Arc Length, Area | LIVDAR",
+      "inputs": [
+        {
+          "name": "span",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rise",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "circle-calculator",
+        "area-calculator",
+        "concrete-block-calculator",
+        "spiral-staircase-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP013",
+      "slug": "baluster-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpBaluster",
+      "riskClass": "low",
+      "name": "Baluster Calculator",
+      "title": "Baluster Calculator: How Many and the Spacing | LIVDAR",
+      "inputs": [
+        {
+          "name": "railLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "balWidth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "maxGap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sections",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "deck-calculator",
+        "fence-calculator",
+        "stair-calculator",
+        "deck-stain-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP014",
+      "slug": "carpet-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpCarpet",
+      "riskClass": "low",
+      "name": "Carpet Calculator",
+      "title": "Carpet Calculator: Roll Length, ft², yd² and m² | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rooms",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "roll",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "trim",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "flooring-calculator",
+        "square-footage-calculator",
+        "tile-calculator",
+        "square-feet-to-square-meters"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP015",
+      "slug": "deck-stain-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpDeckStain",
+      "riskClass": "low",
+      "name": "Deck Stain Calculator",
+      "title": "Deck Stain Calculator: Gallons or Litres to Buy | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "railLength",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "railHeight",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "coats",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "coverage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "can",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "deck-calculator",
+        "paint-calculator",
+        "baluster-calculator",
+        "fence-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP016",
+      "slug": "metal-weight-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpMetalWeight",
+      "riskClass": "low",
+      "name": "Metal Weight Calculator",
+      "title": "Metal Weight Calculator: Plate, Bar and Tube | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "t",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qty",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "density-calculator",
+        "lumber-weight-calculator",
+        "gold-value-calculator",
+        "kg-to-lbs"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP017",
+      "slug": "soil-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpSoil",
+      "riskClass": "low",
+      "name": "Soil Calculator",
+      "title": "Soil Calculator: Bags for Raised Beds and Pots | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "bag",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "mulch-calculator",
+        "gravel-calculator",
+        "cubic-feet-to-cubic-yards",
+        "grass-seed-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP018",
+      "slug": "grass-seed-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpGrassSeed",
+      "riskClass": "low",
+      "name": "Grass Seed Calculator",
+      "title": "Grass Seed Calculator: Seed for a New Lawn | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "species",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bagSize",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "sod-calculator",
+        "square-footage-calculator",
+        "soil-calculator",
+        "mulch-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP019",
+      "slug": "capacitance-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpCapacitance",
+      "riskClass": "low",
+      "name": "Capacitance Calculator",
+      "title": "Capacitance Calculator: Plates, Series, Parallel | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "area",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "er",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "caps",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "cUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "resistance-calculator",
+        "resistor-color-code-calculator",
+        "joules-to-volts-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP020",
+      "slug": "impulse-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpImpulse",
+      "riskClass": "low",
+      "name": "Impulse Calculator",
+      "title": "Impulse Calculator: J = F Δt = m Δv | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "v1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v2",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "force-calculator",
+        "kinetic-energy-calculator",
+        "acceleration-calculator",
+        "normal-force-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP021",
+      "slug": "normal-force-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpNormalForce",
+      "riskClass": "low",
+      "name": "Normal Force Calculator",
+      "title": "Normal Force Calculator: Flat, Incline, Lift | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "forceAngle",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "direction",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "accel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mu",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "force-calculator",
+        "impulse-calculator",
+        "potential-energy-calculator",
+        "grade-percentage-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP022",
+      "slug": "displacement-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpDisplacement",
+      "riskClass": "low",
+      "name": "Displacement Calculator",
+      "title": "Displacement Calculator: s = ut + 1/2 at² | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "u",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "v",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "t",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "acceleration-calculator",
+        "average-velocity-calculator",
+        "free-fall-calculator",
+        "speed-distance-time-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP023",
+      "slug": "joules-to-volts-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpJoulesVolts",
+      "riskClass": "low",
+      "name": "Joules to Volts Calculator",
+      "title": "Joules to Volts Calculator: V = E / Q | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "energy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "eUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "charge",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "watt-hour-calculator",
+        "energy-converter",
+        "battery-life-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP024",
+      "slug": "lumens-to-watts-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpLumensWatts",
+      "riskClass": "low",
+      "name": "Lumens to Watts Calculator",
+      "title": "Lumens to Watts Calculator: LED and Old Bulbs | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "lumens",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "watts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "oldWatts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "efficacy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lamp",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "electricity-cost-calculator",
+        "watt-hour-calculator",
+        "ohms-law-calculator",
+        "lumber-weight-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP025",
+      "slug": "resistance-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpResistance",
+      "riskClass": "low",
+      "name": "Resistance Calculator",
+      "title": "Resistance Calculator: Wire, Ohm's Law, Series | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "material",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rho",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "alpha",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sizeUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "awg",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "temp",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "resistors",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "rUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "ohms-law-calculator",
+        "voltage-drop-calculator",
+        "resistor-color-code-calculator",
+        "capacitance-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP026",
+      "slug": "engine-horsepower-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpEngineHp",
+      "riskClass": "low",
+      "name": "Engine Horsepower Calculator",
+      "title": "Engine Horsepower Calculator: Torque and RPM | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "torque",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rpm",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "power",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "horsepower-calculator",
+        "hp-to-kw",
+        "foot-pounds-to-newton-meters",
+        "bike-gear-ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP027",
+      "slug": "horsepower-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpHorsepower",
+      "riskClass": "low",
+      "name": "Horsepower Calculator",
+      "title": "Horsepower Calculator: Work and Time to hp | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "work",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "mass",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "engine-horsepower-calculator",
+        "hp-to-kw",
+        "potential-energy-calculator",
+        "energy-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP028",
+      "slug": "earthquake-energy-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpQuakeEnergy",
+      "riskClass": "low",
+      "name": "Earthquake Energy Calculator",
+      "title": "Earthquake Energy Calculator: Magnitude to Joules | LIVDAR",
+      "inputs": [
+        {
+          "name": "magnitude",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compareTo",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "energy-converter",
+        "log-calculator",
+        "scientific-notation-converter",
+        "kinetic-energy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP029",
+      "slug": "battery-life-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpBatteryLife",
+      "riskClass": "low",
+      "name": "Battery Life Calculator",
+      "title": "Battery Life Calculator: mAh, Current, Duty Cycle | LIVDAR",
+      "inputs": [
+        {
+          "name": "capacity",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "cUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "active",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "iUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sleep",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sleepUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "activePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "usable",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "watt-hour-calculator",
+        "power-bank-wh-calculator",
+        "joules-to-volts-calculator",
+        "ohms-law-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP030",
+      "slug": "musical-note-frequency-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpNoteFrequency",
+      "riskClass": "low",
+      "name": "Musical Note Frequency Calculator",
+      "title": "Note Frequency Calculator: Hz of Any Note | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "note",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "octave",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "freq",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "a4",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "wavelength-frequency-calculator",
+        "speed-of-sound-calculator",
+        "log-calculator",
+        "exponent-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP031",
+      "slug": "image-file-size-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpImageSize",
+      "riskClass": "low",
+      "name": "Image File Size Calculator",
+      "title": "Image File Size Calculator: MB from Pixels | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "printW",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "printH",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "printUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "dpi",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "depth",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ratio",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "frames",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "data-size-converter",
+        "download-time-calculator",
+        "aspect-ratio-calculator",
+        "ppi-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP032",
+      "slug": "focal-length-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpFocalLength",
+      "riskClass": "low",
+      "name": "Focal Length Calculator",
+      "title": "Focal Length Calculator: Angle of View, Thin Lens | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "f",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "objDist",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "imgDist",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sensor",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "sw",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sh",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "exposure-calculator",
+        "aspect-ratio-calculator",
+        "trig-calculator",
+        "projector-throw-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP033",
+      "slug": "exposure-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpExposure",
+      "riskClass": "low",
+      "name": "Exposure Calculator",
+      "title": "Exposure Calculator: EV from Aperture and Shutter | LIVDAR",
+      "inputs": [
+        {
+          "name": "aperture",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "shutter",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "iso",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "film-exposure-calculator",
+        "focal-length-calculator",
+        "golden-hour-calculator",
+        "log-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP034",
+      "slug": "film-exposure-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpFilmExposure",
+      "riskClass": "low",
+      "name": "Film Exposure Calculator",
+      "title": "Film Exposure Calculator: Sunny 16, Reciprocity | LIVDAR",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "light",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "iso",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aperture",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "metered",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "p",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "exposure-calculator",
+        "golden-hour-calculator",
+        "sunrise-sunset-calculator",
+        "focal-length-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP035",
+      "slug": "ppi-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpPpi",
+      "riskClass": "low",
+      "name": "PPI Calculator",
+      "title": "PPI Calculator: Pixels per Inch of a Screen | LIVDAR",
+      "inputs": [
+        {
+          "name": "width",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "diagonal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "aspect-ratio-calculator",
+        "image-file-size-calculator",
+        "projector-throw-calculator",
+        "cm-to-inches"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "BP036",
+      "slug": "projector-throw-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "RECONCILIATION_2026_12_19_VALIDATED",
+      "category": "everyday",
+      "family": "buildphys",
+      "engine": "EVERYDAY",
+      "function": "bpProjectorThrow",
+      "riskClass": "low",
+      "name": "Projector Throw Calculator",
+      "title": "Projector Throw Calculator: Distance and Screen | LIVDAR",
+      "inputs": [
+        {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "throwRatio",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "throwMax",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "aspect",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "diagonal",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "dUnit",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "aspect-ratio-calculator",
+        "ppi-calculator",
+        "focal-length-calculator",
+        "length-converter"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
