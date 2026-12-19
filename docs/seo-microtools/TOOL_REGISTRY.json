@@ -25599,6 +25599,685 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "MP101",
+      "slug": "factorial-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplFactorial",
+      "riskClass": "low",
+      "name": "Factorial Calculator",
+      "title": "Factorial Calculator: Exact n! up to 1000! and n!! | LIVDAR",
+      "inputs": [
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "combinations-permutations-calculator",
+        "big-number-calculator",
+        "scientific-calculator",
+        "exponent-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP102",
+      "slug": "day-of-the-week-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplWeekday",
+      "riskClass": "low",
+      "name": "Day of the Week Calculator",
+      "title": "Day of the Week Calculator: What Day Was That Date? | LIVDAR",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "date",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "day-of-the-year-calculator",
+        "week-number",
+        "days-between-dates-calculator",
+        "date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP103",
+      "slug": "percent-difference-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplPercentDifference",
+      "riskClass": "low",
+      "name": "Percent Difference Calculator",
+      "title": "Percent Difference Calculator with Percent Change | LIVDAR",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "percentage-calculator",
+        "percent-error-calculator",
+        "ratio-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP104",
+      "slug": "exponential-growth-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplExpGrowth",
+      "riskClass": "low",
+      "name": "Exponential Growth Calculator",
+      "title": "Exponential Growth Calculator: Doubling and Half Time | LIVDAR",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "x0",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "t",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "half-life-calculator",
+        "compound-interest-calculator",
+        "arithmetic-sequence-calculator",
+        "exponent-calculator",
+        "log-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP105",
+      "slug": "pyramid-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplPyramid",
+      "riskClass": "low",
+      "name": "Pyramid Calculator",
+      "title": "Pyramid Calculator: Volume, Slant Height, Surface Area | LIVDAR",
+      "inputs": [
+        {
+          "name": "base",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "h",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "cone-volume-calculator",
+        "cube-calculator",
+        "triangular-prism-calculator",
+        "pythagorean-theorem-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP106",
+      "slug": "surface-area-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplSurfaceArea",
+      "riskClass": "low",
+      "name": "Surface Area Calculator",
+      "title": "Surface Area Calculator for 6 Solids with Formulas | LIVDAR",
+      "inputs": [
+        {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "c",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "h",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "sphere-volume-calculator",
+        "cylinder-volume-calculator",
+        "cone-volume-calculator",
+        "cuboid-calculator",
+        "area-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP107",
+      "slug": "angle-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplAngle",
+      "riskClass": "low",
+      "name": "Angle Converter",
+      "title": "Angle Converter: Degrees, Radians, Gradians and DMS | LIVDAR",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "m",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "s",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "trig-calculator",
+        "coordinate-converter",
+        "bearing-calculator",
+        "scientific-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP108",
+      "slug": "circle-sector-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplSector",
+      "riskClass": "low",
+      "name": "Circle Sector Calculator",
+      "title": "Circle Sector Calculator: Area, Arc Length and Chord | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "r",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "angleUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "circle-calculator",
+        "area-calculator",
+        "perimeter-calculator",
+        "trig-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP109",
+      "slug": "arithmetic-sequence-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplSequence",
+      "riskClass": "low",
+      "name": "Arithmetic Sequence Calculator",
+      "title": "Arithmetic Sequence Calculator: nth Term and Sum | LIVDAR",
+      "inputs": [
+        {
+          "name": "kind",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a1",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "d",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "r",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "exponent-calculator",
+        "compound-interest-calculator",
+        "scientific-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP110",
+      "slug": "p-value-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplPValue",
+      "riskClass": "low",
+      "name": "P-Value Calculator",
+      "title": "P-Value Calculator from a Z Score or T Score | LIVDAR",
+      "inputs": [
+        {
+          "name": "dist",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "stat",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "df",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "tail",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "z-score-calculator",
+        "confidence-interval-calculator",
+        "standard-deviation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP111",
+      "slug": "percentile-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplPercentile",
+      "riskClass": "low",
+      "name": "Percentile Calculator",
+      "title": "Percentile Calculator: Excel INC, EXC or Nearest Rank | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "p",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "z-score-calculator",
+        "mean-median-mode-calculator",
+        "stem-and-leaf-plot-generator",
+        "standard-deviation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP112",
+      "slug": "quartile-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplQuartiles",
+      "riskClass": "low",
+      "name": "Quartile Calculator",
+      "title": "Quartile Calculator: Q1, Q3, IQR and Outlier Fences | LIVDAR",
+      "inputs": [
+        {
+          "name": "numbers",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "method",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "stem-and-leaf-plot-generator",
+        "mean-median-mode-calculator",
+        "standard-deviation-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP113",
+      "slug": "ellipse-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplEllipse",
+      "riskClass": "low",
+      "name": "Ellipse Calculator",
+      "title": "Ellipse Calculator: Area, Perimeter, Eccentricity, Foci | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "a",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits"
+      ],
+      "cta": "work",
+      "related": [
+        "circle-calculator",
+        "area-calculator",
+        "perimeter-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP114",
+      "slug": "expected-value-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplExpectedValue",
+      "riskClass": "low",
+      "name": "Expected Value Calculator",
+      "title": "Expected Value Calculator with Variance and SD | LIVDAR",
+      "inputs": [
+        {
+          "name": "outcomes",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "probs",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "probability-calculator",
+        "standard-deviation-calculator",
+        "average-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MP115",
+      "slug": "vector-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "mathplus",
+      "engine": "EVERYDAY",
+      "function": "mplVector",
+      "riskClass": "low",
+      "name": "Vector Calculator",
+      "title": "Vector Calculator: Dot Product, Cross Product, Angle | LIVDAR",
+      "inputs": [
+        {
+          "name": "dim",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "ax",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "az",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bx",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "by",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "bz",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "distance-between-points-calculator",
+        "matrix-calculator",
+        "trig-calculator",
+        "slope-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

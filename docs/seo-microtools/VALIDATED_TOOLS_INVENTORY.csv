@@ -461,3 +461,18 @@ RD008,bingo-number-generator,Bingo Number Generator,EVERYDAY,rdBingo,HOLD,low,tr
 RD009,password-generator,Password Generator,EVERYDAY,rdPassword,HOLD,low,true,,false,
 CD001,qr-code-generator,QR Code Generator,EVERYDAY,cdQr,HOLD,low,true,,false,
 CD002,barcode-generator,Barcode Generator,EVERYDAY,cdBarcode,HOLD,low,true,,false,
+MP101,factorial-calculator,Factorial Calculator,EVERYDAY,mplFactorial,HOLD,low,true,,false,
+MP102,day-of-the-week-calculator,Day of the Week Calculator,EVERYDAY,mplWeekday,HOLD,low,true,,false,
+MP103,percent-difference-calculator,Percent Difference Calculator,EVERYDAY,mplPercentDifference,HOLD,low,true,,false,
+MP104,exponential-growth-calculator,Exponential Growth Calculator,EVERYDAY,mplExpGrowth,HOLD,low,true,,false,
+MP105,pyramid-calculator,Pyramid Calculator,EVERYDAY,mplPyramid,HOLD,low,true,,false,nistUnits
+MP106,surface-area-calculator,Surface Area Calculator,EVERYDAY,mplSurfaceArea,HOLD,low,true,,false,nistUnits
+MP107,angle-converter,Angle Converter,EVERYDAY,mplAngle,HOLD,low,true,,false,
+MP108,circle-sector-calculator,Circle Sector Calculator,EVERYDAY,mplSector,HOLD,low,true,,false,nistUnits
+MP109,arithmetic-sequence-calculator,Arithmetic Sequence Calculator,EVERYDAY,mplSequence,HOLD,low,true,,false,
+MP110,p-value-calculator,P-Value Calculator,EVERYDAY,mplPValue,HOLD,low,true,,false,
+MP111,percentile-calculator,Percentile Calculator,EVERYDAY,mplPercentile,HOLD,low,true,,false,
+MP112,quartile-calculator,Quartile Calculator,EVERYDAY,mplQuartiles,HOLD,low,true,,false,
+MP113,ellipse-calculator,Ellipse Calculator,EVERYDAY,mplEllipse,HOLD,low,true,,false,nistUnits
+MP114,expected-value-calculator,Expected Value Calculator,EVERYDAY,mplExpectedValue,HOLD,low,true,,false,
+MP115,vector-calculator,Vector Calculator,EVERYDAY,mplVector,HOLD,low,true,,false,
