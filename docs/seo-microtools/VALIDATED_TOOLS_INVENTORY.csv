@@ -638,3 +638,8 @@ BP033,exposure-calculator,Exposure Calculator,EVERYDAY,bpExposure,HOLD,low,true,
 BP034,film-exposure-calculator,Film Exposure Calculator,EVERYDAY,bpFilmExposure,HOLD,low,true,,false,
 BP035,ppi-calculator,PPI Calculator,EVERYDAY,bpPpi,HOLD,low,true,,false,
 BP036,projector-throw-calculator,Projector Throw Calculator,EVERYDAY,bpProjectorThrow,HOLD,low,true,,false,nistUnits
+RA001,401k-calculator,401(k) Calculator,EVERYDAY,ra401k,HOLD,regulated,false,risk.reviewed,false,
+RA002,ira-calculator,IRA Calculator (Traditional and Roth),EVERYDAY,raIra,HOLD,regulated,false,risk.reviewed,false,
+RA003,fgts-calculator,FGTS Calculator (Brazil),EVERYDAY,raFgts,HOLD,regulated,false,risk.reviewed,false,
+RA004,ptu-calculator,PTU Calculator (Mexico),EVERYDAY,raPtu,HOLD,regulated,false,risk.reviewed,false,
+RA005,ike-ikze-calculator,IKE and IKZE Calculator (Poland),EVERYDAY,raIkeIkze,HOLD,regulated,false,risk.reviewed,false,

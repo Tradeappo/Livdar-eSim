@@ -35605,6 +35605,421 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "RA001",
+      "slug": "401k-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "ra401k",
+      "riskClass": "regulated",
+      "name": "401(k) Calculator",
+      "title": "401(k) Calculator 2026 and 2027: Limits, Match, Growth | LIVDAR",
+      "inputs": [
+        {
+          "name": "year",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deferralMode",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "deferralPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "deferralAmount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "matchPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "matchCapPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "startBalance",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ira-calculator",
+        "retirement-savings-calculator",
+        "rmd-calculator",
+        "compound-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RA002",
+      "slug": "ira-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "raIra",
+      "riskClass": "regulated",
+      "name": "IRA Calculator (Traditional and Roth)",
+      "title": "IRA Calculator 2026 and 2027: Roth and Traditional Limits | LIVDAR",
+      "inputs": [
+        {
+          "name": "year",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "account",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "filing",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "coverage",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "magi",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "compensation",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "contribution",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "startBalance",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "401k-calculator",
+        "ike-ikze-calculator",
+        "rmd-calculator",
+        "retirement-savings-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RA003",
+      "slug": "fgts-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "raFgts",
+      "riskClass": "regulated",
+      "name": "FGTS Calculator (Brazil)",
+      "title": "FGTS Calculator: Deposits, Balance and the 40% Fine | LIVDAR",
+      "inputs": [
+        {
+          "name": "salary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "startBalance",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "trPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "exit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "ptu-calculator",
+        "cdb-cdi-calculator",
+        "poupanca-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RA004",
+      "slug": "ptu-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "work",
+      "family": "pay",
+      "engine": "EVERYDAY",
+      "function": "raPtu",
+      "riskClass": "regulated",
+      "name": "PTU Calculator (Mexico)",
+      "title": "PTU Calculator: Mexican Profit Sharing per Worker | LIVDAR",
+      "inputs": [
+        {
+          "name": "source",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rentaGravable",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ptuPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pool",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "totalDays",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "employeeDays",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "totalSalaries",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "employeeSalary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "worker",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "highestUnionSalary",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "platformHours",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "exempt",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "dailyQuota",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "capDays",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "avgPtu",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxDueDate",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "fgts-calculator",
+        "salary-converter",
+        "pay-raise-calculator",
+        "cetes-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "RA005",
+      "slug": "ike-ikze-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "DOMAIN_REVIEW_PACK_2026_12_19_PENDING",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "raIkeIkze",
+      "riskClass": "regulated",
+      "name": "IKE and IKZE Calculator (Poland)",
+      "title": "IKE and IKZE Calculator: Yearly Limit and Tax Saving | LIVDAR",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "forecastWage",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "selfEmployed",
+          "type": "boolean",
+          "advanced": false
+        },
+        {
+          "name": "prevLimit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ikeLimit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "contribution",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxRatePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "returnPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "401k-calculator",
+        "ira-calculator",
+        "retirement-savings-calculator",
+        "compound-interest-calculator"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [
