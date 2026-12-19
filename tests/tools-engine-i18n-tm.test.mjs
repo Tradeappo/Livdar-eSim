@@ -39,6 +39,16 @@ test('tm: one missing string, no slug or a bad title means no page', () => {
   assert.equal(tmEntry(tool, t2).reason, 'title');
 });
 
+test('tm: a "<slug>::<English>" key overrides a shared string for that tool only', () => {
+  const label = tool.inputs.find((f) => f.label).label;
+  const m = fake(tool);
+  m.strings[`${tool.slug}::${label}`] = 'Nur hier';
+  m.strings[`other-tool::${tool.intro}`] = 'Nicht hier';
+  const { entry } = tmEntry(tool, m);
+  assert.ok(Object.values(entry.labels).includes('Nur hier'));
+  assert.equal(entry.intro, `DE ${tool.intro}`);
+});
+
 test('tm: tools whose engine writes English text are left to hand-written packs', () => {
   const t = PAGE_TOOLS.find(writesEnglishText);
   assert.ok(t);

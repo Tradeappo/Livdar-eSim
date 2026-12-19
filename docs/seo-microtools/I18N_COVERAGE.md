@@ -9,14 +9,14 @@ Engine tools that can be localized (not BLOCKED): 448; APPROVED: 94.
 | Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | pending: slug | pending: strings | engine writes English text |
 |---|---|---|---|---|---|---|---|---|
 | de | 166 | 77 | 52 | 37 | 78 of 94 | 131 | 0 | 151 |
-| es | 106 | 50 | 56 | 0 | 28 of 94 | 188 | 0 | 154 |
-| pl | 112 | 57 | 55 | 0 | 33 of 94 | 184 | 0 | 152 |
-| pt | 103 | 45 | 58 | 0 | 30 of 94 | 191 | 0 | 154 |
+| es | 155 | 50 | 56 | 49 | 77 of 94 | 139 | 0 | 154 |
+| pl | 156 | 57 | 55 | 44 | 77 of 94 | 140 | 0 | 152 |
+| pt | 149 | 45 | 58 | 46 | 76 of 94 | 145 | 0 | 154 |
 | ja | 83 | 26 | 57 | 0 | 22 of 94 | 209 | 0 | 156 |
-| id | 79 | 21 | 58 | 0 | 16 of 94 | 211 | 0 | 158 |
+| id | 136 | 21 | 58 | 57 | 73 of 94 | 154 | 0 | 158 |
 | ko | 70 | 12 | 58 | 0 | 9 of 94 | 222 | 0 | 156 |
-| fr | 109 | 54 | 55 | 0 | 26 of 94 | 184 | 0 | 155 |
-| it | 85 | 31 | 54 | 0 | 17 of 94 | 206 | 0 | 157 |
+| fr | 160 | 54 | 55 | 51 | 77 of 94 | 133 | 0 | 155 |
+| it | 143 | 31 | 54 | 58 | 75 of 94 | 148 | 0 | 157 |
 
 Memory entries refused by the page checks (title, description, slug, lists): 0.
 
