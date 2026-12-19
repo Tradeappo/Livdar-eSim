@@ -461,3 +461,19 @@ RD008,bingo-number-generator,Bingo Number Generator,EVERYDAY,rdBingo,HOLD,low,tr
 RD009,password-generator,Password Generator,EVERYDAY,rdPassword,HOLD,low,true,,false,
 CD001,qr-code-generator,QR Code Generator,EVERYDAY,cdQr,HOLD,low,true,,false,
 CD002,barcode-generator,Barcode Generator,EVERYDAY,cdBarcode,HOLD,low,true,,false,
+AC001,future-value-calculator,Future Value Calculator,EVERYDAY,acFutureValue,HOLD,low,true,,false,
+AC002,npv-calculator,NPV Calculator,EVERYDAY,acNpv,HOLD,low,true,,false,
+AC003,depreciation-calculator,Depreciation Calculator,EVERYDAY,acDepreciation,HOLD,low,true,,false,
+AC004,basis-point-calculator,Basis Point Calculator,EVERYDAY,acBasisPoints,HOLD,low,true,,false,
+AC005,rule-of-72-calculator,Rule of 72 Calculator,EVERYDAY,acRuleOf72,HOLD,low,true,,false,
+AC006,payback-period-calculator,Payback Period Calculator,EVERYDAY,acPayback,HOLD,low,true,,false,
+AC007,bond-yield-calculator,Bond Yield Calculator,EVERYDAY,acBondYield,HOLD,low,true,,false,
+AC008,friction-calculator,Friction Calculator,EVERYDAY,acFriction,HOLD,low,true,,false,nistUnits
+AC009,pressure-calculator,Pressure Calculator,EVERYDAY,acPressure,HOLD,low,true,,false,nistUnits
+AC010,kva-calculator,kVA Calculator,EVERYDAY,acKva,HOLD,low,true,,false,nistUnits
+AC011,molarity-calculator,Molarity Calculator,EVERYDAY,acMolarity,HOLD,low,true,,false,nistUnits
+AC012,specific-heat-calculator,Specific Heat Calculator,EVERYDAY,acSpecificHeat,HOLD,low,true,,false,nistUnits
+AC013,power-factor-calculator,Power Factor Calculator,EVERYDAY,acPowerFactor,HOLD,low,true,,false,nistUnits
+AC014,work-calculator,Work Calculator,EVERYDAY,acWork,HOLD,low,true,,false,nistUnits
+AC015,voltage-divider-calculator,Voltage Divider Calculator,EVERYDAY,acVoltageDivider,HOLD,low,true,,false,nistUnits
+AC016,flow-rate-calculator,Flow Rate Calculator,EVERYDAY,acFlowRate,HOLD,low,true,,false,nistUnits
