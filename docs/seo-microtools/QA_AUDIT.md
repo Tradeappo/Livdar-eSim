@@ -1,14 +1,14 @@
 # Engine tool pages: automated QA audit
 
-Crawl: 2026-12-18T18:59:33.181Z, production build for preview (VERCEL_ENV=preview, `next start`), headless Chromium, locale en, time zone UTC. Script: `scripts/tools-engine/qa-audit.mjs` (re-run the report alone with `--report-only`). Row-level data: `QA_AUDIT.csv` (one row per page and viewport).
+Crawl: 2026-12-18T19:22:09.847Z, production build for preview (VERCEL_ENV=preview, `next start`), headless Chromium, locale en, time zone UTC. Script: `scripts/tools-engine/qa-audit.mjs` (re-run the report alone with `--report-only`). Row-level data: `QA_AUDIT.csv` (one row per page and viewport).
 
 ## Totals
 
 | | Pages | Rows (page x viewport) |
 |---|---:|---:|
 | English engine pages (PAGE_TOOLS, not BLOCKED) | 313 | 626 |
-| Localized pages (LOCALIZED_PAGES) | 368 | 736 |
-| All | 681 | 1362 |
+| Localized pages (LOCALIZED_PAGES) | 370 | 740 |
+| All | 683 | 1366 |
 | With any finding | 0 | 0 |
 | With a defect (finding other than not-in-build) | 0 | 0 |
 

@@ -43,3 +43,26 @@ Wave 0 = 106 pages: the English hub, the 10 original tools, the 22 APPROVED engi
 - Front Worker: redeploy v10 at 100 percent; localized paths return to today's answers. When both are rolled back, roll back `livdar-toolkit` first: its previous version has no localized pages or hreflang, and v11 already falls back to today's answer on their 404, so no English page points at a route that is gone.
 - Any error or 5xx from `livdar-toolkit` already falls back to the previous path (Vercel), where the 22 tools answer 404: a failure removes the new pages, it does not break the site.
 - After a rollback: resubmit nothing; the sitemap returns to its previous content with the old version.
+
+## Release record (2026-12-19)
+
+Owner approval: 2026-12-19, explicit, for commit d0177a6357f842b48722f1d8e1db68ff664488b0 of `release/toolkit-wave0-2026-12-18` only. No merge to `main`, no Vercel deployment, no new resource.
+
+| What | Published | Previous (rollback target) |
+| --- | --- | --- |
+| `livdar-toolkit` (assets) | eaffd17d-7f6d-45f3-8d4b-8d5df7e1a3d7, 100 % from 07:18:44 UTC | bff57c1e-0776-459d-80d1-620bf67a4c03 |
+| `livdar-origin-fallback` | v11 8c4a7214-257a-4a77-9792-1694c03f0ef3: 1 % canary 07:19:37, 100 % 07:20:04 UTC | v10 3a6d7d7d-4067-403e-8f32-1a341d279fe4 |
+
+- Artifact: `export-toolkit.mjs --env production` of d0177a63, built by the migration session: 272 files, 14,264,703 bytes, build ID Y503MZnzqptXmMHGPJtXL, manifest sha256 70b3dd0edabdd97b491f944161e73cd147632e2534ad3a6fc44cd10db575ac0b, analytics GTM-WKGXHXWC and Clarity ynyhu4a8l1. A second build of the same commit by the integration session differs only in webpack module and chunk ids, because its node_modules is a symlink to another checkout; the deployed build, from a clean checkout of d0177a63, is the reference.
+- Rollback: fallback v10 at 100 %, then `livdar-toolkit` bff57c1e at 100 % (migration session).
+
+Live checks after the release (integration session, 07:22 to 07:27 UTC):
+- 106 of 106 URLs answer 200 from `x-livdar-origin: toolkit`, no `x-robots-tag`; robots `index, follow`, one self canonical, hreflang, title and H1 equal to the artifact; Clarity and GTM in every page; a LIVDAR CTA on every page, all CTA targets 200.
+- The 10 Toolkit sitemaps equal the artifact byte for byte. `/sitemap.xml` lists `en-toolkit` only (no merge to `main`).
+- Not published: `/en/toolkit/sip-calculator/`, `/en/toolkit/grams-to-kg/` and `/en/toolkit/lab/` answer 404; an unapproved localized page (`/pl/toolkit/ile-tygodni-ma-rok/`) keeps its previous 307. Slashless URLs answer 308.
+- Browser, 106 pages at 390 and 1280 px: 0 failures (status, console errors, failed requests, overflow, h1, html lang, preview note, NaN). All 96 tool pages react to input.
+- Consent and analytics: no choice sets no cookie and loads no Clarity (GTM sends cookieless Consent Mode pings, gcs=G100, as livdar.com did before); Reject sets only `livdar_consent`; Accept all loads Clarity and the affiliate script and sets the GA cookies. `tool_view`, `tool_start` and `tool_complete` reach GA4 after consent.
+- Search Console: the `atlas-search-console` workflow (run 50459854193, public repository, standard runner, $0) submitted `/sitemap.xml` and the 10 Toolkit sitemaps at 07:27 UTC; the response stays out of the public log.
+- IndexNow: the growth session submitted the 106 Wave 0 URLs once, at about 07:35 UTC, with the existing key (api.indexnow.org answered 200). It also checked all 106 live pages independently (SEO fields, structure, browser, consent): 0 blocking findings.
+- Bing Webmaster sitemap submission: open, for the owner.
+- Migration session live check: the 106 live pages equal the published artifact byte for byte once the two edge additions are removed (the affiliate gate from the front Worker and the zone-wide Cloudflare Web Analytics beacon, present on every livdar.com page since before the release). Of the 592 HOLD and BLOCKED URLs, 356 answer 404 and 236 keep the previous 307 to /en/; none serves a tool page. Consent: 8 of 8 cases correct.

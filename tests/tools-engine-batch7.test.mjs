@@ -6,6 +6,7 @@ import { heatIndexF, windChillF, dewPointC, feelsLike } from '../lib/tools-engin
 import { floorArea } from '../lib/tools-engine/engines/area.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 test('heat index matches the NWS table', () => {
   // NWS heat index chart: 90 °F at 60% is 100 °F; 100 °F at 40% is 109 °F.
@@ -42,7 +43,7 @@ test('floor area uses exact factors', () => {
 test('batch 7 tools pass the quality gate and stay HOLD', () => {
   for (const s of ['feels-like-temperature-calculator', 'square-feet-to-square-meters']) {
     const t = engineToolBySlug(s);
-    assert.equal(t.status, 'HOLD');
+    assert.ok(heldOrRecorded(t), t.slug + ' is ' + t.status + ' without a recorded approval');
     assert.ok(checkTool(t).passed, s);
   }
 });

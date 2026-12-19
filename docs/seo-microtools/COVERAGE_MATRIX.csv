@@ -25,29 +25,29 @@ T0253,treatment-quote-comparison,engine,BLOCKED,travel,health,en,all ISO 4217 + 
 T0022,points-value-calculator,engine,APPROVED,travel,low,en pt,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,14,pass
 T0337,cruise-drink-package-calculator,engine,APPROVED,travel,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,0,stay + walkingTour,2,pass
 T0270,gpa-calculator,engine,APPROVED,relocation,low,en de ja,,,,en,WebApplication BreadcrumbList FAQPage,0,areas + stay,6,pass
-T0297,sunrise-sunset-calculator,engine,HOLD,travel,low,en de pl ja,,,cities and airports,,WebApplication BreadcrumbList,3,walkingTour + stay,14,pass
+T0297,sunrise-sunset-calculator,engine,HOLD,travel,low,en de pl ja,,,cities and airports,en,WebApplication BreadcrumbList FAQPage,3,walkingTour + stay,14,pass
 T0315,hiking-time-calculator,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + stay,11,pass
 T0077,cycling-time-calculator,engine,HOLD,transport,low,en,,yes,,,WebApplication BreadcrumbList,0,move + pulse,10,pass
-T0043,driving-time-calculator,engine,HOLD,transport,low,en,,yes,,,WebApplication BreadcrumbList,0,move + stay,14,pass
+T0043,driving-time-calculator,engine,HOLD,transport,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,14,pass
 T0040,car-cost-per-km-calculator,engine,HOLD,transport,low,en es,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + stay,19,pass
 T0046,car-rental-cost-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + stay,13,pass
 T0052,parking-cost-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + stay,11,pass
 T0057,ev-charging-time-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,0,move + stay,12,pass
-T0058,ev-range-calculator,engine,HOLD,transport,low,en,,yes,,,WebApplication BreadcrumbList,0,move + stay,12,pass
+T0058,ev-range-calculator,engine,HOLD,transport,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,12,pass
 T0080,taxi-fare-calculator,engine,HOLD,transport,low,en de,all ISO 4217 + ECB compare,,,en de,WebApplication BreadcrumbList FAQPage,0,move + stay,12,pass
 T0095,hotel-cost-calculator,engine,HOLD,travel,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,stay + pulse,19,pass
 T0066,pass-break-even-calculator,engine,HOLD,travel,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + stay,18,pass
 T0119,currency-exchange-cost-calculator,engine,HOLD,travel,low,en pl,,,,,WebApplication BreadcrumbList,0,pulse + stay,20,pass
 T0186,money-transfer-comparison,engine,HOLD,work,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,28,pass
-T0141,mortgage-calculator,engine,HOLD,relocation,low,en de es pl pt ja id fr it,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + work,38,pass
+T0141,mortgage-calculator,engine,HOLD,relocation,low,en de es pl pt ja id fr it,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + work,38,pass
 T0139,rental-yield-calculator,engine,HOLD,relocation,low,en es,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + work,29,pass
 T0168,freelance-rate-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,27,pass
 T0173,equity-vesting-calculator,engine,HOLD,work,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,27,pass
-T0174,bonus-proration-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,27,pass
-T0180,leave-accrual-calculator,engine,HOLD,work,low,en pl pt,,,,,WebApplication BreadcrumbList,0,work + areas,29,pass
-T0196,retirement-runway-calculator,engine,HOLD,work,low,en,,,,,WebApplication BreadcrumbList,0,areas + pulse,33,pass
-T0199,fire-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + pulse,28,pass
-T0302,date-calculator,engine,HOLD,work,low,en de es pl pt ja id fr it,,yes,,,WebApplication BreadcrumbList,0,work + pulse,21,pass
+T0174,bonus-proration-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,27,pass
+T0180,leave-accrual-calculator,engine,HOLD,work,low,en pl pt,,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,29,pass
+T0196,retirement-runway-calculator,engine,HOLD,work,low,en,,,,en,WebApplication BreadcrumbList FAQPage,0,areas + pulse,33,pass
+T0199,fire-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + pulse,28,pass
+T0302,date-calculator,engine,HOLD,work,low,en de es pl pt ja id fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,0,work + pulse,21,pass
 T0031,power-bank-wh-calculator,engine,HOLD,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,1,move + stay,17,pass
 T0028,baggage-size-calculator,engine,HOLD,travel,low,en de es pl pt,,yes,,en de es pl pt,WebApplication BreadcrumbList FAQPage,0,move + stay,20,pass
 T0041,road-trip-budget-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + stay,12,pass
@@ -76,10 +76,10 @@ T0124,travel-budget-pace-calculator,engine,HOLD,travel,low,en,all ISO 4217 + ECB
 T0133,quote-comparison-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + work,26,pass
 T0147,city-comparison-scorecard,engine,HOLD,relocation,low,en,,,,,WebApplication BreadcrumbList,0,areas + work,27,pass
 T0129,moving-volume-calculator,engine,HOLD,relocation,low,en de,,yes,,,WebApplication BreadcrumbList,0,areas + work,31,pass
-T0138,rent-vs-buy-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + work,33,pass
+T0138,rent-vs-buy-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + work,33,pass
 T0144,heating-cost-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,0,stay + areas,3,pass
-T0153,inflation-calculator,engine,HOLD,work,low,en de es pl pt id fr,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,30,pass
-T0171,job-offer-comparison,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,27,pass
+T0153,inflation-calculator,engine,HOLD,work,low,en de es pl pt id fr,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,30,pass
+T0171,job-offer-comparison,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,27,pass
 T0185,contractor-vs-employee-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,27,pass
 T0024,flight-emissions-calculator,engine,HOLD,travel,low,en,,yes,cities and airports,,WebApplication BreadcrumbList,3,move + stay,15,pass
 T0280,pet-crate-size-calculator,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + stay,4,pass
@@ -87,12 +87,12 @@ T0317,pack-weight-calculator,engine,HOLD,travel,low,en,,,,,WebApplication Breadc
 T0329,travel-data-usage-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,21,pass
 T0005,airport-information-lookup,engine,HOLD,travel,low,en,,,cities and airports,,WebApplication BreadcrumbList,3,move + stay,16,pass
 T0020,total-travel-time-calculator,engine,HOLD,travel,low,en,,yes,time zones,,WebApplication BreadcrumbList,0,move + stay,17,pass
-T0065,road-trip-planner,engine,HOLD,transport,low,en,,yes,,,WebApplication BreadcrumbList,0,move + stay,12,pass
+T0065,road-trip-planner,engine,HOLD,transport,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,12,pass
 T0078,bike-commute-savings-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + pulse,10,pass
 T0122,vat-refund-calculator,engine,HOLD,travel,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,pulse + stay,21,pass
-T0183,travel-expense-report-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,29,pass
+T0183,travel-expense-report-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,29,pass
 T0136,bill-split-by-income-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + work,30,pass
-T0333,itinerary-overlap-checker,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,stay + pulse,19,pass
+T0333,itinerary-overlap-checker,engine,HOLD,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,0,stay + pulse,19,pass
 T0227,emergency-contact-card-generator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,19,pass
 T0289,accessible-travel-checklist,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,stay + pulse,19,pass
 T0276,baby-travel-checklist,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,stay + pulse,20,pass
@@ -112,33 +112,33 @@ D0006,kph-to-mph,engine,HOLD,transport,low,en de fr,,yes,,,WebApplication Breadc
 D0007,psi-to-bar,engine,HOLD,transport,low,en de pl,,yes,,,WebApplication BreadcrumbList,1,move + stay,90,pass
 F0001,feels-like-temperature-calculator,engine,HOLD,travel,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,pulse + stay,4,pass
 F0002,square-feet-to-square-meters,engine,HOLD,relocation,low,en de fr,all ISO 4217 + ECB compare,yes,,en de fr,WebApplication BreadcrumbList FAQPage,1,move + areas,22,pass
-E0001,percentage-calculator,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,0,pulse + areas,6,pass
-E0002,week-number,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,,,,WebApplication BreadcrumbList,0,pulse + work,21,pass
+E0001,percentage-calculator,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,6,pass
+E0002,week-number,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + work,21,pass
 E0003,japanese-era-converter,engine,HOLD,everyday,low,en de es pl pt ja id ko,,,,,WebApplication BreadcrumbList,0,walkingTour + pulse,20,pass
-E0004,age-calculator,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,,,,WebApplication BreadcrumbList,0,pulse + areas,23,pass
-E0005,loan-calculator,engine,HOLD,work,low,en de es pl pt ja id ko fr it,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + move,40,pass
-E0006,compound-interest-calculator,engine,HOLD,work,low,en de es pl pt ja id ko fr it,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + move,39,pass
+E0004,age-calculator,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,23,pass
+E0005,loan-calculator,engine,HOLD,work,low,en de es pl pt ja id ko fr it,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + move,40,pass
+E0006,compound-interest-calculator,engine,HOLD,work,low,en de es pl pt ja id ko fr it,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + move,39,pass
 E0007,moon-phase,engine,HOLD,everyday,low,en de es pl pt ja id ko,,,,,WebApplication BreadcrumbList,0,walkingTour + pulse,11,pass
-E0014,sales-tax-vat-calculator,engine,HOLD,work,low,en de es pl pt ja id ko,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,stay + areas,33,pass
-G0001,discount-calculator,engine,HOLD,everyday,low,en de es pl fr it,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,stay + areas,10,pass
-G0002,shoe-size-converter,engine,HOLD,everyday,low,en de it,,,,,WebApplication BreadcrumbList,0,stay + walkingTour,12,pass
+E0014,sales-tax-vat-calculator,engine,HOLD,work,low,en de es pl pt ja id ko,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,stay + areas,33,pass
+G0001,discount-calculator,engine,HOLD,everyday,low,en de es pl fr it,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,stay + areas,10,pass
+G0002,shoe-size-converter,engine,HOLD,everyday,low,en de it,,,,en,WebApplication BreadcrumbList FAQPage,0,stay + walkingTour,12,pass
 G0003,prorated-rent-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,16,pass
-G0004,sleep-cycle-calculator,engine,HOLD,travel,low,en de es pl pt ko fr,,,,,WebApplication BreadcrumbList,0,pulse + walkingTour,21,pass
-H0001,bra-size-calculator,engine,HOLD,everyday,low,en de es pl ja fr,,yes,,,WebApplication BreadcrumbList,0,stay + walkingTour,10,pass
-H0002,roi-calculator,engine,HOLD,work,low,en de pt fr it,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + move,29,pass
-H0003,debt-payoff-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + move,33,pass
-I0001,time-calculator,engine,HOLD,everyday,low,en de es pl pt fr it,,,,,WebApplication BreadcrumbList,0,pulse + work,22,pass
-I0002,military-time-converter,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + walkingTour,21,pass
-I0003,pace-calculator,engine,HOLD,travel,low,en de es pl pt ja fr it,,yes,,,WebApplication BreadcrumbList,0,walkingTour + pulse,13,pass
-I0004,home-affordability-calculator,engine,HOLD,relocation,low,en pl fr,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,16,pass
+G0004,sleep-cycle-calculator,engine,HOLD,travel,low,en de es pl pt ko fr,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + walkingTour,21,pass
+H0001,bra-size-calculator,engine,HOLD,everyday,low,en de es pl ja fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,stay + walkingTour,10,pass
+H0002,roi-calculator,engine,HOLD,work,low,en de pt fr it,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + move,29,pass
+H0003,debt-payoff-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + move,33,pass
+I0001,time-calculator,engine,HOLD,everyday,low,en de es pl pt fr it,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + work,22,pass
+I0002,military-time-converter,engine,HOLD,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + walkingTour,21,pass
+I0003,pace-calculator,engine,HOLD,travel,low,en de es pl pt ja fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,0,walkingTour + pulse,13,pass
+I0004,home-affordability-calculator,engine,HOLD,relocation,low,en pl fr,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,16,pass
 J0001,unit-price-calculator,engine,HOLD,everyday,low,en de fr,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,stay + areas,11,pass
-J0002,simple-interest-calculator,engine,HOLD,work,low,en de pt ja fr it,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,30,pass
-J0003,margin-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + stay,27,pass
-J0004,tile-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,33,pass
-J0005,dew-point-calculator,engine,HOLD,travel,low,en pl,,yes,,,WebApplication BreadcrumbList,0,pulse + areas,5,pass
-J0006,speed-distance-time-calculator,engine,HOLD,travel,low,en de fr,,yes,,,WebApplication BreadcrumbList,0,pulse + walkingTour,16,pass
-J0007,weeks-in-a-year,engine,HOLD,everyday,low,en pt,,,,,WebApplication BreadcrumbList,0,pulse + work,20,pass
-J0008,german-grade-points-converter,engine,HOLD,relocation,low,en de,,,,,WebApplication BreadcrumbList,1,move + areas,6,pass
+J0002,simple-interest-calculator,engine,HOLD,work,low,en de pt ja fr it,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,30,pass
+J0003,margin-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + stay,27,pass
+J0004,tile-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,33,pass
+J0005,dew-point-calculator,engine,HOLD,travel,low,en pl,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,5,pass
+J0006,speed-distance-time-calculator,engine,HOLD,travel,low,en de fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + walkingTour,16,pass
+J0007,weeks-in-a-year,engine,HOLD,everyday,low,en pl pt,,,,,WebApplication BreadcrumbList,0,pulse + work,20,pass
+J0008,german-grade-points-converter,engine,HOLD,relocation,low,en de,,,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,6,pass
 J0009,apr-apy-calculator,engine,HOLD,work,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,33,pass
 J0010,feet-to-meters,engine,HOLD,travel,low,en de es fr it,,yes,,,WebApplication BreadcrumbList,1,move + walkingTour,91,pass
 J0011,grams-to-ounces,engine,HOLD,everyday,low,en de es pl fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,90,pass
@@ -163,30 +163,30 @@ J0029,hectares-to-square-meters,engine,HOLD,relocation,low,en de fr,,yes,,,WebAp
 J0030,miles-to-yards,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,89,pass
 J0031,liters-to-quarts,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,89,pass
 J0032,time-unit-converter,engine,HOLD,travel,low,en pt,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,22,pass
-K0001,ring-size-converter,engine,HOLD,everyday,low,en de es pl pt ja ko fr it,,,,,WebApplication BreadcrumbList,0,pulse + areas,7,pass
-K0002,grams-to-cups-converter,engine,HOLD,everyday,low,en de pl,,yes,,,WebApplication BreadcrumbList,0,stay + pulse,12,pass
-K0003,hijri-date-converter,engine,HOLD,travel,low,en id,,,,,WebApplication BreadcrumbList,0,stay + pulse,21,pass
+K0001,ring-size-converter,engine,HOLD,everyday,low,en de es pl pt ja ko fr it,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,7,pass
+K0002,grams-to-cups-converter,engine,HOLD,everyday,low,en de pl fr,,yes,,,WebApplication BreadcrumbList,0,stay + pulse,12,pass
+K0003,hijri-date-converter,engine,HOLD,travel,low,en id,,,,en,WebApplication BreadcrumbList FAQPage,0,stay + pulse,21,pass
 K0004,lunar-calendar-converter,engine,HOLD,travel,low,en ko,,,,,WebApplication BreadcrumbList,0,stay + pulse,20,pass
-K0005,chinese-zodiac-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,20,pass
-K0006,net-worth-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + work,22,pass
-K0007,paint-calculator,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,0,move + areas,20,pass
-K0008,wallpaper-calculator,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,0,move + areas,16,pass
-K0009,hat-size-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,pulse + areas,8,pass
+K0005,chinese-zodiac-calculator,engine,HOLD,everyday,low,en,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + stay,20,pass
+K0006,net-worth-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + work,22,pass
+K0007,paint-calculator,engine,HOLD,relocation,low,en de es pl fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,20,pass
+K0008,wallpaper-calculator,engine,HOLD,relocation,low,en de pl fr,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,16,pass
+K0009,hat-size-calculator,engine,HOLD,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,8,pass
 K0010,rmd-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + areas,21,pass
-K0011,retirement-age-calculator,engine,HOLD,finance,low,en de pl,,,,,WebApplication BreadcrumbList,3,move + areas,21,pass
-K0012,dog-age-calculator,engine,HOLD,everyday,low,en fr,,,,,WebApplication BreadcrumbList,0,stay + move,4,pass
-K0013,prayer-times-calculator,engine,HOLD,travel,low,en id,,,cities and airports,,WebApplication BreadcrumbList,4,stay + pulse,11,pass
+K0011,retirement-age-calculator,engine,HOLD,finance,low,en de pl,,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,21,pass
+K0012,dog-age-calculator,engine,HOLD,everyday,low,en fr,,,,en,WebApplication BreadcrumbList FAQPage,0,stay + move,4,pass
+K0013,prayer-times-calculator,engine,HOLD,travel,low,en id,,,cities and airports,en,WebApplication BreadcrumbList FAQPage,4,stay + pulse,11,pass
 K0014,holiday-entitlement-calculator,engine,HOLD,work,regulated,en de es pl fr,,,,,WebApplication BreadcrumbList,5,work + stay,28,fail: risk.reviewed
 K0015,decimal-hours-converter,engine,HOLD,work,low,en de,,,,,WebApplication BreadcrumbList,0,work + pulse,30,pass
 K0016,part-time-salary-calculator,engine,HOLD,work,low,en de,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + move,27,pass
 K0017,golden-hour-calculator,engine,HOLD,travel,low,en de es fr,,,cities and airports,,WebApplication BreadcrumbList,3,walkingTour + pulse,10,pass
 K0018,steps-to-miles-converter,engine,HOLD,travel,low,en de es pl fr it,,yes,,,WebApplication BreadcrumbList,0,walkingTour + pulse,11,pass
 K0019,glove-size-chart,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,pulse + areas,9,pass
-K0020,credit-card-interest-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + work,22,pass
-K0021,kids-clothing-size-chart,engine,HOLD,everyday,low,en de,,yes,,,WebApplication BreadcrumbList,0,move + pulse,8,pass
+K0020,credit-card-interest-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + work,22,pass
+K0021,kids-clothing-size-chart,engine,HOLD,everyday,low,en de pl,,yes,,,WebApplication BreadcrumbList,0,move + pulse,8,pass
 K0022,emergency-fund-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + work,21,pass
-K0024,daylight-saving-time-dates,engine,HOLD,travel,low,en,,yes,time zones,,WebApplication BreadcrumbList,1,pulse + work,21,pass
-K0023,square-footage-calculator,engine,HOLD,relocation,low,en de es pl pt it,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,37,pass
+K0024,daylight-saving-time-dates,engine,HOLD,travel,low,en,,yes,time zones,en,WebApplication BreadcrumbList FAQPage,1,pulse + work,21,pass
+K0023,square-footage-calculator,engine,HOLD,relocation,low,en de es pl pt it,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,37,pass
 V0001,cups-to-quarts,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,89,pass
 V0002,celsius-to-kelvin,engine,HOLD,everyday,low,en de it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,91,pass
 V0003,gallons-to-quarts,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,89,pass
@@ -263,9 +263,9 @@ MP005,heloc-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,
 MP006,mortgage-payoff-calculator,engine,HOLD,relocation,low,en es pl,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,17,pass
 MP007,retirement-savings-calculator,engine,HOLD,finance,low,en pt id,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,22,pass
 MP008,present-value-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,21,pass
-MP009,sip-calculator,engine,HOLD,finance,low,en de,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
-MP010,recurring-deposit-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
-MP011,swp-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + move,20,pass
+MP009,sip-calculator,engine,HOLD,finance,low,en de,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,20,pass
+MP010,recurring-deposit-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,20,pass
+MP011,swp-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + move,20,pass
 MP012,rent-to-income-ratio-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,15,pass
 HM001,concrete-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
 HM002,gravel-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
@@ -278,7 +278,7 @@ HV003,btu-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication Breadcrum
 HV004,inches-to-fraction-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,5,pass
 AU001,tire-size-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
 AU002,fuel-economy-calculator,engine,HOLD,travel,low,en pl,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
-AU003,ethanol-vs-gasoline-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
+AU003,ethanol-vs-gasoline-calculator,engine,HOLD,everyday,low,en pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,pulse + stay,6,pass
 AU004,bike-gear-ratio-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,1,pulse + stay,7,pass
 DS001,data-size-converter,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,0,pulse + stay,2,pass
 DS002,download-time-calculator,engine,HOLD,travel,low,en,,,,,WebApplication BreadcrumbList,0,pulse + stay,2,pass
@@ -286,27 +286,27 @@ SC001,grade-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication Breadcrumb
 SC002,final-grade-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,5,pass
 SC003,german-grade-to-gpa-converter,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,5,pass
 DT001,day-of-the-year-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,pulse + work,20,pass
-MM001,cd-calculator,engine,HOLD,finance,low,en es pl ja id,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,23,pass
-MM002,closing-cost-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,16,pass
-MM003,annuity-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
+MM001,cd-calculator,engine,HOLD,finance,low,en es pl ja id,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,23,pass
+MM002,closing-cost-calculator,engine,HOLD,relocation,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,16,pass
+MM003,annuity-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,20,pass
 MM004,budget-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,22,pass
 MM005,pension-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
-MM006,prorated-salary-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,29,pass
+MM006,prorated-salary-calculator,engine,HOLD,work,low,en pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,29,pass
 MM007,dividend-yield-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,21,pass
 MM008,savings-rate-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
 MM009,break-even-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,20,pass
 TT001,jet-lag-calculator,engine,HOLD,travel,low,en,,yes,time zones,,WebApplication BreadcrumbList,1,pulse + stay,22,pass
 TT002,world-clock,engine,HOLD,travel,low,en,,,time zones,,WebApplication BreadcrumbList,1,pulse + stay,21,pass
-HO001,asphalt-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HO002,pool-volume-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,29,pass
-HO003,deck-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HO004,paver-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HO005,fence-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HO006,sod-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HF001,board-foot-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HF002,roof-pitch-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,26,pass
-HF003,drywall-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,3,move + areas,28,pass
-HF004,siding-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,27,pass
+HO001,asphalt-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HO002,pool-volume-calculator,engine,HOLD,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,29,pass
+HO003,deck-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HO004,paver-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HO005,fence-calculator,engine,HOLD,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HO006,sod-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HF001,board-foot-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HF002,roof-pitch-calculator,engine,HOLD,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,26,pass
+HF003,drywall-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,pass
+HF004,siding-calculator,engine,HOLD,everyday,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,27,pass
 LF001,cat-age-calculator,engine,HOLD,everyday,low,en de,,,,,WebApplication BreadcrumbList,2,stay + move,8,pass
 LF002,jeans-size-converter,engine,HOLD,everyday,low,en de,,,,,WebApplication BreadcrumbList,3,pulse + stay,8,pass
 LF003,gas-mark-converter,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,0,move + areas,9,pass

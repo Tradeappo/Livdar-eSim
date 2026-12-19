@@ -35,14 +35,21 @@ function Sub({ sub }) {
   );
 }
 
+// A group with no tool routed in this build (a group of tools still held)
+// is left out whole, heading included.
 function Group({ g, withSubs = true }) {
+  const tools = toolsOf(g.tools);
+  const subs = withSubs ? (g.subgroups || []).filter((sub) => toolsOf(sub.tools).length) : [];
+  if (!tools.length && !subs.length) return null;
   return (
     <section className={'tk-group tk-group-' + g.layout} data-tk-group={g.key} aria-labelledby={'tk-cat-' + g.key}>
       <h2 id={'tk-cat-' + g.key}>{g.label}</h2>
-      <ul className="tk-cards">
-        {toolsOf(g.tools).map((t) => <ToolCard key={t.slug} tool={t} />)}
-      </ul>
-      {withSubs ? (g.subgroups || []).map((sub) => <Sub key={sub.key} sub={sub} />) : null}
+      {tools.length ? (
+        <ul className="tk-cards">
+          {tools.map((t) => <ToolCard key={t.slug} tool={t} />)}
+        </ul>
+      ) : null}
+      {subs.map((sub) => <Sub key={sub.key} sub={sub} />)}
     </section>
   );
 }
@@ -77,11 +84,12 @@ export default function ToolkitHub() {
         <QuickLinks slug="hub" eager />
         <ToolkitSearch />
         <div className="tk-catalog">
-          {HUB_GROUPS.filter((g) => g.layout !== 'lower').map((g) => <Group key={g.key} g={g} />)}
+          {HUB_GROUPS.filter((g) => g.layout !== 'lower' && !g.tail).map((g) => <Group key={g.key} g={g} />)}
           <div className="tk-lower" data-tk-pair>
             {lower.map((g) => <Group key={g.key} g={g} withSubs={false} />)}
           </div>
           {lower.map((g) => <PairSubs key={g.key} g={g} />)}
+          {HUB_GROUPS.filter((g) => g.tail).map((g) => <Group key={g.key} g={g} />)}
         </div>
         <ToolkitFooter slug="hub" />
       </main>

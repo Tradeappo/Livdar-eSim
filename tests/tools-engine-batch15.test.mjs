@@ -5,6 +5,7 @@ import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { runTool } from '../lib/tools-engine/run.js';
 import { localizeTool, translateAssumption } from '../lib/tools-engine/i18n/client.js';
+import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
 
 const rect = (a, b, label = 'r1') => ({ label, shape: 'rect', a, b });
 
@@ -45,7 +46,7 @@ test('square footage: bad input names the field', () => {
 
 test('batch 15 tool: HOLD, quality gate, examples, and metric pages in de, pt and it', () => {
   const t = engineToolBySlug('square-footage-calculator');
-  assert.equal(t.status, 'HOLD');
+  assert.ok(heldOrRecorded(t), t.slug + ' is ' + t.status + ' without a recorded approval');
   assert.deepEqual(checkTool(t).checks.filter((c) => !c.pass).map((c) => c.id), []);
   const defaults = Object.fromEntries(t.inputs.map((f) => [f.name, f.default]));
   assert.equal(runTool(t, defaults).values.total.n, 168);
@@ -89,7 +90,7 @@ test('daylight saving: zones without changes, and bad input', () => {
 
 test('batch 15 daylight saving tool: HOLD, quality gate, defaults and examples run', () => {
   const t = engineToolBySlug('daylight-saving-time-dates');
-  assert.equal(t.status, 'HOLD');
+  assert.ok(heldOrRecorded(t), t.slug + ' is ' + t.status + ' without a recorded approval');
   assert.deepEqual(checkTool(t).checks.filter((c) => !c.pass).map((c) => c.id), []);
   const d = { zone: 'Europe/Berlin', from: '2026-12-18' };
   assert.equal(runTool(t, d).values.nextDate, '2027-03-28');
