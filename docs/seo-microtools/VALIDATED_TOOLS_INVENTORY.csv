@@ -187,6 +187,11 @@ K0021,kids-clothing-size-chart,Kids Clothing Size Chart,EVERYDAY,kidsClothingSiz
 K0022,emergency-fund-calculator,Emergency Fund Calculator,EVERYDAY,emergencyFund,HOLD,low,true,,false,
 K0024,daylight-saving-time-dates,Daylight Saving Time Dates,TIME,dstChanges,HOLD,low,true,,false,iana-tz
 K0023,square-footage-calculator,Square Footage Calculator,EVERYDAY,floorArea,HOLD,low,true,,false,nistUnits
+K0025,language-learning-hours-calculator,Language Learning Hours,EVERYDAY,languageHours,HOLD,low,true,,false,fsiLanguage
+K0026,meeting-cost-calculator,Meeting Cost,COMPENSATION,meetingCost,HOLD,low,true,,false,
+K0027,commute-time-value-calculator,Commute Time Value,MOBILITY_COST,commuteTimeValue,HOLD,low,true,,false,
+K0028,ev-trip-charging-cost-calculator,EV Trip Charging Cost,MOBILITY_COST,evTripCost,HOLD,low,true,,false,
+K0029,gallons-to-pounds,Gallons to Pounds,UNITS,gallonsPounds,HOLD,low,true,,false,nistUnits usgsWaterDensity greetFuelDensity
 V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,HOLD,low,true,,false,nistUnits
 V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,HOLD,low,true,,false,nistUnits
 V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,HOLD,low,true,,false,nistUnits

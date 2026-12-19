@@ -11732,6 +11732,281 @@
       "note": null
     },
     {
+      "id": "K0025",
+      "slug": "language-learning-hours-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "relocation",
+      "family": "education",
+      "engine": "EVERYDAY",
+      "function": "languageHours",
+      "riskClass": "low",
+      "name": "Language Learning Hours",
+      "title": "How Long to Learn a Language? FSI Hours Calculator | LIVDAR",
+      "inputs": [
+        {
+          "name": "language",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "hoursPerWeek",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "fsiLanguage"
+      ],
+      "cta": "move",
+      "related": [
+        "study-abroad-budget-calculator",
+        "relocation-budget-calculator",
+        "days-between-dates-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0026",
+      "slug": "meeting-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "work",
+      "family": "pay",
+      "engine": "COMPENSATION",
+      "function": "meetingCost",
+      "riskClass": "low",
+      "name": "Meeting Cost",
+      "title": "Meeting Cost Calculator: Cost per Meeting and per Year | LIVDAR",
+      "inputs": [
+        {
+          "name": "attendees",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "pay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "payPer",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "perWeek",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "weeksPerYear",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "hoursPerYear",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "overheadPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "salary-converter",
+        "work-hours-calculator",
+        "time-zone-overlap-calculator",
+        "commute-time-value-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0027",
+      "slug": "commute-time-value-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "mobility",
+      "engine": "MOBILITY_COST",
+      "function": "commuteTimeValue",
+      "riskClass": "low",
+      "name": "Commute Time Value",
+      "title": "Commute Time Value Calculator: Hours and Cost a Year | LIVDAR",
+      "inputs": [
+        {
+          "name": "minutesOneWay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "daysPerWeek",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "weeksPerYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "valuePerHour",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "costPerDay",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "commute-cost-calculator",
+        "rent-vs-commute-calculator",
+        "bike-commute-savings-calculator",
+        "salary-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0028",
+      "slug": "ev-trip-charging-cost-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "transport",
+      "family": "driving",
+      "engine": "MOBILITY_COST",
+      "function": "evTripCost",
+      "riskClass": "low",
+      "name": "EV Trip Charging Cost",
+      "title": "EV Trip Charging Cost Calculator: Home and Fast Charging | LIVDAR",
+      "inputs": [
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "kwhPer100km",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "homePrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fastPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fastSharePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "lossPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "ev-range-calculator",
+        "ev-charging-time-calculator",
+        "ev-vs-petrol-cost-calculator",
+        "road-trip-fuel-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "K0029",
+      "slug": "gallons-to-pounds",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNVALIDATED_CANDIDATE_IMPLEMENTED",
+      "category": "everyday",
+      "family": "units",
+      "engine": "UNITS",
+      "function": "gallonsPounds",
+      "riskClass": "low",
+      "name": "Gallons to Pounds",
+      "title": "Gallons to Pounds Converter: Water, Gasoline, Diesel | LIVDAR",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "liquid",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "nistUnits",
+        "usgsWaterDensity",
+        "greetFuelDensity"
+      ],
+      "cta": "move",
+      "related": [
+        "liters-to-gallons",
+        "kg-to-lbs",
+        "gallons-to-quarts",
+        "fuel-range-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "V0001",
       "slug": "cups-to-quarts",
       "status": "HOLD",
