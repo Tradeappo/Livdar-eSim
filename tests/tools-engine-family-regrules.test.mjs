@@ -35,7 +35,8 @@ test('regrules: 9 tools, ids RU001 to RU009, batch 28, HOLD, regulated, dated so
   assert.deepEqual(tools.map((t) => t.id), Array.from({ length: 9 }, (_, i) => `RU${String(i + 1).padStart(3, '0')}`));
   for (const t of tools) {
     assert.equal(t.status, 'HOLD'); assert.equal(t.batch, 28); assert.equal(t.riskClass, 'regulated');
-    assert.notEqual(t.domainReview, true, `${t.slug}: no domain review is recorded yet`);
+    // TOOLS() is the family's raw definition: a domain review is recorded in domain-reviews.js, never inline.
+    assert.notEqual(t.domainReview, true, `${t.slug}: a domain review is recorded in domain-reviews.js, not in the family`);
     assert.ok(ART[t.slug]?.length === 2, t.slug);
     assert.ok(t.title.endsWith(' | LIVDAR') && t.title.length <= 70, `${t.slug} title`);
     assert.ok(t.description.length >= 70 && t.description.length <= 170, `${t.slug} description`);
@@ -246,6 +247,8 @@ test('inheritance shares: pack cases 1 to 7 (spouse share verified; split among 
   assert.equal(t.inputs[0].name, 'law', 'the applicable law is the first question');
   assert.ok(!t.simulation);
   assert.match(t.answer, /1\/4 \+ 1\/4 = 1\/2/);
+  // Domain review 2026-12-20: § 1931 (1) second sentence (grandparents with descendants of a grandparent) is named as not computed.
+  assert.ok(t.limits.some((l) => /§ 1931 \(1\), second sentence/.test(l)));
 });
 
 // ---- 8. German company bicycle --------------------------------------------------------------------------------------

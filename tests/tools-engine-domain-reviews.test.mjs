@@ -1,0 +1,52 @@
+// Recorded domain reviews (lib/tools-engine/domain-reviews.js): each record names a
+// regulated page tool, carries its date, outcome and dated official sources, and
+// sets domainReview without changing the status. Owner rules: no health tool, no
+// jurisdiction payroll or tax tool and not odds-calculator.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DOMAIN_REVIEWS } from '../lib/tools-engine/domain-reviews.js';
+import { engineToolBySlug, PAGE_TOOLS } from '../lib/tools-engine/tools.js';
+import { checkTool } from '../lib/tools-engine/quality-gate.js';
+
+// Jurisdiction payroll, tax and benefit tools: they stay HOLD with no domain review.
+const OWNER_HOLD = [
+  'take-home-pay-calculator', 'stamp-duty-calculator', '401k-calculator', 'ira-calculator', 'fgts-calculator', 'ptu-calculator',
+  'ike-ikze-calculator', 'commuter-allowance-calculator', 'company-car-tax-calculator', 'parental-benefit-calculator',
+  'statutory-pension-calculator', 'survivor-pension-calculator', 'trade-tax-calculator', '13th-month-pay-calculator',
+  'social-security-contributions-calculator', 'unemployment-benefit-calculator', 'vacation-pay-calculator', 'severance-pay-calculator',
+  'dsr-calculator', 'poland-pension-calculator', 'ppk-calculator', 'capital-gains-tax-calculator', 'car-tax-calculator',
+  'maternity-leave-calculator', 'sick-pay-calculator', 'bike-leasing-calculator', 'plusvalia-municipal-calculator',
+  'minimum-wage-by-country', 'eu-import-vat-calculator', 'city-tourist-tax-calculator', 'holiday-entitlement-calculator', 'odds-calculator',
+];
+
+test('domain reviews: every record names a regulated HOLD page tool, with date, outcome and dated sources', () => {
+  const slugs = Object.keys(DOMAIN_REVIEWS);
+  assert.ok(slugs.length > 0);
+  for (const slug of slugs) {
+    const r = DOMAIN_REVIEWS[slug];
+    const t = engineToolBySlug(slug);
+    assert.ok(t, slug);
+    assert.equal(t.riskClass, 'regulated', `${slug}: only regulated tools are reviewed here`);
+    assert.ok(!OWNER_HOLD.includes(slug), `${slug}: owner rule, stays HOLD without a domain review`);
+    assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/, slug);
+    assert.ok(['PASS', 'FIX_THEN_PASS'].includes(r.outcome), slug);
+    assert.ok(r.sources.length > 0 || (r.note || '').length > 20, `${slug}: sources, or a note saying why there is none`);
+    for (const s of r.sources) {
+      assert.match(s.url, /^https:\/\//, slug);
+      assert.match(s.name, /read on 20 December 2026/, slug);
+    }
+    assert.equal(t.domainReview, true, slug);
+    assert.equal(t.domainReviewedOn, r.date, slug);
+    assert.equal(t.status, 'HOLD', `${slug}: a domain review does not approve the tool`);
+    assert.ok(!checkTool(t).failed.includes('risk.reviewed'), slug);
+  }
+});
+
+test('domain reviews: tools without a record keep the review gate closed', () => {
+  for (const t of PAGE_TOOLS.filter((x) => x.riskClass !== 'low' && !DOMAIN_REVIEWS[x.slug])) {
+    assert.notEqual(t.domainReview, true, t.slug);
+    assert.ok(checkTool(t).failed.includes('risk.reviewed'), t.slug);
+  }
+  for (const slug of OWNER_HOLD) assert.notEqual(engineToolBySlug(slug)?.domainReview, true, slug);
+  for (const t of PAGE_TOOLS.filter((x) => x.riskClass === 'health')) assert.notEqual(t.domainReview, true, t.slug);
+});

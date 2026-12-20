@@ -15,10 +15,10 @@ T0128,move-in-cost-calculator,Move-In Cost,HOUSING,moveInCash,APPROVED,low,true,
 T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,MOBILITY_COST,evVsFuel,APPROVED,low,true,,true,
 T0038,fuel-range-calculator,Fuel Range,MOBILITY_COST,fuelRange,APPROVED,low,true,,true,
 T0045,carpool-cost-calculator,Carpool Cost,MOBILITY_COST,carpool,APPROVED,low,true,,true,
-T0062,mileage-reimbursement-calculator,Mileage Claim,MOBILITY_COST,mileage,HOLD,regulated,false,risk.reviewed,false,
+T0062,mileage-reimbursement-calculator,Mileage Claim,MOBILITY_COST,mileage,HOLD,regulated,true,,false,
 T0143,electricity-cost-calculator,Electricity Cost,BUDGET,electricityCost,APPROVED,low,true,,true,
 T0121,tip-calculator,Tip and Split,BUDGET,tipSplit,APPROVED,low,true,,true,
-T0182,per-diem-calculator,Per Diem,BUDGET,perDiem,HOLD,regulated,false,risk.reviewed,false,
+T0182,per-diem-calculator,Per Diem,BUDGET,perDiem,HOLD,regulated,true,,false,
 T0264,study-abroad-budget-calculator,Study Abroad Budget,BUDGET,lineBudget,APPROVED,low,true,,true,
 T0231,medical-travel-budget-planner,Medical Trip Budget,BUDGET,lineBudget,BLOCKED,health,false,content.examples risk.reviewed,false,
 T0253,treatment-quote-comparison,Quote Comparison,COMPARE,compareQuotes,BLOCKED,health,false,content.examples risk.reviewed,false,
@@ -96,11 +96,11 @@ T0333,itinerary-overlap-checker,Itinerary Overlap Checker,CALENDAR,overlapCheck,
 T0227,emergency-contact-card-generator,Emergency Card,CHECKLIST_GEN,emergencyCard,HOLD,low,true,,false,
 T0289,accessible-travel-checklist,Accessible Travel Checklist,CHECKLIST_GEN,checklist,HOLD,low,true,,false,
 T0276,baby-travel-checklist,Baby Travel Checklist,CHECKLIST_GEN,checklist,HOLD,low,true,,false,
-T0025,flight-delay-compensation-calculator,Flight Delay Compensation,RULES_CITED,flightCompensation,HOLD,regulated,false,risk.reviewed,false,eu261 ourairports
-T0203,passport-validity-checker,Passport Validity Checker,RULES_CITED,passportValidity,HOLD,regulated,false,risk.reviewed,false,schengenCode
-T0223,eu-duty-free-allowance-checker,EU Duty-Free Allowance,RULES_CITED,dutyFree,HOLD,regulated,false,risk.reviewed,false,euAllowances
-T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclaration,HOLD,regulated,false,risk.reviewed,false,cashRules
-T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,false,risk.reviewed,false,montreal1999
+T0025,flight-delay-compensation-calculator,Flight Delay Compensation,RULES_CITED,flightCompensation,HOLD,regulated,true,,false,eu261 ourairports
+T0203,passport-validity-checker,Passport Validity Checker,RULES_CITED,passportValidity,HOLD,regulated,true,,false,schengenCode
+T0223,eu-duty-free-allowance-checker,EU Duty-Free Allowance,RULES_CITED,dutyFree,HOLD,regulated,true,,false,euAllowances
+T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclaration,HOLD,regulated,true,,false,cashRules
+T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,true,,false,montreal1999
 T0064,driving-side-by-country,Driving Side by Country,COUNTRY_FACTS,drivingSide,APPROVED,low,true,,true,wikidata
 T0328,travel-adapter-checker,Travel Adapter Checker,COUNTRY_FACTS,travelAdapter,APPROVED,low,true,,true,wikidata
 D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,APPROVED,low,true,,true,nistUnits
@@ -660,10 +660,10 @@ RE003,parental-benefit-calculator,"Parental Benefit Calculator (Germany, Elterng
 RE004,statutory-pension-calculator,"Statutory Pension Calculator (Germany, Altersrente)",EVERYDAY,reStatutoryPension,HOLD,regulated,false,risk.reviewed,false,
 RE005,survivor-pension-calculator,"Survivor Pension Calculator (Germany, Witwenrente)",EVERYDAY,reSurvivorPension,HOLD,regulated,false,risk.reviewed,false,
 RE006,trade-tax-calculator,"Trade Tax Calculator (Germany, Gewerbesteuer)",EVERYDAY,reTradeTax,HOLD,regulated,false,risk.reviewed,false,
-RE007,train-delay-compensation-calculator,Train Delay Compensation Calculator (EU rail),EVERYDAY,reTrainDelay,HOLD,regulated,false,risk.reviewed,false,
-RE008,deposit-return-deadline-calculator,"Deposit Return Deadline Calculator (France, Spain, England and Wales)",EVERYDAY,reDepositReturn,HOLD,regulated,false,risk.reviewed,false,
-RE009,international-driving-permit-checker,International Driving Permit Checker (UK licence holders),EVERYDAY,reIdp,HOLD,regulated,false,risk.reviewed,false,
-RE010,pet-travel-document-checklist,Pet Travel Document Checklist (into Great Britain),EVERYDAY,rePetTravel,HOLD,regulated,false,risk.reviewed,false,
+RE007,train-delay-compensation-calculator,Train Delay Compensation Calculator (EU rail),EVERYDAY,reTrainDelay,HOLD,regulated,true,,false,
+RE008,deposit-return-deadline-calculator,"Deposit Return Deadline Calculator (France, Spain, England and Wales)",EVERYDAY,reDepositReturn,HOLD,regulated,true,,false,
+RE009,international-driving-permit-checker,International Driving Permit Checker (UK licence holders),EVERYDAY,reIdp,HOLD,regulated,true,,false,
+RE010,pet-travel-document-checklist,Pet Travel Document Checklist (into Great Britain),EVERYDAY,rePetTravel,HOLD,regulated,true,,false,
 NU001,pixels-to-inches,Pixels to Inches Converter,EVERYDAY,nuPixelsToInches,HOLD,low,true,,false,nistUnits
 NU002,law-of-cosines-calculator,Law of Cosines Calculator,EVERYDAY,nuLawOfCosines,HOLD,low,true,,false,
 NU003,inch-fraction-calculator,Inch Fraction Calculator,EVERYDAY,nuInchFraction,HOLD,low,true,,false,nistUnits
@@ -685,10 +685,10 @@ RL008,ppk-calculator,PPK Calculator (Poland),EVERYDAY,rlPpk,HOLD,regulated,false
 RU001,capital-gains-tax-calculator,"Capital Gains Tax Calculator (UK, 2026 to 2027)",EVERYDAY,ruCapitalGains,HOLD,regulated,false,risk.reviewed,false,
 RU002,car-tax-calculator,"Car Tax Calculator (UK vehicle tax, VED)",EVERYDAY,ruCarTax,HOLD,regulated,false,risk.reviewed,false,
 RU003,maternity-leave-calculator,Maternity Leave Calculator (UK),EVERYDAY,ruMaternity,HOLD,regulated,false,risk.reviewed,false,
-RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),EVERYDAY,ruNotice,HOLD,regulated,false,risk.reviewed,false,
+RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),EVERYDAY,ruNotice,HOLD,regulated,true,,false,
 RU005,sick-pay-calculator,Sick Pay Calculator (UK Statutory Sick Pay),EVERYDAY,ruSickPay,HOLD,regulated,false,risk.reviewed,false,
 RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDAY,ruEta,HOLD,regulated,false,risk.reviewed,false,
-RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,HOLD,regulated,false,risk.reviewed,false,
+RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,HOLD,regulated,true,,false,
 RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",EVERYDAY,ruBikeLeasing,HOLD,regulated,false,risk.reviewed,false,
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",EVERYDAY,ruPlusvalia,HOLD,regulated,false,risk.reviewed,false,
 HE001,solar-panel-calculator,Solar Panel Calculator,EVERYDAY,heSolarPanels,HOLD,low,true,,false,nistUnits
@@ -725,7 +725,7 @@ QA018,stock-split-calculator,Stock Split Calculator,EVERYDAY,qaStockSplit,HOLD,l
 QA019,expense-ratio-calculator,Expense Ratio Calculator,EVERYDAY,qaExpenseRatio,HOLD,low,true,,false,
 QA020,taxable-equivalent-yield-calculator,Taxable Equivalent Yield Calculator,EVERYDAY,qaTaxEquivalentYield,HOLD,low,true,,false,
 QB001,credit-utilization-calculator,Credit Utilization Calculator,EVERYDAY,qbCreditUtilization,HOLD,low,true,,false,
-QB002,pmi-calculator,PMI Calculator,EVERYDAY,qbPmi,HOLD,regulated,false,risk.reviewed,false,
+QB002,pmi-calculator,PMI Calculator,EVERYDAY,qbPmi,HOLD,regulated,true,,false,
 QB003,blended-rate-calculator,Blended Rate Calculator,EVERYDAY,qbBlendedRate,HOLD,low,true,,false,
 QB004,balloon-payment-calculator,Balloon Payment Calculator,EVERYDAY,qbBalloon,HOLD,low,true,,false,
 QB005,balance-transfer-calculator,Balance Transfer Calculator,EVERYDAY,qbBalanceTransfer,HOLD,low,true,,false,
@@ -772,7 +772,7 @@ QF012,bc-to-ad-calculator,BC to AD Calculator,EVERYDAY,qfBcToAd,HOLD,low,true,,f
 QF013,easter-date-calculator,Easter Date Calculator,EVERYDAY,qfEaster,HOLD,low,true,,false,
 QF014,alcohol-by-volume-calculator,Alcohol by Volume Calculator,EVERYDAY,qfAbv,HOLD,low,true,,false,
 QF015,brine-calculator,Brine Calculator,EVERYDAY,qfBrine,HOLD,low,true,,false,
-QF016,bacon-curing-calculator,Bacon Curing Calculator,EVERYDAY,qfBaconCure,HOLD,regulated,false,risk.reviewed,false,
+QF016,bacon-curing-calculator,Bacon Curing Calculator,EVERYDAY,qfBaconCure,HOLD,regulated,true,,false,
 QF017,bakers-percentage-calculator,Baker’s Percentage Calculator,EVERYDAY,qfBakers,HOLD,low,true,,false,
 QF018,coffee-ratio-calculator,Coffee Ratio Calculator,EVERYDAY,qfCoffeeRatio,HOLD,low,true,,false,
 QF019,audiobook-speed-calculator,Audiobook Speed Calculator,EVERYDAY,qfAudiobook,HOLD,low,true,,false,
@@ -908,7 +908,7 @@ QM015,power-analysis-calculator,Power Analysis Calculator,EVERYDAY,ecPowerAnalys
 QM016,wilks-calculator,Wilks Calculator,EVERYDAY,ecWilks,HOLD,low,true,,false,
 QM017,whip-calculator,WHIP Calculator,EVERYDAY,ecWhip,HOLD,low,true,,false,
 QM018,triathlon-calculator,Triathlon Calculator,EVERYDAY,ecTriathlon,HOLD,low,true,,false,
-OD001,selic-monetary-correction-calculator,Selic Monetary Correction Calculator,EVERYDAY,odSelic,HOLD,regulated,false,risk.reviewed,false,bcbSgs4390
+OD001,selic-monetary-correction-calculator,Selic Monetary Correction Calculator,EVERYDAY,odSelic,HOLD,regulated,true,,false,bcbSgs4390
 OD002,sea-temperature-by-month,Sea Temperature by Month,EVERYDAY,odSeaTemperature,HOLD,low,true,,false,noaaOisst geonames
 OD003,frost-date-calculator,Frost Date Calculator (US),EVERYDAY,odFrostDates,HOLD,low,true,,false,nceiNormals
 OD004,school-holidays-by-country,School Holidays by Country,EVERYDAY,odSchoolHolidays,HOLD,low,true,,false,openHolidaysSchool
