@@ -32,7 +32,8 @@ test('regeurope: 10 tools, ids RE001 to RE010, batch 21, HOLD, regulated, dated 
   assert.deepEqual(tools.map((t) => t.id), Array.from({ length: 10 }, (_, i) => `RE${String(i + 1).padStart(3, '0')}`));
   for (const t of tools) {
     assert.equal(t.status, 'HOLD'); assert.equal(t.batch, 21); assert.equal(t.riskClass, 'regulated');
-    assert.notEqual(t.domainReview, true, `${t.slug}: no domain review is recorded yet`);
+    // TOOLS() is the family's raw definition: a domain review is recorded in domain-reviews.js, never inline.
+    assert.notEqual(t.domainReview, true, `${t.slug}: a domain review is recorded in domain-reviews.js, not in the family`);
     assert.ok(ART[t.slug]?.length === 2, t.slug);
     assert.ok(t.title.endsWith(' | LIVDAR') && t.title.length <= 70, `${t.slug} title`);
     assert.ok(t.description.length >= 70 && t.description.length <= 170, `${t.slug} description`);
@@ -213,10 +214,13 @@ test('train delay: pack cases 1 to 8 (25% from 60 minutes, 50% from 120, exclusi
   const storm = run({ delay: 180, cause: 'extraordinary' });
   assert.deepEqual([storm.amount, storm.reason, storm.refundRight], [0, 'extraordinary', 'refundYes']);
   assert.equal(run({ refund: true }).amount, 0);
-  // Case 8: 3 EUR; the minimum amount of the Regulation was not verified and is not applied.
+  // Case 8: 3 EUR. Domain review 2026-12-20: Article 19(8) lets an operator set a minimum of
+  // up to 4 EUR per ticket; the tool shows the amount and the limits name that minimum.
   assert.equal(run({ price: 12, delay: 70 }).amount, 3);
   const t = tool('train-delay-compensation-calculator');
-  assert.ok(t.limits.some((l) => /minimum amount/.test(l)));
+  assert.ok(t.limits.some((l) => /up to 4 EUR per ticket/.test(l) && /Article 19\(8\)/.test(l)));
+  assert.ok(t.limits.some((l) => /half the price/.test(l)));
+  assert.ok(t.sources.some((s) => /2021\/782/.test(s.name) && /read on 20 December 2026/.test(s.name)));
   assert.ok(t.related.includes('flight-delay-compensation-calculator'));
   for (const s of ['20 EUR', '40 EUR']) assert.ok(t.answer.includes(s), s);
   assert.equal(runEx('train-delay-compensation-calculator', 'strike').amount, 30);
@@ -236,6 +240,8 @@ test('deposit return: pack cases 1 to 8 (France 1 or 2 months and 10% per starte
   assert.equal(fr({ furnished: 'furnished', rent: 700 }).cap, 1400);
   const es = reDepositReturn({ country: 'es', keys: '2027-03-01', rent: 900, due: 900 }).values;
   assert.deepEqual([es.cap, es.deadline, es.extraCap], [900, '2027-04-01', 1800]);
+  // Domain review 2026-12-20 (LAU art. 36(5)): two months up to 5 (7) year leases, one month in temporary leases.
+  assert.ok(tool('deposit-return-deadline-calculator').method.some((m) => /one month in temporary leases/.test(m)));
   assert.equal(reDepositReturn({ country: 'ew', agreed: '2027-05-03', due: 1200 }).values.deadline, '2027-05-13');
   // Case 8: Germany only as a note (§ 551 BGB not read): no German option, the limits say so.
   const t = tool('deposit-return-deadline-calculator');

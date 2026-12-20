@@ -67,6 +67,13 @@ test('PMI: yearly rate x loan / 12, cancel at 80% and 78% of the original value 
   // 20% down: no PMI.
   const n = ex('pmi-calculator', 'twenty').values;
   assert.equal(n.monthly, 0); assert.equal(n.pmiTotal, 0);
+  // Domain review 2026-12-20: 3% down at 12% over 30 years. The 78% date comes after the
+  // midpoint, so PMI ends after payment 181 (first day of the month after the midpoint,
+  // 12 USC 4902(c)) and the note says so instead of pointing to the later 80% request date.
+  const mid = run('pmi-calculator', { price: 400000, downPct: 3, ratePct: 12, years: 30, pmiPct: 0.5 }).values;
+  assert.equal(mid.autoMonth, 181); assert.equal(mid.requestMonth, 198);
+  assert.match(mid.note, /midpoint of the loan term/);
+  assert.match(tool('pmi-calculator').limits[0], /principal residence, closed on or after 29 July 1999/);
 });
 
 test('blended rate: balance weighted average', () => {
