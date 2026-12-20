@@ -478,13 +478,20 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     return () => { live = false; };
   }, [tool, fn]);
 
-  const result = useMemo(() => {
+  const computed = useMemo(() => {
     if (!fn) return state === rendered.current ? initial : null;
     return resultFor(fn, tool, state, places);
   }, [fn, tool, state, places, initial]);
+  // While the engine chunk is still on its way and the form no longer holds
+  // the server-rendered state (today's date, the reader's currency), the last
+  // result stays in place, dimmed, so the page below it does not jump.
+  const lastShown = useRef(initial);
+  if (computed) lastShown.current = computed;
+  const calculating = !computed && !fn;
+  const result = computed || (calculating ? lastShown.current : null);
 
   useEffect(() => {
-    if (!result) return;
+    if (!result || calculating) return;
     if (result.ok) {
       lastError.current = '';
       const placeField = [...tool.inputs].reverse().find((f) => f.type === 'place');
@@ -496,7 +503,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
       pushEvent(TOOL_ERROR, { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_path: pagePath, error_code: result.errorCode, tool_field: String(result.field).split('.')[0] });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result]);
+  }, [result, calculating]);
 
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
@@ -513,7 +520,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
 
   return (
-    <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
+    <div className={calculating ? 'tk-tool tk-engine tk-calculating' : 'tk-tool tk-engine'} ref={box} aria-busy={settled && !calculating ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (
