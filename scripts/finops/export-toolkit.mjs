@@ -189,6 +189,16 @@ export default {
   if (existsSync(join(root, 'public', 'toolkit'))) await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit-assets', 'toolkit'), { recursive: true });
   // Other public files: copy exactly the ones the HTML references.
   const htmlFiles = (await walk(out)).filter((f) => f.endsWith('.html'));
+  // Tool icons (one per engine tool, public/toolkit/icons) ship only for the pages this
+  // export holds: an icon no page references is removed.
+  const iconDir = join(out, 'toolkit-assets', 'toolkit', 'icons');
+  if (existsSync(iconDir)) {
+    const usedIcons = new Set();
+    for (const f of htmlFiles) {
+      for (const m of (await readFile(f, 'utf8')).matchAll(/\/toolkit-assets\/toolkit\/icons\/([\w-]+\.svg)/g)) usedIcons.add(m[1]);
+    }
+    for (const f of await readdir(iconDir)) if (!usedIcons.has(f)) await rm(join(iconDir, f));
+  }
   const referenced = new Set();
   const missing = [];
   for (const f of htmlFiles) {
@@ -233,6 +243,7 @@ export default {
     '/*', ...sec, ...(TARGET === 'production' ? [] : ['  X-Robots-Tag: noindex, nofollow, noarchive']),
     `${ASSET_PREFIX}/_next/static/*`, '  Cache-Control: public, max-age=31536000, immutable',
     `${ASSET_PREFIX}/toolkit/art/*`, '  Cache-Control: public, max-age=86400',
+    `${ASSET_PREFIX}/toolkit/icons/*`, '  Cache-Control: public, max-age=86400',
   ];
   await writeFile(join(out, '_headers'), headers.join('\n') + '\n');
   if (TARGET !== 'production') await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');

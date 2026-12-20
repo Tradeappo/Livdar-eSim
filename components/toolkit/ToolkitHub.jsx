@@ -2,9 +2,12 @@
 // hero illustration, the two cards into the LIVDAR app, "Find a tool", then
 // the tools as illustrated cards by group, the footer and the app's own
 // bottom navigation. Every card is a plain crawlable link; the search only
-// hides cards in the browser.
+// hides cards in the browser. Below the curated groups, "More tools" lists
+// every other tool of this build by topic (A to Z, with its icon), behind a
+// row of topic links, so no published tool is reachable only through links
+// from other tools.
 import JsonLd from '../JsonLd.jsx';
-import ToolCard from './ToolCard.jsx';
+import ToolCard, { ToolIcon } from './ToolCard.jsx';
 import ToolkitSearch from './ToolkitSearch.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
@@ -13,6 +16,9 @@ import AppDock from './AppDock.jsx';
 import { HUB_GROUPS, ART } from './catalog.js';
 import { TOOLKIT_BASE } from '../../lib/toolkit/registry.js';
 import { hubTool } from '../../lib/tools-engine/hub.js';
+import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
+import { iconHue } from '../../lib/toolkit/icons/hues.js';
+import { toolPath } from '../../lib/toolkit/registry.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
@@ -67,6 +73,52 @@ function PairSubs({ g }) {
   );
 }
 
+// Topics of "More tools", in reading order. Keys are the icon topics
+// (lib/toolkit/icons/hues.js), so a tool's tile colour matches its section.
+const MORE_TOPICS = [
+  ['travel', 'Travel'], ['relocation', 'Living & relocation'], ['transport', 'Transport'], ['work', 'Work & pay'],
+  ['time', 'Time & dates'], ['finance', 'Money & finance'], ['build', 'Home & DIY'], ['leisure', 'Food, shopping & fun'],
+  ['health', 'Health, pets & sport'], ['units', 'Unit converters'], ['math', 'Maths & statistics'],
+  ['science', 'Science & engineering'], ['tech', 'Tech & data'],
+];
+
+function moreTools() {
+  const curated = new Set(HUB_GROUPS.flatMap((g) => [...g.tools, ...(g.subgroups || []).flatMap((sub) => sub.tools)]));
+  const tools = PAGE_TOOLS.filter((t) => !curated.has(t.slug)).map((t) => hubTool(t.slug)).filter(Boolean);
+  return MORE_TOPICS.map(([key, label]) => ({
+    key, label,
+    tools: tools.filter((t) => iconHue(t) === key).sort((a, b) => a.name.localeCompare(b.name, 'en')),
+  })).filter((g) => g.tools.length);
+}
+
+function MoreTools() {
+  const groups = moreTools();
+  if (!groups.length) return null;
+  return (
+    <section className="tk-group tk-more-tools" data-tk-group="more" aria-labelledby="tk-cat-more">
+      <h2 id="tk-cat-more">More tools</h2>
+      <nav className="tk-topic-chips" aria-label="Tool topics">
+        {groups.map((g) => <a key={g.key} href={'#tk-more-' + g.key}>{g.label} <span>{g.tools.length}</span></a>)}
+      </nav>
+      {groups.map((g) => (
+        <div key={g.key} className="tk-sub" data-tk-sub>
+          <h3 id={'tk-more-' + g.key}>{g.label}</h3>
+          <ul className="tk-mini-cards">
+            {g.tools.map((t) => (
+              <li key={t.slug} data-tk-search={[t.name, t.line || ''].join(' ')}>
+                <a className="tk-mini-card" href={toolPath(t.slug)}>
+                  <ToolIcon slug={t.slug} size={40} />
+                  <span><strong>{t.name}</strong><small>{t.line}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export default function ToolkitHub() {
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: 'Tools', path: TOOLKIT_BASE }];
   const lower = HUB_GROUPS.filter((g) => g.layout === 'lower');
@@ -90,6 +142,7 @@ export default function ToolkitHub() {
           </div>
           {lower.map((g) => <PairSubs key={g.key} g={g} />)}
           {HUB_GROUPS.filter((g) => g.tail).map((g) => <Group key={g.key} g={g} />)}
+          <MoreTools />
         </div>
         <ToolkitFooter slug="hub" />
       </main>
