@@ -3,7 +3,7 @@ T0001,HOLD_ATLAS_COLLISION,HOLD_ATLAS_COLLISION,"Atlas airport segment (lib/atla
 T0002,PAGE,APPROVED,/en/toolkit/nearest-airport-finder/,
 T0003,MODE,MODE,T0002,The nearest airport finder lists the alternatives around a place.
 T0004,MODE,MODE,T0002,The distances in the nearest airport finder show the airports within reach.
-T0005,PAGE,HOLD,/en/toolkit/airport-information-lookup/,
+T0005,PAGE,APPROVED,/en/toolkit/airport-information-lookup/,
 T0006,MODE,MODE,T0005,Time zone and UTC offset in the airport information lookup; times with the time zone converter.
 T0007,MODE,MODE,T0005,Longest runway in the airport information lookup.
 T0008,MODE,MODE,T0017,The flight distance calculator compares any two airports.
@@ -18,7 +18,7 @@ T0016,MODE,MODE,T0014,The spare time from the layover calculator tells whether t
 T0017,PAGE,APPROVED,/en/toolkit/flight-distance-calculator/,
 T0018,MODE,MODE,T0017,"Shown as the illustrative air time of the flight distance calculator: the research found the duration intent served by the same result, so it has no URL of its own."
 T0019,PAGE,APPROVED,/en/toolkit/flight-arrival-time-calculator/,
-T0020,PAGE,HOLD,/en/toolkit/total-travel-time-calculator/,
+T0020,PAGE,APPROVED,/en/toolkit/total-travel-time-calculator/,
 T0021,PAGE,HOLD,/en/toolkit/flight-cost-calculator/,
 T0022,PAGE,APPROVED,/en/toolkit/points-value-calculator/,
 T0023,MODE,MODE,T0022,The points value calculator compares an award ticket with the cash fare.
@@ -38,8 +38,8 @@ T0036,EXISTING,EXISTING,/en/toolkit/road-trip-fuel-cost-calculator/,
 T0037,MODE,MODE,T0038,"L/100 km, km/L and US and UK mpg are accepted by the fuel range calculator (engine fuelEconomy); no URL of its own."
 T0038,PAGE,APPROVED,/en/toolkit/fuel-range-calculator/,
 T0039,MODE,MODE,T0038,Range per tank from the fuel range calculator divides the route into stops.
-T0040,PAGE,HOLD,/en/toolkit/car-cost-per-km-calculator/,
-T0041,PAGE,HOLD,/en/toolkit/road-trip-budget-calculator/,
+T0040,PAGE,APPROVED,/en/toolkit/car-cost-per-km-calculator/,
+T0041,PAGE,APPROVED,/en/toolkit/road-trip-budget-calculator/,
 T0042,MODE,MODE,T0041,Nights and driving days are inputs of the road trip budget; driving time per day comes from the driving time calculator.
 T0043,PAGE,APPROVED,/en/toolkit/driving-time-calculator/,
 T0044,EXISTING,EXISTING,/en/toolkit/trip-expense-splitter/,
@@ -50,12 +50,12 @@ T0048,MODE,MODE,T0046,The fuel line of the car rental cost calculator.
 T0049,MODE,MODE,T0046,The extra cover line of the car rental cost calculator.
 T0050,MODE,MODE,T0046,A daily add-on of the car rental cost calculator.
 T0051,MODE,MODE,T0046,The one-off fees line of the car rental cost calculator.
-T0052,PAGE,HOLD,/en/toolkit/parking-cost-calculator/,
+T0052,PAGE,APPROVED,/en/toolkit/parking-cost-calculator/,
 T0053,MODE,MODE,T0052,The time parked line of the parking cost calculator.
 T0054,BLOCKED,BLOCKED,,"Toll tariffs per road and vehicle class are not in an open, maintained dataset. Unblock: Per-country operator data with a refresh owner."
 T0055,MODE,MODE,T0066,"A vignette against tolls per trip is the pass break-even calculation, with prices you enter."
 T0056,MODE,MODE,T0060,The electric half of the EV vs petrol calculator.
-T0057,PAGE,HOLD,/en/toolkit/ev-charging-time-calculator/,
+T0057,PAGE,APPROVED,/en/toolkit/ev-charging-time-calculator/,
 T0058,PAGE,APPROVED,/en/toolkit/ev-range-calculator/,
 T0059,MODE,MODE,T0058,Range per charge from the EV range calculator divides the route into stops.
 T0060,PAGE,APPROVED,/en/toolkit/ev-vs-petrol-cost-calculator/,
@@ -64,7 +64,7 @@ T0062,PAGE,HOLD,/en/toolkit/mileage-reimbursement-calculator/,riskClass regulate
 T0063,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0064,PAGE,APPROVED,/en/toolkit/driving-side-by-country/,
 T0065,PAGE,APPROVED,/en/toolkit/road-trip-planner/,
-T0066,PAGE,HOLD,/en/toolkit/pass-break-even-calculator/,
+T0066,PAGE,APPROVED,/en/toolkit/pass-break-even-calculator/,
 T0067,MODE,MODE,T0066,A national rail pass against single tickets is the pass break-even calculation.
 T0068,MODE,MODE,T0066,Single fares against day tickets in the pass break-even calculator; fares are entered by the reader.
 T0069,MODE,MODE,T0066,A day ticket against single fares is the pass break-even calculation.
@@ -75,7 +75,7 @@ T0073,MODE,MODE,T0013,Working back from the last train or ferry with the when to
 T0074,EXISTING,EXISTING,/en/toolkit/commute-cost-calculator/,
 T0075,PAGE,APPROVED,/en/toolkit/walking-time-calculator/,
 T0076,MODE,MODE,T0075,The walking time calculator read the other way: distance for the minutes you have.
-T0077,PAGE,HOLD,/en/toolkit/cycling-time-calculator/,
+T0077,PAGE,APPROVED,/en/toolkit/cycling-time-calculator/,
 T0078,PAGE,HOLD,/en/toolkit/bike-commute-savings-calculator/,
 T0079,MODE,MODE,T0080,Unlock fee plus price per minute is the taxi fare formula with no distance charge.
 T0080,PAGE,APPROVED,/en/toolkit/taxi-fare-calculator/,
@@ -91,11 +91,11 @@ T0089,MODE,MODE,T0088,Each leg's options in the travel mode comparison.
 T0090,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0091,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0092,EXISTING,EXISTING,/en/toolkit/trip-expense-splitter/,
-T0093,PAGE,HOLD,/en/toolkit/savings-goal-calculator/,
+T0093,PAGE,APPROVED,/en/toolkit/savings-goal-calculator/,
 T0094,MODE,MODE,T0093,The monthly saving for a trip from the savings goal calculator.
 T0095,PAGE,HOLD,/en/toolkit/hotel-cost-calculator/,
 T0096,MODE,MODE,T0095,The per guest line of the hotel cost calculator.
-T0097,PAGE,HOLD,/en/toolkit/accommodation-cost-comparison/,
+T0097,PAGE,APPROVED,/en/toolkit/accommodation-cost-comparison/,
 T0098,MODE,MODE,T0066,Breakfast included against paying each morning is the pass break-even calculation.
 T0099,MODE,MODE,T0097,The nightly fees input of the accommodation cost comparison.
 T0100,MODE,MODE,T0095,Percentage taxes and city tax are inputs of the hotel cost calculator; rates are entered by the reader.
@@ -112,12 +112,12 @@ T0110,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0111,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0112,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0113,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
-T0114,PAGE,HOLD,/en/toolkit/destination-wedding-budget-calculator/,
+T0114,PAGE,APPROVED,/en/toolkit/destination-wedding-budget-calculator/,
 T0115,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0116,MODE,MODE,T0093,An emergency fund goal in the savings goal calculator.
 T0117,MODE,MODE,T0119,A card's foreign fee and rate are compared the same way as an exchange offer.
 T0118,MODE,MODE,T0119,Each payment method is an offered rate and fee against the mid-market rate.
-T0119,PAGE,HOLD,/en/toolkit/currency-exchange-cost-calculator/,
+T0119,PAGE,APPROVED,/en/toolkit/currency-exchange-cost-calculator/,
 T0120,MODE,MODE,T0119,A withdrawal is an offered rate and fee against the mid-market rate.
 T0121,PAGE,APPROVED,/en/toolkit/tip-calculator/,
 T0122,PAGE,HOLD,/en/toolkit/vat-refund-calculator/,
@@ -131,13 +131,13 @@ T0129,PAGE,HOLD,/en/toolkit/moving-volume-calculator/,
 T0130,MODE,MODE,T0129,The volume from the moving volume calculator sizes the van.
 T0131,MODE,MODE,T0126,A monthly line of the relocation budget calculator.
 T0132,MODE,MODE,T0129,Volume and quotes for shipping against buying new.
-T0133,PAGE,HOLD,/en/toolkit/quote-comparison-calculator/,
+T0133,PAGE,APPROVED,/en/toolkit/quote-comparison-calculator/,
 T0134,EXISTING,EXISTING,/en/tools/how-much-rent-can-i-afford/,Atlas tool lib/atlas/tools/rent-affordability.js.
 T0135,EXISTING,EXISTING,/en/toolkit/rent-split-calculator/,
 T0136,PAGE,HOLD,/en/toolkit/bill-split-by-income-calculator/,
 T0137,EXISTING,EXISTING,/en/tools/how-much-rent-can-i-afford/,
 T0138,PAGE,APPROVED,/en/toolkit/rent-vs-buy-calculator/,
-T0139,PAGE,HOLD,/en/toolkit/rental-yield-calculator/,
+T0139,PAGE,APPROVED,/en/toolkit/rental-yield-calculator/,
 T0140,MODE,MODE,T0138,Buying and selling costs in percent in the rent vs buy calculator.
 T0141,PAGE,APPROVED,/en/toolkit/mortgage-calculator/,
 T0142,MODE,MODE,T0126,The utilities line of the relocation budget calculator.
@@ -145,7 +145,7 @@ T0143,PAGE,APPROVED,/en/toolkit/electricity-cost-calculator/,
 T0144,PAGE,HOLD,/en/toolkit/heating-cost-calculator/,
 T0145,MODE,MODE,T0126,Part of the utilities line of the relocation budget calculator.
 T0146,PAGE,HOLD,/en/toolkit/rent-vs-commute-calculator/,
-T0147,PAGE,HOLD,/en/toolkit/city-comparison-scorecard/,
+T0147,PAGE,APPROVED,/en/toolkit/city-comparison-scorecard/,
 T0148,MODE,MODE,T0147,Countries as places in the city comparison scorecard.
 T0149,EXISTING,EXISTING,LIVDAR Areas (/#areas),
 T0150,EXISTING,EXISTING,/en/tools/cost-of-living-comparison/,
@@ -166,7 +166,7 @@ T0164,MODE,MODE,T0126,"Two runs of the relocation budget calculator, one per des
 T0165,MODE,MODE,T0166,"Same conversion read the other way (hourly to annual); one page serves both, as the research recommends when the result overlaps."
 T0166,PAGE,APPROVED,/en/toolkit/salary-converter/,
 T0167,MODE,MODE,T0168,The day rate is the headline of the freelance rate calculator.
-T0168,PAGE,HOLD,/en/toolkit/freelance-rate-calculator/,
+T0168,PAGE,APPROVED,/en/toolkit/freelance-rate-calculator/,
 T0169,PAGE,APPROVED,/en/toolkit/overtime-calculator/,
 T0170,PAGE,APPROVED,/en/toolkit/pay-raise-calculator/,
 T0171,PAGE,APPROVED,/en/toolkit/job-offer-comparison/,
@@ -183,8 +183,8 @@ T0181,EXISTING,EXISTING,/en/toolkit/long-weekend-planner/,The long weekend plann
 T0182,PAGE,HOLD,/en/toolkit/per-diem-calculator/,riskClass regulated
 T0183,PAGE,APPROVED,/en/toolkit/travel-expense-report-calculator/,
 T0184,MODE,MODE,T0354,The cost side comes from the conference trip budget; the value side is the reader's estimate.
-T0185,PAGE,HOLD,/en/toolkit/contractor-vs-employee-calculator/,
-T0186,PAGE,HOLD,/en/toolkit/money-transfer-comparison/,
+T0185,PAGE,APPROVED,/en/toolkit/contractor-vs-employee-calculator/,
+T0186,PAGE,APPROVED,/en/toolkit/money-transfer-comparison/,
 T0187,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0188,MODE,MODE,T0216,Days counted in the days abroad calculator; residency rules are not applied.
 T0189,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
@@ -225,7 +225,7 @@ T0223,PAGE,HOLD,/en/toolkit/eu-duty-free-allowance-checker/,riskClass regulated
 T0224,PAGE,HOLD,/en/toolkit/cash-declaration-checker/,riskClass regulated
 T0225,BLOCKED,BLOCKED,,Advisories are issued by each government and change daily; linking them needs a maintained source list. Unblock: An owner-approved list of official advisory sources.
 T0226,BLOCKED,BLOCKED,,No maintained embassy directory with a compatible licence. Unblock: Official directories per country with a refresh owner.
-T0227,PAGE,HOLD,/en/toolkit/emergency-contact-card-generator/,
+T0227,PAGE,APPROVED,/en/toolkit/emergency-contact-card-generator/,
 T0228,MODE,MODE,T0301,Days until each expiry date from the days between dates calculator.
 T0229,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0230,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
@@ -260,7 +260,7 @@ T0258,BLOCKED,BLOCKED,,Needs verified healthcare prices per destination. Unblock
 T0259,BLOCKED,BLOCKED,,Verified clinic listings need an accreditation source. Unblock: An official register and a domain review.
 T0260,BLOCKED,BLOCKED,,Procedure price benchmarks need verified data. Unblock: A licensed price source and a domain review.
 T0261,PAGE,HOLD,/en/toolkit/international-school-cost-calculator/,
-T0262,PAGE,HOLD,/en/toolkit/payment-plan-calculator/,
+T0262,PAGE,APPROVED,/en/toolkit/payment-plan-calculator/,
 T0263,EXISTING,EXISTING,/en/toolkit/commute-cost-calculator/,
 T0264,PAGE,APPROVED,/en/toolkit/study-abroad-budget-calculator/,
 T0265,MODE,MODE,T0264,The rent line of the study abroad budget calculator.
@@ -277,8 +277,8 @@ T0275,MODE,MODE,T0021,Per passenger lines of the flight cost calculator.
 T0276,PAGE,HOLD,/en/toolkit/baby-travel-checklist/,
 T0277,MODE,MODE,T0325,A slower pace and more breaks in the sightseeing day planner.
 T0278,BLOCKED,BLOCKED,,"School holiday calendars per region are not in an open, maintained dataset. Unblock: Official calendars per region with a refresh owner."
-T0279,PAGE,HOLD,/en/toolkit/pet-travel-cost-calculator/,
-T0280,PAGE,HOLD,/en/toolkit/pet-crate-size-calculator/,
+T0279,PAGE,APPROVED,/en/toolkit/pet-travel-cost-calculator/,
+T0280,PAGE,APPROVED,/en/toolkit/pet-crate-size-calculator/,
 T0281,MODE,MODE,T0280,Carrier size against the airline limit with the crate and baggage size calculators.
 T0282,BLOCKED,BLOCKED,,"Needs live prices, schedules or availability from a provider. Unblock: An approved data provider (owner decision; may have a cost)."
 T0283,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
@@ -287,7 +287,7 @@ T0285,BLOCKED,BLOCKED,,"Needs live prices, schedules or availability from a prov
 T0286,BLOCKED,BLOCKED,,No open dataset of dog-friendly beaches. Unblock: Municipal open data with a refresh owner.
 T0287,BLOCKED,BLOCKED,,"Needs live prices, schedules or availability from a provider. Unblock: An approved data provider (owner decision; may have a cost)."
 T0288,BLOCKED,BLOCKED,,Needs step-free routing data. Unblock: Operator accessibility data.
-T0289,PAGE,HOLD,/en/toolkit/accessible-travel-checklist/,
+T0289,PAGE,APPROVED,/en/toolkit/accessible-travel-checklist/,
 T0290,MODE,MODE,T0289,The wheelchair section of the accessible travel checklist.
 T0291,BLOCKED,BLOCKED,,Needs verified accessibility data for attractions. Unblock: An accessibility data source.
 T0292,MODE,MODE,T0325,A slower pace and more breaks in the sightseeing day planner.
@@ -313,27 +313,27 @@ T0311,BLOCKED,BLOCKED,,Season dates per resort change yearly. Unblock: Resort-pu
 T0312,BLOCKED,BLOCKED,,"Aurora visibility needs the live geomagnetic forecast. Unblock: NOAA SWPC live data integration (no cost, but a live service; owner decision)."
 T0313,BLOCKED,BLOCKED,,Wildlife seasons need a verified source per species and region. Unblock: A scientific or official source.
 T0314,BLOCKED,BLOCKED,,"Needs live prices, schedules or availability from a provider. Unblock: An approved data provider (owner decision; may have a cost)."
-T0315,PAGE,HOLD,/en/toolkit/hiking-time-calculator/,
+T0315,PAGE,APPROVED,/en/toolkit/hiking-time-calculator/,
 T0316,MODE,MODE,T0315,The climb is an input of the hiking time calculator.
 T0317,PAGE,HOLD,/en/toolkit/pack-weight-calculator/,
 T0318,PAGE,HOLD,/en/toolkit/camping-trip-budget-calculator/,
 T0319,PAGE,HOLD,/en/toolkit/ski-trip-budget-calculator/,
 T0320,MODE,MODE,T0066,A museum pass against single entries is the pass break-even calculation.
-T0321,PAGE,HOLD,/en/toolkit/theme-park-budget-calculator/,
+T0321,PAGE,APPROVED,/en/toolkit/theme-park-budget-calculator/,
 T0322,MODE,MODE,T0066,An attraction pass against single entries is the pass break-even calculation.
 T0323,MODE,MODE,T0325,The sightseeing day planner.
 T0324,MODE,MODE,T0325,Stops and walks of a tour in the sightseeing day planner.
-T0325,PAGE,HOLD,/en/toolkit/sightseeing-day-planner/,
+T0325,PAGE,APPROVED,/en/toolkit/sightseeing-day-planner/,
 T0326,MODE,MODE,T0297,Golden hour and first and last light are shown by the sunrise and sunset calculator.
 T0327,EXISTING,EXISTING,/en/toolkit/packing-list-generator/,
 T0328,PAGE,APPROVED,/en/toolkit/travel-adapter-checker/,
-T0329,PAGE,HOLD,/en/toolkit/travel-data-usage-calculator/,
+T0329,PAGE,APPROVED,/en/toolkit/travel-data-usage-calculator/,
 T0330,MODE,MODE,T0329,Download maps on Wi-Fi; the maps rate of the data usage calculator shows what that saves.
 T0331,MODE,MODE,T0332,Claim steps and deadlines; cancellation rights in the compensation calculator.
 T0332,PAGE,HOLD,/en/toolkit/baggage-claim-deadline-calculator/,riskClass regulated
 T0333,PAGE,APPROVED,/en/toolkit/itinerary-overlap-checker/,
 T0334,REJECTED,REJECTED,,Content generation from personal trip data; no calculation and a privacy risk.
-T0335,PAGE,HOLD,/en/toolkit/cruise-budget-calculator/,
+T0335,PAGE,APPROVED,/en/toolkit/cruise-budget-calculator/,
 T0336,MODE,MODE,T0335,The per day figure of the cruise budget calculator.
 T0337,PAGE,APPROVED,/en/toolkit/cruise-drink-package-calculator/,
 T0338,MODE,MODE,T0337,"Gratuities per person per day are a line of the cruise budget, not a URL of their own; not built until a cruise budget parent is approved."

@@ -20,6 +20,9 @@ import { TOOLKIT_BASE, getTool, toolPath } from '../../../lib/toolkit/registry.j
 import { engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../../../lib/tools-engine/tools.js';
 import { isRoutedEngineSlug } from '../../../lib/tools-engine/routing.js';
 import { exampleResults } from '../../../lib/tools-engine/examples.js';
+import { resultFor } from '../../../lib/tools-engine/run.js';
+import { engineFunction } from '../../../lib/tools-engine/engines/index.js';
+import { staticState } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
 import { autonym } from '../../../lib/tools-engine/i18n/locales.js';
 import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
@@ -78,6 +81,9 @@ export default function EngineToolPage({ slug, lang }) {
   const tool = local ? localizeTool(base, lang) : base;
   const L = local ? { ...EN, ...UI[lang] } : EN;
   const faq = faqFor(slug, local ? lang : 'en');
+  // The first result, rendered by the server: the browser shows it until the
+  // engines of the tool's family have loaded (lib/tools-engine/engine-client.js).
+  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null);
   const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
   const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
@@ -118,7 +124,7 @@ export default function EngineToolPage({ slug, lang }) {
           </header>
 
           <section className="tk-app" aria-label={tool.name}>
-            <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang) : null} />
+            <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang) : null} initial={initial} />
           </section>
 
           <section className="tk-continue" aria-labelledby="tk-continue">

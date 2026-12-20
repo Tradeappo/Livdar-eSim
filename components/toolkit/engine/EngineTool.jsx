@@ -11,7 +11,9 @@
 // event carries a value the reader typed, a place or a location.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { runTool, resolveDefaults } from '../../../lib/tools-engine/run.js';
+import { resolveDefaults, resultFor } from '../../../lib/tools-engine/run-core.js';
+import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
+import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
@@ -27,7 +29,6 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
-import { clearedField } from '../../../lib/tools-engine/cleared.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -37,7 +38,7 @@ const TOOL_ERROR = 'tool_error';
 const EN = {
   noGeo: 'Location is not available in this browser.', yourLocation: 'Your location', geoDenied: 'Location was not shared. Type a place instead.', city: 'City',
   locating: 'Finding you…', useLocation: 'Use my location', checkValue: 'Check this value.', checkValues: 'Check the values above.', addRow: 'Add a row',
-  removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
+  removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', again: 'Generate again', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
   simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice. Binding figures come from your bank, lender or tax authority.',
 };
 function strings(l10n) {
@@ -66,18 +67,6 @@ function zoneList() {
   }
 }
 
-// Inputs are kept as the reader typed them (strings for numbers); validate()
-// reads them.
-function toState(tool, values) {
-  const out = {};
-  for (const f of tool.inputs) {
-    const v = values[f.name];
-    if (f.type === 'number' || f.type === 'integer') out[f.name] = v === undefined || v === null ? '' : String(v);
-    else if (f.type === 'list') out[f.name] = (v || []).map((row) => Object.fromEntries(f.item.map((i) => [i.name, row[i.name] === undefined ? '' : (i.type === 'number' || i.type === 'integer' ? String(row[i.name]) : row[i.name])])));
-    else out[f.name] = v;
-  }
-  return out;
-}
 
 function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
   const [q, setQ] = useState(value ? placeLabel(value) : '');
@@ -252,6 +241,37 @@ function BarChart({ rows, label, format, opts }) {
   );
 }
 
+// A QR matrix (rows of '0' and '1') or a 1D barcode (a string of '0' and '1'
+// modules) as an SVG drawn from the engine's values, with an SVG download.
+// Pure data in, no image library; the quiet zone is part of the drawing.
+function codeSvg(v) {
+  if (!v) return null;
+  if (Array.isArray(v.matrix)) {
+    const n = v.matrix.length; const q = v.quiet ?? 4; const size = n + 2 * q;
+    let d = '';
+    v.matrix.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === '1') d += `M${x + q} ${y + q}h1v1h-1z`; });
+    return { w: size, h: size, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#000"/></svg>` };
+  }
+  if (typeof v.bars === 'string') {
+    const q = v.quiet ?? 10; const h = v.height ?? 60; const w = v.bars.length + 2 * q;
+    let d = '';
+    for (let i = 0; i < v.bars.length; i++) if (v.bars[i] === '1') d += `M${i + q} 0h1v${h}h-1z`;
+    return { w, h: h + 14, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + 14}" shape-rendering="crispEdges"><rect width="${w}" height="${h + 14}" fill="#fff"/><path d="${d}" fill="#000"/><text x="${w / 2}" y="${h + 11}" font-family="monospace" font-size="10" text-anchor="middle">${String(v.text || '').replace(/[<&>]/g, '')}</text></svg>` };
+  }
+  return null;
+}
+function CodeVisual({ value, label, file }) {
+  const c = codeSvg(value);
+  if (!c) return null;
+  const href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.svg);
+  return (
+    <figure className="tk-engine-code">
+      <img src={href} alt={label} width={Math.min(320, c.w * 8)} style={{ maxWidth: '100%', height: 'auto', imageRendering: 'pixelated' }} />
+      <figcaption><a href={href} download={file || 'code.svg'}>SVG</a></figcaption>
+    </figure>
+  );
+}
+
 function ResultView({ tool, result, t }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
@@ -271,6 +291,7 @@ function ResultView({ tool, result, t }) {
           ))}
         </ul>
       ) : null}
+      {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.table ? (
         <div className="tk-engine-table-wrap">
@@ -293,28 +314,15 @@ function ResultView({ tool, result, t }) {
   );
 }
 
-// The server renders the form and the default result, so nothing moves when
-// the script runs (layout shift). Tools whose defaults are the browser's own
-// (today, now, the reader's zone) are rendered with a fixed stand-in date and
-// zone, hidden until the browser has set its own: the box keeps its size and
-// the reader never sees a stale date.
-const STAND_IN = { today: '2026-01-01', nowTime: '09:00', nowExact: '09:00', localZone: 'UTC' };
-const browserDefaults = (tool) => tool.inputs.some((f) => f.type === 'zone' || (typeof f.default === 'string' && f.default.startsWith('@')));
-function staticState(tool, lang) {
-  const d = resolveDefaults(tool, browserDefaults(tool) ? STAND_IN : {});
-  const money = tool.inputs.find((f) => f.picker === 'currency');
-  if (money) {
-    const L = lang && lang !== 'en' ? languageOf(lang) : null;
-    const pick = tool.productCurrency || (L && L.market ? L.currency : null);
-    if (pick && money.options.some((o) => o.value === pick)) d[money.name] = pick;
-  }
-  return toState(tool, d);
-}
+// A fresh 256-bit seed for a random tool (families/random), from the
+// browser's cryptographic generator; it never leaves the page.
+const newSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+
 
 // `def` is the tool definition, already in the language of the page, and
 // `l10n` the strings of that language (null on English pages), both passed by
 // the server page: the browser never loads the registry or the language packs.
-export default function EngineTool({ slug, lang, def, l10n = null }) {
+export default function EngineTool({ slug, lang, def, l10n = null, initial = null }) {
   const tool = def;
   const t = useMemo(() => strings(lang && lang !== 'en' ? l10n : null), [lang, l10n]);
   const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
@@ -341,7 +349,7 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
     // A city or country in the address fills the form (prefill.js); the page
     // and its canonical stay the same.
     const params = new URLSearchParams(window.location.search);
-    const defaults = resolveDefaults(tool, { today, nowTime, nowExact, localZone });
+    const defaults = resolveDefaults(tool, { today, nowTime, nowExact, localZone, seed: tool.random ? newSeed() : undefined });
     // The global currency rule (lib/tools-engine/currencies.js): the link,
     // then the reader's explicit choice, then the one currency of a product
     // (tool.productCurrency), then the market of a localized page,
@@ -376,19 +384,21 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
     }
   }, [tool, lang]);
 
+  // The engine function: the core ones are bundled, a family's arrive in its
+  // own chunk. Until then the result is the one the server rendered, as long
+  // as the form still holds the state that result was computed for.
+  const [fn, setFn] = useState(() => engineNow(tool));
+  useEffect(() => {
+    if (fn) return undefined;
+    let live = true;
+    loadEngine(tool).then((f) => { if (live) setFn(() => f); });
+    return () => { live = false; };
+  }, [tool, fn]);
+
   const result = useMemo(() => {
-    if (!state) return null;
-    // Before the place index arrives, the default places carry their own
-    // coordinates: a tool that needs no search shows its result at once.
-    if (tool.needsPlaces && !places) {
-      const r = runTool(tool, state, { places: null });
-      return r.ok ? r : null;
-    }
-    // An emptied field asks to be filled in rather than fall back to its default.
-    const cleared = clearedField(tool, state);
-    if (cleared) return { ok: false, errorCode: 'required', field: cleared };
-    return runTool(tool, state, { places });
-  }, [tool, state, places]);
+    if (!fn) return state === rendered.current ? initial : null;
+    return resultFor(fn, tool, state, places);
+  }, [fn, tool, state, places, initial]);
 
   useEffect(() => {
     if (!result) return;
@@ -408,8 +418,11 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
-  const basic = tool.inputs.filter((f) => !f.advanced && !f.hidden);
-  const advanced = tool.inputs.filter((f) => f.advanced && !f.hidden);
+  // `showWhen: { field, in: [...] }` shows an input only while another input
+  // holds one of the listed values (the Wi-Fi fields of the QR code tool).
+  const shown = (f) => !f.hidden && (!f.showWhen || f.showWhen.in.includes(String(state[f.showWhen.field])));
+  const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
+  const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
@@ -427,7 +440,12 @@ export default function EngineTool({ slug, lang, def, l10n = null }) {
           </details>
         ) : null}
       </div>
-      {result && result.ok ? <ResultView tool={tool} result={result} t={t} /> : null}
+      {tool.random ? (
+        <div className="tk-actions">
+          <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
+        </div>
+      ) : null}
+      {result && result.ok && (settled || !tool.random) ? <ResultView tool={tool} result={result} t={t} /> : null}
       {result && result.ok && tool.output.headline?.format === 'money' && result.input.currency ? (
         <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
       ) : null}

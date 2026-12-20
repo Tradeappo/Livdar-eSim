@@ -3,7 +3,7 @@
 // LIVDAR cities and countries, the catalog, and the client bundle boundary.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { CHROME, chrome } from '../lib/tools-engine/i18n/chrome.js';
 import { LANGUAGES, MARKET_RULES, localeRules, countryName, weekStartOf } from '../lib/tools-engine/i18n/locales.js';
 import { TOOL_LOCALES } from '../lib/tools-engine/i18n/ui.js';
@@ -153,10 +153,19 @@ test('catalog: every tool with a URL, unique slugs, filters and pagination', () 
 });
 
 test('client bundle: islands do not import the registry, so it can grow without growing the page', () => {
-  const files = ['components/toolkit/engine/EngineTool.jsx', 'components/toolkit/engine/EngineIsland.jsx', 'lib/tools-engine/i18n/client.js', 'lib/tools-engine/prefill.js'];
+  // i18n/browser.js is the localization module of the islands; i18n/client.js
+  // (the packs and the translation memory, which reads the registry) runs on
+  // the server only, so no 'use client' module may import it or i18n/index.js.
+  const files = ['components/toolkit/engine/EngineTool.jsx', 'components/toolkit/engine/EngineIsland.jsx', 'lib/tools-engine/i18n/browser.js', 'lib/tools-engine/prefill.js'];
   for (const f of files) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
     assert.ok(!/from ['"][./]*(lib\/tools-engine\/)?tools(-batch\d)?\.js['"]/.test(src), `${f} imports the registry`);
     assert.ok(!/catalog\.js['"]/.test(src), `${f} imports the catalog`);
+    assert.ok(!/i18n\/(client|index)\.js['"]|from '\.\/(client|index)\.js'/.test(src), `${f} imports the server-side packs`);
+  }
+  const walk = (d) => readdirSync(new URL(`../${d}`, import.meta.url), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(jsx?|mjs)$/.test(e.name) ? [`${d}/${e.name}`] : []));
+  for (const f of walk('components')) {
+    const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    if (/^['"]use client['"]/m.test(src)) assert.ok(!/i18n\/(client|index)\.js['"]/.test(src), `${f} (client) imports the server-side packs`);
   }
 });

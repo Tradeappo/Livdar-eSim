@@ -68,7 +68,7 @@ function edges(tool) {
     if (f.max !== undefined) at(f.max, 'max', 'any');
     if (min === undefined || min <= 0) at(0, '0', f.exclusiveMin === 0 ? 'refuse' : 'any');
     if (min !== undefined) at(min - 1, 'below min', 'refuse');
-    if (f.max !== undefined) at(f.max + 1, 'above max', 'refuse');
+    if (f.max !== undefined) at(f.max + Math.max(1, Math.abs(f.max) * 1e-9), 'above max', 'refuse'); // relative step: max + 1 equals max for very large limits
     at('', 'empty', f.optional ? 'any' : 'any');
     at('abc', 'text', 'refuse');
     at(1e12, 'huge', 'any');

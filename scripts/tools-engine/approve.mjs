@@ -4,6 +4,7 @@
 //   node scripts/tools-engine/approve.mjs --slugs a,b,c            dry run
 //   node scripts/tools-engine/approve.mjs --slugs a,b --write       record
 //   node scripts/tools-engine/approve.mjs --slugs a --write --with-localizations
+//   node scripts/tools-engine/approve.mjs --slugs a --write --with-localizations --include-generated
 //   node scripts/tools-engine/approve.mjs --list                    ready tools
 //
 // Approval is the owner's decision; run --write only on their explicit
@@ -14,7 +15,9 @@
 // Writes lib/tools-engine/approvals.js and, with --with-localizations, the
 // APPROVED_LOCALIZATIONS list of lib/tools-engine/i18n/edge-paths.js. The
 // status change alone routes the page in production, indexes it and adds it
-// to the hub and the sitemap.
+// to the hub and the sitemap. Localized pages built by the generator
+// (i18n/auto) are left out unless --include-generated is given: the owner
+// approves generated text explicitly, never as a side effect.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { PAGE_TOOLS, engineToolBySlug } from '../../lib/tools-engine/tools.js';
@@ -44,7 +47,7 @@ function check(slug) {
   const failed = (gate[slug]?.failed || []).filter((f) => f !== 'risk.reviewed');
   if (failed.length) why.push(`quality gate: ${failed.join(', ')}`);
   const art = existsSync(new URL(`public/toolkit/art/${slug}.webp`, root));
-  const local = LOCALIZED_PAGES.filter((p) => p.kind === 'engine' && p.enSlug === slug);
+  const local = LOCALIZED_PAGES.filter((p) => p.kind === 'engine' && p.enSlug === slug && (!p.generated || has('--include-generated')));
   return { slug, t, ok: why.length === 0, why, art, local, localOnly };
 }
 

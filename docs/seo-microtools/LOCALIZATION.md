@@ -190,6 +190,20 @@ and fixed "John F Kennedy" against the index's "John F. Kennedy"), localized
 pages open on the home place and compute, and the pt and pl defaults match
 their own worked examples.
 
+## Central generator (2026-12-19)
+
+Localized pages are no longer written one by one where a family can be described once. `lib/tools-engine/i18n/auto/` builds them from three parts:
+
+- a glossary (`units-glossary.js`): every unit of the converter family, named once in each of the 9 languages (de, fr, es, it, pt, pl, id, ja, ko), plus the dimension labels; ja and ko add a romanized slug token;
+- sentence templates per language (`convert.js`): name, slug, title, description, H1, intro, labels, options, results, worked answer, method, limits and example titles;
+- the engine's own unit table: every factor and every worked example in the text is computed from it and formatted with Intl for the language, so a page cannot state a number the engine does not use.
+
+`auto/index.js` merges the generated entries under the hand-written packs (`client.js`). Rules: a hand-written entry for the same tool and language wins; a generated slug already used in the language is skipped (none today); hubs, the universal converter and specs with extra method lines are not generated (listed in `AUTO_SKIPPED`).
+
+Result: every one of the 58 pair converters has a page in all 9 languages: 19 hand-written, 503 generated. Generated pages are marked `generated: 'convert'` in `LOCALIZED_PAGES`. They are HOLD like every localized page: preview only, noindex, outside sitemaps and hreflang. `approve.mjs --with-localizations` leaves them out unless `--include-generated` is given, so generated text is approved by the owner explicitly, never as a side effect. A translation is not a tool: the tool count does not change.
+
+To add a family: write a generator `(spec, lang) => entry | null` in `auto/`, list it in `GENERATORS`, and extend the glossary. To add a language: one glossary column and one template block. Checks: `tests/tools-engine-i18n-auto.test.mjs` (glossary coverage, engine numbers, precedence, no approval), the i18n completeness tests and `scripts/tools-engine/i18n-audit.mjs` (0 untranslated strings).
+
 ## Not localized (remaining work)
 
 - Regulated, medical and HOLD-only tools are not translated until approved in
@@ -204,3 +218,34 @@ nothing, preview routes 31, sitemaps and alternates under a simulated
 approval, edge path list equal to the packs, no dash variants. Browser check at
 390 px on a local preview build: 26 engine pages, the 5 fuel pages and 9 hubs answer 200 with
 `lang` set, result shown, noindex, no overflow and no console error.
+
+## Translation memory (2026-12-19)
+
+The second central generator covers every family, not only converters. `lib/tools-engine/i18n/auto/tm.js` reads the English
+strings of a tool definition (name, title, description, intro, labels, hints, options, result labels, table columns, answer,
+method, limits, example titles, terms) and looks each one up in one memory per language, `lib/tools-engine/i18n/tm/<lang>.js`,
+keyed by the English text. A string shared by many tools is translated once. A page exists only when every string and the slug
+are in the memory and the page passes the checks of a hand-written page (title ends with `| LIVDAR` and is at most 75
+characters, description 50 to 175, valid slug, same number of method and limit lines); otherwise the tool is listed in
+`TM_PENDING` with the reason. Tools whose engine writes English sentences into the result (outputs of format `text`) stay with
+hand-written packs. BLOCKED tools are never localized.
+
+Order of precedence for a tool and a language: hand-written pack, then the converter generator, then the memory.
+
+Pipeline, no page-by-page work:
+
+```
+node scripts/tools-engine/i18n-tm.mjs --export de --scope approved --out de.json   # what the memory still needs
+node scripts/tools-engine/i18n-tm.mjs --import de de.out.json                      # merge { slugs, strings }
+node scripts/tools-engine/i18n-tm.mjs --report                                     # I18N_COVERAGE.md
+```
+
+Memory pages are marked `generated: 'tm'` and are HOLD; `approve.mjs` leaves generated pages out unless `--include-generated`.
+A localized page is a version of a tool, never a new tool.
+
+Ambiguous English strings: a memory key `<enSlug>::<English>` translates that string for one tool only
+(German "Length" is "Länge" for a room and "Dauer" for a booking in `itinerary-overlap-checker`).
+Words that are correctly the same in one language only ("Date" in French, "Markup" in Spanish and
+Portuguese) are listed per language in `KEEP_LANG` in `i18n/audit.js`, so other languages are still audited.
+Status on 2026-12-19: de, es, fr, pl and pt memories cover every APPROVED tool whose engine does not write
+English text (see `I18N_COVERAGE.md`); it, id, ja and ko follow through the same `--export`/`--import` flow.
