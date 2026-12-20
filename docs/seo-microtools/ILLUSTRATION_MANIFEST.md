@@ -47,19 +47,19 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | T0077 | Cycling Time | APPROVED | Cycling time | a city bike beside a stopwatch | `public/toolkit/art/cycling-time-calculator.webp` |
 | T0043 | Driving Time | APPROVED | Driving time | a car on a short road with a clock above it | `public/toolkit/art/driving-time-calculator.webp` |
 | T0040 | Car Cost per km | APPROVED | Cost of a car per km | a car with a coin stack and a road marker post | `public/toolkit/art/car-cost-per-km-calculator.webp` |
-| T0046 | Car Rental Cost | HOLD | Car rental cost | a car key on a tag with a coin and a calendar | `public/toolkit/art/car-rental-cost-calculator.webp` |
+| T0046 | Car Rental Cost | APPROVED | Car rental cost | a car key on a tag with a coin and a calendar | `public/toolkit/art/car-rental-cost-calculator.webp` |
 | T0052 | Parking Cost | APPROVED | Parking cost | a parking meter beside a small car | `public/toolkit/art/parking-cost-calculator.webp` |
 | T0057 | EV Charging Time | APPROVED | Charging time | an electric car at a charging post with a battery icon filling green | `public/toolkit/art/ev-charging-time-calculator.webp` |
 | T0058 | EV Range | APPROVED | Electric range | a battery shape with a road extending from it | `public/toolkit/art/ev-range-calculator.webp` |
 | T0080 | Taxi Fare | APPROVED | Taxi fare | a taxi roof light and a fare meter | `public/toolkit/art/taxi-fare-calculator.webp` |
-| T0095 | Hotel Cost | HOLD | Hotel cost | a hotel bell, a room key and a coin | `public/toolkit/art/hotel-cost-calculator.webp` |
+| T0095 | Hotel Cost | APPROVED | Hotel cost | a hotel bell, a room key and a coin | `public/toolkit/art/hotel-cost-calculator.webp` |
 | T0066 | Pass Break-even | APPROVED | Is the pass worth it | a transit pass card on a balance with single tickets on the other pan | `public/toolkit/art/pass-break-even-calculator.webp` |
 | T0119 | Exchange Cost | APPROVED | Exchange cost | two banknotes of different colours with circular arrows between them | `public/toolkit/art/currency-exchange-cost-calculator.webp` |
 | T0186 | Money Transfer Comparison | APPROVED | Sending money abroad | a paper plane carrying a coin between two small houses | `public/toolkit/art/money-transfer-comparison.webp` |
 | T0141 | Mortgage | APPROVED | Mortgage | a house on a calendar with a coin stack | `public/toolkit/art/mortgage-calculator.webp` |
 | T0139 | Rental Yield | APPROVED | Rental yield | a house with a green growing bar chart beside it | `public/toolkit/art/rental-yield-calculator.webp` |
 | T0168 | Freelance Rate | APPROVED | Freelance day rate | a laptop with a coin and a calendar | `public/toolkit/art/freelance-rate-calculator.webp` |
-| T0173 | Equity Vesting | HOLD | Vesting schedule | a staircase of share certificates rising, with a green check | `public/toolkit/art/equity-vesting-calculator.webp` |
+| T0173 | Equity Vesting | APPROVED | Vesting schedule | a staircase of share certificates rising, with a green check | `public/toolkit/art/equity-vesting-calculator.webp` |
 | T0174 | Bonus Proration | APPROVED | Prorated bonus | a gift box with a pie-chart ribbon | `public/toolkit/art/bonus-proration-calculator.webp` |
 | T0180 | Leave Accrual | APPROVED | Holiday days building up | a beach umbrella beside a calendar filling green | `public/toolkit/art/leave-accrual-calculator.webp` |
 | T0196 | Savings Runway | APPROVED | How long savings last | a piggy bank on a runway with a small plane | `public/toolkit/art/retirement-runway-calculator.webp` |
@@ -70,45 +70,45 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | T0041 | Road Trip Budget | APPROVED | Road trip budget | a small convertible with a suitcase and a coin stack | `public/toolkit/art/road-trip-budget-calculator.webp` |
 | T0335 | Cruise Budget | APPROVED | Cruise budget | a white cruise ship on a wave with a coin | `public/toolkit/art/cruise-budget-calculator.webp` |
 | T0114 | Destination Wedding Budget | APPROVED | Destination wedding budget | a two-tier cake with a palm leaf and a coin | `public/toolkit/art/destination-wedding-budget-calculator.webp` |
-| T0126 | Relocation Budget | HOLD | Relocation budget | moving boxes with a small globe and a coin | `public/toolkit/art/relocation-budget-calculator.webp` |
-| T0261 | International School Cost | HOLD | International school cost | a school building with a globe on its roof and a coin | `public/toolkit/art/international-school-cost-calculator.webp` |
+| T0126 | Relocation Budget | APPROVED | Relocation budget | moving boxes with a small globe and a coin | `public/toolkit/art/relocation-budget-calculator.webp` |
+| T0261 | International School Cost | APPROVED | International school cost | a school building with a globe on its roof and a coin | `public/toolkit/art/international-school-cost-calculator.webp` |
 | T0279 | Pet Travel Cost | APPROVED | Travelling with a pet | a pet carrier with a paw tag and a coin | `public/toolkit/art/pet-travel-cost-calculator.webp` |
-| T0318 | Camping Budget | HOLD | Camping budget | a small tent, a campfire and a coin | `public/toolkit/art/camping-trip-budget-calculator.webp` |
-| T0319 | Ski Trip Budget | HOLD | Ski trip budget | crossed skis on a snowy peak with a coin | `public/toolkit/art/ski-trip-budget-calculator.webp` |
+| T0318 | Camping Budget | APPROVED | Camping budget | a small tent, a campfire and a coin | `public/toolkit/art/camping-trip-budget-calculator.webp` |
+| T0319 | Ski Trip Budget | APPROVED | Ski trip budget | crossed skis on a snowy peak with a coin | `public/toolkit/art/ski-trip-budget-calculator.webp` |
 | T0321 | Theme Park Budget | APPROVED | Theme park budget | a ferris wheel and a ticket with a coin | `public/toolkit/art/theme-park-budget-calculator.webp` |
-| T0354 | Conference Trip Budget | HOLD | Conference trip budget | a lanyard badge, a laptop bag and a coin | `public/toolkit/art/conference-trip-budget-calculator.webp` |
-| T0357 | Team Retreat Budget | HOLD | Team retreat budget | a cabin in the trees with several chairs around a table and a coin | `public/toolkit/art/team-retreat-budget-calculator.webp` |
-| T0021 | Flight Total Cost | HOLD | Total flight cost | a plane ticket with a suitcase tag and coins | `public/toolkit/art/flight-cost-calculator.webp` |
+| T0354 | Conference Trip Budget | APPROVED | Conference trip budget | a lanyard badge, a laptop bag and a coin | `public/toolkit/art/conference-trip-budget-calculator.webp` |
+| T0357 | Team Retreat Budget | APPROVED | Team retreat budget | a cabin in the trees with several chairs around a table and a coin | `public/toolkit/art/team-retreat-budget-calculator.webp` |
+| T0021 | Flight Total Cost | APPROVED | Total flight cost | a plane ticket with a suitcase tag and coins | `public/toolkit/art/flight-cost-calculator.webp` |
 | T0013 | When to Leave for the Airport | APPROVED | When to leave for the airport | a front door, an alarm clock and a small airliner | `public/toolkit/art/when-to-leave-for-the-airport-calculator.webp` |
-| T0014 | Layover Time | HOLD | Layover | two airliners at gates with an hourglass between them | `public/toolkit/art/layover-calculator.webp` |
+| T0014 | Layover Time | APPROVED | Layover | two airliners at gates with an hourglass between them | `public/toolkit/art/layover-calculator.webp` |
 | T0325 | Sightseeing Day Planner | APPROVED | Sightseeing day | a city map with three pins and a clock | `public/toolkit/art/sightseeing-day-planner.webp` |
-| T0216 | Days Abroad | HOLD | Days abroad | a passport with a calendar and stamps drawn as plain shapes | `public/toolkit/art/days-abroad-calculator.webp` |
+| T0216 | Days Abroad | APPROVED | Days abroad | a passport with a calendar and stamps drawn as plain shapes | `public/toolkit/art/days-abroad-calculator.webp` |
 | T0262 | Payment Plan | APPROVED | Payment plan | a calendar with coins on several days | `public/toolkit/art/payment-plan-calculator.webp` |
-| T0088 | Train, Bus or Plane | HOLD | Train, plane or bus | a train, a plane and a bus side by side on a podium | `public/toolkit/art/travel-mode-comparison.webp` |
-| T0146 | Rent vs Commute | HOLD | Rent against commute | a house and a train on a balance | `public/toolkit/art/rent-vs-commute-calculator.webp` |
+| T0088 | Train, Bus or Plane | APPROVED | Train, plane or bus | a train, a plane and a bus side by side on a podium | `public/toolkit/art/travel-mode-comparison.webp` |
+| T0146 | Rent vs Commute | APPROVED | Rent against commute | a house and a train on a balance | `public/toolkit/art/rent-vs-commute-calculator.webp` |
 | T0097 | Hotel vs Apartment | APPROVED | Hotel or apartment | a hotel building and an apartment block on a balance | `public/toolkit/art/accommodation-cost-comparison.webp` |
-| T0104 | Refundable or Not | HOLD | Refundable or not | two tickets, one with a green circular arrow | `public/toolkit/art/refundable-vs-non-refundable-calculator.webp` |
+| T0104 | Refundable or Not | APPROVED | Refundable or not | two tickets, one with a green circular arrow | `public/toolkit/art/refundable-vs-non-refundable-calculator.webp` |
 | T0093 | Savings Goal | APPROVED | Savings goal | a piggy bank with a target flag | `public/toolkit/art/savings-goal-calculator.webp` |
-| T0124 | Budget Pace | HOLD | Budget pace | a wallet on a progress track with a speedometer | `public/toolkit/art/travel-budget-pace-calculator.webp` |
+| T0124 | Budget Pace | APPROVED | Budget pace | a wallet on a progress track with a speedometer | `public/toolkit/art/travel-budget-pace-calculator.webp` |
 | T0133 | Quote Comparison | APPROVED | Comparing quotes | three quote sheets with a green check on one | `public/toolkit/art/quote-comparison-calculator.webp` |
 | T0147 | City Scorecard | APPROVED | City scorecard | two small city skylines with a scorecard between them | `public/toolkit/art/city-comparison-scorecard.webp` |
-| T0129 | Moving Volume | HOLD | Moving volume | a moving van with stacked boxes and a measuring cube | `public/toolkit/art/moving-volume-calculator.webp` |
+| T0129 | Moving Volume | APPROVED | Moving volume | a moving van with stacked boxes and a measuring cube | `public/toolkit/art/moving-volume-calculator.webp` |
 | T0138 | Rent vs Buy | APPROVED | Rent or buy | a key and a house on a balance | `public/toolkit/art/rent-vs-buy-calculator.webp` |
-| T0144 | Heating Cost | HOLD | Heating cost | a radiator with a thermometer and a coin | `public/toolkit/art/heating-cost-calculator.webp` |
+| T0144 | Heating Cost | APPROVED | Heating cost | a radiator with a thermometer and a coin | `public/toolkit/art/heating-cost-calculator.webp` |
 | T0153 | Inflation | APPROVED | Inflation | a shopping basket with a green upward arrow | `public/toolkit/art/inflation-calculator.webp` |
 | T0171 | Job Offer Comparison | APPROVED | Job offers | two briefcases on a balance | `public/toolkit/art/job-offer-comparison.webp` |
 | T0185 | Contractor vs Employee | APPROVED | Contractor or employee | a hard hat and an office badge on a balance | `public/toolkit/art/contractor-vs-employee-calculator.webp` |
-| T0024 | Flight Emissions | HOLD | Flight emissions | an airliner with a soft grey cloud and a green leaf | `public/toolkit/art/flight-emissions-calculator.webp` |
+| T0024 | Flight Emissions | APPROVED | Flight emissions | an airliner with a soft grey cloud and a green leaf | `public/toolkit/art/flight-emissions-calculator.webp` |
 | T0280 | Pet Crate Size | APPROVED | Pet crate size | a pet crate with a measuring tape | `public/toolkit/art/pet-crate-size-calculator.webp` |
-| T0317 | Pack Weight | HOLD | Pack weight | a hiking backpack on a luggage scale | `public/toolkit/art/pack-weight-calculator.webp` |
+| T0317 | Pack Weight | APPROVED | Pack weight | a hiking backpack on a luggage scale | `public/toolkit/art/pack-weight-calculator.webp` |
 | T0329 | Travel Data Usage | APPROVED | Mobile data abroad | a phone with signal bars and a small SIM card | `public/toolkit/art/travel-data-usage-calculator.webp` |
 | T0005 | Airport Information | APPROVED | Airport facts | a control tower beside a runway strip with a mountain behind | `public/toolkit/art/airport-information-lookup.webp` |
 | T0020 | Total Travel Time | APPROVED | Total journey time | two airliners on a dotted path with a stopwatch | `public/toolkit/art/total-travel-time-calculator.webp` |
 | T0065 | Road Trip Planner | APPROVED | Road trip by days | a winding road with three map pins and a car | `public/toolkit/art/road-trip-planner.webp` |
-| T0078 | Bike Commute Savings | HOLD | Bike savings | a bike with a piggy bank in its basket | `public/toolkit/art/bike-commute-savings-calculator.webp` |
-| T0122 | VAT Refund | HOLD | VAT refund | a shopping bag with a receipt and a coin coming back | `public/toolkit/art/vat-refund-calculator.webp` |
+| T0078 | Bike Commute Savings | APPROVED | Bike savings | a bike with a piggy bank in its basket | `public/toolkit/art/bike-commute-savings-calculator.webp` |
+| T0122 | VAT Refund | APPROVED | VAT refund | a shopping bag with a receipt and a coin coming back | `public/toolkit/art/vat-refund-calculator.webp` |
 | T0183 | Travel Expense Report | APPROVED | Expense report | a stack of receipts on a clipboard with a green check | `public/toolkit/art/travel-expense-report-calculator.webp` |
-| T0136 | Split by Income | HOLD | Split by income | a house over two coin stacks of different heights | `public/toolkit/art/bill-split-by-income-calculator.webp` |
+| T0136 | Split by Income | APPROVED | Split by income | a house over two coin stacks of different heights | `public/toolkit/art/bill-split-by-income-calculator.webp` |
 | T0333 | Itinerary Overlap Checker | APPROVED | Itinerary clashes | two overlapping calendar cards with a small warning triangle shape | `public/toolkit/art/itinerary-overlap-checker.webp` |
 | T0227 | Emergency Card | APPROVED | Emergency card | a wallet card with a green cross and a phone handset shape | `public/toolkit/art/emergency-contact-card-generator.webp` |
 | T0289 | Accessible Travel Checklist | APPROVED | Accessible travel | a wheelchair beside a suitcase and a checklist | `public/toolkit/art/accessible-travel-checklist.webp` |
@@ -148,7 +148,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | I0002 | 24-Hour Clock Converter | APPROVED | 24 hour clock | a round wall clock with an inner ring of hours and a small green moon and sun on its rim | `public/toolkit/art/military-time-converter.webp` |
 | I0003 | Pace Calculator | APPROVED | Running pace | a green running shoe beside a stopwatch and a short stretch of track | `public/toolkit/art/pace-calculator.webp` |
 | I0004 | Home Affordability Calculator | APPROVED | What home you can afford | a small house standing on a balance scale against a stack of coins | `public/toolkit/art/home-affordability-calculator.webp` |
-| J0001 | Unit Price Calculator | HOLD | Price per kilogram | two packs of different sizes on a small shelf, the larger one with a green tick on its price tag | `public/toolkit/art/unit-price-calculator.webp` |
+| J0001 | Unit Price Calculator | APPROVED | Price per kilogram | two packs of different sizes on a small shelf, the larger one with a green tick on its price tag | `public/toolkit/art/unit-price-calculator.webp` |
 | J0002 | Simple Interest Calculator | APPROVED | Simple interest | a coin stack beside a straight green line rising in even steps | `public/toolkit/art/simple-interest-calculator.webp` |
 | J0003 | Margin and Markup Calculator | APPROVED | Margin and markup | a price tag split into a grey cost part and a green profit part | `public/toolkit/art/margin-calculator.webp` |
 | J0004 | Tile Calculator | APPROVED | Tiles for a floor | a corner of a floor with rectangular tiles, one green tile being placed | `public/toolkit/art/tile-calculator.webp` |
@@ -156,7 +156,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | J0006 | Speed, Distance and Time Calculator | APPROVED | Speed, distance and time | a road curving to the horizon with a small speedometer and a green clock hand | `public/toolkit/art/speed-distance-time-calculator.webp` |
 | J0007 | Weeks in a Year | APPROVED | Weeks in a year | a wall calendar fanned into twelve thin pages with one green week row | `public/toolkit/art/weeks-in-a-year.webp` |
 | J0008 | German Grade Points Converter | APPROVED | Grade points | a school report sheet with a column of point circles, one circled in green | `public/toolkit/art/german-grade-points-converter.webp` |
-| J0009 | APR to APY Calculator | HOLD | Nominal and effective rate | two percentage cards side by side, the second slightly taller with a green arrow | `public/toolkit/art/apr-apy-calculator.webp` |
+| J0009 | APR to APY Calculator | APPROVED | Nominal and effective rate | two percentage cards side by side, the second slightly taller with a green arrow | `public/toolkit/art/apr-apy-calculator.webp` |
 | J0010 | Feet to Meters | HOLD | Feet and metres | a mountain trail with a small altitude marker showing a green ruler beside it | `public/toolkit/art/feet-to-meters.webp` |
 | J0011 | Grams to Ounces | APPROVED | Grams and ounces | a small kitchen scale with a block of butter and a green dial needle | `public/toolkit/art/grams-to-ounces.webp` |
 | J0012 | Cm to Feet | HOLD | Height in feet | a person silhouette beside a tall green measuring stick marked in feet | `public/toolkit/art/cm-to-feet.webp` |
@@ -327,7 +327,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | AU001 | Tire Size Calculator | HOLD | two car tires of different sizes side by side | two clay car tires on alloy wheels, one slightly taller than the other, a tape measure and a small toy car | `public/toolkit/art/tire-size-calculator.webp` |
 | AU002 | Fuel Economy Calculator | HOLD | measuring fuel economy after a fill up | a clay fuel pump nozzle, a small car, a road winding into hills and a fuel gauge with a needle | `public/toolkit/art/fuel-economy-calculator.webp` |
 | AU003 | Ethanol vs Gasoline Calculator | APPROVED | choosing between ethanol and gasoline at the pump | a clay fuel pump with two nozzles, one green and one orange, a small flex fuel car, a stalk of sugar cane and a balance scale | `public/toolkit/art/ethanol-vs-gasoline-calculator.webp` |
-| AU004 | Bike Gear Ratio Calculator | HOLD | the gears of a bicycle and how far one pedal turn goes | a clay road bike chainring and rear cassette linked by a chain, a wheel with a tape measure around it and a small speedometer | `public/toolkit/art/bike-gear-ratio-calculator.webp` |
+| AU004 | Bike Gear Ratio Calculator | APPROVED | the gears of a bicycle and how far one pedal turn goes | a clay road bike chainring and rear cassette linked by a chain, a wheel with a tape measure around it and a small speedometer | `public/toolkit/art/bike-gear-ratio-calculator.webp` |
 | DS001 | Data Size Converter | APPROVED | units of digital data stacked from small to large | clay blocks stacked in growing sizes beside a smartphone, a memory card and a small SIM card | `public/toolkit/art/data-size-converter.webp` |
 | DS002 | Download Time Calculator | HOLD | a file downloading over a fast connection | a clay smartphone and laptop, a download arrow, an hourglass and a wifi signal tower | `public/toolkit/art/download-time-calculator.webp` |
 | SC001 | Grade Calculator | APPROVED | a weighted course grade built from assignments | a stack of graded papers, a small balance scale with notebooks of different sizes on each pan, a pencil and an apple on a desk | `public/toolkit/art/grade-calculator.webp` |
@@ -358,10 +358,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | LF001 | Cat Age Calculator | HOLD | a cat growing from kitten to senior | a small kitten and an older calm cat side by side on a cushion, a ball of yarn, a food bowl and a soft blanket | `public/toolkit/art/cat-age-calculator.webp` |
 | LF002 | Jeans Size Converter | HOLD | jeans sizes across countries | a folded pair of blue jeans, a tailor's measuring tape, a shopping bag and a small globe | `public/toolkit/art/jeans-size-converter.webp` |
 | LF003 | Gas Mark Converter | APPROVED | an oven dial in gas marks and degrees | a clay kitchen oven with a round dial without numbers, a small blue gas flame, a tray of baked bread rolls and an oven glove | `public/toolkit/art/gas-mark-converter.webp` |
-| LF004 | Recipe Scaler | HOLD | scaling a recipe for more guests | a clay mixing bowl with flour, two eggs, a measuring cup and a set of measuring spoons, a small stack of plates and a recipe card | `public/toolkit/art/recipe-scaler.webp` |
+| LF004 | Recipe Scaler | APPROVED | scaling a recipe for more guests | a clay mixing bowl with flour, two eggs, a measuring cup and a set of measuring spoons, a small stack of plates and a recipe card | `public/toolkit/art/recipe-scaler.webp` |
 | LF005 | Roast Cooking Time Calculator | HOLD | roasting a joint and checking it with a thermometer | a clay roast turkey in a roasting pan, a kitchen timer and a meat thermometer with a dial, an oven glove beside it | `public/toolkit/art/roast-cooking-time-calculator.webp` |
 | LF006 | Clothing Size Converter | APPROVED | clothing sizes across countries | a clay dress and a folded jacket on hangers, a tailor's measuring tape, size labels without text and a small globe | `public/toolkit/art/clothing-size-converter.webp` |
-| SV001 | Livret A Interest Calculator | HOLD | a regulated savings booklet earning interest fortnight by fortnight | a small blue savings booklet, a calendar page split into two halves, a stack of coins growing in steps and a piggy bank | `public/toolkit/art/livret-a-calculator.webp` |
+| SV001 | Livret A Interest Calculator | APPROVED | a regulated savings booklet earning interest fortnight by fortnight | a small blue savings booklet, a calendar page split into two halves, a stack of coins growing in steps and a piggy bank | `public/toolkit/art/livret-a-calculator.webp` |
 | SV002 | CETES Calculator | APPROVED | short term government bonds bought below face value | a row of small paper certificates with a 10 marked on them, a stack of coins, an hourglass and a calendar page | `public/toolkit/art/cetes-calculator.webp` |
 | SV003 | CDB Calculator (Percentage of the CDI) | HOLD | a bank deposit growing a little every business day | a bank building, a small jar of coins growing day by day, a desk calendar with business days ticked and a rising line | `public/toolkit/art/cdb-cdi-calculator.webp` |
 | MA001 | Fraction Calculator | HOLD | Adding fractions | a round pie cut into quarters beside a pie cut into halves, one slice lifted out, a small clay fork | `public/toolkit/art/fraction-calculator.webp` |
@@ -398,7 +398,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | SN004 | Kinetic Energy Calculator | HOLD | energy that grows with the square of speed | a small toy car rolling down a ramp with motion lines, a ball in mid air and a stopwatch | `public/toolkit/art/kinetic-energy-calculator.webp` |
 | SN005 | Wavelength and Frequency Calculator | HOLD | waves of light and sound measured by length and frequency | a glass prism splitting a light beam into a rainbow fan, a wavy ribbon and a small radio antenna | `public/toolkit/art/wavelength-frequency-calculator.webp` |
 | SN006 | Ohm's Law Calculator | HOLD | voltage, current and resistance in a simple circuit | a battery connected by curly wires to a resistor and a small glowing light bulb, with a handheld multimeter beside them | `public/toolkit/art/ohms-law-calculator.webp` |
-| SN007 | Watt-Hour Calculator | HOLD | battery capacity and how long a device runs | a power bank with a cable charging a phone, a laptop and a battery icon shaped block with a small clock | `public/toolkit/art/watt-hour-calculator.webp` |
+| SN007 | Watt-Hour Calculator | APPROVED | battery capacity and how long a device runs | a power bank with a cable charging a phone, a laptop and a battery icon shaped block with a small clock | `public/toolkit/art/watt-hour-calculator.webp` |
 | SN008 | Force Calculator | HOLD | force, mass and acceleration, and weight on other worlds | a hand pushing a small cart, a spring scale with a weight hanging from it and a small moon and red planet in the background | `public/toolkit/art/force-calculator.webp` |
 | SN009 | One-Rep Max Calculator | APPROVED | estimating the heaviest single lift from a set | a barbell with round weight plates on a rack, a pair of lifting gloves and a small notebook with tick marks | `public/toolkit/art/one-rep-max-calculator.webp` |
 | SN010 | Half-Life Calculator | HOLD | an amount that halves again and again over time | a row of glass jars each half as full as the one before, an hourglass and a small fossil shell | `public/toolkit/art/half-life-calculator.webp` |
@@ -408,7 +408,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | NB002 | Binary to Text Converter | APPROVED | letters turning into bytes | clay letter tiles without markings sliding into a row of small light bulbs, some lit and some off | `public/toolkit/art/binary-to-text-converter.webp` |
 | NB003 | Unix Timestamp Converter | HOLD | a running count of seconds since an epoch | a clay stopwatch beside a desk calendar with blank pages and a small globe | `public/toolkit/art/unix-timestamp-converter.webp` |
 | NB004 | IP Subnet Calculator | APPROVED | a network split into smaller subnets | a clay network router with cables branching to four small boxes, each a different colour | `public/toolkit/art/ip-subnet-calculator.webp` |
-| NB005 | Leap Year Checker | HOLD | the extra day of a leap year | a clay desk calendar with one extra page sticking out, a small frog leaping over it | `public/toolkit/art/leap-year-checker.webp` |
+| NB005 | Leap Year Checker | APPROVED | the extra day of a leap year | a clay desk calendar with one extra page sticking out, a small frog leaping over it | `public/toolkit/art/leap-year-checker.webp` |
 | NB006 | Character Counter | HOLD | counting the characters of a message | a clay speech bubble on a smartphone with a small tally counter and a pencil | `public/toolkit/art/character-counter.webp` |
 | NB007 | Number to Words Converter | HOLD | writing a number out in words on a cheque | a blank clay cheque with a fountain pen and a few loose counting blocks | `public/toolkit/art/number-to-words-converter.webp` |
 | NB008 | HEX Color Converter | HOLD | colour codes and contrast | a clay paint palette with colour swatches, a small eyedropper and a black and a white card | `public/toolkit/art/hex-color-converter.webp` |
@@ -440,7 +440,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | AL007 | Long Multiplication Calculator | HOLD | Multiplying in columns | neat clay columns of stacked blocks of different heights on a squared board, small arrows carrying a block from one column to the next | `public/toolkit/art/long-multiplication-calculator.webp` |
 | AL008 | Expanded Form Calculator | HOLD | Place value | clay place value blocks: a large cube, flat squares, rods and small unit cubes laid out in a row from big to small | `public/toolkit/art/expanded-form-calculator.webp` |
 | AL009 | Matrix Calculator | HOLD | Grids of numbers | a square clay tray divided into a neat grid of small compartments holding round beads, a second tray tilted beside it | `public/toolkit/art/matrix-calculator.webp` |
-| AL010 | Cubic Equation Solver | HOLD | Solving a cubic | an S shaped clay curve winding over a flat ground line and crossing it at three points marked by small flags | `public/toolkit/art/cubic-equation-solver.webp` |
+| AL010 | Cubic Equation Solver | APPROVED | Solving a cubic | an S shaped clay curve winding over a flat ground line and crossing it at three points marked by small flags | `public/toolkit/art/cubic-equation-solver.webp` |
 | NW001 | Combinations and Permutations Calculator | HOLD | choosing and arranging items | a row of colourful clay balls in a tray, a small clay lottery drum and three podium blocks of different heights | `public/toolkit/art/combinations-permutations-calculator.webp` |
 | NW002 | Probability Calculator | HOLD | chance and repeated trials | a clay coin mid flip, a clay die and a small clay bar chart shaped like a bell | `public/toolkit/art/probability-calculator.webp` |
 | NW003 | Confidence Interval Calculator | HOLD | an estimate with a margin around it | a clay target board with a dart near the centre, a bracket shaped clay band around it and a small clay clipboard | `public/toolkit/art/confidence-interval-calculator.webp` |
@@ -460,9 +460,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | SH009 | Rhombus Calculator | HOLD | a rhombus and its diagonals | a clay kite shaped tile with crossing strings for the diagonals and a protractor | `public/toolkit/art/rhombus-calculator.webp` |
 | SH010 | Distance Between Points Calculator | HOLD | the straight line between two points | two clay pins on a grid board joined by a taut string, with a ruler alongside | `public/toolkit/art/distance-between-points-calculator.webp` |
 | SH011 | Line Intersection Calculator | HOLD | two lines crossing | two clay rods crossing on a grid board with a small marker bead where they meet | `public/toolkit/art/line-intersection-calculator.webp` |
-| SH012 | Coordinate Converter | HOLD | latitude and longitude on a globe | a clay globe with lines of latitude and longitude and a small location pin | `public/toolkit/art/coordinate-converter.webp` |
-| SH013 | Bearing Calculator | HOLD | direction across the globe | a clay compass beside a globe with a curved string between two pins | `public/toolkit/art/bearing-calculator.webp` |
-| SH014 | Scale Calculator | HOLD | maps and scale models | a folded clay map, a small model train carriage and a ruler side by side | `public/toolkit/art/scale-calculator.webp` |
+| SH012 | Coordinate Converter | APPROVED | latitude and longitude on a globe | a clay globe with lines of latitude and longitude and a small location pin | `public/toolkit/art/coordinate-converter.webp` |
+| SH013 | Bearing Calculator | APPROVED | direction across the globe | a clay compass beside a globe with a curved string between two pins | `public/toolkit/art/bearing-calculator.webp` |
+| SH014 | Scale Calculator | APPROVED | maps and scale models | a folded clay map, a small model train carriage and a ruler side by side | `public/toolkit/art/scale-calculator.webp` |
 | PH001 | Potential Energy Calculator | HOLD | energy stored by lifting and by springs | a weight raised on a rope above a small platform, a coiled spring, a stylised planet and moon | `public/toolkit/art/potential-energy-calculator.webp` |
 | PH002 | Free Fall Calculator | HOLD | how fast and how long things fall | a ball falling past a tall measuring pole with motion trails, a stopwatch, a small stylised moon | `public/toolkit/art/free-fall-calculator.webp` |
 | PH003 | Average Velocity Calculator | HOLD | average speed over a trip in legs | a winding road split into two coloured sections, a small car, a stopwatch and a flag at the finish | `public/toolkit/art/average-velocity-calculator.webp` |
@@ -497,10 +497,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | CD001 | QR Code Generator | HOLD | a phone scanning a printed square code | a smartphone camera framing a black and white square pattern on a card | `public/toolkit/art/qr-code-generator.webp` |
 | CD002 | Barcode Generator | HOLD | a parcel label with bars | a cardboard box with a striped label and a handheld scanner | `public/toolkit/art/barcode-generator.webp` |
 | AC001 | Future Value Calculator | HOLD | money growing over time with regular payments | a row of coin stacks getting taller from left to right, a small calendar and a piggy bank | `public/toolkit/art/future-value-calculator.webp` |
-| AC002 | NPV Calculator | HOLD | future cash brought back to today | a timeline with coin stacks at each year shrinking as they slide back toward a small building, an hourglass | `public/toolkit/art/npv-calculator.webp` |
+| AC002 | NPV Calculator | APPROVED | future cash brought back to today | a timeline with coin stacks at each year shrinking as they slide back toward a small building, an hourglass | `public/toolkit/art/npv-calculator.webp` |
 | AC003 | Depreciation Calculator | APPROVED | an asset losing value year by year | a delivery van beside a descending staircase of blocks, a small ledger book | `public/toolkit/art/depreciation-calculator.webp` |
-| AC004 | Basis Point Calculator | HOLD | tiny moves in an interest rate | a large percent sign split into a fine grid of one hundred little squares, a magnifying glass over one square | `public/toolkit/art/basis-point-calculator.webp` |
-| AC005 | Rule of 72 Calculator | HOLD | money doubling | one coin stack beside a stack twice as tall, an hourglass and a small number 72 sign | `public/toolkit/art/rule-of-72-calculator.webp` |
+| AC004 | Basis Point Calculator | APPROVED | tiny moves in an interest rate | a large percent sign split into a fine grid of one hundred little squares, a magnifying glass over one square | `public/toolkit/art/basis-point-calculator.webp` |
+| AC005 | Rule of 72 Calculator | APPROVED | money doubling | one coin stack beside a stack twice as tall, an hourglass and a small number 72 sign | `public/toolkit/art/rule-of-72-calculator.webp` |
 | AC006 | Payback Period Calculator | HOLD | an investment paying for itself | a bucket being filled by coins dropping in year by year up to a marked line, a small calendar | `public/toolkit/art/payback-period-calculator.webp` |
 | AC007 | Bond Yield Calculator | HOLD | the yield of a bond | a decorated bond certificate with coupons along the edge, a few coins, a small upward arrow | `public/toolkit/art/bond-yield-calculator.webp` |
 | AC008 | Friction Calculator | HOLD | friction holding and sliding | a wooden crate on a ramp with a protractor arc at the base, small arrows along the surface | `public/toolkit/art/friction-calculator.webp` |
@@ -515,7 +515,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | MP101 | Factorial Calculator | APPROVED | Factorials | a row of clay blocks numbered from 1 to 5 stacked into a tall tower that grows quickly, a small exclamation mark sign | `public/toolkit/art/factorial-calculator.webp` |
 | MP102 | Day of the Week Calculator | APPROVED | The weekday of a date | a clay desk calendar with one day circled, seven small coloured pegs in a row for the days of the week | `public/toolkit/art/day-of-the-week-calculator.webp` |
 | MP103 | Percent Difference Calculator | HOLD | Comparing two values | two clay measuring cylinders filled to different levels with a small arrow and a percent sign between them | `public/toolkit/art/percent-difference-calculator.webp` |
-| MP104 | Exponential Growth Calculator | HOLD | Exponential growth | a clay curve rising faster and faster over a grid, small seedlings growing into a dense bush along it | `public/toolkit/art/exponential-growth-calculator.webp` |
+| MP104 | Exponential Growth Calculator | APPROVED | Exponential growth | a clay curve rising faster and faster over a grid, small seedlings growing into a dense bush along it | `public/toolkit/art/exponential-growth-calculator.webp` |
 | MP105 | Pyramid Calculator | HOLD | Pyramids | a square clay pyramid with one face coloured, a ruler standing beside it to show the height | `public/toolkit/art/pyramid-calculator.webp` |
 | MP106 | Surface Area Calculator | HOLD | Surface area of solids | a clay sphere, cube, cylinder and cone in a row, one of them partly wrapped in patterned paper | `public/toolkit/art/surface-area-calculator.webp` |
 | MP107 | Angle Converter | APPROVED | Measuring angles | a clay protractor with an angle marked by two arms, a small circle divided into slices | `public/toolkit/art/angle-converter.webp` |
@@ -523,20 +523,20 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | MP109 | Arithmetic Sequence Calculator | HOLD | Number patterns | a staircase of clay blocks where each step is the same height taller, small numbered flags on the steps | `public/toolkit/art/arithmetic-sequence-calculator.webp` |
 | MP110 | P-Value Calculator | APPROVED | Testing a result | a clay bell curve with one tail coloured, a small flag standing at the cut off point | `public/toolkit/art/p-value-calculator.webp` |
 | MP111 | Percentile Calculator | APPROVED | Where a value ranks | a row of clay figures lined up by height with one figure highlighted, a small ruler beside them | `public/toolkit/art/percentile-calculator.webp` |
-| MP112 | Quartile Calculator | HOLD | Splitting data into four | a clay box plot with a box, a middle line and two whiskers, small dots beyond one whisker | `public/toolkit/art/quartile-calculator.webp` |
+| MP112 | Quartile Calculator | APPROVED | Splitting data into four | a clay box plot with a box, a middle line and two whiskers, small dots beyond one whisker | `public/toolkit/art/quartile-calculator.webp` |
 | MP113 | Ellipse Calculator | HOLD | Ellipses | an oval clay running track with two small pins inside it marking the foci, a string looped around them | `public/toolkit/art/ellipse-calculator.webp` |
 | MP114 | Expected Value Calculator | HOLD | Average outcome of a game | a clay die and a small spinner with coloured sections next to a stack of coins | `public/toolkit/art/expected-value-calculator.webp` |
 | MP115 | Vector Calculator | HOLD | Vectors in space | two clay arrows starting from the same corner of a small cube frame, an arc between them | `public/toolkit/art/vector-calculator.webp` |
-| SX001 | T-Test Calculator | HOLD | comparing two group means | two clay bell curves side by side with a small gap between their peaks, a clay ruler measuring the gap and a clay magnifying glass | `public/toolkit/art/t-test-calculator.webp` |
+| SX001 | T-Test Calculator | APPROVED | comparing two group means | two clay bell curves side by side with a small gap between their peaks, a clay ruler measuring the gap and a clay magnifying glass | `public/toolkit/art/t-test-calculator.webp` |
 | SX002 | Odds Calculator | HOLD | odds and chance in different formats | a clay die, a clay coin and a small clay balance scale with weighted pans of different heights | `public/toolkit/art/odds-calculator.webp` |
 | SX003 | Bayes’ Theorem Calculator | HOLD | updating a belief with evidence | a clay envelope passing through a clay filter funnel into two small clay trays, one fuller than the other | `public/toolkit/art/bayes-theorem-calculator.webp` |
 | SX004 | Central Limit Theorem Calculator | HOLD | many sample averages forming a bell | several small clay jars of marbles and a smooth clay bell curve hill built from stacked marbles | `public/toolkit/art/central-limit-theorem-calculator.webp` |
-| SX005 | Coefficient of Variation Calculator | HOLD | spread relative to the average | two clay rulers of different lengths with small clay markers scattered around their centres | `public/toolkit/art/coefficient-of-variation-calculator.webp` |
+| SX005 | Coefficient of Variation Calculator | APPROVED | spread relative to the average | two clay rulers of different lengths with small clay markers scattered around their centres | `public/toolkit/art/coefficient-of-variation-calculator.webp` |
 | SX006 | Correlation Coefficient Calculator | APPROVED | two quantities moving together | a clay grid board with clay dots rising diagonally from the lower left to the upper right | `public/toolkit/art/correlation-coefficient-calculator.webp` |
 | SX007 | Linear Regression Calculator | APPROVED | a straight line through scattered points | a clay board with scattered clay dots and a straight clay rod laid through the middle of them | `public/toolkit/art/linear-regression-calculator.webp` |
 | SX008 | Empirical Rule Calculator | HOLD | nested bands under a bell curve | a clay bell curve hill with three nested coloured clay bands under it, widest at the base | `public/toolkit/art/empirical-rule-calculator.webp` |
 | SX009 | Margin of Error Calculator | HOLD | a survey estimate with a band around it | a clay clipboard with tick boxes and a clay bar with a bracket shaped band around its top | `public/toolkit/art/margin-of-error-calculator.webp` |
-| SX010 | Sample Size Calculator | HOLD | how many people to ask | a group of small clay figures with a few highlighted ones stepping forward and a clay clipboard | `public/toolkit/art/sample-size-calculator.webp` |
+| SX010 | Sample Size Calculator | APPROVED | how many people to ask | a group of small clay figures with a few highlighted ones stepping forward and a clay clipboard | `public/toolkit/art/sample-size-calculator.webp` |
 | SX011 | Standard Error Calculator | HOLD | how much a sample average varies | a clay target with several clay darts clustered tightly near the centre and a small clay ruler | `public/toolkit/art/standard-error-calculator.webp` |
 | SX012 | Sum of Squares Calculator | HOLD | squares added together | a row of clay square tiles of growing sizes stacked into a small staircase | `public/toolkit/art/sum-of-squares-calculator.webp` |
 | SX013 | Outlier Calculator | HOLD | one value far from the rest | a neat row of matching clay balls with one larger clay ball sitting far off to the side | `public/toolkit/art/outlier-calculator.webp` |
@@ -555,7 +555,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | PM011 | Lever Calculator | HOLD | lifting a heavy load with a lever | a long bar on a triangular fulcrum lifting a heavy stone block, a seesaw, a wheelbarrow | `public/toolkit/art/lever-calculator.webp` |
 | PM012 | Terminal Velocity Calculator | HOLD | the top speed of a falling object | a baseball and a feather falling with air flow lines, a small parachute, a speed gauge | `public/toolkit/art/terminal-velocity-calculator.webp` |
 | PM013 | Thermal Expansion Calculator | HOLD | materials growing when heated | a railway track with an expansion gap, a thermometer, a metal bar with arrows on both ends, a kettle | `public/toolkit/art/thermal-expansion-calculator.webp` |
-| PW001 | Earth Curvature Calculator | HOLD | the curve of the sea hiding the base of a distant island | a calm sea with a curved horizon, a small lighthouse and a distant island whose base is hidden, and a person on a beach with binoculars | `public/toolkit/art/earth-curvature-calculator.webp` |
+| PW001 | Earth Curvature Calculator | APPROVED | the curve of the sea hiding the base of a distant island | a calm sea with a curved horizon, a small lighthouse and a distant island whose base is hidden, and a person on a beach with binoculars | `public/toolkit/art/earth-curvature-calculator.webp` |
 | PW002 | Three Phase Current Calculator | HOLD | three wires carrying power to a motor | an electric motor connected by three coloured cables to a grey distribution box, with a clamp meter around one cable | `public/toolkit/art/three-phase-current-calculator.webp` |
 | PW003 | Wire Size Calculator | HOLD | choosing a thicker cable for a long run | a row of copper cables of increasing thickness, a cable drum and a wire stripper on a workbench | `public/toolkit/art/wire-size-calculator.webp` |
 | PW004 | Time Dilation Calculator | HOLD | clocks running at different rates in space | a small rocket with a glowing trail beside two round clocks, one stretched, and a blue planet in the background | `public/toolkit/art/time-dilation-calculator.webp` |
@@ -571,7 +571,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | CG001 | Concentration Calculator | HOLD | how strong a solution is | a clay measuring flask of coloured liquid, a small pile of salt crystals on a spoon and a balance scale | `public/toolkit/art/concentration-calculator.webp` |
 | CG002 | Percent Yield Calculator | HOLD | what a reaction really makes compared with the maximum | a clay beaker pouring crystals onto a scale next to a slightly fuller ghost beaker outline and a small flask | `public/toolkit/art/percent-yield-calculator.webp` |
 | CG003 | Molality Calculator | HOLD | solute dissolved in a kilogram of solvent | a clay balance with a jug of water on one pan and a small heap of sugar cubes on the other | `public/toolkit/art/molality-calculator.webp` |
-| CG004 | Boiling Point Calculator | HOLD | water boiling at sea level and in the mountains | a clay pot of bubbling water on a camping stove in front of snowy mountain peaks, a thermometer beside it | `public/toolkit/art/boiling-point-calculator.webp` |
+| CG004 | Boiling Point Calculator | APPROVED | water boiling at sea level and in the mountains | a clay pot of bubbling water on a camping stove in front of snowy mountain peaks, a thermometer beside it | `public/toolkit/art/boiling-point-calculator.webp` |
 | CG005 | Mole Fraction Calculator | HOLD | the share of each substance in a mixture | clay spheres in three colours mixed in a glass jar, a few of each lined up beside it | `public/toolkit/art/mole-fraction-calculator.webp` |
 | CG006 | Annulus Calculator | HOLD | a flat ring between two circles | a clay metal washer, a round garden path around a pond and a ring shaped donut | `public/toolkit/art/annulus-calculator.webp` |
 | CG007 | Capsule Calculator | HOLD | a cylinder with round ends | a clay pill capsule, a long tank with round ends and a ruler beside them | `public/toolkit/art/capsule-calculator.webp` |
@@ -583,9 +583,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | XA001 | Average Rate of Change Calculator | HOLD | A curve with a straight secant line joining two points on it | a smooth clay curve on a board, two round clay beads on the curve joined by a straight clay rod, a small ruler | `public/toolkit/art/average-rate-of-change-calculator.webp` |
 | XA002 | Coterminal Angle Calculator | HOLD | An angle that wraps around a circle more than once and ends on the same side | a clay protractor disc, a clay arrow pointing from the centre, a spiral ribbon winding twice around the disc | `public/toolkit/art/coterminal-angle-calculator.webp` |
 | XA003 | Parabola Calculator | HOLD | A parabola with its focus point and directrix line | a clay U shaped arch, a small glowing clay bead inside the arch, a flat clay bar beneath it, a dotted clay axis | `public/toolkit/art/parabola-calculator.webp` |
-| XA004 | Point Slope Form Calculator | HOLD | A straight line through a point with a marked slope | a clay grid board, a straight clay rod across it, a round clay pin on the rod, a small clay step triangle under the rod | `public/toolkit/art/point-slope-form-calculator.webp` |
-| XA005 | Law of Sines Calculator | HOLD | Two different triangles sharing one side and one angle | two clay triangles in different colours sharing a base and a corner, a swinging clay stick showing two positions | `public/toolkit/art/law-of-sines-calculator.webp` |
-| XA006 | Absolute Value Calculator | HOLD | Distances from zero on a number line | a clay number line strip, a central clay peg, two clay markers at equal distances on both sides, two matching clay arcs | `public/toolkit/art/absolute-value-calculator.webp` |
+| XA004 | Point Slope Form Calculator | APPROVED | A straight line through a point with a marked slope | a clay grid board, a straight clay rod across it, a round clay pin on the rod, a small clay step triangle under the rod | `public/toolkit/art/point-slope-form-calculator.webp` |
+| XA005 | Law of Sines Calculator | APPROVED | Two different triangles sharing one side and one angle | two clay triangles in different colours sharing a base and a corner, a swinging clay stick showing two positions | `public/toolkit/art/law-of-sines-calculator.webp` |
+| XA006 | Absolute Value Calculator | APPROVED | Distances from zero on a number line | a clay number line strip, a central clay peg, two clay markers at equal distances on both sides, two matching clay arcs | `public/toolkit/art/absolute-value-calculator.webp` |
 | XA007 | FOIL Calculator | HOLD | Two binomials multiplied term by term into four parts | two clay bars of two blocks each, four curved clay arrows linking the blocks, a clay tray with four tiles | `public/toolkit/art/foil-calculator.webp` |
 | XA008 | Hyperbolic Functions Calculator | HOLD | A hanging chain curve and a hyperbola | a clay chain hanging between two clay posts in a smooth curve, two clay hyperbola arcs on a board | `public/toolkit/art/hyperbolic-functions-calculator.webp` |
 | XA009 | Quaternion Calculator | HOLD | A 3D object rotated about an axis | a clay cube on a clay rod axis, three coloured clay axis arrows, a curved clay arrow around the rod showing the turn | `public/toolkit/art/quaternion-calculator.webp` |
@@ -604,7 +604,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | BZ001 | Bond Price Calculator | APPROVED | what a bond is worth today | a clay bond certificate with a coupon strip, a small stack of clay coins and a downward sloping clay line | `public/toolkit/art/bond-price-calculator.webp` |
 | BZ002 | Cap Rate Calculator | HOLD | income against the value of a building | a small clay apartment building beside a clay coin stack and a clay percent sign | `public/toolkit/art/cap-rate-calculator.webp` |
 | BZ003 | Gross Rent Multiplier Calculator | HOLD | price as a multiple of rent | a clay house beside ten small clay rent envelopes in a row | `public/toolkit/art/gross-rent-multiplier-calculator.webp` |
-| BZ004 | Loan to Value Calculator | HOLD | the loan against the home value | a clay house on a balance scale with a clay key and a stack of clay coins on the other side | `public/toolkit/art/loan-to-value-calculator.webp` |
+| BZ004 | Loan to Value Calculator | APPROVED | the loan against the home value | a clay house on a balance scale with a clay key and a stack of clay coins on the other side | `public/toolkit/art/loan-to-value-calculator.webp` |
 | BZ005 | Net Effective Rent Calculator | HOLD | rent averaged over a lease with free months | a clay calendar with one month marked free, a clay door key and a clay coin | `public/toolkit/art/net-effective-rent-calculator.webp` |
 | BZ006 | Real Estate Commission Calculator | APPROVED | a sale price split into fees | a clay house with a sold sign and a clay coin pile split into two smaller piles | `public/toolkit/art/real-estate-commission-calculator.webp` |
 | BZ007 | Stock Profit Calculator | HOLD | buying low and selling higher | a rising clay chart line with two clay markers and a small clay coin purse | `public/toolkit/art/stock-profit-calculator.webp` |
@@ -633,30 +633,30 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | BP001 | Pipe Volume Calculator | HOLD | how much water a pipe holds | a cut-away copper pipe filled with water, a measuring jug and a tape measure along its length | `public/toolkit/art/pipe-volume-calculator.webp` |
 | BP002 | Concrete Block Calculator | APPROVED | counting blocks for a wall | a half built wall of grey concrete blocks with a trowel and a stack of blocks beside it | `public/toolkit/art/concrete-block-calculator.webp` |
 | BP003 | Flooring Calculator | HOLD | boxes of flooring for rooms | a floor plan of two rooms with laminate planks being laid and a few boxes of planks | `public/toolkit/art/flooring-calculator.webp` |
-| BP004 | Grade Percentage Calculator | HOLD | the steepness of a road or ramp | a road climbing a hill with a triangle showing rise and run and a grade sign | `public/toolkit/art/grade-percentage-calculator.webp` |
+| BP004 | Grade Percentage Calculator | APPROVED | the steepness of a road or ramp | a road climbing a hill with a triangle showing rise and run and a grade sign | `public/toolkit/art/grade-percentage-calculator.webp` |
 | BP005 | Lumber Weight Calculator | HOLD | how heavy a stack of lumber is | a stack of boards on a scale with wood grain end cuts of different species | `public/toolkit/art/lumber-weight-calculator.webp` |
 | BP006 | Retaining Wall Calculator | HOLD | blocks and gravel for a garden retaining wall | a stepped garden with a block retaining wall, gravel behind it and cap blocks on top | `public/toolkit/art/retaining-wall-calculator.webp` |
-| BP007 | Wall Framing Calculator | HOLD | studs and plates of a framed wall | a timber wall frame with evenly spaced studs, top and bottom plates and a window opening | `public/toolkit/art/wall-framing-calculator.webp` |
+| BP007 | Wall Framing Calculator | APPROVED | studs and plates of a framed wall | a timber wall frame with evenly spaced studs, top and bottom plates and a window opening | `public/toolkit/art/wall-framing-calculator.webp` |
 | BP008 | Angle of Elevation Calculator | HOLD | measuring a tree by its angle | a person looking up at a tall tree with a dashed line of sight and an angle arc | `public/toolkit/art/angle-of-elevation-calculator.webp` |
-| BP009 | CFM Calculator | HOLD | air changes in a room | a room with a ceiling fan and an extractor vent with airflow arrows circulating | `public/toolkit/art/cfm-calculator.webp` |
-| BP010 | Concrete Weight Calculator | HOLD | how much a concrete slab weighs | a concrete slab on a large scale with a reinforcement mesh and a cement mixer | `public/toolkit/art/concrete-weight-calculator.webp` |
+| BP009 | CFM Calculator | APPROVED | air changes in a room | a room with a ceiling fan and an extractor vent with airflow arrows circulating | `public/toolkit/art/cfm-calculator.webp` |
+| BP010 | Concrete Weight Calculator | APPROVED | how much a concrete slab weighs | a concrete slab on a large scale with a reinforcement mesh and a cement mixer | `public/toolkit/art/concrete-weight-calculator.webp` |
 | BP011 | Spiral Staircase Calculator | HOLD | planning a spiral staircase | a spiral staircase around a central pole seen from above and from the side | `public/toolkit/art/spiral-staircase-calculator.webp` |
 | BP012 | Arch Calculator | HOLD | the curve of a circular arch | a brick arch over a doorway with its circle centre and radius line drawn in | `public/toolkit/art/arch-calculator.webp` |
 | BP013 | Baluster Calculator | HOLD | spacing balusters on a railing | a deck railing between two posts with evenly spaced balusters and a ruler | `public/toolkit/art/baluster-calculator.webp` |
 | BP014 | Carpet Calculator | HOLD | carpet off the roll for rooms | a carpet roll being unrolled across a room plan with a cutting knife | `public/toolkit/art/carpet-calculator.webp` |
 | BP015 | Deck Stain Calculator | HOLD | staining a wooden deck | a wooden deck half stained with a brush, a roller tray and a can of stain | `public/toolkit/art/deck-stain-calculator.webp` |
-| BP016 | Metal Weight Calculator | HOLD | the weight of metal bars and plates | steel plates, round bars and square tubes stacked next to a hanging scale | `public/toolkit/art/metal-weight-calculator.webp` |
+| BP016 | Metal Weight Calculator | APPROVED | the weight of metal bars and plates | steel plates, round bars and square tubes stacked next to a hanging scale | `public/toolkit/art/metal-weight-calculator.webp` |
 | BP017 | Soil Calculator | HOLD | filling raised beds and pots with soil | a wooden raised bed and round planters with bags of soil and a garden shovel | `public/toolkit/art/soil-calculator.webp` |
 | BP018 | Grass Seed Calculator | HOLD | seed for a new lawn | a hand spreader scattering grass seed on fresh soil with a bag of seed beside it | `public/toolkit/art/grass-seed-calculator.webp` |
 | BP019 | Capacitance Calculator | HOLD | how much charge a capacitor stores | two parallel metal plates with a gap and field lines, beside small electronic capacitors | `public/toolkit/art/capacitance-calculator.webp` |
 | BP020 | Impulse Calculator | HOLD | force over a short time changes momentum | a bat striking a baseball with motion lines and a short timer | `public/toolkit/art/impulse-calculator.webp` |
 | BP021 | Normal Force Calculator | HOLD | how hard a surface pushes back | a box resting on a tilted ramp with arrows for weight, normal force and friction | `public/toolkit/art/normal-force-calculator.webp` |
-| BP022 | Displacement Calculator | HOLD | how far something moves while it speeds up | a cart on a straight track with distance markers and a speed arrow growing longer | `public/toolkit/art/displacement-calculator.webp` |
+| BP022 | Displacement Calculator | APPROVED | how far something moves while it speeds up | a cart on a straight track with distance markers and a speed arrow growing longer | `public/toolkit/art/displacement-calculator.webp` |
 | BP023 | Joules to Volts Calculator | HOLD | energy per charge is voltage | a battery, a voltmeter and charges flowing along a wire with small energy sparks | `public/toolkit/art/joules-to-volts-calculator.webp` |
 | BP024 | Lumens to Watts Calculator | HOLD | light output against power used | an old incandescent bulb next to an LED bulb with light rays and a small power meter | `public/toolkit/art/lumens-to-watts-calculator.webp` |
 | BP025 | Resistance Calculator | HOLD | the resistance of a wire | a coil of copper wire, an ohmmeter and resistors arranged in series and in parallel | `public/toolkit/art/resistance-calculator.webp` |
 | BP026 | Engine Horsepower Calculator | HOLD | engine power from torque and speed | a car engine on a test stand with a rev counter and a torque wrench | `public/toolkit/art/engine-horsepower-calculator.webp` |
-| BP027 | Horsepower Calculator | HOLD | power as work done over time | a horse lifting a weight with a pulley next to a stopwatch | `public/toolkit/art/horsepower-calculator.webp` |
+| BP027 | Horsepower Calculator | APPROVED | power as work done over time | a horse lifting a weight with a pulley next to a stopwatch | `public/toolkit/art/horsepower-calculator.webp` |
 | BP028 | Earthquake Energy Calculator | HOLD | the energy of earthquakes | a seismograph drawing jagged waves next to a cracked ground cross section | `public/toolkit/art/earthquake-energy-calculator.webp` |
 | BP029 | Battery Life Calculator | HOLD | how long a battery lasts | a battery with a level indicator connected to a small sensor and a calendar | `public/toolkit/art/battery-life-calculator.webp` |
 | BP030 | Musical Note Frequency Calculator | HOLD | the pitch of musical notes | a piano keyboard with sound waves rising from the keys and a tuning fork | `public/toolkit/art/musical-note-frequency-calculator.webp` |
@@ -710,19 +710,19 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | RU009 | Plusvalía Municipal Calculator (Spain, IIVTNU) | HOLD | a town tax on the rise in value of land when a home changes hands | a small Spanish style house, a land plot outline, a town hall building and a stack of coins | `public/toolkit/art/plusvalia-municipal-calculator.webp` |
 | HE001 | Solar Panel Calculator | APPROVED | Solar panels on the roof of a home | a small house with blue solar panels on a sloped roof, a bright sun and a small inverter box on the wall | `public/toolkit/art/solar-panel-calculator.webp` |
 | HE002 | Insulation Calculator | APPROVED | Insulating the attic of a home | an attic floor with rolls of insulation batts between joists, a stack of rigid foam boards and a tape measure | `public/toolkit/art/insulation-calculator.webp` |
-| HE003 | Grout Calculator | HOLD | Grouting a tiled floor | square floor tiles with joints, a rubber grout float, a bucket of mixed grout and a sponge | `public/toolkit/art/grout-calculator.webp` |
+| HE003 | Grout Calculator | APPROVED | Grouting a tiled floor | square floor tiles with joints, a rubber grout float, a bucket of mixed grout and a sponge | `public/toolkit/art/grout-calculator.webp` |
 | HE004 | Lumber Calculator | HOLD | Buying lumber for a home project | a neat stack of long wooden boards, a tape measure, a carpenter's pencil and a saw | `public/toolkit/art/lumber-calculator.webp` |
 | HE005 | Shiplap Calculator | HOLD | Putting shiplap on a living room wall | a wall of white horizontal shiplap boards with a window, a level, a nail gun and a few spare boards | `public/toolkit/art/shiplap-calculator.webp` |
 | HE006 | LED Savings Calculator | HOLD | Switching home lighting to LED | an old glowing incandescent bulb next to a modern LED bulb, a ceiling lamp and an electricity meter | `public/toolkit/art/led-savings-calculator.webp` |
 | SZ001 | VO2 Max Calculator | APPROVED | oxygen uptake during running | a pair of running shoes, a stopwatch with a blank face, a running track lane and a small heart shape | `public/toolkit/art/vo2-max-calculator.webp` |
-| SZ002 | Ski Size Calculator | HOLD | choosing ski length against body height | a pair of skis standing upright next to a simple figure, ski poles and a snowy mountain | `public/toolkit/art/ski-size-calculator.webp` |
+| SZ002 | Ski Size Calculator | APPROVED | choosing ski length against body height | a pair of skis standing upright next to a simple figure, ski poles and a snowy mountain | `public/toolkit/art/ski-size-calculator.webp` |
 | SZ003 | Bike Size Calculator | HOLD | matching a bicycle frame to the rider | a bicycle frame, a tape measure, a small kids bike with stabilisers and a helmet | `public/toolkit/art/bike-size-calculator.webp` |
 | TM001 | Wet Bulb Temperature Calculator | APPROVED | a thermometer with a wet wick cooling in warm humid air | two glass thermometers side by side, one wrapped in a damp cloth wick dipping into a small water cup, a few water droplets and a soft sun, no text or digits | `public/toolkit/art/wet-bulb-temperature-calculator.webp` |
 | TM002 | Letters to Numbers Converter | APPROVED | decoding a secret message where letters become numbers | wooden alphabet blocks with blank faces next to a row of round counting beads, a magnifying glass and a small sealed envelope, no text or digits | `public/toolkit/art/letters-to-numbers-converter.webp` |
 | TM003 | Digit Sum Calculator | HOLD | adding up the digits of a long number | a long strip of blank number tiles folding into a small stack that ends in a single glowing tile, with a little abacus beside it, no text or digits | `public/toolkit/art/digit-sum-calculator.webp` |
 | TM004 | Long Subtraction Calculator | HOLD | column subtraction with borrowing on paper | a sheet of squared paper with blank columns, a pencil, an eraser and small arrows of clay hopping from one column to the next, no text or digits | `public/toolkit/art/long-subtraction-calculator.webp` |
 | QA001 | Price to Earnings Ratio Calculator | APPROVED | what a share costs against its earnings | a clay share certificate on one pan of a balance and a small stack of clay coins on the other | `public/toolkit/art/price-to-earnings-ratio-calculator.webp` |
-| QA002 | Price to Book Ratio Calculator | HOLD | market price against book value | a clay price tag leaning on a closed clay ledger book | `public/toolkit/art/price-to-book-ratio-calculator.webp` |
+| QA002 | Price to Book Ratio Calculator | APPROVED | market price against book value | a clay price tag leaning on a closed clay ledger book | `public/toolkit/art/price-to-book-ratio-calculator.webp` |
 | QA003 | Price to Cash Flow Calculator | HOLD | price against the cash a business makes | a clay price tag beside a clay pipe pouring small clay coins | `public/toolkit/art/price-to-cash-flow-calculator.webp` |
 | QA004 | EPS Calculator | HOLD | profit shared out per share | a clay pie cut into equal slices, each slice holding one small clay coin | `public/toolkit/art/eps-calculator.webp` |
 | QA005 | Enterprise Value Calculator | HOLD | the price of a whole business | a small clay factory on a plate with a clay coin stack and a clay loan note, a cash pile taken off | `public/toolkit/art/enterprise-value-calculator.webp` |
@@ -734,17 +734,17 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QA011 | Goodwill Calculator | HOLD | the price above the net assets | a clay shop on a scale with a clay heart shaped tag added to one side | `public/toolkit/art/goodwill-calculator.webp` |
 | QA012 | Discounted Cash Flow Calculator | HOLD | future cash brought back to today | a row of clay coins getting smaller toward the front along a clay timeline | `public/toolkit/art/discounted-cash-flow-calculator.webp` |
 | QA013 | Perpetuity Calculator | HOLD | payments that never end | a clay coin rolling along an endless clay ribbon looping back | `public/toolkit/art/perpetuity-calculator.webp` |
-| QA014 | Black Scholes Calculator | HOLD | the price of an option | a clay ticket stub with a clay bell curve behind it and a clay calendar | `public/toolkit/art/black-scholes-calculator.webp` |
+| QA014 | Black Scholes Calculator | APPROVED | the price of an option | a clay ticket stub with a clay bell curve behind it and a clay calendar | `public/toolkit/art/black-scholes-calculator.webp` |
 | QA015 | Value at Risk Calculator | APPROVED | the loss at the edge of the curve | a clay bell curve with its left tail painted red and a small clay coin stack beside it | `public/toolkit/art/value-at-risk-calculator.webp` |
 | QA016 | CAPM Calculator | HOLD | return for market risk | a clay straight line rising from a small clay coin with dots placed along it | `public/toolkit/art/capm-calculator.webp` |
 | QA017 | Sharpe Ratio Calculator | HOLD | return per unit of risk | a clay mountain path with a clay climber and a clay flag, a measuring stick beside it | `public/toolkit/art/sharpe-ratio-calculator.webp` |
 | QA018 | Stock Split Calculator | HOLD | one share becoming several | a clay coin cut into three equal smaller coins on a clay board | `public/toolkit/art/stock-split-calculator.webp` |
 | QA019 | Expense Ratio Calculator | HOLD | fees taken each year | a clay jar of coins with a tiny clay tap dripping coins out at the bottom | `public/toolkit/art/expense-ratio-calculator.webp` |
-| QA020 | Taxable Equivalent Yield Calculator | HOLD | tax free against taxed income | two clay coin stacks, one with a clay tax bite taken out, the other whole | `public/toolkit/art/taxable-equivalent-yield-calculator.webp` |
+| QA020 | Taxable Equivalent Yield Calculator | APPROVED | tax free against taxed income | two clay coin stacks, one with a clay tax bite taken out, the other whole | `public/toolkit/art/taxable-equivalent-yield-calculator.webp` |
 | QB001 | Credit Utilization Calculator | APPROVED | card balances against their limits | three clay credit cards without markings, each with a clay bar gauge partly filled | `public/toolkit/art/credit-utilization-calculator.webp` |
 | QB002 | PMI Calculator | HOLD | insurance on a mortgage with a small down payment | a small clay house with a clay umbrella over it and a thin clay coin stack beside | `public/toolkit/art/pmi-calculator.webp` |
-| QB003 | Blended Rate Calculator | HOLD | several loan rates mixed into one | three clay jars of different heights pouring into one clay bowl | `public/toolkit/art/blended-rate-calculator.webp` |
-| QB004 | Balloon Payment Calculator | HOLD | small payments and one big one at the end | a row of small clay coins ending in a large clay balloon tied to a coin | `public/toolkit/art/balloon-payment-calculator.webp` |
+| QB003 | Blended Rate Calculator | APPROVED | several loan rates mixed into one | three clay jars of different heights pouring into one clay bowl | `public/toolkit/art/blended-rate-calculator.webp` |
+| QB004 | Balloon Payment Calculator | APPROVED | small payments and one big one at the end | a row of small clay coins ending in a large clay balloon tied to a coin | `public/toolkit/art/balloon-payment-calculator.webp` |
 | QB005 | Balance Transfer Calculator | HOLD | moving a card balance to a cheaper card | a clay arrow carrying a clay coin stack from one plain clay card to another | `public/toolkit/art/balance-transfer-calculator.webp` |
 | QB006 | Finance Charge Calculator | HOLD | interest for one billing cycle | a clay calendar page with a clay credit card and a small clay coin dropping out | `public/toolkit/art/finance-charge-calculator.webp` |
 | QB007 | Daily Interest Calculator | APPROVED | interest counted day by day | a clay tear off calendar with a single clay coin on each page | `public/toolkit/art/daily-interest-calculator.webp` |
@@ -785,7 +785,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QF009 | Bit Shift Calculator | HOLD | bits sliding along a register | a row of clay tiles marked 0 and 1 sliding left with one tile dropping off the end | `public/toolkit/art/bit-shift-calculator.webp` |
 | QF010 | Chmod Calculator | HOLD | file permissions for owner, group and others | a clay folder with three small clay padlocks marked r, w and x | `public/toolkit/art/chmod-calculator.webp` |
 | QF011 | Birthday Paradox Calculator | HOLD | a shared birthday in a group | a small crowd of clay figures with two of them holding matching clay birthday cakes | `public/toolkit/art/birthday-paradox-calculator.webp` |
-| QF012 | BC to AD Calculator | HOLD | counting years across the era change | a clay timeline with a gap between 1 BC and AD 1 and a clay hourglass | `public/toolkit/art/bc-to-ad-calculator.webp` |
+| QF012 | BC to AD Calculator | APPROVED | counting years across the era change | a clay timeline with a gap between 1 BC and AD 1 and a clay hourglass | `public/toolkit/art/bc-to-ad-calculator.webp` |
 | QF013 | Easter Date Calculator | HOLD | the date of Easter | a clay calendar page in spring with a clay egg and a crescent clay moon | `public/toolkit/art/easter-date-calculator.webp` |
 | QF014 | Alcohol by Volume Calculator | APPROVED | the strength of a drink | a clay beer glass, a clay hydrometer floating in a clay jar and a small clay bottle | `public/toolkit/art/alcohol-by-volume-calculator.webp` |
 | QF015 | Brine Calculator | HOLD | salt in water for pickling | a clay jar of brine with clay cucumbers and a small clay salt pile on a scale | `public/toolkit/art/brine-calculator.webp` |
@@ -795,11 +795,11 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QF019 | Audiobook Speed Calculator | APPROVED | listening faster | clay headphones beside a clay book with a small clay speed dial at 1.5x | `public/toolkit/art/audiobook-speed-calculator.webp` |
 | QF020 | Bowling Average Calculator | HOLD | a bowler’s average | a clay bowling ball rolling toward ten clay pins with a small clay score sheet | `public/toolkit/art/bowling-average-calculator.webp` |
 | QF021 | Earned Run Average Calculator | APPROVED | a pitcher’s earned runs | a clay baseball on a clay pitcher’s mound with a small clay scoreboard | `public/toolkit/art/earned-run-average-calculator.webp` |
-| QF022 | Dunk Calculator | HOLD | jumping to reach a basketball rim | a clay basketball hoop at regulation height with a clay figure reaching up and a clay ball | `public/toolkit/art/dunk-calculator.webp` |
-| QF023 | BPM Calculator | HOLD | beats of a song | a clay metronome beside clay music notes and a clay stopwatch | `public/toolkit/art/bpm-calculator.webp` |
-| QE001 | Pool Shock Calculator | HOLD | shocking a pool | a clay swimming pool with a small clay bucket of white granules and a clay test kit | `public/toolkit/art/pool-shock-calculator.webp` |
-| QE002 | Pool Table Room Size Calculator | HOLD | space around a pool table | a clay pool table in a clay room with a clay cue drawn back near the wall | `public/toolkit/art/pool-table-room-size-calculator.webp` |
-| QE003 | Roof Truss Calculator | HOLD | a W shaped roof truss | a clay wooden roof truss with W webs on two clay walls | `public/toolkit/art/roof-truss-calculator.webp` |
+| QF022 | Dunk Calculator | APPROVED | jumping to reach a basketball rim | a clay basketball hoop at regulation height with a clay figure reaching up and a clay ball | `public/toolkit/art/dunk-calculator.webp` |
+| QF023 | BPM Calculator | APPROVED | beats of a song | a clay metronome beside clay music notes and a clay stopwatch | `public/toolkit/art/bpm-calculator.webp` |
+| QE001 | Pool Shock Calculator | APPROVED | shocking a pool | a clay swimming pool with a small clay bucket of white granules and a clay test kit | `public/toolkit/art/pool-shock-calculator.webp` |
+| QE002 | Pool Table Room Size Calculator | APPROVED | space around a pool table | a clay pool table in a clay room with a clay cue drawn back near the wall | `public/toolkit/art/pool-table-room-size-calculator.webp` |
+| QE003 | Roof Truss Calculator | APPROVED | a W shaped roof truss | a clay wooden roof truss with W webs on two clay walls | `public/toolkit/art/roof-truss-calculator.webp` |
 | QE004 | Gambrel Roof Calculator | HOLD | a barn roof | a red clay barn with a gambrel roof and a white clay trim | `public/toolkit/art/gambrel-roof-calculator.webp` |
 | QE005 | Birdsmouth Cut Calculator | HOLD | a rafter notched over a wall plate | a clay rafter with a small triangular notch sitting on a clay wall plate | `public/toolkit/art/birdsmouth-cut-calculator.webp` |
 | QE006 | Water Heating Calculator | HOLD | heating a tank of water | a clay water heater tank with a clay thermometer and small clay steam swirls | `public/toolkit/art/water-heating-calculator.webp` |
@@ -810,7 +810,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QE011 | Cord Wood Calculator | HOLD | a stack of firewood | a neat clay stack of split firewood logs with a clay tape measure | `public/toolkit/art/cord-wood-calculator.webp` |
 | QE012 | Balloon Arch Calculator | HOLD | a balloon arch | a clay arch of round clay balloons in soft colours over a clay doorway | `public/toolkit/art/balloon-arch-calculator.webp` |
 | QE013 | Segmented Bowl Calculator | HOLD | a segmented wooden bowl | a clay wooden bowl made of wedge shaped segments beside a clay mitre saw | `public/toolkit/art/bowl-segment-calculator.webp` |
-| QE014 | Circle Skirt Calculator | HOLD | a circle skirt pattern | a clay circle of fabric with a small waist hole on a clay cutting mat with scissors | `public/toolkit/art/circle-skirt-calculator.webp` |
+| QE014 | Circle Skirt Calculator | APPROVED | a circle skirt pattern | a clay circle of fabric with a small waist hole on a clay cutting mat with scissors | `public/toolkit/art/circle-skirt-calculator.webp` |
 | QE015 | Cross Stitch Calculator | APPROVED | cross stitch on a hoop | a clay embroidery hoop with a clay cross stitch heart and a clay needle | `public/toolkit/art/cross-stitch-calculator.webp` |
 | QE016 | Clay Shrinkage Calculator | HOLD | clay shrinking in the kiln | two clay test tiles, one wet and one smaller fired, with a clay ruler | `public/toolkit/art/clay-shrinkage-calculator.webp` |
 | QE017 | Carburetor Size Calculator | HOLD | air into an engine | a clay four barrel carburetor on a clay engine block with air swirls | `public/toolkit/art/carburetor-size-calculator.webp` |
@@ -818,27 +818,27 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QE019 | Curtain Size Calculator | HOLD | curtains on a rod | a clay window with a clay rod and two gathered clay curtain panels | `public/toolkit/art/curtain-size-calculator.webp` |
 | QE020 | Depth of Field Calculator | HOLD | a sharp zone in a photo | a clay camera on a clay tripod pointing at three clay figures at different distances | `public/toolkit/art/depth-of-field-calculator.webp` |
 | QE021 | Battery Charge Time Calculator | HOLD | charging a battery | a clay battery with a clay charging cable and a clay gauge filling up | `public/toolkit/art/battery-charge-time-calculator.webp` |
-| QD001 | Mortgage Points Calculator | HOLD | buying down a mortgage rate | a small clay house beside a clay stack of coins and a clay percent sign getting smaller | `public/toolkit/art/mortgage-points-calculator.webp` |
+| QD001 | Mortgage Points Calculator | APPROVED | buying down a mortgage rate | a small clay house beside a clay stack of coins and a clay percent sign getting smaller | `public/toolkit/art/mortgage-points-calculator.webp` |
 | QD002 | ARM Mortgage Calculator | HOLD | an adjustable mortgage rate | a clay house with a clay dial whose needle moves up and a small clay calendar | `public/toolkit/art/arm-mortgage-calculator.webp` |
-| QD003 | Price to Sales Ratio Calculator | HOLD | a share price against sales | a clay stock chart beside a clay cash register on a clay scale | `public/toolkit/art/price-to-sales-ratio-calculator.webp` |
+| QD003 | Price to Sales Ratio Calculator | APPROVED | a share price against sales | a clay stock chart beside a clay cash register on a clay scale | `public/toolkit/art/price-to-sales-ratio-calculator.webp` |
 | QD004 | Revenue Calculator | HOLD | money from sales | a clay shop counter with clay boxes and a clay cash register | `public/toolkit/art/revenue-calculator.webp` |
 | QD005 | Future Salary Calculator | HOLD | a salary growing over the years | clay coin stacks rising step by step beside a clay calendar | `public/toolkit/art/future-salary-calculator.webp` |
 | QD006 | Commercial Lease Calculator | HOLD | renting a shop | a clay shopfront with a clay for lease sign and a clay floor plan | `public/toolkit/art/commercial-lease-calculator.webp` |
 | QD007 | Lease Mileage Calculator | HOLD | miles on a leased car | a clay car with a large clay odometer and a clay road | `public/toolkit/art/lease-mileage-calculator.webp` |
-| QD008 | Lead Time Calculator | HOLD | an order travelling to the customer | clay boxes moving from a clay factory to a clay truck and a clay warehouse | `public/toolkit/art/lead-time-calculator.webp` |
+| QD008 | Lead Time Calculator | APPROVED | an order travelling to the customer | clay boxes moving from a clay factory to a clay truck and a clay warehouse | `public/toolkit/art/lead-time-calculator.webp` |
 | QD009 | Cycle Time Calculator | HOLD | time per unit on a line | a clay conveyor with clay parts and a clay stopwatch | `public/toolkit/art/cycle-time-calculator.webp` |
 | QD010 | Takt Time Calculator | HOLD | the pace of production | a clay assembly line with a clay metronome and clay boxes evenly spaced | `public/toolkit/art/takt-time-calculator.webp` |
 | QD011 | Dimensional Weight Calculator | HOLD | a parcel measured for shipping | a clay cardboard box with a clay tape measure and a clay scale | `public/toolkit/art/dimensional-weight-calculator.webp` |
 | QD012 | 3D Printing Cost Calculator | HOLD | a 3D printer at work | a clay 3D printer printing a small clay figure with a clay filament spool | `public/toolkit/art/3d-printing-cost-calculator.webp` |
 | QD013 | Floor Area Ratio Calculator | HOLD | a building on its lot | a clay building of five floors on a clay lot outline | `public/toolkit/art/floor-area-ratio-calculator.webp` |
-| QG001 | Epoxy Calculator | HOLD | Pouring a resin table | a clay wooden table top with a glossy resin river and two mixing cups | `public/toolkit/art/epoxy-calculator.webp` |
-| QG002 | Fabric Calculator | HOLD | Cutting pieces from a bolt | a clay bolt of fabric unrolled with rectangles marked in rows and a tape measure | `public/toolkit/art/fabric-calculator.webp` |
+| QG001 | Epoxy Calculator | APPROVED | Pouring a resin table | a clay wooden table top with a glossy resin river and two mixing cups | `public/toolkit/art/epoxy-calculator.webp` |
+| QG002 | Fabric Calculator | APPROVED | Cutting pieces from a bolt | a clay bolt of fabric unrolled with rectangles marked in rows and a tape measure | `public/toolkit/art/fabric-calculator.webp` |
 | QG003 | Fire Glass Calculator | HOLD | Filling a fire pit | a clay round fire pit filled with shiny blue glass pieces and small flames | `public/toolkit/art/fire-glass-calculator.webp` |
 | QG004 | French Drain Calculator | HOLD | A gravel drain in the garden | a clay trench with a perforated pipe wrapped in fabric and gravel around it | `public/toolkit/art/french-drain-calculator.webp` |
 | QG005 | Glass Weight Calculator | HOLD | Lifting a pane of glass | a clay pane of glass leaning on a small scale with a ruler beside it | `public/toolkit/art/glass-weight-calculator.webp` |
 | QG006 | Hexagon Quilt Calculator | HOLD | A hexagon quilt | a clay quilt top made of colourful hexagons in offset rows | `public/toolkit/art/hexagon-quilt-calculator.webp` |
 | QG007 | Ice and Water Shield Calculator | HOLD | Protecting the eaves | a clay roof edge with a dark membrane rolled up from the gutter past the wall | `public/toolkit/art/ice-and-water-shield-calculator.webp` |
-| QG008 | Mortar Calculator | HOLD | Laying bricks | a clay brick wall with mortar joints and a trowel | `public/toolkit/art/mortar-calculator.webp` |
+| QG008 | Mortar Calculator | APPROVED | Laying bricks | a clay brick wall with mortar joints and a trowel | `public/toolkit/art/mortar-calculator.webp` |
 | QG009 | Miter Angle Calculator | HOLD | Cutting a corner | a clay miter saw with two pieces of molding meeting at a corner | `public/toolkit/art/miter-angle-calculator.webp` |
 | QG010 | Picture Frame Calculator | HOLD | Framing a picture | a clay picture frame with a mat around a small landscape print | `public/toolkit/art/picture-frame-calculator.webp` |
 | QG011 | Log Weight Calculator | HOLD | A log on a scale | a clay log with its two cut ends showing rings beside a tape measure | `public/toolkit/art/log-weight-calculator.webp` |
@@ -860,9 +860,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QH011 | Floating Point Calculator | HOLD | How a computer stores a number | a clay row of small tiles showing ones and zeros grouped into sign, exponent and fraction | `public/toolkit/art/floating-point-calculator.webp` |
 | QH012 | Effect Size Calculator | HOLD | How far apart two groups are | two overlapping clay bell curves with a small gap between their peaks | `public/toolkit/art/effect-size-calculator.webp` |
 | QH013 | PERT Calculator | HOLD | Estimating a project | a clay timeline of three tasks with short, likely and long arrows above each | `public/toolkit/art/pert-calculator.webp` |
-| QH014 | Engagement Rate Calculator | HOLD | Likes, comments and shares | a clay phone showing a post with small heart, speech bubble and share icons | `public/toolkit/art/engagement-rate-calculator.webp` |
+| QH014 | Engagement Rate Calculator | APPROVED | Likes, comments and shares | a clay phone showing a post with small heart, speech bubble and share icons | `public/toolkit/art/engagement-rate-calculator.webp` |
 | QH015 | Miles per Year Calculator | HOLD | A year of driving | a clay car beside a calendar and an odometer with rising numbers | `public/toolkit/art/miles-per-year-calculator.webp` |
-| QH016 | Mayan Calendar Converter | HOLD | The Maya calendar | a clay round stone calendar with carved day signs and a ring of numbers | `public/toolkit/art/mayan-calendar-converter.webp` |
+| QH016 | Mayan Calendar Converter | APPROVED | The Maya calendar | a clay round stone calendar with carved day signs and a ring of numbers | `public/toolkit/art/mayan-calendar-converter.webp` |
 | QI001 | Erg Calculator | HOLD | Rowing machine power | a clay rowing machine with a small monitor showing a split time and a flywheel | `public/toolkit/art/erg-calculator.webp` |
 | QI002 | FIP Calculator | HOLD | Pitching statistics | a clay baseball pitcher on a mound with a small scoreboard of strikeouts and walks | `public/toolkit/art/fip-calculator.webp` |
 | QI003 | Goals Against Average Calculator | HOLD | A goalie's record | a clay ice hockey goalie in front of a net with a few pucks and a stopwatch | `public/toolkit/art/goals-against-average-calculator.webp` |
@@ -870,24 +870,24 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QI005 | Heptathlon Calculator | HOLD | Seven events, one score | a clay hurdle, a shot, a javelin and a running track lane beside a points board | `public/toolkit/art/heptathlon-calculator.webp` |
 | QI006 | Magic Number Calculator | HOLD | Counting down to a title | a clay league standings board with a countdown number and a small pennant | `public/toolkit/art/magic-number-calculator.webp` |
 | QI007 | Net Run Rate Calculator | HOLD | Cricket run rates | a clay cricket bat and ball beside a scoreboard of runs and overs | `public/toolkit/art/net-run-rate-calculator.webp` |
-| QI008 | Passer Rating Calculator | HOLD | A quarterback's passing | a clay American football in flight over a small field with yard lines | `public/toolkit/art/passer-rating-calculator.webp` |
+| QI008 | Passer Rating Calculator | APPROVED | A quarterback's passing | a clay American football in flight over a small field with yard lines | `public/toolkit/art/passer-rating-calculator.webp` |
 | QI009 | Fish Weight Calculator | HOLD | Weighing a fish without a scale | a clay fish on a measuring board with a soft tape around its middle | `public/toolkit/art/fish-weight-calculator.webp` |
 | QI010 | Horse Weight Calculator | HOLD | Measuring a horse | a clay horse with a measuring tape around its barrel behind the front legs | `public/toolkit/art/horse-weight-calculator.webp` |
 | QI011 | Hammock Hang Calculator | HOLD | Hanging a hammock | a clay hammock slung between two trees with straps at an angle | `public/toolkit/art/hammock-hang-calculator.webp` |
 | QI012 | Helium Balloon Calculator | HOLD | Balloons lifting a weight | a bunch of clay balloons on ribbons lifting a small gift box | `public/toolkit/art/helium-balloon-calculator.webp` |
-| QI013 | Party Drink Calculator | HOLD | Drinks for a party | clay wine bottles, beer cans and glasses on a party table | `public/toolkit/art/party-drink-calculator.webp` |
+| QI013 | Party Drink Calculator | APPROVED | Drinks for a party | clay wine bottles, beer cans and glasses on a party table | `public/toolkit/art/party-drink-calculator.webp` |
 | QI014 | Microwave Wattage Calculator | HOLD | Cooking time by oven power | a clay microwave oven with a plate inside and a timer display | `public/toolkit/art/microwave-wattage-calculator.webp` |
-| QI015 | Fresh to Dried Herbs Converter | HOLD | Fresh and dried herbs | a bunch of clay fresh herbs beside a small jar of dried herbs and measuring spoons | `public/toolkit/art/fresh-to-dried-herbs-converter.webp` |
+| QI015 | Fresh to Dried Herbs Converter | APPROVED | Fresh and dried herbs | a bunch of clay fresh herbs beside a small jar of dried herbs and measuring spoons | `public/toolkit/art/fresh-to-dried-herbs-converter.webp` |
 | QI016 | Guitar String Tension Calculator | HOLD | A tuned guitar string | a clay guitar headstock with a string pulled tight over the nut and a tuning peg | `public/toolkit/art/guitar-string-tension-calculator.webp` |
 | QI017 | Fret Calculator | HOLD | Laying out frets | a clay guitar fretboard with frets getting closer together toward the body and a ruler | `public/toolkit/art/fret-calculator.webp` |
 | QI018 | Music Interval Calculator | HOLD | Two notes and the distance between them | a clay piano keyboard with two keys pressed and an arc joining them | `public/toolkit/art/music-interval-calculator.webp` |
 | QK001 | Pizza Party Calculator | HOLD | ordering pizzas for a group | clay pizzas in open boxes on a long table with a stack of plates | `public/toolkit/art/pizza-party-calculator.webp` |
 | QK002 | Taco Bar Calculator | HOLD | a taco bar for a crowd | clay bowls of filling, cheese and salsa beside a stack of tortillas | `public/toolkit/art/taco-bar-calculator.webp` |
-| QK003 | Sourdough Calculator | HOLD | mixing a sourdough loaf | a clay bowl of dough, a jar of bubbly starter and a kitchen scale | `public/toolkit/art/sourdough-calculator.webp` |
+| QK003 | Sourdough Calculator | APPROVED | mixing a sourdough loaf | a clay bowl of dough, a jar of bubbly starter and a kitchen scale | `public/toolkit/art/sourdough-calculator.webp` |
 | QK004 | Priming Sugar Calculator | HOLD | priming beer before bottling | a clay bottling bucket, a row of brown bottles and a small bowl of sugar | `public/toolkit/art/priming-sugar-calculator.webp` |
 | QK005 | Plant Spacing Calculator | HOLD | spacing plants in a garden bed | a raised clay bed with seedlings in an offset grid and a measuring stick | `public/toolkit/art/plant-spacing-calculator.webp` |
-| QK006 | Quilt Calculator | HOLD | planning a patchwork quilt | a clay patchwork quilt of square blocks with sashing and a border, a folded backing fabric | `public/toolkit/art/quilt-calculator.webp` |
-| QK007 | Quilt Binding Calculator | HOLD | binding the edge of a quilt | clay fabric strips joined end to end beside the corner of a quilt | `public/toolkit/art/quilt-binding-calculator.webp` |
+| QK006 | Quilt Calculator | APPROVED | planning a patchwork quilt | a clay patchwork quilt of square blocks with sashing and a border, a folded backing fabric | `public/toolkit/art/quilt-calculator.webp` |
+| QK007 | Quilt Binding Calculator | APPROVED | binding the edge of a quilt | clay fabric strips joined end to end beside the corner of a quilt | `public/toolkit/art/quilt-binding-calculator.webp` |
 | QK008 | Tablecloth Size Calculator | HOLD | choosing a tablecloth | a clay dining table with a cloth hanging evenly over every edge | `public/toolkit/art/tablecloth-size-calculator.webp` |
 | QK009 | Rug Size Calculator | HOLD | sizing a rug for a room | a clay living room floor with a rug leaving an even strip of floor along the walls | `public/toolkit/art/rug-size-calculator.webp` |
 | QK010 | Wainscoting Calculator | HOLD | laying out wainscoting panels | a clay wall with evenly spaced raised panels, stiles and a top rail | `public/toolkit/art/wainscoting-calculator.webp` |
@@ -899,28 +899,28 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | QL002 | Uptime Calculator | HOLD | service uptime and downtime | a clay server rack with green status lights and a large clock face beside it | `public/toolkit/art/uptime-calculator.webp` |
 | QL003 | Video File Size Calculator | HOLD | the size of a video file | a clay video camera beside a memory card and a stack of film frames | `public/toolkit/art/video-file-size-calculator.webp` |
 | QL004 | Streaming Bitrate Calculator | HOLD | live streaming from home | a clay desk with a microphone, a camera on a tripod and a router with signal waves | `public/toolkit/art/streaming-bitrate-calculator.webp` |
-| QL005 | Time Lapse Calculator | HOLD | shooting a time lapse | a clay camera on a tripod facing a sunset with a row of small photo frames | `public/toolkit/art/time-lapse-calculator.webp` |
-| QL006 | Reverse Text Generator | HOLD | writing text backwards | clay letter tiles in a row with a mirror reflecting them backwards | `public/toolkit/art/reverse-text-generator.webp` |
+| QL005 | Time Lapse Calculator | APPROVED | shooting a time lapse | a clay camera on a tripod facing a sunset with a row of small photo frames | `public/toolkit/art/time-lapse-calculator.webp` |
+| QL006 | Reverse Text Generator | APPROVED | writing text backwards | clay letter tiles in a row with a mirror reflecting them backwards | `public/toolkit/art/reverse-text-generator.webp` |
 | QL007 | Sentence Case Converter | HOLD | changing the case of text | clay capital and small letter blocks with a caps lock key | `public/toolkit/art/sentence-case-converter.webp` |
-| QL008 | Words per Minute Calculator | HOLD | reading and typing speed | a clay open book, a keyboard and a stopwatch | `public/toolkit/art/words-per-minute-calculator.webp` |
+| QL008 | Words per Minute Calculator | APPROVED | reading and typing speed | a clay open book, a keyboard and a stopwatch | `public/toolkit/art/words-per-minute-calculator.webp` |
 | QL009 | Speaker Box Calculator | HOLD | building a sealed speaker box | a clay subwoofer box with one panel open showing the driver and a tape measure | `public/toolkit/art/speaker-box-calculator.webp` |
 | QL010 | Port Length Calculator | HOLD | tuning a bass reflex port | a clay speaker cabinet with a round port tube beside a ruler | `public/toolkit/art/port-length-calculator.webp` |
 | QL011 | Reverberation Time Calculator | HOLD | echo in a room | a clay room with acoustic panels on the walls and sound wave rings | `public/toolkit/art/reverberation-time-calculator.webp` |
 | QL012 | Streaming Royalties Calculator | HOLD | earning from music streams | a clay phone playing music with a small pile of coins and headphones | `public/toolkit/art/streaming-royalties-calculator.webp` |
-| QM001 | Spindle Speed Calculator | HOLD | setting the spindle speed of a mill | a clay milling machine spindle with an end mill above a metal block | `public/toolkit/art/spindle-speed-calculator.webp` |
+| QM001 | Spindle Speed Calculator | APPROVED | setting the spindle speed of a mill | a clay milling machine spindle with an end mill above a metal block | `public/toolkit/art/spindle-speed-calculator.webp` |
 | QM002 | Thread Pitch Calculator | HOLD | measuring a screw thread | a clay bolt and nut beside a thread pitch gauge | `public/toolkit/art/thread-pitch-calculator.webp` |
 | QM003 | Taper Calculator | HOLD | turning a taper on a lathe | a clay lathe holding a cone shaped shaft and a protractor | `public/toolkit/art/taper-calculator.webp` |
-| QM004 | True Position Calculator | HOLD | checking the position of a hole | a clay machined plate with a drilled hole and crosshairs at its true position | `public/toolkit/art/true-position-calculator.webp` |
+| QM004 | True Position Calculator | APPROVED | checking the position of a hole | a clay machined plate with a drilled hole and crosshairs at its true position | `public/toolkit/art/true-position-calculator.webp` |
 | QM005 | Rolling Offset Calculator | HOLD | a pipe rolling offset | clay pipes joined with two 45 degree elbows climbing and turning sideways | `public/toolkit/art/rolling-offset-calculator.webp` |
 | QM006 | Roll Length Calculator | HOLD | material wound on a roll | a clay roll of paper on a core with a loose end unrolled beside a ruler | `public/toolkit/art/roll-length-calculator.webp` |
 | QM007 | Vertical Curve Calculator | HOLD | a road over a hill crest | a clay road rising over a smooth hill with survey stakes along it | `public/toolkit/art/vertical-curve-calculator.webp` |
 | QM008 | Turbo Size Calculator | HOLD | choosing a turbocharger | a clay turbocharger with its snail shaped housing beside an engine block | `public/toolkit/art/turbo-size-calculator.webp` |
-| QM009 | Power to Weight Ratio Calculator | HOLD | power and weight of a car | a clay sports car on a scale with a small engine beside it | `public/toolkit/art/power-to-weight-ratio-calculator.webp` |
+| QM009 | Power to Weight Ratio Calculator | APPROVED | power and weight of a car | a clay sports car on a scale with a small engine beside it | `public/toolkit/art/power-to-weight-ratio-calculator.webp` |
 | QM010 | Wind Correction Angle Calculator | HOLD | flying against a crosswind | a clay light aircraft angled into the wind with a wind sock and a compass rose | `public/toolkit/art/wind-correction-angle-calculator.webp` |
 | QM011 | Water Density Calculator | HOLD | density of water | a clay beaker of water with a thermometer and a hydrometer floating in it | `public/toolkit/art/water-density-calculator.webp` |
 | QM012 | Water Viscosity Calculator | HOLD | how easily water flows | clay beakers pouring water at different speeds beside a thermometer | `public/toolkit/art/water-viscosity-calculator.webp` |
 | QM013 | Water Hardness Calculator | HOLD | testing hard water | a clay tap with a glass of water and a test strip, limescale on a kettle | `public/toolkit/art/water-hardness-calculator.webp` |
-| QM014 | Water Potential Calculator | HOLD | water moving into a plant cell | a clay plant cell beside a beaker with arrows showing water flowing in | `public/toolkit/art/water-potential-calculator.webp` |
+| QM014 | Water Potential Calculator | APPROVED | water moving into a plant cell | a clay plant cell beside a beaker with arrows showing water flowing in | `public/toolkit/art/water-potential-calculator.webp` |
 | QM015 | Power Analysis Calculator | HOLD | planning a study size | two clay groups of small figures with bell curves above them | `public/toolkit/art/power-analysis-calculator.webp` |
 | QM016 | Wilks Calculator | HOLD | a powerlifting meet | a clay loaded barbell on a platform beside a scoreboard | `public/toolkit/art/wilks-calculator.webp` |
 | QM017 | WHIP Calculator | HOLD | a baseball pitcher | a clay pitcher on the mound with a baseball and a glove | `public/toolkit/art/whip-calculator.webp` |

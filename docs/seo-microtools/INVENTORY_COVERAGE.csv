@@ -12,17 +12,17 @@ T0010,MODE,MODE,T0017,Straight-line distance from an airport to a city with the 
 T0011,MODE,MODE,T0080,A taxi or transfer to the airport is the taxi fare calculation.
 T0012,MODE,MODE,T0052,Airport parking is the same calculation with the car park's tariff.
 T0013,PAGE,APPROVED,/en/toolkit/when-to-leave-for-the-airport-calculator/,
-T0014,PAGE,HOLD,/en/toolkit/layover-calculator/,
+T0014,PAGE,APPROVED,/en/toolkit/layover-calculator/,
 T0015,MODE,MODE,T0014,A larger minimum connection time in the layover calculator.
 T0016,MODE,MODE,T0014,The spare time from the layover calculator tells whether there is time to go out.
 T0017,PAGE,APPROVED,/en/toolkit/flight-distance-calculator/,
 T0018,MODE,MODE,T0017,"Shown as the illustrative air time of the flight distance calculator: the research found the duration intent served by the same result, so it has no URL of its own."
 T0019,PAGE,APPROVED,/en/toolkit/flight-arrival-time-calculator/,
 T0020,PAGE,APPROVED,/en/toolkit/total-travel-time-calculator/,
-T0021,PAGE,HOLD,/en/toolkit/flight-cost-calculator/,
+T0021,PAGE,APPROVED,/en/toolkit/flight-cost-calculator/,
 T0022,PAGE,APPROVED,/en/toolkit/points-value-calculator/,
 T0023,MODE,MODE,T0022,The points value calculator compares an award ticket with the cash fare.
-T0024,PAGE,HOLD,/en/toolkit/flight-emissions-calculator/,
+T0024,PAGE,APPROVED,/en/toolkit/flight-emissions-calculator/,
 T0025,PAGE,HOLD,/en/toolkit/flight-delay-compensation-calculator/,riskClass regulated
 T0026,MODE,MODE,T0025,"Refunds are due within seven days (EU261 Article 8), noted in the compensation calculator."
 T0027,MODE,MODE,T0028,The cabin box check of the baggage size calculator.
@@ -44,7 +44,7 @@ T0042,MODE,MODE,T0041,Nights and driving days are inputs of the road trip budget
 T0043,PAGE,APPROVED,/en/toolkit/driving-time-calculator/,
 T0044,EXISTING,EXISTING,/en/toolkit/trip-expense-splitter/,
 T0045,PAGE,APPROVED,/en/toolkit/carpool-cost-calculator/,
-T0046,PAGE,HOLD,/en/toolkit/car-rental-cost-calculator/,
+T0046,PAGE,APPROVED,/en/toolkit/car-rental-cost-calculator/,
 T0047,MODE,MODE,T0046,The deposit and card limit lines of the car rental cost calculator.
 T0048,MODE,MODE,T0046,The fuel line of the car rental cost calculator.
 T0049,MODE,MODE,T0046,The extra cover line of the car rental cost calculator.
@@ -76,7 +76,7 @@ T0074,EXISTING,EXISTING,/en/toolkit/commute-cost-calculator/,
 T0075,PAGE,APPROVED,/en/toolkit/walking-time-calculator/,
 T0076,MODE,MODE,T0075,The walking time calculator read the other way: distance for the minutes you have.
 T0077,PAGE,APPROVED,/en/toolkit/cycling-time-calculator/,
-T0078,PAGE,HOLD,/en/toolkit/bike-commute-savings-calculator/,
+T0078,PAGE,APPROVED,/en/toolkit/bike-commute-savings-calculator/,
 T0079,MODE,MODE,T0080,Unlock fee plus price per minute is the taxi fare formula with no distance charge.
 T0080,PAGE,APPROVED,/en/toolkit/taxi-fare-calculator/,
 T0081,MODE,MODE,T0080,"Each app's base, per km and per minute rates in the taxi fare calculator."
@@ -86,14 +86,14 @@ T0084,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax,
 T0085,BLOCKED,BLOCKED,,Needs accessible routing data per transit network. Unblock: Operator GTFS with accessibility fields.
 T0086,BLOCKED,BLOCKED,,Needs a licensed rail station dataset. Unblock: An open station dataset with a compatible licence.
 T0087,BLOCKED,BLOCKED,,Needs station and hotel data. Unblock: Station data plus an approved accommodation provider.
-T0088,PAGE,HOLD,/en/toolkit/travel-mode-comparison/,
+T0088,PAGE,APPROVED,/en/toolkit/travel-mode-comparison/,
 T0089,MODE,MODE,T0088,Each leg's options in the travel mode comparison.
 T0090,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0091,EXISTING,EXISTING,/en/tools/travel-budget-calculator/,
 T0092,EXISTING,EXISTING,/en/toolkit/trip-expense-splitter/,
 T0093,PAGE,APPROVED,/en/toolkit/savings-goal-calculator/,
 T0094,MODE,MODE,T0093,The monthly saving for a trip from the savings goal calculator.
-T0095,PAGE,HOLD,/en/toolkit/hotel-cost-calculator/,
+T0095,PAGE,APPROVED,/en/toolkit/hotel-cost-calculator/,
 T0096,MODE,MODE,T0095,The per guest line of the hotel cost calculator.
 T0097,PAGE,APPROVED,/en/toolkit/accommodation-cost-comparison/,
 T0098,MODE,MODE,T0066,Breakfast included against paying each morning is the pass break-even calculation.
@@ -102,7 +102,7 @@ T0100,MODE,MODE,T0095,Percentage taxes and city tax are inputs of the hotel cost
 T0101,MODE,MODE,T0128,The deposit line of the move-in cost calculator.
 T0102,MODE,MODE,T0097,The one-off fees input of the accommodation cost comparison.
 T0103,MODE,MODE,T0302,A deadline is a booking date minus the notice in the date calculator.
-T0104,PAGE,HOLD,/en/toolkit/refundable-vs-non-refundable-calculator/,
+T0104,PAGE,APPROVED,/en/toolkit/refundable-vs-non-refundable-calculator/,
 T0105,MODE,MODE,T0022,The same points value calculation for a hotel night.
 T0106,MODE,MODE,T0097,All-inclusive against paying for meals in the accommodation cost comparison.
 T0107,MODE,MODE,T0097,Two options in the accommodation cost comparison.
@@ -120,21 +120,21 @@ T0118,MODE,MODE,T0119,Each payment method is an offered rate and fee against the
 T0119,PAGE,APPROVED,/en/toolkit/currency-exchange-cost-calculator/,
 T0120,MODE,MODE,T0119,A withdrawal is an offered rate and fee against the mid-market rate.
 T0121,PAGE,APPROVED,/en/toolkit/tip-calculator/,
-T0122,PAGE,HOLD,/en/toolkit/vat-refund-calculator/,
+T0122,PAGE,APPROVED,/en/toolkit/vat-refund-calculator/,
 T0123,EXISTING,EXISTING,/en/toolkit/trip-expense-splitter/,
-T0124,PAGE,HOLD,/en/toolkit/travel-budget-pace-calculator/,
+T0124,PAGE,APPROVED,/en/toolkit/travel-budget-pace-calculator/,
 T0125,EXISTING,EXISTING,/en/tools/moving-cost-calculator/,
-T0126,PAGE,HOLD,/en/toolkit/relocation-budget-calculator/,
+T0126,PAGE,APPROVED,/en/toolkit/relocation-budget-calculator/,
 T0127,MODE,MODE,T0126,The monthly lines of the relocation budget calculator.
 T0128,PAGE,APPROVED,/en/toolkit/move-in-cost-calculator/,
-T0129,PAGE,HOLD,/en/toolkit/moving-volume-calculator/,
+T0129,PAGE,APPROVED,/en/toolkit/moving-volume-calculator/,
 T0130,MODE,MODE,T0129,The volume from the moving volume calculator sizes the van.
 T0131,MODE,MODE,T0126,A monthly line of the relocation budget calculator.
 T0132,MODE,MODE,T0129,Volume and quotes for shipping against buying new.
 T0133,PAGE,APPROVED,/en/toolkit/quote-comparison-calculator/,
 T0134,EXISTING,EXISTING,/en/tools/how-much-rent-can-i-afford/,Atlas tool lib/atlas/tools/rent-affordability.js.
 T0135,EXISTING,EXISTING,/en/toolkit/rent-split-calculator/,
-T0136,PAGE,HOLD,/en/toolkit/bill-split-by-income-calculator/,
+T0136,PAGE,APPROVED,/en/toolkit/bill-split-by-income-calculator/,
 T0137,EXISTING,EXISTING,/en/tools/how-much-rent-can-i-afford/,
 T0138,PAGE,APPROVED,/en/toolkit/rent-vs-buy-calculator/,
 T0139,PAGE,APPROVED,/en/toolkit/rental-yield-calculator/,
@@ -142,9 +142,9 @@ T0140,MODE,MODE,T0138,Buying and selling costs in percent in the rent vs buy cal
 T0141,PAGE,APPROVED,/en/toolkit/mortgage-calculator/,
 T0142,MODE,MODE,T0126,The utilities line of the relocation budget calculator.
 T0143,PAGE,APPROVED,/en/toolkit/electricity-cost-calculator/,
-T0144,PAGE,HOLD,/en/toolkit/heating-cost-calculator/,
+T0144,PAGE,APPROVED,/en/toolkit/heating-cost-calculator/,
 T0145,MODE,MODE,T0126,Part of the utilities line of the relocation budget calculator.
-T0146,PAGE,HOLD,/en/toolkit/rent-vs-commute-calculator/,
+T0146,PAGE,APPROVED,/en/toolkit/rent-vs-commute-calculator/,
 T0147,PAGE,APPROVED,/en/toolkit/city-comparison-scorecard/,
 T0148,MODE,MODE,T0147,Countries as places in the city comparison scorecard.
 T0149,EXISTING,EXISTING,LIVDAR Areas (/#areas),
@@ -171,7 +171,7 @@ T0169,PAGE,APPROVED,/en/toolkit/overtime-calculator/,
 T0170,PAGE,APPROVED,/en/toolkit/pay-raise-calculator/,
 T0171,PAGE,APPROVED,/en/toolkit/job-offer-comparison/,
 T0172,MODE,MODE,T0171,Total yearly pay in the job offer comparison.
-T0173,PAGE,HOLD,/en/toolkit/equity-vesting-calculator/,
+T0173,PAGE,APPROVED,/en/toolkit/equity-vesting-calculator/,
 T0174,PAGE,APPROVED,/en/toolkit/bonus-proration-calculator/,
 T0175,EXISTING,EXISTING,/en/toolkit/time-zone-overlap-calculator/,
 T0176,EXISTING,EXISTING,/en/toolkit/time-zone-overlap-calculator/,
@@ -214,7 +214,7 @@ T0212,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax,
 T0213,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0214,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0215,MODE,MODE,T0216,Days counted in the days abroad calculator; residency rules are not applied.
-T0216,PAGE,HOLD,/en/toolkit/days-abroad-calculator/,
+T0216,PAGE,APPROVED,/en/toolkit/days-abroad-calculator/,
 T0217,MODE,MODE,T0216,Absences counted in the days abroad calculator; the limit is the reader's.
 T0218,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0219,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
@@ -259,7 +259,7 @@ T0257,MODE,MODE,T0231,"Logistics and cost only, inside the medical travel planne
 T0258,BLOCKED,BLOCKED,,Needs verified healthcare prices per destination. Unblock: A licensed price source and a domain review.
 T0259,BLOCKED,BLOCKED,,Verified clinic listings need an accreditation source. Unblock: An official register and a domain review.
 T0260,BLOCKED,BLOCKED,,Procedure price benchmarks need verified data. Unblock: A licensed price source and a domain review.
-T0261,PAGE,HOLD,/en/toolkit/international-school-cost-calculator/,
+T0261,PAGE,APPROVED,/en/toolkit/international-school-cost-calculator/,
 T0262,PAGE,APPROVED,/en/toolkit/payment-plan-calculator/,
 T0263,EXISTING,EXISTING,/en/toolkit/commute-cost-calculator/,
 T0264,PAGE,APPROVED,/en/toolkit/study-abroad-budget-calculator/,
@@ -315,9 +315,9 @@ T0313,BLOCKED,BLOCKED,,Wildlife seasons need a verified source per species and r
 T0314,BLOCKED,BLOCKED,,"Needs live prices, schedules or availability from a provider. Unblock: An approved data provider (owner decision; may have a cost)."
 T0315,PAGE,APPROVED,/en/toolkit/hiking-time-calculator/,
 T0316,MODE,MODE,T0315,The climb is an input of the hiking time calculator.
-T0317,PAGE,HOLD,/en/toolkit/pack-weight-calculator/,
-T0318,PAGE,HOLD,/en/toolkit/camping-trip-budget-calculator/,
-T0319,PAGE,HOLD,/en/toolkit/ski-trip-budget-calculator/,
+T0317,PAGE,APPROVED,/en/toolkit/pack-weight-calculator/,
+T0318,PAGE,APPROVED,/en/toolkit/camping-trip-budget-calculator/,
+T0319,PAGE,APPROVED,/en/toolkit/ski-trip-budget-calculator/,
 T0320,MODE,MODE,T0066,A museum pass against single entries is the pass break-even calculation.
 T0321,PAGE,APPROVED,/en/toolkit/theme-park-budget-calculator/,
 T0322,MODE,MODE,T0066,An attraction pass against single entries is the pass break-even calculation.
@@ -352,8 +352,8 @@ T0350,MODE,MODE,T0133,Charter flight quotes in the quote comparison calculator.
 T0351,MODE,MODE,T0133,Package quotes in the quote comparison calculator.
 T0352,MODE,MODE,T0133,Upgrade offers in the quote comparison calculator.
 T0353,MODE,MODE,T0133,Concierge and planner quotes in the quote comparison calculator.
-T0354,PAGE,HOLD,/en/toolkit/conference-trip-budget-calculator/,
+T0354,PAGE,APPROVED,/en/toolkit/conference-trip-budget-calculator/,
 T0355,MODE,MODE,T0354,Days and nights of the conference trip budget; times across zones with the time zone converter.
 T0356,MODE,MODE,T0183,Policy limits per category in the travel expense report calculator.
-T0357,PAGE,HOLD,/en/toolkit/team-retreat-budget-calculator/,
+T0357,PAGE,APPROVED,/en/toolkit/team-retreat-budget-calculator/,
 T0358,MODE,MODE,T0354,"Ticket, travel, hotel and meals are the lines of the conference trip budget."
