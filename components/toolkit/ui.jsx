@@ -10,6 +10,7 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { pushEvent, EVENTS } from '../../lib/analytics.js';
+import { wideValue } from '../../lib/toolkit/stat-width.js';
 
 export function Field({ label, hint, error, children, id: given }) {
   const auto = useId();
@@ -116,7 +117,7 @@ export function Check({ label, checked, onChange, name }) {
 
 export function Stat({ label, value, sub, tone, big }) {
   return (
-    <div className={'tk-stat' + (tone ? ' tk-' + tone : '') + (big ? ' tk-stat-big' : '')}>
+    <div className={'tk-stat' + (tone ? ' tk-' + tone : '') + (wideValue(value) ? (big ? ' tk-stat-big tk-stat-long' : ' tk-stat-wide') : big ? ' tk-stat-big' : '')}>
       <span className="tk-stat-label">{label}</span>
       <strong className="tk-stat-value">{value}</strong>
       {sub ? <span className="tk-stat-sub">{sub}</span> : null}
