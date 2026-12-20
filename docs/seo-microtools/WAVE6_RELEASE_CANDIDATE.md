@@ -1,7 +1,7 @@
 # Wave 6 release candidate (prepared 2026-12-20, not published)
 
-Status: release candidate prepared on the owner's instruction of 2026-12-20 ("Continuă pregătirea Wave 6–8 în
-paralel, fără cheltuieli suplimentare"). Nothing here is approved for production. Publication needs: Wave 5 live and
+Status: release candidate prepared on the owner's instruction of 2026-12-20 to prepare Waves 6, 7 and 8 in
+parallel at no extra cost. Nothing here is approved for production. Publication needs: Wave 5 live and
 checked, the indexing condition agreed earlier (at least 70 % of the published Toolkit URLs indexed in Search
 Console), independent validation of this commit and the owner's explicit approval of this commit for production.
 The new design (integration branch) is not in this candidate.
