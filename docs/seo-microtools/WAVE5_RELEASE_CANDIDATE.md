@@ -35,6 +35,12 @@ independent validation of this commit and the owner's explicit approval of this 
 - Semantic digest (the migration session's script): pages 661 (with 404.html), other 26,
   34d8cfbe251ff4a89067a8f2eaf4f1c6953a09d0cc323db9ff1e654dc4f20b5a.
 
+## Independent validation
+
+Research session, 2026-12-20, on 0fdf9f47: PASS. Own export 660 pages, 1454 files, the same semantic digest
+(34d8cfbe...); verify 0 findings; against f85e5a28 566 kept, 0 removed, 94 added, 0 head differences; visual sweep
+1320 loads, 0 failing; 3703 tests, 0 failures. The premium design (integration 6537171a) is not in this candidate.
+
 ## Rollback
 
 Redeploy the Wave 4 assets version 5f695836-fe7d-49da-8b98-dbc2776bd51b at 100 %.
