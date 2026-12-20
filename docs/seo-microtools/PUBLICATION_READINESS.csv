@@ -1,53 +1,53 @@
 id,slug,name,status,risk,code_ready,examples,sources,currency,units,links_out,links_in,languages,illustration,waits_on
-T0017,flight-distance-calculator,Flight Distance,APPROVED,low,yes,2,2,,,8,22,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0002,nearest-airport-finder,Nearest Airport,APPROVED,low,yes,1,2,,,8,13,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0075,walking-time-calculator,Walking Time,APPROVED,low,yes,1,0,,yes,8,17,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,23,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0019,flight-arrival-time-calculator,Arrival Time,APPROVED,low,yes,1,1,,,8,17,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0301,days-between-dates-calculator,Days Between Dates,APPROVED,low,yes,1,0,,,8,30,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0178,business-days-calculator,Business Days,APPROVED,low,yes,1,0,,,8,18,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0177,work-hours-calculator,Work Hours,APPROVED,low,yes,1,0,,,8,18,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0166,salary-converter,Salary Converter,APPROVED,low,yes,1,0,yes,,8,37,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0170,pay-raise-calculator,Pay Raise,APPROVED,low,yes,1,0,yes,,8,33,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0169,overtime-calculator,Overtime Pay,APPROVED,low,yes,1,0,yes,,8,30,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0154,rent-increase-calculator,Rent Increase,APPROVED,low,yes,1,0,yes,,8,27,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0128,move-in-cost-calculator,Move-In Cost,APPROVED,low,yes,1,0,yes,,8,27,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,APPROVED,low,yes,1,0,yes,,8,13,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0038,fuel-range-calculator,Fuel Range,APPROVED,low,yes,1,0,,yes,8,14,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0045,carpool-cost-calculator,Carpool Cost,APPROVED,low,yes,1,0,yes,,8,4,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0017,flight-distance-calculator,Flight Distance,APPROVED,low,yes,2,2,,,8,22,en de pl pt,missing,approved illustration; final preview check
+T0002,nearest-airport-finder,Nearest Airport,APPROVED,low,yes,1,2,,,8,13,en de es id ja pl pt,missing,approved illustration; final preview check
+T0075,walking-time-calculator,Walking Time,APPROVED,low,yes,1,0,,yes,8,17,en,missing,approved illustration; final preview check
+T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,23,en de ja ko,missing,approved illustration; final preview check
+T0019,flight-arrival-time-calculator,Arrival Time,APPROVED,low,yes,1,1,,,8,17,en,missing,approved illustration; final preview check
+T0301,days-between-dates-calculator,Days Between Dates,APPROVED,low,yes,1,0,,,8,30,en de es fr id it ja pl pt,missing,approved illustration; final preview check
+T0178,business-days-calculator,Business Days,APPROVED,low,yes,1,0,,,8,18,en de es id ja pl pt,missing,approved illustration; final preview check
+T0177,work-hours-calculator,Work Hours,APPROVED,low,yes,1,0,,,8,18,en de es fr it ja pl pt,missing,approved illustration; final preview check
+T0166,salary-converter,Salary Converter,APPROVED,low,yes,1,0,yes,,8,37,en de es fr ja pl pt,missing,approved illustration; final preview check
+T0170,pay-raise-calculator,Pay Raise,APPROVED,low,yes,1,0,yes,,8,33,en,missing,approved illustration; final preview check
+T0169,overtime-calculator,Overtime Pay,APPROVED,low,yes,1,0,yes,,8,30,en de es fr id ja pl pt,missing,approved illustration; final preview check
+T0154,rent-increase-calculator,Rent Increase,APPROVED,low,yes,1,0,yes,,8,27,en de es pt,missing,approved illustration; final preview check
+T0128,move-in-cost-calculator,Move-In Cost,APPROVED,low,yes,1,0,yes,,8,27,en de pt,missing,approved illustration; final preview check
+T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,APPROVED,low,yes,1,0,yes,,8,13,en,missing,approved illustration; final preview check
+T0038,fuel-range-calculator,Fuel Range,APPROVED,low,yes,1,0,,yes,8,14,en de pt,missing,approved illustration; final preview check
+T0045,carpool-cost-calculator,Carpool Cost,APPROVED,low,yes,1,0,yes,,8,4,en de es,missing,approved illustration; final preview check
 T0062,mileage-reimbursement-calculator,Mileage Claim,HOLD,regulated,yes,1,0,yes,,8,4,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
-T0143,electricity-cost-calculator,Electricity Cost,APPROVED,low,yes,1,0,yes,,8,18,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0121,tip-calculator,Tip and Split,APPROVED,low,yes,1,0,yes,,8,9,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0143,electricity-cost-calculator,Electricity Cost,APPROVED,low,yes,1,0,yes,,8,18,en de pl pt,missing,approved illustration; final preview check
+T0121,tip-calculator,Tip and Split,APPROVED,low,yes,1,0,yes,,8,9,en es fr pl,missing,approved illustration; final preview check
 T0182,per-diem-calculator,Per Diem,HOLD,regulated,yes,1,0,yes,,4,3,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
-T0264,study-abroad-budget-calculator,Study Abroad Budget,APPROVED,low,yes,1,0,yes,,8,10,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0022,points-value-calculator,Points Value,APPROVED,low,yes,1,0,yes,,8,10,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0337,cruise-drink-package-calculator,Drink Package,APPROVED,low,yes,1,0,yes,,3,3,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0270,gpa-calculator,Weighted Grade,APPROVED,low,yes,1,0,,,8,13,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0297,sunrise-sunset-calculator,Sunrise & Sunset,APPROVED,low,yes,2,3,,,8,17,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0264,study-abroad-budget-calculator,Study Abroad Budget,APPROVED,low,yes,1,0,yes,,8,10,en,missing,approved illustration; final preview check
+T0022,points-value-calculator,Points Value,APPROVED,low,yes,1,0,yes,,8,10,en pt,missing,approved illustration; final preview check
+T0337,cruise-drink-package-calculator,Drink Package,APPROVED,low,yes,1,0,yes,,3,3,en,missing,approved illustration; final preview check
+T0270,gpa-calculator,Weighted Grade,APPROVED,low,yes,1,0,,,8,13,en de ja,missing,approved illustration; final preview check
+T0297,sunrise-sunset-calculator,Sunrise & Sunset,APPROVED,low,yes,2,3,,,8,17,en de ja pl,missing,approved illustration; final preview check
 T0315,hiking-time-calculator,Hiking Time,APPROVED,low,yes,1,0,,yes,8,12,en,missing,approved illustration; final preview check
 T0077,cycling-time-calculator,Cycling Time,APPROVED,low,yes,1,0,,yes,8,8,en,missing,approved illustration; final preview check
-T0043,driving-time-calculator,Driving Time,APPROVED,low,yes,1,0,,yes,8,14,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0043,driving-time-calculator,Driving Time,APPROVED,low,yes,1,0,,yes,8,14,en,missing,approved illustration; final preview check
 T0040,car-cost-per-km-calculator,Car Cost per km,APPROVED,low,yes,1,0,yes,,8,22,en es,missing,approved illustration; final preview check
 T0046,car-rental-cost-calculator,Car Rental Cost,HOLD,low,yes,1,0,yes,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 T0052,parking-cost-calculator,Parking Cost,APPROVED,low,yes,1,0,yes,,8,6,en,missing,approved illustration; final preview check
 T0057,ev-charging-time-calculator,EV Charging Time,APPROVED,low,yes,1,0,yes,,8,8,en,missing,approved illustration; final preview check
-T0058,ev-range-calculator,EV Range,APPROVED,low,yes,1,0,,,8,6,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0080,taxi-fare-calculator,Taxi Fare,APPROVED,low,yes,1,0,yes,,8,3,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0058,ev-range-calculator,EV Range,APPROVED,low,yes,1,0,,,8,6,en,missing,approved illustration; final preview check
+T0080,taxi-fare-calculator,Taxi Fare,APPROVED,low,yes,1,0,yes,,8,3,en de,missing,approved illustration; final preview check
 T0095,hotel-cost-calculator,Hotel Cost,HOLD,low,yes,1,0,yes,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 T0066,pass-break-even-calculator,Pass Break-even,APPROVED,low,yes,1,0,yes,,8,14,en,missing,approved illustration; final preview check
 T0119,currency-exchange-cost-calculator,Exchange Cost,APPROVED,low,yes,1,0,,,8,20,en pl,missing,approved illustration; final preview check
 T0186,money-transfer-comparison,Money Transfer Comparison,APPROVED,low,yes,1,0,,,8,23,en,missing,approved illustration; final preview check
-T0141,mortgage-calculator,Mortgage,APPROVED,low,yes,1,0,yes,,8,35,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0141,mortgage-calculator,Mortgage,APPROVED,low,yes,1,0,yes,,8,35,en de es fr id it ja pl pt,missing,approved illustration; final preview check
 T0139,rental-yield-calculator,Rental Yield,APPROVED,low,yes,1,0,yes,,8,23,en es,missing,approved illustration; final preview check
 T0168,freelance-rate-calculator,Freelance Rate,APPROVED,low,yes,1,0,yes,,8,20,en,missing,approved illustration; final preview check
 T0173,equity-vesting-calculator,Equity Vesting,HOLD,low,yes,1,0,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-T0174,bonus-proration-calculator,Bonus Proration,APPROVED,low,yes,1,0,yes,,8,8,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-T0180,leave-accrual-calculator,Leave Accrual,APPROVED,low,yes,1,0,,,8,8,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0174,bonus-proration-calculator,Bonus Proration,APPROVED,low,yes,1,0,yes,,8,8,en,missing,approved illustration; final preview check
+T0180,leave-accrual-calculator,Leave Accrual,APPROVED,low,yes,1,0,,,8,8,en pl pt,missing,approved illustration; final preview check
 T0196,retirement-runway-calculator,Savings Runway,APPROVED,low,yes,1,0,yes,,8,9,en,missing,approved illustration; final preview check
 T0199,fire-calculator,FIRE Number,APPROVED,low,yes,1,0,yes,,8,4,en,missing,approved illustration; final preview check
-T0302,date-calculator,Add to a Date,APPROVED,low,yes,2,0,,yes,8,16,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0302,date-calculator,Add to a Date,APPROVED,low,yes,2,0,,yes,8,16,en de es fr id it ja pl pt,missing,approved illustration; final preview check
 T0031,power-bank-wh-calculator,Power Bank Wh,APPROVED,low,yes,2,1,,,8,15,en,missing,approved illustration; final preview check
-T0028,baggage-size-calculator,Baggage Size,APPROVED,low,yes,1,0,,yes,8,16,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0028,baggage-size-calculator,Baggage Size,APPROVED,low,yes,1,0,,yes,8,16,en de es pl pt,missing,approved illustration; final preview check
 T0041,road-trip-budget-calculator,Road Trip Budget,APPROVED,low,yes,1,0,yes,,8,6,en,missing,approved illustration; final preview check
 T0335,cruise-budget-calculator,Cruise Budget,APPROVED,low,yes,1,0,yes,,2,2,en,missing,approved illustration; final preview check
 T0114,destination-wedding-budget-calculator,Destination Wedding Budget,APPROVED,low,yes,1,0,yes,,3,3,en,missing,approved illustration; final preview check
@@ -76,7 +76,7 @@ T0147,city-comparison-scorecard,City Scorecard,APPROVED,low,yes,1,0,,,8,3,en,mis
 T0129,moving-volume-calculator,Moving Volume,HOLD,low,yes,1,0,,yes,8,14,en de,missing,owner approval (status to APPROVED); approved illustration; final preview check
 T0138,rent-vs-buy-calculator,Rent vs Buy,APPROVED,low,yes,1,0,yes,,8,12,en,missing,approved illustration; final preview check
 T0144,heating-cost-calculator,Heating Cost,HOLD,low,yes,2,0,yes,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-T0153,inflation-calculator,Inflation,APPROVED,low,yes,1,0,yes,,8,14,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0153,inflation-calculator,Inflation,APPROVED,low,yes,1,0,yes,,8,14,en de es fr id pl pt,missing,approved illustration; final preview check
 T0171,job-offer-comparison,Job Offer Comparison,APPROVED,low,yes,1,0,yes,,8,2,en,missing,approved illustration; final preview check
 T0185,contractor-vs-employee-calculator,Contractor vs Employee,APPROVED,low,yes,1,0,yes,,8,3,en,missing,approved illustration; final preview check
 T0024,flight-emissions-calculator,Flight Emissions,HOLD,low,yes,1,3,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -85,12 +85,12 @@ T0317,pack-weight-calculator,Pack Weight,HOLD,low,yes,1,0,,,8,12,en,missing,owne
 T0329,travel-data-usage-calculator,Travel Data Usage,APPROVED,low,yes,1,0,,,8,4,en,missing,approved illustration; final preview check
 T0005,airport-information-lookup,Airport Information,APPROVED,low,yes,2,3,,,8,3,en,missing,approved illustration; final preview check
 T0020,total-travel-time-calculator,Total Travel Time,APPROVED,low,yes,1,0,,,8,5,en,missing,approved illustration; final preview check
-T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,1,0,,yes,8,6,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,1,0,,yes,8,6,en,missing,approved illustration; final preview check
 T0078,bike-commute-savings-calculator,Bike Commute Savings,HOLD,low,yes,1,0,yes,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 T0122,vat-refund-calculator,VAT Refund,HOLD,low,yes,1,0,yes,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-T0183,travel-expense-report-calculator,Travel Expense Report,APPROVED,low,yes,1,0,yes,,8,2,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0183,travel-expense-report-calculator,Travel Expense Report,APPROVED,low,yes,1,0,yes,,8,2,en,missing,approved illustration; final preview check
 T0136,bill-split-by-income-calculator,Split by Income,HOLD,low,yes,1,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-T0333,itinerary-overlap-checker,Itinerary Overlap Checker,APPROVED,low,yes,1,0,,,8,2,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+T0333,itinerary-overlap-checker,Itinerary Overlap Checker,APPROVED,low,yes,1,0,,,8,2,en,missing,approved illustration; final preview check
 T0227,emergency-contact-card-generator,Emergency Card,APPROVED,low,yes,1,0,,,8,3,en,missing,approved illustration; final preview check
 T0289,accessible-travel-checklist,Accessible Travel Checklist,APPROVED,low,yes,1,0,,,8,2,en,missing,approved illustration; final preview check
 T0276,baby-travel-checklist,Baby Travel Checklist,HOLD,low,yes,1,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -108,33 +108,33 @@ D0004,kg-to-lbs,Kg to Lbs,APPROVED,low,yes,3,1,,yes,8,80,en de es fr it pl pt,mi
 D0005,liters-to-gallons,Liters to Gallons,HOLD,low,yes,2,1,,,8,67,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 D0006,kph-to-mph,Km/h to Mph,HOLD,low,yes,2,1,,yes,8,34,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 D0007,psi-to-bar,PSI to Bar,HOLD,low,yes,2,1,,,8,12,en de pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
-F0001,feels-like-temperature-calculator,Feels-like Temperature,APPROVED,low,yes,3,2,,,8,8,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+F0001,feels-like-temperature-calculator,Feels-like Temperature,APPROVED,low,yes,3,2,,,8,8,en de,missing,approved illustration; final preview check
 F0002,square-feet-to-square-meters,Square Feet to Square Metres,APPROVED,low,yes,3,1,yes,,8,25,en de fr,missing,approved illustration; final preview check
 E0001,percentage-calculator,Percentage Calculator,APPROVED,low,yes,3,0,,,8,55,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
 E0002,week-number,Week Number,APPROVED,low,yes,2,0,,,8,11,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-E0003,japanese-era-converter,Japanese Era Converter,HOLD,low,yes,3,0,,,8,9,en de es id ja ko pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
+E0003,japanese-era-converter,Japanese Era Converter,APPROVED,low,yes,3,0,,,8,9,en de es id ja ko pl pt,missing,approved illustration; final preview check
 E0004,age-calculator,Age Calculator,APPROVED,low,yes,2,0,,,8,13,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
 E0005,loan-calculator,Loan Calculator,APPROVED,low,yes,2,0,yes,,8,20,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
 E0006,compound-interest-calculator,Compound Interest,APPROVED,low,yes,2,0,yes,,8,38,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-E0007,moon-phase,Moon Phase,HOLD,low,yes,2,0,,,8,7,en de es id ja ko pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-E0014,sales-tax-vat-calculator,Sales Tax and VAT,APPROVED,low,yes,3,0,yes,,8,11,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-G0001,discount-calculator,Discount Calculator,APPROVED,low,yes,2,0,yes,,8,11,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-G0002,shoe-size-converter,Shoe Size Converter,APPROVED,low,yes,3,0,,,8,14,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+E0007,moon-phase,Moon Phase,APPROVED,low,yes,2,0,,,8,7,en de es id ja ko pl pt,missing,approved illustration; final preview check
+E0014,sales-tax-vat-calculator,Sales Tax and VAT,APPROVED,low,yes,3,0,yes,,8,11,en de es id ja ko pl pt,missing,approved illustration; final preview check
+G0001,discount-calculator,Discount Calculator,APPROVED,low,yes,2,0,yes,,8,11,en de es fr it pl,missing,approved illustration; final preview check
+G0002,shoe-size-converter,Shoe Size Converter,APPROVED,low,yes,3,0,,,8,14,en de it,missing,approved illustration; final preview check
 G0003,prorated-rent-calculator,Prorated Rent Calculator,HOLD,low,yes,2,0,yes,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 G0004,sleep-cycle-calculator,Sleep Cycle Calculator,APPROVED,low,yes,3,0,,,8,3,en de es fr ko pl pt,missing,approved illustration; final preview check
 H0001,bra-size-calculator,Bra Size Calculator,APPROVED,low,yes,2,0,,yes,8,10,en de es fr ja pl,missing,approved illustration; final preview check
-H0002,roi-calculator,ROI Calculator,APPROVED,low,yes,2,0,yes,,8,16,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,2,0,yes,,8,10,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+H0002,roi-calculator,ROI Calculator,APPROVED,low,yes,2,0,yes,,8,16,en de fr it pt,missing,approved illustration; final preview check
+H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,2,0,yes,,8,10,en,missing,approved illustration; final preview check
 I0001,time-calculator,Time Calculator,APPROVED,low,yes,2,0,,,8,12,en de es fr it pl pt,missing,approved illustration; final preview check
 I0002,military-time-converter,24-Hour Clock Converter,APPROVED,low,yes,2,0,,,8,2,en,missing,approved illustration; final preview check
 I0003,pace-calculator,Pace Calculator,APPROVED,low,yes,2,0,,yes,8,14,en de es fr it ja pl pt,missing,approved illustration; final preview check
-I0004,home-affordability-calculator,Home Affordability Calculator,APPROVED,low,yes,2,0,yes,,8,15,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+I0004,home-affordability-calculator,Home Affordability Calculator,APPROVED,low,yes,2,0,yes,,8,15,en fr pl,missing,approved illustration; final preview check
 J0001,unit-price-calculator,Unit Price Calculator,HOLD,low,yes,3,1,yes,yes,8,14,en de fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
-J0002,simple-interest-calculator,Simple Interest Calculator,APPROVED,low,yes,2,0,yes,,8,8,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-J0003,margin-calculator,Margin and Markup Calculator,APPROVED,low,yes,3,0,yes,,8,9,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-J0004,tile-calculator,Tile Calculator,APPROVED,low,yes,2,0,yes,,8,16,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-J0005,dew-point-calculator,Dew Point Calculator,APPROVED,low,yes,3,0,,,8,9,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-J0006,speed-distance-time-calculator,"Speed, Distance and Time Calculator",APPROVED,low,yes,3,0,,yes,8,20,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+J0002,simple-interest-calculator,Simple Interest Calculator,APPROVED,low,yes,2,0,yes,,8,8,en de fr it ja pt,missing,approved illustration; final preview check
+J0003,margin-calculator,Margin and Markup Calculator,APPROVED,low,yes,3,0,yes,,8,9,en,missing,approved illustration; final preview check
+J0004,tile-calculator,Tile Calculator,APPROVED,low,yes,2,0,yes,,8,16,en,missing,approved illustration; final preview check
+J0005,dew-point-calculator,Dew Point Calculator,APPROVED,low,yes,3,0,,,8,9,en pl,missing,approved illustration; final preview check
+J0006,speed-distance-time-calculator,"Speed, Distance and Time Calculator",APPROVED,low,yes,3,0,,yes,8,20,en de fr,missing,approved illustration; final preview check
 J0007,weeks-in-a-year,Weeks in a Year,APPROVED,low,yes,3,0,,,8,5,en pl pt,missing,approved illustration; final preview check
 J0008,german-grade-points-converter,German Grade Points Converter,APPROVED,low,yes,3,1,,,8,8,en de,missing,approved illustration; final preview check
 J0009,apr-apy-calculator,APR to APY Calculator,HOLD,low,yes,3,0,,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -162,29 +162,29 @@ J0030,miles-to-yards,Miles to Yards,HOLD,low,yes,3,1,,yes,8,2,en,missing,owner a
 J0031,liters-to-quarts,Liters to Quarts,HOLD,low,yes,3,1,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 J0032,time-unit-converter,Time Unit Converter,HOLD,low,yes,3,1,,yes,8,4,en pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
 K0001,ring-size-converter,Ring Size Converter,APPROVED,low,yes,3,0,,,8,8,en de es fr it ja ko pl pt,missing,approved illustration; final preview check
-K0002,grams-to-cups-converter,Grams to Cups Converter,APPROVED,low,yes,3,0,,yes,8,15,en de fr pl,missing,approved illustration; final preview check
+K0002,grams-to-cups-converter,Grams to Cups Converter,APPROVED,low,yes,3,0,,yes,8,15,en de es fr pl pt,missing,approved illustration; final preview check
 K0003,hijri-date-converter,Hijri Date Converter,APPROVED,low,yes,2,0,,,8,8,en id,missing,approved illustration; final preview check
 K0004,lunar-calendar-converter,Lunar Calendar Converter,APPROVED,low,yes,2,0,,,8,4,en ko,missing,approved illustration; final preview check
-K0005,chinese-zodiac-calculator,Chinese Zodiac Calculator,APPROVED,low,yes,2,0,,,8,5,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-K0006,net-worth-calculator,Net Worth Calculator,APPROVED,low,yes,2,0,yes,,8,60,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-K0007,paint-calculator,Paint Calculator,APPROVED,low,yes,2,0,,,8,15,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-K0008,wallpaper-calculator,Wallpaper Calculator,APPROVED,low,yes,2,0,,,8,5,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+K0005,chinese-zodiac-calculator,Chinese Zodiac Calculator,APPROVED,low,yes,2,0,,,8,5,en,missing,approved illustration; final preview check
+K0006,net-worth-calculator,Net Worth Calculator,APPROVED,low,yes,2,0,yes,,8,60,en,missing,approved illustration; final preview check
+K0007,paint-calculator,Paint Calculator,APPROVED,low,yes,2,0,,,8,15,en de es fr pl,missing,approved illustration; final preview check
+K0008,wallpaper-calculator,Wallpaper Calculator,APPROVED,low,yes,2,0,,,8,5,en de fr pl,missing,approved illustration; final preview check
 K0009,hat-size-calculator,Hat Size Calculator,APPROVED,low,yes,2,0,,yes,8,7,en,missing,approved illustration; final preview check
 K0010,rmd-calculator,RMD Calculator,HOLD,low,yes,2,1,yes,,8,50,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 K0011,retirement-age-calculator,Retirement Age Calculator,HOLD,low,yes,3,3,,,8,44,en de pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
-K0012,dog-age-calculator,Dog Age Calculator,APPROVED,low,yes,2,0,,,7,7,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-K0013,prayer-times-calculator,Prayer Times,APPROVED,low,yes,3,4,,,8,2,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+K0012,dog-age-calculator,Dog Age Calculator,APPROVED,low,yes,2,0,,,7,7,en de fr pt,missing,approved illustration; final preview check
+K0013,prayer-times-calculator,Prayer Times,APPROVED,low,yes,3,4,,,8,2,en id,missing,approved illustration; final preview check
 K0014,holiday-entitlement-calculator,Holiday Entitlement Calculator,HOLD,regulated,yes,3,5,,,8,10,en de es fr pl,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 K0015,decimal-hours-converter,Decimal Hours Converter,APPROVED,low,yes,3,0,,,8,4,en de,missing,approved illustration; final preview check
 K0016,part-time-salary-calculator,Part Time Salary Calculator,APPROVED,low,yes,2,0,yes,,8,6,en de,missing,approved illustration; final preview check
-K0017,golden-hour-calculator,Golden Hour Calculator,APPROVED,low,yes,2,3,,,8,5,en de es fr,missing,approved illustration; final preview check
+K0017,golden-hour-calculator,Golden Hour Calculator,APPROVED,low,yes,2,3,,,8,5,en de es fr it,missing,approved illustration; final preview check
 K0018,steps-to-miles-converter,Steps to Miles Converter,APPROVED,low,yes,2,0,,yes,8,1,en de es fr it pl,missing,approved illustration; final preview check
 K0019,glove-size-chart,Glove Size Chart,APPROVED,low,yes,2,0,,yes,8,6,en,missing,approved illustration; final preview check
-K0020,credit-card-interest-calculator,Credit Card Interest Calculator,APPROVED,low,yes,2,0,yes,,8,39,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+K0020,credit-card-interest-calculator,Credit Card Interest Calculator,APPROVED,low,yes,2,0,yes,,8,39,en,missing,approved illustration; final preview check
 K0021,kids-clothing-size-chart,Kids Clothing Size Chart,APPROVED,low,yes,2,0,,yes,8,4,en de pl,missing,approved illustration; final preview check
 K0022,emergency-fund-calculator,Emergency Fund Calculator,APPROVED,low,yes,2,0,yes,,8,18,en,missing,approved illustration; final preview check
 K0024,daylight-saving-time-dates,Daylight Saving Time Dates,APPROVED,low,yes,3,1,,,8,4,en,missing,approved illustration; final preview check
-K0023,square-footage-calculator,Square Footage Calculator,APPROVED,low,yes,3,1,yes,yes,8,52,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+K0023,square-footage-calculator,Square Footage Calculator,APPROVED,low,yes,3,1,yes,yes,8,52,en de es it pl pt,missing,approved illustration; final preview check
 K0025,language-learning-hours-calculator,Language Learning Hours,HOLD,low,yes,3,1,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 K0026,meeting-cost-calculator,Meeting Cost,HOLD,low,yes,2,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 K0027,commute-time-value-calculator,Commute Time Value,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -278,10 +278,10 @@ V0246,torr-to-atm,Torr to Atmospheres,HOLD,low,yes,3,1,,,8,3,en de es fr id it j
 V0247,mph-to-km-per-second,Miles per Hour to Kilometers per Second,HOLD,low,yes,3,1,,yes,8,2,en de es fr id it ja ko pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
 V0248,inch-pounds-to-newton-meters,Inch-Pounds to Newton Meters,HOLD,low,yes,3,1,,yes,8,3,en de es fr id it ja ko pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MB001,auto-loan-calculator,Auto Loan Calculator,HOLD,low,yes,3,0,yes,,8,14,en de id pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MB002,loan-apr-calculator,Loan APR Calculator,HOLD,low,yes,3,0,yes,,8,14,en es,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MB002,loan-apr-calculator,Loan APR Calculator,APPROVED,low,yes,3,0,yes,,8,14,en es,missing,approved illustration; final preview check
 MB003,interest-rate-calculator,Interest Rate Calculator,HOLD,low,yes,3,0,yes,,8,16,en pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MB004,refinance-calculator,Refinance Calculator,HOLD,low,yes,3,0,yes,,8,12,en pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MB005,debt-consolidation-calculator,Debt Consolidation Calculator,HOLD,low,yes,2,0,yes,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MB005,debt-consolidation-calculator,Debt Consolidation Calculator,APPROVED,low,yes,2,0,yes,,8,6,en,missing,approved illustration; final preview check
 MB006,car-lease-calculator,Car Lease Calculator,HOLD,low,yes,2,0,yes,,8,9,en pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MB007,lease-vs-buy-car-calculator,Car Lease vs Buy Calculator,APPROVED,low,yes,4,0,yes,,8,6,en,missing,approved illustration; final preview check
 MP001,rent-affordability-calculator,Rent Affordability Calculator,HOLD,low,yes,3,0,yes,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -292,116 +292,116 @@ MP005,heloc-calculator,HELOC Calculator,HOLD,low,yes,3,0,yes,,8,2,en,missing,own
 MP006,mortgage-payoff-calculator,Mortgage Payoff Calculator,HOLD,low,yes,4,0,yes,,8,3,en es pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP007,retirement-savings-calculator,Retirement Savings Calculator,HOLD,low,yes,3,0,yes,,8,12,en id pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP008,present-value-calculator,Present Value Calculator,HOLD,low,yes,3,0,yes,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MP009,sip-calculator,SIP Calculator,APPROVED,low,yes,3,0,yes,,8,7,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-MP010,recurring-deposit-calculator,Recurring Deposit Calculator,APPROVED,low,yes,3,0,yes,,8,4,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-MP011,swp-calculator,SWP Calculator,APPROVED,low,yes,3,0,yes,,8,4,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+MP009,sip-calculator,SIP Calculator,APPROVED,low,yes,3,0,yes,,8,7,en de,missing,approved illustration; final preview check
+MP010,recurring-deposit-calculator,Recurring Deposit Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,missing,approved illustration; final preview check
+MP011,swp-calculator,SWP Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,missing,approved illustration; final preview check
 MP012,rent-to-income-ratio-calculator,Rent to Income Ratio Calculator,APPROVED,low,yes,3,0,yes,,8,2,en,missing,approved illustration; final preview check
 HM001,concrete-calculator,Concrete Calculator,HOLD,low,yes,3,1,yes,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HM002,gravel-calculator,Gravel Calculator,HOLD,low,yes,3,1,yes,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HM003,mulch-calculator,Mulch Calculator,HOLD,low,yes,3,1,yes,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HM004,roofing-calculator,Roofing Calculator,HOLD,low,yes,3,1,yes,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HM005,stair-calculator,Stair Calculator,HOLD,low,yes,3,1,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-HV001,cubic-meter-calculator,Cubic Meter Calculator,HOLD,low,yes,3,1,,yes,8,9,en de es fr it pl pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
+HV001,cubic-meter-calculator,Cubic Meter Calculator,APPROVED,low,yes,3,1,,yes,8,9,en de es fr it pl pt,missing,approved illustration; final preview check
 HV002,tank-volume-calculator,Tank Volume Calculator,HOLD,low,yes,3,1,,yes,8,11,en fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HV003,btu-calculator,BTU Calculator,HOLD,low,yes,3,1,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,HOLD,low,yes,3,1,,yes,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,APPROVED,low,yes,3,1,,yes,8,4,en,missing,approved illustration; final preview check
 AU001,tire-size-calculator,Tire Size Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AU002,fuel-economy-calculator,Fuel Economy Calculator,HOLD,low,yes,3,0,yes,yes,8,7,en pl,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AU003,ethanol-vs-gasoline-calculator,Ethanol vs Gasoline Calculator,APPROVED,low,yes,3,0,yes,,7,5,en pt,missing,approved illustration; final preview check
 AU004,bike-gear-ratio-calculator,Bike Gear Ratio Calculator,HOLD,low,yes,4,0,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-DS001,data-size-converter,Data Size Converter,HOLD,low,yes,3,0,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+DS001,data-size-converter,Data Size Converter,APPROVED,low,yes,3,0,,,8,12,en,missing,approved illustration; final preview check
 DS002,download-time-calculator,Download Time Calculator,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SC001,grade-calculator,Grade Calculator,HOLD,low,yes,3,0,,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SC002,final-grade-calculator,Final Grade Calculator,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SC001,grade-calculator,Grade Calculator,APPROVED,low,yes,3,0,,,8,13,en,missing,approved illustration; final preview check
+SC002,final-grade-calculator,Final Grade Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
 SC003,german-grade-to-gpa-converter,German Grade to GPA Converter,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-DT001,day-of-the-year-calculator,Day of the Year Calculator,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MM001,cd-calculator,CD Calculator,APPROVED,low,yes,3,0,yes,,8,7,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-MM002,closing-cost-calculator,Closing Cost Calculator,APPROVED,low,yes,3,0,yes,,8,4,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-MM003,annuity-calculator,Annuity Calculator,APPROVED,low,yes,3,0,yes,,8,9,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+DT001,day-of-the-year-calculator,Day of the Year Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
+MM001,cd-calculator,CD Calculator,APPROVED,low,yes,3,0,yes,,8,7,en es id ja pl,missing,approved illustration; final preview check
+MM002,closing-cost-calculator,Closing Cost Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,missing,approved illustration; final preview check
+MM003,annuity-calculator,Annuity Calculator,APPROVED,low,yes,3,0,yes,,8,9,en,missing,approved illustration; final preview check
 MM004,budget-calculator,Budget Calculator,APPROVED,low,yes,3,0,yes,,8,10,en,missing,approved illustration; final preview check
 MM005,pension-calculator,Pension Calculator,HOLD,low,yes,3,0,yes,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MM006,prorated-salary-calculator,Prorated Salary Calculator,APPROVED,low,yes,3,0,yes,,8,4,en pt,missing,approved illustration; final preview check
-MM007,dividend-yield-calculator,Dividend Yield Calculator,APPROVED,low,yes,3,0,yes,,8,10,en,missing,approved illustration; final preview check
+MM007,dividend-yield-calculator,Dividend Yield Calculator,APPROVED,low,yes,3,0,yes,,8,10,en de,missing,approved illustration; final preview check
 MM008,savings-rate-calculator,Savings Rate Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,missing,approved illustration; final preview check
 MM009,break-even-calculator,Break Even Calculator,APPROVED,low,yes,3,0,yes,,8,15,en,missing,approved illustration; final preview check
-TT001,jet-lag-calculator,Jet Lag Calculator,APPROVED,low,yes,3,1,,,8,5,en,missing,approved illustration; final preview check
+TT001,jet-lag-calculator,Jet Lag Calculator,APPROVED,low,yes,3,1,,,8,5,en ja,missing,approved illustration; final preview check
 TT002,world-clock,World Clock,HOLD,low,yes,3,1,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-HO001,asphalt-calculator,Asphalt Calculator,APPROVED,low,yes,3,1,yes,,8,3,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-HO002,pool-volume-calculator,Pool Volume Calculator,APPROVED,low,yes,3,1,,,8,7,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-HO003,deck-calculator,Deck Calculator,APPROVED,low,yes,3,1,yes,,8,7,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+HO001,asphalt-calculator,Asphalt Calculator,APPROVED,low,yes,3,1,yes,,8,3,en,missing,approved illustration; final preview check
+HO002,pool-volume-calculator,Pool Volume Calculator,APPROVED,low,yes,3,1,,,8,7,en,missing,approved illustration; final preview check
+HO003,deck-calculator,Deck Calculator,APPROVED,low,yes,3,1,yes,,8,7,en fr,missing,approved illustration; final preview check
 HO004,paver-calculator,Paver Calculator,APPROVED,low,yes,3,1,yes,,8,6,en,missing,approved illustration; final preview check
-HO005,fence-calculator,Fence Calculator,APPROVED,low,yes,3,1,,,8,7,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
-HO006,sod-calculator,Sod Calculator,APPROVED,low,yes,3,1,yes,,8,4,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+HO005,fence-calculator,Fence Calculator,APPROVED,low,yes,3,1,,,8,7,en,missing,approved illustration; final preview check
+HO006,sod-calculator,Sod Calculator,APPROVED,low,yes,3,1,yes,,8,4,en,missing,approved illustration; final preview check
 HF001,board-foot-calculator,Board Foot Calculator,APPROVED,low,yes,3,1,yes,,8,10,en,missing,approved illustration; final preview check
 HF002,roof-pitch-calculator,Roof Pitch Calculator,APPROVED,low,yes,3,1,,,8,12,en,missing,approved illustration; final preview check
-HF003,drywall-calculator,Drywall Calculator,APPROVED,low,yes,3,1,yes,,8,6,en de es fr id it ja ko pl pt,missing,approved illustration; final preview check
+HF003,drywall-calculator,Drywall Calculator,APPROVED,low,yes,3,1,yes,,8,6,en,missing,approved illustration; final preview check
 HF004,siding-calculator,Siding Calculator,APPROVED,low,yes,3,1,yes,,8,5,en,missing,approved illustration; final preview check
 LF001,cat-age-calculator,Cat Age Calculator,HOLD,low,yes,3,0,,,8,7,en de,missing,owner approval (status to APPROVED); approved illustration; final preview check
 LF002,jeans-size-converter,Jeans Size Converter,HOLD,low,yes,3,1,,,8,4,en de,missing,owner approval (status to APPROVED); approved illustration; final preview check
 LF003,gas-mark-converter,Gas Mark Converter,APPROVED,low,yes,3,0,,yes,8,7,en,missing,approved illustration; final preview check
 LF004,recipe-scaler,Recipe Scaler,HOLD,low,yes,3,0,,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 LF005,roast-cooking-time-calculator,Roast Cooking Time Calculator,HOLD,low,yes,3,0,,yes,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-LF006,clothing-size-converter,Clothing Size Converter,APPROVED,low,yes,4,0,,,8,6,en,missing,approved illustration; final preview check
+LF006,clothing-size-converter,Clothing Size Converter,APPROVED,low,yes,4,0,,,8,6,en de fr it,missing,approved illustration; final preview check
 SV001,livret-a-calculator,Livret A Interest Calculator,HOLD,low,yes,4,0,yes,,8,2,en fr,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SV002,cetes-calculator,CETES Calculator,HOLD,low,yes,3,0,yes,,8,4,en es,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SV002,cetes-calculator,CETES Calculator,APPROVED,low,yes,3,0,yes,,8,4,en es,missing,approved illustration; final preview check
 SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),HOLD,low,yes,3,0,yes,,8,5,en pt,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MA001,fraction-calculator,Fraction Calculator,HOLD,low,yes,3,0,,,8,21,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MA002,quadratic-equation-solver,Quadratic Equation Solver,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MA002,quadratic-equation-solver,Quadratic Equation Solver,APPROVED,low,yes,3,0,,,8,11,en,missing,approved illustration; final preview check
 MA003,pythagorean-theorem-calculator,Pythagorean Theorem Calculator,HOLD,low,yes,3,0,,yes,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MA004,scientific-notation-converter,Scientific Notation Converter,HOLD,low,yes,3,0,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MA005,roman-numeral-converter,Roman Numeral Converter,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MA006,gcf-lcm-calculator,GCF and LCM Calculator,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MA007,prime-factorization-calculator,Prime Factorization Calculator,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MA006,gcf-lcm-calculator,GCF and LCM Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
+MA007,prime-factorization-calculator,Prime Factorization Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
 MA008,square-root-calculator,Square Root Calculator,HOLD,low,yes,3,0,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MA009,long-division-calculator,Long Division Calculator,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MA010,ratio-calculator,Ratio Calculator,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MA011,percent-error-calculator,Percent Error Calculator,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MA009,long-division-calculator,Long Division Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
+MA010,ratio-calculator,Ratio Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
+MA011,percent-error-calculator,Percent Error Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
 MA012,completing-the-square-calculator,Completing the Square Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MA013,decimal-to-fraction-converter,Decimal to Fraction Converter,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MA014,exponent-calculator,Exponent Calculator,HOLD,low,yes,3,0,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS001,mean-median-mode-calculator,"Mean, Median and Mode Calculator",HOLD,low,yes,3,0,,,8,19,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+GS001,mean-median-mode-calculator,"Mean, Median and Mode Calculator",APPROVED,low,yes,3,0,,,8,19,en,missing,approved illustration; final preview check
 GS002,standard-deviation-calculator,Standard Deviation Calculator,HOLD,low,yes,3,0,,,8,24,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 GS003,z-score-calculator,Z-Score Calculator,HOLD,low,yes,3,0,,,8,17,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 GS004,average-calculator,Average Calculator,HOLD,low,yes,3,0,,,8,19,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS005,slope-calculator,Slope Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS006,midpoint-calculator,Midpoint Calculator,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS007,right-triangle-calculator,Right Triangle Calculator,HOLD,low,yes,3,1,,yes,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS008,triangle-calculator,Triangle Calculator,HOLD,low,yes,3,1,,yes,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS009,circle-calculator,Circle Calculator,HOLD,low,yes,3,1,,yes,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS010,sphere-volume-calculator,Sphere Volume Calculator,HOLD,low,yes,3,1,,yes,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS011,cylinder-volume-calculator,Cylinder Volume Calculator,HOLD,low,yes,3,1,,yes,8,17,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS012,cone-volume-calculator,Cone Volume Calculator,HOLD,low,yes,3,1,,yes,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-GS013,trapezoid-area-calculator,Trapezoid Area Calculator,HOLD,low,yes,3,1,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+GS005,slope-calculator,Slope Calculator,APPROVED,low,yes,3,0,,,8,11,en,missing,approved illustration; final preview check
+GS006,midpoint-calculator,Midpoint Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
+GS007,right-triangle-calculator,Right Triangle Calculator,APPROVED,low,yes,3,1,,yes,8,12,en,missing,approved illustration; final preview check
+GS008,triangle-calculator,Triangle Calculator,APPROVED,low,yes,3,1,,yes,8,12,en,missing,approved illustration; final preview check
+GS009,circle-calculator,Circle Calculator,APPROVED,low,yes,3,1,,yes,8,18,en,missing,approved illustration; final preview check
+GS010,sphere-volume-calculator,Sphere Volume Calculator,APPROVED,low,yes,3,1,,yes,8,11,en,missing,approved illustration; final preview check
+GS011,cylinder-volume-calculator,Cylinder Volume Calculator,APPROVED,low,yes,3,1,,yes,8,17,en,missing,approved illustration; final preview check
+GS012,cone-volume-calculator,Cone Volume Calculator,APPROVED,low,yes,3,1,,yes,8,6,en,missing,approved illustration; final preview check
+GS013,trapezoid-area-calculator,Trapezoid Area Calculator,APPROVED,low,yes,3,1,,yes,8,2,en,missing,approved illustration; final preview check
 GS014,parallelogram-area-calculator,Parallelogram Area Calculator,HOLD,low,yes,3,1,,yes,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SN001,molecular-weight-calculator,Molecular Weight Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SN002,ideal-gas-law-calculator,Ideal Gas Law Calculator,HOLD,low,yes,3,1,,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SN003,density-calculator,Density Calculator,HOLD,low,yes,3,1,,,8,20,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SN001,molecular-weight-calculator,Molecular Weight Calculator,APPROVED,low,yes,3,0,,,8,11,en,missing,approved illustration; final preview check
+SN002,ideal-gas-law-calculator,Ideal Gas Law Calculator,APPROVED,low,yes,3,1,,,8,13,en,missing,approved illustration; final preview check
+SN003,density-calculator,Density Calculator,APPROVED,low,yes,3,1,,,8,20,en,missing,approved illustration; final preview check
 SN004,kinetic-energy-calculator,Kinetic Energy Calculator,HOLD,low,yes,3,1,,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SN005,wavelength-frequency-calculator,Wavelength and Frequency Calculator,HOLD,low,yes,3,0,,yes,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SN006,ohms-law-calculator,Ohm's Law Calculator,HOLD,low,yes,3,0,,,8,25,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SN007,watt-hour-calculator,Watt-Hour Calculator,HOLD,low,yes,3,0,yes,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SN008,force-calculator,Force Calculator,HOLD,low,yes,3,1,,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SN009,one-rep-max-calculator,One-Rep Max Calculator,HOLD,low,yes,3,0,,yes,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SN009,one-rep-max-calculator,One-Rep Max Calculator,APPROVED,low,yes,3,0,,yes,8,1,en,missing,approved illustration; final preview check
 SN010,half-life-calculator,Half-Life Calculator,HOLD,low,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SN011,speed-of-sound-calculator,Speed of Sound Calculator,HOLD,low,yes,3,0,,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SN012,energy-converter,Energy Converter,HOLD,low,yes,3,1,,yes,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NB001,number-base-converter,Number Base Converter,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NB002,binary-to-text-converter,Binary to Text Converter,HOLD,low,yes,3,0,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SN012,energy-converter,Energy Converter,APPROVED,low,yes,3,1,,yes,8,15,en,missing,approved illustration; final preview check
+NB001,number-base-converter,Number Base Converter,APPROVED,low,yes,3,0,,,8,11,en,missing,approved illustration; final preview check
+NB002,binary-to-text-converter,Binary to Text Converter,APPROVED,low,yes,3,0,,,8,14,en,missing,approved illustration; final preview check
 NB003,unix-timestamp-converter,Unix Timestamp Converter,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NB004,ip-subnet-calculator,IP Subnet Calculator,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+NB004,ip-subnet-calculator,IP Subnet Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
 NB005,leap-year-checker,Leap Year Checker,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NB006,character-counter,Character Counter,HOLD,low,yes,3,0,,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NB007,number-to-words-converter,Number to Words Converter,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NB008,hex-color-converter,HEX Color Converter,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NB009,aspect-ratio-calculator,Aspect Ratio Calculator,HOLD,low,yes,3,0,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+NB009,aspect-ratio-calculator,Aspect Ratio Calculator,APPROVED,low,yes,3,0,,,8,10,en,missing,approved illustration; final preview check
 DF001,gold-value-calculator,Gold Value Calculator,APPROVED,low,yes,3,1,yes,,8,10,en,missing,approved illustration; final preview check
 DF002,passport-photo-size-by-country,Passport Photo Size by Country,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
 DF003,motorway-vignette-checker,Motorway Vignette Checker,HOLD,regulated,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 DF004,minimum-wage-by-country,Minimum Wage by Country,HOLD,regulated,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 DF005,eu-import-vat-calculator,EU Import VAT Calculator,HOLD,regulated,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 DF006,city-tourist-tax-calculator,City Tourist Tax Calculator,HOLD,regulated,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
-AL001,scientific-calculator,Scientific Calculator,HOLD,low,yes,3,0,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-AL002,log-calculator,Log Calculator,HOLD,low,yes,3,0,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+AL001,scientific-calculator,Scientific Calculator,HOLD,low,yes,3,0,,,8,14,en de,missing,owner approval (status to APPROVED); approved illustration; final preview check
+AL002,log-calculator,Log Calculator,APPROVED,low,yes,3,0,,,8,14,en,missing,approved illustration; final preview check
 AL003,trig-calculator,Trig Calculator,HOLD,low,yes,3,0,,,8,24,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AL004,rounding-calculator,Rounding Calculator,HOLD,low,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AL005,significant-figures-calculator,Significant Figures Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -417,8 +417,8 @@ NW004,deviation-score-calculator,Deviation Value (Hensachi) Calculator,HOLD,low,
 NW005,stem-and-leaf-plot-generator,Stem and Leaf Plot Generator,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NW006,factor-calculator,Factor Calculator,HOLD,low,yes,3,0,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NW007,lcd-calculator,Least Common Denominator Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NW008,fraction-converter,Fraction Converter,HOLD,low,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SH001,area-calculator,Area Calculator,HOLD,low,yes,3,1,,yes,8,26,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+NW008,fraction-converter,Fraction Converter,APPROVED,low,yes,3,0,,,8,4,en,missing,approved illustration; final preview check
+SH001,area-calculator,Area Calculator,APPROVED,low,yes,3,1,,yes,8,26,en,missing,approved illustration; final preview check
 SH002,perimeter-calculator,Perimeter Calculator,HOLD,low,yes,3,1,,yes,8,17,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SH003,rectangle-calculator,Rectangle Calculator,HOLD,low,yes,3,1,,yes,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SH004,regular-polygon-calculator,Regular Polygon Calculator,HOLD,low,yes,3,1,,yes,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -439,22 +439,22 @@ PH004,acceleration-calculator,Acceleration Calculator,HOLD,low,yes,3,1,,,8,13,en
 PH005,voltage-drop-calculator,Voltage Drop Calculator,HOLD,low,yes,3,1,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 PH006,resistor-color-code-calculator,Resistor Color Code Calculator,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 PH007,mixing-ratio-calculator,Mixing Ratio Calculator,HOLD,low,yes,3,1,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-PH008,pool-salt-calculator,Pool Salt Calculator,HOLD,low,yes,3,1,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+PH008,pool-salt-calculator,Pool Salt Calculator,APPROVED,low,yes,3,1,,,8,5,en,missing,approved illustration; final preview check
 PH009,aquarium-volume-calculator,Aquarium Volume Calculator,HOLD,low,yes,3,1,,yes,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-EX001,money-counter,Money Counter,HOLD,low,yes,2,0,yes,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+EX001,money-counter,Money Counter,APPROVED,low,yes,2,0,yes,,8,16,en,missing,approved illustration; final preview check
 EX002,attendance-percentage-calculator,Attendance Percentage Calculator,HOLD,low,yes,3,0,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 EX003,test-grade-calculator,Test Grade Calculator,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 EX004,weton-calculator,Weton Calculator,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 EX005,selamatan-calculator,Selamatan Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 EX006,t9-text-converter,T9 Text Converter,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 EX007,zodiac-sign-calculator,Zodiac Sign Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-EX008,todays-date,Today's Date,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+EX008,todays-date,Today's Date,APPROVED,low,yes,2,0,,,8,3,en,missing,approved illustration; final preview check
 EX009,plywood-calculator,Plywood Calculator,APPROVED,low,yes,3,0,yes,,8,5,en,missing,approved illustration; final preview check
 EX010,board-and-batten-calculator,Board and Batten Calculator,APPROVED,low,yes,3,0,,,8,4,en,missing,approved illustration; final preview check
 NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),HOLD,low,yes,3,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NF002,ppf-calculator,PPF Calculator,APPROVED,low,yes,3,0,yes,,8,3,en,missing,approved illustration; final preview check
 NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-RD001,coin-flipper,Coin Flipper,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+RD001,coin-flipper,Coin Flipper,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
 RD002,random-number-generator,Random Number Generator,HOLD,low,yes,3,0,,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 RD003,dice-roller,Dice Roller,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 RD004,random-name-picker,Random Name Picker,HOLD,low,yes,3,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -467,7 +467,7 @@ CD001,qr-code-generator,QR Code Generator,HOLD,low,yes,3,0,,,3,3,en,missing,owne
 CD002,barcode-generator,Barcode Generator,HOLD,low,yes,3,0,,,3,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC001,future-value-calculator,Future Value Calculator,HOLD,low,yes,3,0,yes,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC002,npv-calculator,NPV Calculator,HOLD,low,yes,3,0,yes,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-AC003,depreciation-calculator,Depreciation Calculator,HOLD,low,yes,3,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+AC003,depreciation-calculator,Depreciation Calculator,APPROVED,low,yes,3,0,yes,,8,5,en,missing,approved illustration; final preview check
 AC004,basis-point-calculator,Basis Point Calculator,HOLD,low,yes,3,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC005,rule-of-72-calculator,Rule of 72 Calculator,HOLD,low,yes,3,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC006,payback-period-calculator,Payback Period Calculator,HOLD,low,yes,2,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -475,23 +475,23 @@ AC007,bond-yield-calculator,Bond Yield Calculator,HOLD,low,yes,3,0,yes,,8,5,en,m
 AC008,friction-calculator,Friction Calculator,HOLD,low,yes,3,1,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC009,pressure-calculator,Pressure Calculator,HOLD,low,yes,3,1,,,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC010,kva-calculator,kVA Calculator,HOLD,low,yes,3,1,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-AC011,molarity-calculator,Molarity Calculator,HOLD,low,yes,3,1,,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+AC011,molarity-calculator,Molarity Calculator,APPROVED,low,yes,3,1,,,8,13,en,missing,approved illustration; final preview check
 AC012,specific-heat-calculator,Specific Heat Calculator,HOLD,low,yes,3,1,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC013,power-factor-calculator,Power Factor Calculator,HOLD,low,yes,2,1,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 AC014,work-calculator,Work Calculator,HOLD,low,yes,3,1,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-AC015,voltage-divider-calculator,Voltage Divider Calculator,HOLD,low,yes,3,1,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+AC015,voltage-divider-calculator,Voltage Divider Calculator,APPROVED,low,yes,3,1,,,8,4,en,missing,approved illustration; final preview check
 AC016,flow-rate-calculator,Flow Rate Calculator,HOLD,low,yes,3,1,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MP101,factorial-calculator,Factorial Calculator,HOLD,low,yes,3,0,,,8,17,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MP102,day-of-the-week-calculator,Day of the Week Calculator,HOLD,low,yes,3,0,,,8,17,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MP101,factorial-calculator,Factorial Calculator,APPROVED,low,yes,3,0,,,8,17,en,missing,approved illustration; final preview check
+MP102,day-of-the-week-calculator,Day of the Week Calculator,APPROVED,low,yes,3,0,,,8,17,en,missing,approved illustration; final preview check
 MP103,percent-difference-calculator,Percent Difference Calculator,HOLD,low,yes,3,0,,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP104,exponential-growth-calculator,Exponential Growth Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP105,pyramid-calculator,Pyramid Calculator,HOLD,low,yes,3,1,,yes,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP106,surface-area-calculator,Surface Area Calculator,HOLD,low,yes,3,1,,yes,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MP107,angle-converter,Angle Converter,HOLD,low,yes,3,0,,yes,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MP107,angle-converter,Angle Converter,APPROVED,low,yes,3,0,,yes,8,5,en,missing,approved illustration; final preview check
 MP108,circle-sector-calculator,Circle Sector Calculator,HOLD,low,yes,3,1,,yes,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP109,arithmetic-sequence-calculator,Arithmetic Sequence Calculator,HOLD,low,yes,3,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MP110,p-value-calculator,P-Value Calculator,HOLD,low,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-MP111,percentile-calculator,Percentile Calculator,HOLD,low,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+MP110,p-value-calculator,P-Value Calculator,APPROVED,low,yes,3,0,,,8,4,en,missing,approved illustration; final preview check
+MP111,percentile-calculator,Percentile Calculator,APPROVED,low,yes,3,0,,,8,4,en,missing,approved illustration; final preview check
 MP112,quartile-calculator,Quartile Calculator,HOLD,low,yes,3,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP113,ellipse-calculator,Ellipse Calculator,HOLD,low,yes,3,1,,yes,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 MP114,expected-value-calculator,Expected Value Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -501,8 +501,8 @@ SX002,odds-calculator,Odds Calculator,HOLD,low,yes,3,0,,yes,8,14,en,missing,owne
 SX003,bayes-theorem-calculator,Bayes’ Theorem Calculator,HOLD,low,yes,3,0,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SX004,central-limit-theorem-calculator,Central Limit Theorem Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SX005,coefficient-of-variation-calculator,Coefficient of Variation Calculator,HOLD,low,yes,3,0,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SX006,correlation-coefficient-calculator,Correlation Coefficient Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SX007,linear-regression-calculator,Linear Regression Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SX006,correlation-coefficient-calculator,Correlation Coefficient Calculator,APPROVED,low,yes,3,0,,,8,5,en,missing,approved illustration; final preview check
+SX007,linear-regression-calculator,Linear Regression Calculator,APPROVED,low,yes,3,0,,,8,5,en,missing,approved illustration; final preview check
 SX008,empirical-rule-calculator,Empirical Rule Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SX009,margin-of-error-calculator,Margin of Error Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SX010,sample-size-calculator,Sample Size Calculator,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -519,7 +519,7 @@ PM005,momentum-calculator,Momentum Calculator,HOLD,low,yes,3,1,,,8,6,en,missing,
 PM006,centripetal-force-calculator,Centripetal Force Calculator,HOLD,low,yes,3,1,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 PM007,angular-acceleration-calculator,Angular Acceleration Calculator,HOLD,low,yes,3,1,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 PM008,braking-distance-calculator,Braking Distance Calculator,HOLD,low,yes,3,1,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-PM009,engine-displacement-calculator,Engine Displacement Calculator,HOLD,low,yes,3,1,,yes,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+PM009,engine-displacement-calculator,Engine Displacement Calculator,APPROVED,low,yes,3,1,,yes,8,7,en,missing,approved illustration; final preview check
 PM010,escape-velocity-calculator,Escape Velocity Calculator,HOLD,low,yes,3,1,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 PM011,lever-calculator,Lever Calculator,HOLD,low,yes,3,1,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 PM012,terminal-velocity-calculator,Terminal Velocity Calculator,HOLD,low,yes,3,1,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -575,9 +575,9 @@ BZ002,cap-rate-calculator,Cap Rate Calculator,HOLD,low,yes,3,0,yes,,8,7,en,missi
 BZ003,gross-rent-multiplier-calculator,Gross Rent Multiplier Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ004,loan-to-value-calculator,Loan to Value Calculator,HOLD,low,yes,3,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ005,net-effective-rent-calculator,Net Effective Rent Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BZ006,real-estate-commission-calculator,Real Estate Commission Calculator,HOLD,low,yes,3,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+BZ006,real-estate-commission-calculator,Real Estate Commission Calculator,APPROVED,low,yes,3,0,yes,,8,2,en,missing,approved illustration; final preview check
 BZ007,stock-profit-calculator,Stock Profit Calculator,HOLD,low,yes,3,0,yes,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BZ008,stock-average-calculator,Stock Average Calculator,HOLD,low,yes,3,0,yes,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+BZ008,stock-average-calculator,Stock Average Calculator,APPROVED,low,yes,3,0,yes,,8,6,en,missing,approved illustration; final preview check
 BZ009,pvifa-calculator,PVIFA Calculator,HOLD,low,yes,3,0,yes,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ010,ebit-calculator,EBIT Calculator,HOLD,low,yes,3,0,yes,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ011,financial-ratios-calculator,Financial Ratios Calculator,HOLD,low,yes,3,0,yes,,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -585,8 +585,8 @@ BZ012,gdp-calculator,GDP Calculator,HOLD,low,yes,3,0,yes,,8,4,en,missing,owner a
 BZ013,wacc-calculator,WACC Calculator,HOLD,low,yes,3,0,yes,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ014,moving-average-calculator,Moving Average Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ015,elasticity-calculator,Price Elasticity of Demand Calculator,HOLD,low,yes,3,0,,,8,22,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BZ016,winning-percentage-calculator,Winning Percentage Calculator,HOLD,low,yes,3,0,,,8,24,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BZ017,batting-average-calculator,Batting Average Calculator,HOLD,low,yes,3,0,,,8,17,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+BZ016,winning-percentage-calculator,Winning Percentage Calculator,APPROVED,low,yes,3,0,,,8,24,en,missing,approved illustration; final preview check
+BZ017,batting-average-calculator,Batting Average Calculator,APPROVED,low,yes,3,0,,,8,17,en,missing,approved illustration; final preview check
 BZ018,cycling-power-calculator,Cycling Power Calculator,HOLD,low,yes,3,0,,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ019,cooked-rice-calculator,Cooked Rice Calculator,HOLD,low,yes,3,0,,,5,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ020,turkey-size-calculator,Turkey Size Calculator,HOLD,low,yes,3,0,,,5,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -595,12 +595,12 @@ BZ022,dog-calorie-calculator,Dog Calorie Calculator,HOLD,health,yes,3,0,,yes,6,6
 BZ023,dog-water-intake-calculator,Dog Water Intake Calculator,HOLD,health,yes,3,0,,yes,5,5,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 BZ024,paper-weight-calculator,Paper Weight Calculator,HOLD,low,yes,3,0,,yes,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ025,money-weight-calculator,Money Weight Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BZ026,wheel-offset-calculator,Wheel Offset Calculator,HOLD,low,yes,3,0,,,6,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BZ027,age-difference-calculator,Age Difference Calculator,HOLD,low,yes,3,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+BZ026,wheel-offset-calculator,Wheel Offset Calculator,APPROVED,low,yes,3,0,,,6,4,en,missing,approved illustration; final preview check
+BZ027,age-difference-calculator,Age Difference Calculator,APPROVED,low,yes,3,0,,,8,1,en,missing,approved illustration; final preview check
 BZ028,long-addition-calculator,Long Addition Calculator,HOLD,low,yes,3,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BZ029,torus-calculator,Torus Calculator,HOLD,low,yes,3,0,,yes,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BP001,pipe-volume-calculator,Pipe Volume Calculator,HOLD,low,yes,3,2,,,8,33,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-BP002,concrete-block-calculator,Concrete Block Calculator,HOLD,low,yes,3,1,,,8,27,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+BP002,concrete-block-calculator,Concrete Block Calculator,APPROVED,low,yes,3,1,,,8,27,en,missing,approved illustration; final preview check
 BP003,flooring-calculator,Flooring Calculator,HOLD,low,yes,3,1,,,8,19,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BP004,grade-percentage-calculator,Grade Percentage Calculator,HOLD,low,yes,3,0,,yes,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 BP005,lumber-weight-calculator,Lumber Weight Calculator,HOLD,low,yes,3,1,,,8,10,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -652,8 +652,8 @@ RE009,international-driving-permit-checker,International Driving Permit Checker 
 RE010,pet-travel-document-checklist,Pet Travel Document Checklist (into Great Britain),HOLD,regulated,yes,3,0,,yes,7,7,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 NU001,pixels-to-inches,Pixels to Inches Converter,HOLD,low,yes,3,1,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NU002,law-of-cosines-calculator,Law of Cosines Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NU003,inch-fraction-calculator,Inch Fraction Calculator,HOLD,low,yes,3,1,,,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-NU004,integer-calculator,Integer Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+NU003,inch-fraction-calculator,Inch Fraction Calculator,APPROVED,low,yes,3,1,,,8,14,en,missing,approved illustration; final preview check
+NU004,integer-calculator,Integer Calculator,APPROVED,low,yes,3,0,,,8,11,en,missing,approved illustration; final preview check
 NU005,multiples-calculator,Multiples Calculator,HOLD,low,yes,3,0,,,8,9,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NU006,square-number-calculator,Square Number Calculator,HOLD,low,yes,3,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 NU007,sum-calculator,Sum Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -677,20 +677,20 @@ RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),HOLD,re
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",HOLD,regulated,yes,3,0,,,4,4,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",HOLD,regulated,yes,3,0,yes,,6,6,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",HOLD,regulated,yes,3,0,yes,,8,5,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
-HE001,solar-panel-calculator,Solar Panel Calculator,HOLD,low,yes,3,1,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-HE002,insulation-calculator,Insulation Calculator,HOLD,low,yes,3,1,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+HE001,solar-panel-calculator,Solar Panel Calculator,APPROVED,low,yes,3,1,yes,,8,3,en,missing,approved illustration; final preview check
+HE002,insulation-calculator,Insulation Calculator,APPROVED,low,yes,3,1,yes,,8,3,en,missing,approved illustration; final preview check
 HE003,grout-calculator,Grout Calculator,HOLD,low,yes,3,1,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HE004,lumber-calculator,Lumber Calculator,HOLD,low,yes,3,1,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HE005,shiplap-calculator,Shiplap Calculator,HOLD,low,yes,3,1,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 HE006,led-savings-calculator,LED Savings Calculator,HOLD,low,yes,3,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-SZ001,vo2-max-calculator,VO2 Max Calculator,HOLD,low,yes,3,1,,,5,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+SZ001,vo2-max-calculator,VO2 Max Calculator,APPROVED,low,yes,3,1,,,5,3,en,missing,approved illustration; final preview check
 SZ002,ski-size-calculator,Ski Size Calculator,HOLD,low,yes,3,1,,yes,5,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 SZ003,bike-size-calculator,Bike Size Calculator,HOLD,low,yes,3,1,,yes,5,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-TM001,wet-bulb-temperature-calculator,Wet Bulb Temperature Calculator,HOLD,low,yes,3,0,,,6,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-TM002,letters-to-numbers-converter,Letters to Numbers Converter,HOLD,low,yes,3,0,,,7,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+TM001,wet-bulb-temperature-calculator,Wet Bulb Temperature Calculator,APPROVED,low,yes,3,0,,,6,5,en,missing,approved illustration; final preview check
+TM002,letters-to-numbers-converter,Letters to Numbers Converter,APPROVED,low,yes,3,0,,,7,6,en,missing,approved illustration; final preview check
 TM003,digit-sum-calculator,Digit Sum Calculator,HOLD,low,yes,3,0,,,7,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 TM004,long-subtraction-calculator,Long Subtraction Calculator,HOLD,low,yes,3,0,,,7,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QA001,price-to-earnings-ratio-calculator,Price to Earnings Ratio Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QA001,price-to-earnings-ratio-calculator,Price to Earnings Ratio Calculator,APPROVED,low,yes,3,0,yes,,8,3,en,missing,approved illustration; final preview check
 QA002,price-to-book-ratio-calculator,Price to Book Ratio Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA003,price-to-cash-flow-calculator,Price to Cash Flow Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA004,eps-calculator,EPS Calculator,HOLD,low,yes,3,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -704,31 +704,31 @@ QA011,goodwill-calculator,Goodwill Calculator,HOLD,low,yes,3,0,yes,,8,2,en,missi
 QA012,discounted-cash-flow-calculator,Discounted Cash Flow Calculator,HOLD,low,yes,2,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA013,perpetuity-calculator,Perpetuity Calculator,HOLD,low,yes,3,0,yes,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA014,black-scholes-calculator,Black Scholes Calculator,HOLD,low,yes,3,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QA015,value-at-risk-calculator,Value at Risk Calculator,HOLD,low,yes,2,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QA015,value-at-risk-calculator,Value at Risk Calculator,APPROVED,low,yes,2,0,yes,,8,3,en,missing,approved illustration; final preview check
 QA016,capm-calculator,CAPM Calculator,HOLD,low,yes,2,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA017,sharpe-ratio-calculator,Sharpe Ratio Calculator,HOLD,low,yes,2,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA018,stock-split-calculator,Stock Split Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA019,expense-ratio-calculator,Expense Ratio Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QA020,taxable-equivalent-yield-calculator,Taxable Equivalent Yield Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QB001,credit-utilization-calculator,Credit Utilization Calculator,HOLD,low,yes,2,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QB001,credit-utilization-calculator,Credit Utilization Calculator,APPROVED,low,yes,2,0,yes,,8,3,en,missing,approved illustration; final preview check
 QB002,pmi-calculator,PMI Calculator,HOLD,regulated,yes,3,0,yes,,8,4,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 QB003,blended-rate-calculator,Blended Rate Calculator,HOLD,low,yes,2,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB004,balloon-payment-calculator,Balloon Payment Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB005,balance-transfer-calculator,Balance Transfer Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB006,finance-charge-calculator,Finance Charge Calculator,HOLD,low,yes,2,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QB007,daily-interest-calculator,Daily Interest Calculator,HOLD,low,yes,3,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QB007,daily-interest-calculator,Daily Interest Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,missing,approved illustration; final preview check
 QB008,cash-back-calculator,Cash Back Calculator,HOLD,low,yes,2,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QB009,car-affordability-calculator,Car Affordability Calculator,HOLD,low,yes,3,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QB010,529-calculator,529 Calculator,HOLD,low,yes,2,0,yes,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QB009,car-affordability-calculator,Car Affordability Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,missing,approved illustration; final preview check
+QB010,529-calculator,529 Calculator,APPROVED,low,yes,2,0,yes,,8,2,en,missing,approved illustration; final preview check
 QB011,millionaire-calculator,Millionaire Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB012,lifetime-earnings-calculator,Lifetime Earnings Calculator,HOLD,low,yes,2,0,yes,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB013,opportunity-cost-calculator,Opportunity Cost Calculator,HOLD,low,yes,3,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QB014,dscr-calculator,DSCR Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QB014,dscr-calculator,DSCR Calculator,APPROVED,low,yes,2,0,yes,,8,4,en,missing,approved illustration; final preview check
 QB015,arv-calculator,ARV Calculator,HOLD,low,yes,2,0,yes,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB016,actual-cash-value-calculator,Actual Cash Value Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB017,price-per-acre-calculator,Price per Acre Calculator,HOLD,low,yes,3,0,yes,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QB018,money-change-calculator,Money Change Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QC001,nps-calculator,NPS Calculator,HOLD,low,yes,2,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QC001,nps-calculator,NPS Calculator,APPROVED,low,yes,2,0,,,8,2,en,missing,approved illustration; final preview check
 QC002,trir-calculator,TRIR Calculator,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QC003,fte-calculator,FTE Calculator,HOLD,low,yes,2,0,,,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QC004,man-hours-calculator,Man Hours Calculator,HOLD,low,yes,3,0,yes,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -743,9 +743,9 @@ QC012,loss-ratio-calculator,Loss Ratio Calculator,HOLD,low,yes,2,0,yes,,8,1,en,m
 QC013,consumer-surplus-calculator,Consumer Surplus Calculator,HOLD,low,yes,2,0,yes,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QC014,comparative-advantage-calculator,Comparative Advantage Calculator,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QC015,bond-order-calculator,Bond Order Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QF001,density-altitude-calculator,Density Altitude Calculator,HOLD,low,yes,3,0,,,8,23,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QF001,density-altitude-calculator,Density Altitude Calculator,APPROVED,low,yes,3,0,,,8,23,en,missing,approved illustration; final preview check
 QF002,air-pressure-at-altitude-calculator,Air Pressure at Altitude Calculator,HOLD,low,yes,3,0,,,8,24,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QF003,crosswind-calculator,Crosswind Calculator,HOLD,low,yes,2,0,,,8,24,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QF003,crosswind-calculator,Crosswind Calculator,APPROVED,low,yes,2,0,,,8,24,en,missing,approved illustration; final preview check
 QF004,absolute-humidity-calculator,Absolute Humidity Calculator,HOLD,low,yes,2,0,,,8,24,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF005,activation-energy-calculator,Activation Energy Calculator,HOLD,low,yes,2,0,,,8,21,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF006,beer-lambert-law-calculator,Beer-Lambert Law Calculator,HOLD,low,yes,2,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -756,14 +756,14 @@ QF010,chmod-calculator,Chmod Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner 
 QF011,birthday-paradox-calculator,Birthday Paradox Calculator,HOLD,low,yes,3,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF012,bc-to-ad-calculator,BC to AD Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF013,easter-date-calculator,Easter Date Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QF014,alcohol-by-volume-calculator,Alcohol by Volume Calculator,HOLD,low,yes,4,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QF014,alcohol-by-volume-calculator,Alcohol by Volume Calculator,APPROVED,low,yes,4,0,,,8,2,en,missing,approved illustration; final preview check
 QF015,brine-calculator,Brine Calculator,HOLD,low,yes,3,0,,,8,4,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF016,bacon-curing-calculator,Bacon Curing Calculator,HOLD,regulated,yes,2,0,,yes,8,2,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
 QF017,bakers-percentage-calculator,Baker’s Percentage Calculator,HOLD,low,yes,2,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF018,coffee-ratio-calculator,Coffee Ratio Calculator,HOLD,low,yes,3,0,,,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QF019,audiobook-speed-calculator,Audiobook Speed Calculator,HOLD,low,yes,2,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QF019,audiobook-speed-calculator,Audiobook Speed Calculator,APPROVED,low,yes,2,0,,,8,2,en,missing,approved illustration; final preview check
 QF020,bowling-average-calculator,Bowling Average Calculator,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QF021,earned-run-average-calculator,Earned Run Average Calculator,HOLD,low,yes,2,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QF021,earned-run-average-calculator,Earned Run Average Calculator,APPROVED,low,yes,2,0,,,8,2,en,missing,approved illustration; final preview check
 QF022,dunk-calculator,Dunk Calculator,HOLD,low,yes,2,0,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QF023,bpm-calculator,BPM Calculator,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QE001,pool-shock-calculator,Pool Shock Calculator,HOLD,low,yes,2,0,,,8,22,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -780,7 +780,7 @@ QE011,cord-wood-calculator,Cord Wood Calculator,HOLD,low,yes,3,0,yes,,8,1,en,mis
 QE012,balloon-arch-calculator,Balloon Arch Calculator,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QE013,bowl-segment-calculator,Segmented Bowl Calculator,HOLD,low,yes,2,0,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QE014,circle-skirt-calculator,Circle Skirt Calculator,HOLD,low,yes,2,0,,yes,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QE015,cross-stitch-calculator,Cross Stitch Calculator,HOLD,low,yes,2,0,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QE015,cross-stitch-calculator,Cross Stitch Calculator,APPROVED,low,yes,2,0,,yes,8,2,en,missing,approved illustration; final preview check
 QE016,clay-shrinkage-calculator,Clay Shrinkage Calculator,HOLD,low,yes,2,0,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QE017,carburetor-size-calculator,Carburetor Size Calculator,HOLD,low,yes,2,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QE018,chain-length-calculator,Chain Length Calculator,HOLD,low,yes,2,0,,yes,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -835,7 +835,7 @@ QH016,mayan-calendar-converter,Mayan Calendar Converter,HOLD,low,yes,3,0,,,8,3,e
 QI001,erg-calculator,Erg Calculator,HOLD,low,yes,3,0,,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QI002,fip-calculator,FIP Calculator,HOLD,low,yes,2,0,,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QI003,goals-against-average-calculator,Goals Against Average Calculator,HOLD,low,yes,2,0,,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QI004,golf-handicap-calculator,Golf Handicap Calculator,HOLD,low,yes,2,0,,,8,18,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QI004,golf-handicap-calculator,Golf Handicap Calculator,APPROVED,low,yes,2,0,,,8,18,en,missing,approved illustration; final preview check
 QI005,heptathlon-calculator,Heptathlon Calculator,HOLD,low,yes,2,0,,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QI006,magic-number-calculator,Magic Number Calculator,HOLD,low,yes,2,0,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QI007,net-run-rate-calculator,Net Run Rate Calculator,HOLD,low,yes,2,0,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -860,11 +860,11 @@ QK007,quilt-binding-calculator,Quilt Binding Calculator,HOLD,low,yes,3,0,,yes,8,
 QK008,tablecloth-size-calculator,Tablecloth Size Calculator,HOLD,low,yes,3,0,,yes,8,5,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QK009,rug-size-calculator,Rug Size Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QK010,wainscoting-calculator,Wainscoting Calculator,HOLD,low,yes,3,0,,yes,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QK011,recessed-lighting-calculator,Recessed Lighting Calculator,HOLD,low,yes,3,0,,,8,2,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QK011,recessed-lighting-calculator,Recessed Lighting Calculator,APPROVED,low,yes,3,0,,,8,2,en,missing,approved illustration; final preview check
 QK012,tv-mounting-height-calculator,TV Mounting Height Calculator,HOLD,low,yes,3,0,,yes,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QK013,tv-viewing-distance-calculator,TV Size and Viewing Distance Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QK014,shoelace-length-calculator,Shoelace Length Calculator,HOLD,low,yes,3,0,,yes,8,1,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-QL001,raid-calculator,RAID Calculator,HOLD,low,yes,3,0,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+QL001,raid-calculator,RAID Calculator,APPROVED,low,yes,3,0,,,8,12,en,missing,approved illustration; final preview check
 QL002,uptime-calculator,Uptime Calculator,HOLD,low,yes,3,0,,,8,11,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QL003,video-file-size-calculator,Video File Size Calculator,HOLD,low,yes,3,0,,,8,13,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,HOLD,low,yes,3,0,,,8,12,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
@@ -895,11 +895,11 @@ QM016,wilks-calculator,Wilks Calculator,HOLD,low,yes,3,0,,yes,8,3,en,missing,own
 QM017,whip-calculator,WHIP Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QM018,triathlon-calculator,Triathlon Calculator,HOLD,low,yes,3,0,,,8,3,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 OD001,selic-monetary-correction-calculator,Selic Monetary Correction Calculator,HOLD,regulated,yes,3,1,yes,,8,8,en,missing,owner approval (status to APPROVED); recorded domain review; approved illustration; final preview check
-OD002,sea-temperature-by-month,Sea Temperature by Month,HOLD,low,yes,3,2,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-OD003,frost-date-calculator,Frost Date Calculator (US),HOLD,low,yes,3,1,,,8,8,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-OD004,school-holidays-by-country,School Holidays by Country,HOLD,low,yes,3,1,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-OD005,embassy-finder,British Embassy Finder,HOLD,low,yes,3,1,,,8,7,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
-OD006,aurora-viewing-planner,Aurora Viewing Planner,HOLD,low,yes,3,3,,,8,6,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
+OD002,sea-temperature-by-month,Sea Temperature by Month,APPROVED,low,yes,3,2,,,8,7,en,missing,approved illustration; final preview check
+OD003,frost-date-calculator,Frost Date Calculator (US),APPROVED,low,yes,3,1,,,8,8,en,missing,approved illustration; final preview check
+OD004,school-holidays-by-country,School Holidays by Country,APPROVED,low,yes,3,1,,,8,6,en,missing,approved illustration; final preview check
+OD005,embassy-finder,British Embassy Finder,APPROVED,low,yes,3,1,,,8,7,en,missing,approved illustration; final preview check
+OD006,aurora-viewing-planner,Aurora Viewing Planner,APPROVED,low,yes,3,3,,,8,6,en,missing,approved illustration; final preview check
 QR001,acres-per-hour-calculator,Acres per Hour Calculator,HOLD,low,yes,2,0,,,8,16,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QR002,pond-calculator,Pond Calculator,HOLD,low,yes,2,0,,,8,15,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
 QR003,draw-length-calculator,Draw Length Calculator,HOLD,low,yes,2,0,,yes,8,14,en,missing,owner approval (status to APPROVED); approved illustration; final preview check
