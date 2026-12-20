@@ -6,19 +6,19 @@ Sources: hand-written packs (i18n/*.js, i18n/families), the converter generator 
 Since 2026-12-20 the memory builds a page only for a pair listed in `lib/tools-engine/i18n/auto/eligible.js`
 (rule: docs/seo-microtools/LOCALIZATION_PIPELINE.md); its strings stay in the memory for every other tool.
 
-Engine tools that can be localized (not BLOCKED): 976; APPROVED: 99.
+Engine tools that can be localized (not BLOCKED): 976; APPROVED: 158.
 
 | Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | eligible pairs | eligible, page pending | memory holds every page string, not eligible (no page) |
 |---|---|---|---|---|---|---|---|---|
-| de | 145 | 78 | 63 | 4 | 48 of 99 | 4 | 0 | 35 |
-| es | 118 | 50 | 67 | 1 | 33 of 99 | 1 | 0 | 49 |
-| pl | 123 | 57 | 66 | 0 | 37 of 99 | 0 | 0 | 44 |
-| pt | 116 | 45 | 69 | 2 | 34 of 99 | 2 | 0 | 45 |
-| ja | 95 | 26 | 68 | 1 | 22 of 99 | 1 | 0 | 53 |
-| id | 90 | 21 | 69 | 0 | 16 of 99 | 0 | 0 | 57 |
-| ko | 81 | 12 | 69 | 0 | 9 of 99 | 0 | 0 | 65 |
-| fr | 122 | 54 | 66 | 2 | 32 of 99 | 2 | 0 | 50 |
-| it | 98 | 31 | 65 | 2 | 22 of 99 | 2 | 0 | 58 |
+| de | 145 | 78 | 63 | 4 | 57 of 158 | 4 | 0 | 35 |
+| es | 118 | 50 | 67 | 1 | 38 of 158 | 1 | 0 | 49 |
+| pl | 123 | 57 | 66 | 0 | 42 of 158 | 0 | 0 | 44 |
+| pt | 116 | 45 | 69 | 2 | 38 of 158 | 2 | 0 | 45 |
+| ja | 95 | 26 | 68 | 1 | 24 of 158 | 1 | 0 | 53 |
+| id | 90 | 21 | 69 | 0 | 17 of 158 | 0 | 0 | 57 |
+| ko | 81 | 12 | 69 | 0 | 10 of 158 | 0 | 0 | 65 |
+| fr | 122 | 54 | 66 | 2 | 37 of 158 | 2 | 0 | 50 |
+| it | 98 | 31 | 65 | 2 | 25 of 158 | 2 | 0 | 58 |
 
 Eligible pairs without a page: 0.
 

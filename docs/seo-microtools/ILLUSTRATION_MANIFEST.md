@@ -43,22 +43,22 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | T0337 | Drink Package | APPROVED | Drink package | a small cruise ship with a cocktail glass and a coin | `public/toolkit/art/cruise-drink-package-calculator.webp` |
 | T0270 | Weighted Grade | APPROVED | Grade average | a report card with green bars and a pencil | `public/toolkit/art/gpa-calculator.webp` |
 | T0297 | Sunrise & Sunset | APPROVED | Sunrise and sunset | a half sun rising over a small hill with a clock face behind | `public/toolkit/art/sunrise-sunset-calculator.webp` |
-| T0315 | Hiking Time | HOLD | Hiking time | a mountain with a winding path, a boot and a stopwatch | `public/toolkit/art/hiking-time-calculator.webp` |
-| T0077 | Cycling Time | HOLD | Cycling time | a city bike beside a stopwatch | `public/toolkit/art/cycling-time-calculator.webp` |
+| T0315 | Hiking Time | APPROVED | Hiking time | a mountain with a winding path, a boot and a stopwatch | `public/toolkit/art/hiking-time-calculator.webp` |
+| T0077 | Cycling Time | APPROVED | Cycling time | a city bike beside a stopwatch | `public/toolkit/art/cycling-time-calculator.webp` |
 | T0043 | Driving Time | APPROVED | Driving time | a car on a short road with a clock above it | `public/toolkit/art/driving-time-calculator.webp` |
-| T0040 | Car Cost per km | HOLD | Cost of a car per km | a car with a coin stack and a road marker post | `public/toolkit/art/car-cost-per-km-calculator.webp` |
+| T0040 | Car Cost per km | APPROVED | Cost of a car per km | a car with a coin stack and a road marker post | `public/toolkit/art/car-cost-per-km-calculator.webp` |
 | T0046 | Car Rental Cost | HOLD | Car rental cost | a car key on a tag with a coin and a calendar | `public/toolkit/art/car-rental-cost-calculator.webp` |
-| T0052 | Parking Cost | HOLD | Parking cost | a parking meter beside a small car | `public/toolkit/art/parking-cost-calculator.webp` |
-| T0057 | EV Charging Time | HOLD | Charging time | an electric car at a charging post with a battery icon filling green | `public/toolkit/art/ev-charging-time-calculator.webp` |
+| T0052 | Parking Cost | APPROVED | Parking cost | a parking meter beside a small car | `public/toolkit/art/parking-cost-calculator.webp` |
+| T0057 | EV Charging Time | APPROVED | Charging time | an electric car at a charging post with a battery icon filling green | `public/toolkit/art/ev-charging-time-calculator.webp` |
 | T0058 | EV Range | APPROVED | Electric range | a battery shape with a road extending from it | `public/toolkit/art/ev-range-calculator.webp` |
 | T0080 | Taxi Fare | APPROVED | Taxi fare | a taxi roof light and a fare meter | `public/toolkit/art/taxi-fare-calculator.webp` |
 | T0095 | Hotel Cost | HOLD | Hotel cost | a hotel bell, a room key and a coin | `public/toolkit/art/hotel-cost-calculator.webp` |
-| T0066 | Pass Break-even | HOLD | Is the pass worth it | a transit pass card on a balance with single tickets on the other pan | `public/toolkit/art/pass-break-even-calculator.webp` |
-| T0119 | Exchange Cost | HOLD | Exchange cost | two banknotes of different colours with circular arrows between them | `public/toolkit/art/currency-exchange-cost-calculator.webp` |
-| T0186 | Money Transfer Comparison | HOLD | Sending money abroad | a paper plane carrying a coin between two small houses | `public/toolkit/art/money-transfer-comparison.webp` |
+| T0066 | Pass Break-even | APPROVED | Is the pass worth it | a transit pass card on a balance with single tickets on the other pan | `public/toolkit/art/pass-break-even-calculator.webp` |
+| T0119 | Exchange Cost | APPROVED | Exchange cost | two banknotes of different colours with circular arrows between them | `public/toolkit/art/currency-exchange-cost-calculator.webp` |
+| T0186 | Money Transfer Comparison | APPROVED | Sending money abroad | a paper plane carrying a coin between two small houses | `public/toolkit/art/money-transfer-comparison.webp` |
 | T0141 | Mortgage | APPROVED | Mortgage | a house on a calendar with a coin stack | `public/toolkit/art/mortgage-calculator.webp` |
-| T0139 | Rental Yield | HOLD | Rental yield | a house with a green growing bar chart beside it | `public/toolkit/art/rental-yield-calculator.webp` |
-| T0168 | Freelance Rate | HOLD | Freelance day rate | a laptop with a coin and a calendar | `public/toolkit/art/freelance-rate-calculator.webp` |
+| T0139 | Rental Yield | APPROVED | Rental yield | a house with a green growing bar chart beside it | `public/toolkit/art/rental-yield-calculator.webp` |
+| T0168 | Freelance Rate | APPROVED | Freelance day rate | a laptop with a coin and a calendar | `public/toolkit/art/freelance-rate-calculator.webp` |
 | T0173 | Equity Vesting | HOLD | Vesting schedule | a staircase of share certificates rising, with a green check | `public/toolkit/art/equity-vesting-calculator.webp` |
 | T0174 | Bonus Proration | APPROVED | Prorated bonus | a gift box with a pie-chart ribbon | `public/toolkit/art/bonus-proration-calculator.webp` |
 | T0180 | Leave Accrual | APPROVED | Holiday days building up | a beach umbrella beside a calendar filling green | `public/toolkit/art/leave-accrual-calculator.webp` |
@@ -67,51 +67,51 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | T0302 | Add to a Date | APPROVED | Add or subtract days | a calendar with plus and minus buttons as shapes | `public/toolkit/art/date-calculator.webp` |
 | T0031 | Power Bank Wh | APPROVED | Power bank on a plane | a power bank with a lightning bolt and a small airliner | `public/toolkit/art/power-bank-wh-calculator.webp` |
 | T0028 | Baggage Size | APPROVED | Bag size check | a cabin suitcase inside a green sizer frame | `public/toolkit/art/baggage-size-calculator.webp` |
-| T0041 | Road Trip Budget | HOLD | Road trip budget | a small convertible with a suitcase and a coin stack | `public/toolkit/art/road-trip-budget-calculator.webp` |
-| T0335 | Cruise Budget | HOLD | Cruise budget | a white cruise ship on a wave with a coin | `public/toolkit/art/cruise-budget-calculator.webp` |
-| T0114 | Destination Wedding Budget | HOLD | Destination wedding budget | a two-tier cake with a palm leaf and a coin | `public/toolkit/art/destination-wedding-budget-calculator.webp` |
+| T0041 | Road Trip Budget | APPROVED | Road trip budget | a small convertible with a suitcase and a coin stack | `public/toolkit/art/road-trip-budget-calculator.webp` |
+| T0335 | Cruise Budget | APPROVED | Cruise budget | a white cruise ship on a wave with a coin | `public/toolkit/art/cruise-budget-calculator.webp` |
+| T0114 | Destination Wedding Budget | APPROVED | Destination wedding budget | a two-tier cake with a palm leaf and a coin | `public/toolkit/art/destination-wedding-budget-calculator.webp` |
 | T0126 | Relocation Budget | HOLD | Relocation budget | moving boxes with a small globe and a coin | `public/toolkit/art/relocation-budget-calculator.webp` |
 | T0261 | International School Cost | HOLD | International school cost | a school building with a globe on its roof and a coin | `public/toolkit/art/international-school-cost-calculator.webp` |
-| T0279 | Pet Travel Cost | HOLD | Travelling with a pet | a pet carrier with a paw tag and a coin | `public/toolkit/art/pet-travel-cost-calculator.webp` |
+| T0279 | Pet Travel Cost | APPROVED | Travelling with a pet | a pet carrier with a paw tag and a coin | `public/toolkit/art/pet-travel-cost-calculator.webp` |
 | T0318 | Camping Budget | HOLD | Camping budget | a small tent, a campfire and a coin | `public/toolkit/art/camping-trip-budget-calculator.webp` |
 | T0319 | Ski Trip Budget | HOLD | Ski trip budget | crossed skis on a snowy peak with a coin | `public/toolkit/art/ski-trip-budget-calculator.webp` |
-| T0321 | Theme Park Budget | HOLD | Theme park budget | a ferris wheel and a ticket with a coin | `public/toolkit/art/theme-park-budget-calculator.webp` |
+| T0321 | Theme Park Budget | APPROVED | Theme park budget | a ferris wheel and a ticket with a coin | `public/toolkit/art/theme-park-budget-calculator.webp` |
 | T0354 | Conference Trip Budget | HOLD | Conference trip budget | a lanyard badge, a laptop bag and a coin | `public/toolkit/art/conference-trip-budget-calculator.webp` |
 | T0357 | Team Retreat Budget | HOLD | Team retreat budget | a cabin in the trees with several chairs around a table and a coin | `public/toolkit/art/team-retreat-budget-calculator.webp` |
 | T0021 | Flight Total Cost | HOLD | Total flight cost | a plane ticket with a suitcase tag and coins | `public/toolkit/art/flight-cost-calculator.webp` |
 | T0013 | When to Leave for the Airport | APPROVED | When to leave for the airport | a front door, an alarm clock and a small airliner | `public/toolkit/art/when-to-leave-for-the-airport-calculator.webp` |
 | T0014 | Layover Time | HOLD | Layover | two airliners at gates with an hourglass between them | `public/toolkit/art/layover-calculator.webp` |
-| T0325 | Sightseeing Day Planner | HOLD | Sightseeing day | a city map with three pins and a clock | `public/toolkit/art/sightseeing-day-planner.webp` |
+| T0325 | Sightseeing Day Planner | APPROVED | Sightseeing day | a city map with three pins and a clock | `public/toolkit/art/sightseeing-day-planner.webp` |
 | T0216 | Days Abroad | HOLD | Days abroad | a passport with a calendar and stamps drawn as plain shapes | `public/toolkit/art/days-abroad-calculator.webp` |
-| T0262 | Payment Plan | HOLD | Payment plan | a calendar with coins on several days | `public/toolkit/art/payment-plan-calculator.webp` |
+| T0262 | Payment Plan | APPROVED | Payment plan | a calendar with coins on several days | `public/toolkit/art/payment-plan-calculator.webp` |
 | T0088 | Train, Bus or Plane | HOLD | Train, plane or bus | a train, a plane and a bus side by side on a podium | `public/toolkit/art/travel-mode-comparison.webp` |
 | T0146 | Rent vs Commute | HOLD | Rent against commute | a house and a train on a balance | `public/toolkit/art/rent-vs-commute-calculator.webp` |
-| T0097 | Hotel vs Apartment | HOLD | Hotel or apartment | a hotel building and an apartment block on a balance | `public/toolkit/art/accommodation-cost-comparison.webp` |
+| T0097 | Hotel vs Apartment | APPROVED | Hotel or apartment | a hotel building and an apartment block on a balance | `public/toolkit/art/accommodation-cost-comparison.webp` |
 | T0104 | Refundable or Not | HOLD | Refundable or not | two tickets, one with a green circular arrow | `public/toolkit/art/refundable-vs-non-refundable-calculator.webp` |
-| T0093 | Savings Goal | HOLD | Savings goal | a piggy bank with a target flag | `public/toolkit/art/savings-goal-calculator.webp` |
+| T0093 | Savings Goal | APPROVED | Savings goal | a piggy bank with a target flag | `public/toolkit/art/savings-goal-calculator.webp` |
 | T0124 | Budget Pace | HOLD | Budget pace | a wallet on a progress track with a speedometer | `public/toolkit/art/travel-budget-pace-calculator.webp` |
-| T0133 | Quote Comparison | HOLD | Comparing quotes | three quote sheets with a green check on one | `public/toolkit/art/quote-comparison-calculator.webp` |
-| T0147 | City Scorecard | HOLD | City scorecard | two small city skylines with a scorecard between them | `public/toolkit/art/city-comparison-scorecard.webp` |
+| T0133 | Quote Comparison | APPROVED | Comparing quotes | three quote sheets with a green check on one | `public/toolkit/art/quote-comparison-calculator.webp` |
+| T0147 | City Scorecard | APPROVED | City scorecard | two small city skylines with a scorecard between them | `public/toolkit/art/city-comparison-scorecard.webp` |
 | T0129 | Moving Volume | HOLD | Moving volume | a moving van with stacked boxes and a measuring cube | `public/toolkit/art/moving-volume-calculator.webp` |
 | T0138 | Rent vs Buy | APPROVED | Rent or buy | a key and a house on a balance | `public/toolkit/art/rent-vs-buy-calculator.webp` |
 | T0144 | Heating Cost | HOLD | Heating cost | a radiator with a thermometer and a coin | `public/toolkit/art/heating-cost-calculator.webp` |
 | T0153 | Inflation | APPROVED | Inflation | a shopping basket with a green upward arrow | `public/toolkit/art/inflation-calculator.webp` |
 | T0171 | Job Offer Comparison | APPROVED | Job offers | two briefcases on a balance | `public/toolkit/art/job-offer-comparison.webp` |
-| T0185 | Contractor vs Employee | HOLD | Contractor or employee | a hard hat and an office badge on a balance | `public/toolkit/art/contractor-vs-employee-calculator.webp` |
+| T0185 | Contractor vs Employee | APPROVED | Contractor or employee | a hard hat and an office badge on a balance | `public/toolkit/art/contractor-vs-employee-calculator.webp` |
 | T0024 | Flight Emissions | HOLD | Flight emissions | an airliner with a soft grey cloud and a green leaf | `public/toolkit/art/flight-emissions-calculator.webp` |
-| T0280 | Pet Crate Size | HOLD | Pet crate size | a pet crate with a measuring tape | `public/toolkit/art/pet-crate-size-calculator.webp` |
+| T0280 | Pet Crate Size | APPROVED | Pet crate size | a pet crate with a measuring tape | `public/toolkit/art/pet-crate-size-calculator.webp` |
 | T0317 | Pack Weight | HOLD | Pack weight | a hiking backpack on a luggage scale | `public/toolkit/art/pack-weight-calculator.webp` |
-| T0329 | Travel Data Usage | HOLD | Mobile data abroad | a phone with signal bars and a small SIM card | `public/toolkit/art/travel-data-usage-calculator.webp` |
-| T0005 | Airport Information | HOLD | Airport facts | a control tower beside a runway strip with a mountain behind | `public/toolkit/art/airport-information-lookup.webp` |
-| T0020 | Total Travel Time | HOLD | Total journey time | two airliners on a dotted path with a stopwatch | `public/toolkit/art/total-travel-time-calculator.webp` |
+| T0329 | Travel Data Usage | APPROVED | Mobile data abroad | a phone with signal bars and a small SIM card | `public/toolkit/art/travel-data-usage-calculator.webp` |
+| T0005 | Airport Information | APPROVED | Airport facts | a control tower beside a runway strip with a mountain behind | `public/toolkit/art/airport-information-lookup.webp` |
+| T0020 | Total Travel Time | APPROVED | Total journey time | two airliners on a dotted path with a stopwatch | `public/toolkit/art/total-travel-time-calculator.webp` |
 | T0065 | Road Trip Planner | APPROVED | Road trip by days | a winding road with three map pins and a car | `public/toolkit/art/road-trip-planner.webp` |
 | T0078 | Bike Commute Savings | HOLD | Bike savings | a bike with a piggy bank in its basket | `public/toolkit/art/bike-commute-savings-calculator.webp` |
 | T0122 | VAT Refund | HOLD | VAT refund | a shopping bag with a receipt and a coin coming back | `public/toolkit/art/vat-refund-calculator.webp` |
 | T0183 | Travel Expense Report | APPROVED | Expense report | a stack of receipts on a clipboard with a green check | `public/toolkit/art/travel-expense-report-calculator.webp` |
 | T0136 | Split by Income | HOLD | Split by income | a house over two coin stacks of different heights | `public/toolkit/art/bill-split-by-income-calculator.webp` |
 | T0333 | Itinerary Overlap Checker | APPROVED | Itinerary clashes | two overlapping calendar cards with a small warning triangle shape | `public/toolkit/art/itinerary-overlap-checker.webp` |
-| T0227 | Emergency Card | HOLD | Emergency card | a wallet card with a green cross and a phone handset shape | `public/toolkit/art/emergency-contact-card-generator.webp` |
-| T0289 | Accessible Travel Checklist | HOLD | Accessible travel | a wheelchair beside a suitcase and a checklist | `public/toolkit/art/accessible-travel-checklist.webp` |
+| T0227 | Emergency Card | APPROVED | Emergency card | a wallet card with a green cross and a phone handset shape | `public/toolkit/art/emergency-contact-card-generator.webp` |
+| T0289 | Accessible Travel Checklist | APPROVED | Accessible travel | a wheelchair beside a suitcase and a checklist | `public/toolkit/art/accessible-travel-checklist.webp` |
 | T0276 | Baby Travel Checklist | HOLD | Travelling with a baby | a folded stroller, a baby bottle and a suitcase | `public/toolkit/art/baby-travel-checklist.webp` |
 | T0025 | Flight Delay Compensation | HOLD | Flight delay compensation | a departure board shape with an airliner and a coin | `public/toolkit/art/flight-delay-compensation-calculator.webp` |
 | T0203 | Passport Validity Checker | HOLD | Passport validity | a closed passport with a calendar and a green check | `public/toolkit/art/passport-validity-checker.webp` |
@@ -128,7 +128,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | D0006 | Km/h to Mph | HOLD | Speed on a dial | a rounded car speedometer dial with a green needle, no numbers | `public/toolkit/art/kph-to-mph.webp` |
 | D0007 | PSI to Bar | HOLD | Tyre pressure | a car tyre with a small round pressure gauge attached to its valve | `public/toolkit/art/psi-to-bar.webp` |
 | F0001 | Feels-like Temperature | APPROVED | Feels-like temperature | a thermometer beside a small sun and a curl of wind | `public/toolkit/art/feels-like-temperature-calculator.webp` |
-| F0002 | Square Feet to Square Metres | HOLD | Floor area | a small floor plan of a flat with a measuring tape along one wall | `public/toolkit/art/square-feet-to-square-meters.webp` |
+| F0002 | Square Feet to Square Metres | APPROVED | Floor area | a small floor plan of a flat with a measuring tape along one wall | `public/toolkit/art/square-feet-to-square-meters.webp` |
 | E0001 | Percentage Calculator | APPROVED | Percentages | a large percent sign beside a small receipt | `public/toolkit/art/percentage-calculator.webp` |
 | E0002 | Week Number | APPROVED | Week number | a wall calendar with one week row highlighted | `public/toolkit/art/week-number.webp` |
 | E0003 | Japanese Era Converter | HOLD | Japanese era years | a calendar page with a small brush and ink stone | `public/toolkit/art/japanese-era-converter.webp` |
@@ -154,7 +154,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | J0004 | Tile Calculator | APPROVED | Tiles for a floor | a corner of a floor with rectangular tiles, one green tile being placed | `public/toolkit/art/tile-calculator.webp` |
 | J0005 | Dew Point Calculator | APPROVED | Dew point | a leaf with water droplets beside a thermometer with a green mark | `public/toolkit/art/dew-point-calculator.webp` |
 | J0006 | Speed, Distance and Time Calculator | APPROVED | Speed, distance and time | a road curving to the horizon with a small speedometer and a green clock hand | `public/toolkit/art/speed-distance-time-calculator.webp` |
-| J0007 | Weeks in a Year | HOLD | Weeks in a year | a wall calendar fanned into twelve thin pages with one green week row | `public/toolkit/art/weeks-in-a-year.webp` |
+| J0007 | Weeks in a Year | APPROVED | Weeks in a year | a wall calendar fanned into twelve thin pages with one green week row | `public/toolkit/art/weeks-in-a-year.webp` |
 | J0008 | German Grade Points Converter | APPROVED | Grade points | a school report sheet with a column of point circles, one circled in green | `public/toolkit/art/german-grade-points-converter.webp` |
 | J0009 | APR to APY Calculator | HOLD | Nominal and effective rate | two percentage cards side by side, the second slightly taller with a green arrow | `public/toolkit/art/apr-apy-calculator.webp` |
 | J0010 | Feet to Meters | HOLD | Feet and metres | a mountain trail with a small altitude marker showing a green ruler beside it | `public/toolkit/art/feet-to-meters.webp` |
@@ -181,9 +181,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | J0031 | Liters to Quarts | HOLD | Litres and quarts | a quart carton beside a litre bottle with a green cap | `public/toolkit/art/liters-to-quarts.webp` |
 | J0032 | Time Unit Converter | HOLD | Time units | an hourglass beside a wall clock with a green second hand | `public/toolkit/art/time-unit-converter.webp` |
 | K0001 | Ring Size Converter | APPROVED | Ring sizes | a plain gold ring on a white ring sizer cone marked with a few size lines | `public/toolkit/art/ring-size-converter.webp` |
-| K0002 | Grams to Cups Converter | HOLD | Grams and cups | a measuring cup of flour beside a small kitchen scale showing a round number | `public/toolkit/art/grams-to-cups-converter.webp` |
+| K0002 | Grams to Cups Converter | APPROVED | Grams and cups | a measuring cup of flour beside a small kitchen scale showing a round number | `public/toolkit/art/grams-to-cups-converter.webp` |
 | K0003 | Hijri Date Converter | APPROVED | Hijri calendar | a crescent Moon above a simple calendar page with two dates linked by an arrow | `public/toolkit/art/hijri-date-converter.webp` |
-| K0004 | Lunar Calendar Converter | HOLD | Lunar and solar dates | a round full Moon and a sun side by side above one calendar page | `public/toolkit/art/lunar-calendar-converter.webp` |
+| K0004 | Lunar Calendar Converter | APPROVED | Lunar and solar dates | a round full Moon and a sun side by side above one calendar page | `public/toolkit/art/lunar-calendar-converter.webp` |
 | K0005 | Chinese Zodiac Calculator | APPROVED | Chinese zodiac | a red paper lantern beside a wheel divided into twelve plain segments | `public/toolkit/art/chinese-zodiac-calculator.webp` |
 | K0006 | Net Worth Calculator | APPROVED | Net worth | a balance scale with a small house and coins on one side and a card on the other | `public/toolkit/art/net-worth-calculator.webp` |
 | K0007 | Paint Calculator | APPROVED | Paint for a room | a paint tin and a roller beside a wall painted halfway in a soft green | `public/toolkit/art/paint-calculator.webp` |
@@ -194,14 +194,14 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | K0012 | Dog Age Calculator | APPROVED | Dog years | a friendly dog sitting beside a birthday cake with one candle | `public/toolkit/art/dog-age-calculator.webp` |
 | K0013 | Prayer Times | APPROVED | Prayer times | a calm city skyline with a mosque dome at dusk and a thin crescent moon | `public/toolkit/art/prayer-times-calculator.webp` |
 | K0014 | Holiday Entitlement Calculator | HOLD | Paid holiday | a desk calendar with several days circled next to a small suitcase | `public/toolkit/art/holiday-entitlement-calculator.webp` |
-| K0015 | Decimal Hours Converter | HOLD | Decimal hours | a clock face with a quarter shaded beside a timesheet showing 7.75 | `public/toolkit/art/decimal-hours-converter.webp` |
-| K0016 | Part Time Salary Calculator | HOLD | Part time pay | a weekly planner with three working days highlighted and a coin stack | `public/toolkit/art/part-time-salary-calculator.webp` |
-| K0017 | Golden Hour Calculator | HOLD | Golden hour | a camera on a tripod facing a low warm sun over rooftops | `public/toolkit/art/golden-hour-calculator.webp` |
-| K0018 | Steps to Miles Converter | HOLD | Steps to miles | a pair of walking shoes next to a winding path with mile markers | `public/toolkit/art/steps-to-miles-converter.webp` |
-| K0019 | Glove Size Chart | HOLD | Glove sizes | a tape measure wrapped around an open hand beside a pair of gloves | `public/toolkit/art/glove-size-chart.webp` |
+| K0015 | Decimal Hours Converter | APPROVED | Decimal hours | a clock face with a quarter shaded beside a timesheet showing 7.75 | `public/toolkit/art/decimal-hours-converter.webp` |
+| K0016 | Part Time Salary Calculator | APPROVED | Part time pay | a weekly planner with three working days highlighted and a coin stack | `public/toolkit/art/part-time-salary-calculator.webp` |
+| K0017 | Golden Hour Calculator | APPROVED | Golden hour | a camera on a tripod facing a low warm sun over rooftops | `public/toolkit/art/golden-hour-calculator.webp` |
+| K0018 | Steps to Miles Converter | APPROVED | Steps to miles | a pair of walking shoes next to a winding path with mile markers | `public/toolkit/art/steps-to-miles-converter.webp` |
+| K0019 | Glove Size Chart | APPROVED | Glove sizes | a tape measure wrapped around an open hand beside a pair of gloves | `public/toolkit/art/glove-size-chart.webp` |
 | K0020 | Credit Card Interest Calculator | APPROVED | Card interest | a payment card above a downward stepping balance chart | `public/toolkit/art/credit-card-interest-calculator.webp` |
-| K0021 | Kids Clothing Size Chart | HOLD | Kids clothing sizes | a height chart on a wall with a small child's shirt and trousers folded beside it | `public/toolkit/art/kids-clothing-size-chart.webp` |
-| K0022 | Emergency Fund Calculator | HOLD | Emergency fund | a glass jar of coins on a shelf next to a calendar with six months marked | `public/toolkit/art/emergency-fund-calculator.webp` |
+| K0021 | Kids Clothing Size Chart | APPROVED | Kids clothing sizes | a height chart on a wall with a small child's shirt and trousers folded beside it | `public/toolkit/art/kids-clothing-size-chart.webp` |
+| K0022 | Emergency Fund Calculator | APPROVED | Emergency fund | a glass jar of coins on a shelf next to a calendar with six months marked | `public/toolkit/art/emergency-fund-calculator.webp` |
 | K0024 | Daylight Saving Time Dates | APPROVED | Clock change | a wall clock with its hands being moved forward by one hour, a small calendar page showing a Sunday beside it | `public/toolkit/art/daylight-saving-time-dates.webp` |
 | K0023 | Square Footage Calculator | APPROVED | Square footage | a floor plan of a small flat drawn on paper with a tape measure and a pencil lying across it | `public/toolkit/art/square-footage-calculator.webp` |
 | K0025 | Language Learning Hours | HOLD | Learning a language | an open textbook with two speech bubbles above it, one green and one grey, and a small hourglass beside it | `public/toolkit/art/language-learning-hours-calculator.webp` |
@@ -210,10 +210,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | K0028 | EV Trip Charging Cost | HOLD | Charging on a road trip | an electric car on a winding road between a home wall charger and a fast charging post, a coin beside the post | `public/toolkit/art/ev-trip-charging-cost-calculator.webp` |
 | K0029 | Gallons to Pounds | HOLD | Weight of a gallon | a plastic gallon jug of water and a small fuel can standing on a kitchen scale | `public/toolkit/art/gallons-to-pounds.webp` |
 | K0030 | Milligrams to Micrograms | HOLD | Milligrams and micrograms | a small laboratory balance with a tiny weighing boat and a pinch of white powder, a set of three small calibration weights of falling size beside it | `public/toolkit/art/mg-to-mcg.webp` |
-| K0031 | International Grade Converter (German Scale) | HOLD | Converting a foreign grade | two report cards side by side joined by a curved green arrow, a graduation cap and a small globe | `public/toolkit/art/international-grade-converter.webp` |
+| K0031 | International Grade Converter (German Scale) | APPROVED | Converting a foreign grade | two report cards side by side joined by a curved green arrow, a graduation cap and a small globe | `public/toolkit/art/international-grade-converter.webp` |
 | K0032 | School Year by Birthday | HOLD | School year by birthday | a small school backpack beside a desk calendar with one day ringed and a cherry blossom twig | `public/toolkit/art/school-year-by-birthday-calculator.webp` |
-| K0033 | Tesouro Direto Calculator | HOLD | Government bond savings | a stack of paper bond certificates with a ribbon, a stack of coins growing in steps and an hourglass | `public/toolkit/art/tesouro-direto-calculator.webp` |
-| K0034 | Poupanca Calculator | HOLD | Savings account growing monthly | a piggy bank beside a monthly calendar page with one day ringed and a small stack of coins growing | `public/toolkit/art/poupanca-calculator.webp` |
+| K0033 | Tesouro Direto Calculator | APPROVED | Government bond savings | a stack of paper bond certificates with a ribbon, a stack of coins growing in steps and an hourglass | `public/toolkit/art/tesouro-direto-calculator.webp` |
+| K0034 | Poupanca Calculator | APPROVED | Savings account growing monthly | a piggy bank beside a monthly calendar page with one day ringed and a small stack of coins growing | `public/toolkit/art/poupanca-calculator.webp` |
 | K0035 | Late Payment Interest Calculator | HOLD | Interest on a late invoice | a paper invoice with an overdue stamp beside a desk calendar with days crossed out and a small stack of coins growing | `public/toolkit/art/late-payment-interest-calculator.webp` |
 | K0036 | Stamp Duty Calculator (England and Northern Ireland) | HOLD | Tax on buying a home | a terraced house with a sold sign, a set of keys and a rubber stamp on a paper form | `public/toolkit/art/stamp-duty-calculator.webp` |
 | K0037 | Take-Home Pay Calculator (UK) | HOLD | Pay after tax | a payslip with a few lines struck through beside a wallet and a small stack of coins | `public/toolkit/art/take-home-pay-calculator.webp` |
@@ -302,7 +302,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | MB004 | Refinance Calculator | HOLD | Swapping an old loan for a cheaper one | a clay house with two loan papers side by side, one larger and one smaller, and coins in between | `public/toolkit/art/refinance-calculator.webp` |
 | MB005 | Debt Consolidation Calculator | HOLD | Many debts merged into one | several small clay credit cards and bills being gathered into one neat folder with a clip | `public/toolkit/art/debt-consolidation-calculator.webp` |
 | MB006 | Car Lease Calculator | HOLD | Leasing a new car | a shiny clay car with a ribbon, a calendar and a key on a ring next to a signed lease paper | `public/toolkit/art/car-lease-calculator.webp` |
-| MB007 | Car Lease vs Buy Calculator | HOLD | choosing between leasing and buying a car | a clay car between two paths, one leading to a calendar with a returned key and the other to a key on a ring and a stack of coins, with a balance scale in front | `public/toolkit/art/lease-vs-buy-car-calculator.webp` |
+| MB007 | Car Lease vs Buy Calculator | APPROVED | choosing between leasing and buying a car | a clay car between two paths, one leading to a calendar with a returned key and the other to a key on a ring and a stack of coins, with a balance scale in front | `public/toolkit/art/lease-vs-buy-car-calculator.webp` |
 | MP001 | Rent Affordability Calculator | HOLD | a rent budget checked against a pay slip | a small apartment block, a house key on a ring, a stack of coins split into three piles and a pocket calculator | `public/toolkit/art/rent-affordability-calculator.webp` |
 | MP002 | Debt to Income Ratio Calculator | HOLD | monthly debts weighed against income | a balance scale with a stack of coins on one side and a car key, a credit card and a small house on the other | `public/toolkit/art/debt-to-income-ratio-calculator.webp` |
 | MP003 | Rental Property Calculator | HOLD | a rental home that brings in cash each month | a small two storey house with a for rent sign, coins flowing from its door into a jar and a set of keys | `public/toolkit/art/rental-property-cash-flow-calculator.webp` |
@@ -314,7 +314,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | MP009 | SIP Calculator | APPROVED | a fixed amount invested every month and growing | a row of coin stacks rising step by step, a small sapling growing from the tallest one and a desk calendar | `public/toolkit/art/sip-calculator.webp` |
 | MP010 | Recurring Deposit Calculator | APPROVED | regular monthly deposits that mature into a lump sum | a glass jar filling with coins, a row of identical envelopes and a small padlocked box | `public/toolkit/art/recurring-deposit-calculator.webp` |
 | MP011 | SWP Calculator | APPROVED | a regular monthly withdrawal from invested savings | a large coin jar with a small tap releasing coins into a cup, an hourglass and a calendar | `public/toolkit/art/swp-calculator.webp` |
-| MP012 | Rent to Income Ratio Calculator | HOLD | the share of a pay slip that goes to rent | a small clay apartment building next to a pay envelope cut into slices like a pie, one slice set apart with a key on it | `public/toolkit/art/rent-to-income-ratio-calculator.webp` |
+| MP012 | Rent to Income Ratio Calculator | APPROVED | the share of a pay slip that goes to rent | a small clay apartment building next to a pay envelope cut into slices like a pie, one slice set apart with a key on it | `public/toolkit/art/rent-to-income-ratio-calculator.webp` |
 | HM001 | Concrete Calculator | HOLD | Pouring a small concrete slab at a new home | a wheelbarrow of grey concrete, a wooden form frame, a trowel and a stack of premix bags without labels | `public/toolkit/art/concrete-calculator.webp` |
 | HM002 | Gravel Calculator | HOLD | Spreading gravel on a garden path | a heap of grey gravel, a shovel, a rake and a garden path edged with stones | `public/toolkit/art/gravel-calculator.webp` |
 | HM003 | Mulch Calculator | HOLD | Mulching a garden bed | a garden bed with brown bark mulch, a few small plants, a plain bag of mulch and a hand rake | `public/toolkit/art/mulch-calculator.webp` |
@@ -326,7 +326,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | HV004 | Inches to Fraction Calculator | HOLD | Inches to fractions | a yellow tape measure pulled out over a wooden plank with a pencil mark | `public/toolkit/art/inches-to-fraction-calculator.webp` |
 | AU001 | Tire Size Calculator | HOLD | two car tires of different sizes side by side | two clay car tires on alloy wheels, one slightly taller than the other, a tape measure and a small toy car | `public/toolkit/art/tire-size-calculator.webp` |
 | AU002 | Fuel Economy Calculator | HOLD | measuring fuel economy after a fill up | a clay fuel pump nozzle, a small car, a road winding into hills and a fuel gauge with a needle | `public/toolkit/art/fuel-economy-calculator.webp` |
-| AU003 | Ethanol vs Gasoline Calculator | HOLD | choosing between ethanol and gasoline at the pump | a clay fuel pump with two nozzles, one green and one orange, a small flex fuel car, a stalk of sugar cane and a balance scale | `public/toolkit/art/ethanol-vs-gasoline-calculator.webp` |
+| AU003 | Ethanol vs Gasoline Calculator | APPROVED | choosing between ethanol and gasoline at the pump | a clay fuel pump with two nozzles, one green and one orange, a small flex fuel car, a stalk of sugar cane and a balance scale | `public/toolkit/art/ethanol-vs-gasoline-calculator.webp` |
 | AU004 | Bike Gear Ratio Calculator | HOLD | the gears of a bicycle and how far one pedal turn goes | a clay road bike chainring and rear cassette linked by a chain, a wheel with a tape measure around it and a small speedometer | `public/toolkit/art/bike-gear-ratio-calculator.webp` |
 | DS001 | Data Size Converter | HOLD | units of digital data stacked from small to large | clay blocks stacked in growing sizes beside a smartphone, a memory card and a small SIM card | `public/toolkit/art/data-size-converter.webp` |
 | DS002 | Download Time Calculator | HOLD | a file downloading over a fast connection | a clay smartphone and laptop, a download arrow, an hourglass and a wifi signal tower | `public/toolkit/art/download-time-calculator.webp` |
@@ -337,13 +337,13 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | MM001 | CD Calculator | APPROVED | a fixed term deposit growing until maturity | a small bank vault door, a stack of coins rising step by step, a calendar page and a padlock | `public/toolkit/art/cd-calculator.webp` |
 | MM002 | Closing Cost Calculator | APPROVED | the costs of closing on a home | a small house with a key, a pen resting on a folded document, a stack of coins and a pocket calculator | `public/toolkit/art/closing-cost-calculator.webp` |
 | MM003 | Annuity Calculator | APPROVED | a lump sum paid out in regular amounts | a large jar of coins pouring into a row of small envelopes, a calendar and an hourglass | `public/toolkit/art/annuity-calculator.webp` |
-| MM004 | Budget Calculator | HOLD | a monthly budget split into three parts | a wallet, three jars of coins of different heights, a shopping bag and a small house | `public/toolkit/art/budget-calculator.webp` |
+| MM004 | Budget Calculator | APPROVED | a monthly budget split into three parts | a wallet, three jars of coins of different heights, a shopping bag and a small house | `public/toolkit/art/budget-calculator.webp` |
 | MM005 | Pension Calculator | HOLD | choosing between a lump sum and a monthly pension | a balance scale with one large bag of coins on one side and a row of small envelopes on the other, a rocking chair and a calendar | `public/toolkit/art/pension-calculator.webp` |
-| MM006 | Prorated Salary Calculator | HOLD | pay for part of a month when starting or leaving a job | a clay wall calendar with part of the days shaded, a pay envelope with a few coins, a small briefcase and an office lanyard | `public/toolkit/art/prorated-salary-calculator.webp` |
-| MM007 | Dividend Yield Calculator | HOLD | dividends paid on shares | a small clay stock certificate scroll without text, a plant growing coins as leaves, a piggy bank and a short stack of coins | `public/toolkit/art/dividend-yield-calculator.webp` |
-| MM008 | Savings Rate Calculator | HOLD | the share of each pay put aside as savings | a clay pay envelope with a few coins sliding into a piggy bank, a small bar of three columns and a calendar page | `public/toolkit/art/savings-rate-calculator.webp` |
-| MM009 | Break Even Calculator | HOLD | the point where sales cover the costs of a small business | a clay shop counter with a small stack of boxes, a balance scale with coins on one side and a cost receipt on the other, and a rising line on a small chalkboard | `public/toolkit/art/break-even-calculator.webp` |
-| TT001 | Jet Lag Calculator | HOLD | shifting your body clock across time zones | an alarm clock, a small airplane over a globe, a crescent moon and a sun on either side, and a soft pillow | `public/toolkit/art/jet-lag-calculator.webp` |
+| MM006 | Prorated Salary Calculator | APPROVED | pay for part of a month when starting or leaving a job | a clay wall calendar with part of the days shaded, a pay envelope with a few coins, a small briefcase and an office lanyard | `public/toolkit/art/prorated-salary-calculator.webp` |
+| MM007 | Dividend Yield Calculator | APPROVED | dividends paid on shares | a small clay stock certificate scroll without text, a plant growing coins as leaves, a piggy bank and a short stack of coins | `public/toolkit/art/dividend-yield-calculator.webp` |
+| MM008 | Savings Rate Calculator | APPROVED | the share of each pay put aside as savings | a clay pay envelope with a few coins sliding into a piggy bank, a small bar of three columns and a calendar page | `public/toolkit/art/savings-rate-calculator.webp` |
+| MM009 | Break Even Calculator | APPROVED | the point where sales cover the costs of a small business | a clay shop counter with a small stack of boxes, a balance scale with coins on one side and a cost receipt on the other, and a rising line on a small chalkboard | `public/toolkit/art/break-even-calculator.webp` |
+| TT001 | Jet Lag Calculator | APPROVED | shifting your body clock across time zones | an alarm clock, a small airplane over a globe, a crescent moon and a sun on either side, and a soft pillow | `public/toolkit/art/jet-lag-calculator.webp` |
 | TT002 | World Clock | HOLD | the local time in several cities at once | a row of round wall clocks showing different times above a small globe, a sun and a crescent moon | `public/toolkit/art/world-clock.webp` |
 | HO001 | Asphalt Calculator | APPROVED | Paving a driveway with asphalt | a short driveway of fresh black asphalt, a small road roller, a rake and a wheelbarrow | `public/toolkit/art/asphalt-calculator.webp` |
 | HO002 | Pool Volume Calculator | APPROVED | Filling a backyard swimming pool | a rectangular swimming pool with blue water, a garden hose filling it, a ladder and a pool float | `public/toolkit/art/pool-volume-calculator.webp` |
@@ -357,10 +357,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | HF004 | Siding Calculator | APPROVED | Putting siding on a house | a small house with horizontal lap siding, a ladder, a stack of siding boards and a tape measure | `public/toolkit/art/siding-calculator.webp` |
 | LF001 | Cat Age Calculator | HOLD | a cat growing from kitten to senior | a small kitten and an older calm cat side by side on a cushion, a ball of yarn, a food bowl and a soft blanket | `public/toolkit/art/cat-age-calculator.webp` |
 | LF002 | Jeans Size Converter | HOLD | jeans sizes across countries | a folded pair of blue jeans, a tailor's measuring tape, a shopping bag and a small globe | `public/toolkit/art/jeans-size-converter.webp` |
-| LF003 | Gas Mark Converter | HOLD | an oven dial in gas marks and degrees | a clay kitchen oven with a round dial without numbers, a small blue gas flame, a tray of baked bread rolls and an oven glove | `public/toolkit/art/gas-mark-converter.webp` |
+| LF003 | Gas Mark Converter | APPROVED | an oven dial in gas marks and degrees | a clay kitchen oven with a round dial without numbers, a small blue gas flame, a tray of baked bread rolls and an oven glove | `public/toolkit/art/gas-mark-converter.webp` |
 | LF004 | Recipe Scaler | HOLD | scaling a recipe for more guests | a clay mixing bowl with flour, two eggs, a measuring cup and a set of measuring spoons, a small stack of plates and a recipe card | `public/toolkit/art/recipe-scaler.webp` |
 | LF005 | Roast Cooking Time Calculator | HOLD | roasting a joint and checking it with a thermometer | a clay roast turkey in a roasting pan, a kitchen timer and a meat thermometer with a dial, an oven glove beside it | `public/toolkit/art/roast-cooking-time-calculator.webp` |
-| LF006 | Clothing Size Converter | HOLD | clothing sizes across countries | a clay dress and a folded jacket on hangers, a tailor's measuring tape, size labels without text and a small globe | `public/toolkit/art/clothing-size-converter.webp` |
+| LF006 | Clothing Size Converter | APPROVED | clothing sizes across countries | a clay dress and a folded jacket on hangers, a tailor's measuring tape, size labels without text and a small globe | `public/toolkit/art/clothing-size-converter.webp` |
 | SV001 | Livret A Interest Calculator | HOLD | a regulated savings booklet earning interest fortnight by fortnight | a small blue savings booklet, a calendar page split into two halves, a stack of coins growing in steps and a piggy bank | `public/toolkit/art/livret-a-calculator.webp` |
 | SV002 | CETES Calculator | HOLD | short term government bonds bought below face value | a row of small paper certificates with a 10 marked on them, a stack of coins, an hourglass and a calendar page | `public/toolkit/art/cetes-calculator.webp` |
 | SV003 | CDB Calculator (Percentage of the CDI) | HOLD | a bank deposit growing a little every business day | a bank building, a small jar of coins growing day by day, a desk calendar with business days ticked and a rising line | `public/toolkit/art/cdb-cdi-calculator.webp` |
@@ -425,8 +425,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | HL010 | Water Intake Calculator | BLOCKED | daily water from drinks and food | a glass of water, a reusable bottle, a slice of cucumber and an orange | `public/toolkit/art/water-intake-calculator.webp` |
 | HL011 | Calories Burned Calculator | BLOCKED | energy used by different activities | running shoes, a bicycle helmet, swimming goggles, a yoga mat and a small flame | `public/toolkit/art/calories-burned-calculator.webp` |
 | HL012 | Body Surface Area Calculator | BLOCKED | the outer surface of a body | a simple wooden artist mannequin standing on a block beside a soft tape measure | `public/toolkit/art/body-surface-area-calculator.webp` |
-| DF001 | Gold Value Calculator | HOLD | Value of gold jewellery from weight and purity | a small gold ring, a thin gold chain and a tiny gold bar on a jeweller's pocket scale, a loupe beside them | `public/toolkit/art/gold-value-calculator.webp` |
-| DF002 | Passport Photo Size by Country | HOLD | Official passport photo sizes | a blank passport photo frame with a head silhouette, a small ruler, a closed passport booklet and a pair of scissors | `public/toolkit/art/passport-photo-size-by-country.webp` |
+| DF001 | Gold Value Calculator | APPROVED | Value of gold jewellery from weight and purity | a small gold ring, a thin gold chain and a tiny gold bar on a jeweller's pocket scale, a loupe beside them | `public/toolkit/art/gold-value-calculator.webp` |
+| DF002 | Passport Photo Size by Country | APPROVED | Official passport photo sizes | a blank passport photo frame with a head silhouette, a small ruler, a closed passport booklet and a pair of scissors | `public/toolkit/art/passport-photo-size-by-country.webp` |
 | DF003 | Motorway Vignette Checker | HOLD | Motorway vignettes for a road trip in central Europe | a small car on a curving motorway through green hills, a blank windscreen sticker shape and a road sign post with blank panels | `public/toolkit/art/motorway-vignette-checker.webp` |
 | DF004 | Minimum Wage by Country | HOLD | Minimum wages compared across countries | a desk clock, a small stack of coins and a pay envelope beside a tiny globe | `public/toolkit/art/minimum-wage-by-country.webp` |
 | DF005 | EU Import VAT Calculator | HOLD | VAT and customs on a parcel bought online | a cardboard parcel with a blank customs label, a small calculator and a delivery van | `public/toolkit/art/eu-import-vat-calculator.webp` |
@@ -480,10 +480,10 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | EX006 | T9 Text Converter | HOLD | Typing on an old keypad phone | a classic candy bar mobile phone with a numeric keypad, blank keys and a small screen, beside speech bubbles | `public/toolkit/art/t9-text-converter.webp` |
 | EX007 | Zodiac Sign Calculator | HOLD | Looking at the stars of the zodiac | a celestial globe, a crescent moon, small stars and a ring of twelve blank round tokens | `public/toolkit/art/zodiac-sign-calculator.webp` |
 | EX008 | Today's Date | HOLD | Calendars from around the world | several desk calendars and a page-a-day calendar with blank pages, a globe and a clock | `public/toolkit/art/todays-date.webp` |
-| EX009 | Plywood Calculator | HOLD | Laying plywood sheets on a floor | a stack of plywood and OSB sheets, a circular saw, a tape measure and a carpenter's pencil | `public/toolkit/art/plywood-calculator.webp` |
-| EX010 | Board and Batten Calculator | HOLD | A board and batten accent wall | a wall section with evenly spaced vertical wooden battens, a spirit level, a tape measure and a nail gun | `public/toolkit/art/board-and-batten-calculator.webp` |
+| EX009 | Plywood Calculator | APPROVED | Laying plywood sheets on a floor | a stack of plywood and OSB sheets, a circular saw, a tape measure and a carpenter's pencil | `public/toolkit/art/plywood-calculator.webp` |
+| EX010 | Board and Batten Calculator | APPROVED | A board and batten accent wall | a wall section with evenly spaced vertical wooden battens, a spirit level, a tape measure and a nail gun | `public/toolkit/art/board-and-batten-calculator.webp` |
 | NF001 | Savings Bond Calculator (Series I and EE) | HOLD | a government savings bond growing in value over the years | a paper bond certificate with a ribbon, a stack of coins growing in steps, a small calendar and an hourglass | `public/toolkit/art/savings-bond-calculator.webp` |
-| NF002 | PPF Calculator | HOLD | a long term government savings account growing every year | a small savings passbook, a row of coin stacks rising year after year, a calendar page and a growing plant | `public/toolkit/art/ppf-calculator.webp` |
+| NF002 | PPF Calculator | APPROVED | a long term government savings account growing every year | a small savings passbook, a row of coin stacks rising year after year, a calendar page and a growing plant | `public/toolkit/art/ppf-calculator.webp` |
 | NF003 | Polish Secondary School Admission Points Calculator (E8) | HOLD | admission points adding up from an exam and a school certificate | an exam sheet, a school certificate with a small ribbon, a stack of building blocks forming a score bar and a pencil | `public/toolkit/art/poland-e8-points-calculator.webp` |
 | RD001 | Coin Flipper | HOLD | a coin in the air above an open hand | one large coin mid flip, a hand below, soft motion arcs | `public/toolkit/art/coin-flipper.webp` |
 | RD002 | Random Number Generator | HOLD | balls tumbling out of a drum | a glass drum with plain coloured balls, two balls rolling out | `public/toolkit/art/random-number-generator.webp` |
@@ -601,7 +601,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | XB008 | Subset Calculator | HOLD | Subsets of a set | three coloured clay balls in a bowl, with small open boxes holding different groups of them, one box empty | `public/toolkit/art/subset-calculator.webp` |
 | XB009 | Sum and Product Calculator | HOLD | Two unknown numbers | two closed clay gift boxes side by side on a balance scale, a small plus token and a small times token in front | `public/toolkit/art/sum-product-calculator.webp` |
 | XB010 | Triangular Number Calculator | HOLD | Triangular numbers | clay bowling pins set up in a triangle of rows growing by one pin, beside a small stack of oranges in a triangle | `public/toolkit/art/triangular-number-calculator.webp` |
-| BZ001 | Bond Price Calculator | HOLD | what a bond is worth today | a clay bond certificate with a coupon strip, a small stack of clay coins and a downward sloping clay line | `public/toolkit/art/bond-price-calculator.webp` |
+| BZ001 | Bond Price Calculator | APPROVED | what a bond is worth today | a clay bond certificate with a coupon strip, a small stack of clay coins and a downward sloping clay line | `public/toolkit/art/bond-price-calculator.webp` |
 | BZ002 | Cap Rate Calculator | HOLD | income against the value of a building | a small clay apartment building beside a clay coin stack and a clay percent sign | `public/toolkit/art/cap-rate-calculator.webp` |
 | BZ003 | Gross Rent Multiplier Calculator | HOLD | price as a multiple of rent | a clay house beside ten small clay rent envelopes in a row | `public/toolkit/art/gross-rent-multiplier-calculator.webp` |
 | BZ004 | Loan to Value Calculator | HOLD | the loan against the home value | a clay house on a balance scale with a clay key and a stack of clay coins on the other side | `public/toolkit/art/loan-to-value-calculator.webp` |

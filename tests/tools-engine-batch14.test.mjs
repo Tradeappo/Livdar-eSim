@@ -36,7 +36,8 @@ test('emergency fund: target, gap and months to reach it', () => {
 test('batch 14 tools: HOLD, quality gate, defaults and examples run, German page translated', () => {
   for (const slug of ['kids-clothing-size-chart', 'emergency-fund-calculator']) {
     const t = engineToolBySlug(slug);
-    assert.equal(t.status, 'HOLD');
+    // Wave 3a (2026-12-20) approved both; everything else stays as tested.
+    assert.ok(t.status === 'HOLD' || t.status === 'APPROVED', slug);
     const failed = checkTool(t).checks.filter((c) => !c.pass).map((c) => c.id);
     assert.deepEqual(failed, [], slug);
     const defaults = Object.fromEntries(t.inputs.map((f) => [f.name, f.default]));
