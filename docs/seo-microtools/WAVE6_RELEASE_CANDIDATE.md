@@ -31,6 +31,12 @@ The new design (integration branch) is not in this candidate.
 - Semantic digest (the migration session's script): pages 772 (with 404.html), other 26,
   95f47f2104f0444a7d4f69c986c770e3abae1623d8e21cfc3d2745ef595901c4.
 
+## Independent validation
+
+Research session, 2026-12-20, on c785899c: PASS. Own export 771 pages, 1676 files, the same semantic digest
+(95f47f21...); verify 0 findings; against the live Wave 4 artifact 566 kept, 205 added, 0 removed, 0 head
+differences; visual sweep 1542 loads, 0 failing; 3703 tests, 0 failures; no research key in the export.
+
 ## Rollback
 
 Redeploy the Wave 5 assets version (recorded once Wave 5 is live).
