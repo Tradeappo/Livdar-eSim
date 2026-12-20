@@ -8,7 +8,7 @@ Engine tools that can be localized (not BLOCKED): 976; APPROVED: 99.
 
 | Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | pending: slug | pending: strings | engine writes English text |
 |---|---|---|---|---|---|---|---|---|
-| de | 177 | 77 | 63 | 37 | 83 of 99 | 429 | 0 | 370 |
+| de | 178 | 78 | 63 | 37 | 83 of 99 | 429 | 0 | 369 |
 | es | 166 | 50 | 67 | 49 | 82 of 99 | 437 | 0 | 373 |
 | pl | 167 | 57 | 66 | 44 | 81 of 99 | 438 | 0 | 371 |
 | pt | 160 | 45 | 69 | 46 | 79 of 99 | 443 | 0 | 373 |
