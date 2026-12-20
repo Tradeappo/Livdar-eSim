@@ -2,5 +2,3 @@
 # One per line:  <slug|path|*> <check|*> [<viewport>|*] # reason (required)
 # A page listed here still runs every check; only the listed check stops failing the gate.
 # Keep this list short: fix the page when the fix is small and safe.
-matrix-calculator interaction # the only numeric input, k, is labelled "Used for k x A"; the default operation (determinant) ignores it
-quaternion-calculator interaction # the only numeric input, the rotation angle, is labelled "(rotate about an axis)"; the default operation (multiply) ignores it
