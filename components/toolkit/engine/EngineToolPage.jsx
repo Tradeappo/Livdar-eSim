@@ -32,7 +32,7 @@ import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
-import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedRobots, localizedPage, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
+import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
@@ -80,7 +80,9 @@ export default function EngineToolPage({ slug, lang }) {
   const local = Boolean(lang && lang !== 'en');
   const tool = local ? localizeTool(base, lang) : base;
   const L = local ? { ...EN, ...UI[lang] } : EN;
-  const faq = faqFor(slug, local ? lang : 'en');
+  // A localized page: its hand-written questions, else those of the translation memory.
+  const own = faqFor(slug, local ? lang : 'en');
+  const faq = !own.length && local ? memoryFaq(lang, slug) : own;
   // The first result, rendered by the server: the browser shows it until the
   // engines of the tool's family have loaded (lib/tools-engine/engine-client.js).
   const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null);

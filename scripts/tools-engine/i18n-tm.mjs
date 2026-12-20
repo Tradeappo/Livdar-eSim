@@ -2,17 +2,19 @@
 // Translation memory (lib/tools-engine/i18n/auto/tm.js): one pipeline for every
 // tool and language, no page-by-page work.
 //
-//   node scripts/tools-engine/i18n-tm.mjs --export <lang> [--scope approved|all] [--out file.json]
-//       writes what the memory of <lang> still needs for the tools in scope:
-//       { lang, slugs: { enSlug: English name }, strings: [English text] }
+//   node scripts/tools-engine/i18n-tm.mjs --export <lang> [--scope eligible|approved|all] [--out file.json]
+//       writes what the memory of <lang> still needs for the tools in scope
+//       (default: the pairs of lib/tools-engine/i18n/auto/eligible.js, with
+//       their questions): { lang, slugs: { enSlug: English name }, strings: [English text] }
 //   node scripts/tools-engine/i18n-tm.mjs --import <lang> <file.json>
 //       merges { slugs: { enSlug: localSlug }, strings: { English: translated } }
 //       into lib/tools-engine/i18n/tm/<lang>.js (existing entries are kept unless
 //       the file has a different value, which replaces them)
 //   node scripts/tools-engine/i18n-tm.mjs --runtime [--check]
-//       writes lib/tools-engine/i18n/tm/runtime.js: per tool, the assumption
-//       texts its engine writes on the default run and the worked examples (the memory must translate
-//       them too); --check fails if the file is not up to date.
+//       writes lib/tools-engine/i18n/tm/runtime.js: per eligible tool, the
+//       assumption texts its engine writes on the default run, the worked
+//       examples and every choice of its select inputs (the memory must
+//       translate them too); --check fails if the file is not up to date.
 //   node scripts/tools-engine/i18n-tm.mjs --report [--check]
 //       writes docs/seo-microtools/I18N_COVERAGE.md: per language, localized
 //       tools by source (hand-written, converter generator, memory) and what is
@@ -29,7 +31,9 @@ const arg = (k) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : un
 const DASHES = /[\u2010-\u2015\u2212]/;
 
 const { PAGE_TOOLS } = await import(path.join(ROOT, 'lib/tools-engine/tools.js'));
-const { toolStrings, writesEnglishText } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/tm.js'));
+const { toolStrings, writesEnglishText, faqStrings, choiceRuns } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/tm.js'));
+const { ELIGIBLE, isEligible, FAQ_SKIP, EXTRA_RUNTIME } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/eligible.js'));
+const ELIGIBLE_SLUGS = new Set(Object.values(ELIGIBLE).flatMap((o) => Object.keys(o)));
 
 function writeTm(lang, tm) {
   const sort = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
@@ -47,12 +51,14 @@ async function runtimeTexts() {
   const places = placeIndex(JSON.parse(fs.readFileSync(path.join(ROOT, 'public/toolkit/data/places.json'), 'utf8')));
   const out = {};
   for (const t of PAGE_TOOLS) {
-    if (t.status === 'BLOCKED' || writesEnglishText(t)) continue;
+    // Only the tools the memory may localize (eligible.js).
+    if (t.status === 'BLOCKED' || writesEnglishText(t) || !ELIGIBLE_SLUGS.has(t.slug)) continue;
     // The same run as tests/tools-engine-i18n.test.mjs.
     const d = resolveDefaults(t, { today: '2026-12-16', localZone: 'Europe/Berlin', nowTime: '09:00' });
-    // ... and every worked example (scripts/tools-engine/i18n-audit.mjs runs them).
-    const runs = [d, ...(t.examples || []).map((e) => ({ ...d, ...e.input }))].map((v) => runTool(t, v, { places }));
-    const a = [...new Set(runs.flatMap((r) => (r.ok && r.assumptions) || []))];
+    // ... every worked example (scripts/tools-engine/i18n-audit.mjs runs them)
+    // and every choice of the select inputs.
+    const runs = [d, ...(t.examples || []).map((e) => ({ ...d, ...e.input })), ...choiceRuns(t, d)].map((v) => runTool(t, v, { places }));
+    const a = [...new Set([...runs.flatMap((r) => (r.ok && r.assumptions) || []), ...(EXTRA_RUNTIME[t.slug] || [])])];
     if (a.length) out[t.slug] = a;
   }
   return out;
@@ -68,14 +74,15 @@ if (args.includes('--runtime')) {
   const lang = arg('--export');
   const { LOCALE_PACKS } = await import(path.join(ROOT, 'lib/tools-engine/i18n/client.js'));
   const tm = (await import(path.join(TM_DIR, `${lang}.js`))).default;
-  const scope = arg('--scope') || 'approved';
-  const tools = PAGE_TOOLS.filter((t) => (scope === 'all' ? t.status !== 'BLOCKED' : t.status === 'APPROVED'))
-    .filter((t) => !LOCALE_PACKS[lang].tools[t.slug] && !writesEnglishText(t));
+  const scope = arg('--scope') || 'eligible';
+  const inScope = (t) => (scope === 'all' ? t.status !== 'BLOCKED' : scope === 'approved' ? t.status === 'APPROVED' : isEligible(lang, t.slug));
+  // A tool with a page from another source (hand-written, converter) needs nothing.
+  const tools = PAGE_TOOLS.filter(inScope).filter((t) => (!LOCALE_PACKS[lang].tools[t.slug] || LOCALE_PACKS[lang].tools[t.slug].auto === 'tm') && !writesEnglishText(t));
   const slugs = Object.fromEntries(tools.filter((t) => !tm.slugs[t.slug]).map((t) => [t.slug, t.name]));
   const { TM_RUNTIME } = await import(RUNTIME);
   const pack = LOCALE_PACKS[lang];
   const known = (a) => Boolean(pack.assumptions[a]) || (pack.patterns || []).some(([re]) => re.test(a));
-  const strings = [...new Set(tools.flatMap((t) => [...toolStrings(t), ...(TM_RUNTIME[t.slug] || []).filter((a) => !known(a))]))].filter((s) => !tm.strings[s]);
+  const strings = [...new Set(tools.flatMap((t) => [...toolStrings(t), ...(FAQ_SKIP[`${lang}:${t.slug}`] ? [] : faqStrings(t)), ...(TM_RUNTIME[t.slug] || []).filter((a) => !known(a))]))].filter((s) => !tm.strings[s]);
   const out = JSON.stringify({ lang, scope, tools: tools.length, slugs, strings }, null, 1);
   if (arg('--out')) fs.writeFileSync(arg('--out'), out); else process.stdout.write(out + '\n');
   console.error(`${lang}: ${tools.length} tools, ${Object.keys(slugs).length} slugs and ${strings.length} strings to translate`);
@@ -95,24 +102,28 @@ if (args.includes('--runtime')) {
   for (const b of bad.slice(0, 20)) console.log('  refused', b);
 } else if (args.includes('--report')) {
   const { LOCALE_PACKS, TM_PENDING } = await import(path.join(ROOT, 'lib/tools-engine/i18n/client.js'));
+  const { tmEntry } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/tm.js'));
+  const { TM } = await import(path.join(TM_DIR, 'index.js'));
   const live = new Set(PAGE_TOOLS.filter((t) => t.status === 'APPROVED').map((t) => t.slug));
-  const eligible = PAGE_TOOLS.filter((t) => t.status !== 'BLOCKED');
+  const open = PAGE_TOOLS.filter((t) => t.status !== 'BLOCKED');
   const L = ['# Toolkit localization coverage', '',
     'Generated by `node scripts/tools-engine/i18n-tm.mjs --report`. A localized page is a version of a tool, never a new tool.',
     'Sources: hand-written packs (i18n/*.js, i18n/families), the converter generator (auto/convert.js) and the translation memory',
-    '(auto/tm.js with i18n/tm/<lang>.js). Every localized page is HOLD until approved; generated pages need `--include-generated`.', '',
-    `Engine tools that can be localized (not BLOCKED): ${eligible.length}; APPROVED: ${live.size}.`, '',
-    '| Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | pending: slug | pending: strings | engine writes English text |',
+    '(auto/tm.js with i18n/tm/<lang>.js). Every localized page is HOLD until approved; generated pages need `--include-generated`.',
+    'Since 2026-12-20 the memory builds a page only for a pair listed in `lib/tools-engine/i18n/auto/eligible.js`',
+    '(rule: docs/seo-microtools/LOCALIZATION_PIPELINE.md); its strings stay in the memory for every other tool.', '',
+    `Engine tools that can be localized (not BLOCKED): ${open.length}; APPROVED: ${live.size}.`, '',
+    '| Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | eligible pairs | eligible, page pending | memory holds every page string, not eligible (no page) |',
     '|---|---|---|---|---|---|---|---|---|'];
   for (const [lang, pack] of Object.entries(LOCALE_PACKS)) {
     const e = Object.entries(pack.tools);
     const by = (k) => e.filter(([, t]) => (t.auto || 'hand') === k).length;
     const p = TM_PENDING.filter((x) => x.lang === lang);
-    const pr = (r) => p.filter((x) => x.reason === r).length;
-    L.push(`| ${lang} | ${e.length} | ${by('hand')} | ${by('convert')} | ${by('tm')} | ${e.filter(([s]) => live.has(s)).length} of ${live.size} | ${pr('slug')} | ${pr('strings')} | ${pr('english_text_output')} |`);
+    const pairs = open.filter((t) => isEligible(lang, t.slug));
+    const off = open.filter((t) => !pack.tools[t.slug] && !isEligible(lang, t.slug) && tmEntry(t, TM[lang], [], () => true, lang).entry).length;
+    L.push(`| ${lang} | ${e.length} | ${by('hand')} | ${by('convert')} | ${by('tm')} | ${e.filter(([s]) => live.has(s)).length} of ${live.size} | ${pairs.length} | ${p.length} | ${off} |`);
   }
-  const other = TM_PENDING.filter((x) => !['slug', 'strings', 'english_text_output'].includes(x.reason));
-  L.push('', `Memory entries refused by the page checks (title, description, slug, lists): ${other.length}.`, '');
+  L.push('', `Eligible pairs without a page: ${TM_PENDING.length}${TM_PENDING.length ? ` (${TM_PENDING.map((x) => `${x.lang}:${x.enSlug} ${x.reason}`).join(', ')})` : ''}.`, '');
   const text = L.join('\n') + '\n';
   if (args.includes('--check')) {
     const cur = fs.existsSync(REPORT) ? fs.readFileSync(REPORT, 'utf8') : '';
@@ -120,6 +131,6 @@ if (args.includes('--runtime')) {
     console.log('I18N_COVERAGE.md up to date');
   } else { fs.writeFileSync(REPORT, text); console.log(text); }
 } else {
-  console.error('usage: --export <lang> [--scope approved|all] [--out f] | --import <lang> <file> | --report [--check]');
+  console.error('usage: --export <lang> [--scope eligible|approved|all] [--out f] | --import <lang> <file> | --report [--check]');
   process.exit(2);
 }

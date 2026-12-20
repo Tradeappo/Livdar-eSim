@@ -221,6 +221,9 @@ approval, edge path list equal to the packs, no dash variants. Browser check at
 
 ## Translation memory (2026-12-19)
 
+Since 2026-12-20 the memory builds a page only for the pairs listed in `lib/tools-engine/i18n/auto/eligible.js` (measured
+local demand, scope and market fit); see `LOCALIZATION_PIPELINE.md`. The text below describes the mechanism.
+
 The second central generator covers every family, not only converters. `lib/tools-engine/i18n/auto/tm.js` reads the English
 strings of a tool definition (name, title, description, intro, labels, hints, options, result labels, table columns, answer,
 method, limits, example titles, terms) and looks each one up in one memory per language, `lib/tools-engine/i18n/tm/<lang>.js`,
