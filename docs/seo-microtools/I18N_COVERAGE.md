@@ -10,7 +10,7 @@ Engine tools that can be localized (not BLOCKED): 976; APPROVED: 99.
 
 | Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | eligible pairs | eligible, page pending | memory holds every page string, not eligible (no page) |
 |---|---|---|---|---|---|---|---|---|
-| de | 144 | 77 | 63 | 4 | 48 of 99 | 4 | 0 | 35 |
+| de | 145 | 78 | 63 | 4 | 48 of 99 | 4 | 0 | 35 |
 | es | 118 | 50 | 67 | 1 | 33 of 99 | 1 | 0 | 49 |
 | pl | 123 | 57 | 66 | 0 | 37 of 99 | 0 | 0 | 44 |
 | pt | 116 | 45 | 69 | 2 | 34 of 99 | 2 | 0 | 45 |

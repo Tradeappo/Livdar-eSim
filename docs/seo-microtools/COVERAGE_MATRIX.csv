@@ -414,7 +414,7 @@ DF003,motorway-vignette-checker,engine,HOLD,travel,regulated,en,,,,,WebApplicati
 DF004,minimum-wage-by-country,engine,HOLD,work,regulated,en,,,,,WebApplication BreadcrumbList,6,work + move,9,fail: risk.reviewed
 DF005,eu-import-vat-calculator,engine,HOLD,finance,regulated,en,,,,,WebApplication BreadcrumbList,4,move + work,9,fail: risk.reviewed
 DF006,city-tourist-tax-calculator,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,13,stay + walkingTour,8,fail: risk.reviewed
-AL001,scientific-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,18,pass
+AL001,scientific-calculator,engine,HOLD,everyday,low,en de,,,,,WebApplication BreadcrumbList,0,work + areas,18,pass
 AL002,log-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,16,pass
 AL003,trig-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,27,pass
 AL004,rounding-calculator,engine,HOLD,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,12,pass

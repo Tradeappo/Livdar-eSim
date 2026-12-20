@@ -1009,7 +1009,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 ## Localized pages (no new image)
 
-994 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+995 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -1077,6 +1077,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/de/toolkit/zinsrechner/` | simple-interest-calculator | `public/toolkit/art/simple-interest-calculator.webp` (to be made) |
 | `/de/toolkit/autokredit-rechner/` | auto-loan-calculator | `public/toolkit/art/auto-loan-calculator.webp` (to be made) |
 | `/de/toolkit/etf-sparplan-rechner/` | sip-calculator | `public/toolkit/art/sip-calculator.webp` (to be made) |
+| `/de/toolkit/taschenrechner/` | scientific-calculator | `public/toolkit/art/scientific-calculator.webp` (to be made) |
 | `/de/toolkit/cup-in-ml/` | cups-to-ml | `public/toolkit/art/cups-to-ml.webp` (to be made) |
 | `/de/toolkit/liter-in-kubikmeter/` | liters-to-cubic-meters | `public/toolkit/art/liters-to-cubic-meters.webp` (to be made) |
 | `/de/toolkit/kelvin-in-celsius/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |

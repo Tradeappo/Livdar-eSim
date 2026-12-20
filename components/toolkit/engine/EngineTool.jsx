@@ -39,6 +39,8 @@ const EN = {
   noGeo: 'Location is not available in this browser.', yourLocation: 'Your location', geoDenied: 'Location was not shared. Type a place instead.', city: 'City',
   locating: 'Finding you…', useLocation: 'Use my location', checkValue: 'Check this value.', checkValues: 'Check the values above.', addRow: 'Add a row',
   removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', again: 'Generate again', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
+  keypad: 'Calculator keypad', keyClear: 'Clear all', keyBack: 'Delete the last character',
+  notMeaningful: 'Not meaningful',
   simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice. Binding figures come from your bank, lender or tax authority.',
 };
 function strings(l10n) {
@@ -176,6 +178,62 @@ function ListInput({ field, rows, onChange, errorField, t }) {
   );
 }
 
+// An expression field with an on-screen calculator keypad (field.keypad): the
+// keys write into the same text the reader can type, at the caret, so the
+// engine's own parser does the arithmetic. The decimal key is the reader's
+// separator (a comma in German); the parser reads both.
+const KEYPAD = [
+  ['clear'], ['back'], ['('], [')'], ['÷'],
+  ['7'], ['8'], ['9'], ['×'], ['√', '√('],
+  ['4'], ['5'], ['6'], ['-'], ['x²', '^2'],
+  ['1'], ['2'], ['3'], ['+'], ['%'],
+  ['0'], ['dec'], ['π'], ['^'], ['!'],
+];
+const decimalOf = (lang) => {
+  try { return new Intl.NumberFormat(lang || 'en').formatToParts(1.5).find((p) => p.type === 'decimal')?.value || '.'; } catch { return '.'; }
+};
+function KeypadText({ field, value, onChange, error, t }) {
+  const ref = useRef(null);
+  const caret = useRef(null);
+  const text = value || '';
+  const dec = decimalOf(t.lang);
+  const max = field.maxLength || 80;
+  const mark = () => { const el = ref.current; if (el && el.selectionStart != null) caret.current = [el.selectionStart, el.selectionEnd ?? el.selectionStart]; };
+  const press = (key, insert) => {
+    const [a, b] = caret.current && caret.current[1] <= text.length ? caret.current : [text.length, text.length];
+    let next; let at;
+    if (key === 'clear') { next = ''; at = 0; }
+    else if (key === 'back') { const from = a === b ? Math.max(0, a - 1) : a; next = text.slice(0, from) + text.slice(b); at = from; }
+    else {
+      const ins = key === 'dec' ? dec : insert || key;
+      next = text.slice(0, a) + ins + text.slice(b); at = a + ins.length;
+      if (next.length > max) return;
+    }
+    caret.current = [at, at];
+    onChange(next);
+  };
+  return (
+    <Field label={field.label} hint={field.hint} error={error}>
+      {({ id, describedBy, invalid }) => (
+        <div className="tk-keypad-wrap">
+          <input id={id} ref={ref} className="tk-dt tk-keypad-input" type="text" autoComplete="off" spellCheck={false} maxLength={max} placeholder={field.placeholder} value={text} aria-invalid={invalid || undefined} aria-describedby={describedBy}
+            onChange={(e) => { caret.current = [e.target.selectionStart ?? e.target.value.length, e.target.selectionEnd ?? e.target.value.length]; onChange(e.target.value); }}
+            onSelect={mark} onKeyUp={mark} onClick={mark} />
+          <div className="tk-keypad" role="group" aria-label={t.keypad}>
+            {KEYPAD.map(([key, insert]) => (
+              <button key={key} type="button" className={'tk-key' + (/^\d$|^dec$/.test(key) ? ' tk-key-num' : '') + (key === 'clear' || key === 'back' ? ' tk-key-edit' : '')}
+                aria-label={key === 'clear' ? t.keyClear : key === 'back' ? t.keyBack : undefined}
+                onClick={() => press(key, insert)}>
+                {key === 'clear' ? 'C' : key === 'back' ? '⌫' : key === 'dec' ? dec : key}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </Field>
+  );
+}
+
 function Input({ field, value, onChange, error, ctx }) {
   const t = ctx.t;
   const common = { label: field.label, error, name: field.name };
@@ -193,6 +251,7 @@ function Input({ field, value, onChange, error, ctx }) {
         </Field>
       );
     case 'text':
+      if (field.keypad) return <KeypadText field={field} value={value} onChange={onChange} error={error} t={t} />;
       return (
         <Field label={field.label} error={error}>
           {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={field.maxLength || 80} placeholder={field.placeholder} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
@@ -281,7 +340,7 @@ function ResultView({ tool, result, t }) {
   return (
     <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
-        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? t.notMeaningful : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
         {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
