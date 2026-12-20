@@ -107,7 +107,8 @@ test('batch 17 tools: HOLD, quality gate, sources, BRL product currency, simulat
   for (const slug of SLUGS) {
     const t = engineToolBySlug(slug);
     assert.ok(t, slug + ' is registered');
-    assert.equal(t.status, 'HOLD', slug + ' starts as HOLD');
+    // Wave 3a (2026-12-20) approved the Wave 3a tools of this batch; the others stay HOLD.
+    assert.ok(t.status === 'HOLD' || (t.status === 'APPROVED' && ['tesouro-direto-calculator', 'poupanca-calculator', 'international-grade-converter', 'passport-photo-size-by-country', 'ppf-calculator', 'bond-price-calculator', 'gold-value-calculator', 'plywood-calculator', 'board-and-batten-calculator'].includes(slug)), slug + ' starts as HOLD');
     assert.ok(heldOrRecorded(t), slug);
     assert.deepEqual(checkTool(t, { today: '2026-12-19' }).checks.filter((c) => !c.pass).map((c) => c.id), [], slug);
     for (const id of t.sourceIds) assert.ok(ENGINE_SOURCES[id]?.commercialReuse, slug + ' ' + id);
