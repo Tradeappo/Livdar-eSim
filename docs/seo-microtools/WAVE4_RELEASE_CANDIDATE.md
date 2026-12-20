@@ -26,7 +26,7 @@ validation of this commit and the owner's explicit approval of this commit for p
 - 3703 tests, 0 failures; regression (no undeclared change), dash check, i18n audit and strategic data gate clean;
   every generator in sync (`--check`).
 - Production export: 566 pages (259 English, 307 localized), 1266 files, 71.2 MiB (limits agreed for Workers static
-  assets: under 10,000 files, no file over 5 MiB, under 100 MiB); `verify-toolkit-artifact.mjs --expect-localized`:
+  assets: under 10,000 files, no file over 5 MiB; total size a warning above 500 MiB); `verify-toolkit-artifact.mjs --expect-localized`:
   0 findings.
 - Against the Wave 3a artifact (89ed9af9): 454 of 454 pages kept, 0 removed, 112 added. On the kept pages title,
   description, H1, canonical, robots, html lang and hreflang are identical on every page. Visible changes: the 10

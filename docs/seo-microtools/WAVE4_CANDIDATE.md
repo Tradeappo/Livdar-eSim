@@ -116,8 +116,8 @@ Relevance labels: HIGH 3, MEDIUM 7, LOW 35, UNRECORDED 45 (no strategic relevanc
 - 63 of the 90 were in the render sweep of 2026-12-19 at 390 and 1280 px with no defect. The other 27, built after that sweep, need the same sweep
   (the central mobile and desktop sweep covers them) before approval: 529-calculator, alcohol-by-volume-calculator, audiobook-speed-calculator, aurora-viewing-planner, car-affordability-calculator, credit-utilization-calculator, cross-stitch-calculator, crosswind-calculator, daily-interest-calculator, density-altitude-calculator, dscr-calculator, earned-run-average-calculator, embassy-finder, frost-date-calculator, golf-handicap-calculator, insulation-calculator, letters-to-numbers-converter, nps-calculator, price-to-earnings-ratio-calculator, raid-calculator, recessed-lighting-calculator, school-holidays-by-country, sea-temperature-by-month, solar-panel-calculator, value-at-risk-calculator, vo2-max-calculator, wet-bulb-temperature-calculator.
 - Artifact: Wave 4 adds about 12 MB and 224 files to the production artifact (about 68 MiB and 1,200 files after it), within the
-  limits agreed for Cloudflare Workers static assets (fewer than 10,000 files, no file over 5 MiB, under 100 MiB). At the
-  current page weight the 100 MiB limit is reached around Wave 7; that needs a decision before Wave 7, not before Wave 4.
+  limits agreed for Cloudflare Workers static assets (fewer than 10,000 files, no file over 5 MiB). The total size is
+  not a Cloudflare limit: since 2026-12-20 (owner decision) it is a warning above 500 MiB in bundle-budget.mjs.
 
 ## How it would be released
 
