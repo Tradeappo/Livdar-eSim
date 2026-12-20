@@ -31,12 +31,13 @@ test('gate: every approved tool passes and is indexable; regulated and health to
     if (t.status === 'APPROVED') {
       assert.equal(g.passed, true, `${t.slug}: ${g.failed}`);
       assert.equal(g.indexable, true, t.slug);
-      assert.equal(t.riskClass, 'low', `${t.slug}: only low-risk tools are approved`);
+      assert.ok(t.riskClass === 'low' || t.domainReview === true, `${t.slug}: only low-risk or domain-reviewed tools are approved`);
       assert.match(t.approvedOn || '', /^\d{4}-\d{2}-\d{2}$/);
     } else {
       assert.equal(g.indexable, false, `${t.slug} must not be indexable without approval`);
     }
-    if (t.riskClass !== 'low') assert.ok(g.failed.includes('risk.reviewed'), t.slug);
+    if (t.riskClass !== 'low' && t.domainReview !== true) assert.ok(g.failed.includes('risk.reviewed'), t.slug);
+    if (t.domainReview === true) assert.ok(!g.failed.includes('risk.reviewed'), t.slug);
   }
 });
 
@@ -50,7 +51,8 @@ test('gate: a broken tool fails the right checks', () => {
 test('gate: approval alone is not enough, the checks must pass too', () => {
   const ok = checkTool({ ...PAGE_TOOLS.find((t) => t.slug === 'tip-calculator'), status: 'APPROVED' }, ctx);
   assert.equal(ok.indexable, true);
-  const bad = checkTool({ ...PAGE_TOOLS.find((t) => t.slug === 'per-diem-calculator'), status: 'APPROVED' }, ctx);
+  // A regulated tool with no recorded domain review (per-diem-calculator had one recorded on 2026-12-20).
+  const bad = checkTool({ ...PAGE_TOOLS.find((t) => t.slug === 'take-home-pay-calculator'), status: 'APPROVED' }, ctx);
   assert.equal(bad.indexable, false);
 });
 

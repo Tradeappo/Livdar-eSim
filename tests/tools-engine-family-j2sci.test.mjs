@@ -164,6 +164,10 @@ test('bacon cure: 120 ppm nitrite from a 6.25% curing salt', () => {
   assert.equal(RAW.qfBaconCure({ weight: 2, unit: 'kg', saltPct: 2.5, nitritePpm: 150, curePct: 6.25, sugarPct: 1 }).assumptions.length, 2);
   assert.equal(RAW.qfBaconCure({ weight: 2, unit: 'kg', saltPct: 2.5, nitritePpm: 120, curePct: 6.25, sugarPct: 1 }).assumptions.length, 1);
   assert.deepEqual(code(RAW.qfBaconCure, { weight: 2, unit: 'kg', saltPct: 2.5, nitritePpm: 250, curePct: 6.25, sugarPct: 1 }), ['above_max', 'nitritePpm']);
+  // Domain review 2026-12-20 (eCFR 9 CFR 424.22(b)): the limits count on the skin free green weight.
+  const t = tool('bacon-curing-calculator');
+  assert.ok(t.method.some((m) => /skin free green weight/.test(m)));
+  assert.ok(t.sources.some((s) => /ecfr\.gov/.test(s.url) && /read on 20 December 2026/.test(s.name)));
 });
 
 test('baker’s percentage: hydration and recipe weights from a dough total', () => {

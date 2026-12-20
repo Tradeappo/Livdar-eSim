@@ -32,6 +32,7 @@ test('quality gate: low-risk new tools pass; regulated ones fail only on the mis
   for (const t of NEW) {
     const r = gate[t.slug];
     if (t.riskClass === 'low') assert.ok(r.passed, `${t.slug}: ${r.failed}`);
+    else if (t.domainReview === true) assert.ok(r.passed, `${t.slug}: ${r.failed}`);
     else assert.deepEqual(r.failed, ['risk.reviewed'], t.slug);
     for (const id of t.sourceIds) assert.ok(ENGINE_SOURCES[id]?.commercialReuse, `${t.slug} source ${id}`);
   }

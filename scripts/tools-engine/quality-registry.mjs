@@ -125,7 +125,7 @@ const rows = cand.map((t) => {
     links: pass(links), cta: pass(cta),
     faq: faqFor(t.slug).length ? `${faqFor(t.slug).length} questions (${['en', ...langs.filter((l) => faqFor(t.slug, l).length).sort()].join(' ')})` : 'none yet',
     languages: ['en', ...langs.sort()].join(' '),
-    domain_review: t.riskClass === 'low' ? 'not needed' : t.domainReview === true ? 'recorded' : t.technicalReview ? `REQUIRED: technical source review in ${t.technicalReview}, qualified legal review pending` : 'REQUIRED, not recorded',
+    domain_review: t.riskClass === 'low' ? 'not needed' : t.domainReview === true ? `recorded on ${t.domainReviewedOn || 'an earlier date'} (lib/tools-engine/domain-reviews.js)` : t.technicalReview ? `REQUIRED: technical source review in ${t.technicalReview}, qualified legal review pending` : 'REQUIRED, not recorded',
     visual_review: 'automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending',
     automated: auto ? 'pass' : 'FAIL',
   };
