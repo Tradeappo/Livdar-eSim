@@ -11,7 +11,7 @@ validation of this commit and the owner's explicit approval of this commit for p
 - The live Toolkit would go from 454 pages (Wave 3a) to 566.
 - Release branch `release/toolkit-wave4-2026-12-20`, cut from the Wave 3a release commit 89ed9af9. The Toolkit code
   (lib/tools-engine, components/toolkit, lib/toolkit, app/toolkit.css, the Toolkit data snapshots and scripts, the
-  tools-engine tests and the generated docs) is carried over from the integration branch at 72428393; Atlas files and
+  tools-engine tests and the generated docs) is carried over from the integration branch at ad27040e (re-cut after the 1,000-tool audit fixes); Atlas files and
   everything outside the Toolkit stay as on the live release.
 - On top: approvals of the 90 tools with `approve.mjs --with-localizations` (dated 2026-12-20), hub places for the 90
   tools (four new subgroups in Everyday calculators: Maths & geometry, Statistics, Science & tech, Sport & hobbies),
@@ -19,20 +19,25 @@ validation of this commit and the owner's explicit approval of this commit for p
 - Carried from integration and new to production with this wave: the domain review records (no reviewed tool is in this
   wave), result tiles that keep long values on screen, the scientific calculator keypad code (the tool stays HOLD), the
   "Not meaningful" text for an empty headline, and the central localization pipeline (its generated pages stay HOLD and
-  are not exported).
+  are not exported), the 1,000-tool audit fixes (simulation notice on emergency-fund and net-worth, a message for
+  invalid sizes, 10 Wave 4 descriptions shortened to 165 characters, deeper Wave 5 planners that stay HOLD) and the
+  bundle budget rule of 2026-12-20 (total size a warning above 500 MiB; file count, file size and script budget stay
+  hard checks).
 
 ## Checks run on this commit
 
 - 3703 tests, 0 failures; regression (no undeclared change), dash check, i18n audit and strategic data gate clean;
   every generator in sync (`--check`).
-- Production export: 566 pages (259 English, 307 localized), 1266 files, 71.2 MiB (limits agreed for Workers static
-  assets: under 10,000 files, no file over 5 MiB, under 100 MiB); `verify-toolkit-artifact.mjs --expect-localized`:
+- Production export: 566 pages (259 English, 307 localized), 1266 files, 71.2 MiB, largest script 342 KiB (limits agreed for Workers static
+  assets: under 10,000 files, no file over 5 MiB; total size a warning above 500 MiB); `verify-toolkit-artifact.mjs --expect-localized`:
   0 findings.
 - Against the Wave 3a artifact (89ed9af9): 454 of 454 pages kept, 0 removed, 112 added. On the kept pages title,
   description, H1, canonical, robots, html lang and hreflang are identical on every page. Visible changes: the 10
   language hubs list the new tools (the English hub JSON-LD item count follows), and on 148 tool pages only the related
   tools section changes.
 - Sitemaps: en 259, de 57, es 43, pl 46, pt 40, ja 26, id 20, ko 13, fr 37, it 25 (566 locations).
+- Against the first Wave 4 candidate (b7a5f3ec): same 566 pages and sitemaps; only the 10 shortened descriptions (and
+  their JSON-LD) and the simulation notice on emergency-fund and net-worth change.
 - Visual sweep (`scripts/tools-engine/visual-sweep.mjs --dir artifacts/toolkit-static/production`), all 566 pages at
   390 and 1280 px: 1132 page loads, 0 failing (http, JavaScript errors, failed requests, overflow, one h1, form,
   result, bad values, reaction to input, images, clipping, untranslated labels).

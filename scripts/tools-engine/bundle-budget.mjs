@@ -15,7 +15,9 @@
 //    page that is not approved: nothing unpublished ships.
 // 4. With --artifact, Cloudflare Workers static asset limits with margin (agreed
 //    with the migration session): fewer than 10,000 files (Free plan limit
-//    20,000), no file over 5 MiB (limit 25 MiB), under 100 MiB in all.
+//    20,000), no file over 5 MiB (limit 25 MiB). The total size is not a
+//    Cloudflare limit (asset storage is free); by the owner's decision of
+//    2026-12-20 it is a warning above 500 MiB, not a failure.
 // 5. With --artifact, no page or script loads an asset from /toolkit/art/ or
 //    /toolkit/data/: the production Worker serves only /en/toolkit/*,
 //    /toolkit-assets/* and the toolkit sitemap, so those paths would still hit
@@ -25,7 +27,7 @@ import path from 'node:path';
 import { LOCALIZED_PAGES, isLocalizationApproved } from '../../lib/tools-engine/i18n/index.js';
 
 const BUDGET_KB = 500;
-const MAX_FILES = 10000, MAX_FILE_MIB = 5, MAX_TOTAL_MIB = 100;
+const MAX_FILES = 10000, MAX_FILE_MIB = 5, WARN_TOTAL_MIB = 500;
 const VERCEL_ONLY = /["'(=]\/(toolkit\/art|toolkit\/data)\//;
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const files = (dir, re) => {
@@ -48,6 +50,7 @@ const unpublished = named(LOCALIZED_PAGES.filter((p) => !isLocalizationApproved(
 const slugHits = (text, list = slugs) => list.filter((s) => new RegExp(`(?<![a-z0-9-])${s.split('/')[1]}(?![a-z0-9-])`).test(text));
 
 const problems = [];
+const warnings = [];
 const chunkDir = path.join(root, '.next/static/chunks');
 const chunks = files(chunkDir, /\.js$/);
 if (!chunks.length) problems.push('no .next/static/chunks: build first');
@@ -77,10 +80,11 @@ if (process.argv.includes('--artifact')) {
   }
   for (const f of art) if (VERCEL_ONLY.test(fs.readFileSync(f, 'utf8'))) { vercel++; if (vercel <= 5) problems.push(`${path.relative(root, f)} loads /toolkit/art or /toolkit/data, which only Vercel serves`); }
   if (all.length >= MAX_FILES) problems.push(`${all.length} files, limit ${MAX_FILES}`);
-  if (total > MAX_TOTAL_MIB * 1048576) problems.push(`${(total / 1048576).toFixed(1)} MiB in all, limit ${MAX_TOTAL_MIB} MiB`);
+  if (total > WARN_TOTAL_MIB * 1048576) warnings.push(`${(total / 1048576).toFixed(1)} MiB in all, above the ${WARN_TOTAL_MIB} MiB warning level (not a Cloudflare limit)`);
   console.log(`Production artifact: ${art.length} text files, ${n} localized slug(s); ${all.length} files, ${(total / 1048576).toFixed(1)} MiB; ${vercel} file(s) loading Vercel-only paths.`);
 }
 
+for (const w of warnings) console.warn(`WARN ${w}`);
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`);
   process.exit(1);
