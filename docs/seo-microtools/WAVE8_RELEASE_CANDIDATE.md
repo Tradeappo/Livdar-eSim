@@ -37,6 +37,13 @@ independent validation of this commit and the owner's explicit approval of this 
 - Semantic digest (the migration session's script): pages 994 (with 404.html), other 26,
   0e24534976ca4ee46e35fdd2615c98c6fc7168c2b9f50227ad00a1a568241edf.
 
+## Independent validation
+
+Research session, 2026-12-20, on 0f54798e: PASS. Own export 993 pages, 2120 files, the same semantic digest
+(0e245349...); verify 0 findings; against its own Wave 7 export 882 kept, 111 added, 0 removed, 0 head differences;
+visual sweep 1986 loads, 0 failing, 2 accepted (quaternion calculator, through the known list); 3704 tests,
+0 failures; regression, dash, qa, i18n, gate and generators clean; no research key in the export.
+
 ## Rollback
 
 Redeploy the Wave 7 assets version (recorded once Wave 7 is live).
