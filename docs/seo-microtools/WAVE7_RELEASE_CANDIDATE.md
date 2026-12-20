@@ -31,6 +31,13 @@ independent validation of this commit and the owner's explicit approval of this 
 - Semantic digest (the migration session's script): pages 883 (with 404.html), other 26,
   f81c1fd89f121e93f0311ca6694715878062055bbb10631d7dda8ea78464a451.
 
+## Independent validation
+
+Research session, 2026-12-20, on 9394e1a8: PASS. Own export 882 pages, 1898 files, the same semantic digest
+(f81c1fd8...); verify 0 findings; against its own Wave 6 export 771 kept, 111 added, 0 removed, 0 head differences;
+visual sweep 1764 loads, 0 failing; 3704 tests, 0 failures; regression, dash, qa, i18n, gate and generators clean;
+no research key in the export (cpa-calculator keeps "cpc" only as a mode value).
+
 ## Rollback
 
 Redeploy the Wave 6 assets version (recorded once Wave 6 is live).
