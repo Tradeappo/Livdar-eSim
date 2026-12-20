@@ -7,7 +7,7 @@
 // row of topic links, so no published tool is reachable only through links
 // from other tools.
 import JsonLd from '../JsonLd.jsx';
-import ToolCard, { ToolIcon } from './ToolCard.jsx';
+import ToolCard, { ToolArt } from './ToolCard.jsx';
 import ToolkitSearch from './ToolkitSearch.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
@@ -17,7 +17,7 @@ import { HUB_GROUPS, ART } from './catalog.js';
 import { TOOLKIT_BASE } from '../../lib/toolkit/registry.js';
 import { hubTool } from '../../lib/tools-engine/hub.js';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
-import { iconHue } from '../../lib/toolkit/icons/hues.js';
+import { toolTopic } from '../../lib/toolkit/topics.js';
 import { toolPath } from '../../lib/toolkit/registry.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
@@ -73,8 +73,7 @@ function PairSubs({ g }) {
   );
 }
 
-// Topics of "More tools", in reading order. Keys are the icon topics
-// (lib/toolkit/icons/hues.js), so a tool's tile colour matches its section.
+// Topics of "More tools", in reading order (lib/toolkit/topics.js).
 const MORE_TOPICS = [
   ['travel', 'Travel'], ['relocation', 'Living & relocation'], ['transport', 'Transport'], ['work', 'Work & pay'],
   ['time', 'Time & dates'], ['finance', 'Money & finance'], ['build', 'Home & DIY'], ['leisure', 'Food, shopping & fun'],
@@ -87,7 +86,7 @@ function moreTools() {
   const tools = PAGE_TOOLS.filter((t) => !curated.has(t.slug)).map((t) => hubTool(t.slug)).filter(Boolean);
   return MORE_TOPICS.map(([key, label]) => ({
     key, label,
-    tools: tools.filter((t) => iconHue(t) === key).sort((a, b) => a.name.localeCompare(b.name, 'en')),
+    tools: tools.filter((t) => toolTopic(t) === key).sort((a, b) => a.name.localeCompare(b.name, 'en')),
   })).filter((g) => g.tools.length);
 }
 
@@ -107,7 +106,7 @@ function MoreTools() {
             {g.tools.map((t) => (
               <li key={t.slug} data-tk-search={[t.name, t.line || ''].join(' ')}>
                 <a className="tk-mini-card" href={toolPath(t.slug)}>
-                  <ToolIcon slug={t.slug} size={40} />
+                  <ToolArt slug={t.slug} />
                   <span><strong>{t.name}</strong><small>{t.line}</small></span>
                 </a>
               </li>

@@ -471,10 +471,11 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // own chunk. Until then the result is the one the server rendered, as long
   // as the form still holds the state that result was computed for.
   const [fn, setFn] = useState(() => engineNow(tool));
+  const [engineFailed, setEngineFailed] = useState(false);
   useEffect(() => {
     if (fn) return undefined;
     let live = true;
-    loadEngine(tool).then((f) => { if (live) setFn(() => f); });
+    loadEngine(tool).then((f) => { if (live) setFn(() => f); }, () => { if (live) setEngineFailed(true); });
     return () => { live = false; };
   }, [tool, fn]);
 
@@ -484,10 +485,14 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   }, [fn, tool, state, places, initial]);
   // While the engine chunk is still on its way and the form no longer holds
   // the server-rendered state (today's date, the reader's currency), the last
-  // result stays in place, dimmed, so the page below it does not jump.
+  // result keeps its room, hidden (.tk-calculating), so the page below it does
+  // not jump and no figure for the stand-in values is shown. Never
+  // for a random tool: its server result comes from a fixed stand-in seed (a
+  // password anyone could compute), so it is never shown. If the chunk fails
+  // to load, the stale result goes away instead of staying.
   const lastShown = useRef(initial);
   if (computed) lastShown.current = computed;
-  const calculating = !computed && !fn;
+  const calculating = !computed && !fn && !engineFailed && !tool.random;
   const result = computed || (calculating ? lastShown.current : null);
 
   useEffect(() => {

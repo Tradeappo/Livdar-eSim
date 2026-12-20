@@ -69,7 +69,7 @@ export function scanStrategy(path, text) {
 
 // Keys that only research or strategy output carries, as they appear in a
 // built bundle or an exported JSON (a number right after the key).
-const BUILT_KEY = /["']?\b(search_?volume|searchVolume|keyword_difficulty|avg_monthly_searches|monthly_searches|cpc|cost_per_click|etv|traffic_value|organic_traffic|clicks_(?:conservative|moderate|optimistic)|commercial_potential|demand_score|seo_score|score_general|rank_general|rank_volume|bestVolume|medianVolume|headVolume|competitorTraffic|domainRating)\b["']?\s*:\s*-?\d/;
+export const BUILT_KEY = /["']?\b(search_?volume|searchVolume|keyword_difficulty|avg_monthly_searches|monthly_searches|cpc|cost_per_click|etv|traffic_value|organic_traffic|clicks_(?:conservative|moderate|optimistic)|commercial_potential|demand_score|seo_score|score_general|rank_general|rank_volume|bestVolume|medianVolume|headVolume|competitorTraffic|domainRating)\b["']?\s*:\s*-?\d/;
 const BUILT_PRIORITY = /["']?priority["']?\s*:\s*["']P[0-9]["']/;
 
 function walk(dir, acc = []) {

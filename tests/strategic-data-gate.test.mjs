@@ -3,7 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { scanStrategy, checkTracked, scanArtifacts, RANKING_FILE } from '../scripts/security/strategic-data-gate.mjs';
+import { scanStrategy, checkTracked, scanArtifacts, RANKING_FILE, BUILT_KEY } from '../scripts/security/strategic-data-gate.mjs';
+import { PAGE_TOOLS } from '../lib/tools-engine/tools.js';
 
 const rules = (path, text) => scanStrategy(path, text).map((f) => f.rule);
 
@@ -34,4 +35,17 @@ test('no strategic data in the tracked public tree (Atlas files under migration 
 test('build output carries no research keys, priority labels or public source maps', { skip: !existsSync(new URL('../.next/static', import.meta.url)) && 'run a build first' }, () => {
   const { findings } = scanArtifacts();
   assert.deepEqual(findings.map((f) => `${f.path} ${f.rule}`), []);
+});
+
+// The build-output rule looks for research keys (cpc, etv, search_volume, ...) followed by a
+// number. A tool input with such a name would ship `name: <number>` in every build and trip
+// the gate on legitimate data, so tool inputs and example inputs never use those names
+// (the cost per click inputs are named costPerClick).
+test('no tool input or example input is named like a research key', () => {
+  const hits = [];
+  for (const t of PAGE_TOOLS) {
+    const names = new Set([...(t.inputs || []).map((f) => f.name), ...(t.examples || []).flatMap((e) => Object.keys(e.input || {}))]);
+    for (const n of names) if (BUILT_KEY.test(`${n}: 1`)) hits.push(`${t.slug} ${n}`);
+  }
+  assert.deepEqual(hits, []);
 });

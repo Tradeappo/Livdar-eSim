@@ -171,22 +171,14 @@ export const ENGINE_KEYWORDS = {
   'dog-age-calculator': 'dog years human years age',
 };
 
-// The illustrations of the approved design (supplied by the owner with it),
+// The page illustrations of the approved design (supplied by the owner with it),
 // transparent WebP files under public/toolkit/art/, loaded from TOOLKIT_PUBLIC_BASE.
+// Tool illustrations, the ten approved ones included, are found by slug in
+// lib/toolkit/art.js (art-manifest.json), not here.
 export const ART = {
   hero: { src: toolkitPublic('art/hero.webp'), w: 281, h: 220 },
   walkingTour: { src: toolkitPublic('art/walking-tour.webp'), w: 122, h: 105 },
   explore: { src: toolkitPublic('art/explore.webp'), w: 142, h: 117 },
-  'schengen-calculator': { src: toolkitPublic('art/schengen-calculator.webp'), w: 199, h: 146 },
-  'long-weekend-planner': { src: toolkitPublic('art/long-weekend-planner.webp'), w: 193, h: 141 },
-  'packing-list-generator': { src: toolkitPublic('art/packing-list-generator.webp'), w: 152, h: 140 },
-  'where-to-go-by-weather': { src: toolkitPublic('art/where-to-go-by-weather.webp'), w: 157, h: 136 },
-  'rent-split-calculator': { src: toolkitPublic('art/rent-split-calculator.webp'), w: 134, h: 94 },
-  'moving-checklist-generator': { src: toolkitPublic('art/moving-checklist-generator.webp'), w: 117, h: 106 },
-  'trip-expense-splitter': { src: toolkitPublic('art/trip-expense-splitter.webp'), w: 104, h: 106 },
-  'road-trip-fuel-cost-calculator': { src: toolkitPublic('art/road-trip-fuel-cost-calculator.webp'), w: 196, h: 93 },
-  'commute-cost-calculator': { src: toolkitPublic('art/commute-cost-calculator.webp'), w: 167, h: 81 },
-  'time-zone-overlap-calculator': { src: toolkitPublic('art/time-zone-overlap-calculator.webp'), w: 161, h: 106 },
 };
 
 // Links into the LIVDAR app always go to the public site, also from a Vercel

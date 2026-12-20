@@ -553,17 +553,10 @@
 .tk .tk-tool-card:not(:has(.tk-art)) { min-height: 96px; }
 .tk-place-list li.is-active { background: var(--tile); }
 
-/* ---------- Tool icon tiles (lib/toolkit/icons) ---------- */
-.tk .tk-icon { display: block; flex: none; width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 14px -6px #0f2a2140, 0 1px 2px #0f2a211f; }
-.tk .tk-tool-hero .tk-icon { width: 72px; height: 72px; border-radius: 18px; }
-.tk .tk-tool-card:has(.tk-icon) { min-height: 96px; }
-.tk .tk-tool-card .tk-icon { transition: transform 0.2s ease; }
-.tk .tk-tool-card:hover .tk-icon { transform: translateY(-1px) rotate(-2deg); }
-@media (max-width: 720px) {
-  .tk .tk-tool-hero .tk-icon { width: 58px; height: 58px; border-radius: 15px; }
-  .tk .tk-tool-card .tk-icon { width: 52px; height: 52px; border-radius: 13px; }
-}
-@media (prefers-reduced-motion: reduce) { .tk .tk-tool-card .tk-icon { transition: none; } }
+/* ---------- Tool illustrations by slug (lib/toolkit/art.js) ----------
+   400 x 300 transparent WebP (4:3). The engine hero keeps the original 96 x 80 slot;
+   hub mini cards show a small 4:3 thumbnail. */
+.tk .tk-mini-card .tk-art { width: 56px; height: 42px; flex: none; }
 
 /* ---------- Engine tools: sliders, headline result ---------- */
 .tk .tk-range { --tk-range-pct: 50%; width: 100%; height: 28px; margin: 2px 0 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: pan-y; }
@@ -596,14 +589,13 @@
 .tk-mini-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tk .tk-mini-card { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 9px 12px 9px 10px; border-radius: 16px; background: var(--tile); color: var(--ink); text-decoration: none; transition: background-color 0.15s, transform 0.15s; }
 .tk .tk-mini-card:hover { background: var(--tile-hover); transform: translateY(-1px); }
-.tk .tk-mini-card .tk-icon { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 3px 8px -4px #0f2a2140; }
 .tk-mini-card > span { display: grid; min-width: 0; }
 .tk-mini-card strong { font-size: 0.93rem; font-weight: 700; line-height: 1.2; }
 .tk-mini-card small { overflow: hidden; color: var(--muted); font-size: 0.78rem; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
 @media (max-width: 720px) { .tk-mini-cards { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .tk .tk-mini-card { transition: none; } }
 
-/* Engine tools: the last result stays in place, dimmed, while the engine
-   chunk loads after the browser's own defaults (date, currency) changed the form. */
-.tk-calculating .tk-result { opacity: .55; transition: opacity .15s ease; }
-@media (prefers-reduced-motion: reduce) { .tk-calculating .tk-result { transition: none; } }
+/* Engine tools: while the engine chunk loads after the browser's own defaults
+   (date, currency) changed the form, the last result keeps its room but is not
+   shown, since its figures are for the server's stand-in values. */
+.tk-calculating .tk-result { visibility: hidden; }

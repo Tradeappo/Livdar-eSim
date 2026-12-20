@@ -3,9 +3,8 @@
 // answer, worked examples, method, limits and sources, related tools, the
 // footer and the app's bottom navigation.
 //
-// The 3D illustrations stay with the ten original tools; an engine tool shows
-// its own icon tile (lib/toolkit/icons) beside the title, in its cards and on
-// the hubs. A tool that is not approved shows a small preview banner and is
+// A tool shows its illustration (lib/toolkit/art.js, by English slug) beside
+// the title, in its cards and on the hubs, once it has one; until then none. A tool that is not approved shows a small preview banner and is
 // noindex.
 
 import { readFileSync } from 'node:fs';
@@ -13,7 +12,7 @@ import path from 'node:path';
 import JsonLd from '../../JsonLd.jsx';
 import QuickLinks from '../QuickLinks.jsx';
 import AppDock from '../AppDock.jsx';
-import ToolCard, { ToolIcon } from '../ToolCard.jsx';
+import ToolCard, { ToolArt } from '../ToolCard.jsx';
 import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
 import EngineIsland, { EngineCtaIsland } from './EngineIsland.jsx';
@@ -120,7 +119,7 @@ export default function EngineToolPage({ slug, lang }) {
             )
           ) : null}
           <header className="tk-tool-hero">
-            <ToolIcon slug={slug} size={72} eager />
+            <ToolArt slug={slug} eager />
             <div>
               <h1>{tool.h1}</h1>
               <p className="tk-intro">{tool.intro}</p>
@@ -192,7 +191,7 @@ export default function EngineToolPage({ slug, lang }) {
               <ul className="tk-cards">
                 {relatedLocal.map((r) => (
                   <li key={r.slug} className="tk-card-li">
-                    <a className="tk-tool-card" href={r.href}>{r.enSlug ? <ToolIcon slug={r.enSlug} /> : null}<span className="tk-copy"><strong>{r.name}</strong><small>{r.line}</small></span></a>
+                    <a className="tk-tool-card" href={r.href}><ToolArt slug={r.enSlug} /><span className="tk-copy"><strong>{r.name}</strong><small>{r.line}</small></span></a>
                   </li>
                 ))}
               </ul>

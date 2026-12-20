@@ -8,7 +8,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 
 - Style: Glossy 3D clay-render icon in the style of the approved LIVDAR Toolkit art: soft rounded forms, matte-satin plastic, gentle studio light from the top left, soft contact shadow under the objects, LIVDAR green (#0E7A4F to #22C55E) as the accent colour with warm neutrals, three-quarter view, no text, letters or digits on any surface, no logos or brands, no people's faces, transparent background.
 - Master: 1200x900 PNG, transparent. Web file: 400x300 WebP (alpha), under 20 KB. Display box: w: 200, h: 150 (CSS px, shown at up to 200 px wide).
-- File: `public/toolkit/art/<slug>.webp`. Integration: add the line given per tool to `ART` in `components/toolkit/catalog.js`; ToolCard and ToolPage pick it up by slug. A tool without art keeps the current text-only card.
+- File: `public/toolkit/art/<slug>.webp`. Integration: `node scripts/tools-engine/import-art.mjs <folder>` converts the masters and rewrites `lib/toolkit/art-manifest.json`; every card, tool page and hub picks the image up by slug (see ILLUSTRATIONS.md). A tool without art keeps the current text-only card.
 - Alt text: empty (decorative); the card and page carry the tool name.
 - No text, digits, flags, brands, logos, real places or faces in any image, so one image works in every language and for every place.
 

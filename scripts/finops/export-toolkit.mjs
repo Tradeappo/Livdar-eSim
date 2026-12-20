@@ -189,15 +189,16 @@ export default {
   if (existsSync(join(root, 'public', 'toolkit'))) await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit-assets', 'toolkit'), { recursive: true });
   // Other public files: copy exactly the ones the HTML references.
   const htmlFiles = (await walk(out)).filter((f) => f.endsWith('.html'));
-  // Tool icons (one per engine tool, public/toolkit/icons) ship only for the pages this
-  // export holds: an icon no page references is removed.
-  const iconDir = join(out, 'toolkit-assets', 'toolkit', 'icons');
-  if (existsSync(iconDir)) {
-    const usedIcons = new Set();
-    for (const f of htmlFiles) {
-      for (const m of (await readFile(f, 'utf8')).matchAll(/\/toolkit-assets\/toolkit\/icons\/([\w-]+\.svg)/g)) usedIcons.add(m[1]);
+  // Tool illustrations (one per tool, public/toolkit/art/<slug>.webp, see lib/toolkit/art.js)
+  // ship only for the pages this export holds: an image that no exported page or script
+  // references is removed, so HOLD tools add nothing to the artifact.
+  const artDir = join(out, 'toolkit-assets', 'toolkit', 'art');
+  if (existsSync(artDir)) {
+    const usedArt = new Set();
+    for (const f of (await walk(out)).filter((x) => /\.(html|js|css|rsc|txt|json)$/.test(x) && !x.startsWith(artDir))) {
+      for (const m of (await readFile(f, 'utf8')).matchAll(/\/toolkit\/art\/([\w-]+\.webp)/g)) usedArt.add(m[1]);
     }
-    for (const f of await readdir(iconDir)) if (!usedIcons.has(f)) await rm(join(iconDir, f));
+    for (const f of await readdir(artDir)) if (!usedArt.has(f)) await rm(join(artDir, f));
   }
   const referenced = new Set();
   const missing = [];
@@ -243,7 +244,6 @@ export default {
     '/*', ...sec, ...(TARGET === 'production' ? [] : ['  X-Robots-Tag: noindex, nofollow, noarchive']),
     `${ASSET_PREFIX}/_next/static/*`, '  Cache-Control: public, max-age=31536000, immutable',
     `${ASSET_PREFIX}/toolkit/art/*`, '  Cache-Control: public, max-age=86400',
-    `${ASSET_PREFIX}/toolkit/icons/*`, '  Cache-Control: public, max-age=86400',
   ];
   await writeFile(join(out, '_headers'), headers.join('\n') + '\n');
   if (TARGET !== 'production') await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
