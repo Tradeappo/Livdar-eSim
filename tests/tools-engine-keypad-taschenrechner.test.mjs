@@ -42,11 +42,11 @@ test('numText: English unchanged, local separators elsewhere', () => {
   assert.equal(formatValue('numText', '24.5', { locale: 'ja' }), '24.5');
 });
 
-test('de Taschenrechner page exists, is engine backed and stays HOLD', () => {
+test('de Taschenrechner page exists, is engine backed and was released with scientific-calculator (Wave 12)', () => {
   const p = localizedPage('de', 'taschenrechner');
   assert.ok(p);
   assert.equal(p.enSlug, 'scientific-calculator');
-  assert.equal(isLocalizationApproved(p), false);
+  assert.equal(isLocalizationApproved(p), true);
   const de = localizeTool(sci, 'de');
   assert.equal(de.name, 'Taschenrechner');
   const ex = exampleResults(de);

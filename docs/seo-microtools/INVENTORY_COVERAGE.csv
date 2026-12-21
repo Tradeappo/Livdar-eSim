@@ -222,7 +222,7 @@ T0220,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax,
 T0221,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0222,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0223,PAGE,APPROVED,/en/toolkit/eu-duty-free-allowance-checker/,riskClass regulated
-T0224,PAGE,HOLD,/en/toolkit/cash-declaration-checker/,riskClass regulated
+T0224,PAGE,APPROVED,/en/toolkit/cash-declaration-checker/,riskClass regulated
 T0225,BLOCKED,BLOCKED,,Advisories are issued by each government and change daily; linking them needs a maintained source list. Unblock: An owner-approved list of official advisory sources.
 T0226,BLOCKED,BLOCKED,,No maintained embassy directory with a compatible licence. Unblock: Official directories per country with a refresh owner.
 T0227,PAGE,APPROVED,/en/toolkit/emergency-contact-card-generator/,
@@ -274,7 +274,7 @@ T0272,MODE,MODE,T0302,Term dates from a start date with the date calculator.
 T0273,MODE,MODE,T0066,A discount card against full fares is the pass break-even calculation.
 T0274,MODE,MODE,T0097,Room options for a family in the accommodation cost comparison.
 T0275,MODE,MODE,T0021,Per passenger lines of the flight cost calculator.
-T0276,PAGE,HOLD,/en/toolkit/baby-travel-checklist/,
+T0276,PAGE,APPROVED,/en/toolkit/baby-travel-checklist/,
 T0277,MODE,MODE,T0325,A slower pace and more breaks in the sightseeing day planner.
 T0278,BLOCKED,BLOCKED,,"School holiday calendars per region are not in an open, maintained dataset. Unblock: Official calendars per region with a refresh owner."
 T0279,PAGE,APPROVED,/en/toolkit/pet-travel-cost-calculator/,
