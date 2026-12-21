@@ -311,7 +311,14 @@ test('pet travel: pack cases 1 to 7 (chip first, 21 full days, blood test and 3 
   assert.equal(run({ arrivalTime: '10:00', tapeworm: '2027-03-18T10:00' }).tape, 'tapeOk');
   assert.equal(runEx('pet-travel-document-checklist', 'eu').tape, 'tapeOk');
   assert.equal(runEx('pet-travel-document-checklist', 'unlisted').earliest, '2027-07-01');
+  // GOV.UK (read on 21 December 2026): the wait depends on the vaccine, at least 21 full days; 30 day vaccine on 1 October: travel from 1 November.
+  assert.equal(run({ vacc: '2027-10-01', chip: '2027-10-01', arrival: '2027-11-01', vaccineDays: 30 }).earliest, '2027-11-01');
+  assert.equal(run({ vacc: '2027-10-01', chip: '2027-10-01', arrival: '2027-10-31', vaccineDays: 30 }).status, 'tooEarly');
+  assert.throws(() => run({ vaccineDays: 20 }), /below_min/);
+  assert.equal(runEx('pet-travel-document-checklist', 'vaccine30').earliest, '2027-11-01');
   const t = tool('pet-travel-document-checklist');
+  assert.match(t.answer, /at least 21 full days/);
+  assert.ok(t.limits.some((l) => /minimum/.test(l)));
   assert.match(t.answer, /23 March/);
   assert.ok(!t.simulation);
 });
