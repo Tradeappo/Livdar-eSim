@@ -77,8 +77,8 @@ test('routing: production routes the approved tools only; previews add the held 
   const prod = routedEngineTools({ VERCEL_ENV: 'production' });
   assert.equal(prod.length, APPROVED_TOOL_COUNT);
   assert.ok(prod.every((t) => t.status === 'APPROVED'));
-  // per-diem-calculator was released in Wave 10 (2026-12-21); etias-eta-checker is a regulated tool still on HOLD.
-  assert.equal(isRoutedEngineSlug('etias-eta-checker', { VERCEL_ENV: 'production' }), false);
+  // per-diem-calculator (Wave 10) and etias-eta-checker (Wave 11) were released; cash-declaration-checker is a regulated tool still on HOLD.
+  assert.equal(isRoutedEngineSlug('cash-declaration-checker', { VERCEL_ENV: 'production' }), false);
   assert.equal(isRoutedEngineSlug('medical-travel-budget-planner', { VERCEL_ENV: 'production' }), false);
   assert.equal(routedEngineTools({ VERCEL_ENV: 'preview' }).length, PAGE_TOOLS.length);
   assert.equal(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_TOOL_COUNT);

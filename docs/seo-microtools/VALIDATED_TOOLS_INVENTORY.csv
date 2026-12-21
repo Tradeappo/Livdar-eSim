@@ -687,7 +687,7 @@ RU002,car-tax-calculator,"Car Tax Calculator (UK vehicle tax, VED)",EVERYDAY,ruC
 RU003,maternity-leave-calculator,Maternity Leave Calculator (UK),EVERYDAY,ruMaternity,HOLD,regulated,false,risk.reviewed,false,
 RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),EVERYDAY,ruNotice,APPROVED,regulated,true,,true,
 RU005,sick-pay-calculator,Sick Pay Calculator (UK Statutory Sick Pay),EVERYDAY,ruSickPay,HOLD,regulated,false,risk.reviewed,false,
-RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDAY,ruEta,HOLD,regulated,false,risk.reviewed,false,
+RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDAY,ruEta,APPROVED,regulated,true,,true,
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,HOLD,regulated,true,,false,
 RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",EVERYDAY,ruBikeLeasing,HOLD,regulated,false,risk.reviewed,false,
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",EVERYDAY,ruPlusvalia,HOLD,regulated,false,risk.reviewed,false,

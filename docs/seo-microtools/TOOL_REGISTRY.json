@@ -37005,6 +37005,11 @@
           "advanced": false
         },
         {
+          "name": "vaccineDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
           "name": "blood",
           "type": "date",
           "advanced": false
@@ -38319,7 +38324,7 @@
     {
       "id": "RU006",
       "slug": "etias-eta-checker",
-      "status": "HOLD",
+      "status": "APPROVED",
       "parent": null,
       "researchDecision": "DOMAIN_REVIEW_2026_12_19_PACKS",
       "category": "travel",

@@ -25,6 +25,7 @@ const RELEASED_AFTER_REVIEW = {
   'international-driving-permit-checker': 'Wave 10', 'flight-delay-compensation-calculator': 'Wave 10',
   'mileage-reimbursement-calculator': 'Wave 10', 'per-diem-calculator': 'Wave 10', 'passport-validity-checker': 'Wave 10',
   'eu-duty-free-allowance-checker': 'Wave 10', 'baggage-claim-deadline-calculator': 'Wave 10', 'notice-period-calculator': 'Wave 10',
+  'etias-eta-checker': 'Wave 11',
 };
 
 test('domain reviews: every record names a regulated HOLD page tool, with date, outcome and dated sources', () => {
