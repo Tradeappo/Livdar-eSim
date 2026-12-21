@@ -23,7 +23,7 @@ T0021,PAGE,APPROVED,/en/toolkit/flight-cost-calculator/,
 T0022,PAGE,APPROVED,/en/toolkit/points-value-calculator/,
 T0023,MODE,MODE,T0022,The points value calculator compares an award ticket with the cash fare.
 T0024,PAGE,APPROVED,/en/toolkit/flight-emissions-calculator/,
-T0025,PAGE,HOLD,/en/toolkit/flight-delay-compensation-calculator/,riskClass regulated
+T0025,PAGE,APPROVED,/en/toolkit/flight-delay-compensation-calculator/,riskClass regulated
 T0026,MODE,MODE,T0025,"Refunds are due within seven days (EU261 Article 8), noted in the compensation calculator."
 T0027,MODE,MODE,T0028,The cabin box check of the baggage size calculator.
 T0028,PAGE,APPROVED,/en/toolkit/baggage-size-calculator/,
@@ -60,7 +60,7 @@ T0058,PAGE,APPROVED,/en/toolkit/ev-range-calculator/,
 T0059,MODE,MODE,T0058,Range per charge from the EV range calculator divides the route into stops.
 T0060,PAGE,APPROVED,/en/toolkit/ev-vs-petrol-cost-calculator/,
 T0061,MODE,MODE,T0088,A ferry crossing as an option in the travel mode comparison.
-T0062,PAGE,HOLD,/en/toolkit/mileage-reimbursement-calculator/,riskClass regulated
+T0062,PAGE,APPROVED,/en/toolkit/mileage-reimbursement-calculator/,riskClass regulated
 T0063,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0064,PAGE,APPROVED,/en/toolkit/driving-side-by-country/,
 T0065,PAGE,APPROVED,/en/toolkit/road-trip-planner/,
@@ -180,7 +180,7 @@ T0178,PAGE,APPROVED,/en/toolkit/business-days-calculator/,
 T0179,MODE,MODE,T0180,The balance is the headline of the leave accrual calculator.
 T0180,PAGE,APPROVED,/en/toolkit/leave-accrual-calculator/,
 T0181,EXISTING,EXISTING,/en/toolkit/long-weekend-planner/,The long weekend planner optimises leave against verified holidays.
-T0182,PAGE,HOLD,/en/toolkit/per-diem-calculator/,riskClass regulated
+T0182,PAGE,APPROVED,/en/toolkit/per-diem-calculator/,riskClass regulated
 T0183,PAGE,APPROVED,/en/toolkit/travel-expense-report-calculator/,
 T0184,MODE,MODE,T0354,The cost side comes from the conference trip budget; the value side is the reader's estimate.
 T0185,PAGE,APPROVED,/en/toolkit/contractor-vs-employee-calculator/,
@@ -201,7 +201,7 @@ T0199,PAGE,APPROVED,/en/toolkit/fire-calculator/,
 T0200,MODE,MODE,T0196,A pension paid in another currency is lower or higher income in the runway calculator.
 T0201,EXISTING,EXISTING,/en/toolkit/schengen-calculator/,
 T0202,MODE,MODE,T0301,Days until a date from the days between dates calculator.
-T0203,PAGE,HOLD,/en/toolkit/passport-validity-checker/,riskClass regulated
+T0203,PAGE,APPROVED,/en/toolkit/passport-validity-checker/,riskClass regulated
 T0204,MODE,MODE,T0203,"Validity dates against a departure date, as in the passport validity checker."
 T0205,MODE,MODE,T0203,The 90/180 day rule is the Schengen calculator; validity in the passport checker.
 T0206,MODE,MODE,T0302,Working back from the travel date with processing times in the date calculator.
@@ -221,7 +221,7 @@ T0219,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax,
 T0220,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0221,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
 T0222,BLOCKED,BLOCKED,,"Needs verified, maintained rules per country (visa, tax, entry, health); Atlas lists these sources as not built. Unblock: A licensed or official source per country with a refresh owner, and a domain review."
-T0223,PAGE,HOLD,/en/toolkit/eu-duty-free-allowance-checker/,riskClass regulated
+T0223,PAGE,APPROVED,/en/toolkit/eu-duty-free-allowance-checker/,riskClass regulated
 T0224,PAGE,HOLD,/en/toolkit/cash-declaration-checker/,riskClass regulated
 T0225,BLOCKED,BLOCKED,,Advisories are issued by each government and change daily; linking them needs a maintained source list. Unblock: An owner-approved list of official advisory sources.
 T0226,BLOCKED,BLOCKED,,No maintained embassy directory with a compatible licence. Unblock: Official directories per country with a refresh owner.
@@ -330,7 +330,7 @@ T0328,PAGE,APPROVED,/en/toolkit/travel-adapter-checker/,
 T0329,PAGE,APPROVED,/en/toolkit/travel-data-usage-calculator/,
 T0330,MODE,MODE,T0329,Download maps on Wi-Fi; the maps rate of the data usage calculator shows what that saves.
 T0331,MODE,MODE,T0332,Claim steps and deadlines; cancellation rights in the compensation calculator.
-T0332,PAGE,HOLD,/en/toolkit/baggage-claim-deadline-calculator/,riskClass regulated
+T0332,PAGE,APPROVED,/en/toolkit/baggage-claim-deadline-calculator/,riskClass regulated
 T0333,PAGE,APPROVED,/en/toolkit/itinerary-overlap-checker/,
 T0334,REJECTED,REJECTED,,Content generation from personal trip data; no calculation and a privacy risk.
 T0335,PAGE,APPROVED,/en/toolkit/cruise-budget-calculator/,

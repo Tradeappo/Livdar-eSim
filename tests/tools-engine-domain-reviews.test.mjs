@@ -19,6 +19,14 @@ const OWNER_HOLD = [
   'minimum-wage-by-country', 'eu-import-vat-calculator', 'city-tourist-tax-calculator', 'holiday-entitlement-calculator', 'odds-calculator',
 ];
 
+// Reviewed tools released under the owner's standing approval (2026-12-20) after
+// independent validation. The review itself never changes the status: approvals.js does.
+const RELEASED_AFTER_REVIEW = {
+  'international-driving-permit-checker': 'Wave 10', 'flight-delay-compensation-calculator': 'Wave 10',
+  'mileage-reimbursement-calculator': 'Wave 10', 'per-diem-calculator': 'Wave 10', 'passport-validity-checker': 'Wave 10',
+  'eu-duty-free-allowance-checker': 'Wave 10', 'baggage-claim-deadline-calculator': 'Wave 10', 'notice-period-calculator': 'Wave 10',
+};
+
 test('domain reviews: every record names a regulated HOLD page tool, with date, outcome and dated sources', () => {
   const slugs = Object.keys(DOMAIN_REVIEWS);
   assert.ok(slugs.length > 0);
@@ -37,8 +45,15 @@ test('domain reviews: every record names a regulated HOLD page tool, with date, 
     }
     assert.equal(t.domainReview, true, slug);
     assert.equal(t.domainReviewedOn, r.date, slug);
-    assert.equal(t.status, 'HOLD', `${slug}: a domain review does not approve the tool`);
+    assert.equal(t.status, RELEASED_AFTER_REVIEW[slug] ? 'APPROVED' : 'HOLD', `${slug}: a domain review does not approve the tool`);
     assert.ok(!checkTool(t).failed.includes('risk.reviewed'), slug);
+  }
+});
+
+test('domain reviews: a released reviewed tool has a recorded approval', () => {
+  for (const slug of Object.keys(RELEASED_AFTER_REVIEW)) {
+    assert.ok(DOMAIN_REVIEWS[slug], `${slug}: released only after a recorded review`);
+    assert.equal(engineToolBySlug(slug).status, 'APPROVED', slug);
   }
 });
 

@@ -83,7 +83,7 @@ test('register 5 tools: HOLD, quality gate, sources registered, currencies, defa
   for (const slug of SLUGS) {
     const t = engineToolBySlug(slug);
     assert.ok(t, slug + ' is registered');
-    assert.equal(t.status, slug === 'gallons-to-pounds' ? 'APPROVED' : 'HOLD', slug + ' starts as HOLD (gallons-to-pounds: Wave 9, 2026-12-21)');
+    assert.equal(t.status, ['gallons-to-pounds', 'meeting-cost-calculator'].includes(slug) ? 'APPROVED' : 'HOLD', slug + ' starts as HOLD (gallons-to-pounds: Wave 9, meeting-cost-calculator: Wave 10, 2026-12-21)');
     assert.ok(heldOrRecorded(t), slug);
     assert.equal(t.riskClass, 'low', slug);
     assert.deepEqual(checkTool(t).checks.filter((c) => !c.pass).map((c) => c.id), [], slug);

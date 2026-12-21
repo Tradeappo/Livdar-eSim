@@ -15,10 +15,10 @@ T0128,move-in-cost-calculator,Move-In Cost,HOUSING,moveInCash,APPROVED,low,true,
 T0060,ev-vs-petrol-cost-calculator,EV vs Petrol,MOBILITY_COST,evVsFuel,APPROVED,low,true,,true,
 T0038,fuel-range-calculator,Fuel Range,MOBILITY_COST,fuelRange,APPROVED,low,true,,true,
 T0045,carpool-cost-calculator,Carpool Cost,MOBILITY_COST,carpool,APPROVED,low,true,,true,
-T0062,mileage-reimbursement-calculator,Mileage Claim,MOBILITY_COST,mileage,HOLD,regulated,true,,false,
+T0062,mileage-reimbursement-calculator,Mileage Claim,MOBILITY_COST,mileage,APPROVED,regulated,true,,true,
 T0143,electricity-cost-calculator,Electricity Cost,BUDGET,electricityCost,APPROVED,low,true,,true,
 T0121,tip-calculator,Tip and Split,BUDGET,tipSplit,APPROVED,low,true,,true,
-T0182,per-diem-calculator,Per Diem,BUDGET,perDiem,HOLD,regulated,true,,false,
+T0182,per-diem-calculator,Per Diem,BUDGET,perDiem,APPROVED,regulated,true,,true,
 T0264,study-abroad-budget-calculator,Study Abroad Budget,BUDGET,lineBudget,APPROVED,low,true,,true,
 T0231,medical-travel-budget-planner,Medical Trip Budget,BUDGET,lineBudget,BLOCKED,health,false,content.examples risk.reviewed,false,
 T0253,treatment-quote-comparison,Quote Comparison,COMPARE,compareQuotes,BLOCKED,health,false,content.examples risk.reviewed,false,
@@ -96,11 +96,11 @@ T0333,itinerary-overlap-checker,Itinerary Overlap Checker,CALENDAR,overlapCheck,
 T0227,emergency-contact-card-generator,Emergency Card,CHECKLIST_GEN,emergencyCard,APPROVED,low,true,,true,
 T0289,accessible-travel-checklist,Accessible Travel Checklist,CHECKLIST_GEN,checklist,APPROVED,low,true,,true,
 T0276,baby-travel-checklist,Baby Travel Checklist,CHECKLIST_GEN,checklist,HOLD,low,true,,false,
-T0025,flight-delay-compensation-calculator,Flight Delay Compensation,RULES_CITED,flightCompensation,HOLD,regulated,true,,false,eu261 ourairports
-T0203,passport-validity-checker,Passport Validity Checker,RULES_CITED,passportValidity,HOLD,regulated,true,,false,schengenCode
-T0223,eu-duty-free-allowance-checker,EU Duty-Free Allowance,RULES_CITED,dutyFree,HOLD,regulated,true,,false,euAllowances
+T0025,flight-delay-compensation-calculator,Flight Delay Compensation,RULES_CITED,flightCompensation,APPROVED,regulated,true,,true,eu261 ourairports
+T0203,passport-validity-checker,Passport Validity Checker,RULES_CITED,passportValidity,APPROVED,regulated,true,,true,schengenCode
+T0223,eu-duty-free-allowance-checker,EU Duty-Free Allowance,RULES_CITED,dutyFree,APPROVED,regulated,true,,true,euAllowances
 T0224,cash-declaration-checker,Cash Declaration Checker,RULES_CITED,cashDeclaration,HOLD,regulated,true,,false,cashRules
-T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,HOLD,regulated,true,,false,montreal1999
+T0332,baggage-claim-deadline-calculator,Baggage Claim Deadlines,RULES_CITED,baggageClaim,APPROVED,regulated,true,,true,montreal1999
 T0064,driving-side-by-country,Driving Side by Country,COUNTRY_FACTS,drivingSide,APPROVED,low,true,,true,wikidata
 T0328,travel-adapter-checker,Travel Adapter Checker,COUNTRY_FACTS,travelAdapter,APPROVED,low,true,,true,wikidata
 D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,APPROVED,low,true,,true,nistUnits
@@ -122,7 +122,7 @@ E0007,moon-phase,Moon Phase,EVERYDAY,moonPhase,APPROVED,low,true,,true,
 E0014,sales-tax-vat-calculator,Sales Tax and VAT,EVERYDAY,salesTax,APPROVED,low,true,,true,
 G0001,discount-calculator,Discount Calculator,EVERYDAY,discount,APPROVED,low,true,,true,
 G0002,shoe-size-converter,Shoe Size Converter,EVERYDAY,shoeSize,APPROVED,low,true,,true,
-G0003,prorated-rent-calculator,Prorated Rent Calculator,EVERYDAY,proratedRent,HOLD,low,true,,false,
+G0003,prorated-rent-calculator,Prorated Rent Calculator,EVERYDAY,proratedRent,APPROVED,low,true,,true,
 G0004,sleep-cycle-calculator,Sleep Cycle Calculator,EVERYDAY,sleepCycles,APPROVED,low,true,,true,
 H0001,bra-size-calculator,Bra Size Calculator,EVERYDAY,braSize,APPROVED,low,true,,true,
 H0002,roi-calculator,ROI Calculator,EVERYDAY,roi,APPROVED,low,true,,true,
@@ -188,7 +188,7 @@ K0022,emergency-fund-calculator,Emergency Fund Calculator,EVERYDAY,emergencyFund
 K0024,daylight-saving-time-dates,Daylight Saving Time Dates,TIME,dstChanges,APPROVED,low,true,,true,iana-tz
 K0023,square-footage-calculator,Square Footage Calculator,EVERYDAY,floorArea,APPROVED,low,true,,true,nistUnits
 K0025,language-learning-hours-calculator,Language Learning Hours,EVERYDAY,languageHours,HOLD,low,true,,false,fsiLanguage
-K0026,meeting-cost-calculator,Meeting Cost,COMPENSATION,meetingCost,HOLD,low,true,,false,
+K0026,meeting-cost-calculator,Meeting Cost,COMPENSATION,meetingCost,APPROVED,low,true,,true,
 K0027,commute-time-value-calculator,Commute Time Value,MOBILITY_COST,commuteTimeValue,HOLD,low,true,,false,
 K0028,ev-trip-charging-cost-calculator,EV Trip Charging Cost,MOBILITY_COST,evTripCost,HOLD,low,true,,false,
 K0029,gallons-to-pounds,Gallons to Pounds,UNITS,gallonsPounds,APPROVED,low,true,,true,nistUnits usgsWaterDensity greetFuelDensity
@@ -279,40 +279,40 @@ V0245,mmhg-to-atm,Millimeters of Mercury to Atmospheres,UNITS,cvMmhgToAtm,APPROV
 V0246,torr-to-atm,Torr to Atmospheres,UNITS,cvTorrToAtm,APPROVED,low,true,,true,nistUnits
 V0247,mph-to-km-per-second,Miles per Hour to Kilometers per Second,UNITS,cvMphToKmPerSecond,APPROVED,low,true,,true,nistUnits
 V0248,inch-pounds-to-newton-meters,Inch-Pounds to Newton Meters,UNITS,cvInchPoundsToNewtonMeters,APPROVED,low,true,,true,nistUnits
-MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
+MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,APPROVED,low,true,,true,
 MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,APPROVED,low,true,,true,
-MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,
-MB004,refinance-calculator,Refinance Calculator,EVERYDAY,mbRefinance,HOLD,low,true,,false,
+MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,APPROVED,low,true,,true,
+MB004,refinance-calculator,Refinance Calculator,EVERYDAY,mbRefinance,APPROVED,low,true,,true,
 MB005,debt-consolidation-calculator,Debt Consolidation Calculator,EVERYDAY,mbConsolidation,APPROVED,low,true,,true,
-MB006,car-lease-calculator,Car Lease Calculator,EVERYDAY,mbCarLease,HOLD,low,true,,false,
+MB006,car-lease-calculator,Car Lease Calculator,EVERYDAY,mbCarLease,APPROVED,low,true,,true,
 MB007,lease-vs-buy-car-calculator,Car Lease vs Buy Calculator,EVERYDAY,mbLeaseVsBuy,APPROVED,low,true,,true,
 MP001,rent-affordability-calculator,Rent Affordability Calculator,EVERYDAY,mpRentAffordability,HOLD,low,true,,false,
-MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,EVERYDAY,mpDebtToIncome,HOLD,low,true,,false,
-MP003,rental-property-cash-flow-calculator,Rental Property Calculator,EVERYDAY,mpRentalCashFlow,HOLD,low,true,,false,
-MP004,home-equity-loan-calculator,Home Equity Loan Calculator,EVERYDAY,mpHomeEquityLoan,HOLD,low,true,,false,
-MP005,heloc-calculator,HELOC Calculator,EVERYDAY,mpHeloc,HOLD,low,true,,false,
-MP006,mortgage-payoff-calculator,Mortgage Payoff Calculator,EVERYDAY,mpMortgagePayoff,HOLD,low,true,,false,
-MP007,retirement-savings-calculator,Retirement Savings Calculator,EVERYDAY,mpRetirementSavings,HOLD,low,true,,false,
-MP008,present-value-calculator,Present Value Calculator,EVERYDAY,mpPresentValue,HOLD,low,true,,false,
+MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,EVERYDAY,mpDebtToIncome,APPROVED,low,true,,true,
+MP003,rental-property-cash-flow-calculator,Rental Property Calculator,EVERYDAY,mpRentalCashFlow,APPROVED,low,true,,true,
+MP004,home-equity-loan-calculator,Home Equity Loan Calculator,EVERYDAY,mpHomeEquityLoan,APPROVED,low,true,,true,
+MP005,heloc-calculator,HELOC Calculator,EVERYDAY,mpHeloc,APPROVED,low,true,,true,
+MP006,mortgage-payoff-calculator,Mortgage Payoff Calculator,EVERYDAY,mpMortgagePayoff,APPROVED,low,true,,true,
+MP007,retirement-savings-calculator,Retirement Savings Calculator,EVERYDAY,mpRetirementSavings,APPROVED,low,true,,true,
+MP008,present-value-calculator,Present Value Calculator,EVERYDAY,mpPresentValue,APPROVED,low,true,,true,
 MP009,sip-calculator,SIP Calculator,EVERYDAY,mpSip,APPROVED,low,true,,true,
 MP010,recurring-deposit-calculator,Recurring Deposit Calculator,EVERYDAY,mpRecurringDeposit,APPROVED,low,true,,true,
 MP011,swp-calculator,SWP Calculator,EVERYDAY,mpSwp,APPROVED,low,true,,true,
 MP012,rent-to-income-ratio-calculator,Rent to Income Ratio Calculator,EVERYDAY,mpRentToIncome,APPROVED,low,true,,true,
-HM001,concrete-calculator,Concrete Calculator,EVERYDAY,hmConcrete,HOLD,low,true,,false,nistUnits
-HM002,gravel-calculator,Gravel Calculator,EVERYDAY,hmGravel,HOLD,low,true,,false,nistUnits
-HM003,mulch-calculator,Mulch Calculator,EVERYDAY,hmMulch,HOLD,low,true,,false,nistUnits
-HM004,roofing-calculator,Roofing Calculator,EVERYDAY,hmRoofing,HOLD,low,true,,false,nistUnits
-HM005,stair-calculator,Stair Calculator,EVERYDAY,hmStairs,HOLD,low,true,,false,nistUnits
+HM001,concrete-calculator,Concrete Calculator,EVERYDAY,hmConcrete,APPROVED,low,true,,true,nistUnits
+HM002,gravel-calculator,Gravel Calculator,EVERYDAY,hmGravel,APPROVED,low,true,,true,nistUnits
+HM003,mulch-calculator,Mulch Calculator,EVERYDAY,hmMulch,APPROVED,low,true,,true,nistUnits
+HM004,roofing-calculator,Roofing Calculator,EVERYDAY,hmRoofing,APPROVED,low,true,,true,nistUnits
+HM005,stair-calculator,Stair Calculator,EVERYDAY,hmStairs,APPROVED,low,true,,true,nistUnits
 HV001,cubic-meter-calculator,Cubic Meter Calculator,EVERYDAY,hvCubicVolume,APPROVED,low,true,,true,nistUnits
-HV002,tank-volume-calculator,Tank Volume Calculator,EVERYDAY,hvTankVolume,HOLD,low,true,,false,nistUnits
-HV003,btu-calculator,BTU Calculator,EVERYDAY,hvBtu,HOLD,low,true,,false,nistUnits
+HV002,tank-volume-calculator,Tank Volume Calculator,EVERYDAY,hvTankVolume,APPROVED,low,true,,true,nistUnits
+HV003,btu-calculator,BTU Calculator,EVERYDAY,hvBtu,APPROVED,low,true,,true,nistUnits
 HV004,inches-to-fraction-calculator,Inches to Fraction Calculator,EVERYDAY,hvInchFraction,APPROVED,low,true,,true,nistUnits
-AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,HOLD,low,true,,false,
-AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,HOLD,low,true,,false,
+AU001,tire-size-calculator,Tire Size Calculator,EVERYDAY,auTireSize,APPROVED,low,true,,true,
+AU002,fuel-economy-calculator,Fuel Economy Calculator,EVERYDAY,auFuelEconomy,APPROVED,low,true,,true,
 AU003,ethanol-vs-gasoline-calculator,Ethanol vs Gasoline Calculator,EVERYDAY,auEthanolVsGasoline,APPROVED,low,true,,true,
 AU004,bike-gear-ratio-calculator,Bike Gear Ratio Calculator,EVERYDAY,auBikeGear,APPROVED,low,true,,true,
 DS001,data-size-converter,Data Size Converter,EVERYDAY,dsDataSize,APPROVED,low,true,,true,
-DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,HOLD,low,true,,false,
+DS002,download-time-calculator,Download Time Calculator,EVERYDAY,dsDownloadTime,APPROVED,low,true,,true,
 SC001,grade-calculator,Grade Calculator,EVERYDAY,scWeightedGrade,APPROVED,low,true,,true,
 SC002,final-grade-calculator,Final Grade Calculator,EVERYDAY,scFinalGrade,APPROVED,low,true,,true,
 SC003,german-grade-to-gpa-converter,German Grade to GPA Converter,EVERYDAY,scGermanGpa,HOLD,low,true,,false,
@@ -327,7 +327,7 @@ MM007,dividend-yield-calculator,Dividend Yield Calculator,EVERYDAY,mmDividendYie
 MM008,savings-rate-calculator,Savings Rate Calculator,EVERYDAY,mmSavingsRate,APPROVED,low,true,,true,
 MM009,break-even-calculator,Break Even Calculator,EVERYDAY,mmBreakEven,APPROVED,low,true,,true,
 TT001,jet-lag-calculator,Jet Lag Calculator,EVERYDAY,ttJetLag,APPROVED,low,true,,true,iana-tz
-TT002,world-clock,World Clock,EVERYDAY,ttWorldClock,HOLD,low,true,,false,iana-tz
+TT002,world-clock,World Clock,EVERYDAY,ttWorldClock,APPROVED,low,true,,true,iana-tz
 HO001,asphalt-calculator,Asphalt Calculator,EVERYDAY,hoAsphalt,APPROVED,low,true,,true,nistUnits
 HO002,pool-volume-calculator,Pool Volume Calculator,EVERYDAY,hoPoolVolume,APPROVED,low,true,,true,nistUnits
 HO003,deck-calculator,Deck Calculator,EVERYDAY,hoDeck,APPROVED,low,true,,true,nistUnits
@@ -338,8 +338,8 @@ HF001,board-foot-calculator,Board Foot Calculator,EVERYDAY,hfBoardFeet,APPROVED,
 HF002,roof-pitch-calculator,Roof Pitch Calculator,EVERYDAY,hfRoofPitch,APPROVED,low,true,,true,nistUnits
 HF003,drywall-calculator,Drywall Calculator,EVERYDAY,hfDrywall,APPROVED,low,true,,true,nistUnits
 HF004,siding-calculator,Siding Calculator,EVERYDAY,hfSiding,APPROVED,low,true,,true,nistUnits
-LF001,cat-age-calculator,Cat Age Calculator,EVERYDAY,lfCatAge,HOLD,low,true,,false,
-LF002,jeans-size-converter,Jeans Size Converter,EVERYDAY,lfJeansSize,HOLD,low,true,,false,nistUnits
+LF001,cat-age-calculator,Cat Age Calculator,EVERYDAY,lfCatAge,APPROVED,low,true,,true,
+LF002,jeans-size-converter,Jeans Size Converter,EVERYDAY,lfJeansSize,APPROVED,low,true,,true,nistUnits
 LF003,gas-mark-converter,Gas Mark Converter,EVERYDAY,lfGasMark,APPROVED,low,true,,true,
 LF004,recipe-scaler,Recipe Scaler,EVERYDAY,lfRecipeScale,APPROVED,low,true,,true,
 LF005,roast-cooking-time-calculator,Roast Cooking Time Calculator,EVERYDAY,lfRoastTime,HOLD,low,true,,false,
@@ -347,11 +347,11 @@ LF006,clothing-size-converter,Clothing Size Converter,EVERYDAY,lfClothingSize,AP
 SV001,livret-a-calculator,Livret A Interest Calculator,EVERYDAY,svLivretA,APPROVED,low,true,,true,
 SV002,cetes-calculator,CETES Calculator,EVERYDAY,svCetes,APPROVED,low,true,,true,
 SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),EVERYDAY,svCdbCdi,HOLD,low,true,,false,
-MA001,fraction-calculator,Fraction Calculator,EVERYDAY,maFraction,HOLD,low,true,,false,
+MA001,fraction-calculator,Fraction Calculator,EVERYDAY,maFraction,APPROVED,low,true,,true,
 MA002,quadratic-equation-solver,Quadratic Equation Solver,EVERYDAY,maQuadratic,APPROVED,low,true,,true,
 MA003,pythagorean-theorem-calculator,Pythagorean Theorem Calculator,EVERYDAY,maPythagoras,HOLD,low,true,,false,
 MA004,scientific-notation-converter,Scientific Notation Converter,EVERYDAY,maSciNotation,HOLD,low,true,,false,
-MA005,roman-numeral-converter,Roman Numeral Converter,EVERYDAY,maRoman,HOLD,low,true,,false,
+MA005,roman-numeral-converter,Roman Numeral Converter,EVERYDAY,maRoman,APPROVED,low,true,,true,
 MA006,gcf-lcm-calculator,GCF and LCM Calculator,EVERYDAY,maGcfLcm,APPROVED,low,true,,true,
 MA007,prime-factorization-calculator,Prime Factorization Calculator,EVERYDAY,maPrimeFactors,APPROVED,low,true,,true,
 MA008,square-root-calculator,Square Root Calculator,EVERYDAY,maRoot,HOLD,low,true,,false,
@@ -362,7 +362,7 @@ MA012,completing-the-square-calculator,Completing the Square Calculator,EVERYDAY
 MA013,decimal-to-fraction-converter,Decimal to Fraction Converter,EVERYDAY,maDecimalToFraction,HOLD,low,true,,false,
 MA014,exponent-calculator,Exponent Calculator,EVERYDAY,maExponent,HOLD,low,true,,false,
 GS001,mean-median-mode-calculator,"Mean, Median and Mode Calculator",EVERYDAY,gsMeanMedianMode,APPROVED,low,true,,true,
-GS002,standard-deviation-calculator,Standard Deviation Calculator,EVERYDAY,gsStandardDeviation,HOLD,low,true,,false,
+GS002,standard-deviation-calculator,Standard Deviation Calculator,EVERYDAY,gsStandardDeviation,APPROVED,low,true,,true,
 GS003,z-score-calculator,Z-Score Calculator,EVERYDAY,gsZScore,HOLD,low,true,,false,
 GS004,average-calculator,Average Calculator,EVERYDAY,gsAverages,HOLD,low,true,,false,
 GS005,slope-calculator,Slope Calculator,EVERYDAY,gsSlope,APPROVED,low,true,,true,
@@ -384,7 +384,7 @@ SN006,ohms-law-calculator,Ohm's Law Calculator,EVERYDAY,snOhmsLaw,HOLD,low,true,
 SN007,watt-hour-calculator,Watt-Hour Calculator,EVERYDAY,snWattHours,APPROVED,low,true,,true,
 SN008,force-calculator,Force Calculator,EVERYDAY,snForce,HOLD,low,true,,false,nistUnits
 SN009,one-rep-max-calculator,One-Rep Max Calculator,EVERYDAY,snOneRepMax,APPROVED,low,true,,true,
-SN010,half-life-calculator,Half-Life Calculator,EVERYDAY,snHalfLife,HOLD,low,true,,false,
+SN010,half-life-calculator,Half-Life Calculator,EVERYDAY,snHalfLife,APPROVED,low,true,,true,
 SN011,speed-of-sound-calculator,Speed of Sound Calculator,EVERYDAY,snSpeedOfSound,HOLD,low,true,,false,
 SN012,energy-converter,Energy Converter,EVERYDAY,snEnergyConvert,APPROVED,low,true,,true,nistUnits
 NB001,number-base-converter,Number Base Converter,EVERYDAY,nbNumberBase,APPROVED,low,true,,true,
@@ -429,7 +429,7 @@ NW002,probability-calculator,Probability Calculator,EVERYDAY,nwProbability,HOLD,
 NW003,confidence-interval-calculator,Confidence Interval Calculator,EVERYDAY,nwConfidenceInterval,HOLD,low,true,,false,
 NW004,deviation-score-calculator,Deviation Value (Hensachi) Calculator,EVERYDAY,nwHensachi,HOLD,low,true,,false,
 NW005,stem-and-leaf-plot-generator,Stem and Leaf Plot Generator,EVERYDAY,nwStemLeaf,HOLD,low,true,,false,
-NW006,factor-calculator,Factor Calculator,EVERYDAY,nwFactors,HOLD,low,true,,false,
+NW006,factor-calculator,Factor Calculator,EVERYDAY,nwFactors,APPROVED,low,true,,true,
 NW007,lcd-calculator,Least Common Denominator Calculator,EVERYDAY,nwLcd,HOLD,low,true,,false,
 NW008,fraction-converter,Fraction Converter,EVERYDAY,nwFractionConvert,APPROVED,low,true,,true,
 SH001,area-calculator,Area Calculator,EVERYDAY,shArea,APPROVED,low,true,,true,nistUnits
@@ -449,7 +449,7 @@ SH014,scale-calculator,Scale Calculator,EVERYDAY,shScale,APPROVED,low,true,,true
 PH001,potential-energy-calculator,Potential Energy Calculator,EVERYDAY,phPotentialEnergy,HOLD,low,true,,false,nistUnits
 PH002,free-fall-calculator,Free Fall Calculator,EVERYDAY,phFreeFall,HOLD,low,true,,false,nistUnits
 PH003,average-velocity-calculator,Average Velocity Calculator,EVERYDAY,phAverageVelocity,HOLD,low,true,,false,nistUnits
-PH004,acceleration-calculator,Acceleration Calculator,EVERYDAY,phAcceleration,HOLD,low,true,,false,nistUnits
+PH004,acceleration-calculator,Acceleration Calculator,EVERYDAY,phAcceleration,APPROVED,low,true,,true,nistUnits
 PH005,voltage-drop-calculator,Voltage Drop Calculator,EVERYDAY,phVoltageDrop,HOLD,low,true,,false,nistUnits
 PH006,resistor-color-code-calculator,Resistor Color Code Calculator,EVERYDAY,phResistorColor,HOLD,low,true,,false,
 PH007,mixing-ratio-calculator,Mixing Ratio Calculator,EVERYDAY,phMixingRatio,HOLD,low,true,,false,nistUnits
@@ -465,11 +465,11 @@ EX007,zodiac-sign-calculator,Zodiac Sign Calculator,EVERYDAY,exZodiac,HOLD,low,t
 EX008,todays-date,Today's Date,EVERYDAY,exTodaysDate,APPROVED,low,true,,true,
 EX009,plywood-calculator,Plywood Calculator,EVERYDAY,exPlywood,APPROVED,low,true,,true,
 EX010,board-and-batten-calculator,Board and Batten Calculator,EVERYDAY,exBoardBatten,APPROVED,low,true,,true,
-NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,HOLD,low,true,,false,
+NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,APPROVED,low,true,,true,
 NF002,ppf-calculator,PPF Calculator,EVERYDAY,nfPpf,APPROVED,low,true,,true,
 NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),EVERYDAY,nfE8Points,HOLD,low,true,,false,
 RD001,coin-flipper,Coin Flipper,EVERYDAY,rdCoin,APPROVED,low,true,,true,
-RD002,random-number-generator,Random Number Generator,EVERYDAY,rdNumbers,HOLD,low,true,,false,
+RD002,random-number-generator,Random Number Generator,EVERYDAY,rdNumbers,APPROVED,low,true,,true,
 RD003,dice-roller,Dice Roller,EVERYDAY,rdDice,HOLD,low,true,,false,
 RD004,random-name-picker,Random Name Picker,EVERYDAY,rdPicker,HOLD,low,true,,false,
 RD005,random-letter-generator,Random Letter Generator,EVERYDAY,rdLetters,HOLD,low,true,,false,
@@ -479,7 +479,7 @@ RD008,bingo-number-generator,Bingo Number Generator,EVERYDAY,rdBingo,HOLD,low,tr
 RD009,password-generator,Password Generator,EVERYDAY,rdPassword,HOLD,low,true,,false,
 CD001,qr-code-generator,QR Code Generator,EVERYDAY,cdQr,HOLD,low,true,,false,
 CD002,barcode-generator,Barcode Generator,EVERYDAY,cdBarcode,HOLD,low,true,,false,
-AC001,future-value-calculator,Future Value Calculator,EVERYDAY,acFutureValue,HOLD,low,true,,false,
+AC001,future-value-calculator,Future Value Calculator,EVERYDAY,acFutureValue,APPROVED,low,true,,true,
 AC002,npv-calculator,NPV Calculator,EVERYDAY,acNpv,APPROVED,low,true,,true,
 AC003,depreciation-calculator,Depreciation Calculator,EVERYDAY,acDepreciation,APPROVED,low,true,,true,
 AC004,basis-point-calculator,Basis Point Calculator,EVERYDAY,acBasisPoints,APPROVED,low,true,,true,
@@ -492,17 +492,17 @@ AC010,kva-calculator,kVA Calculator,EVERYDAY,acKva,APPROVED,low,true,,true,nistU
 AC011,molarity-calculator,Molarity Calculator,EVERYDAY,acMolarity,APPROVED,low,true,,true,nistUnits
 AC012,specific-heat-calculator,Specific Heat Calculator,EVERYDAY,acSpecificHeat,APPROVED,low,true,,true,nistUnits
 AC013,power-factor-calculator,Power Factor Calculator,EVERYDAY,acPowerFactor,APPROVED,low,true,,true,nistUnits
-AC014,work-calculator,Work Calculator,EVERYDAY,acWork,HOLD,low,true,,false,nistUnits
+AC014,work-calculator,Work Calculator,EVERYDAY,acWork,APPROVED,low,true,,true,nistUnits
 AC015,voltage-divider-calculator,Voltage Divider Calculator,EVERYDAY,acVoltageDivider,APPROVED,low,true,,true,nistUnits
 AC016,flow-rate-calculator,Flow Rate Calculator,EVERYDAY,acFlowRate,APPROVED,low,true,,true,nistUnits
 MP101,factorial-calculator,Factorial Calculator,EVERYDAY,mplFactorial,APPROVED,low,true,,true,
 MP102,day-of-the-week-calculator,Day of the Week Calculator,EVERYDAY,mplWeekday,APPROVED,low,true,,true,
-MP103,percent-difference-calculator,Percent Difference Calculator,EVERYDAY,mplPercentDifference,HOLD,low,true,,false,
+MP103,percent-difference-calculator,Percent Difference Calculator,EVERYDAY,mplPercentDifference,APPROVED,low,true,,true,
 MP104,exponential-growth-calculator,Exponential Growth Calculator,EVERYDAY,mplExpGrowth,APPROVED,low,true,,true,
 MP105,pyramid-calculator,Pyramid Calculator,EVERYDAY,mplPyramid,APPROVED,low,true,,true,nistUnits
-MP106,surface-area-calculator,Surface Area Calculator,EVERYDAY,mplSurfaceArea,HOLD,low,true,,false,nistUnits
+MP106,surface-area-calculator,Surface Area Calculator,EVERYDAY,mplSurfaceArea,APPROVED,low,true,,true,nistUnits
 MP107,angle-converter,Angle Converter,EVERYDAY,mplAngle,APPROVED,low,true,,true,
-MP108,circle-sector-calculator,Circle Sector Calculator,EVERYDAY,mplSector,HOLD,low,true,,false,nistUnits
+MP108,circle-sector-calculator,Circle Sector Calculator,EVERYDAY,mplSector,APPROVED,low,true,,true,nistUnits
 MP109,arithmetic-sequence-calculator,Arithmetic Sequence Calculator,EVERYDAY,mplSequence,APPROVED,low,true,,true,
 MP110,p-value-calculator,P-Value Calculator,EVERYDAY,mplPValue,APPROVED,low,true,,true,
 MP111,percentile-calculator,Percentile Calculator,EVERYDAY,mplPercentile,APPROVED,low,true,,true,
@@ -529,7 +529,7 @@ PM001,gravitational-force-calculator,Gravitational Force Calculator,EVERYDAY,pmG
 PM002,pendulum-calculator,Pendulum Calculator,EVERYDAY,pmPendulum,APPROVED,low,true,,true,nistUnits
 PM003,angular-velocity-calculator,Angular Velocity Calculator,EVERYDAY,pmAngularVelocity,APPROVED,low,true,,true,nistUnits
 PM004,efficiency-calculator,Efficiency Calculator,EVERYDAY,pmEfficiency,APPROVED,low,true,,true,nistUnits
-PM005,momentum-calculator,Momentum Calculator,EVERYDAY,pmMomentum,HOLD,low,true,,false,nistUnits
+PM005,momentum-calculator,Momentum Calculator,EVERYDAY,pmMomentum,APPROVED,low,true,,true,nistUnits
 PM006,centripetal-force-calculator,Centripetal Force Calculator,EVERYDAY,pmCentripetal,APPROVED,low,true,,true,nistUnits
 PM007,angular-acceleration-calculator,Angular Acceleration Calculator,EVERYDAY,pmAngularAccel,APPROVED,low,true,,true,nistUnits
 PM008,braking-distance-calculator,Braking Distance Calculator,EVERYDAY,pmBraking,APPROVED,low,true,,true,nistUnits
@@ -585,12 +585,12 @@ XB008,subset-calculator,Subset Calculator,EVERYDAY,xbSubsets,APPROVED,low,true,,
 XB009,sum-product-calculator,Sum and Product Calculator,EVERYDAY,xbSumProduct,APPROVED,low,true,,true,
 XB010,triangular-number-calculator,Triangular Number Calculator,EVERYDAY,xbTriangular,APPROVED,low,true,,true,
 BZ001,bond-price-calculator,Bond Price Calculator,EVERYDAY,bzBondPrice,APPROVED,low,true,,true,
-BZ002,cap-rate-calculator,Cap Rate Calculator,EVERYDAY,bzCapRate,HOLD,low,true,,false,
+BZ002,cap-rate-calculator,Cap Rate Calculator,EVERYDAY,bzCapRate,APPROVED,low,true,,true,
 BZ003,gross-rent-multiplier-calculator,Gross Rent Multiplier Calculator,EVERYDAY,bzGrm,APPROVED,low,true,,true,
 BZ004,loan-to-value-calculator,Loan to Value Calculator,EVERYDAY,bzLtv,APPROVED,low,true,,true,
 BZ005,net-effective-rent-calculator,Net Effective Rent Calculator,EVERYDAY,bzNetEffectiveRent,APPROVED,low,true,,true,
 BZ006,real-estate-commission-calculator,Real Estate Commission Calculator,EVERYDAY,bzCommission,APPROVED,low,true,,true,
-BZ007,stock-profit-calculator,Stock Profit Calculator,EVERYDAY,bzStockProfit,HOLD,low,true,,false,
+BZ007,stock-profit-calculator,Stock Profit Calculator,EVERYDAY,bzStockProfit,APPROVED,low,true,,true,
 BZ008,stock-average-calculator,Stock Average Calculator,EVERYDAY,bzStockAverage,APPROVED,low,true,,true,
 BZ009,pvifa-calculator,PVIFA Calculator,EVERYDAY,bzPvifa,APPROVED,low,true,,true,
 BZ010,ebit-calculator,EBIT Calculator,EVERYDAY,bzEbit,APPROVED,low,true,,true,
@@ -613,24 +613,24 @@ BZ026,wheel-offset-calculator,Wheel Offset Calculator,EVERYDAY,bzWheelOffset,APP
 BZ027,age-difference-calculator,Age Difference Calculator,EVERYDAY,bzAgeDifference,APPROVED,low,true,,true,
 BZ028,long-addition-calculator,Long Addition Calculator,EVERYDAY,bzLongAddition,APPROVED,low,true,,true,
 BZ029,torus-calculator,Torus Calculator,EVERYDAY,bzTorus,APPROVED,low,true,,true,
-BP001,pipe-volume-calculator,Pipe Volume Calculator,EVERYDAY,bpPipeVolume,HOLD,low,true,,false,nistUnits usgsWaterDensity
+BP001,pipe-volume-calculator,Pipe Volume Calculator,EVERYDAY,bpPipeVolume,APPROVED,low,true,,true,nistUnits usgsWaterDensity
 BP002,concrete-block-calculator,Concrete Block Calculator,EVERYDAY,bpConcreteBlock,APPROVED,low,true,,true,nistUnits
-BP003,flooring-calculator,Flooring Calculator,EVERYDAY,bpFlooring,HOLD,low,true,,false,nistUnits
+BP003,flooring-calculator,Flooring Calculator,EVERYDAY,bpFlooring,APPROVED,low,true,,true,nistUnits
 BP004,grade-percentage-calculator,Grade Percentage Calculator,EVERYDAY,bpGrade,APPROVED,low,true,,true,
 BP005,lumber-weight-calculator,Lumber Weight Calculator,EVERYDAY,bpLumberWeight,APPROVED,low,true,,true,nistUnits
-BP006,retaining-wall-calculator,Retaining Wall Calculator,EVERYDAY,bpRetainingWall,HOLD,low,true,,false,nistUnits
+BP006,retaining-wall-calculator,Retaining Wall Calculator,EVERYDAY,bpRetainingWall,APPROVED,low,true,,true,nistUnits
 BP007,wall-framing-calculator,Wall Framing Calculator,EVERYDAY,bpWallFraming,APPROVED,low,true,,true,nistUnits
 BP008,angle-of-elevation-calculator,Angle of Elevation Calculator,EVERYDAY,bpAngleElevation,APPROVED,low,true,,true,
 BP009,cfm-calculator,CFM Calculator,EVERYDAY,bpCfm,APPROVED,low,true,,true,nistUnits
 BP010,concrete-weight-calculator,Concrete Weight Calculator,EVERYDAY,bpConcreteWeight,APPROVED,low,true,,true,nistUnits
 BP011,spiral-staircase-calculator,Spiral Staircase Calculator,EVERYDAY,bpSpiralStair,APPROVED,low,true,,true,nistUnits
 BP012,arch-calculator,Arch Calculator,EVERYDAY,bpArch,APPROVED,low,true,,true,
-BP013,baluster-calculator,Baluster Calculator,EVERYDAY,bpBaluster,HOLD,low,true,,false,
-BP014,carpet-calculator,Carpet Calculator,EVERYDAY,bpCarpet,HOLD,low,true,,false,nistUnits
+BP013,baluster-calculator,Baluster Calculator,EVERYDAY,bpBaluster,APPROVED,low,true,,true,
+BP014,carpet-calculator,Carpet Calculator,EVERYDAY,bpCarpet,APPROVED,low,true,,true,nistUnits
 BP015,deck-stain-calculator,Deck Stain Calculator,EVERYDAY,bpDeckStain,APPROVED,low,true,,true,nistUnits
 BP016,metal-weight-calculator,Metal Weight Calculator,EVERYDAY,bpMetalWeight,APPROVED,low,true,,true,nistUnits
-BP017,soil-calculator,Soil Calculator,EVERYDAY,bpSoil,HOLD,low,true,,false,nistUnits
-BP018,grass-seed-calculator,Grass Seed Calculator,EVERYDAY,bpGrassSeed,HOLD,low,true,,false,nistUnits
+BP017,soil-calculator,Soil Calculator,EVERYDAY,bpSoil,APPROVED,low,true,,true,nistUnits
+BP018,grass-seed-calculator,Grass Seed Calculator,EVERYDAY,bpGrassSeed,APPROVED,low,true,,true,nistUnits
 BP019,capacitance-calculator,Capacitance Calculator,EVERYDAY,bpCapacitance,APPROVED,low,true,,true,nistUnits
 BP020,impulse-calculator,Impulse Calculator,EVERYDAY,bpImpulse,APPROVED,low,true,,true,nistUnits
 BP021,normal-force-calculator,Normal Force Calculator,EVERYDAY,bpNormalForce,APPROVED,low,true,,true,nistUnits
@@ -647,7 +647,7 @@ BP031,image-file-size-calculator,Image File Size Calculator,EVERYDAY,bpImageSize
 BP032,focal-length-calculator,Focal Length Calculator,EVERYDAY,bpFocalLength,APPROVED,low,true,,true,
 BP033,exposure-calculator,Exposure Calculator,EVERYDAY,bpExposure,APPROVED,low,true,,true,
 BP034,film-exposure-calculator,Film Exposure Calculator,EVERYDAY,bpFilmExposure,APPROVED,low,true,,true,
-BP035,ppi-calculator,PPI Calculator,EVERYDAY,bpPpi,HOLD,low,true,,false,
+BP035,ppi-calculator,PPI Calculator,EVERYDAY,bpPpi,APPROVED,low,true,,true,
 BP036,projector-throw-calculator,Projector Throw Calculator,EVERYDAY,bpProjectorThrow,APPROVED,low,true,,true,nistUnits
 RA001,401k-calculator,401(k) Calculator,EVERYDAY,ra401k,HOLD,regulated,false,risk.reviewed,false,
 RA002,ira-calculator,IRA Calculator (Traditional and Roth),EVERYDAY,raIra,HOLD,regulated,false,risk.reviewed,false,
@@ -662,7 +662,7 @@ RE005,survivor-pension-calculator,"Survivor Pension Calculator (Germany, Witwenr
 RE006,trade-tax-calculator,"Trade Tax Calculator (Germany, Gewerbesteuer)",EVERYDAY,reTradeTax,HOLD,regulated,false,risk.reviewed,false,
 RE007,train-delay-compensation-calculator,Train Delay Compensation Calculator (EU rail),EVERYDAY,reTrainDelay,HOLD,regulated,true,,false,
 RE008,deposit-return-deadline-calculator,"Deposit Return Deadline Calculator (France, Spain, England and Wales)",EVERYDAY,reDepositReturn,HOLD,regulated,true,,false,
-RE009,international-driving-permit-checker,International Driving Permit Checker (UK licence holders),EVERYDAY,reIdp,HOLD,regulated,true,,false,
+RE009,international-driving-permit-checker,International Driving Permit Checker (UK licence holders),EVERYDAY,reIdp,APPROVED,regulated,true,,true,
 RE010,pet-travel-document-checklist,Pet Travel Document Checklist (into Great Britain),EVERYDAY,rePetTravel,HOLD,regulated,true,,false,
 NU001,pixels-to-inches,Pixels to Inches Converter,EVERYDAY,nuPixelsToInches,HOLD,low,true,,false,nistUnits
 NU002,law-of-cosines-calculator,Law of Cosines Calculator,EVERYDAY,nuLawOfCosines,HOLD,low,true,,false,
@@ -685,7 +685,7 @@ RL008,ppk-calculator,PPK Calculator (Poland),EVERYDAY,rlPpk,HOLD,regulated,false
 RU001,capital-gains-tax-calculator,"Capital Gains Tax Calculator (UK, 2026 to 2027)",EVERYDAY,ruCapitalGains,HOLD,regulated,false,risk.reviewed,false,
 RU002,car-tax-calculator,"Car Tax Calculator (UK vehicle tax, VED)",EVERYDAY,ruCarTax,HOLD,regulated,false,risk.reviewed,false,
 RU003,maternity-leave-calculator,Maternity Leave Calculator (UK),EVERYDAY,ruMaternity,HOLD,regulated,false,risk.reviewed,false,
-RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),EVERYDAY,ruNotice,HOLD,regulated,true,,false,
+RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),EVERYDAY,ruNotice,APPROVED,regulated,true,,true,
 RU005,sick-pay-calculator,Sick Pay Calculator (UK Statutory Sick Pay),EVERYDAY,ruSickPay,HOLD,regulated,false,risk.reviewed,false,
 RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDAY,ruEta,HOLD,regulated,false,risk.reviewed,false,
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,HOLD,regulated,true,,false,
