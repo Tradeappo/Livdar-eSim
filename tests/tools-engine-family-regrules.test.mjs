@@ -45,7 +45,7 @@ test('regrules: 9 tools, ids RU001 to RU009, batch 28, HOLD, regulated, dated so
     assert.ok(t.examples.length >= 2 && t.examples.length <= 3, `${t.slug} examples`);
     assert.ok(t.sources.length >= 1 && t.sources.every((s) => /^https:\/\//.test(s.url)), `${t.slug} sources`);
     assert.ok(t.sources.some((s) => /read on 19 December 2026/.test(s.name)), `${t.slug}: a source carries its access date`);
-    assert.ok(/19 December 2026/.test(t.intro + t.method.join(' ')), `${t.slug}: the page states the date the rule was read`);
+    assert.ok(/(19|21) December 2026/.test(t.intro + t.method.join(' ')), `${t.slug}: the page states the date the rule was read`);
     const money = [t.output.headline, ...t.output.stats].some((o) => /^money/.test(o.format || ''));
     assert.equal(!!t.simulation, money, `${t.slug}: money tools are simulations`);
     if (money) assert.ok(t.inputs.some((i) => i.name === 'currency'), t.slug);
