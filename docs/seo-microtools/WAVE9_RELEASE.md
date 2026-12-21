@@ -43,7 +43,7 @@ convertoarele eligibile, conform aprobării permanente deja acordate." The new d
 - Some reverse conversions exceed the input maximum, so the result cannot be typed back in (electric-charge, frequency,
   voltage, data-transfer-rate, electric-current, psi-to-bar, mg-to-mcg, nanometers-to-meters). Forward results are
   correct.
-- One sitemap resubmission will cover Waves 9 and 10 together, once Wave 10 is live.
+- The sitemap resubmission covered Waves 9 and 10 together (run 50772523901, success); see `WAVE10_RELEASE.md`.
 
 ## Rollback
 
