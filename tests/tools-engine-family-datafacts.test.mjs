@@ -51,21 +51,21 @@ test('passport photo: sizes, pixels and head heights', () => {
 
 test('vignettes: cheapest cover of the trip', () => {
   const at7 = dfVignette({ country: 'at', vehicle: 'car', days: 7 }).values;
-  assert.deepEqual([at7.total, at7.passes, at7.singlePass, at7.single, at7.annual, at7.wait, at7.cur], [12.8, 1, 'd10', 12.8, 106.8, null, 'EUR']);
-  // 12 days: two 10 day passes (25.60) beat a 2 month pass (32.00).
+  assert.deepEqual([at7.total, at7.passes, at7.singlePass, at7.single, at7.annual, at7.wait, at7.cur], [13, 1, 'd10', 13, 108.9, null, 'EUR']);
+  // 12 days: two 10 day passes (26.00) beat a 2 month pass (32.60). ASFINAG tariffs from 1 January 2027.
   const at12 = dfVignette({ country: 'at', vehicle: 'car', days: 12 }).values;
-  assert.deepEqual([at12.total, at12.passes, at12.plan[0].pass, at12.wait], [25.6, 2, 'd10', null]);
-  // 25 days: one 2 month pass (32.00) beats three 10 day passes (38.40); online waiting period.
+  assert.deepEqual([at12.total, at12.passes, at12.plan[0].pass, at12.wait], [26, 2, 'd10', null]);
+  // 25 days: one 2 month pass (32.60) beats three 10 day passes (39.00); online waiting period.
   const at25 = dfVignette({ country: 'at', vehicle: 'car', days: 25 }).values;
-  assert.deepEqual([at25.total, at25.passes, at25.plan[0].pass, at25.wait], [32, 1, 'm2', 'atWait']);
+  assert.deepEqual([at25.total, at25.passes, at25.plan[0].pass, at25.wait], [32.6, 1, 'm2', 'atWait']);
   // Tie: Slovakia 30 days = one 30 day pass (17.10); fewer passes wins over equal cost.
   assert.equal(dfVignette({ country: 'sk', vehicle: 'car', days: 30 }).values.passes, 1);
-  // 11 days: 10 day + 1 day = 22.40 < 32.00.
+  // 11 days: 10 day + 1 day = 22.80 < 32.60.
   const at11 = dfVignette({ country: 'at', vehicle: 'car', days: 11 }).values;
-  assert.deepEqual([at11.total, at11.passes, at11.saving], [22.4, 2, 9.6]);
-  assert.deepEqual(at11.plan, [{ pass: 'd10', count: 1, price: 12.8, subtotal: 12.8 }, { pass: 'd1', count: 1, price: 9.6, subtotal: 9.6 }]);
-  // Hungary 20 days: monthly 11,170 < two 10 day passes 13,800.
-  assert.equal(dfVignette({ country: 'hu', vehicle: 'car', days: 20 }).values.total, 11170);
+  assert.deepEqual([at11.total, at11.passes, at11.saving], [22.8, 2, 9.8]);
+  assert.deepEqual(at11.plan, [{ pass: 'd10', count: 1, price: 13, subtotal: 13 }, { pass: 'd1', count: 1, price: 9.8, subtotal: 9.8 }]);
+  // Hungary 20 days (rates from 1 January 2027): monthly 11,320 < two 10 day passes 13,980.
+  assert.equal(dfVignette({ country: 'hu', vehicle: 'car', days: 20 }).values.total, 11320);
   // Slovenia motorcycle 14 days: 2 x 8 = 16; 7 days 8.
   const si = dfVignette({ country: 'si', vehicle: 'moto', days: 14 }).values;
   assert.deepEqual([si.total, si.passes, si.single, si.saving], [16, 2, 32, 16]);
@@ -79,7 +79,7 @@ test('vignettes: cheapest cover of the trip', () => {
   const czm = dfVignette({ country: 'cz', vehicle: 'moto', days: 5 }).values;
   assert.deepEqual([czm.total, czm.needed, czm.plan, czm.single], [0, 'no', [], null]);
   // A full year: the annual pass.
-  assert.equal(dfVignette({ country: 'at', vehicle: 'moto', days: 365 }).values.total, 42.7);
+  assert.equal(dfVignette({ country: 'at', vehicle: 'moto', days: 365 }).values.total, 43.5);
   assert.equal(DF_VIGNETTES.cz.car.find((p) => p.id === 'y').price, 2570);
   code(() => dfVignette({ country: 'bg', days: 3 }), 'invalid_option', 'country');
   code(() => dfVignette({ country: 'at', days: 0 }), 'below_min', 'days');

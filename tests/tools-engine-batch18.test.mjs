@@ -10,15 +10,15 @@ import { heldOrRecorded } from './helpers/approval-state.mjs';
 
 const SLUGS = ['late-payment-interest-calculator', 'stamp-duty-calculator', 'take-home-pay-calculator'];
 const v = (r) => r.values;
-const LATE = { amount: 10000, dueDate: '2026-09-30', paidDate: '2026-12-29' };
+const LATE = { amount: 10000, dueDate: '2027-01-29', paidDate: '2027-04-29' };
 
 test('late payment interest: simple interest per day on a 365 day year, by rule', () => {
-  assert.deepEqual([LATE_REGIMES.uk.ref, LATE_REGIMES.eu.ref, LATE_REGIMES.deB2b.ref], [3.75, 2.4, 1.52], 'snapshot read 2026-12-19');
+  assert.deepEqual([LATE_REGIMES.uk.ref, LATE_REGIMES.eu.ref, LATE_REGIMES.deB2b.ref], [4, 2.9, 2.02], 'first half 2027 snapshot read 2026-12-21');
   assert.deepEqual([LATE_REGIMES.uk.margin, LATE_REGIMES.eu.margin, LATE_REGIMES.deB2b.margin, LATE_REGIMES.deConsumer.margin], [8, 8, 9, 5]);
   const uk = v(latePaymentInterest({ regime: 'uk', ...LATE }));
-  assert.deepEqual([uk.days, uk.ratePct, uk.interest, uk.total, uk.daily, uk.lump, uk.refUsed], [90, 11.75, 289.73, 10289.73, 3.2192, 'uk100', 'refUk']);
-  assert.deepEqual(uk.table.map((r) => r.interest), [96.58, 193.15, 289.73, 579.45, 1175]);
-  assert.deepEqual([v(latePaymentInterest({ regime: 'eu', ...LATE })).interest, v(latePaymentInterest({ regime: 'deB2b', ...LATE })).interest, v(latePaymentInterest({ regime: 'deConsumer', ...LATE })).interest], [256.44, 259.4, 160.77]);
+  assert.deepEqual([uk.days, uk.ratePct, uk.interest, uk.total, uk.daily, uk.lump, uk.refUsed], [90, 12, 295.89, 10295.89, 3.2877, 'uk100', 'refUk']);
+  assert.deepEqual(uk.table.map((r) => r.interest), [98.63, 197.26, 295.89, 591.78, 1200]);
+  assert.deepEqual([v(latePaymentInterest({ regime: 'eu', ...LATE })).interest, v(latePaymentInterest({ regime: 'deB2b', ...LATE })).interest, v(latePaymentInterest({ regime: 'deConsumer', ...LATE })).interest], [268.77, 271.73, 173.1]);
   const gov = v(latePaymentInterest({ regime: 'uk', amount: 1000, dueDate: '2026-01-01', paidDate: '2026-02-20', refRatePct: 0.5 }));
   assert.deepEqual([gov.ratePct, gov.daily, gov.days, gov.interest, gov.refUsed, gov.lump], [8.5, 0.2329, 50, 11.64, 'refOwn', 'uk70'], 'GOV.UK example: 85 a year, 23p a day');
   assert.equal(v(latePaymentInterest({ regime: 'uk', amount: 999.99, ...{ dueDate: '2026-01-01', paidDate: '2026-01-02' } })).lump, 'uk40');
@@ -73,8 +73,8 @@ test('take-home pay: UK module 2026 to 2027, taper above 100,000, employee NI', 
 
 test('batch 18 FAQ figures come from the engines', () => {
   const has = (slug, i, ...parts) => { for (const p of parts) assert.ok(ENGINE_FAQ[slug][i].a.includes(p), `${slug} #${i}: ${p}`); };
-  has('late-payment-interest-calculator', 0, '11.75%', '3.22', '289.73');
-  has('late-payment-interest-calculator', 2, '1.52%', '10.52%', '6.52%');
+  has('late-payment-interest-calculator', 0, '12%', '3.29', '295.89');
+  has('late-payment-interest-calculator', 2, '2.02%', '11.02%', '7.02%');
   has('stamp-duty-calculator', 0, '4,750', '1.61%');
   has('stamp-duty-calculator', 1, '10,000');
   has('stamp-duty-calculator', 2, '20,000', '5,000');
