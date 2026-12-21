@@ -214,6 +214,11 @@ test('UK ETA: pack cases 1 to 9 (named groups, exemptions, transit, 6 months, va
   assert.equal(run({ purpose: 'creative', months: 4 }).verdict, 'creativeTooLong');
   assert.equal(run({ permission: true }).verdict, 'permission');
   assert.equal(run({ travellers: 4 }).cost, 80);
+  const ie = run({ irish: true });
+  assert.deepEqual([ie.verdict, ie.cost, ie.validUntil, ie.validRule, ie.decision], ['irishCheck', null, null, null, null], 'an Irish resident sees no fee or validity as if an ETA applied');
+  const ex = run({ passport: 'britishIrish' });
+  assert.deepEqual([ex.cost, ex.validUntil, ex.decision], [null, null, null], 'no fee shown when no ETA is needed');
+  assert.match(tool('etias-eta-checker').terms.irishCheck, /anywhere else you need one, at 20 per traveller/);
   assert.equal(runEx('etias-eta-checker', 'passport').validUntil, '2027-11-11');
   const t = tool('etias-eta-checker');
   assert.ok(!t.inputs.find((i) => i.name === 'nationality').options.some((o) => /^[A-Z]{2}$/.test(o.value)), 'no country list');
