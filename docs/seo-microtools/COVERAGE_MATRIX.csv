@@ -107,9 +107,9 @@ D0001,celsius-to-fahrenheit,engine,APPROVED,travel,low,en de es pl pt fr it,,yes
 D0002,km-to-miles,engine,APPROVED,transport,low,en de es pt fr it,,yes,,en de es pt fr it,WebApplication BreadcrumbList FAQPage,1,move + pulse,115,pass
 D0003,cm-to-inches,engine,APPROVED,relocation,low,en de es pl fr it,,yes,,en de es pl fr it,WebApplication BreadcrumbList FAQPage,1,move + areas,118,pass
 D0004,kg-to-lbs,engine,APPROVED,travel,low,en de es pl pt fr it,,yes,,en de es pl pt fr it,WebApplication BreadcrumbList FAQPage,1,move + stay,121,pass
-D0005,liters-to-gallons,engine,HOLD,transport,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + pulse,118,pass
-D0006,kph-to-mph,engine,HOLD,transport,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + stay,119,pass
-D0007,psi-to-bar,engine,HOLD,transport,low,en de pl,,yes,,,WebApplication BreadcrumbList,1,move + stay,113,pass
+D0005,liters-to-gallons,engine,APPROVED,transport,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + pulse,118,pass
+D0006,kph-to-mph,engine,APPROVED,transport,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + stay,119,pass
+D0007,psi-to-bar,engine,APPROVED,transport,low,en de pl,,yes,,,WebApplication BreadcrumbList,1,move + stay,113,pass
 F0001,feels-like-temperature-calculator,engine,APPROVED,travel,low,en de,,yes,,en,WebApplication BreadcrumbList FAQPage,2,pulse + stay,10,pass
 F0002,square-feet-to-square-meters,engine,APPROVED,relocation,low,en de fr,all ISO 4217 + ECB compare,yes,,en de fr,WebApplication BreadcrumbList FAQPage,1,move + areas,35,pass
 E0001,percentage-calculator,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,55,pass
@@ -140,28 +140,28 @@ J0006,speed-distance-time-calculator,engine,APPROVED,travel,low,en de fr,,yes,,e
 J0007,weeks-in-a-year,engine,APPROVED,everyday,low,en pl pt,,,,,WebApplication BreadcrumbList,0,pulse + work,21,pass
 J0008,german-grade-points-converter,engine,APPROVED,relocation,low,en de,,,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,10,pass
 J0009,apr-apy-calculator,engine,APPROVED,work,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,52,pass
-J0010,feet-to-meters,engine,HOLD,travel,low,en de es fr it,,yes,,,WebApplication BreadcrumbList,1,move + walkingTour,111,pass
+J0010,feet-to-meters,engine,APPROVED,travel,low,en de es fr it,,yes,,,WebApplication BreadcrumbList,1,move + walkingTour,111,pass
 J0011,grams-to-ounces,engine,APPROVED,everyday,low,en de es pl fr it,,yes,,en de es pl fr it,WebApplication BreadcrumbList FAQPage,1,stay + move,111,pass
-J0012,cm-to-feet,engine,HOLD,relocation,low,en de es fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,114,pass
-J0013,liters-to-ounces,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
-J0014,pounds-to-ounces,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
-J0015,inches-to-mm,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,115,pass
-J0016,feet-to-inches,engine,HOLD,relocation,low,en fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,112,pass
-J0017,meters-to-yards,engine,HOLD,travel,low,en de,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,112,pass
-J0018,grams-to-pounds,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
-J0019,kmh-to-knots,engine,HOLD,travel,low,en de fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + walkingTour,111,pass
-J0020,knots-to-mph,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,110,pass
-J0021,kg-to-stone,engine,HOLD,relocation,low,en es fr,,yes,,,WebApplication BreadcrumbList,1,move + stay,110,pass
-J0022,ml-to-oz,engine,HOLD,everyday,low,en es pl pt fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
-J0023,oz-to-cups,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
-J0024,tbsp-to-ml,engine,HOLD,everyday,low,en fr,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,112,pass
-J0025,feet-to-miles,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,110,pass
-J0026,feet-to-yards,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
-J0027,inches-to-meters,engine,HOLD,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
-J0028,meters-to-miles,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,110,pass
-J0029,hectares-to-square-meters,engine,HOLD,relocation,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,111,pass
-J0030,miles-to-yards,engine,HOLD,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,109,pass
-J0031,liters-to-quarts,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+J0012,cm-to-feet,engine,APPROVED,relocation,low,en de es fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,114,pass
+J0013,liters-to-ounces,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
+J0014,pounds-to-ounces,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
+J0015,inches-to-mm,engine,APPROVED,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,115,pass
+J0016,feet-to-inches,engine,APPROVED,relocation,low,en fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,112,pass
+J0017,meters-to-yards,engine,APPROVED,travel,low,en de,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,112,pass
+J0018,grams-to-pounds,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
+J0019,kmh-to-knots,engine,APPROVED,travel,low,en de fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + walkingTour,111,pass
+J0020,knots-to-mph,engine,APPROVED,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,110,pass
+J0021,kg-to-stone,engine,APPROVED,relocation,low,en es fr,,yes,,,WebApplication BreadcrumbList,1,move + stay,110,pass
+J0022,ml-to-oz,engine,APPROVED,everyday,low,en es pl pt fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
+J0023,oz-to-cups,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
+J0024,tbsp-to-ml,engine,APPROVED,everyday,low,en fr,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,112,pass
+J0025,feet-to-miles,engine,APPROVED,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,110,pass
+J0026,feet-to-yards,engine,APPROVED,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
+J0027,inches-to-meters,engine,APPROVED,relocation,low,en,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
+J0028,meters-to-miles,engine,APPROVED,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,110,pass
+J0029,hectares-to-square-meters,engine,APPROVED,relocation,low,en de fr,,yes,,,WebApplication BreadcrumbList,1,move + areas,111,pass
+J0030,miles-to-yards,engine,APPROVED,travel,low,en,,yes,,,WebApplication BreadcrumbList,1,walkingTour + pulse,109,pass
+J0031,liters-to-quarts,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
 J0032,time-unit-converter,engine,HOLD,travel,low,en pt,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,22,pass
 K0001,ring-size-converter,engine,APPROVED,everyday,low,en de es pl pt ja ko fr it,,,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,9,pass
 K0002,grams-to-cups-converter,engine,APPROVED,everyday,low,en de es pl pt fr,,yes,,,WebApplication BreadcrumbList,0,stay + pulse,15,pass
@@ -191,8 +191,8 @@ K0025,language-learning-hours-calculator,engine,HOLD,relocation,low,en,,,,,WebAp
 K0026,meeting-cost-calculator,engine,HOLD,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,45,pass
 K0027,commute-time-value-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,areas + move,13,pass
 K0028,ev-trip-charging-cost-calculator,engine,HOLD,transport,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,0,move + stay,13,pass
-K0029,gallons-to-pounds,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,3,move + pulse,112,pass
-K0030,mg-to-mcg,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,pulse + move,109,pass
+K0029,gallons-to-pounds,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,3,move + pulse,112,pass
+K0030,mg-to-mcg,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,pulse + move,109,pass
 K0031,international-grade-converter,engine,APPROVED,relocation,low,en,,,,,WebApplication BreadcrumbList,2,move + areas,9,pass
 K0032,school-year-by-birthday-calculator,engine,HOLD,relocation,low,en,,,,,WebApplication BreadcrumbList,6,move + areas,15,pass
 K0033,tesouro-direto-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,4,move + areas,72,pass
@@ -200,85 +200,85 @@ K0034,poupanca-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB comp
 K0035,late-payment-interest-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,8,work + stay,48,fail: risk.reviewed
 K0036,stamp-duty-calculator,engine,HOLD,relocation,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,fail: risk.reviewed
 K0037,take-home-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,work + move,45,fail: risk.reviewed
-V0001,cups-to-quarts,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0002,celsius-to-kelvin,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,113,pass
-V0003,gallons-to-quarts,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0004,ml-to-teaspoons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0005,cups-to-tablespoons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
-V0006,cups-to-liters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0007,gallons-to-ounces,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
-V0008,ounces-to-quarts,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
-V0009,ounces-to-tablespoons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
-V0010,cups-to-ml,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
-V0011,gallons-to-pints,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
-V0012,gallons-to-ml,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0013,ounces-to-pints,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
-V0014,cups-to-gallons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0015,liters-to-cubic-meters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,110,pass
-V0016,ml-to-quarts,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0017,ounces-to-teaspoons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0018,cups-to-teaspoons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
-V0019,cups-to-pints,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0020,cl-to-liters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
-V0021,liters-to-ml,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
-V0022,feet-to-mm,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0023,inches-to-yards,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,areas + move,112,pass
-V0024,feet-to-km,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
-V0025,kmh-to-ms,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
-V0026,mph-to-ms,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
-V0027,fahrenheit-to-kelvin,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,110,pass
-V0028,hp-to-kw,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,117,pass
-V0029,foot-pounds-to-newton-meters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,112,pass
-V0030,pounds-to-tons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0031,kg-to-tonnes,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
-V0032,kg-to-newtons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,115,pass
-V0033,pounds-to-newtons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,111,pass
-V0034,kpa-to-psi,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
-V0035,decagrams-to-grams,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,walkingTour + stay,109,pass
-V0036,gallons-to-cubic-meters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,110,pass
-V0037,ml-to-pints,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
-V0038,kg-to-ounces,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0039,mils-to-mm,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,111,pass
-V0040,acres-to-hectares,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,113,pass
-V0059,cm-to-mm,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0060,grams-to-kg,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
-V0061,pounds-to-stone,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
-V0041,pounds-to-grams,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0042,feet-to-cm,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0043,square-feet-to-acres,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,114,pass
-V0044,us-to-uk-gallons,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,111,pass
-V0045,nautical-miles-to-km,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
-V0046,cubic-feet-to-cubic-yards,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,113,pass
-V0047,cubic-feet-to-gallons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0048,mpa-to-psi,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + move,109,pass
-V0049,bar-to-atm,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
-V0050,square-feet-to-square-yards,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,112,pass
-V0051,square-miles-to-square-km,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,areas + pulse,109,pass
-V0052,hectoliters-to-liters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
-V0053,cubic-centimeters-to-liters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
-V0054,tons-to-metric-tons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + work,109,pass
-V0055,cubic-inches-to-gallons,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + move,110,pass
-V0056,length-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,113,pass
-V0057,volume-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,116,pass
-V0058,unit-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,117,pass
-V0231,rpm-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,113,pass
-V0232,frequency-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,112,pass
-V0233,electric-current-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,110,pass
-V0234,electric-charge-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,111,pass
-V0235,voltage-unit-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,111,pass
-V0236,light-units-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,112,pass
-V0237,data-transfer-rate-converter,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + stay,112,pass
-V0238,barrels-to-liters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,109,pass
-V0239,cc-to-ml,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,110,pass
-V0240,dm-to-meters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
-V0241,grams-to-mg,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0242,mg-to-lbs,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
-V0243,mg-to-ounces,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
-V0244,nanometers-to-meters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,111,pass
-V0245,mmhg-to-atm,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + work,110,pass
-V0246,torr-to-atm,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,111,pass
-V0247,mph-to-km-per-second,engine,HOLD,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + work,110,pass
-V0248,inch-pounds-to-newton-meters,engine,HOLD,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + move,111,pass
+V0001,cups-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0002,celsius-to-kelvin,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,113,pass
+V0003,gallons-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0004,ml-to-teaspoons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0005,cups-to-tablespoons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
+V0006,cups-to-liters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0007,gallons-to-ounces,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
+V0008,ounces-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
+V0009,ounces-to-tablespoons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
+V0010,cups-to-ml,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
+V0011,gallons-to-pints,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
+V0012,gallons-to-ml,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0013,ounces-to-pints,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
+V0014,cups-to-gallons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0015,liters-to-cubic-meters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,110,pass
+V0016,ml-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0017,ounces-to-teaspoons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0018,cups-to-teaspoons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
+V0019,cups-to-pints,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0020,cl-to-liters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
+V0021,liters-to-ml,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
+V0022,feet-to-mm,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0023,inches-to-yards,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,areas + move,112,pass
+V0024,feet-to-km,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
+V0025,kmh-to-ms,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
+V0026,mph-to-ms,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,111,pass
+V0027,fahrenheit-to-kelvin,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,110,pass
+V0028,hp-to-kw,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,117,pass
+V0029,foot-pounds-to-newton-meters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,112,pass
+V0030,pounds-to-tons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0031,kg-to-tonnes,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
+V0032,kg-to-newtons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,115,pass
+V0033,pounds-to-newtons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,111,pass
+V0034,kpa-to-psi,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
+V0035,decagrams-to-grams,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,walkingTour + stay,109,pass
+V0036,gallons-to-cubic-meters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,110,pass
+V0037,ml-to-pints,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
+V0038,kg-to-ounces,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0039,mils-to-mm,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,111,pass
+V0040,acres-to-hectares,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,113,pass
+V0059,cm-to-mm,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0060,grams-to-kg,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
+V0061,pounds-to-stone,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + stay,109,pass
+V0041,pounds-to-grams,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0042,feet-to-cm,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0043,square-feet-to-acres,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,114,pass
+V0044,us-to-uk-gallons,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,111,pass
+V0045,nautical-miles-to-km,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,109,pass
+V0046,cubic-feet-to-cubic-yards,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,113,pass
+V0047,cubic-feet-to-gallons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0048,mpa-to-psi,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + move,109,pass
+V0049,bar-to-atm,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
+V0050,square-feet-to-square-yards,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,112,pass
+V0051,square-miles-to-square-km,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,areas + pulse,109,pass
+V0052,hectoliters-to-liters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + stay,109,pass
+V0053,cubic-centimeters-to-liters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + pulse,110,pass
+V0054,tons-to-metric-tons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + work,109,pass
+V0055,cubic-inches-to-gallons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + move,110,pass
+V0056,length-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,move + areas,113,pass
+V0057,volume-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,116,pass
+V0058,unit-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,stay + move,117,pass
+V0231,rpm-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,113,pass
+V0232,frequency-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,112,pass
+V0233,electric-current-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,110,pass
+V0234,electric-charge-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,111,pass
+V0235,voltage-unit-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,111,pass
+V0236,light-units-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,112,pass
+V0237,data-transfer-rate-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + stay,112,pass
+V0238,barrels-to-liters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,109,pass
+V0239,cc-to-ml,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,110,pass
+V0240,dm-to-meters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,move + areas,109,pass
+V0241,grams-to-mg,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0242,mg-to-lbs,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
+V0243,mg-to-ounces,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,110,pass
+V0244,nanometers-to-meters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,111,pass
+V0245,mmhg-to-atm,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + work,110,pass
+V0246,torr-to-atm,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + areas,111,pass
+V0247,mph-to-km-per-second,engine,APPROVED,travel,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,pulse + work,110,pass
+V0248,inch-pounds-to-newton-meters,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,work + move,111,pass
 MB001,auto-loan-calculator,engine,HOLD,finance,low,en de pl pt id,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + areas,15,pass
 MB002,loan-apr-calculator,engine,APPROVED,finance,low,en es,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,16,pass
 MB003,interest-rate-calculator,engine,HOLD,finance,low,en pt,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + areas,19,pass

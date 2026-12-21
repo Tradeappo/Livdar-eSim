@@ -107,9 +107,9 @@ D0001,celsius-to-fahrenheit,Celsius to Fahrenheit,UNITS,temperatureConvert,APPRO
 D0002,km-to-miles,Km to Miles,UNITS,distanceConvert,APPROVED,low,true,,true,nistUnits
 D0003,cm-to-inches,Cm to Inches,UNITS,lengthConvert,APPROVED,low,true,,true,nistUnits
 D0004,kg-to-lbs,Kg to Lbs,UNITS,massConvert,APPROVED,low,true,,true,nistUnits
-D0005,liters-to-gallons,Liters to Gallons,UNITS,volumeConvert,HOLD,low,true,,false,nistUnits
-D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,HOLD,low,true,,false,nistUnits
-D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,HOLD,low,true,,false,nistUnits
+D0005,liters-to-gallons,Liters to Gallons,UNITS,volumeConvert,APPROVED,low,true,,true,nistUnits
+D0006,kph-to-mph,Km/h to Mph,UNITS,speedConvert,APPROVED,low,true,,true,nistUnits
+D0007,psi-to-bar,PSI to Bar,UNITS,pressureConvert,APPROVED,low,true,,true,nistUnits
 F0001,feels-like-temperature-calculator,Feels-like Temperature,WEATHER_INDEX,feelsLike,APPROVED,low,true,,true,nwsHeatIndex nwsWindChill
 F0002,square-feet-to-square-meters,Square Feet to Square Metres,UNITS,floorArea,APPROVED,low,true,,true,nistUnits
 E0001,percentage-calculator,Percentage Calculator,EVERYDAY,percentage,APPROVED,low,true,,true,
@@ -140,28 +140,28 @@ J0006,speed-distance-time-calculator,"Speed, Distance and Time Calculator",EVERY
 J0007,weeks-in-a-year,Weeks in a Year,EVERYDAY,yearLength,APPROVED,low,true,,true,
 J0008,german-grade-points-converter,German Grade Points Converter,EVERYDAY,gradePoints,APPROVED,low,true,,true,kmkOberstufe
 J0009,apr-apy-calculator,APR to APY Calculator,EVERYDAY,aprApy,APPROVED,low,true,,true,
-J0010,feet-to-meters,Feet to Meters,UNITS,lengthConvert,HOLD,low,true,,false,nistUnits
+J0010,feet-to-meters,Feet to Meters,UNITS,lengthConvert,APPROVED,low,true,,true,nistUnits
 J0011,grams-to-ounces,Grams to Ounces,UNITS,massConvert,APPROVED,low,true,,true,nistUnits
-J0012,cm-to-feet,Cm to Feet,UNITS,cmFeet,HOLD,low,true,,false,nistUnits
-J0013,liters-to-ounces,Liters to Ounces,UNITS,litresOunces,HOLD,low,true,,false,nistUnits
-J0014,pounds-to-ounces,Pounds to Ounces,UNITS,poundsOunces,HOLD,low,true,,false,nistUnits
-J0015,inches-to-mm,Inches to mm,UNITS,inchesMm,HOLD,low,true,,false,nistUnits
-J0016,feet-to-inches,Feet to Inches,UNITS,feetInchesPair,HOLD,low,true,,false,nistUnits
-J0017,meters-to-yards,Meters to Yards,UNITS,metresYards,HOLD,low,true,,false,nistUnits
-J0018,grams-to-pounds,Grams to Pounds,UNITS,gramsPounds,HOLD,low,true,,false,nistUnits
-J0019,kmh-to-knots,Km/h to Knots,UNITS,kmhKnots,HOLD,low,true,,false,nistUnits
-J0020,knots-to-mph,Knots to MPH,UNITS,knotsMph,HOLD,low,true,,false,nistUnits
-J0021,kg-to-stone,Kg to Stone,UNITS,kgStone,HOLD,low,true,,false,nistUnits
-J0022,ml-to-oz,ML to OZ,UNITS,mlOunces,HOLD,low,true,,false,nistUnits
-J0023,oz-to-cups,OZ to Cups,UNITS,ouncesCups,HOLD,low,true,,false,nistUnits
-J0024,tbsp-to-ml,Tbsp to ML,UNITS,tbspMl,HOLD,low,true,,false,nistUnits
-J0025,feet-to-miles,Feet to Miles,UNITS,feetMiles,HOLD,low,true,,false,nistUnits
-J0026,feet-to-yards,Feet to Yards,UNITS,feetYards,HOLD,low,true,,false,nistUnits
-J0027,inches-to-meters,Inches to Meters,UNITS,inchesMetres,HOLD,low,true,,false,nistUnits
-J0028,meters-to-miles,Meters to Miles,UNITS,metresMiles,HOLD,low,true,,false,nistUnits
-J0029,hectares-to-square-meters,Hectares to Square Meters,UNITS,hectaresSquareMetres,HOLD,low,true,,false,nistUnits
-J0030,miles-to-yards,Miles to Yards,UNITS,milesYards,HOLD,low,true,,false,nistUnits
-J0031,liters-to-quarts,Liters to Quarts,UNITS,litresQuarts,HOLD,low,true,,false,nistUnits
+J0012,cm-to-feet,Cm to Feet,UNITS,cmFeet,APPROVED,low,true,,true,nistUnits
+J0013,liters-to-ounces,Liters to Ounces,UNITS,litresOunces,APPROVED,low,true,,true,nistUnits
+J0014,pounds-to-ounces,Pounds to Ounces,UNITS,poundsOunces,APPROVED,low,true,,true,nistUnits
+J0015,inches-to-mm,Inches to mm,UNITS,inchesMm,APPROVED,low,true,,true,nistUnits
+J0016,feet-to-inches,Feet to Inches,UNITS,feetInchesPair,APPROVED,low,true,,true,nistUnits
+J0017,meters-to-yards,Meters to Yards,UNITS,metresYards,APPROVED,low,true,,true,nistUnits
+J0018,grams-to-pounds,Grams to Pounds,UNITS,gramsPounds,APPROVED,low,true,,true,nistUnits
+J0019,kmh-to-knots,Km/h to Knots,UNITS,kmhKnots,APPROVED,low,true,,true,nistUnits
+J0020,knots-to-mph,Knots to MPH,UNITS,knotsMph,APPROVED,low,true,,true,nistUnits
+J0021,kg-to-stone,Kg to Stone,UNITS,kgStone,APPROVED,low,true,,true,nistUnits
+J0022,ml-to-oz,ML to OZ,UNITS,mlOunces,APPROVED,low,true,,true,nistUnits
+J0023,oz-to-cups,OZ to Cups,UNITS,ouncesCups,APPROVED,low,true,,true,nistUnits
+J0024,tbsp-to-ml,Tbsp to ML,UNITS,tbspMl,APPROVED,low,true,,true,nistUnits
+J0025,feet-to-miles,Feet to Miles,UNITS,feetMiles,APPROVED,low,true,,true,nistUnits
+J0026,feet-to-yards,Feet to Yards,UNITS,feetYards,APPROVED,low,true,,true,nistUnits
+J0027,inches-to-meters,Inches to Meters,UNITS,inchesMetres,APPROVED,low,true,,true,nistUnits
+J0028,meters-to-miles,Meters to Miles,UNITS,metresMiles,APPROVED,low,true,,true,nistUnits
+J0029,hectares-to-square-meters,Hectares to Square Meters,UNITS,hectaresSquareMetres,APPROVED,low,true,,true,nistUnits
+J0030,miles-to-yards,Miles to Yards,UNITS,milesYards,APPROVED,low,true,,true,nistUnits
+J0031,liters-to-quarts,Liters to Quarts,UNITS,litresQuarts,APPROVED,low,true,,true,nistUnits
 J0032,time-unit-converter,Time Unit Converter,UNITS,timeUnits,HOLD,low,true,,false,nistUnits
 K0001,ring-size-converter,Ring Size Converter,EVERYDAY,ringSize,APPROVED,low,true,,true,
 K0002,grams-to-cups-converter,Grams to Cups Converter,EVERYDAY,cookingConvert,APPROVED,low,true,,true,
@@ -191,8 +191,8 @@ K0025,language-learning-hours-calculator,Language Learning Hours,EVERYDAY,langua
 K0026,meeting-cost-calculator,Meeting Cost,COMPENSATION,meetingCost,HOLD,low,true,,false,
 K0027,commute-time-value-calculator,Commute Time Value,MOBILITY_COST,commuteTimeValue,HOLD,low,true,,false,
 K0028,ev-trip-charging-cost-calculator,EV Trip Charging Cost,MOBILITY_COST,evTripCost,HOLD,low,true,,false,
-K0029,gallons-to-pounds,Gallons to Pounds,UNITS,gallonsPounds,HOLD,low,true,,false,nistUnits usgsWaterDensity greetFuelDensity
-K0030,mg-to-mcg,Milligrams to Micrograms,UNITS,mgMcg,HOLD,low,true,,false,bipmSi
+K0029,gallons-to-pounds,Gallons to Pounds,UNITS,gallonsPounds,APPROVED,low,true,,true,nistUnits usgsWaterDensity greetFuelDensity
+K0030,mg-to-mcg,Milligrams to Micrograms,UNITS,mgMcg,APPROVED,low,true,,true,bipmSi
 K0031,international-grade-converter,International Grade Converter (German Scale),EVERYDAY,internationalGrade,APPROVED,low,true,,true,kmkGradeFormula
 K0032,school-year-by-birthday-calculator,School Year by Birthday,EVERYDAY,schoolYear,HOLD,low,true,,false,jpSchoolLaw govukSchoolYear
 K0033,tesouro-direto-calculator,Tesouro Direto Calculator,EVERYDAY,tesouroDireto,APPROVED,low,true,,true,b3TesouroCustody brFixedIncomeTax
@@ -200,85 +200,85 @@ K0034,poupanca-calculator,Poupanca Calculator,EVERYDAY,poupanca,APPROVED,low,tru
 K0035,late-payment-interest-calculator,Late Payment Interest Calculator,EVERYDAY,latePaymentInterest,HOLD,regulated,false,risk.reviewed,false,euLatePayment deVerzugszins ukLatePayment
 K0036,stamp-duty-calculator,Stamp Duty Calculator (England and Northern Ireland),EVERYDAY,stampDuty,HOLD,regulated,false,risk.reviewed,false,ukSdltResidential
 K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),EVERYDAY,takeHomePay,HOLD,regulated,false,risk.reviewed,false,ukPaye2627
-V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,HOLD,low,true,,false,nistUnits
-V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,HOLD,low,true,,false,nistUnits
-V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,HOLD,low,true,,false,nistUnits
-V0004,ml-to-teaspoons,Milliliters to Teaspoons,UNITS,cvMlToTeaspoons,HOLD,low,true,,false,nistUnits
-V0005,cups-to-tablespoons,Cups to Tablespoons,UNITS,cvCupsToTablespoons,HOLD,low,true,,false,nistUnits
-V0006,cups-to-liters,Cups to Liters,UNITS,cvCupsToLiters,HOLD,low,true,,false,nistUnits
-V0007,gallons-to-ounces,Gallons to Ounces,UNITS,cvGallonsToOunces,HOLD,low,true,,false,nistUnits
-V0008,ounces-to-quarts,Ounces to Quarts,UNITS,cvOuncesToQuarts,HOLD,low,true,,false,nistUnits
-V0009,ounces-to-tablespoons,Ounces to Tablespoons,UNITS,cvOuncesToTablespoons,HOLD,low,true,,false,nistUnits
-V0010,cups-to-ml,Cups to Milliliters,UNITS,cvCupsToMl,HOLD,low,true,,false,nistUnits
-V0011,gallons-to-pints,Gallons to Pints,UNITS,cvGallonsToPints,HOLD,low,true,,false,nistUnits
-V0012,gallons-to-ml,Gallons to Milliliters,UNITS,cvGallonsToMl,HOLD,low,true,,false,nistUnits
-V0013,ounces-to-pints,Ounces to Pints,UNITS,cvOuncesToPints,HOLD,low,true,,false,nistUnits
-V0014,cups-to-gallons,Cups to Gallons,UNITS,cvCupsToGallons,HOLD,low,true,,false,nistUnits
-V0015,liters-to-cubic-meters,Liters to Cubic Meters,UNITS,cvLitersToCubicMeters,HOLD,low,true,,false,nistUnits
-V0016,ml-to-quarts,Milliliters to Quarts,UNITS,cvMlToQuarts,HOLD,low,true,,false,nistUnits
-V0017,ounces-to-teaspoons,Ounces to Teaspoons,UNITS,cvOuncesToTeaspoons,HOLD,low,true,,false,nistUnits
-V0018,cups-to-teaspoons,Cups to Teaspoons,UNITS,cvCupsToTeaspoons,HOLD,low,true,,false,nistUnits
-V0019,cups-to-pints,Cups to Pints,UNITS,cvCupsToPints,HOLD,low,true,,false,nistUnits
-V0020,cl-to-liters,Centiliters to Liters,UNITS,cvClToLiters,HOLD,low,true,,false,nistUnits
-V0021,liters-to-ml,Liters to Milliliters,UNITS,cvLitersToMl,HOLD,low,true,,false,nistUnits
-V0022,feet-to-mm,Feet to Millimeters,UNITS,cvFeetToMm,HOLD,low,true,,false,nistUnits
-V0023,inches-to-yards,Inches to Yards,UNITS,cvInchesToYards,HOLD,low,true,,false,nistUnits
-V0024,feet-to-km,Feet to Kilometers,UNITS,cvFeetToKm,HOLD,low,true,,false,nistUnits
-V0025,kmh-to-ms,Km/h to Meters per Second,UNITS,cvKmhToMs,HOLD,low,true,,false,nistUnits
-V0026,mph-to-ms,Mph to Meters per Second,UNITS,cvMphToMs,HOLD,low,true,,false,nistUnits
-V0027,fahrenheit-to-kelvin,Fahrenheit to Kelvin,UNITS,cvFahrenheitToKelvin,HOLD,low,true,,false,nistUnits
-V0028,hp-to-kw,Horsepower to Kilowatts,UNITS,cvHpToKw,HOLD,low,true,,false,nistUnits
-V0029,foot-pounds-to-newton-meters,Foot-Pounds to Newton Meters,UNITS,cvFootPoundsToNewtonMeters,HOLD,low,true,,false,nistUnits
-V0030,pounds-to-tons,Pounds to Tons,UNITS,cvPoundsToTons,HOLD,low,true,,false,nistUnits
-V0031,kg-to-tonnes,Kilograms to Tonnes,UNITS,cvKgToTonnes,HOLD,low,true,,false,nistUnits
-V0032,kg-to-newtons,Kilograms to Newtons,UNITS,cvKgToNewtons,HOLD,low,true,,false,nistUnits
-V0033,pounds-to-newtons,Pounds to Newtons,UNITS,cvPoundsToNewtons,HOLD,low,true,,false,nistUnits
-V0034,kpa-to-psi,kPa to PSI,UNITS,cvKpaToPsi,HOLD,low,true,,false,nistUnits
-V0035,decagrams-to-grams,Decagrams to Grams,UNITS,cvDecagramsToGrams,HOLD,low,true,,false,nistUnits
-V0036,gallons-to-cubic-meters,Gallons to Cubic Meters,UNITS,cvGallonsToCubicMeters,HOLD,low,true,,false,nistUnits
-V0037,ml-to-pints,Milliliters to Pints,UNITS,cvMlToPints,HOLD,low,true,,false,nistUnits
-V0038,kg-to-ounces,Kilograms to Ounces,UNITS,cvKgToOunces,HOLD,low,true,,false,nistUnits
-V0039,mils-to-mm,Mils to Millimeters,UNITS,cvMilsToMm,HOLD,low,true,,false,nistUnits
-V0040,acres-to-hectares,Acres to Hectares,UNITS,cvAcresToHectares,HOLD,low,true,,false,nistUnits
-V0059,cm-to-mm,Centimeters to Millimeters,UNITS,cvCmToMm,HOLD,low,true,,false,nistUnits
-V0060,grams-to-kg,Grams to Kilograms,UNITS,cvGramsToKg,HOLD,low,true,,false,nistUnits
-V0061,pounds-to-stone,Pounds to Stone,UNITS,cvPoundsToStone,HOLD,low,true,,false,nistUnits
-V0041,pounds-to-grams,Pounds to Grams,UNITS,cvPoundsToGrams,HOLD,low,true,,false,nistUnits
-V0042,feet-to-cm,Feet to Centimeters,UNITS,cvFeetToCm,HOLD,low,true,,false,nistUnits
-V0043,square-feet-to-acres,Square Feet to Acres,UNITS,cvSquareFeetToAcres,HOLD,low,true,,false,nistUnits
-V0044,us-to-uk-gallons,US Gallons to UK Gallons,UNITS,cvUsToUkGallons,HOLD,low,true,,false,nistUnits
-V0045,nautical-miles-to-km,Nautical Miles to Kilometers,UNITS,cvNauticalMilesToKm,HOLD,low,true,,false,nistUnits
-V0046,cubic-feet-to-cubic-yards,Cubic Feet to Cubic Yards,UNITS,cvCubicFeetToCubicYards,HOLD,low,true,,false,nistUnits
-V0047,cubic-feet-to-gallons,Cubic Feet to Gallons,UNITS,cvCubicFeetToGallons,HOLD,low,true,,false,nistUnits
-V0048,mpa-to-psi,MPa to PSI,UNITS,cvMpaToPsi,HOLD,low,true,,false,nistUnits
-V0049,bar-to-atm,Bar to Atmospheres,UNITS,cvBarToAtm,HOLD,low,true,,false,nistUnits
-V0050,square-feet-to-square-yards,Square Feet to Square Yards,UNITS,cvSquareFeetToSquareYards,HOLD,low,true,,false,nistUnits
-V0051,square-miles-to-square-km,Square Miles to Square Kilometers,UNITS,cvSquareMilesToSquareKm,HOLD,low,true,,false,nistUnits
-V0052,hectoliters-to-liters,Hectoliters to Liters,UNITS,cvHectolitersToLiters,HOLD,low,true,,false,nistUnits
-V0053,cubic-centimeters-to-liters,Cubic Centimeters to Liters,UNITS,cvCubicCentimetersToLiters,HOLD,low,true,,false,nistUnits
-V0054,tons-to-metric-tons,Tons to Metric Tons,UNITS,cvTonsToMetricTons,HOLD,low,true,,false,nistUnits
-V0055,cubic-inches-to-gallons,Cubic Inches to Gallons,UNITS,cvCubicInchesToGallons,HOLD,low,true,,false,nistUnits
-V0056,length-converter,Length converter,UNITS,cvLengthConverter,HOLD,low,true,,false,nistUnits
-V0057,volume-converter,Volume converter,UNITS,cvVolumeConverter,HOLD,low,true,,false,nistUnits
-V0058,unit-converter,Unit converter,UNITS,cvUnitConverter,HOLD,low,true,,false,nistUnits
-V0231,rpm-converter,Rotational speed converter,UNITS,cvRpmConverter,HOLD,low,true,,false,nistUnits
-V0232,frequency-converter,Frequency converter,UNITS,cvFrequencyConverter,HOLD,low,true,,false,nistUnits
-V0233,electric-current-converter,Electric current converter,UNITS,cvElectricCurrentConverter,HOLD,low,true,,false,nistUnits
-V0234,electric-charge-converter,Electric charge converter,UNITS,cvElectricChargeConverter,HOLD,low,true,,false,nistUnits
-V0235,voltage-unit-converter,Voltage converter,UNITS,cvVoltageUnitConverter,HOLD,low,true,,false,nistUnits
-V0236,light-units-converter,Illuminance converter,UNITS,cvLightUnitsConverter,HOLD,low,true,,false,nistUnits
-V0237,data-transfer-rate-converter,Data transfer rate converter,UNITS,cvDataTransferRateConverter,HOLD,low,true,,false,nistUnits
-V0238,barrels-to-liters,Barrels to Liters,UNITS,cvBarrelsToLiters,HOLD,low,true,,false,nistUnits
-V0239,cc-to-ml,CC to Milliliters,UNITS,cvCcToMl,HOLD,low,true,,false,nistUnits
-V0240,dm-to-meters,Decimeters to Meters,UNITS,cvDmToMeters,HOLD,low,true,,false,nistUnits
-V0241,grams-to-mg,Grams to Milligrams,UNITS,cvGramsToMg,HOLD,low,true,,false,nistUnits
-V0242,mg-to-lbs,Milligrams to Pounds,UNITS,cvMgToLbs,HOLD,low,true,,false,nistUnits
-V0243,mg-to-ounces,Milligrams to Ounces,UNITS,cvMgToOunces,HOLD,low,true,,false,nistUnits
-V0244,nanometers-to-meters,Nanometers to Meters,UNITS,cvNanometersToMeters,HOLD,low,true,,false,nistUnits
-V0245,mmhg-to-atm,Millimeters of Mercury to Atmospheres,UNITS,cvMmhgToAtm,HOLD,low,true,,false,nistUnits
-V0246,torr-to-atm,Torr to Atmospheres,UNITS,cvTorrToAtm,HOLD,low,true,,false,nistUnits
-V0247,mph-to-km-per-second,Miles per Hour to Kilometers per Second,UNITS,cvMphToKmPerSecond,HOLD,low,true,,false,nistUnits
-V0248,inch-pounds-to-newton-meters,Inch-Pounds to Newton Meters,UNITS,cvInchPoundsToNewtonMeters,HOLD,low,true,,false,nistUnits
+V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,APPROVED,low,true,,true,nistUnits
+V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,APPROVED,low,true,,true,nistUnits
+V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,APPROVED,low,true,,true,nistUnits
+V0004,ml-to-teaspoons,Milliliters to Teaspoons,UNITS,cvMlToTeaspoons,APPROVED,low,true,,true,nistUnits
+V0005,cups-to-tablespoons,Cups to Tablespoons,UNITS,cvCupsToTablespoons,APPROVED,low,true,,true,nistUnits
+V0006,cups-to-liters,Cups to Liters,UNITS,cvCupsToLiters,APPROVED,low,true,,true,nistUnits
+V0007,gallons-to-ounces,Gallons to Ounces,UNITS,cvGallonsToOunces,APPROVED,low,true,,true,nistUnits
+V0008,ounces-to-quarts,Ounces to Quarts,UNITS,cvOuncesToQuarts,APPROVED,low,true,,true,nistUnits
+V0009,ounces-to-tablespoons,Ounces to Tablespoons,UNITS,cvOuncesToTablespoons,APPROVED,low,true,,true,nistUnits
+V0010,cups-to-ml,Cups to Milliliters,UNITS,cvCupsToMl,APPROVED,low,true,,true,nistUnits
+V0011,gallons-to-pints,Gallons to Pints,UNITS,cvGallonsToPints,APPROVED,low,true,,true,nistUnits
+V0012,gallons-to-ml,Gallons to Milliliters,UNITS,cvGallonsToMl,APPROVED,low,true,,true,nistUnits
+V0013,ounces-to-pints,Ounces to Pints,UNITS,cvOuncesToPints,APPROVED,low,true,,true,nistUnits
+V0014,cups-to-gallons,Cups to Gallons,UNITS,cvCupsToGallons,APPROVED,low,true,,true,nistUnits
+V0015,liters-to-cubic-meters,Liters to Cubic Meters,UNITS,cvLitersToCubicMeters,APPROVED,low,true,,true,nistUnits
+V0016,ml-to-quarts,Milliliters to Quarts,UNITS,cvMlToQuarts,APPROVED,low,true,,true,nistUnits
+V0017,ounces-to-teaspoons,Ounces to Teaspoons,UNITS,cvOuncesToTeaspoons,APPROVED,low,true,,true,nistUnits
+V0018,cups-to-teaspoons,Cups to Teaspoons,UNITS,cvCupsToTeaspoons,APPROVED,low,true,,true,nistUnits
+V0019,cups-to-pints,Cups to Pints,UNITS,cvCupsToPints,APPROVED,low,true,,true,nistUnits
+V0020,cl-to-liters,Centiliters to Liters,UNITS,cvClToLiters,APPROVED,low,true,,true,nistUnits
+V0021,liters-to-ml,Liters to Milliliters,UNITS,cvLitersToMl,APPROVED,low,true,,true,nistUnits
+V0022,feet-to-mm,Feet to Millimeters,UNITS,cvFeetToMm,APPROVED,low,true,,true,nistUnits
+V0023,inches-to-yards,Inches to Yards,UNITS,cvInchesToYards,APPROVED,low,true,,true,nistUnits
+V0024,feet-to-km,Feet to Kilometers,UNITS,cvFeetToKm,APPROVED,low,true,,true,nistUnits
+V0025,kmh-to-ms,Km/h to Meters per Second,UNITS,cvKmhToMs,APPROVED,low,true,,true,nistUnits
+V0026,mph-to-ms,Mph to Meters per Second,UNITS,cvMphToMs,APPROVED,low,true,,true,nistUnits
+V0027,fahrenheit-to-kelvin,Fahrenheit to Kelvin,UNITS,cvFahrenheitToKelvin,APPROVED,low,true,,true,nistUnits
+V0028,hp-to-kw,Horsepower to Kilowatts,UNITS,cvHpToKw,APPROVED,low,true,,true,nistUnits
+V0029,foot-pounds-to-newton-meters,Foot-Pounds to Newton Meters,UNITS,cvFootPoundsToNewtonMeters,APPROVED,low,true,,true,nistUnits
+V0030,pounds-to-tons,Pounds to Tons,UNITS,cvPoundsToTons,APPROVED,low,true,,true,nistUnits
+V0031,kg-to-tonnes,Kilograms to Tonnes,UNITS,cvKgToTonnes,APPROVED,low,true,,true,nistUnits
+V0032,kg-to-newtons,Kilograms to Newtons,UNITS,cvKgToNewtons,APPROVED,low,true,,true,nistUnits
+V0033,pounds-to-newtons,Pounds to Newtons,UNITS,cvPoundsToNewtons,APPROVED,low,true,,true,nistUnits
+V0034,kpa-to-psi,kPa to PSI,UNITS,cvKpaToPsi,APPROVED,low,true,,true,nistUnits
+V0035,decagrams-to-grams,Decagrams to Grams,UNITS,cvDecagramsToGrams,APPROVED,low,true,,true,nistUnits
+V0036,gallons-to-cubic-meters,Gallons to Cubic Meters,UNITS,cvGallonsToCubicMeters,APPROVED,low,true,,true,nistUnits
+V0037,ml-to-pints,Milliliters to Pints,UNITS,cvMlToPints,APPROVED,low,true,,true,nistUnits
+V0038,kg-to-ounces,Kilograms to Ounces,UNITS,cvKgToOunces,APPROVED,low,true,,true,nistUnits
+V0039,mils-to-mm,Mils to Millimeters,UNITS,cvMilsToMm,APPROVED,low,true,,true,nistUnits
+V0040,acres-to-hectares,Acres to Hectares,UNITS,cvAcresToHectares,APPROVED,low,true,,true,nistUnits
+V0059,cm-to-mm,Centimeters to Millimeters,UNITS,cvCmToMm,APPROVED,low,true,,true,nistUnits
+V0060,grams-to-kg,Grams to Kilograms,UNITS,cvGramsToKg,APPROVED,low,true,,true,nistUnits
+V0061,pounds-to-stone,Pounds to Stone,UNITS,cvPoundsToStone,APPROVED,low,true,,true,nistUnits
+V0041,pounds-to-grams,Pounds to Grams,UNITS,cvPoundsToGrams,APPROVED,low,true,,true,nistUnits
+V0042,feet-to-cm,Feet to Centimeters,UNITS,cvFeetToCm,APPROVED,low,true,,true,nistUnits
+V0043,square-feet-to-acres,Square Feet to Acres,UNITS,cvSquareFeetToAcres,APPROVED,low,true,,true,nistUnits
+V0044,us-to-uk-gallons,US Gallons to UK Gallons,UNITS,cvUsToUkGallons,APPROVED,low,true,,true,nistUnits
+V0045,nautical-miles-to-km,Nautical Miles to Kilometers,UNITS,cvNauticalMilesToKm,APPROVED,low,true,,true,nistUnits
+V0046,cubic-feet-to-cubic-yards,Cubic Feet to Cubic Yards,UNITS,cvCubicFeetToCubicYards,APPROVED,low,true,,true,nistUnits
+V0047,cubic-feet-to-gallons,Cubic Feet to Gallons,UNITS,cvCubicFeetToGallons,APPROVED,low,true,,true,nistUnits
+V0048,mpa-to-psi,MPa to PSI,UNITS,cvMpaToPsi,APPROVED,low,true,,true,nistUnits
+V0049,bar-to-atm,Bar to Atmospheres,UNITS,cvBarToAtm,APPROVED,low,true,,true,nistUnits
+V0050,square-feet-to-square-yards,Square Feet to Square Yards,UNITS,cvSquareFeetToSquareYards,APPROVED,low,true,,true,nistUnits
+V0051,square-miles-to-square-km,Square Miles to Square Kilometers,UNITS,cvSquareMilesToSquareKm,APPROVED,low,true,,true,nistUnits
+V0052,hectoliters-to-liters,Hectoliters to Liters,UNITS,cvHectolitersToLiters,APPROVED,low,true,,true,nistUnits
+V0053,cubic-centimeters-to-liters,Cubic Centimeters to Liters,UNITS,cvCubicCentimetersToLiters,APPROVED,low,true,,true,nistUnits
+V0054,tons-to-metric-tons,Tons to Metric Tons,UNITS,cvTonsToMetricTons,APPROVED,low,true,,true,nistUnits
+V0055,cubic-inches-to-gallons,Cubic Inches to Gallons,UNITS,cvCubicInchesToGallons,APPROVED,low,true,,true,nistUnits
+V0056,length-converter,Length converter,UNITS,cvLengthConverter,APPROVED,low,true,,true,nistUnits
+V0057,volume-converter,Volume converter,UNITS,cvVolumeConverter,APPROVED,low,true,,true,nistUnits
+V0058,unit-converter,Unit converter,UNITS,cvUnitConverter,APPROVED,low,true,,true,nistUnits
+V0231,rpm-converter,Rotational speed converter,UNITS,cvRpmConverter,APPROVED,low,true,,true,nistUnits
+V0232,frequency-converter,Frequency converter,UNITS,cvFrequencyConverter,APPROVED,low,true,,true,nistUnits
+V0233,electric-current-converter,Electric current converter,UNITS,cvElectricCurrentConverter,APPROVED,low,true,,true,nistUnits
+V0234,electric-charge-converter,Electric charge converter,UNITS,cvElectricChargeConverter,APPROVED,low,true,,true,nistUnits
+V0235,voltage-unit-converter,Voltage converter,UNITS,cvVoltageUnitConverter,APPROVED,low,true,,true,nistUnits
+V0236,light-units-converter,Illuminance converter,UNITS,cvLightUnitsConverter,APPROVED,low,true,,true,nistUnits
+V0237,data-transfer-rate-converter,Data transfer rate converter,UNITS,cvDataTransferRateConverter,APPROVED,low,true,,true,nistUnits
+V0238,barrels-to-liters,Barrels to Liters,UNITS,cvBarrelsToLiters,APPROVED,low,true,,true,nistUnits
+V0239,cc-to-ml,CC to Milliliters,UNITS,cvCcToMl,APPROVED,low,true,,true,nistUnits
+V0240,dm-to-meters,Decimeters to Meters,UNITS,cvDmToMeters,APPROVED,low,true,,true,nistUnits
+V0241,grams-to-mg,Grams to Milligrams,UNITS,cvGramsToMg,APPROVED,low,true,,true,nistUnits
+V0242,mg-to-lbs,Milligrams to Pounds,UNITS,cvMgToLbs,APPROVED,low,true,,true,nistUnits
+V0243,mg-to-ounces,Milligrams to Ounces,UNITS,cvMgToOunces,APPROVED,low,true,,true,nistUnits
+V0244,nanometers-to-meters,Nanometers to Meters,UNITS,cvNanometersToMeters,APPROVED,low,true,,true,nistUnits
+V0245,mmhg-to-atm,Millimeters of Mercury to Atmospheres,UNITS,cvMmhgToAtm,APPROVED,low,true,,true,nistUnits
+V0246,torr-to-atm,Torr to Atmospheres,UNITS,cvTorrToAtm,APPROVED,low,true,,true,nistUnits
+V0247,mph-to-km-per-second,Miles per Hour to Kilometers per Second,UNITS,cvMphToKmPerSecond,APPROVED,low,true,,true,nistUnits
+V0248,inch-pounds-to-newton-meters,Inch-Pounds to Newton Meters,UNITS,cvInchPoundsToNewtonMeters,APPROVED,low,true,,true,nistUnits
 MB001,auto-loan-calculator,Auto Loan Calculator,EVERYDAY,mbAutoLoan,HOLD,low,true,,false,
 MB002,loan-apr-calculator,Loan APR Calculator,EVERYDAY,mbLoanApr,APPROVED,low,true,,true,
 MB003,interest-rate-calculator,Interest Rate Calculator,EVERYDAY,mbInterestRate,HOLD,low,true,,false,

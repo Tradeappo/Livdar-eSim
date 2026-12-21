@@ -69,7 +69,8 @@ test('qty format rounds for display, not in the engine', () => {
 });
 
 test('batch 5: the Wave 2 pilot converters are approved and routed in production, the rest stay HOLD', () => {
-  const pilot = ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces'];
+  // Wave 2 pilot plus the other batch 5 converters published in Wave 9 (2026-12-21).
+  const pilot = ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces', 'liters-to-gallons', 'kph-to-mph', 'psi-to-bar'];
   const b5 = PAGE_TOOLS.filter((t) => t.batch === 5);
   assert.equal(b5.length, 7);
   const prod = routedEngineTools({ VERCEL_ENV: 'production' }).map((t) => t.slug);

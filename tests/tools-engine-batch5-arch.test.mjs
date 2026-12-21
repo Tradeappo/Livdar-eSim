@@ -13,8 +13,10 @@ import { localizeTool, messageFor, TOOL_LOCALES } from '../lib/tools-engine/i18n
 
 const B5 = ENGINE_TOOLS.filter((t) => t.batch === 5);
 
-// Wave 2 pilot (owner approval 2026-12-19): five converters are published, the other batch 5 tools stay HOLD.
-const WAVE2_PILOT = ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces'];
+// Wave 2 pilot (owner approval 2026-12-19): five converters published; Wave 9 (2026-12-21) published the other three.
+const WAVE2_PILOT = ['celsius-to-fahrenheit', 'kg-to-lbs', 'km-to-miles', 'cm-to-inches', 'grams-to-ounces',
+  // Wave 9 (standing owner approval, 2026-12-21): the other batch 5 converters.
+  'liters-to-gallons', 'kph-to-mph', 'psi-to-bar'];
 
 test('batch 5 has its 7 tools: the Wave 2 pilot APPROVED, the rest HOLD', () => {
   assert.equal(B5.length, 7);

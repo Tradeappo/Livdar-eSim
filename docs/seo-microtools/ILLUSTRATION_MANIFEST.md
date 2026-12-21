@@ -124,9 +124,9 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | D0002 | Km to Miles | APPROVED | Distance on a road sign | a blank green road sign on a short post beside a winding road segment with a dashed centre line | `public/toolkit/art/km-to-miles.webp` |
 | D0003 | Cm to Inches | APPROVED | Measuring a length | a curled green tape measure next to a folding ruler, no markings or digits | `public/toolkit/art/cm-to-inches.webp` |
 | D0004 | Kg to Lbs | APPROVED | Weighing a suitcase | a hand-held luggage scale lifting a small suitcase | `public/toolkit/art/kg-to-lbs.webp` |
-| D0005 | Liters to Gallons | HOLD | Fuel volume | a green fuel canister next to a round measuring jug | `public/toolkit/art/liters-to-gallons.webp` |
-| D0006 | Km/h to Mph | HOLD | Speed on a dial | a rounded car speedometer dial with a green needle, no numbers | `public/toolkit/art/kph-to-mph.webp` |
-| D0007 | PSI to Bar | HOLD | Tyre pressure | a car tyre with a small round pressure gauge attached to its valve | `public/toolkit/art/psi-to-bar.webp` |
+| D0005 | Liters to Gallons | APPROVED | Fuel volume | a green fuel canister next to a round measuring jug | `public/toolkit/art/liters-to-gallons.webp` |
+| D0006 | Km/h to Mph | APPROVED | Speed on a dial | a rounded car speedometer dial with a green needle, no numbers | `public/toolkit/art/kph-to-mph.webp` |
+| D0007 | PSI to Bar | APPROVED | Tyre pressure | a car tyre with a small round pressure gauge attached to its valve | `public/toolkit/art/psi-to-bar.webp` |
 | F0001 | Feels-like Temperature | APPROVED | Feels-like temperature | a thermometer beside a small sun and a curl of wind | `public/toolkit/art/feels-like-temperature-calculator.webp` |
 | F0002 | Square Feet to Square Metres | APPROVED | Floor area | a small floor plan of a flat with a measuring tape along one wall | `public/toolkit/art/square-feet-to-square-meters.webp` |
 | E0001 | Percentage Calculator | APPROVED | Percentages | a large percent sign beside a small receipt | `public/toolkit/art/percentage-calculator.webp` |
@@ -157,28 +157,28 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | J0007 | Weeks in a Year | APPROVED | Weeks in a year | a wall calendar fanned into twelve thin pages with one green week row | `public/toolkit/art/weeks-in-a-year.webp` |
 | J0008 | German Grade Points Converter | APPROVED | Grade points | a school report sheet with a column of point circles, one circled in green | `public/toolkit/art/german-grade-points-converter.webp` |
 | J0009 | APR to APY Calculator | APPROVED | Nominal and effective rate | two percentage cards side by side, the second slightly taller with a green arrow | `public/toolkit/art/apr-apy-calculator.webp` |
-| J0010 | Feet to Meters | HOLD | Feet and metres | a mountain trail with a small altitude marker showing a green ruler beside it | `public/toolkit/art/feet-to-meters.webp` |
+| J0010 | Feet to Meters | APPROVED | Feet and metres | a mountain trail with a small altitude marker showing a green ruler beside it | `public/toolkit/art/feet-to-meters.webp` |
 | J0011 | Grams to Ounces | APPROVED | Grams and ounces | a small kitchen scale with a block of butter and a green dial needle | `public/toolkit/art/grams-to-ounces.webp` |
-| J0012 | Cm to Feet | HOLD | Height in feet | a person silhouette beside a tall green measuring stick marked in feet | `public/toolkit/art/cm-to-feet.webp` |
-| J0013 | Liters to Ounces | HOLD | Litres and fluid ounces | a water bottle beside a small measuring jug with a green level line | `public/toolkit/art/liters-to-ounces.webp` |
-| J0014 | Pounds to Ounces | HOLD | Pounds and ounces | a hanging luggage scale with a small parcel and a green needle | `public/toolkit/art/pounds-to-ounces.webp` |
-| J0015 | Inches to mm | HOLD | Inches and millimetres | a bolt lying on a ruler marked in inches on one edge and millimetres in green on the other | `public/toolkit/art/inches-to-mm.webp` |
-| J0016 | Feet to Inches | HOLD | Feet and inches | a folding carpenter rule half open with a green tick at one foot | `public/toolkit/art/feet-to-inches.webp` |
-| J0017 | Meters to Yards | HOLD | Metres and yards | a strip of sports field lines with a small green flag | `public/toolkit/art/meters-to-yards.webp` |
-| J0018 | Grams to Pounds | HOLD | Grams and pounds | a paper bag of flour on a kitchen scale with a green dial | `public/toolkit/art/grams-to-pounds.webp` |
-| J0019 | Km/h to Knots | HOLD | Km/h and knots | a small sailboat heeling beside a wind sock with a green stripe | `public/toolkit/art/kmh-to-knots.webp` |
-| J0020 | Knots to MPH | HOLD | Knots and mph | a motorboat wake beside a round speed dial with a green needle | `public/toolkit/art/knots-to-mph.webp` |
-| J0021 | Kg to Stone | HOLD | Kilograms and stone | a bathroom scale on a tiled floor with a green display | `public/toolkit/art/kg-to-stone.webp` |
-| J0022 | ML to OZ | HOLD | Millilitres and fluid ounces | a small travel bottle beside a measuring jug with a green scale | `public/toolkit/art/ml-to-oz.webp` |
-| J0023 | OZ to Cups | HOLD | Fluid ounces and cups | a glass measuring cup with ounce marks and a green handle | `public/toolkit/art/oz-to-cups.webp` |
-| J0024 | Tbsp to ML | HOLD | Tablespoons and millilitres | a set of measuring spoons with one green spoon and a drop of oil | `public/toolkit/art/tbsp-to-ml.webp` |
-| J0025 | Feet to Miles | HOLD | Feet and miles | a trail marker post on a hill path with a green arrow | `public/toolkit/art/feet-to-miles.webp` |
-| J0026 | Feet to Yards | HOLD | Feet and yards | a roll of fabric beside a yardstick with a green tip | `public/toolkit/art/feet-to-yards.webp` |
-| J0027 | Inches to Meters | HOLD | Inches and metres | a sofa outline with a tape measure in green along its length | `public/toolkit/art/inches-to-meters.webp` |
-| J0028 | Meters to Miles | HOLD | Metres and miles | a running track lane with a green finish line | `public/toolkit/art/meters-to-miles.webp` |
-| J0029 | Hectares to Square Meters | HOLD | Hectares and square metres | a field plot from above split into a green square grid | `public/toolkit/art/hectares-to-square-meters.webp` |
-| J0030 | Miles to Yards | HOLD | Miles and yards | a road sign with a green distance plate | `public/toolkit/art/miles-to-yards.webp` |
-| J0031 | Liters to Quarts | HOLD | Litres and quarts | a quart carton beside a litre bottle with a green cap | `public/toolkit/art/liters-to-quarts.webp` |
+| J0012 | Cm to Feet | APPROVED | Height in feet | a person silhouette beside a tall green measuring stick marked in feet | `public/toolkit/art/cm-to-feet.webp` |
+| J0013 | Liters to Ounces | APPROVED | Litres and fluid ounces | a water bottle beside a small measuring jug with a green level line | `public/toolkit/art/liters-to-ounces.webp` |
+| J0014 | Pounds to Ounces | APPROVED | Pounds and ounces | a hanging luggage scale with a small parcel and a green needle | `public/toolkit/art/pounds-to-ounces.webp` |
+| J0015 | Inches to mm | APPROVED | Inches and millimetres | a bolt lying on a ruler marked in inches on one edge and millimetres in green on the other | `public/toolkit/art/inches-to-mm.webp` |
+| J0016 | Feet to Inches | APPROVED | Feet and inches | a folding carpenter rule half open with a green tick at one foot | `public/toolkit/art/feet-to-inches.webp` |
+| J0017 | Meters to Yards | APPROVED | Metres and yards | a strip of sports field lines with a small green flag | `public/toolkit/art/meters-to-yards.webp` |
+| J0018 | Grams to Pounds | APPROVED | Grams and pounds | a paper bag of flour on a kitchen scale with a green dial | `public/toolkit/art/grams-to-pounds.webp` |
+| J0019 | Km/h to Knots | APPROVED | Km/h and knots | a small sailboat heeling beside a wind sock with a green stripe | `public/toolkit/art/kmh-to-knots.webp` |
+| J0020 | Knots to MPH | APPROVED | Knots and mph | a motorboat wake beside a round speed dial with a green needle | `public/toolkit/art/knots-to-mph.webp` |
+| J0021 | Kg to Stone | APPROVED | Kilograms and stone | a bathroom scale on a tiled floor with a green display | `public/toolkit/art/kg-to-stone.webp` |
+| J0022 | ML to OZ | APPROVED | Millilitres and fluid ounces | a small travel bottle beside a measuring jug with a green scale | `public/toolkit/art/ml-to-oz.webp` |
+| J0023 | OZ to Cups | APPROVED | Fluid ounces and cups | a glass measuring cup with ounce marks and a green handle | `public/toolkit/art/oz-to-cups.webp` |
+| J0024 | Tbsp to ML | APPROVED | Tablespoons and millilitres | a set of measuring spoons with one green spoon and a drop of oil | `public/toolkit/art/tbsp-to-ml.webp` |
+| J0025 | Feet to Miles | APPROVED | Feet and miles | a trail marker post on a hill path with a green arrow | `public/toolkit/art/feet-to-miles.webp` |
+| J0026 | Feet to Yards | APPROVED | Feet and yards | a roll of fabric beside a yardstick with a green tip | `public/toolkit/art/feet-to-yards.webp` |
+| J0027 | Inches to Meters | APPROVED | Inches and metres | a sofa outline with a tape measure in green along its length | `public/toolkit/art/inches-to-meters.webp` |
+| J0028 | Meters to Miles | APPROVED | Metres and miles | a running track lane with a green finish line | `public/toolkit/art/meters-to-miles.webp` |
+| J0029 | Hectares to Square Meters | APPROVED | Hectares and square metres | a field plot from above split into a green square grid | `public/toolkit/art/hectares-to-square-meters.webp` |
+| J0030 | Miles to Yards | APPROVED | Miles and yards | a road sign with a green distance plate | `public/toolkit/art/miles-to-yards.webp` |
+| J0031 | Liters to Quarts | APPROVED | Litres and quarts | a quart carton beside a litre bottle with a green cap | `public/toolkit/art/liters-to-quarts.webp` |
 | J0032 | Time Unit Converter | HOLD | Time units | an hourglass beside a wall clock with a green second hand | `public/toolkit/art/time-unit-converter.webp` |
 | K0001 | Ring Size Converter | APPROVED | Ring sizes | a plain gold ring on a white ring sizer cone marked with a few size lines | `public/toolkit/art/ring-size-converter.webp` |
 | K0002 | Grams to Cups Converter | APPROVED | Grams and cups | a measuring cup of flour beside a small kitchen scale showing a round number | `public/toolkit/art/grams-to-cups-converter.webp` |
@@ -208,8 +208,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | K0026 | Meeting Cost | HOLD | Cost of a meeting | a small round meeting table with six empty chairs, a wall clock above it and a stack of coins on the table | `public/toolkit/art/meeting-cost-calculator.webp` |
 | K0027 | Commute Time Value | HOLD | Time spent commuting | a commuter train carriage beside a round stopwatch, with a small stack of coins in front | `public/toolkit/art/commute-time-value-calculator.webp` |
 | K0028 | EV Trip Charging Cost | HOLD | Charging on a road trip | an electric car on a winding road between a home wall charger and a fast charging post, a coin beside the post | `public/toolkit/art/ev-trip-charging-cost-calculator.webp` |
-| K0029 | Gallons to Pounds | HOLD | Weight of a gallon | a plastic gallon jug of water and a small fuel can standing on a kitchen scale | `public/toolkit/art/gallons-to-pounds.webp` |
-| K0030 | Milligrams to Micrograms | HOLD | Milligrams and micrograms | a small laboratory balance with a tiny weighing boat and a pinch of white powder, a set of three small calibration weights of falling size beside it | `public/toolkit/art/mg-to-mcg.webp` |
+| K0029 | Gallons to Pounds | APPROVED | Weight of a gallon | a plastic gallon jug of water and a small fuel can standing on a kitchen scale | `public/toolkit/art/gallons-to-pounds.webp` |
+| K0030 | Milligrams to Micrograms | APPROVED | Milligrams and micrograms | a small laboratory balance with a tiny weighing boat and a pinch of white powder, a set of three small calibration weights of falling size beside it | `public/toolkit/art/mg-to-mcg.webp` |
 | K0031 | International Grade Converter (German Scale) | APPROVED | Converting a foreign grade | two report cards side by side joined by a curved green arrow, a graduation cap and a small globe | `public/toolkit/art/international-grade-converter.webp` |
 | K0032 | School Year by Birthday | HOLD | School year by birthday | a small school backpack beside a desk calendar with one day ringed and a cherry blossom twig | `public/toolkit/art/school-year-by-birthday-calculator.webp` |
 | K0033 | Tesouro Direto Calculator | APPROVED | Government bond savings | a stack of paper bond certificates with a ribbon, a stack of coins growing in steps and an hourglass | `public/toolkit/art/tesouro-direto-calculator.webp` |
@@ -217,85 +217,85 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | K0035 | Late Payment Interest Calculator | HOLD | Interest on a late invoice | a paper invoice with an overdue stamp beside a desk calendar with days crossed out and a small stack of coins growing | `public/toolkit/art/late-payment-interest-calculator.webp` |
 | K0036 | Stamp Duty Calculator (England and Northern Ireland) | HOLD | Tax on buying a home | a terraced house with a sold sign, a set of keys and a rubber stamp on a paper form | `public/toolkit/art/stamp-duty-calculator.webp` |
 | K0037 | Take-Home Pay Calculator (UK) | HOLD | Pay after tax | a payslip with a few lines struck through beside a wallet and a small stack of coins | `public/toolkit/art/take-home-pay-calculator.webp` |
-| V0001 | Cups to Quarts | HOLD | Cups and quarts | a measuring cup beside a quart jar of stock with a green lid | `public/toolkit/art/cups-to-quarts.webp` |
-| V0002 | Celsius to Kelvin | HOLD | Celsius and kelvin | a lab thermometer beside a small flask with a green liquid | `public/toolkit/art/celsius-to-kelvin.webp` |
-| V0003 | Gallons to Quarts | HOLD | Gallons and quarts | a gallon jug beside four small quart cartons with green caps | `public/toolkit/art/gallons-to-quarts.webp` |
-| V0004 | Milliliters to Teaspoons | HOLD | Millilitres and teaspoons | a measuring teaspoon over a small graduated cylinder with a green mark | `public/toolkit/art/ml-to-teaspoons.webp` |
-| V0005 | Cups to Tablespoons | HOLD | Cups and tablespoons | a measuring cup with a stack of tablespoons and a green ribbon | `public/toolkit/art/cups-to-tablespoons.webp` |
-| V0006 | Cups to Liters | HOLD | Cups and litres | a measuring cup pouring into a litre jug with a green scale | `public/toolkit/art/cups-to-liters.webp` |
-| V0007 | Gallons to Ounces | HOLD | Gallons and fluid ounces | a gallon of milk beside a row of small drink cans with a green stripe | `public/toolkit/art/gallons-to-ounces.webp` |
-| V0008 | Ounces to Quarts | HOLD | Fluid ounces and quarts | a round deli container beside a quart bottle of oil with a green label | `public/toolkit/art/ounces-to-quarts.webp` |
-| V0009 | Ounces to Tablespoons | HOLD | Fluid ounces and tablespoons | a bar jigger beside a tablespoon and a lime wedge in green | `public/toolkit/art/ounces-to-tablespoons.webp` |
-| V0010 | Cups to Milliliters | HOLD | Cups and millilitres | a measuring cup of milk with a millilitre scale marked in green | `public/toolkit/art/cups-to-ml.webp` |
-| V0011 | Gallons to Pints | HOLD | Gallons and pints | a homebrew carboy beside two pint glasses with green coasters | `public/toolkit/art/gallons-to-pints.webp` |
-| V0012 | Gallons to Milliliters | HOLD | Gallons and millilitres | a garden pump sprayer beside a small measuring beaker with a green mark | `public/toolkit/art/gallons-to-ml.webp` |
-| V0013 | Ounces to Pints | HOLD | Fluid ounces and pints | a pint glass with an ounce scale on its side in green | `public/toolkit/art/ounces-to-pints.webp` |
-| V0014 | Cups to Gallons | HOLD | Cups and gallons | a punch bowl with a ladle beside a gallon jug with a green cap | `public/toolkit/art/cups-to-gallons.webp` |
-| V0015 | Liters to Cubic Meters | HOLD | Litres and cubic metres | a square water tank with a cube outline and a green water level | `public/toolkit/art/liters-to-cubic-meters.webp` |
-| V0016 | Milliliters to Quarts | HOLD | Millilitres and quarts | a quart canning jar beside a litre carton with a green lid | `public/toolkit/art/ml-to-quarts.webp` |
-| V0017 | Ounces to Teaspoons | HOLD | Fluid ounces and teaspoons | a small vanilla bottle beside three teaspoons with a green tag | `public/toolkit/art/ounces-to-teaspoons.webp` |
-| V0018 | Cups to Teaspoons | HOLD | Cups and teaspoons | a spice jar beside a measuring cup and a teaspoon with a green handle | `public/toolkit/art/cups-to-teaspoons.webp` |
-| V0019 | Cups to Pints | HOLD | Cups and pints | a pint tub of ice cream beside two measuring cups with a green spoon | `public/toolkit/art/cups-to-pints.webp` |
-| V0020 | Centiliters to Liters | HOLD | Centilitres and litres | a wine bottle labelled 75 cl beside a shot glass with a green rim | `public/toolkit/art/cl-to-liters.webp` |
-| V0021 | Liters to Milliliters | HOLD | Litres and millilitres | a water bottle beside a small travel bottle with a green cap | `public/toolkit/art/liters-to-ml.webp` |
-| V0022 | Feet to Millimeters | HOLD | Feet and millimetres | a wooden stud with a tape measure showing a green millimetre scale | `public/toolkit/art/feet-to-mm.webp` |
-| V0023 | Inches to Yards | HOLD | Inches and yards | a fabric bolt with a yardstick and a green tape measure | `public/toolkit/art/inches-to-yards.webp` |
-| V0024 | Feet to Kilometers | HOLD | Feet and kilometres | an airliner above a mountain peak with a green altitude line | `public/toolkit/art/feet-to-km.webp` |
-| V0025 | Km/h to Meters per Second | HOLD | Km/h and metres per second | a road sign and a wind sock with a green speed arrow | `public/toolkit/art/kmh-to-ms.webp` |
-| V0026 | Mph to Meters per Second | HOLD | Mph and metres per second | a speedometer dial with a green needle beside a bicycle | `public/toolkit/art/mph-to-ms.webp` |
-| V0027 | Fahrenheit to Kelvin | HOLD | Fahrenheit and kelvin | a thermometer with two scales and a green bulb | `public/toolkit/art/fahrenheit-to-kelvin.webp` |
-| V0028 | Horsepower to Kilowatts | HOLD | Horsepower and kilowatts | a car engine outline with a green power meter dial | `public/toolkit/art/hp-to-kw.webp` |
-| V0029 | Foot-Pounds to Newton Meters | HOLD | Foot-pounds and newton metres | a torque wrench on a wheel nut with a green dial | `public/toolkit/art/foot-pounds-to-newton-meters.webp` |
-| V0030 | Pounds to Tons | HOLD | Pounds and tons | a pickup truck on a weighbridge with a green display | `public/toolkit/art/pounds-to-tons.webp` |
-| V0031 | Kilograms to Tonnes | HOLD | Kilograms and tonnes | a small trailer on a scale with a green weight tag | `public/toolkit/art/kg-to-tonnes.webp` |
-| V0032 | Kilograms to Newtons | HOLD | Kilograms and newtons | a hanging spring scale holding a sack with a green arrow | `public/toolkit/art/kg-to-newtons.webp` |
-| V0033 | Pounds to Newtons | HOLD | Pounds and newtons | a pull gauge with a rope and a green force arrow | `public/toolkit/art/pounds-to-newtons.webp` |
-| V0034 | kPa to PSI | HOLD | kPa and psi | a car tire with a pressure gauge and a green needle | `public/toolkit/art/kpa-to-psi.webp` |
-| V0035 | Decagrams to Grams | HOLD | Decagrams and grams | a deli counter scale with sliced ham and a green price tag | `public/toolkit/art/decagrams-to-grams.webp` |
-| V0036 | Gallons to Cubic Meters | HOLD | Gallons and cubic metres | an IBC water tote in a cage frame with a green level line | `public/toolkit/art/gallons-to-cubic-meters.webp` |
-| V0037 | Milliliters to Pints | HOLD | Millilitres and pints | a beer bottle beside a pint glass with a green coaster | `public/toolkit/art/ml-to-pints.webp` |
-| V0038 | Kilograms to Ounces | HOLD | Kilograms and ounces | a parcel on a kitchen scale with a green display | `public/toolkit/art/kg-to-ounces.webp` |
-| V0039 | Mils to Millimeters | HOLD | Mils and millimetres | a roll of plastic sheeting with a caliper and a green jaw | `public/toolkit/art/mils-to-mm.webp` |
-| V0040 | Acres to Hectares | HOLD | Acres and hectares | a field with fence posts and a green boundary line | `public/toolkit/art/acres-to-hectares.webp` |
-| V0059 | Centimeters to Millimeters | HOLD | Centimetres and millimetres | a metric ruler beside a screw, with a green millimetre tick | `public/toolkit/art/cm-to-mm.webp` |
-| V0060 | Grams to Kilograms | HOLD | Grams and kilograms | a kitchen scale with a bag of flour, the display switching from grams to kilograms | `public/toolkit/art/grams-to-kg.webp` |
-| V0061 | Pounds to Stone | HOLD | Pounds and stone | a bathroom scale with a dial marked in stone and pounds, one green stone mark | `public/toolkit/art/pounds-to-stone.webp` |
-| V0041 | Pounds to Grams | HOLD | Pounds and grams | a pound of butter on a kitchen scale with a green display | `public/toolkit/art/pounds-to-grams.webp` |
-| V0042 | Feet to Centimeters | HOLD | Feet and centimetres | a height chart on a wall with a green marker | `public/toolkit/art/feet-to-cm.webp` |
-| V0043 | Square Feet to Acres | HOLD | Square feet and acres | a house lot plan with a green boundary and a small house | `public/toolkit/art/square-feet-to-acres.webp` |
-| V0044 | US Gallons to UK Gallons | HOLD | US and UK gallons | two fuel cans of different sizes with green caps | `public/toolkit/art/us-to-uk-gallons.webp` |
-| V0045 | Nautical Miles to Kilometers | HOLD | Nautical miles and kilometres | a ferry on a sea chart with a green dotted route | `public/toolkit/art/nautical-miles-to-km.webp` |
-| V0046 | Cubic Feet to Cubic Yards | HOLD | Cubic feet and cubic yards | a pile of mulch beside a wheelbarrow and a green cube outline | `public/toolkit/art/cubic-feet-to-cubic-yards.webp` |
-| V0047 | Cubic Feet to Gallons | HOLD | Cubic feet and gallons | a hot tub with a green water line | `public/toolkit/art/cubic-feet-to-gallons.webp` |
-| V0048 | MPa to PSI | HOLD | MPa and psi | a concrete test cylinder beside a pressure gauge with a green needle | `public/toolkit/art/mpa-to-psi.webp` |
-| V0049 | Bar to Atmospheres | HOLD | Bar and atmospheres | a scuba tank with a gauge and green bubbles | `public/toolkit/art/bar-to-atm.webp` |
-| V0050 | Square Feet to Square Yards | HOLD | Square feet and square yards | a rolled carpet on a floor plan with a green square | `public/toolkit/art/square-feet-to-square-yards.webp` |
-| V0051 | Square Miles to Square Kilometers | HOLD | Square miles and square kilometres | a city map with a green square grid overlay | `public/toolkit/art/square-miles-to-square-km.webp` |
-| V0052 | Hectoliters to Liters | HOLD | Hectolitres and litres | a beer keg beside a litre stein with a green handle | `public/toolkit/art/hectoliters-to-liters.webp` |
-| V0053 | Cubic Centimeters to Liters | HOLD | Cubic centimetres and litres | a scooter engine outline with a green cc badge | `public/toolkit/art/cubic-centimeters-to-liters.webp` |
-| V0054 | Tons to Metric Tons | HOLD | Tons and metric tons | a shipping container on a crane hook with a green tag | `public/toolkit/art/tons-to-metric-tons.webp` |
-| V0055 | Cubic Inches to Gallons | HOLD | Cubic inches and gallons | a small cube beside a gallon jug with a green scale | `public/toolkit/art/cubic-inches-to-gallons.webp` |
-| V0056 | Length converter | HOLD | Length converter | a folding ruler and a tape measure with green markings | `public/toolkit/art/length-converter.webp` |
-| V0057 | Volume converter | HOLD | Volume converter | a set of measuring jugs and cups with a green scale | `public/toolkit/art/volume-converter.webp` |
-| V0058 | Unit converter | HOLD | Converting any unit | a ruler, a small kitchen scale and a thermometer on a turntable with a green circular arrow | `public/toolkit/art/unit-converter.webp` |
-| V0231 | Rotational speed converter | HOLD | Rotational speed | a clay electric motor with a spinning clay fan and a curved green arrow | `public/toolkit/art/rpm-converter.webp` |
-| V0232 | Frequency converter | HOLD | Frequency | a clay tuning fork beside a clay radio with a green wave line | `public/toolkit/art/frequency-converter.webp` |
-| V0233 | Electric current converter | HOLD | Electric current | a clay multimeter clipped to a clay wire with a small green bulb | `public/toolkit/art/electric-current-converter.webp` |
-| V0234 | Electric charge converter | HOLD | Electric charge | a clay phone battery beside a clay coulomb sign and tiny green sparks | `public/toolkit/art/electric-charge-converter.webp` |
-| V0235 | Voltage converter | HOLD | Voltage | a clay battery and a clay power pylon with a green lightning mark | `public/toolkit/art/voltage-unit-converter.webp` |
-| V0236 | Illuminance converter | HOLD | Illuminance | a clay desk lamp shining on a clay sheet of paper with a green light meter | `public/toolkit/art/light-units-converter.webp` |
-| V0237 | Data transfer rate converter | HOLD | Data transfer rate | a clay router with a clay cable and small green arrows flowing out | `public/toolkit/art/data-transfer-rate-converter.webp` |
-| V0238 | Barrels to Liters | HOLD | Oil barrels and litres | a clay oil drum beside a row of clay litre bottles with a green band | `public/toolkit/art/barrels-to-liters.webp` |
-| V0239 | CC to Milliliters | HOLD | Cubic centimetres and millilitres | a clay syringe beside a small clay cube and a measuring cup with a green mark | `public/toolkit/art/cc-to-ml.webp` |
-| V0240 | Decimeters to Meters | HOLD | Decimetres and metres | a clay metre stick divided into ten blocks with one block lifted in green | `public/toolkit/art/dm-to-meters.webp` |
-| V0241 | Grams to Milligrams | HOLD | Grams and milligrams | a clay precision scale holding a single small tablet with a green display | `public/toolkit/art/grams-to-mg.webp` |
-| V0242 | Milligrams to Pounds | HOLD | Milligrams and pounds | a clay bathroom scale beside a tiny clay pill on a green dish | `public/toolkit/art/mg-to-lbs.webp` |
-| V0243 | Milligrams to Ounces | HOLD | Milligrams and ounces | a clay spice jar beside a small clay letter scale with a green pointer | `public/toolkit/art/mg-to-ounces.webp` |
-| V0244 | Nanometers to Meters | HOLD | Nanometres and metres | a clay prism splitting a beam into colours beside a long clay ruler with a green tick | `public/toolkit/art/nanometers-to-meters.webp` |
-| V0245 | Millimeters of Mercury to Atmospheres | HOLD | Millimetres of mercury and atmospheres | a clay barometer with a glass column and a green pressure dial | `public/toolkit/art/mmhg-to-atm.webp` |
-| V0246 | Torr to Atmospheres | HOLD | Torr and atmospheres | a clay vacuum flask on a stand with a small clay gauge and a green needle | `public/toolkit/art/torr-to-atm.webp` |
-| V0247 | Miles per Hour to Kilometers per Second | HOLD | Miles per hour and kilometres per second | a clay rocket rising past a clay speedometer with a green trail | `public/toolkit/art/mph-to-km-per-second.webp` |
-| V0248 | Inch-Pounds to Newton Meters | HOLD | Inch-pounds and newton metres | a small clay torque screwdriver on a bicycle stem with a green dial | `public/toolkit/art/inch-pounds-to-newton-meters.webp` |
+| V0001 | Cups to Quarts | APPROVED | Cups and quarts | a measuring cup beside a quart jar of stock with a green lid | `public/toolkit/art/cups-to-quarts.webp` |
+| V0002 | Celsius to Kelvin | APPROVED | Celsius and kelvin | a lab thermometer beside a small flask with a green liquid | `public/toolkit/art/celsius-to-kelvin.webp` |
+| V0003 | Gallons to Quarts | APPROVED | Gallons and quarts | a gallon jug beside four small quart cartons with green caps | `public/toolkit/art/gallons-to-quarts.webp` |
+| V0004 | Milliliters to Teaspoons | APPROVED | Millilitres and teaspoons | a measuring teaspoon over a small graduated cylinder with a green mark | `public/toolkit/art/ml-to-teaspoons.webp` |
+| V0005 | Cups to Tablespoons | APPROVED | Cups and tablespoons | a measuring cup with a stack of tablespoons and a green ribbon | `public/toolkit/art/cups-to-tablespoons.webp` |
+| V0006 | Cups to Liters | APPROVED | Cups and litres | a measuring cup pouring into a litre jug with a green scale | `public/toolkit/art/cups-to-liters.webp` |
+| V0007 | Gallons to Ounces | APPROVED | Gallons and fluid ounces | a gallon of milk beside a row of small drink cans with a green stripe | `public/toolkit/art/gallons-to-ounces.webp` |
+| V0008 | Ounces to Quarts | APPROVED | Fluid ounces and quarts | a round deli container beside a quart bottle of oil with a green label | `public/toolkit/art/ounces-to-quarts.webp` |
+| V0009 | Ounces to Tablespoons | APPROVED | Fluid ounces and tablespoons | a bar jigger beside a tablespoon and a lime wedge in green | `public/toolkit/art/ounces-to-tablespoons.webp` |
+| V0010 | Cups to Milliliters | APPROVED | Cups and millilitres | a measuring cup of milk with a millilitre scale marked in green | `public/toolkit/art/cups-to-ml.webp` |
+| V0011 | Gallons to Pints | APPROVED | Gallons and pints | a homebrew carboy beside two pint glasses with green coasters | `public/toolkit/art/gallons-to-pints.webp` |
+| V0012 | Gallons to Milliliters | APPROVED | Gallons and millilitres | a garden pump sprayer beside a small measuring beaker with a green mark | `public/toolkit/art/gallons-to-ml.webp` |
+| V0013 | Ounces to Pints | APPROVED | Fluid ounces and pints | a pint glass with an ounce scale on its side in green | `public/toolkit/art/ounces-to-pints.webp` |
+| V0014 | Cups to Gallons | APPROVED | Cups and gallons | a punch bowl with a ladle beside a gallon jug with a green cap | `public/toolkit/art/cups-to-gallons.webp` |
+| V0015 | Liters to Cubic Meters | APPROVED | Litres and cubic metres | a square water tank with a cube outline and a green water level | `public/toolkit/art/liters-to-cubic-meters.webp` |
+| V0016 | Milliliters to Quarts | APPROVED | Millilitres and quarts | a quart canning jar beside a litre carton with a green lid | `public/toolkit/art/ml-to-quarts.webp` |
+| V0017 | Ounces to Teaspoons | APPROVED | Fluid ounces and teaspoons | a small vanilla bottle beside three teaspoons with a green tag | `public/toolkit/art/ounces-to-teaspoons.webp` |
+| V0018 | Cups to Teaspoons | APPROVED | Cups and teaspoons | a spice jar beside a measuring cup and a teaspoon with a green handle | `public/toolkit/art/cups-to-teaspoons.webp` |
+| V0019 | Cups to Pints | APPROVED | Cups and pints | a pint tub of ice cream beside two measuring cups with a green spoon | `public/toolkit/art/cups-to-pints.webp` |
+| V0020 | Centiliters to Liters | APPROVED | Centilitres and litres | a wine bottle labelled 75 cl beside a shot glass with a green rim | `public/toolkit/art/cl-to-liters.webp` |
+| V0021 | Liters to Milliliters | APPROVED | Litres and millilitres | a water bottle beside a small travel bottle with a green cap | `public/toolkit/art/liters-to-ml.webp` |
+| V0022 | Feet to Millimeters | APPROVED | Feet and millimetres | a wooden stud with a tape measure showing a green millimetre scale | `public/toolkit/art/feet-to-mm.webp` |
+| V0023 | Inches to Yards | APPROVED | Inches and yards | a fabric bolt with a yardstick and a green tape measure | `public/toolkit/art/inches-to-yards.webp` |
+| V0024 | Feet to Kilometers | APPROVED | Feet and kilometres | an airliner above a mountain peak with a green altitude line | `public/toolkit/art/feet-to-km.webp` |
+| V0025 | Km/h to Meters per Second | APPROVED | Km/h and metres per second | a road sign and a wind sock with a green speed arrow | `public/toolkit/art/kmh-to-ms.webp` |
+| V0026 | Mph to Meters per Second | APPROVED | Mph and metres per second | a speedometer dial with a green needle beside a bicycle | `public/toolkit/art/mph-to-ms.webp` |
+| V0027 | Fahrenheit to Kelvin | APPROVED | Fahrenheit and kelvin | a thermometer with two scales and a green bulb | `public/toolkit/art/fahrenheit-to-kelvin.webp` |
+| V0028 | Horsepower to Kilowatts | APPROVED | Horsepower and kilowatts | a car engine outline with a green power meter dial | `public/toolkit/art/hp-to-kw.webp` |
+| V0029 | Foot-Pounds to Newton Meters | APPROVED | Foot-pounds and newton metres | a torque wrench on a wheel nut with a green dial | `public/toolkit/art/foot-pounds-to-newton-meters.webp` |
+| V0030 | Pounds to Tons | APPROVED | Pounds and tons | a pickup truck on a weighbridge with a green display | `public/toolkit/art/pounds-to-tons.webp` |
+| V0031 | Kilograms to Tonnes | APPROVED | Kilograms and tonnes | a small trailer on a scale with a green weight tag | `public/toolkit/art/kg-to-tonnes.webp` |
+| V0032 | Kilograms to Newtons | APPROVED | Kilograms and newtons | a hanging spring scale holding a sack with a green arrow | `public/toolkit/art/kg-to-newtons.webp` |
+| V0033 | Pounds to Newtons | APPROVED | Pounds and newtons | a pull gauge with a rope and a green force arrow | `public/toolkit/art/pounds-to-newtons.webp` |
+| V0034 | kPa to PSI | APPROVED | kPa and psi | a car tire with a pressure gauge and a green needle | `public/toolkit/art/kpa-to-psi.webp` |
+| V0035 | Decagrams to Grams | APPROVED | Decagrams and grams | a deli counter scale with sliced ham and a green price tag | `public/toolkit/art/decagrams-to-grams.webp` |
+| V0036 | Gallons to Cubic Meters | APPROVED | Gallons and cubic metres | an IBC water tote in a cage frame with a green level line | `public/toolkit/art/gallons-to-cubic-meters.webp` |
+| V0037 | Milliliters to Pints | APPROVED | Millilitres and pints | a beer bottle beside a pint glass with a green coaster | `public/toolkit/art/ml-to-pints.webp` |
+| V0038 | Kilograms to Ounces | APPROVED | Kilograms and ounces | a parcel on a kitchen scale with a green display | `public/toolkit/art/kg-to-ounces.webp` |
+| V0039 | Mils to Millimeters | APPROVED | Mils and millimetres | a roll of plastic sheeting with a caliper and a green jaw | `public/toolkit/art/mils-to-mm.webp` |
+| V0040 | Acres to Hectares | APPROVED | Acres and hectares | a field with fence posts and a green boundary line | `public/toolkit/art/acres-to-hectares.webp` |
+| V0059 | Centimeters to Millimeters | APPROVED | Centimetres and millimetres | a metric ruler beside a screw, with a green millimetre tick | `public/toolkit/art/cm-to-mm.webp` |
+| V0060 | Grams to Kilograms | APPROVED | Grams and kilograms | a kitchen scale with a bag of flour, the display switching from grams to kilograms | `public/toolkit/art/grams-to-kg.webp` |
+| V0061 | Pounds to Stone | APPROVED | Pounds and stone | a bathroom scale with a dial marked in stone and pounds, one green stone mark | `public/toolkit/art/pounds-to-stone.webp` |
+| V0041 | Pounds to Grams | APPROVED | Pounds and grams | a pound of butter on a kitchen scale with a green display | `public/toolkit/art/pounds-to-grams.webp` |
+| V0042 | Feet to Centimeters | APPROVED | Feet and centimetres | a height chart on a wall with a green marker | `public/toolkit/art/feet-to-cm.webp` |
+| V0043 | Square Feet to Acres | APPROVED | Square feet and acres | a house lot plan with a green boundary and a small house | `public/toolkit/art/square-feet-to-acres.webp` |
+| V0044 | US Gallons to UK Gallons | APPROVED | US and UK gallons | two fuel cans of different sizes with green caps | `public/toolkit/art/us-to-uk-gallons.webp` |
+| V0045 | Nautical Miles to Kilometers | APPROVED | Nautical miles and kilometres | a ferry on a sea chart with a green dotted route | `public/toolkit/art/nautical-miles-to-km.webp` |
+| V0046 | Cubic Feet to Cubic Yards | APPROVED | Cubic feet and cubic yards | a pile of mulch beside a wheelbarrow and a green cube outline | `public/toolkit/art/cubic-feet-to-cubic-yards.webp` |
+| V0047 | Cubic Feet to Gallons | APPROVED | Cubic feet and gallons | a hot tub with a green water line | `public/toolkit/art/cubic-feet-to-gallons.webp` |
+| V0048 | MPa to PSI | APPROVED | MPa and psi | a concrete test cylinder beside a pressure gauge with a green needle | `public/toolkit/art/mpa-to-psi.webp` |
+| V0049 | Bar to Atmospheres | APPROVED | Bar and atmospheres | a scuba tank with a gauge and green bubbles | `public/toolkit/art/bar-to-atm.webp` |
+| V0050 | Square Feet to Square Yards | APPROVED | Square feet and square yards | a rolled carpet on a floor plan with a green square | `public/toolkit/art/square-feet-to-square-yards.webp` |
+| V0051 | Square Miles to Square Kilometers | APPROVED | Square miles and square kilometres | a city map with a green square grid overlay | `public/toolkit/art/square-miles-to-square-km.webp` |
+| V0052 | Hectoliters to Liters | APPROVED | Hectolitres and litres | a beer keg beside a litre stein with a green handle | `public/toolkit/art/hectoliters-to-liters.webp` |
+| V0053 | Cubic Centimeters to Liters | APPROVED | Cubic centimetres and litres | a scooter engine outline with a green cc badge | `public/toolkit/art/cubic-centimeters-to-liters.webp` |
+| V0054 | Tons to Metric Tons | APPROVED | Tons and metric tons | a shipping container on a crane hook with a green tag | `public/toolkit/art/tons-to-metric-tons.webp` |
+| V0055 | Cubic Inches to Gallons | APPROVED | Cubic inches and gallons | a small cube beside a gallon jug with a green scale | `public/toolkit/art/cubic-inches-to-gallons.webp` |
+| V0056 | Length converter | APPROVED | Length converter | a folding ruler and a tape measure with green markings | `public/toolkit/art/length-converter.webp` |
+| V0057 | Volume converter | APPROVED | Volume converter | a set of measuring jugs and cups with a green scale | `public/toolkit/art/volume-converter.webp` |
+| V0058 | Unit converter | APPROVED | Converting any unit | a ruler, a small kitchen scale and a thermometer on a turntable with a green circular arrow | `public/toolkit/art/unit-converter.webp` |
+| V0231 | Rotational speed converter | APPROVED | Rotational speed | a clay electric motor with a spinning clay fan and a curved green arrow | `public/toolkit/art/rpm-converter.webp` |
+| V0232 | Frequency converter | APPROVED | Frequency | a clay tuning fork beside a clay radio with a green wave line | `public/toolkit/art/frequency-converter.webp` |
+| V0233 | Electric current converter | APPROVED | Electric current | a clay multimeter clipped to a clay wire with a small green bulb | `public/toolkit/art/electric-current-converter.webp` |
+| V0234 | Electric charge converter | APPROVED | Electric charge | a clay phone battery beside a clay coulomb sign and tiny green sparks | `public/toolkit/art/electric-charge-converter.webp` |
+| V0235 | Voltage converter | APPROVED | Voltage | a clay battery and a clay power pylon with a green lightning mark | `public/toolkit/art/voltage-unit-converter.webp` |
+| V0236 | Illuminance converter | APPROVED | Illuminance | a clay desk lamp shining on a clay sheet of paper with a green light meter | `public/toolkit/art/light-units-converter.webp` |
+| V0237 | Data transfer rate converter | APPROVED | Data transfer rate | a clay router with a clay cable and small green arrows flowing out | `public/toolkit/art/data-transfer-rate-converter.webp` |
+| V0238 | Barrels to Liters | APPROVED | Oil barrels and litres | a clay oil drum beside a row of clay litre bottles with a green band | `public/toolkit/art/barrels-to-liters.webp` |
+| V0239 | CC to Milliliters | APPROVED | Cubic centimetres and millilitres | a clay syringe beside a small clay cube and a measuring cup with a green mark | `public/toolkit/art/cc-to-ml.webp` |
+| V0240 | Decimeters to Meters | APPROVED | Decimetres and metres | a clay metre stick divided into ten blocks with one block lifted in green | `public/toolkit/art/dm-to-meters.webp` |
+| V0241 | Grams to Milligrams | APPROVED | Grams and milligrams | a clay precision scale holding a single small tablet with a green display | `public/toolkit/art/grams-to-mg.webp` |
+| V0242 | Milligrams to Pounds | APPROVED | Milligrams and pounds | a clay bathroom scale beside a tiny clay pill on a green dish | `public/toolkit/art/mg-to-lbs.webp` |
+| V0243 | Milligrams to Ounces | APPROVED | Milligrams and ounces | a clay spice jar beside a small clay letter scale with a green pointer | `public/toolkit/art/mg-to-ounces.webp` |
+| V0244 | Nanometers to Meters | APPROVED | Nanometres and metres | a clay prism splitting a beam into colours beside a long clay ruler with a green tick | `public/toolkit/art/nanometers-to-meters.webp` |
+| V0245 | Millimeters of Mercury to Atmospheres | APPROVED | Millimetres of mercury and atmospheres | a clay barometer with a glass column and a green pressure dial | `public/toolkit/art/mmhg-to-atm.webp` |
+| V0246 | Torr to Atmospheres | APPROVED | Torr and atmospheres | a clay vacuum flask on a stand with a small clay gauge and a green needle | `public/toolkit/art/torr-to-atm.webp` |
+| V0247 | Miles per Hour to Kilometers per Second | APPROVED | Miles per hour and kilometres per second | a clay rocket rising past a clay speedometer with a green trail | `public/toolkit/art/mph-to-km-per-second.webp` |
+| V0248 | Inch-Pounds to Newton Meters | APPROVED | Inch-pounds and newton metres | a small clay torque screwdriver on a bicycle stem with a green dial | `public/toolkit/art/inch-pounds-to-newton-meters.webp` |
 | MB001 | Auto Loan Calculator | HOLD | A car bought with a loan | a small clay car with a key fob, a stack of coins and a folded loan contract on a desk | `public/toolkit/art/auto-loan-calculator.webp` |
 | MB002 | Loan APR Calculator | APPROVED | The real cost of a loan with fees | a clay magnifying glass over a loan paper, a small stack of coins and a fee tag on a string | `public/toolkit/art/loan-apr-calculator.webp` |
 | MB003 | Interest Rate Calculator | HOLD | Finding the rate inside a payment | a clay calculator with a blank screen, a small balance scale and a row of identical coin stacks | `public/toolkit/art/interest-rate-calculator.webp` |

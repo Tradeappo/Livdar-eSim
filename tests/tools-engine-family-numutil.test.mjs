@@ -198,7 +198,7 @@ test('worked answers: every figure quoted in an answer is what the engine gives'
 test('batch 27 converters: NIST SP 811 factors', () => {
   const conv = (slug, value, from) => {
     const t = engineToolBySlug(slug);
-    assert.equal(t.status, 'HOLD');
+    assert.ok(['HOLD', 'APPROVED'].includes(t.status), slug); // published in Wave 9 (2026-12-21)
     assert.deepEqual(checkTool(t).failed, [], slug);
     return runTool(t, { ...resolveDefaults(t, {}), value, ...(from ? { from } : {}) }).values.headline;
   };
