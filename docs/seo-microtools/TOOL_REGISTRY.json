@@ -37005,6 +37005,11 @@
           "advanced": false
         },
         {
+          "name": "vaccineDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
           "name": "blood",
           "type": "date",
           "advanced": false
