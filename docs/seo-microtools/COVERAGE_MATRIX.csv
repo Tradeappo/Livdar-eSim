@@ -197,7 +197,7 @@ K0031,international-grade-converter,engine,APPROVED,relocation,low,en,,,,,WebApp
 K0032,school-year-by-birthday-calculator,engine,APPROVED,relocation,low,en,,,,,WebApplication BreadcrumbList,6,move + areas,15,pass
 K0033,tesouro-direto-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,4,move + areas,72,pass
 K0034,poupanca-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,move + areas,73,pass
-K0035,late-payment-interest-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,8,work + stay,48,fail: risk.reviewed
+K0035,late-payment-interest-calculator,engine,APPROVED,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,8,work + stay,48,pass
 K0036,stamp-duty-calculator,engine,HOLD,relocation,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,fail: risk.reviewed
 K0037,take-home-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,work + move,45,fail: risk.reviewed
 V0001,cups-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,,WebApplication BreadcrumbList,1,stay + move,109,pass
@@ -410,7 +410,7 @@ HL011,calories-burned-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApp
 HL012,body-surface-area-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + areas,13,fail: risk.reviewed
 DF001,gold-value-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,pulse + areas,12,pass
 DF002,passport-photo-size-by-country,engine,APPROVED,travel,low,en,,,,,WebApplication BreadcrumbList,13,stay + pulse,8,pass
-DF003,motorway-vignette-checker,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,6,stay + pulse,9,fail: risk.reviewed
+DF003,motorway-vignette-checker,engine,APPROVED,travel,regulated,en,,,,,WebApplication BreadcrumbList,6,stay + pulse,9,pass
 DF004,minimum-wage-by-country,engine,HOLD,work,regulated,en,,,,,WebApplication BreadcrumbList,6,work + move,9,fail: risk.reviewed
 DF005,eu-import-vat-calculator,engine,HOLD,finance,regulated,en,,,,,WebApplication BreadcrumbList,4,move + work,9,fail: risk.reviewed
 DF006,city-tourist-tax-calculator,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,13,stay + walkingTour,8,fail: risk.reviewed

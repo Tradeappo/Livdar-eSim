@@ -28,6 +28,7 @@ const RELEASED_AFTER_REVIEW = {
   'etias-eta-checker': 'Wave 11',
   'pet-travel-document-checklist': 'Wave 12', 'deposit-return-deadline-calculator': 'Wave 12', 'cash-declaration-checker': 'Wave 12',
   'train-delay-compensation-calculator': 'Wave 12', 'inheritance-share-calculator': 'Wave 12', 'pmi-calculator': 'Wave 12',
+  'late-payment-interest-calculator': '1 January 2027', 'motorway-vignette-checker': '1 January 2027',
 };
 
 test('domain reviews: every record names a regulated HOLD page tool, with date, outcome and dated sources', () => {

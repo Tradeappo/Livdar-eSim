@@ -197,7 +197,7 @@ K0031,international-grade-converter,International Grade Converter (German Scale)
 K0032,school-year-by-birthday-calculator,School Year by Birthday,EVERYDAY,schoolYear,APPROVED,low,true,,true,jpSchoolLaw govukSchoolYear
 K0033,tesouro-direto-calculator,Tesouro Direto Calculator,EVERYDAY,tesouroDireto,APPROVED,low,true,,true,b3TesouroCustody brFixedIncomeTax
 K0034,poupanca-calculator,Poupanca Calculator,EVERYDAY,poupanca,APPROVED,low,true,,true,poupancaRule
-K0035,late-payment-interest-calculator,Late Payment Interest Calculator,EVERYDAY,latePaymentInterest,HOLD,regulated,false,risk.reviewed,false,euLatePayment deVerzugszins ukLatePayment
+K0035,late-payment-interest-calculator,Late Payment Interest Calculator,EVERYDAY,latePaymentInterest,APPROVED,regulated,true,,true,euLatePayment deVerzugszins ukLatePayment
 K0036,stamp-duty-calculator,Stamp Duty Calculator (England and Northern Ireland),EVERYDAY,stampDuty,HOLD,regulated,false,risk.reviewed,false,ukSdltResidential
 K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),EVERYDAY,takeHomePay,HOLD,regulated,false,risk.reviewed,false,ukPaye2627
 V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,APPROVED,low,true,,true,nistUnits
@@ -410,7 +410,7 @@ HL011,calories-burned-calculator,Calories Burned Calculator,EVERYDAY,hlCaloriesB
 HL012,body-surface-area-calculator,Body Surface Area Calculator,EVERYDAY,hlBodySurface,BLOCKED,health,false,risk.reviewed,false,
 DF001,gold-value-calculator,Gold Value Calculator,EVERYDAY,dfGoldValue,APPROVED,low,true,,true,nistUnits
 DF002,passport-photo-size-by-country,Passport Photo Size by Country,EVERYDAY,dfPassportPhoto,APPROVED,low,true,,true,
-DF003,motorway-vignette-checker,Motorway Vignette Checker,EVERYDAY,dfVignette,HOLD,regulated,false,risk.reviewed,false,
+DF003,motorway-vignette-checker,Motorway Vignette Checker,EVERYDAY,dfVignette,APPROVED,regulated,true,,true,
 DF004,minimum-wage-by-country,Minimum Wage by Country,EVERYDAY,dfMinimumWage,HOLD,regulated,false,risk.reviewed,false,
 DF005,eu-import-vat-calculator,EU Import VAT Calculator,EVERYDAY,dfEuImport,HOLD,regulated,false,risk.reviewed,false,
 DF006,city-tourist-tax-calculator,City Tourist Tax Calculator,EVERYDAY,dfCityTax,HOLD,regulated,false,risk.reviewed,false,
