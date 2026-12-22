@@ -33,11 +33,20 @@
 // Workers Builds), where a second Next.js build would be paid build time.
 
 import { cp, mkdir, rm, writeFile, readFile, readdir, symlink, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+function htmlFilesForHeaders(dir) {
+  const out = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== 'toolkit-assets') out.push(...htmlFilesForHeaders(p)); } else if (e.name === 'index.html') out.push(p);
+  }
+  return out;
+}
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -229,15 +238,8 @@ export default {
 
   // Headers. Staging is closed to crawlers at the HTTP layer as well as in the HTML.
   const { TOOLKIT_BASE } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
-  const sec = ['  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '  X-Frame-Options: SAMEORIGIN'];
-  const headers = [
-    '/*', ...sec, ...(TARGET === 'production' ? [] : ['  X-Robots-Tag: noindex, nofollow, noarchive']),
-    `${ASSET_PREFIX}/_next/static/*`, '  Cache-Control: public, max-age=31536000, immutable',
-    `${ASSET_PREFIX}/toolkit/art/*`, '  Cache-Control: public, max-age=86400',
-    // Embeds (lib/toolkit/embeds.js): the only pages other sites may frame. The rule sorts
-    // after /* (UTF-8 order), so its detach removes the SAMEORIGIN set there. Never indexed.
-    `${TOOLKIT_BASE}embed/*`, '  ! X-Frame-Options', "  Content-Security-Policy: frame-ancestors *", '  X-Robots-Tag: noindex',
-  ];
+  const { toolkitHeaderLines, parseHeaders, headersFor } = await import(pathToFileURL(join(root, 'scripts/finops/toolkit-headers.mjs')).href);
+  const headers = toolkitHeaderLines({ production: TARGET === 'production', toolkitBase: TOOLKIT_BASE, assetPrefix: ASSET_PREFIX });
   await writeFile(join(out, '_headers'), headers.join('\n') + '\n');
   if (TARGET !== 'production') await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
@@ -256,6 +258,17 @@ export default {
     if (slug && !html.includes(`<link rel="canonical" href="${SITE}${toolPath(slug)}"/>`)) embedProblems.push('embed canonical ' + p);
   }
   if (entries.some((e) => new URL(e.url).pathname.startsWith(EMBED_BASE))) embedProblems.push('embed page in a sitemap');
+  // Framing: every page outside the embed set keeps X-Frame-Options SAMEORIGIN and no
+  // frame-ancestors; every embed page drops it and carries the embed policy.
+  const embedSet = new Set([EMBED_BASE, ...EMBED_SLUGS.map(embedPath)]);
+  const headerRules = parseHeaders(await readFile(join(out, '_headers'), 'utf8'));
+  for (const f of htmlFilesForHeaders(out)) {
+    const page = '/' + relative(out, f).split(sep).join('/').replace(/index\.html$/, '');
+    const h = headersFor(headerRules, page);
+    if (embedSet.has(page)) {
+      if (h['x-frame-options'] || !/frame-ancestors \*/.test(h['content-security-policy'] || '') || !/geolocation=\(\)/.test(h['permissions-policy'] || '')) embedProblems.push('embed headers wrong on ' + page);
+    } else if (h['x-frame-options'] !== 'SAMEORIGIN' || h['content-security-policy']) embedProblems.push('page may be framed: ' + page);
+  }
   // Pages that must exist: the original registry, plus (production) every URL the production
   // sitemap publishes, which on the Tools Engine branch includes the APPROVED engine tools.
   const expectPaths = [...new Set([TOOLKIT_BASE, ...TOOL_SLUGS.map(toolPath), ...(TARGET === 'production' ? entries.map((e) => new URL(e.url).pathname) : [])])];

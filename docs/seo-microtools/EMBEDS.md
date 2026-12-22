@@ -44,29 +44,61 @@ frame belongs to livdar.com and does not count as a link from the other site.
 
 ## Headers
 
-`scripts/finops/export-toolkit.mjs` adds one rule to `_headers`:
+The lines come from `scripts/finops/toolkit-headers.mjs`, which the export and the
+tests share. One rule is added to `_headers`:
 
 ```
 /en/toolkit/embed/*
   ! X-Frame-Options
-  Content-Security-Policy: frame-ancestors *
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; frame-ancestors *
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), display-capture=(), publickey-credentials-get=(), publickey-credentials-create=()
   X-Robots-Tag: noindex
 ```
 
 Workers static assets apply rules in UTF-8 order of the pattern, so `/*` (which
-sets `X-Frame-Options: SAMEORIGIN`) runs first and the detach above removes it
-for the embed paths only. Every other page keeps SAMEORIGIN.
+sets `X-Frame-Options: SAMEORIGIN`, `nosniff` and the referrer policy) runs first
+and the detach above removes only X-Frame-Options, only for the embed paths.
+
+What this changes, and what it does not:
+
+- Only `/en/toolkit/embed/` and its 12 pages may be framed. Every other Toolkit
+  page keeps `X-Frame-Options: SAMEORIGIN` and gets no CSP. The export computes
+  the headers of every exported page and refuses to finish if any other page could
+  be framed or an embed page lacks its policy. A unit test does the same for
+  every sitemap URL and for look-alike paths (`/en/toolkit/embed`, `/embedded/`,
+  `/embed-calculator/`, `/de/toolkit/embed/...`).
+- The embed CSP lets the page run only its own scripts and fetch only from its own
+  origin. Google Tag Manager, Clarity and the analytics beacon cannot load in an
+  embed even for a visitor who accepted cookies on livdar.com.
+- The embed pages have no forms, logins, cookies or personal data. A site that
+  frames them cannot read or change anything in them (different origin), so
+  allowing framing does not open clickjacking on anything sensitive. The credit
+  link opens in a new tab.
+- The snippet sites copy carries
+  `sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`:
+  the frame cannot navigate the host page, submit forms or open dialogs there.
+
+Local check, without a deploy (`node <scratch>/embedsec.mjs` pattern): the
+artifact is served with the headers computed from its `_headers`, on another
+origin, with the copied snippet and a consent cookie already set. For each of the
+12 embeds: tool works, no CSP report and no error on a normal load, no external
+request, no cookie; an injected GTM script, a fetch to another host and a
+top-level navigation are all blocked; geolocation is off; the credit link opens a
+new tab. The tool pages, the hub and `/en/toolkit/embedded/` refuse to render in a
+frame on another origin.
 
 Before release, check on the preview and again on production:
 
-- `curl -sI <base>/en/toolkit/embed/tip-calculator/` has no `X-Frame-Options`, has
-  `frame-ancestors *` and `X-Robots-Tag: noindex`;
-- `curl -sI <base>/en/toolkit/tip-calculator/` still has `X-Frame-Options: SAMEORIGIN`;
+- `curl -sI <base>/en/toolkit/embed/tip-calculator/` has no `X-Frame-Options`,
+  has the CSP above (ending in `frame-ancestors *`), the Permissions-Policy and
+  `X-Robots-Tag: noindex`;
+- `curl -sI <base>/en/toolkit/tip-calculator/` and `<base>/en/toolkit/` still have
+  `X-Frame-Options: SAMEORIGIN` and no Content-Security-Policy;
 - a test page on another origin frames the embed: the tool works, no banner,
   no request to googletagmanager.com, clarity.ms or the analytics beacon.
 
-The export refuses to finish if an embed page is missing, is not noindex, has a
-wrong canonical, or is in a sitemap.
+The export also refuses to finish if an embed page is missing, is not noindex,
+has a wrong canonical, or is in a sitemap.
 
 ## Rollback
 

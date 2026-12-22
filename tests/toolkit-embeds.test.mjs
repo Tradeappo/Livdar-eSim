@@ -6,6 +6,7 @@ import { EMBED_SLUGS, EMBED_BASE, EMBED_HEIGHTS, embedPath, embedSnippet, EMBED_
 import { routedEngineTools } from '../lib/tools-engine/routing.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { toolkitSitemapEntries } from '../lib/toolkit/sitemap.js';
+import { toolkitHeaderLines, parseHeaders, headersFor, EMBED_CSP, EMBED_PERMISSIONS } from '../scripts/finops/toolkit-headers.mjs';
 
 const PROD = { VERCEL_ENV: 'production' };
 
@@ -38,7 +39,7 @@ test('the sitemap never lists an embed page', () => {
 
 test('the snippet is one lazy iframe and one plain, visible link to the tool page', () => {
   const s = embedSnippet('tip-calculator', 'Tip <Calculator> & "more"');
-  assert.match(s, /^<iframe src="https:\/\/livdar\.com\/en\/toolkit\/embed\/tip-calculator\/" title="Tip &lt;Calculator&gt; &amp; &quot;more&quot;" width="100%" height="760" style="border:0;max-width:720px" loading="lazy"><\/iframe>\n/);
+  assert.match(s, /^<iframe src="https:\/\/livdar\.com\/en\/toolkit\/embed\/tip-calculator\/" title="Tip &lt;Calculator&gt; &amp; &quot;more&quot;" width="100%" height="760" style="border:0;max-width:720px" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"><\/iframe>\n/);
   assert.match(s, /<p><a href="https:\/\/livdar\.com\/en\/toolkit\/tip-calculator\/">Tip &lt;Calculator&gt; &amp; &quot;more&quot;<\/a> by LIVDAR<\/p>$/);
   assert.ok(!/rel=|display:\s*none|font-size:\s*0/.test(s), 'no hidden or marked link');
   assert.equal((s.match(/<a /g) || []).length, 1);
@@ -53,8 +54,37 @@ test('the boot script marks the embed, clears the consent prompt and opens links
   assert.match(css, /html\[data-embed\] \.consent, html\[data-embed\] \.skip \{ display: none !important; \}/);
 });
 
-test('framing is opened only for the embed path in the exported headers', () => {
+test('only embed pages may be framed; every other Toolkit page keeps SAMEORIGIN', () => {
+  const rules = parseHeaders(toolkitHeaderLines({ production: true, toolkitBase: '/en/toolkit/', assetPrefix: '/toolkit-assets' }).join('\n'));
+  const pages = [...new Set(['/en/toolkit/', ...toolkitSitemapEntries().map((e) => new URL(e.url).pathname),
+    '/de/toolkit/taschenrechner/', '/en/toolkit/embed', '/en/toolkit/embedded/', '/en/toolkit/embed-calculator/', '/de/toolkit/embed/tip-calculator/', '/toolkit-assets/toolkit/data/places.json'])];
+  for (const p of pages) {
+    const h = headersFor(rules, p);
+    assert.equal(h['x-frame-options'], 'SAMEORIGIN', p);
+    assert.equal(h['content-security-policy'], undefined, p);
+    assert.equal(h['x-content-type-options'], 'nosniff', p);
+  }
+  for (const p of [EMBED_BASE, ...EMBED_SLUGS.map(embedPath)]) {
+    const h = headersFor(rules, p);
+    assert.equal(h['x-frame-options'], undefined, p);
+    assert.equal(h['content-security-policy'], EMBED_CSP, p);
+    assert.equal(h['permissions-policy'], EMBED_PERMISSIONS, p);
+    assert.equal(h['x-robots-tag'], 'noindex', p);
+    assert.equal(h['x-content-type-options'], 'nosniff', p);
+    assert.equal(h['referrer-policy'], 'strict-origin-when-cross-origin', p);
+  }
+});
+
+test('the embed policy blocks third party scripts and connections, and no embed tool needs a device feature', () => {
+  assert.match(EMBED_CSP, /script-src 'self' 'unsafe-inline'(;|$)/);
+  assert.match(EMBED_CSP, /connect-src 'self'(;|$)/);
+  for (const d of ["object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-src 'none'", 'frame-ancestors *']) assert.ok(EMBED_CSP.includes(d), d);
+  assert.ok(!/googletagmanager|clarity|cloudflareinsights|https:/.test(EMBED_CSP));
+  for (const slug of EMBED_SLUGS) assert.ok(!engineToolBySlug(slug).inputs.some((f) => f.geolocate), slug + ' uses geolocation');
+});
+
+test('the export writes the shared header lines and checks every page', () => {
   const src = readFileSync(new URL('../scripts/finops/export-toolkit.mjs', import.meta.url), 'utf8');
-  assert.match(src, /`\$\{TOOLKIT_BASE\}embed\/\*`, '  ! X-Frame-Options', "  Content-Security-Policy: frame-ancestors \*", '  X-Robots-Tag: noindex'/);
-  assert.match(src, /'  X-Frame-Options: SAMEORIGIN'/);
+  assert.match(src, /toolkitHeaderLines\(\{ production: TARGET === 'production'/);
+  assert.match(src, /page may be framed: /);
 });
