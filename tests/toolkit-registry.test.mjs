@@ -89,9 +89,9 @@ test('middleware passes /en/toolkit/ through to the Next app', () => {
   }
 });
 
-test('sitemap entries are ready: hub, ten tools and the approved engine tools, absolute, unique', () => {
+test('sitemap entries are ready: hub, ten tools, the approved engine tools and the embed gallery, absolute, unique', () => {
   const e = toolkitSitemapEntries();
-  const n = 11 + approvedEngineTools().length;
+  const n = 11 + approvedEngineTools().length + 1;
   assert.equal(TOOLKIT_SITEMAP_ID, 'en-toolkit');
   assert.equal(e.length, n);
   assert.equal(new Set(e.map((x) => x.url)).size, n);

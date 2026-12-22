@@ -33,6 +33,7 @@ import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
+import { isEmbedSlug, EMBED_BASE } from '../../../lib/toolkit/embeds.js';
 
 const CTA = {
   pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
@@ -128,6 +129,9 @@ export default function EngineToolPage({ slug, lang }) {
           <section className="tk-app" aria-label={tool.name}>
             <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang) : null} initial={initial} />
           </section>
+          {!local && !preview && isEmbedSlug(slug) ? (
+            <p className="tk-embed-offer" style={{ margin: '12px 0 28px', fontSize: '0.85rem', textAlign: 'right' }}><a href={EMBED_BASE + '#' + slug} style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Embed this tool on your site</a></p>
+          ) : null}
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">{L.continueIn}</h2>

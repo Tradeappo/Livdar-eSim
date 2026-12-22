@@ -33,11 +33,20 @@
 // Workers Builds), where a second Next.js build would be paid build time.
 
 import { cp, mkdir, rm, writeFile, readFile, readdir, symlink, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+function htmlFilesForHeaders(dir) {
+  const out = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== 'toolkit-assets') out.push(...htmlFilesForHeaders(p)); } else if (e.name === 'index.html') out.push(p);
+  }
+  return out;
+}
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -113,7 +122,7 @@ async function main() {
   // The isolated app: root layout + Toolkit routes + their CSS. lib/ and components/ are
   // symlinked, not copied, so the export compiles the repository's exact source.
   // app/fonts: the self-hosted web fonts that app/globals.css references with relative urls.
-  for (const f of ['app/globals.css', 'app/fonts', 'app/shop.css', 'app/toolkit.css', 'app/[lang]/layout.jsx', 'app/[lang]/toolkit']) await copyIn(f);
+  for (const f of ['app/globals.css', 'app/fonts', 'app/shop.css', 'app/toolkit.css', 'app/toolkit-embed.css', 'app/[lang]/layout.jsx', 'app/[lang]/toolkit']) await copyIn(f);
   for (const d of ['lib', 'components', 'public', 'node_modules', 'package.json']) await symlink(join(root, d), join(work, d));
   // The root layout declares dynamicParams = true for the Atlas (on-demand pages on Vercel),
   // which `output: 'export'` rejects. In the isolated copy only, that route-config export is
@@ -228,21 +237,46 @@ export default {
   }
 
   // Headers. Staging is closed to crawlers at the HTTP layer as well as in the HTML.
-  const sec = ['  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '  X-Frame-Options: SAMEORIGIN'];
-  const headers = [
-    '/*', ...sec, ...(TARGET === 'production' ? [] : ['  X-Robots-Tag: noindex, nofollow, noarchive']),
-    `${ASSET_PREFIX}/_next/static/*`, '  Cache-Control: public, max-age=31536000, immutable',
-    `${ASSET_PREFIX}/toolkit/art/*`, '  Cache-Control: public, max-age=86400',
-  ];
+  const { TOOLKIT_BASE } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
+  const { toolkitHeaderLines, parseHeaders, headersFor } = await import(pathToFileURL(join(root, 'scripts/finops/toolkit-headers.mjs')).href);
+  const headers = toolkitHeaderLines({ production: TARGET === 'production', toolkitBase: TOOLKIT_BASE, assetPrefix: ASSET_PREFIX });
   await writeFile(join(out, '_headers'), headers.join('\n') + '\n');
   if (TARGET !== 'production') await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
   // Verification of the artifact itself.
-  const { TOOL_SLUGS, TOOLKIT_BASE, toolPath } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
+  const { TOOL_SLUGS, toolPath } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
+  // Embeds: every one exists, is noindex, canonical to its tool page, framed only by the rule above,
+  // and the sitemap never lists one.
+  const { EMBED_SLUGS, EMBED_BASE, embedPath } = await import(pathToFileURL(join(root, 'lib/toolkit/embeds.js')).href);
+  const embedProblems = [];
+  // The 12 embed tool pages: noindex, canonical on the tool page, never in a sitemap.
+  // The gallery (EMBED_BASE) is an ordinary indexable page listed in the sitemap.
+  for (const p of EMBED_SLUGS.map(embedPath)) {
+    const f = join(out, p, 'index.html');
+    if (!existsSync(f)) { embedProblems.push('missing embed ' + p); continue; }
+    const html = await readFile(f, 'utf8');
+    if (!/<meta name="robots" content="noindex/.test(html)) embedProblems.push('embed not noindex ' + p);
+    const slug = p.slice(EMBED_BASE.length).replace(/\/$/, '');
+    if (!html.includes(`<link rel="canonical" href="${SITE}${toolPath(slug)}"/>`)) embedProblems.push('embed canonical ' + p);
+  }
+  if (!existsSync(join(out, EMBED_BASE, 'index.html'))) embedProblems.push('missing embed gallery');
+  if (entries.some((e) => new URL(e.url).pathname.startsWith(EMBED_BASE) && new URL(e.url).pathname !== EMBED_BASE)) embedProblems.push('embed page in a sitemap');
+  if (!entries.some((e) => new URL(e.url).pathname === EMBED_BASE)) embedProblems.push('embed gallery not in the sitemap');
+  // Framing: every page outside the embed set keeps X-Frame-Options SAMEORIGIN and no
+  // frame-ancestors; every embed page drops it and carries the embed policy.
+  const embedSet = new Set(EMBED_SLUGS.map(embedPath));
+  const headerRules = parseHeaders(await readFile(join(out, '_headers'), 'utf8'));
+  for (const f of htmlFilesForHeaders(out)) {
+    const page = '/' + relative(out, f).split(sep).join('/').replace(/index\.html$/, '');
+    const h = headersFor(headerRules, page);
+    if (embedSet.has(page)) {
+      if (h['x-frame-options'] || !/frame-ancestors \*/.test(h['content-security-policy'] || '') || !/geolocation=\(\)/.test(h['permissions-policy'] || '')) embedProblems.push('embed headers wrong on ' + page);
+    } else if (h['x-frame-options'] !== 'SAMEORIGIN' || h['content-security-policy']) embedProblems.push('page may be framed: ' + page);
+  }
   // Pages that must exist: the original registry, plus (production) every URL the production
   // sitemap publishes, which on the Tools Engine branch includes the APPROVED engine tools.
   const expectPaths = [...new Set([TOOLKIT_BASE, ...TOOL_SLUGS.map(toolPath), ...(TARGET === 'production' ? entries.map((e) => new URL(e.url).pathname) : [])])];
-  const problems = [];
+  const problems = [...embedProblems];
   for (const p of expectPaths) {
     const f = join(out, p, 'index.html');
     if (!existsSync(f)) { problems.push('missing page ' + p); continue; }
@@ -269,7 +303,8 @@ export default {
   // Publication gate: a production artifact may contain exactly the pages the production
   // sitemap publishes (APPROVED registry entries), never a HOLD/BLOCKED/preview-only page.
   if (TARGET === 'production') {
-    const published = new Set(entries.map((e) => new URL(e.url).pathname));
+    // Embed pages are the one exception: noindex, never in a sitemap, each one checked above.
+    const published = new Set([...entries.map((e) => new URL(e.url).pathname), ...EMBED_SLUGS.map(embedPath)]);
     for (const f of htmlFiles) {
       const rel = '/' + relative(out, f).split(sep).join('/');
       if (!/^\/[^/]+\/toolkit\//.test(rel) || !rel.endsWith('/index.html')) continue;
