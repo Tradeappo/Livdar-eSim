@@ -1,0 +1,22 @@
+/* Embeds (lib/toolkit/embeds.js): the tool alone, for an iframe on another
+   site. The inline boot script marks <html data-embed>, which hides the
+   consent banner (nothing in an embed stores or measures anything). */
+html[data-embed] .consent, html[data-embed] .skip { display: none !important; }
+html[data-embed] body { background: var(--surface); }
+.tk.tk-embed { max-width: 720px; padding: 14px 16px 12px; }
+.tk-embed .tk-embed-title { font-size: 20px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+.tk-embed .tk-app { margin: 0 0 10px; }
+.tk-embed-credit { margin: 0; font-size: 13px; color: var(--muted); }
+.tk-embed-credit a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+.tk-embed-gallery h1 { font-size: clamp(25px, 4vw, 40px); line-height: 1.08; letter-spacing: -0.035em; margin-top: 8px; }
+.tk-embed-list { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.tk-embed-item { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.tk-embed-item h2 { margin: 0; font-size: 18px; }
+.tk-embed-item p { margin: 4px 0 10px; color: var(--muted); font-size: 14px; }
+.tk-embed-snippet { display: grid; gap: 8px; }
+.tk-embed-snippet textarea { width: 100%; box-sizing: border-box; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface-2); color: var(--ink); resize: vertical; }
+.tk-embed-copy { justify-self: start; min-height: 40px; padding: 0 16px; border: 0; border-radius: 11px; background: var(--ink); color: var(--surface); font-weight: 700; font-size: 14px; cursor: pointer; }
+.tk-embed-preview { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 650; }
+.tk-embed-terms { margin: 0 0 24px; }
+.tk-embed-terms h2 { font-size: 18px; margin: 0 0 4px; }
+.tk-embed-terms p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
