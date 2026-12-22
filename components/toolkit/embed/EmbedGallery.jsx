@@ -31,7 +31,7 @@ export default function EmbedGallery() {
         </section>
         <ul className="tk-embed-list">
           {tools.map((t) => (
-            <li key={t.slug} className="tk-embed-item">
+            <li key={t.slug} id={t.slug} className="tk-embed-item">
               <h2><a href={toolPath(t.slug)}>{t.h1}</a></h2>
               <p>{t.line}</p>
               <EmbedSnippet id={'embed-' + t.slug} code={embedSnippet(t.slug, t.h1)} />

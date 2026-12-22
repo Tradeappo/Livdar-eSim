@@ -25,9 +25,11 @@ frame belongs to livdar.com and does not count as a link from the other site.
    time zones, jet lag, flight distance and arrival time, days between dates,
    daylight saving dates, tip, currency exchange cost, shoe and clothing sizes,
    rent increase, fuel range). `tests/toolkit-embeds.test.mjs` checks each one.
-2. Every embed page is `noindex, follow`, with its canonical on the tool page.
-   No sitemap lists it and no Toolkit page links to it. The export also sends
-   `X-Robots-Tag: noindex` on the embed paths.
+2. Every embed tool page is `noindex, follow`, with its canonical on the tool
+   page, and no sitemap lists it. The export also sends `X-Robots-Tag: noindex`
+   on those paths. The gallery `/en/toolkit/embed/` is an ordinary page: indexable,
+   in the English Toolkit sitemap, not framable, and linked by one small "Embed
+   this tool on your site" line on the 12 English tool pages only.
 3. No analytics, no consent banner, no cookie. The inline boot script marks the
    document (`html[data-embed]`): the CSS hides the banner. The layout's tag
    loaders run only with a valid first party consent cookie, which a framed page
@@ -53,7 +55,7 @@ The lines come from `scripts/finops/toolkit-headers.mjs`, which the export and t
 tests share. One rule is added to `_headers`:
 
 ```
-/en/toolkit/embed/*
+/en/toolkit/embed/:slug/
   ! X-Frame-Options
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; frame-ancestors *
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), display-capture=(), publickey-credentials-get=(), publickey-credentials-create=()
@@ -62,15 +64,18 @@ tests share. One rule is added to `_headers`:
 
 Workers static assets apply rules in UTF-8 order of the pattern, so `/*` (which
 sets `X-Frame-Options: SAMEORIGIN`, `nosniff` and the referrer policy) runs first
-and the detach above removes only X-Frame-Options, only for the embed paths.
+and the detach above removes only X-Frame-Options, only for the 12 embed tool pages.
+The `:slug` placeholder matches one path segment: the gallery itself does not
+match, keeps SAMEORIGIN and gets no CSP, so the consented analytics of an
+ordinary Toolkit page still work there.
 
 What this changes, and what it does not:
 
-- Only `/en/toolkit/embed/` and its 12 pages may be framed. Every other Toolkit
+- Only the 12 pages `/en/toolkit/embed/<slug>/` may be framed. Every other Toolkit
   page keeps `X-Frame-Options: SAMEORIGIN` and gets no CSP. The export computes
   the headers of every exported page and refuses to finish if any other page could
   be framed or an embed page lacks its policy. A unit test does the same for
-  every sitemap URL and for look-alike paths (`/en/toolkit/embed`, `/embedded/`,
+  every sitemap URL, the gallery and look-alike paths (`/en/toolkit/embed`, `/embedded/`,
   `/embed-calculator/`, `/de/toolkit/embed/...`).
 - The embed CSP lets the page run only its own scripts and fetch only from its own
   origin. Google Tag Manager, Clarity and the analytics beacon cannot load in an
@@ -111,7 +116,7 @@ Counts only. Nothing is added to the embed pages, and no IP address, user agent 
 personal data is stored.
 
 1. Embed loads per tool: Cloudflare zone analytics (GraphQL, Free plan), dataset
-   `httpRequestsAdaptiveGroups`, filter `clientRequestPath_like: "/en/toolkit/embed/%"`
+   `httpRequestsAdaptiveGroups`, filter `clientRequestPath_like: "/en/toolkit/embed/_%"` (the `_` leaves the gallery out)
    and `requestSource: "eyeball"`, grouped by `clientRequestPath` and day. It counts
    page loads, not people, and cannot tell which site framed the tool (the referring
    host is not available on this plan).
@@ -121,7 +126,7 @@ personal data is stored.
      viewer { zones(filter: { zoneTag: $zone }) {
        httpRequestsAdaptiveGroups(limit: 1000, filter: {
          date_geq: $from, date_leq: $to, requestSource: "eyeball",
-         clientRequestPath_like: "/en/toolkit/embed/%" }) {
+         clientRequestPath_like: "/en/toolkit/embed/_%" }) {
          count
          dimensions { date clientRequestPath }
        }

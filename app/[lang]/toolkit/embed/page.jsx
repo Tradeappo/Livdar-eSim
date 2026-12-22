@@ -1,5 +1,5 @@
 // /en/toolkit/embed/: the embeddable tools and their code (lib/toolkit/embeds.js).
-// noindex until the owner decides to publish it; not in the sitemap.
+// Indexable and in the English Toolkit sitemap; linked from the 12 tool pages.
 import '../../../toolkit.css';
 import '../../../toolkit-embed.css';
 import { notFound } from 'next/navigation';
@@ -22,7 +22,6 @@ export async function generateMetadata({ params }) {
     description: 'Embed free LIVDAR calculators and converters in your site: time zones, jet lag, flight distance, sizes and more. No cookies, no tracking, no account.',
     path: EMBED_BASE,
     locale: TOOLKIT_LOCALE,
-    robots: { index: false, follow: true },
   });
 }
 

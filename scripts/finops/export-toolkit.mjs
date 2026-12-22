@@ -249,18 +249,22 @@ export default {
   // and the sitemap never lists one.
   const { EMBED_SLUGS, EMBED_BASE, embedPath } = await import(pathToFileURL(join(root, 'lib/toolkit/embeds.js')).href);
   const embedProblems = [];
-  for (const p of [EMBED_BASE, ...EMBED_SLUGS.map(embedPath)]) {
+  // The 12 embed tool pages: noindex, canonical on the tool page, never in a sitemap.
+  // The gallery (EMBED_BASE) is an ordinary indexable page listed in the sitemap.
+  for (const p of EMBED_SLUGS.map(embedPath)) {
     const f = join(out, p, 'index.html');
     if (!existsSync(f)) { embedProblems.push('missing embed ' + p); continue; }
     const html = await readFile(f, 'utf8');
     if (!/<meta name="robots" content="noindex/.test(html)) embedProblems.push('embed not noindex ' + p);
     const slug = p.slice(EMBED_BASE.length).replace(/\/$/, '');
-    if (slug && !html.includes(`<link rel="canonical" href="${SITE}${toolPath(slug)}"/>`)) embedProblems.push('embed canonical ' + p);
+    if (!html.includes(`<link rel="canonical" href="${SITE}${toolPath(slug)}"/>`)) embedProblems.push('embed canonical ' + p);
   }
-  if (entries.some((e) => new URL(e.url).pathname.startsWith(EMBED_BASE))) embedProblems.push('embed page in a sitemap');
+  if (!existsSync(join(out, EMBED_BASE, 'index.html'))) embedProblems.push('missing embed gallery');
+  if (entries.some((e) => new URL(e.url).pathname.startsWith(EMBED_BASE) && new URL(e.url).pathname !== EMBED_BASE)) embedProblems.push('embed page in a sitemap');
+  if (!entries.some((e) => new URL(e.url).pathname === EMBED_BASE)) embedProblems.push('embed gallery not in the sitemap');
   // Framing: every page outside the embed set keeps X-Frame-Options SAMEORIGIN and no
   // frame-ancestors; every embed page drops it and carries the embed policy.
-  const embedSet = new Set([EMBED_BASE, ...EMBED_SLUGS.map(embedPath)]);
+  const embedSet = new Set(EMBED_SLUGS.map(embedPath));
   const headerRules = parseHeaders(await readFile(join(out, '_headers'), 'utf8'));
   for (const f of htmlFilesForHeaders(out)) {
     const page = '/' + relative(out, f).split(sep).join('/').replace(/index\.html$/, '');
@@ -300,7 +304,7 @@ export default {
   // sitemap publishes (APPROVED registry entries), never a HOLD/BLOCKED/preview-only page.
   if (TARGET === 'production') {
     // Embed pages are the one exception: noindex, never in a sitemap, each one checked above.
-    const published = new Set([...entries.map((e) => new URL(e.url).pathname), EMBED_BASE, ...EMBED_SLUGS.map(embedPath)]);
+    const published = new Set([...entries.map((e) => new URL(e.url).pathname), ...EMBED_SLUGS.map(embedPath)]);
     for (const f of htmlFiles) {
       const rel = '/' + relative(out, f).split(sep).join('/');
       if (!/^\/[^/]+\/toolkit\//.test(rel) || !rel.endsWith('/index.html')) continue;

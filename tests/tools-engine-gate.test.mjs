@@ -89,9 +89,10 @@ test('routing: production routes the approved tools only; previews add the held 
   }
 });
 
-test('routing: the Toolkit sitemap lists the hub, the 10 tools and only the approved engine tools', () => {
+test('routing: the Toolkit sitemap lists the hub, the 10 tools, only the approved engine tools and the embed gallery', () => {
   const urls = toolkitSitemapEntries().map((e) => e.url);
-  assert.equal(urls.length, 1 + TOOL_SLUGS.length + APPROVED_TOOL_COUNT);
+  assert.equal(urls.length, 1 + TOOL_SLUGS.length + APPROVED_TOOL_COUNT + 1);
+  assert.ok(urls.some((u) => u.endsWith('/en/toolkit/embed/')));
   for (const t of PAGE_TOOLS) assert.equal(urls.some((u) => u.endsWith(`/${t.slug}/`)), t.status === 'APPROVED', t.slug);
 });
 

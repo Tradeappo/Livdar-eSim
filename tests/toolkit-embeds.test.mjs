@@ -33,8 +33,18 @@ test('embed paths live under /en/toolkit/embed/ and no tool uses the slug "embed
   assert.ok(!isEmbedSlug('bmi-calculator'));
 });
 
-test('the sitemap never lists an embed page', () => {
-  assert.ok(!toolkitSitemapEntries().some((e) => new URL(e.url).pathname.startsWith(EMBED_BASE)));
+test('the sitemap lists the gallery and never an embed tool page', () => {
+  const paths = toolkitSitemapEntries().map((e) => new URL(e.url).pathname);
+  assert.ok(paths.includes(EMBED_BASE));
+  assert.deepEqual(paths.filter((p) => p.startsWith(EMBED_BASE)), [EMBED_BASE]);
+});
+
+test('only the 12 English tool pages link to the gallery, at the tool\'s own entry', () => {
+  const src = readFileSync(new URL('../components/toolkit/engine/EngineToolPage.jsx', import.meta.url), 'utf8');
+  assert.match(src, /\{!local && !preview && isEmbedSlug\(slug\) \? \(/);
+  assert.match(src, /<a href=\{EMBED_BASE \+ '#' \+ slug\} style=\{[^}]*\}\}>Embed this tool on your site<\/a>/);
+  const gallery = readFileSync(new URL('../components/toolkit/embed/EmbedGallery.jsx', import.meta.url), 'utf8');
+  assert.match(gallery, /<li key=\{t\.slug\} id=\{t\.slug\}/);
 });
 
 test('the snippet is one lazy iframe and one visible link to the tool page, with the brand as its text', () => {
@@ -57,14 +67,18 @@ test('the boot script marks the embed, clears the consent prompt and opens links
 test('only embed pages may be framed; every other Toolkit page keeps SAMEORIGIN', () => {
   const rules = parseHeaders(toolkitHeaderLines({ production: true, toolkitBase: '/en/toolkit/', assetPrefix: '/toolkit-assets' }).join('\n'));
   const pages = [...new Set(['/en/toolkit/', ...toolkitSitemapEntries().map((e) => new URL(e.url).pathname),
-    '/de/toolkit/taschenrechner/', '/en/toolkit/embed', '/en/toolkit/embedded/', '/en/toolkit/embed-calculator/', '/de/toolkit/embed/tip-calculator/', '/toolkit-assets/toolkit/data/places.json'])];
+    '/de/toolkit/taschenrechner/', '/en/toolkit/embed', '/en/toolkit/embed/tip-calculator/extra/', '/en/toolkit/embedded/', '/en/toolkit/embed-calculator/', '/de/toolkit/embed/tip-calculator/', '/toolkit-assets/toolkit/data/places.json'])];
   for (const p of pages) {
     const h = headersFor(rules, p);
     assert.equal(h['x-frame-options'], 'SAMEORIGIN', p);
     assert.equal(h['content-security-policy'], undefined, p);
     assert.equal(h['x-content-type-options'], 'nosniff', p);
   }
-  for (const p of [EMBED_BASE, ...EMBED_SLUGS.map(embedPath)]) {
+  const gallery = headersFor(rules, EMBED_BASE);
+  assert.equal(gallery['x-frame-options'], 'SAMEORIGIN');
+  assert.equal(gallery['content-security-policy'], undefined);
+  assert.equal(gallery['x-robots-tag'], undefined);
+  for (const p of EMBED_SLUGS.map(embedPath)) {
     const h = headersFor(rules, p);
     assert.equal(h['x-frame-options'], undefined, p);
     assert.equal(h['content-security-policy'], EMBED_CSP, p);

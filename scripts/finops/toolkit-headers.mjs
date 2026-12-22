@@ -39,7 +39,9 @@ export function toolkitHeaderLines({ production, toolkitBase, assetPrefix }) {
     `${assetPrefix}/_next/static/*`, '  Cache-Control: public, max-age=31536000, immutable',
     `${assetPrefix}/toolkit/art/*`, '  Cache-Control: public, max-age=86400',
     // Sorts after /* (UTF-8 order), so its detach removes the SAMEORIGIN set there.
-    `${toolkitBase}embed/*`, '  ! X-Frame-Options', `  Content-Security-Policy: ${EMBED_CSP}`, `  Permissions-Policy: ${EMBED_PERMISSIONS}`, '  X-Robots-Tag: noindex',
+    // The placeholder matches the 12 embed tool pages only: the gallery at
+    // /en/toolkit/embed/ is an ordinary indexable page and keeps SAMEORIGIN.
+    `${toolkitBase}embed/:slug/`, '  ! X-Frame-Options', `  Content-Security-Policy: ${EMBED_CSP}`, `  Permissions-Policy: ${EMBED_PERMISSIONS}`, '  X-Robots-Tag: noindex',
   ];
 }
 
