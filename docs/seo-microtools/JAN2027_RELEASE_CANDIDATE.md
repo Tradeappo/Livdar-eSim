@@ -9,7 +9,13 @@ Branch `release/toolkit-2027-values`, cut from the live Wave 12 commit 88203bbe:
 
 - 35326960: the 2027 values, domain review records, FAQ and tests (both tools still HOLD in this commit);
 - 20053ec5: the approvals, hub places (Pay; Driving and walking), regenerated docs and status tests;
-- this note.
+- this note;
+- merged on 2026-12-22: the validation session's branch `claude/toolkit-longtail-2026-12-22` (a33a3b1b), 9 worked
+  examples on 5 published converters for common long-tail values (180 and 350 °F, 250 °C, 190, 145 and 205 cm,
+  55 kg, 32 oz, 2,000 m), with titles in every language of those pages. Only example inputs are added; the
+  results come from the engine. Reviewed here; it rides with this release so it needs no deployment of its own.
+  Before the cut: export, compare (the 5 converter pages and their localized pages should change in body only,
+  with 0 head differences), check every new example result against the exact factors, and sweep.
 
 ## Values switched (official sources read on 21 December 2026)
 
