@@ -1,0 +1,79 @@
+# 1 January 2027 release candidate (prepared 2026-12-21)
+
+Status: prepared, NOT to be deployed before 1 January 2027. It releases two regulated tools whose values change on
+1 January 2027: late-payment-interest-calculator and motorway-vignette-checker. It falls under the owner's standing
+approval of 2026-12-20 (independent validation before publication, live check, rollback) and the eligibility rule of
+2026-12-21, which asked to prepare these two tools for 1 January.
+
+Branch `release/toolkit-2027-values`, cut from the live Wave 12 commit 88203bbe:
+
+- 35326960: the 2027 values, domain review records, FAQ and tests (both tools still HOLD in this commit);
+- 20053ec5: the approvals, hub places (Pay; Driving and walking), regenerated docs and status tests;
+- this note.
+
+## Values switched (official sources read on 21 December 2026)
+
+late-payment-interest-calculator, reference rates for interest that starts to run in the first half of 2027:
+
+- EU minimum (Directive 2011/7/EU, Article 3 (2): the rate in force on 1 January): ECB main refinancing operations
+  2.90%, with effect from 23 December 2026. Statutory rate 10.90%.
+- Germany (§ 247 (1) BGB): base rate 2.02% from 1 January 2027, worked out by the rule of the law (1.52% plus the
+  rise of the ECB rate from 2.40% to 2.90%). The Bundesbank had not yet published it on 21 December 2026: see step 1.
+  11.02% between businesses, 7.02% with a consumer (§ 288 BGB).
+- UK (Order 2002, article 4: the rate in force on 31 December): Bank Rate 4.00% since 5 November 2026. 12%.
+- Defaults: 10,000 due on 29 January 2027, paid 29 April 2027 (90 days): UK 295.89, EU 268.77, Germany 271.73
+  between businesses and 173.10 with a consumer.
+
+motorway-vignette-checker:
+
+- Austria, ASFINAG tariffs from 1 January 2027: car 9.80 (1 day), 13.00 (10 days), 32.60 (2 months), 108.90 (year);
+  motorcycle 3.90, 5.20, 13.00, 43.50.
+- Hungary, rates valid from 1 January 2027: D1 car 5,630, 6,990, 11,320, annual 62,560; D1M motorcycle 2,810,
+  3,490, 5,660 (annual as D1).
+- Unchanged and equal to the official pages on 21 December 2026: Switzerland CHF 40; Czechia (price list valid
+  from 1 January 2026: CZK 230, 300, 480, 2,570); Slovakia (EUR 8.10, 10.80, 17.10, 90).
+- Slovenia (car 16, 32, 117.50; motorcycle 8, 32, 58.70): the DARS shop did not load from this environment on
+  21 December 2026: see step 1.
+
+## Checks run on this branch (2026-12-21)
+
+- 3705 tests, 0 failures; every generator in sync (`--check`); regression: no undeclared change; dash check,
+  i18n audit and strategic data gate clean.
+- Production export: 1301 pages (925 English, 376 localized), 2736 files; `verify-toolkit-artifact.mjs
+  --expect-localized`: 0 findings, 914 approved engine tools; no file over 5 MiB.
+- Against the Wave 12 artifact: 1299 of 1299 pages kept, 0 removed, 2 added; 0 head differences on the kept pages;
+  other changes only on the English hub and in the related tools section of 9 pages.
+- Visual sweep of the two added pages and the hub at 390 and 1280 px: 6 page loads, 0 failing.
+- Semantic digest: pages 1302 (with 404.html), other 26,
+  4b46a5603ea4100e20d7d422b33fdb42443ad2a476897f40cabe15da45123a22.
+
+## Steps for the deploy on or after 1 January 2027
+
+1. Re-check the values on the official pages, on or after 1 January 2027:
+   - Deutsche Bundesbank, Basiszinssatz: the rate from 1 January 2027 must be 2.02%.
+   - ECB key interest rates: main refinancing operations in force on 1 January 2027 must be 2.90%.
+   - Bank of England, Bank Rate history: the rate in force on 31 December 2026 must be 4.00%.
+   - ASFINAG and the Hungarian toll service: the tariffs above.
+   - DARS (Slovenia), SFDI (Czechia), NDS (Slovakia), FOCBS (Switzerland): the current price lists must equal the
+     values above. Czechia and Slovakia can publish new prices for 2027.
+2. If a value differs: change the constant in `lib/tools-engine/engines/batch18.js` or
+   `lib/tools-engine/families/datafacts/engines.js`, the texts that quote it (tool answer, method, FAQ), the domain
+   review record and the tests, in a new commit (no rewrite of history).
+3. If the Slovenian prices still cannot be read on an official page, keep motorway-vignette-checker on HOLD: revert
+   its approval in a new commit (approvals.js, hub place, status tests) and release late-payment-interest-calculator
+   alone. Do the same for late-payment-interest-calculator if the German base rate is not published.
+4. If another wave went live after Wave 12, merge the live release branch into this one (merge, no rebase) and
+   regenerate the docs.
+5. Run the gates: `npm test` (0 failures), every generator with `--check`, `npm run regression`, `npm run
+   dashcheck`, `node scripts/tools-engine/i18n-audit.mjs`, `node scripts/security/strategic-data-gate.mjs`.
+6. Export (`node scripts/finops/export-toolkit.mjs --env production`), `verify-toolkit-artifact.mjs
+   --expect-localized`, compare with the live artifact (only the 2 pages added, 0 head differences), visual sweep,
+   semantic digest; record the numbers here in a new commit and push the branch.
+7. Send the commit, the digest and the rollback version to the independent verifier; deploy only after its PASS,
+   through the migration session (the only deployer).
+8. After the deploy: live check of the two pages and of a HOLD sample, consent check, one sitemap resubmission,
+   a release note, and the same commits on the integration branch.
+
+## Rollback
+
+Redeploy the Wave 12 assets version (recorded in WAVE12_RELEASE.md).
