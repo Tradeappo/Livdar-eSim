@@ -20,3 +20,8 @@ html[data-embed] body { background: var(--surface); }
 .tk-embed-terms { margin: 0 0 24px; }
 .tk-embed-terms h2 { font-size: 18px; margin: 0 0 4px; }
 .tk-embed-terms p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+.tk-embed-howto { margin: 8px 0 0; max-width: 70ch; }
+.tk-embed-howto h2 { font-size: 18px; margin: 0 0 6px; }
+.tk-embed-howto ol { margin: 0 0 8px; padding-left: 1.4em; }
+.tk-embed-howto li { margin: 0 0 4px; }
+.tk-embed-privacy { margin: 0; color: var(--muted); font-size: 14px; }

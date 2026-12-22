@@ -9,10 +9,12 @@ header (framing) on the new paths.
 Other sites can show a LIVDAR tool in an iframe:
 
 - `/en/toolkit/embed/<slug>/`: the tool alone (name, the tool, a credit line).
-- `/en/toolkit/embed/`: the list of embeddable tools with their code and a copy button.
+- `/en/toolkit/embed/`: the list of embeddable tools with their code and a copy button,
+  three integration steps (copy, paste into an HTML block of WordPress, Wix,
+  Squarespace or any page, adjust the height) and a one line privacy statement.
 
-The goal is earned links. A site that embeds a tool usually keeps the plain link
-under the frame, and that link points to the full tool page. The link inside the
+The goal is earned links. A site that embeds a tool usually keeps the short line
+under the frame ("Tip Calculator by LIVDAR"), whose link points to the full tool page. The link inside the
 frame belongs to livdar.com and does not count as a link from the other site.
 
 ## Rules
@@ -30,10 +32,13 @@ frame belongs to livdar.com and does not count as a link from the other site.
    document (`html[data-embed]`): the CSS hides the banner. The layout's tag
    loaders run only with a valid first party consent cookie, which a framed page
    on another site does not see (SameSite=Lax, partitioned storage), so nothing
-   loads. Results are computed in the visitor's browser. The only request is the
+   loads; the embed CSP blocks the tag loaders and the beacon in any case
+   (see Headers). Results are computed in the visitor's browser. The only request is the
    static place list of the flight tools, with no visitor input in it.
 4. Links inside the frame open in a new tab, never inside the frame.
-5. The snippet holds one iframe and one plain, visible link with the tool's name.
+5. The snippet holds one iframe and one visible line, "<tool name> by LIVDAR",
+   in which only the brand is linked (to the tool page): a natural, branded
+   anchor, not the keyword of the tool.
    It has no hidden text, no keyword list, and no condition: the site may change
    or remove the link and the frame still works. Google's spam policies count
    "keyword rich, hidden or low quality links embedded in widgets" as link
@@ -99,6 +104,45 @@ Before release, check on the preview and again on production:
 
 The export also refuses to finish if an embed page is missing, is not noindex,
 has a wrong canonical, or is in a sitemap.
+
+## Measuring adoption
+
+Counts only. Nothing is added to the embed pages, and no IP address, user agent or
+personal data is stored.
+
+1. Embed loads per tool: Cloudflare zone analytics (GraphQL, Free plan), dataset
+   `httpRequestsAdaptiveGroups`, filter `clientRequestPath_like: "/en/toolkit/embed/%"`
+   and `requestSource: "eyeball"`, grouped by `clientRequestPath` and day. It counts
+   page loads, not people, and cannot tell which site framed the tool (the referring
+   host is not available on this plan).
+
+   ```graphql
+   query ($zone: String!, $from: Date!, $to: Date!) {
+     viewer { zones(filter: { zoneTag: $zone }) {
+       httpRequestsAdaptiveGroups(limit: 1000, filter: {
+         date_geq: $from, date_leq: $to, requestSource: "eyeball",
+         clientRequestPath_like: "/en/toolkit/embed/%" }) {
+         count
+         dimensions { date clientRequestPath }
+       }
+     } }
+   }
+   ```
+
+2. Visits from embeds to LIVDAR:
+   - the credit inside the frame opens the tool page with the embed page as referrer
+     (same origin, full path): Web Analytics (RUM) views of tool pages whose
+     `refererPath` contains `/toolkit/embed/`;
+   - the line under the frame on the host site sends only the host's origin
+     (referrer policy): RUM `refererHost` on the tool page, and the session source
+     in GA4 for visitors who consented.
+
+3. Links: the Links report in Search Console lists the sites that link to the tool
+   pages; check the hosts found in step 2 against it once a month.
+
+Once the owner adds `CF_ANALYTICS_TOKEN` (Account Analytics Read) to
+`livdar-seo-monitor`, steps 1 and 2 run there as a daily job and store the counts in
+its private bucket. Until then they can be run by hand with the same token.
 
 ## Rollback
 

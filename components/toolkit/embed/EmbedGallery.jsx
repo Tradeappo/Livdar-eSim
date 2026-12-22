@@ -19,7 +19,16 @@ export default function EmbedGallery() {
           All tools
         </a>
         <h1>Free tools for your website</h1>
-        <p className="tk-intro">Copy the code of a tool into any page that accepts HTML. The tool runs in a frame, free, with no account, no advertising, no cookies and no tracking. Results are worked out in the visitor's browser; nothing they enter is sent to LIVDAR.</p>
+        <p className="tk-intro">Add a LIVDAR calculator or converter to your own page, free, with no account and no advertising.</p>
+        <section className="tk-embed-howto" aria-labelledby="tk-embed-howto">
+          <h2 id="tk-embed-howto">How to add a tool to your site</h2>
+          <ol>
+            <li>Choose a tool below and press Copy.</li>
+            <li>Paste the code where your page accepts HTML, for example an HTML or Custom HTML block in WordPress, an Embed HTML element in Wix, a Code block in Squarespace, or the HTML of any page.</li>
+            <li>Check the page. If the tool is cut off or leaves empty space, change the number after height= in the code.</li>
+          </ol>
+          <p className="tk-embed-privacy">Privacy: the embedded tools set no cookies and load no analytics or advertising. Results are worked out in the visitor's browser; nothing they enter is sent to LIVDAR.</p>
+        </section>
         <ul className="tk-embed-list">
           {tools.map((t) => (
             <li key={t.slug} className="tk-embed-item">
@@ -32,7 +41,7 @@ export default function EmbedGallery() {
         </ul>
         <section className="tk-embed-terms" aria-labelledby="tk-embed-terms">
           <h2 id="tk-embed-terms">Terms</h2>
-          <p>Free for any site. Keep the frame unchanged. The link under the frame is welcome but not required, and you may change its text. The tools are informational: check important results against an official source.</p>
+          <p>Free for any site. Keep the frame unchanged. The line under the frame, with its link to LIVDAR, is welcome but not required; you may change or remove it. The tools are informational: check important results against an official source.</p>
         </section>
         <ToolkitFooter />
       </main>
