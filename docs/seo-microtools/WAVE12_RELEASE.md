@@ -49,6 +49,10 @@ Two corrections to the candidate notes, from the independent validation:
   - 2732 files, verify 0 findings, no file over 5 MiB, digest identical;
   - 1220 locations kept and 0 lost, 1299 of 1299 pages match, 10 of 10 sitemaps byte-identical;
   - the HOLD probe answers 404.
+- The validator (independent, 07:10 to 07:40 UTC): PASS. 1299 of 1299 pages 200 with 0 head and 0 body differences
+  from the release candidate, 10 of 10 sitemaps identical. A browser sample of the 77 tools, both localized pages
+  and the English, German and Portuguese hubs at 390 and 1280 px (164 loads): no overflow, no console errors, no
+  tracking before consent or after Reject.
 - Our own HTTP check: 1299 of 1299 pages with the expected canonical, title, H1, hreflang, robots and tags, all from
   the Toolkit origin; 10 sitemaps byte-identical to the artifact. Every one of the 78 tools still unpublished answers
   404, and so does `/en/toolkit/lab/`. A URL without the trailing slash answers 308. The check's three old
