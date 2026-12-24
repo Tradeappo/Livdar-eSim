@@ -24,7 +24,7 @@ late-payment-interest-calculator, reference rates for interest that starts to ru
 - EU minimum (Directive 2011/7/EU, Article 3 (2): the rate in force on 1 January): ECB main refinancing operations
   2.90%, with effect from 23 December 2026. Statutory rate 10.90%.
 - Germany (§ 247 (1) BGB): base rate 2.02% from 1 January 2027, worked out by the rule of the law (1.52% plus the
-  rise of the ECB rate from 2.40% to 2.90%). The Bundesbank had not yet published it on 21 December 2026: see step 1.
+  rise of the ECB rate from 2.40% to 2.90%). Confirmed: the Bundesbank published 2.02% on 22 December 2026.
   11.02% between businesses, 7.02% with a consumer (§ 288 BGB).
 - UK (Order 2002, article 4: the rate in force on 31 December): Bank Rate 4.00% since 5 November 2026. 12%.
 - Defaults: 10,000 due on 29 January 2027, paid 29 April 2027 (90 days): UK 295.89, EU 268.77, Germany 271.73
@@ -40,6 +40,18 @@ motorway-vignette-checker:
   from 1 January 2026: CZK 230, 300, 480, 2,570); Slovakia (EUR 8.10, 10.80, 17.10, 90).
 - Slovenia (car 16, 32, 117.50; motorcycle 8, 32, 58.70): the DARS shop did not load from this environment on
   21 December 2026: see step 1.
+
+## Source check of 24 December 2026
+
+- Bundesbank press release of 22 December 2026: 2.02% from 1 January 2027. Bank of England, 17 December 2026: Bank Rate
+  held at 4%, next decision 4 February 2027. Both match the tool.
+- ASFINAG (2027) and Hungary (2027 rates also on nemzetimobilfizetes.gov.hu): all values match. Czechia and Slovakia: the
+  official pages still show the values above.
+- Slovenia: still not confirmed on an official page. Petrol, a sales outlet, lists 16, 32, 117.50 and 8, 32, 58.70, equal
+  to the tool, and no source reports a rise. The DARS price list must still be read before release (step 3).
+- Fixed: the vehicle option said "Car, van or motorhome", but vans can cost more in Slovenia (2B) and Hungary (D2).
+- Later: the press reports a Hungarian decree making annual vignettes sold from 1 July 2027 valid for 365 days. The limit
+  note about 31 January needs a change by then.
 
 ## Checks run on this branch (2026-12-21)
 
