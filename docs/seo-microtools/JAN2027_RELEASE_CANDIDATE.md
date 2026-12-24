@@ -47,8 +47,8 @@ motorway-vignette-checker:
   held at 4%, next decision 4 February 2027. Both match the tool.
 - ASFINAG (2027) and Hungary (2027 rates also on nemzetimobilfizetes.gov.hu): all values match. Czechia and Slovakia: the
   official pages still show the values above.
-- Slovenia: still not confirmed on an official page. Petrol, a sales outlet, lists 16, 32, 117.50 and 8, 32, 58.70, equal
-  to the tool, and no source reports a rise. The DARS price list must still be read before release (step 3).
+- Slovenia: confirmed on the DARS shop (evinjeta.dars.si/en), read in a browser: 2A 16, 32, 117.50; class 1 8, 32, 58.70,
+  equal to the tool; 2B 32, 64.10, 235. The page announces no change for 2027. Read it once more on 1 January (step 1).
 - Fixed: the vehicle option said "Car, van or motorhome", but vans can cost more in Slovenia (2B) and Hungary (D2).
 - Later: the press reports a Hungarian decree making annual vignettes sold from 1 July 2027 valid for 365 days. The limit
   note about 31 January needs a change by then.
