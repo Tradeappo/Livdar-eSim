@@ -98,6 +98,28 @@ test('pass break-even, FX markup and transfers', () => {
   assert.equal(t.rows[1].belowBest, 14.65);
 });
 
+test('mortgage: the yearly table adds up, in both payment plans', () => {
+  const run = (schedule, ratePct = 4) => m.mortgage({ price: 300000, downPayment: 60000, ratePct, years: 25, schedule }).values;
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 0.2, `${a} vs ${b}`);
+  const sum = (v, key) => v.yearly.reduce((t, y) => t + y[key], 0);
+  for (const v of [run('annuity'), run('decreasing'), run('annuity', 0)]) {
+    assert.equal(v.yearly.length, 25);
+    assert.equal(v.yearly.at(-1).balance, 0);
+    near(sum(v, 'principal'), 240000);
+    near(sum(v, 'interest'), v.totalInterest);
+    assert.deepEqual(v.balanceBars.map((b) => b.value), v.yearly.map((y) => y.balance));
+  }
+  // Very large loans end at zero too, with no float remainder.
+  const big = m.mortgage({ price: 1e14, downPayment: 0, ratePct: 30, years: 30 }).values.yearly.at(-1);
+  assert.equal(big.balance, 0);
+  // Closed form after 12 payments: L (1 + r)^12 - P ((1 + r)^12 - 1) / r.
+  const r = 0.04 / 12, g = (1 + r) ** 12, pay = (240000 * r) / (1 - (1 + r) ** -300);
+  near(run('annuity').yearly[0].balance, 240000 * g - (pay * (g - 1)) / r);
+  // Equal capital: 9,600 a year; first year interest = 800 x r x (300 + ... + 289).
+  assert.equal(run('decreasing').yearly[0].principal, 9600);
+  near(run('decreasing').yearly[0].interest, 800 * r * ((300 + 289) * 6));
+});
+
 test('mortgage annuity, 0% and rental yield', () => {
   assert.equal(m.mortgage({ price: 300000, downPayment: 60000, ratePct: 4, years: 25 }).values.monthly, 1266.81);
   assert.equal(m.mortgage({ price: 120000, downPayment: 0, ratePct: 0, years: 10 }).values.monthly, 1000);
