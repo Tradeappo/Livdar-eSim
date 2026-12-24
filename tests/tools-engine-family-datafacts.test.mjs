@@ -5,6 +5,7 @@ import {
   dfGoldValue, dfPassportPhoto, dfVignette, dfMinimumWage, dfEuImport, dfCityTax, dfHamburgBand,
   DF_EU_VAT, DF_MIN_WAGE, DF_PHOTO, DF_CITY_TAX, DF_VIGNETTES,
 } from '../lib/tools-engine/families/datafacts/engines.js';
+import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 
 const code = (fn, c, field) => assert.throws(fn, (e) => e.code === c && (field === undefined || e.field === field));
 
@@ -170,4 +171,14 @@ test('city tourist tax: per person, percentage, per room, bands and caps', () =>
   code(() => dfCityTax({ city: 'paris', stay: 'star4', nights: 1, guests: 2, exemptGuests: 2 }), 'above_max', 'exemptGuests');
   code(() => dfCityTax({ city: 'paris', stay: 'star4', nights: 61, guests: 2 }), 'above_max', 'nights');
   code(() => dfCityTax({ city: 'paris', stay: 'villa', nights: 1, guests: 2 }), 'invalid_option', 'stay');
+});
+
+test('vignettes: the car option is a passenger car, and the limits name the dearer van classes', () => {
+  // The prices are Slovenian class 2A and Hungarian D1. Vans can be class 2B or D2, which cost more.
+  const tool = engineToolBySlug('motorway-vignette-checker');
+  const car = tool.inputs.find((i) => i.name === 'vehicle').options.find((o) => o.value === 'car');
+  assert.doesNotMatch(car.label, /van|motorhome/i);
+  const limits = tool.limits.join(' ');
+  assert.match(limits, /class 2B/);
+  assert.match(limits, /D2 vignette/);
 });
