@@ -21,9 +21,9 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 export const ALLOWED_DRIFT = [
   {
     fields: ['editorialWords'],
-    paths: ['/en/privacy/', '/en/cookies/', '/de/datenschutz/', '/de/cookies/', '/ro/confidentialitate/', '/ro/cookie-uri/'],
+    paths: ['/en/privacy/', '/de/datenschutz/', '/ro/confidentialitate/'],
     reason:
-      'Google Tag Manager now loads only after statistics consent on every page. The privacy and cookie policies in en, de and ro describe exactly that instead of the cookieless pings of the advanced Consent Mode setup, so their body word counts change. Title, description, H1, canonical, hreflang, robots, structured data shape, sitemap membership and lastmod are unchanged.',
+      'Google Tag Manager now loads only after statistics consent on every page. The privacy policies in en, de and ro describe exactly that instead of the cookieless pings of the advanced Consent Mode setup and name the providers that deliver fonts, photos and a script, so their body word counts change. Title, description, H1, canonical, hreflang, robots, structured data shape, sitemap membership and lastmod are unchanged.',
   },
   {
     fields: ['title', 'description'],
