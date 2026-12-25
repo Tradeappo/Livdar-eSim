@@ -25786,6 +25786,130 @@
       "note": null
     },
     {
+      "id": "NF004",
+      "slug": "emi-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "GROWTH_PLAN_2026_12_22",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfEmi",
+      "riskClass": "low",
+      "name": "EMI Calculator",
+      "title": "EMI Calculator: Home, Car and Personal Loan EMI | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "feePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "loan-calculator",
+        "mortgage-calculator",
+        "fd-calculator",
+        "auto-loan-calculator",
+        "sip-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF005",
+      "slug": "fd-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "GROWTH_PLAN_2026_12_22",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfFd",
+      "riskClass": "low",
+      "name": "FD Calculator",
+      "title": "FD Calculator: Fixed Deposit Maturity and Interest | LIVDAR",
+      "inputs": [
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "payout",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "recurring-deposit-calculator",
+        "cd-calculator",
+        "ppf-calculator",
+        "emi-calculator",
+        "sip-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
       "id": "RD001",
       "slug": "coin-flipper",
       "status": "APPROVED",

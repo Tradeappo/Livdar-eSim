@@ -468,6 +468,8 @@ EX010,board-and-batten-calculator,Board and Batten Calculator,EVERYDAY,exBoardBa
 NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,APPROVED,low,true,,true,
 NF002,ppf-calculator,PPF Calculator,EVERYDAY,nfPpf,APPROVED,low,true,,true,
 NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),EVERYDAY,nfE8Points,HOLD,low,true,,false,
+NF004,emi-calculator,EMI Calculator,EVERYDAY,nfEmi,HOLD,low,true,,false,
+NF005,fd-calculator,FD Calculator,EVERYDAY,nfFd,HOLD,low,true,,false,
 RD001,coin-flipper,Coin Flipper,EVERYDAY,rdCoin,APPROVED,low,true,,true,
 RD002,random-number-generator,Random Number Generator,EVERYDAY,rdNumbers,APPROVED,low,true,,true,
 RD003,dice-roller,Dice Roller,EVERYDAY,rdDice,APPROVED,low,true,,true,
