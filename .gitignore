@@ -86,3 +86,20 @@ public/img/v41/
 .atlas-cloudflare-export/
 cloudflare/dist/
 cloudflare/src/assets.generated.js
+
+# Toolkit static export (scripts/finops/export-toolkit.mjs): build dir and artifacts.
+.toolkit-export/
+.toolkit-export-*/
+artifacts/
+
+# Private FinOps / security material (billing figures, other projects, exposure findings).
+# The repository is PUBLIC: this folder is never committed. The consolidated report is
+# delivered privately to the owner instead.
+reports/private/
+
+# Cloudflare build of livdar-site (scripts/cf-migrate/build-livdar-site.sh): copied config and outputs
+/wrangler.jsonc
+/open-next.config.ts
+/.open-next/
+/.wrangler/
+.dev.vars

@@ -1,0 +1,213 @@
+# LIVDAR Toolkit (/en/toolkit/) on Cloudflare: build, verify and (when credentials exist)
+# deploy the static artifact made by scripts/finops/export-toolkit.mjs.
+#
+# FinOps
+#   - Standard GitHub-hosted runner only. The repository is public, so these minutes are not
+#     billed; if it ever becomes private, every run here counts against the plan's minutes.
+#   - Runs only when the Toolkit's inputs change (paths below) or by hand. Superseded runs of
+#     the same ref are cancelled. Hard timeouts on every job.
+#   - Depth-1, sparse checkout: no history (the repo's refs total ~13 GB) and none of the
+#     Atlas bulk data (~170 MB) the Toolkit never reads. LFS is not used by this repository.
+#   - Artifacts are small (~2 MiB) and kept 7 days.
+#   - The Worker is assets-only (no script): its requests are free on the Workers Free plan.
+#     Nothing here creates routes, DNS records, R2/KV/D1 resources or paid subscriptions.
+#
+# Modes (workflow_dispatch)
+#   build           build + verify both artifacts (staging, production). No credentials.
+#   deploy-staging  build, then `wrangler deploy` livdar-toolkit-staging (workers.dev, noindex).
+#   parity          build, then browser parity QA of the STAGING Worker against live livdar.com.
+#   upload-prod     main only: `wrangler versions upload` of livdar-toolkit (unrouted, no traffic).
+#
+# Credentials: CLOUDFLARE_API_TOKEN (Account > Workers Scripts > Edit, nothing else) and
+# CLOUDFLARE_ACCOUNT_ID, stored in the `toolkit-staging` / `toolkit-production` environments.
+# When they are missing the deploy jobs stop with a notice instead of failing the run.
+# Production cutover (routing livdar.com paths to the Worker) is NOT done by this workflow:
+# see docs/finops/TOOLKIT-CLOUDFLARE.md.
+name: toolkit-cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/\[lang\]/toolkit/**'
+      - 'app/\[lang\]/layout.jsx'
+      - 'app/toolkit.css'
+      - 'app/globals.css'
+      - 'app/shop.css'
+      - 'components/toolkit/**'
+      - 'components/ConsentBanner.jsx'
+      - 'lib/toolkit/**'
+      - 'lib/seo.js'
+      - 'lib/indexing.js'
+      - 'lib/deploy-env.js'
+      - 'public/toolkit/**'
+      - 'scripts/finops/export-toolkit.mjs'
+      - 'cloudflare/toolkit/**'
+      - '.github/workflows/toolkit-cloudflare.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'build | deploy-staging | parity | upload-prod'
+        required: true
+        default: build
+        type: choice
+        options: [build, deploy-staging, parity, upload-prod]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/atlas/cohorts/
+            !/data/atlas/sources/
+            !/data/atlas/registry/
+            !/data/atlas/launches/
+            !/data/atlas/measurements/
+            !/reports/
+            !/source/
+            !/docs/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Toolkit and indexing unit tests
+        run: node --test tests/toolkit-*.test.mjs tests/indexing.test.mjs
+      - name: Export staging (noindex) and production artifacts
+        run: |
+          node scripts/finops/export-toolkit.mjs --env staging
+          node scripts/finops/export-toolkit.mjs --env production
+      - name: Summary
+        run: |
+          for t in staging production; do
+            node -e "const m=require('./artifacts/toolkit-static/'+process.argv[1]+'.manifest.json');console.log('| '+m.target+' | '+m.pages.length+' | '+m.fileCount+' | '+(m.totalBytes/1024).toFixed(0)+' KiB | '+m.buildSeconds+'s | '+(m.problems.length||'none')+' |')" $t >> rows.md
+          done
+          { echo '| artifact | pages | files | size | build | problems |'; echo '|---|---|---|---|---|---|'; cat rows.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: toolkit-static
+          path: artifacts/toolkit-static/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy-staging:
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'deploy-staging' || inputs.mode == 'parity')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: toolkit-staging
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            cloudflare
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: toolkit-static
+          path: artifacts/toolkit-static/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - name: Install the locked wrangler
+        run: npm ci --prefix cloudflare --no-audit --no-fund
+      - id: deploy
+        name: Deploy the staging Worker (workers.dev only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set in the toolkit-staging environment; nothing was deployed."
+            exit 0
+          fi
+          set -o pipefail
+          out=$(cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/toolkit/wrangler.staging.jsonc 2>&1 | tee /dev/stderr)
+          url=$(printf '%s\n' "$out" | grep -oE 'https://livdar-toolkit-staging\.[a-z0-9-]+\.workers\.dev' | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Staging: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  parity:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'parity' && needs.deploy-staging.outputs.url != ''
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lib/toolkit/
+            /tests/e2e/
+            /package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - name: Playwright (not a project dependency)
+        run: npm i --no-save --no-audit --no-fund playwright@1 && npx playwright install --with-deps chromium
+      # The staging artifact has no analytics ids, so only the visible behaviour is compared:
+      # the production artifact is compared to live locally (see the docs) because staging is
+      # noindex by design and its head differs from production on purpose.
+      - run: node tests/e2e/toolkit-parity.mjs --candidate '${{ needs.deploy-staging.outputs.url }}' --out parity
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: toolkit-parity
+          path: parity/
+          retention-days: 7
+
+  upload-prod:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'upload-prod' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: toolkit-production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            cloudflare
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: toolkit-static
+          path: artifacts/toolkit-static/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - run: npm ci --prefix cloudflare --no-audit --no-fund
+      - name: Upload a version of the unrouted production Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set in the toolkit-production environment; nothing was uploaded."
+            exit 0
+          fi
+          set -o pipefail
+          # `deploy` (not `versions upload`) on first release: an assets-only Worker has no
+          # earlier version to keep. It has no routes, so this moves no livdar.com traffic.
+          cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/toolkit/wrangler.production.jsonc \
+            --message "toolkit ${GITHUB_SHA}"
