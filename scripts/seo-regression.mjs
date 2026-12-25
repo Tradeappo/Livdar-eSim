@@ -20,6 +20,12 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
+    fields: ['editorialWords'],
+    paths: ['/en/privacy/', '/en/cookies/', '/de/datenschutz/', '/de/cookies/', '/ro/confidentialitate/', '/ro/cookie-uri/'],
+    reason:
+      'Google Tag Manager now loads only after statistics consent on every page. The privacy and cookie policies in en, de and ro describe exactly that instead of the cookieless pings of the advanced Consent Mode setup, so their body word counts change. Title, description, H1, canonical, hreflang, robots, structured data shape, sitemap membership and lastmod are unchanged.',
+  },
+  {
     fields: ['title', 'description'],
     paths: [
       '/en/esim/turkey/', '/en/esim/japan/', '/en/esim/united-states/', '/en/esim/united-arab-emirates/',
