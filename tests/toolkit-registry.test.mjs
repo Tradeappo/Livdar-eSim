@@ -128,7 +128,7 @@ test('approved shared-file change: sitemap index lists the toolkit once, with th
 
 test('approved shared-file change: footer links the Toolkit hub of each published language, other shared plumbing untouched', () => {
   const footer = readFileSync(new URL('../components/Footer.jsx', import.meta.url), 'utf8');
-  assert.match(footer, /toolkitHubPath\(locale\) \? <li><a href=\{toolkitHubPath\(locale\)\}>\{PUBLISHED_TOOLKIT_HUBS\[locale\]\}<\/a><\/li> : null/);
+  assert.match(footer, /<li><a href=\{toolkitHubPath\(locale\)\}>\{toolkitHubLabel\(locale\)\}<\/a><\/li>/);
   // The rest of the shared plumbing is untouched by the toolkit.
   for (const f of ['components/Header.jsx', 'lib/seo.js', 'lib/analytics.js', 'middleware.js', 'lib/routing.js']) {
     assert.ok(!readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('toolkit'), f);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { V41_FOOTER, addV41FooterToolkitLink, depromoteV41Footer, enhanceV41Markup } from '../lib/v41-source.js';
-import { TOOLKIT_BASE, TOOLKIT_LOCALE, PUBLISHED_TOOLKIT_HUBS, toolkitHubPath, EXTERNAL_TOOLKIT_SITEMAP_IDS } from '../lib/toolkit/registry.js';
+import { TOOLKIT_BASE, TOOLKIT_LOCALE, PUBLISHED_TOOLKIT_HUBS, toolkitHubPath, toolkitHubLabel, EXTERNAL_TOOLKIT_SITEMAP_IDS } from '../lib/toolkit/registry.js';
 import { contentLocales } from '../lib/content/index.js';
 
 // The V41 homepage footer links the LIVDAR Tools hub of its own language, wherever that
@@ -25,8 +25,10 @@ test('published hubs: ten languages, each a /<lang>/toolkit/ path with a label, 
     assert.equal(toolkitHubPath(l), '/' + l + '/toolkit/');
     assert.ok(label && label.length < 30, l);
   }
-  assert.equal(toolkitHubPath('ro'), null);
-  assert.equal(toolkitHubPath('nl'), null);
+  assert.equal(toolkitHubPath('ro'), '/en/toolkit/');
+  assert.equal(toolkitHubPath('nl'), '/en/toolkit/');
+  assert.equal(toolkitHubLabel('nl'), 'Free tools');
+  assert.equal(toolkitHubLabel('de'), 'Kostenlose Rechner');
   assert.deepEqual(EXTERNAL_TOOLKIT_SITEMAP_IDS, ['de-toolkit', 'es-toolkit', 'fr-toolkit', 'it-toolkit', 'pl-toolkit', 'pt-toolkit', 'ja-toolkit', 'ko-toolkit', 'id-toolkit']);
 });
 
@@ -37,18 +39,17 @@ test('the V41 footer gets exactly one toolkit hub link, in the Explore column, i
   // the Atlas link between the two, which addV41FooterAtlasLink appends at the same point).
   assert.match(footer, /<a href="\/walking-tour">Walking Tour<\/a><a href="\/en\/toolkit\/">Free tools<\/a><\/div>/);
   assert.match(footer, /<h4[^>]*data-i18n="footerShop"[^>]*>[^<]*<\/h4>(?:(?!<\/div>)[\s\S])*href="\/en\/toolkit\/"/);
-  for (const locale of contentLocales().filter((l) => toolkitHubPath(l))) {
+  for (const locale of contentLocales()) {
     const f = addV41FooterToolkitLink(footerFor(locale), locale);
-    assert.deepEqual(toolkitLinks(f), ['href="/' + locale + '/toolkit/"'], locale);
+    assert.deepEqual(toolkitLinks(f), ['href="' + toolkitHubPath(locale) + '"'], locale);
   }
 });
 
-test('V41 footers of a language without a published hub get no toolkit link', () => {
-  for (const locale of contentLocales().filter((l) => !toolkitHubPath(l))) {
-    const before = footerFor(locale);
-    const after = addV41FooterToolkitLink(before, locale);
-    assert.equal(after, before, locale + ' footer changed');
-    assert.deepEqual(toolkitLinks(after), [], locale + ' footer links a toolkit route');
+test('V41 footers of a language without a published hub link the English hub', () => {
+  for (const locale of contentLocales().filter((l) => !PUBLISHED_TOOLKIT_HUBS[l])) {
+    const after = addV41FooterToolkitLink(footerFor(locale), locale);
+    assert.deepEqual(toolkitLinks(after), ['href="/en/toolkit/"'], locale);
+    assert.match(after, />Free tools<\/a>/, locale);
   }
 });
 
@@ -65,6 +66,6 @@ test('built homepages: each footer links its own published hub and no other tool
     const html = readFileSync(path, 'utf8');
     const footer = footerOf(html);
     assert.ok(footer, '/' + locale + '/ has no V41 footer');
-    assert.deepEqual(toolkitLinks(footer), toolkitHubPath(locale) ? ['href="/' + locale + '/toolkit/"'] : [], locale);
+    assert.deepEqual(toolkitLinks(footer), ['href="' + toolkitHubPath(locale) + '"'], locale);
   }
 });
