@@ -2,34 +2,49 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { V41_FOOTER, addV41FooterToolkitLink, depromoteV41Footer, enhanceV41Markup } from '../lib/v41-source.js';
-import { TOOLKIT_BASE, TOOLKIT_LOCALE } from '../lib/toolkit/registry.js';
+import { TOOLKIT_BASE, TOOLKIT_LOCALE, PUBLISHED_TOOLKIT_HUBS, toolkitHubPath, EXTERNAL_TOOLKIT_SITEMAP_IDS } from '../lib/toolkit/registry.js';
 import { contentLocales } from '../lib/content/index.js';
 
-// The V41 homepage footer links the LIVDAR Tools hub, but only in the one
-// locale where the toolkit is published. Every other locale must not get a
-// link to a toolkit route, which would be a 404.
+// The V41 homepage footer links the LIVDAR Tools hub of its own language, wherever that
+// hub is published in production (served by the livdar-toolkit Worker). A language with
+// no published hub gets no toolkit link, which would be a 404.
 const toolkitLinks = (html) => html.match(/href="\/[a-z]{2}\/toolkit\/[^"]*"/g) || [];
 // The footer is de-promoted before the toolkit link is appended (lib/v41-source.js
 // depromoteV41Footer, components/V41Marketplace.jsx v41Footer), so compose it the same way
 // here: the Explore column no longer ends with the eSIM Regions link.
 const footerFor = (locale) => enhanceV41Markup(depromoteV41Footer(V41_FOOTER), locale);
 
-test('the toolkit is published in English only, at /en/toolkit/', () => {
+test('this build still builds the English hub only, at /en/toolkit/', () => {
   assert.equal(TOOLKIT_LOCALE, 'en');
   assert.equal(TOOLKIT_BASE, '/en/toolkit/');
 });
 
-test('the V41 footer gets exactly one toolkit hub link, in the Explore column, in English', () => {
+test('published hubs: ten languages, each a /<lang>/toolkit/ path with a label, and one sitemap each', () => {
+  assert.deepEqual(Object.keys(PUBLISHED_TOOLKIT_HUBS).sort(), ['de', 'en', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
+  for (const [l, label] of Object.entries(PUBLISHED_TOOLKIT_HUBS)) {
+    assert.equal(toolkitHubPath(l), '/' + l + '/toolkit/');
+    assert.ok(label && label.length < 30, l);
+  }
+  assert.equal(toolkitHubPath('ro'), null);
+  assert.equal(toolkitHubPath('nl'), null);
+  assert.deepEqual(EXTERNAL_TOOLKIT_SITEMAP_IDS, ['de-toolkit', 'es-toolkit', 'fr-toolkit', 'it-toolkit', 'pl-toolkit', 'pt-toolkit', 'ja-toolkit', 'ko-toolkit', 'id-toolkit']);
+});
+
+test('the V41 footer gets exactly one toolkit hub link, in the Explore column, in its own language', () => {
   const footer = addV41FooterToolkitLink(footerFor('en'), 'en');
   assert.deepEqual(toolkitLinks(footer), ['href="/en/toolkit/"']);
   // Last link of the Explore column, right after the Walking Tour (production also inserts
   // the Atlas link between the two, which addV41FooterAtlasLink appends at the same point).
   assert.match(footer, /<a href="\/walking-tour">Walking Tour<\/a><a href="\/en\/toolkit\/">Free tools<\/a><\/div>/);
   assert.match(footer, /<h4[^>]*data-i18n="footerShop"[^>]*>[^<]*<\/h4>(?:(?!<\/div>)[\s\S])*href="\/en\/toolkit\/"/);
+  for (const locale of contentLocales().filter((l) => toolkitHubPath(l))) {
+    const f = addV41FooterToolkitLink(footerFor(locale), locale);
+    assert.deepEqual(toolkitLinks(f), ['href="/' + locale + '/toolkit/"'], locale);
+  }
 });
 
-test('non-English V41 footers get no toolkit link', () => {
-  for (const locale of contentLocales().filter((l) => l !== TOOLKIT_LOCALE)) {
+test('V41 footers of a language without a published hub get no toolkit link', () => {
+  for (const locale of contentLocales().filter((l) => !toolkitHubPath(l))) {
     const before = footerFor(locale);
     const after = addV41FooterToolkitLink(before, locale);
     assert.equal(after, before, locale + ' footer changed');
@@ -42,18 +57,14 @@ test('non-English V41 footers get no toolkit link', () => {
 const BUILT = new URL('../.next/server/app/', import.meta.url);
 const footerOf = (html) => (html.match(/<footer class="footer-card" id="guides">[\s\S]*?<\/footer>/) || [''])[0];
 
-test('built homepages: /en/ footer links /en/toolkit/, /de/ and /ro/ link no toolkit route', { skip: !existsSync(new URL('en.html', BUILT)) && 'no build output' }, () => {
+test('built homepages: each footer links its own published hub and no other toolkit route', { skip: !existsSync(new URL('en.html', BUILT)) && 'no build output' }, () => {
   assert.ok(existsSync(new URL('en/toolkit.html', BUILT)), 'the /en/toolkit/ hub is not built');
-  const en = readFileSync(new URL('en.html', BUILT), 'utf8');
-  const enFooter = footerOf(en);
-  assert.ok(enFooter, '/en/ has no V41 footer');
-  assert.deepEqual(toolkitLinks(enFooter), ['href="/en/toolkit/"']);
-  for (const locale of contentLocales().filter((l) => l !== TOOLKIT_LOCALE)) {
+  for (const locale of contentLocales()) {
     const path = new URL(locale + '.html', BUILT);
     if (!existsSync(path)) continue;
     const html = readFileSync(path, 'utf8');
-    assert.ok(footerOf(html), '/' + locale + '/ has no V41 footer');
-    assert.deepEqual(toolkitLinks(html), [], '/' + locale + '/ links a toolkit route');
-    assert.ok(!existsSync(new URL(locale + '/toolkit.html', BUILT)), 'a ' + locale + ' toolkit hub was built; revisit this rule');
+    const footer = footerOf(html);
+    assert.ok(footer, '/' + locale + '/ has no V41 footer');
+    assert.deepEqual(toolkitLinks(footer), toolkitHubPath(locale) ? ['href="/' + locale + '/toolkit/"'] : [], locale);
   }
 });

@@ -10,6 +10,7 @@
 // and can never omit one that does.
 
 import { generateSitemaps } from '../sitemap.js';
+import { EXTERNAL_TOOLKIT_SITEMAP_IDS } from '../../lib/toolkit/registry.js';
 import { absolute } from '../../lib/routes.js';
 import { indexingAllowed } from '../../lib/indexing.js';
 
@@ -18,7 +19,10 @@ const INDEXABLE = indexingAllowed();
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const ids = await generateSitemaps();
+  // Plus the localized Toolkit sitemaps, which the livdar-toolkit Worker serves at the same
+  // /sitemap/<id>.xml path (the front Worker routes them there): they exist in production
+  // even though this build does not generate them.
+  const ids = (await generateSitemaps()).concat(EXTERNAL_TOOLKIT_SITEMAP_IDS.map((id) => ({ id })));
 
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
