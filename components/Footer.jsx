@@ -2,6 +2,7 @@ import { ui, legalContent } from '../lib/content/index.js';
 import { routes, WALKING_TOUR_PATH } from '../lib/routes.js';
 import { isPublished } from '../lib/markets.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
+import { PUBLISHED_TOOLKIT_HUBS, toolkitHubPath } from '../lib/toolkit/registry.js';
 
 // Every link here is conditional on the surface existing in this locale, and that rule was
 // learned twice. First from /privacy/ and /cookies/, linked unconditionally, which put two
@@ -49,8 +50,8 @@ export default function Footer({ locale }) {
             <ul>
               <li><a href={WALKING_TOUR_PATH}>Walking Tour</a></li>
               {atlas ? <li><a href={'/' + locale + '/atlas/'}>Atlas</a></li> : null}
-              {/* LIVDAR Tools exist in English only (lib/toolkit/registry.js). */}
-              {locale === 'en' ? <li><a href="/en/toolkit/">Free tools</a></li> : null}
+              {/* The Toolkit hub of this language, where one is published (lib/toolkit/registry.js). */}
+              {toolkitHubPath(locale) ? <li><a href={toolkitHubPath(locale)}>{PUBLISHED_TOOLKIT_HUBS[locale]}</a></li> : null}
             </ul>
           </div>
           {/* Linked only where the page exists. The footer used to point at
