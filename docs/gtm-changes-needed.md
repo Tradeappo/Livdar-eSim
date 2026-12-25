@@ -1,5 +1,13 @@
 # The container changes the Atlas needs, and why the code cannot make them
 
+**Sections 1 and 2 are done. Checked again on 2026-12-25:** container version 5
+matches all five event names and forwards the nine parameters, plus `tool_type`,
+`tool_id` and `cta_target`. That container was run with every request blocked: a
+`tool_view` pushed before a statistics grant and a `tool_start` pushed after it both
+produced a GA4 request with analytics consent granted (`gcs=G101`). On Toolkit pages
+nothing is requested without the grant, by design, so their tool events count
+consenting visitors only. The rest of this file is the record of 2026-09-25.
+
 Read from the published container on 2026-09-25, at
 `https://www.googletagmanager.com/gtm.js?id=GTM-WKGXHXWC`, which is the file
 every visitor receives. Nothing here is inferred from the repository.

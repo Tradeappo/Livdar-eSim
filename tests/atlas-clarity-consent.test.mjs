@@ -112,6 +112,13 @@ test('grant through the consent hook loads; withdrawal stops, denies and purges 
   assert.ok(r.cookieWrites.some((w) => w.startsWith('_clck=; Max-Age=0')), 'withdrawal must purge Clarity cookies');
 });
 
+test('a page load without statistics consent purges Clarity cookies; with consent it does not', () => {
+  const purged = (r) => r.cookieWrites.some((w) => w.startsWith('_clck=; Max-Age=0'));
+  assert.ok(purged(runLoader('abc123')));
+  assert.ok(purged(runLoader('abc123', consentCookie({ v: CONSENT_VERSION, statistics: false, marketing: false }))));
+  assert.ok(!purged(runLoader('abc123', consentCookie({ v: CONSENT_VERSION, statistics: true, marketing: false }))));
+});
+
 test('an id with quotes or </script> cannot break out of the string or the script element', () => {
   const evil = 'x"</script><script>alert(1)</script>\'\u2028\u2029';
   const src = clarityConsentLoader(evil);
