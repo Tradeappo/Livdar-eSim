@@ -2048,6 +2048,7 @@
       "sourceIds": [],
       "cta": "pulse",
       "related": [
+        "currency-converter",
         "money-transfer-comparison",
         "tip-calculator"
       ],
@@ -2136,6 +2137,7 @@
       "sourceIds": [],
       "cta": "areas",
       "related": [
+        "mortgage-payoff-calculator",
         "rental-yield-calculator",
         "rent-increase-calculator",
         "move-in-cost-calculator"
@@ -2526,6 +2528,7 @@
       "cta": "work",
       "related": [
         "days-between-dates-calculator",
+        "age-calculator",
         "business-days-calculator"
       ],
       "blocked": null,
@@ -25779,6 +25782,130 @@
         "gpa-calculator",
         "final-grade-calculator",
         "international-school-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF004",
+      "slug": "emi-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "GROWTH_PLAN_2026_12_22",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfEmi",
+      "riskClass": "low",
+      "name": "EMI Calculator",
+      "title": "EMI Calculator: Home, Car and Personal Loan EMI | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "feePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "loan-calculator",
+        "mortgage-calculator",
+        "fd-calculator",
+        "auto-loan-calculator",
+        "sip-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF005",
+      "slug": "fd-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "GROWTH_PLAN_2026_12_22",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfFd",
+      "riskClass": "low",
+      "name": "FD Calculator",
+      "title": "FD Calculator: Fixed Deposit Maturity and Interest | LIVDAR",
+      "inputs": [
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "payout",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "recurring-deposit-calculator",
+        "cd-calculator",
+        "ppf-calculator",
+        "emi-calculator",
+        "sip-calculator"
       ],
       "blocked": null,
       "note": null
@@ -51123,7 +51250,8 @@
         "travel-adapter-checker",
         "driving-side-by-country",
         "school-holidays-by-country",
-        "selic-monetary-correction-calculator"
+        "selic-monetary-correction-calculator",
+        "currency-converter"
       ],
       "blocked": null,
       "note": null
@@ -51181,6 +51309,57 @@
         "jet-lag-calculator",
         "sea-temperature-by-month",
         "frost-date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD007",
+      "slug": "currency-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNBLOCK_PLAN_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odCurrency",
+      "riskClass": "low",
+      "name": "Currency Converter",
+      "title": "Currency Converter: ECB Reference Exchange Rates | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "markupPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "ecbFxRates"
+      ],
+      "cta": "stay",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "money-transfer-comparison",
+        "cash-declaration-checker",
+        "vat-refund-calculator",
+        "tip-calculator",
+        "travel-budget-pace-calculator",
+        "embassy-finder"
       ],
       "blocked": null,
       "note": null

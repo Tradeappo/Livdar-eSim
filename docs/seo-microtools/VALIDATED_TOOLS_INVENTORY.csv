@@ -468,6 +468,8 @@ EX010,board-and-batten-calculator,Board and Batten Calculator,EVERYDAY,exBoardBa
 NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,APPROVED,low,true,,true,
 NF002,ppf-calculator,PPF Calculator,EVERYDAY,nfPpf,APPROVED,low,true,,true,
 NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),EVERYDAY,nfE8Points,HOLD,low,true,,false,
+NF004,emi-calculator,EMI Calculator,EVERYDAY,nfEmi,HOLD,low,true,,false,
+NF005,fd-calculator,FD Calculator,EVERYDAY,nfFd,HOLD,low,true,,false,
 RD001,coin-flipper,Coin Flipper,EVERYDAY,rdCoin,APPROVED,low,true,,true,
 RD002,random-number-generator,Random Number Generator,EVERYDAY,rdNumbers,APPROVED,low,true,,true,
 RD003,dice-roller,Dice Roller,EVERYDAY,rdDice,APPROVED,low,true,,true,
@@ -914,6 +916,7 @@ OD003,frost-date-calculator,Frost Date Calculator (US),EVERYDAY,odFrostDates,APP
 OD004,school-holidays-by-country,School Holidays by Country,EVERYDAY,odSchoolHolidays,APPROVED,low,true,,true,openHolidaysSchool
 OD005,embassy-finder,British Embassy Finder,EVERYDAY,odEmbassy,APPROVED,low,true,,true,govukWorldOrgs
 OD006,aurora-viewing-planner,Aurora Viewing Planner,EVERYDAY,odAurora,APPROVED,low,true,,true,noaaSolar igrf14 geonames
+OD007,currency-converter,Currency Converter,EVERYDAY,odCurrency,HOLD,low,true,,false,ecbFxRates
 QR001,acres-per-hour-calculator,Acres per Hour Calculator,EVERYDAY,khAcresPerHour,APPROVED,low,true,,true,
 QR002,pond-calculator,Pond Calculator,EVERYDAY,khPond,APPROVED,low,true,,true,
 QR003,draw-length-calculator,Draw Length Calculator,EVERYDAY,khDrawLength,APPROVED,low,true,,true,

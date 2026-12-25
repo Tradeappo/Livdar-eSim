@@ -76,6 +76,21 @@ test('a grant in the banner loads it; withdrawal deletes the _ga cookies and loa
   assert.equal(w.timers.length, 2, 'the purge is not repeated for a tag still writing');
 });
 
+test('a page load without statistics consent deletes old _ga cookies; with consent they stay', () => {
+  const old = '_ga=GA1.1.1; _ga_ABC=GS1; other=keep';
+  const refused = consentCookie({ v: CONSENT_VERSION, statistics: false, marketing: false });
+  const stale = consentCookie({ v: CONSENT_VERSION + 1, statistics: true });
+  for (const c of [old, old + '; ' + refused, old + '; ' + stale, old + '; ' + CONSENT_COOKIE + '=%7Bnot-json']) {
+    const b = run(c);
+    assert.ok(!b.jar.has('_ga') && !b.jar.has('_ga_ABC'), 'GA cookies survived the page load for ' + c);
+    assert.equal(b.jar.get('other'), 'keep');
+    assert.equal(b.jar.has(CONSENT_COOKIE), c.includes(CONSENT_COOKIE), 'the stored choice was touched');
+    assert.deepEqual(b.inserted, []);
+  }
+  const ok = run(old + '; ' + consentCookie({ v: CONSENT_VERSION, statistics: true, marketing: false }));
+  assert.ok(ok.jar.has('_ga') && ok.jar.has('_ga_ABC'), 'a consenting visitor lost the GA cookies');
+});
+
 test('the loader escapes its id and prints nothing for an empty id', () => {
   assert.equal(gtmConsentLoader(''), '');
   const src = gtmConsentLoader('x"</script><script>alert(1)//');

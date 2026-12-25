@@ -201,6 +201,14 @@ test('roman: both directions and place values', () => {
   assert.equal(maRoman({ mode: 'fromRoman', roman: 'XLIX' }).values.number, 49);
 });
 
+test('roman: the chart lists the common numerals, each read back as its number', () => {
+  const { chart } = maRoman({ mode: 'toRoman', number: 2026 }).values;
+  assert.equal(chart.length, 39);
+  for (const { number, roman } of chart) assert.equal(maRoman({ mode: 'fromRoman', roman }).values.number, number, roman);
+  const of = (n) => chart.find((x) => x.number === n).roman;
+  assert.deepEqual([4, 9, 12, 19, 40, 90, 400, 900].map(of), ['IV', 'IX', 'XII', 'XIX', 'XL', 'XC', 'CD', 'CM']);
+});
+
 test('roman: invalid numerals and numbers', () => {
   for (const r of ['IIII', 'IC', 'VV', 'MMMM', 'ABC', 'XM']) assert.deepEqual(code(maRoman, { mode: 'fromRoman', roman: r }), ['invalid_roman', 'roman'], r);
   assert.deepEqual(code(maRoman, { mode: 'toRoman', number: 0 }), ['below_min', 'number']);
