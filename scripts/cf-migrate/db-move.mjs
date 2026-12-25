@@ -10,7 +10,8 @@
 //   - the source is only read; the target must be empty unless --allow-nonempty;
 //   - the dump is written to a private temporary directory (mode 0700) and deleted afterwards,
 //     because it contains customer data; nothing is kept in the repository or CI artifacts;
-//   - verification compares the schema fingerprint, extensions, sequences, and for every table
+//   - verification compares the schema fingerprint (NOT NULL constraint rows, which Postgres 18
+//     catalogues and 17 does not, are left out: is_nullable already covers them), extensions, sequences, and for every table
 //     the row count and an order-independent checksum of all rows; the report holds table
 //     names and counts only, never row contents;
 //   - the source checksums are taken again after the copy: if they changed, writes happened
@@ -92,7 +93,7 @@ export const QUERIES = {
       SELECT table_schema||'.'||table_name||'.'||column_name||':'||data_type||':'||is_nullable||':'||coalesce(column_default,'') AS x
       FROM information_schema.columns WHERE table_schema NOT IN ('pg_catalog','information_schema')
       UNION ALL SELECT 'idx:'||schemaname||'.'||tablename||':'||indexdef FROM pg_indexes WHERE schemaname NOT IN ('pg_catalog','information_schema')
-      UNION ALL SELECT 'con:'||n.nspname||'.'||conrelid::regclass::text||':'||pg_get_constraintdef(c.oid) FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace WHERE ${USER_SCHEMAS}
+      UNION ALL SELECT 'con:'||n.nspname||'.'||conrelid::regclass::text||':'||pg_get_constraintdef(c.oid) FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace WHERE ${USER_SCHEMAS} AND c.contype <> 'n'
     ) s`,
   extensions: "SELECT string_agg(extname, ',' ORDER BY extname) FROM pg_extension WHERE extname <> 'plpgsql'",
   sequences: `SELECT schemaname||'.'||sequencename||'='||coalesce(last_value::text,'null') FROM pg_sequences WHERE schemaname NOT IN ('pg_catalog','information_schema') ORDER BY 1`,
