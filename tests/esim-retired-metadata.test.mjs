@@ -122,9 +122,9 @@ test('only retired eSIM destination heads differ from the recorded baseline, and
   const orthoChanged = changed.filter((c) => ortho.paths.includes(c.split(' ')[0]));
   orthoChanged.forEach((c) => assert.match(c, / (title|titleLength|description|descriptionLength|h1)$/, 'unexpected change: ' + c));
   changed.splice(0, changed.length, ...changed.filter((c) => !ortho.paths.includes(c.split(' ')[0])));
-  // The strict consent rewrite of the privacy policies has its own
-  // declaration and may change only the body word count of exactly those three pages.
-  const LEGAL_PATHS = ['/en/privacy/', '/de/datenschutz/', '/ro/confidentialitate/'];
+  // The strict consent rewrite of the privacy and cookie policies has its own
+  // declaration and may change only the body word count of exactly those six pages.
+  const LEGAL_PATHS = ['/en/privacy/', '/en/cookies/', '/de/datenschutz/', '/de/cookies/', '/ro/confidentialitate/', '/ro/cookie-uri/'];
   const legalEntries = ALLOWED_DRIFT.filter((d) => JSON.stringify([...d.paths].sort()) === JSON.stringify([...LEGAL_PATHS].sort()));
   assert.equal(legalEntries.length, 1, 'expected exactly one ALLOWED_DRIFT entry for the strict consent policy rewrite');
   assert.deepEqual(legalEntries[0].fields, ['editorialWords']);
