@@ -65,6 +65,25 @@ motorway-vignette-checker:
 - Semantic digest: pages 1302 (with 404.html), other 26,
   4b46a5603ea4100e20d7d422b33fdb42443ad2a476897f40cabe15da45123a22.
 
+## Rehearsal of 25 December 2026 (local, nothing deployed)
+
+Production exports of this branch at ea90adc4 (after the embeds and PR #150) and of the live Wave 12 commit 88203bbe,
+which is still the deployed version (Worker version 96a29d8c):
+
+- 1314 pages (938 English, 376 localized), 2766 files, no file over 5 MiB. These numbers replace the ones of
+  21 December above.
+- Against Wave 12: 1299 of 1299 pages kept, 0 removed, 15 added: the 2 tools, the embed gallery and 12 embed pages.
+  0 head differences (title, meta, canonical, hreflang); visible text changed on 42 pages: the long-tail examples, the
+  embed link on 12 tool pages, the hub and related tools. JSON-LD changed on the English hub only.
+- `verify-toolkit-artifact.mjs --expect-localized` reported 24 false findings, because it did not know the embed pages
+  (noindex, canonical on the tool page). It now checks exactly that for the 12 pages; result: 0 findings.
+- The 9 long-tail examples agree with the exact factors.
+- Visual sweep of 42 pages (the 2 tools, hub, embeds, 5 converters and localized versions) at 390 and 1280 px: 84 page
+  loads, 0 failing.
+- The affiliate loader is already excluded from `/en/toolkit/embed/` in the live front Worker (version 5602feca).
+
+The semantic digest was not recomputed. The export must be run again on the final commit.
+
 ## Steps for the deploy on or after 1 January 2027
 
 1. Re-check the values on the official pages, on or after 1 January 2027:
@@ -85,7 +104,7 @@ motorway-vignette-checker:
 5. Run the gates: `npm test` (0 failures), every generator with `--check`, `npm run regression`, `npm run
    dashcheck`, `node scripts/tools-engine/i18n-audit.mjs`, `node scripts/security/strategic-data-gate.mjs`.
 6. Export (`node scripts/finops/export-toolkit.mjs --env production`), `verify-toolkit-artifact.mjs
-   --expect-localized`, compare with the live artifact (only the 2 pages added, 0 head differences), visual sweep,
+   --expect-localized`, compare with the live artifact (only the 15 pages listed in the rehearsal added, 0 head differences), visual sweep,
    semantic digest; record the numbers here in a new commit and push the branch.
 7. Send the commit, the digest and the rollback version to the independent verifier; deploy only after its PASS,
    through the migration session (the only deployer).
