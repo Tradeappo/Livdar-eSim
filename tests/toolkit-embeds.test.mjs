@@ -1,7 +1,10 @@
 // Embeddable tools (lib/toolkit/embeds.js, docs/seo-microtools/EMBEDS.md).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { EMBED_SLUGS, EMBED_BASE, EMBED_HEIGHTS, embedPath, embedSnippet, EMBED_BOOT, isEmbedSlug } from '../lib/toolkit/embeds.js';
 import { routedEngineTools } from '../lib/tools-engine/routing.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
@@ -101,4 +104,41 @@ test('the export writes the shared header lines and checks every page', () => {
   const src = readFileSync(new URL('../scripts/finops/export-toolkit.mjs', import.meta.url), 'utf8');
   assert.match(src, /toolkitHeaderLines\(\{ production: TARGET === 'production'/);
   assert.match(src, /page may be framed: /);
+});
+
+test('the artifact check expects embeds to be noindex with the tool page as canonical, and nothing else', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'toolkit-artifact-'));
+  const page = (path, canonical, robots) => {
+    mkdirSync(join(dir, path), { recursive: true });
+    writeFileSync(join(dir, path, 'index.html'), `<link rel="canonical" href="https://livdar.com${canonical}"/><meta name="robots" content="${robots}"/>`);
+  };
+  try {
+    const [good, indexable, wrongCanonical, missing] = EMBED_SLUGS;
+    page(`/en/toolkit/${good}/`, `/en/toolkit/${good}/`, 'index, follow');
+    page(embedPath(good), `/en/toolkit/${good}/`, 'noindex, follow');
+    page(embedPath(indexable), `/en/toolkit/${indexable}/`, 'index, follow');
+    page(embedPath(wrongCanonical), embedPath(wrongCanonical), 'noindex, follow');
+    page(embedPath('not-an-embed'), embedPath('not-an-embed'), 'index, follow');
+    page(EMBED_BASE, EMBED_BASE, 'index, follow');
+    page('/en/toolkit/tip-calculator/', '/en/toolkit/tip-calculator/', 'noindex, follow');
+    const run = () => spawnSync(process.execPath, ['scripts/tools-engine/verify-toolkit-artifact.mjs', dir], { encoding: 'utf8' });
+    writeFileSync(join(dir, '_headers'), `/*\n  X-Frame-Options: SAMEORIGIN\n${EMBED_BASE}:slug/\n  X-Robots-Tag: noindex\n`);
+    let out = run().stdout.split('\n');
+    const about = (path) => out.filter((l) => l.startsWith(`${path}: `));
+    assert.deepEqual(about(embedPath(good)), []);
+    assert.deepEqual(about(EMBED_BASE), []);
+    assert.match(about(embedPath(indexable)).join(), /robots index, follow/);
+    assert.match(about(embedPath(wrongCanonical)).join(), /canonical/);
+    assert.match(about(embedPath(missing)).join(), /embed page missing/);
+    assert.match(about(embedPath('not-an-embed')).join(), /not in EMBED_SLUGS/);
+    assert.match(about('/en/toolkit/tip-calculator/').join(), /robots noindex/);
+    assert.deepEqual(about('_headers'), []);
+    writeFileSync(join(dir, '_headers'), '/*\n  X-Robots-Tag: noindex\n');
+    const r = run();
+    out = r.stdout.split('\n');
+    assert.match(about('_headers').join(), /noindex for \/\*/);
+    assert.equal(r.status, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
