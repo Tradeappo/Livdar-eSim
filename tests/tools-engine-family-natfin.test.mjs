@@ -156,6 +156,7 @@ test('EMI: published example, 0%, yearly table and limits', () => {
   const z = nfEmi({ amount: 120000, ratePct: 0, years: 1, months: 3, feePct: 1 }).values;
   assert.deepEqual([z.emi, z.interest, z.instalments, z.fee, z.totalWithFee, z.yearly.length], [8000, 0, 15, 1200, 121200, 2]);
   assert.equal(v.fee, null);
+  assert.equal(nfEmi({ amount: 1e9, ratePct: 0.0001, years: 0, months: 1 }).values.total, 1000000083.33);
   code(() => nfEmi({ amount: 1000, ratePct: 9, years: 0, months: 0 }), 'below_min', 'months');
   code(() => nfEmi({ amount: 1000, ratePct: 9, years: 40, months: 1 }), 'above_max', 'months');
   code(() => nfEmi({ amount: 0, ratePct: 9, years: 1 }), 'below_min', 'amount');
@@ -177,6 +178,11 @@ test('FD: quarterly compounding, broken period, payouts and limits', () => {
   assert.equal(mo.payoutEach, 579.95);
   assert.ok(Math.abs(mo.payoutEach * (1 + 0.07 / 12) * 3 - 1750) < 0.02);
   assert.equal(nfFd({ ...FD, years: 0, days: 7 }).values.interest, 134.25);
+  // No full period, no periodic amount; no effective yearly rate below 1 year.
+  assert.equal(nfFd({ ...FD, years: 0, months: 2, payout: 'quarterly' }).values.payoutEach, null);
+  assert.equal(nfFd({ ...FD, years: 0, days: 10, payout: 'monthly' }).values.payoutEach, null);
+  assert.equal(nfFd({ ...FD, years: 0, months: 1, payout: 'monthly' }).values.payoutEach, 579.95);
+  assert.equal(nfFd({ ...FD, years: 0, days: 7 }).values.yieldPct, null);
   assert.equal(nfFd({ ...FD, ratePct: 6.5, extraPct: 0.5 }).values.total, c.total);
   code(() => nfFd({ ...FD, years: 0, days: 6 }), 'below_min', 'days');
   code(() => nfFd({ ...FD, years: 10, days: 1 }), 'above_max', 'years');

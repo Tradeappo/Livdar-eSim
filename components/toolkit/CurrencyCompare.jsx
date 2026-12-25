@@ -62,7 +62,7 @@ export default function CurrencyCompare({ amount, from, lang = 'en' }) {
               {rows.map((r) => (
                 <li key={r.currency}>
                   <span title={currencyLabel(r.currency, lang)}>{r.currency}</span>
-                  <strong>{formatMoney(r.value, r.currency, { locale })}</strong>
+                  <strong>{formatMoney(r.value, r.currency, { locale: r.currency === 'INR' && lang === 'en' ? 'en-IN' : locale })}</strong>
                 </li>
               ))}
             </ul>

@@ -99,7 +99,8 @@ export default function EngineToolPage({ slug, lang }) {
   const cta2 = CTA[second] ? (local && UI[lang].cta[second] ? { ...CTA[second], label: UI[lang].cta[second][0], line: UI[lang].cta[second][1] } : CTA[second]) : null;
   // A localized page is a preview until its localization is approved and this is the production build.
   const preview = local ? !localizedRobots(localizedPage(lang, tool.slug)).index : tool.status !== 'APPROVED';
-  const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(ENGINE_TOOLKIT_REVIEWED + 'T00:00:00Z')) : formatDate(ENGINE_TOOLKIT_REVIEWED);
+  const reviewedOn = base.reviewed || ENGINE_TOOLKIT_REVIEWED; // a tool added later carries its own date
+  const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(reviewedOn + 'T00:00:00Z')) : formatDate(reviewedOn);
 
   return (
     <>
@@ -184,7 +185,7 @@ export default function EngineToolPage({ slug, lang }) {
               ) : (
                 <p>{L.noSources}</p>
               )}
-              <p className="tk-reviewed">{L.reviewed} <time dateTime={ENGINE_TOOLKIT_REVIEWED}>{reviewedText}</time>.</p>
+              <p className="tk-reviewed">{L.reviewed} <time dateTime={reviewedOn}>{reviewedText}</time>.</p>
             </Fold>
           </div>
 
@@ -218,7 +219,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: ENGINE_TOOLKIT_REVIEWED }), breadcrumbSchema(crumbs), ...(faq.length ? [faqSchema(faq)] : []), ...siteNodes()]} />
+      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: reviewedOn }), breadcrumbSchema(crumbs), ...(faq.length ? [faqSchema(faq)] : []), ...siteNodes()]} />
     </>
   );
 }
