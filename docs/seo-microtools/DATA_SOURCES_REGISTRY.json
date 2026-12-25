@@ -662,6 +662,21 @@
       "state": "built"
     },
     {
+      "id": "ecbFxRates",
+      "provider": "European Central Bank",
+      "dataset": "Euro foreign exchange reference rates (eurofxref-daily.xml), about 30 currencies against the euro",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "licence": "ECB copyright notice: free reuse with the source acknowledged and derived values marked as such",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Source: European Central Bank, euro foreign exchange reference rates. Rates between two currencies other than the euro are derived.",
+      "store": "lib/tools-engine/data/fx-rates.js (scripts/tools-engine/fx-snapshot.mjs)",
+      "derived": "cross rate = rate of the target / rate of the source",
+      "refresh": "rerun fx-snapshot.mjs before each publication; the ECB publishes around 16:00 CET on working days",
+      "cost": 0,
+      "state": "built"
+    },
+    {
       "id": "noaaOisst",
       "provider": "NOAA NCEI (served by NOAA CoastWatch ERDDAP)",
       "dataset": "Optimum Interpolation Sea Surface Temperature v2.1, daily 0.25 degree grid (ncdcOisst21Agg_LonPM180), 1991 to 2020 sampled every fifth day",

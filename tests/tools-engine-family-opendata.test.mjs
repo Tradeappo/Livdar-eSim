@@ -7,10 +7,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   odSelic as selicE, odSeaTemperature as sstE, odFrostDates as frostE, odFreezeDate, odSchoolHolidays as schoolE, odEmbassy as embassyE, odAurora as auroraE,
-  odDipolePole, odGeomagneticLatitude, odDarkHours,
+  odDipolePole, odGeomagneticLatitude, odDarkHours, odCurrency,
 } from '../lib/tools-engine/families/opendata/engines.js';
 import { SELIC, SST, FREEZE, SCHOOL, EMBASSIES, AURORA, SNAPSHOT } from '../lib/tools-engine/families/opendata/data.js';
 import { TOOLS, ART } from '../lib/tools-engine/families/opendata/tools.js';
+import { FX_RATES } from '../lib/tools-engine/data/fx-rates.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
@@ -27,7 +28,7 @@ const runEx = (slug, id) => {
   return r;
 };
 const raw = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const SLUGS = ['selic-monetary-correction-calculator', 'sea-temperature-by-month', 'frost-date-calculator', 'school-holidays-by-country', 'embassy-finder', 'aurora-viewing-planner'];
+const SLUGS = ['selic-monetary-correction-calculator', 'sea-temperature-by-month', 'frost-date-calculator', 'school-holidays-by-country', 'embassy-finder', 'aurora-viewing-planner', 'currency-converter'];
 const SNAPSHOTS = { SELIC, SST, FREEZE, SCHOOL, EMBASSIES, AURORA };
 // The engines read the snapshot the tool definition carries.
 const odSelic = (v) => selicE({ ...v, snapshot: SNAPSHOT.selic });
@@ -38,10 +39,10 @@ const odEmbassy = (v) => embassyE({ ...v, snapshot: SNAPSHOT.embassies });
 const odAurora = (v) => auroraE({ ...v, snapshot: SNAPSHOT.aurora });
 const close = (a, b, eps, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg}: ${a} vs ${b}`);
 
-test('opendata: 6 tools, ids OD001 to OD006, batch 29, HOLD, dated sources, art, family links', () => {
+test('opendata: 7 tools, ids OD001 to OD007, batch 29, HOLD, dated sources, art, family links', () => {
   const tools = TOOLS(cur);
   assert.deepEqual(tools.map((t) => t.slug), SLUGS);
-  assert.deepEqual(tools.map((t) => t.id), ['OD001', 'OD002', 'OD003', 'OD004', 'OD005', 'OD006']);
+  assert.deepEqual(tools.map((t) => t.id), ['OD001', 'OD002', 'OD003', 'OD004', 'OD005', 'OD006', 'OD007']);
   for (const t of tools) {
     assert.equal(t.status, 'HOLD'); assert.equal(t.batch, 29); assert.equal(t.family, 'open-data');
     assert.ok(ART[t.slug]?.length === 2, t.slug);
@@ -52,7 +53,8 @@ test('opendata: 6 tools, ids OD001 to OD006, batch 29, HOLD, dated sources, art,
     assert.ok(t.limits.length >= 1 && t.limits.length <= 3, `${t.slug} limits`);
     assert.ok(t.examples.length >= 2 && t.examples.length <= 3, `${t.slug} examples`);
     // The data date and the not live caution are on every page.
-    assert.match(t.intro, /19 December 2026/, `${t.slug} data date`);
+    // The converter shows the date of its own ECB rates (tested below).
+    if (t.slug !== 'currency-converter') assert.match(t.intro, /19 December 2026/, `${t.slug} data date`);
     assert.match(`${t.intro} ${t.limits.join(' ')}`, /Not live data/, `${t.slug} caution`);
     for (const id of t.sourceIds) assert.ok(ENGINE_SOURCES[id]?.commercialReuse, `${t.slug} source ${id}`);
     assert.ok(t.sources.length >= 1 && t.sources.every((s) => /^https:\/\//.test(s.url)), `${t.slug} sources`);
@@ -358,4 +360,49 @@ test('aurora: darkness from the NOAA solar code, the worked answer and the warni
   assert.throws(() => odAurora({ city: '643492', month: 'dec', darkness: 'pitch' }), (e) => e.code === 'invalid_option');
   // No forecast of any kind in the result.
   assert.ok(!/probab|Kp|forecast value/i.test(JSON.stringify(r.values)));
+});
+
+// ---- Currency converter -----------------------------------------------------------------------------
+
+// Round rates, so the test does not depend on the date of the ECB snapshot.
+const FXS = { date: '2026-01-02', rates: { EUR: 1, USD: 1.25, GBP: 0.8, JPY: 160, IDR: 20000, INR: 100 } };
+const fx = (o) => odCurrency({ amount: 100, from: 'USD', to: 'EUR', snapshot: FXS, ...o }).values;
+
+test('currency converter: euro, cross and inverse rates, markup, small amounts, errors', () => {
+  const v = fx();
+  assert.deepEqual([v.converted, v.rateText, v.inverseText, v.date, v.withMarkup], ['\u20ac80.00', '1 USD = 0.8 EUR', '1 EUR = 1.25 USD', '2026-01-02', null]);
+  assert.equal(fx({ from: 'GBP', to: 'INR' }).converted, '\u20b912,500.00'); // 100 / 0.8 x 100
+  assert.equal(fx({ from: 'EUR', to: 'JPY' }).converted, 'JP\u00a516,000');
+  const m = fx({ markupPct: 3 });
+  assert.deepEqual([m.converted, m.withMarkup, m.markupCost], ['\u20ac80.00', '\u20ac77.60', '\u20ac2.40']);
+  const p = fx({ amount: 10.01, from: 'EUR', markupPct: 2.5 }); // 10.01 - 9.76 = 0.25
+  assert.deepEqual([p.converted, p.withMarkup, p.markupCost], ['\u20ac10.01', '\u20ac9.76', '\u20ac0.25']);
+  // Ties, amounts near the smallest unit and currencies without decimals: what is shown adds up, and never reads 0.
+  const n = (x) => Number(x.replace(/[^\d.]/g, ''));
+  for (const from of Object.keys(FX_RATES.rates)) for (const to of Object.keys(FX_RATES.rates)) for (const amount of [0.1, 1, 25, 200, 1500, 5000]) for (const markupPct of [0.5, 3, 5, 25]) {
+    const r = odCurrency({ amount, from, to, markupPct, snapshot: FX_RATES }).values;
+    assert.ok(n(r.converted) > 0, `${amount} ${from} ${to}`);
+    assert.ok(Math.abs(n(r.withMarkup) + n(r.markupCost) - n(r.converted)) <= 1e-9 * Math.max(1, n(r.converted)), `${amount} ${from} ${to} ${markupPct}: ${r.converted} ${r.withMarkup} ${r.markupCost}`);
+  }
+  const won = { date: '2026-01-02', rates: { EUR: 1, KRW: 1440, JPY: 172.8, HUF: 365.68 } };
+  assert.equal(odCurrency({ amount: 1, from: 'KRW', to: 'JPY', snapshot: won }).values.converted, '0.12 JPY');
+  assert.equal(odCurrency({ amount: 100, from: 'EUR', to: 'HUF', snapshot: won }).values.converted, 'HUF\u00a036,568.00');
+  assert.equal(fx({ amount: 1, from: 'IDR' }).converted, '0.00005 EUR');
+  assert.equal(fx({ amount: 0 }).converted, '\u20ac0.00');
+  assert.equal(v.rows.find((r) => r.from === 'US$1,000.00').to, '\u20ac800.00');
+  assert.throws(() => fx({ to: 'AED' }), (e) => e.code === 'invalid_option' && e.field === 'to');
+  assert.throws(() => fx({ from: 'toString' }), (e) => e.code === 'invalid_option');
+  assert.throws(() => fx({ amount: -1 }), (e) => e.code === 'below_min');
+  assert.throws(() => fx({ amount: NaN }), (e) => e.code === 'required');
+});
+
+test('currency converter: the page offers exactly the published rates and shows their date', () => {
+  const t = tool('currency-converter');
+  const codes = (n) => t.inputs.find((i) => i.name === n).options.map((o) => o.value).sort();
+  assert.deepEqual(codes('from'), Object.keys(FX_RATES.rates).sort());
+  assert.deepEqual(codes('to'), codes('from'));
+  for (const o of t.inputs[1].options) assert.match(o.label, /^[A-Z]{3} - ./, 'a name for ' + o.value);
+  const year = FX_RATES.date.slice(0, 4);
+  for (const s of [t.intro, t.method[0], t.limits[0]]) assert.ok(s.includes(`${Number(FX_RATES.date.slice(8))} `) && s.includes(year), s);
+  assert.equal(runEx('currency-converter', 'usd-eur').values.date, FX_RATES.date);
 });

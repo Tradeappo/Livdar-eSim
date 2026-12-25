@@ -916,6 +916,7 @@ OD003,frost-date-calculator,Frost Date Calculator (US),EVERYDAY,odFrostDates,APP
 OD004,school-holidays-by-country,School Holidays by Country,EVERYDAY,odSchoolHolidays,APPROVED,low,true,,true,openHolidaysSchool
 OD005,embassy-finder,British Embassy Finder,EVERYDAY,odEmbassy,APPROVED,low,true,,true,govukWorldOrgs
 OD006,aurora-viewing-planner,Aurora Viewing Planner,EVERYDAY,odAurora,APPROVED,low,true,,true,noaaSolar igrf14 geonames
+OD007,currency-converter,Currency Converter,EVERYDAY,odCurrency,HOLD,low,true,,false,ecbFxRates
 QR001,acres-per-hour-calculator,Acres per Hour Calculator,EVERYDAY,khAcresPerHour,APPROVED,low,true,,true,
 QR002,pond-calculator,Pond Calculator,EVERYDAY,khPond,APPROVED,low,true,,true,
 QR003,draw-length-calculator,Draw Length Calculator,EVERYDAY,khDrawLength,APPROVED,low,true,,true,

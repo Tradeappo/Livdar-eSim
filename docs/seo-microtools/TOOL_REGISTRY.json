@@ -2048,6 +2048,7 @@
       "sourceIds": [],
       "cta": "pulse",
       "related": [
+        "currency-converter",
         "money-transfer-comparison",
         "tip-calculator"
       ],
@@ -51249,7 +51250,8 @@
         "travel-adapter-checker",
         "driving-side-by-country",
         "school-holidays-by-country",
-        "selic-monetary-correction-calculator"
+        "selic-monetary-correction-calculator",
+        "currency-converter"
       ],
       "blocked": null,
       "note": null
@@ -51307,6 +51309,57 @@
         "jet-lag-calculator",
         "sea-temperature-by-month",
         "frost-date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD007",
+      "slug": "currency-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNBLOCK_PLAN_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odCurrency",
+      "riskClass": "low",
+      "name": "Currency Converter",
+      "title": "Currency Converter: ECB Reference Exchange Rates | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "markupPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "ecbFxRates"
+      ],
+      "cta": "stay",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "money-transfer-comparison",
+        "cash-declaration-checker",
+        "vat-refund-calculator",
+        "tip-calculator",
+        "travel-budget-pace-calculator",
+        "embassy-finder"
       ],
       "blocked": null,
       "note": null
