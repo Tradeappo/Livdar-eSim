@@ -244,3 +244,40 @@ test('electricity-cost-calculator: kWh from the appliance power, hours a day and
     assert.equal(e.method.length, tool.method.length, `${lang} method`);
   }
 });
+
+test('car-cost-per-km-calculator: miles and mpg, with US or UK gallons', () => {
+  const fixed = 700 + 500 + 150 + 1500; // insurance, servicing, tax, loss of value
+  // US: 7,500 mi / 40 mpg = 187.5 US gal x 3.50 = 656.25 of fuel; total 3,506.25,
+  // so 3,506.25 / 7,500 = 0.4675 a mile and 3,506.25 / (7,500 x 1.609344) a km.
+  let r = run('car-cost-per-km-calculator', { unit: 'miUs', milesPerYear: 7500, mpg: 40, fuelPriceGallon: 3.5 });
+  near(r.values.totalYear, 656.25 + fixed);
+  near(r.values.perMile, 0.4675);
+  near(r.values.fuelPerMile, 0.0875);
+  near(r.values.perKm, Math.round(((656.25 + fixed) / (7500 * 1.609344)) * 1e4) / 1e4);
+  assert.equal(r.values.fuelPerKm, null);
+  // UK: 7,500 mi / 50 mpg = 150 UK gal = 681.9135 L x 1.40 a litre = 954.68.
+  r = run('car-cost-per-km-calculator', { unit: 'miUk', milesPerYear: 7500, mpg: 50, fuelPrice: 1.4 });
+  near(r.values.fuelYear, 954.68);
+  near(r.values.perMile, Math.round(((954.68 + fixed) / 7500) * 1e4) / 1e4);
+  // The same car in km gives the same cost per km: 40 US mpg is
+  // 235.2146 / 40 = 5.880 L/100 km, and 3.50 a US gallon is 3.5 / 3.785411784 a litre.
+  const l100 = (100 * 3.785411784) / (40 * 1.609344);
+  const km = run('car-cost-per-km-calculator', { unit: 'km', kmPerYear: 7500 * 1.609344, l100km: l100, fuelPrice: 3.5 / 3.785411784 });
+  near(km.values.fuelYear, 656.25);
+  assert.equal(run('car-cost-per-km-calculator', { unit: 'miUs', mpg: 0 }).field, 'mpg');
+  // The answer asked for leads: the cost per mile in miles.
+  const tool = engineToolBySlug('car-cost-per-km-calculator');
+  assert.equal(outputFor(tool.output, { unit: 'miUs' }).headline.path, 'perMile');
+  assert.equal(outputFor(tool.output, { unit: 'km' }).headline.path, 'perKm');
+  // Default unchanged (0.3513 a km, fuel 0.1138), and the mile fields change nothing in km.
+  r = run('car-cost-per-km-calculator');
+  assert.deepEqual([r.values.perKm, r.values.fuelPerKm, r.values.perMile], [0.3513, 0.1138, null]);
+  assert.deepEqual(run('car-cost-per-km-calculator', { milesPerYear: 1, mpg: 1, fuelPriceGallon: 99 }).values, r.values);
+  assert.ok(tool.sourceIds.includes('nistUnits'));
+  const [[lang, e]] = entries('car-cost-per-km-calculator');
+  assert.equal(lang, 'es');
+  assert.ok(e.labels.unit && e.labels.milesPerYear && e.labels.mpg && e.labels.fuelPriceGallon && e.out.perMile && e.out.fuelPerMile);
+  assert.deepEqual(Object.keys(e.options.unit).sort(), ['km', 'miUk', 'miUs']);
+  assert.equal(e.method.length, tool.method.length);
+  assert.doesNotMatch(e.limits[1], /convertido a L\/100 km/);
+});
