@@ -5,8 +5,9 @@
 // with onFields, so the engine, the result and a shared link stay the same as
 // when the reader types. Labels come from the tool entry, so a translated page
 // can give them in its language.
+import { useRef, useState } from 'react';
 import { Check } from '../ui.jsx';
-import { chmodBits, chmodToggle } from '../../../lib/tools-engine/widget-logic.js';
+import { chmodBits, chmodToggle, tapAdd, tapFields } from '../../../lib/tools-engine/widget-logic.js';
 
 // ---- Chmod: the 3 x 3 grid of read, write and execute, and the special bits.
 function ChmodGrid({ widget, state, onFields }) {
@@ -34,4 +35,31 @@ function ChmodGrid({ widget, state, onFields }) {
   );
 }
 
-export const ENGINE_WIDGETS = { chmodGrid: ChmodGrid };
+// ---- Tap tempo: a button to tap on each beat, and a reset. Buttons take the
+// Enter and Space keys; the status line keeps its place, so nothing moves.
+function TapTempo({ widget, state, onFields, lang }) {
+  const L = widget.labels;
+  const taps = useRef([]);
+  const [info, setInfo] = useState(null);
+  const tap = () => {
+    taps.current = tapAdd(taps.current, performance.now());
+    const r = tapFields(taps.current, state.mode === 'delay' ? 'delay' : 'count');
+    setInfo({ n: taps.current.length, bpm: r ? r.bpm : null });
+    if (r) onFields(r.fields);
+  };
+  const reset = () => { taps.current = []; setInfo(null); };
+  const nf = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+  return (
+    <fieldset className="tk-list">
+      <legend>{L.title}</legend>
+      <div className="tk-actions">
+        <button type="button" className="tk-btn" onClick={tap}>{L.tap}</button>
+        <button type="button" className="tk-btn tk-btn-ghost" onClick={reset}>{L.reset}</button>
+      </div>
+      <p className="tk-hint">{L.hint}</p>
+      <p className="tk-hint" aria-live="polite">{info ? `${L.taps}: ${info.n}${info.bpm ? `. ${L.tempo}: ${nf.format(info.bpm)} BPM` : ''}` : '\u00a0'}</p>
+    </fieldset>
+  );
+}
+
+export const ENGINE_WIDGETS = { chmodGrid: ChmodGrid, tapTempo: TapTempo };

@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
-import { chmodBits, chmodToggle } from '../lib/tools-engine/widget-logic.js';
+import { chmodBits, chmodToggle, tapAdd, tapFields } from '../lib/tools-engine/widget-logic.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
@@ -354,4 +354,30 @@ test('chmod-calculator: the permission grid reads and writes the field in use', 
   // An unreadable field starts the grid from nothing; the default is unchanged.
   assert.equal(chmodBits({ from: 'octal', octal: '9' }), null);
   assert.equal(run('chmod-calculator').values.headline, '755');
+});
+
+test('bpm-calculator: tap tempo from the tap times', () => {
+  // By hand: taps at 0, 500, 1000, 1500 and 2000 ms are 4 beats in 2 s, so
+  // 4 x 60 / 2 = 120 BPM. In counting mode the taps fill beats 4 and seconds 2,
+  // and the tool then gives 120 BPM; in note length mode they fill the tempo.
+  let taps = [];
+  for (const t of [0, 500, 1000, 1500, 2000]) taps = tapAdd(taps, t);
+  assert.deepEqual(taps, [0, 500, 1000, 1500, 2000]);
+  const c = tapFields(taps, 'count');
+  assert.deepEqual(c.fields, { beats: '4', seconds: '2' });
+  near(run('bpm-calculator', { mode: 'count', ...c.fields }).values.bpm.n, 120);
+  // Uneven taps 0, 480, 1010, 1495 ms: 3 beats in 1.495 s = 180 / 1.495 = 120.4 BPM.
+  const d = tapFields([0, 480, 1010, 1495], 'delay');
+  near(d.bpm, 180 / 1.495, 1e-9);
+  assert.deepEqual(d.fields, { bpm: '120.4' });
+  near(run('bpm-calculator', { mode: 'delay', ...d.fields }).values.quarter.n, 60000 / 120.4);
+  // A pause of more than 2 s starts a new series; one tap gives no tempo yet.
+  assert.deepEqual(tapAdd([0, 500], 2600), [2600]);
+  assert.equal(tapFields([2600], 'count'), null);
+  // Only the last 32 taps count.
+  let many = [];
+  for (let i = 0; i < 40; i++) many = tapAdd(many, i * 250);
+  assert.equal(many.length, 32);
+  assert.equal(tapFields(many, 'count').fields.beats, '31');
+  assert.deepEqual(run('bpm-calculator').values.headline, { n: 120, u: 'BPM' });
 });
