@@ -176,6 +176,8 @@
 
 /* Buttons */
 .tk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 18px; font: inherit; font-weight: 700; font-size: 0.93rem; border-radius: 12px; border: 0; background: var(--brand); color: #ffffff; cursor: pointer; }
+/* A link shown as the green button: `.tk a` above would give it the dark page colour. */
+.tk a.tk-btn:not(.tk-btn-ghost) { color: #ffffff; }
 .tk-btn-ghost { background: #ffffff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); justify-self: start; }
 /* A link styled as the primary button keeps the button's white text: `.tk a` (inherit) is more specific than `.tk-btn` and left it dark on green (3.3:1). */
 .tk a.tk-btn:not(.tk-btn-ghost) { color: #ffffff; }

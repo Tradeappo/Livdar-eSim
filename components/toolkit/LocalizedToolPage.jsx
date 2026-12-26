@@ -6,7 +6,8 @@
 // the localization is approved.
 
 import JsonLd from '../JsonLd.jsx';
-import { autonym } from '../../lib/tools-engine/i18n/locales.js';
+import LanguageLinks from './LanguageLinks.jsx';
+import { after } from '../../lib/tools-engine/related.js';
 import QuickLinks from './QuickLinks.jsx';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
@@ -15,7 +16,7 @@ import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
 import { TOOL_UI, ART } from './catalog.js';
 import { getTool, toolPath, REVIEWED } from '../../lib/toolkit/registry.js';
-import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedCard, localizedRobots } from '../../lib/tools-engine/i18n/index.js';
+import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, toolVersionLinks, routedLocalizedPages, localizedCard, localizedRobots } from '../../lib/tools-engine/i18n/index.js';
 import { toolSchema, siteNodes } from '../../lib/toolkit/schema.js';
 import { webPageSchema, breadcrumbSchema, faqSchema } from '../../lib/seo.js';
 import { SITE_URL } from '../../lib/routes.js';
@@ -41,8 +42,9 @@ export default function LocalizedToolPage({ enSlug, lang }) {
   const path = localizedPath(lang, t.slug);
   const routed = routedLocalizedPages();
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: U.tools, path: localizedHubPath(lang) }, { name: t.name, path }];
-  const versions = [{ lang: 'en', href: toolPath(enSlug), name: 'English' }, ...localizedVersions(enSlug).filter((p) => p.lang !== lang && routed.some((r) => r.lang === p.lang && r.slug === p.slug)).map((p) => ({ lang: p.lang, href: localizedPath(p.lang, p.slug) }))];
-  const related = routed.filter((p) => p.lang === lang && p.enSlug !== enSlug).slice(0, 6).map(localizedCard);
+  const versions = toolVersionLinks(enSlug, toolPath(enSlug), lang);
+  const own = routed.filter((p) => p.lang === lang);
+  const related = after(own, own.find((p) => p.enSlug === enSlug)).filter((p) => p.enSlug !== enSlug).slice(0, 6).map(localizedCard);
   const reviewed = new Intl.DateTimeFormat(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(REVIEWED + 'T00:00:00Z'));
   const app = { ...toolSchema({ ...base, name: t.name, description: t.description }), url: SITE_URL + path, inLanguage: lang };
 
@@ -114,10 +116,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
             </Fold>
           </div>
 
-          <nav className="tk-related tk-versions" aria-label={U.languages}>
-            <h2>{U.languages}</h2>
-            <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{autonym(v.lang)}</a></span>)}</p>
-          </nav>
+          <LanguageLinks label={U.languages} links={versions} />
 
           {related.length ? (
             <section className="tk-related" aria-labelledby="tk-related">

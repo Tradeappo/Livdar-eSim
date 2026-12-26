@@ -24,15 +24,15 @@ import { resultFor } from '../../../lib/tools-engine/run.js';
 import { engineFunction } from '../../../lib/tools-engine/engines/index.js';
 import { staticState } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
-import { autonym } from '../../../lib/tools-engine/i18n/locales.js';
+import LanguageLinks from '../LanguageLinks.jsx';
 import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
 import { breadcrumbSchema, webPageSchema, faqSchema } from '../../../lib/seo.js';
 import { faqFor } from '../../../lib/tools-engine/faq.js';
 import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
-import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
+import { after, relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
-import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
+import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, toolVersionLinks, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 import { isEmbedSlug, EMBED_BASE } from '../../../lib/toolkit/embeds.js';
 
 const CTA = {
@@ -64,13 +64,14 @@ const EN = {
   allTools: 'All tools', tools: 'Tools', previewHold: 'Preview: awaiting approval. Not indexed and not listed.', previewBlocked: 'Preview: blocked, not for publication. Not indexed and not listed.',
   continueIn: 'Continue in LIVDAR', shortAnswer: 'The short answer', examples: 'Worked examples', input: 'Input', result: 'Result', howItWorks: 'How it works',
   limits: 'Limits and assumptions', sources: 'Sources and review', noSources: 'This tool uses no outside data: it is arithmetic on the values you enter, done as described under How it works.',
-  reviewed: 'Method checked on', related: 'Related tools', faq: 'Questions',
+  reviewed: 'Method checked on', related: 'Related tools', faq: 'Questions', languages: 'Languages',
 };
 
 // Other tools in the same language: the localized versions of the related
-// tools first, then the rest of that language's tools.
+// tools first, then the rest of that language's tools, from this one onwards.
 function localizedRelated(lang, base) {
-  const routed = routedLocalizedPages().filter((p) => p.lang === lang && p.enSlug !== base.slug);
+  const all = routedLocalizedPages().filter((p) => p.lang === lang);
+  const routed = after(all, all.find((p) => p.enSlug === base.slug)).filter((p) => p.enSlug !== base.slug);
   const first = relatedSlugs(base).map((s) => routed.find((p) => p.enSlug === s)).filter(Boolean);
   const rest = routed.filter((p) => !first.includes(p));
   return [...first, ...rest].slice(0, RELATED_SHOWN).map(localizedCard);
@@ -92,7 +93,7 @@ export default function EngineToolPage({ slug, lang }) {
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
   const related = local ? [] : relatedSlugs(base).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean).slice(0, RELATED_SHOWN);
   const relatedLocal = local ? localizedRelated(lang, base) : [];
-  const versions = local ? [{ lang: 'en', href: toolPath(slug), name: 'English' }, ...localizedVersions(slug).filter((p) => p.lang !== lang && routedLocalizedPages().some((r) => r.lang === p.lang && r.slug === p.slug)).map((p) => ({ lang: p.lang, href: localizedPath(p.lang, p.slug) }))] : [];
+  const versions = toolVersionLinks(slug, toolPath(slug), local ? lang : 'en');
   const ctaBase = CTA[tool.cta];
   const cta = ctaBase && local && UI[lang].cta[tool.cta] ? { ...ctaBase, label: UI[lang].cta[tool.cta][0], line: UI[lang].cta[tool.cta][1] } : ctaBase;
   const second = secondaryCta(base);
@@ -201,12 +202,7 @@ export default function EngineToolPage({ slug, lang }) {
               </ul>
             </section>
           ) : null}
-          {versions.length ? (
-            <nav className="tk-related tk-versions" aria-label={L.languages}>
-              <h2>{L.languages}</h2>
-              <p>{versions.map((v, i) => <span key={v.lang}>{i ? ' · ' : ''}<a href={v.href} hrefLang={v.lang} lang={v.lang}>{autonym(v.lang)}</a></span>)}</p>
-            </nav>
-          ) : null}
+          <LanguageLinks label={L.languages} links={versions} />
           {related.length ? (
             <section className="tk-related" aria-labelledby="tk-related">
               <h2 id="tk-related">Related tools</h2>
