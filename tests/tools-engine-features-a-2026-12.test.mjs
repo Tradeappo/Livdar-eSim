@@ -343,3 +343,23 @@ test('biweekly mortgage calculator: both plans year by year, in a table and a ba
   near(sum(v.yearly, 'monthlyInterest'), v.interestMonthly, 0.05, 'monthly interest adds up');
   near(sum(v.yearly, 'biweeklyInterest'), v.interestBiweekly, 0.05, 'biweekly interest adds up');
 });
+
+test('home equity loan calculator: balance and interest paid by year, also for a term in part years', () => {
+  const v = run('home-equity-loan-calculator');
+  assert.deepEqual(shown('home-equity-loan-calculator', v), ['100000', 'null', '100000', '984.74', '77253.12', '177253.12', '180000', '45', '80']);
+  // 100,000 at 8.5% over 15 years: balances by the closed form.
+  const L = 100000; const r = 0.085 / 12; const P = (L * r) / (1 - (1 + r) ** -180);
+  assert.equal(v.yearly.length, 16);
+  assert.deepEqual(v.yearly[0], { year: 0, balance: L, interestPaid: 0 });
+  for (const k of [1, 5, 10, 14]) {
+    near(v.yearly[k].balance, balanceAfter(L, r, P, 12 * k), 0.006, `balance after ${k} years`);
+    near(v.yearly[k].interestPaid, 12 * k * P - (L - balanceAfter(L, r, P, 12 * k)), 0.006, `interest after ${k} years`);
+  }
+  near(v.yearly[15].interestPaid, 77253.12, 0.006, 'interest over the term');
+  // 7.5 years: the last point is the 90th payment, at 7.5.
+  const h = run('home-equity-loan-calculator', { years: 7.5 });
+  assert.deepEqual(h.yearly.map((y) => y.year).slice(-2), [7, 7.5]);
+  assert.equal(h.yearly[h.yearly.length - 1].balance, 0);
+  // No equity under the limit: nothing to chart.
+  assert.deepEqual(run('home-equity-loan-calculator', { homeValue: 300000, balance: 250000 }).yearly, []);
+});
