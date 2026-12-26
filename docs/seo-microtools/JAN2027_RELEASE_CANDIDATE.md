@@ -89,6 +89,25 @@ which is still the deployed version (Worker version 96a29d8c):
 
 The semantic digest was not recomputed. The export must be run again on the final commit.
 
+## Changes reviewed after the rehearsal (26 December 2026)
+
+- Merged: PR #159 (112fce10), language links on the English tool pages and on every hub, and related tools taken
+  from a family starting after the tool. Production export against 4cce0964: 1314 pages, 0 added or removed,
+  0 head differences, 0 JSON-LD differences; visible text changed on 995 pages (672 English tool pages, 10 hubs,
+  313 localized pages: the language block and the related tools). Pages reached by plain links from /en/toolkit/:
+  938 before, 1314 after; 0 broken Toolkit links; links to noindex pages unchanged (the gallery previews).
+  `verify-toolkit-artifact.mjs --expect-localized`: 0 findings. 2906 toolkit and engine tests pass; dash check and
+  strategic data gate clean; readiness files in sync (only `links_in` changes). The comparison in step 6 will
+  therefore show more pages with changed text than the rehearsal did; it must still show 0 head differences.
+- Not merged: PR #158 (a wide and a sidebar height per embed in the gallery). Measured over every option of each
+  select and five number inputs at 260, 320, 340, 640 and 720 px, three suggestions are lower than the tallest state:
+  daylight-saving-time-dates (any zone that changes its clocks: 1980 px at 260 and 927 px at 640, suggested 740
+  and 520), jet-lag-calculator (2024 and 987, suggested 2020 and 980) and clothing-size-converter (1805 and 1234,
+  suggested 1760 and 1200). Returned to its author; a corrected version can still come in by 30 December, 12:00 UTC.
+- Known from the same measurement: the snippet heights fit every default state at 340 px, but some states are
+  taller and scroll inside the frame: daylight saving 1710 px (snippet 680), jet lag 1608 (1540), tip and currency
+  exchange cost with an amount of 99999: 816 and 808 (760). Nothing overflows sideways.
+
 ## Steps for the deploy on or after 1 January 2027
 
 1. Re-check the values on the official pages, on or after 1 January 2027:
