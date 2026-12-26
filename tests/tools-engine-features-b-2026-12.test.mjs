@@ -291,8 +291,10 @@ test('gpa-calculator: letter grades on the 4.0 scale and a cumulative GPA', () =
   // The scale as Indiana University Indianapolis publishes it (grading system page, read 2026-12-27).
   assert.deepEqual(GPA_LETTER_POINTS, { 'A+': 4, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 });
   const tool = engineToolBySlug('gpa-calculator');
-  const letters = tool.inputs.find((i) => i.name === 'letterItems').item.find((i) => i.name === 'letter').options.map((o) => o.value);
-  assert.deepEqual(letters, Object.keys(GPA_LETTER_POINTS));
+  const options = tool.inputs.find((i) => i.name === 'letterItems').item.find((i) => i.name === 'letter').options;
+  assert.deepEqual(options.map((o) => o.value), Object.keys(GPA_LETTER_POINTS));
+  // Each option shows the points it counts: "A- (3.7)".
+  for (const o of options) assert.equal(o.label, `${o.value} (${GPA_LETTER_POINTS[o.value].toFixed(1)})`);
   // A-, B+ and A with 6, 4 and 5 credits: (3.7 x 6 + 3.3 x 4 + 4 x 5) / 15 = 55.4 / 15 = 3.693.
   let r = run('gpa-calculator', { scale: 'letter' });
   near(r.values.average, 3.693);
@@ -324,6 +326,9 @@ test('gpa-calculator: letter grades on the 4.0 scale and a cumulative GPA', () =
     assert.ok(e.items.letterItems.letter && e.items.letterItems.weight, lang);
     assert.equal(e.method.length, tool.method.length, `${lang} method`);
     assert.notEqual(translateAssumption(lang, letterNote), letterNote, `${lang} assumption`);
+    // The points in the options follow the language: 3,7 in German, full-width brackets in Japanese.
+    assert.equal(e.itemOptions.letterItems.letter['A-'], lang === 'de' ? 'A- (3,7)' : 'A-（3.7）');
+    assert.equal(Object.keys(e.itemOptions.letterItems.letter).length, 13, lang);
   }
   // The German page still opens on German grades: (1.7 x 6 + 2.3 x 4 + 1.3 x 5) / 15 = 1.727.
   const de = localizeTool(tool, 'de');
