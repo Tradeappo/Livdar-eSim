@@ -651,3 +651,22 @@ test('annuity calculator: balance and total paid out chart', () => {
   const up = run('annuity-calculator', { increasePct: 2 });
   near(up.drawdown[2].paidSoFar - up.drawdown[1].paidSoFar, 12 * up.payment * 1.02, 0.08, 'second year (the payout shown is rounded to the cent)');
 });
+
+test('PPF calculator: balance and deposits chart, with the original maturity marked after extensions', () => {
+  const v = run('ppf-calculator');
+  assert.deepEqual(shown('ppf-calculator', v), ['4068209.22', '2250000', '1818209.22', '80.81', '15', 'null', '10650']);
+  // 1,50,000 paid by 5 April each year at 7.1%: the deposit counts for all 12 months,
+  // so each year the balance grows to (balance + 1,50,000) x 1.071.
+  let b = 0;
+  for (let y = 1; y <= 15; y++) {
+    b = (b + 150000) * 1.071;
+    near(v.growth[y].balance, b, 0.006, `balance in year ${y}`);
+    assert.equal(v.growth[y].deposited, 150000 * y);
+  }
+  assert.deepEqual(v.growth[0], { year: 0, balance: 0, deposited: 0 });
+  assert.equal(v.maturityYear, null);
+  const ext = run('ppf-calculator', { extensions: 1 });
+  assert.equal(ext.growth.length, 21);
+  assert.equal(ext.maturityYear, 15);
+  assert.equal(chartModel(toolOf('ppf-calculator').output.chart, ext, fmtIn('en', 'INR'), 'en').marks[0].text, 'Original maturity: 15');
+});
