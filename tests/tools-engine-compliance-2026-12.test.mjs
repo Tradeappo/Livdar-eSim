@@ -141,3 +141,29 @@ test('display rounding uses the decimal the engine meant; small quantities keep 
   const ja = results(localizeTool(engineToolBySlug('japanese-era-converter'), 'ja'));
   assert.ok(ja.every((e) => !/1,9\d\d|2,0\d\d/.test(e.inputText)), ja.map((e) => e.inputText).join(' / '));
 });
+
+test('localized pages: era readings in Hangul, unit words in the plural, the Brazilian milheiro', async () => {
+  const { localizeTool } = await import('../lib/tools-engine/i18n/client.js');
+  const rn = (tool, input) => runTool(tool, { ...resolveDefaults(tool, { today: '2026-12-26', localZone: 'Europe/Bucharest' }), ...input });
+  // Korean reads the era name in Hangul; English and Japanese keep the engine's text.
+  const era = engineToolBySlug('japanese-era-converter');
+  assert.equal(rn(localizeTool(era, 'ko'), { mode: 'fromYear', year: 1990 }).values.headline, '平成2年 (헤이세이 2년)');
+  assert.equal(rn(localizeTool(era, 'ko'), { mode: 'fromYear', year: 1989 }).values.headline, '昭和64年 (쇼와 64년) / 平成元年 (헤이세이 원년)');
+  assert.equal(rn(era, { mode: 'fromYear', year: 1990 }).values.headline, '平成2年 (Heisei 2)');
+  assert.equal(rn(localizeTool(era, 'ja'), { mode: 'fromYear', year: 1990 }).values.headline, '平成2年 (Heisei 2)');
+  // A unit that is a word takes the plural of the number (Intl plural rules).
+  assert.equal(formatValue('qty', { n: 1, u: 'US cup' }, { locale: 'es' }), '1 taza EE. UU.');
+  assert.equal(formatValue('qty', { n: 1.5, u: 'US cup' }, { locale: 'es' }), '1,5 tazas EE. UU.');
+  assert.equal(formatValue('qty', { n: 1.5, u: 'US cup' }, { locale: 'fr' }).replace(/\s/g, ' '), '1,5 tasse US');
+  assert.equal(formatValue('qty', { n: 2, u: 'US cup' }, { locale: 'fr' }).replace(/\s/g, ' '), '2 tasses US');
+  assert.equal(formatValue('qty', { n: 2, u: 'US cup' }, { locale: 'de' }), '2 US-Cups');
+  assert.equal(formatValue('qty', { n: 2, u: 'US cup' }), '2 US cup');
+  // Miles in Brazil are priced per thousand: (450 - 80) / 30,000 x 1,000 = 12.33.
+  const pts = engineToolBySlug('points-value-calculator');
+  const en = rn(pts, {});
+  assert.equal(en.values.centsPerPoint, 1.23);
+  assert.equal(en.values.perThousand, 12.33);
+  const pt = localizeTool(pts, 'pt');
+  assert.equal(pt.output.headline.path, 'perThousand');
+  assert.equal(pt.output.headline.label, 'Valor do milheiro');
+});
