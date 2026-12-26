@@ -52,3 +52,22 @@ test('turbo-size-calculator: table over several rpm points', () => {
   assert.equal(m.values.rows[0].airflow.u, 'kg/s');
   near(m.values.rows[0].airflow.n, (215 * 335 * 12) / 3600000, 1e-12);
 });
+
+test('power-analysis-calculator: table of power against the sample size per group', () => {
+  // By hand at 64 per group, d = 0.5, two sided α = 0.05: z = 1.959964, Guenther's
+  // correction z² / 4 = 0.960365, d √((64 - 0.960365) / 2) - z = 0.847162, and
+  // Φ(0.847162) = 0.79955 + 0.7162 x (0.80234 - 0.79955) = 0.80155 from the
+  // normal table rows 0.84 and 0.85, so about 80.15%.
+  const r = run('power-analysis-calculator');
+  assert.ok(r.ok);
+  assert.equal(r.values.perGroup, 64);
+  const rows = r.values.rows;
+  assert.deepEqual(rows.map((x) => x.n), [16, 32, 48, 64, 80, 96, 128, 192]);
+  near(rows.find((x) => x.n === 64).power.n, 80.155, 0.005);
+  assert.equal(rows.find((x) => x.n === 64).total, 128);
+  // Power mode: the row at the entered n repeats the headline.
+  const p = run('power-analysis-calculator', { mode: 'power', n: 30 });
+  near(p.values.rows.find((x) => x.n === 30).power.n, p.values.result.n, 1e-12);
+  // Power rises with the sample size.
+  for (let i = 1; i < rows.length; i += 1) assert.ok(rows[i].power.n > rows[i - 1].power.n);
+});
