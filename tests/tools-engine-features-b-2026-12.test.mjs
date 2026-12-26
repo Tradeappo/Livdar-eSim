@@ -212,3 +212,35 @@ test('kva-calculator: kVA from kW and the power factor', () => {
   assert.deepEqual(run('kva-calculator', { kw: 999 }).values, run('kva-calculator').values);
   assert.equal(engineToolBySlug('kva-calculator').inputs.find((i) => i.name === 'find').default, 'kva');
 });
+
+test('electricity-cost-calculator: kWh from the appliance power, hours a day and days', () => {
+  // 1,000 W x 2 h x 30 days / 1,000 = 60 kWh; at 0.28 that is 16.80.
+  let r = run('electricity-cost-calculator', { mode: 'appliance', watts: 1000, hoursPerDay: 2, days: 30, tariff: 0.28, fixedFee: 0 });
+  near(r.values.kwhUsed, 60);
+  near(r.values.total, 16.8);
+  // A 5,500 W shower for half an hour a day: 5.5 kW x 0.5 h x 30 = 82.5 kWh;
+  // at 0.85 that is 70.125, so 70.13. With a standing charge of 0.40 a day the
+  // bill is 70.13 + 12.00 = 82.13 and the all-in price 82.125 / 82.5 = 0.9955.
+  r = run('electricity-cost-calculator', { mode: 'appliance', watts: 5500, hoursPerDay: 0.5, days: 30, tariff: 0.85, fixedFee: 0 });
+  near(r.values.kwhUsed, 82.5);
+  near(r.values.total, 70.13);
+  r = run('electricity-cost-calculator', { mode: 'appliance', watts: 5500, hoursPerDay: 0.5, days: 30, tariff: 0.85, fixedFee: 0.4 });
+  near(r.values.total, 82.13);
+  near(r.values.perKwh, 0.9955);
+  assert.equal(run('electricity-cost-calculator', { mode: 'appliance', hoursPerDay: 25 }).errorCode, 'above_max');
+  // The default (250 kWh x 0.28 = 70.00) is unchanged, and the appliance
+  // fields change nothing while the kWh are entered directly.
+  r = run('electricity-cost-calculator');
+  near(r.values.total, 70);
+  assert.equal(r.values.kwhUsed, null);
+  assert.deepEqual(run('electricity-cost-calculator', { watts: 50, hoursPerDay: 9 }).values, r.values);
+  assert.deepEqual(run('electricity-cost-calculator', { mode: 'appliance', kwh: 9999 }).values, run('electricity-cost-calculator', { mode: 'appliance' }).values);
+  const tool = engineToolBySlug('electricity-cost-calculator');
+  const langs = entries('electricity-cost-calculator');
+  assert.deepEqual(langs.map(([l]) => l).sort(), ['de', 'pl', 'pt']);
+  for (const [lang, e] of langs) {
+    assert.ok(e.labels?.mode && e.labels?.watts && e.labels?.hoursPerDay && e.out?.kwhUsed, lang);
+    assert.deepEqual(Object.keys(e.options?.mode || {}).sort(), ['appliance', 'kwh'], lang);
+    assert.equal(e.method.length, tool.method.length, `${lang} method`);
+  }
+});
