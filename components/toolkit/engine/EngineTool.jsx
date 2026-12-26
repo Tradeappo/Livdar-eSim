@@ -15,7 +15,7 @@ import { resolveDefaults, resultFor } from '../../../lib/tools-engine/run-core.j
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
-import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
+import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
@@ -340,7 +340,7 @@ function ResultView({ tool, result, t }) {
   return (
     <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
-        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? t.notMeaningful : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
         {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
