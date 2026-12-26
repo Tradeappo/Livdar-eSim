@@ -32,7 +32,7 @@ function savedTargets() {
   try { return JSON.parse(window.localStorage.getItem(COMPARE_KEY) || '[]').filter(isCurrencyCode); } catch { return []; }
 }
 
-export default function CurrencyCompare({ amount, from, lang = 'en' }) {
+export default function CurrencyCompare({ amount, from, lang = 'en', hidden = false }) {
   const w = WORDS[lang] || WORDS.en;
   const locale = INTL[lang] || 'en-GB';
   // The server and the first render in the browser show the same default list (no hydration mismatch);
@@ -53,7 +53,7 @@ export default function CurrencyCompare({ amount, from, lang = 'en' }) {
   if (!Number.isFinite(amount)) return null;
 
   return (
-    <details className="tk-fold tk-fx">
+    <details className="tk-fold tk-fx" aria-hidden={hidden ? 'true' : undefined} style={hidden ? { visibility: 'hidden' } : undefined}>
       <summary><h3>{w.title}</h3></summary>
       <div className="tk-fold-body">
         {hasRate(from) ? (

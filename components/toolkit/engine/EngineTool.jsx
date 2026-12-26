@@ -331,14 +331,14 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
-function ResultView({ tool, result, t }) {
+function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = outputFor(tool.output, result.input);
   // 'term' values are keys the tool names in its own words (tool.terms).
   const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (
-    <Result title={t.resultOf(tool.name)}>
+    <Result title={t.resultOf(tool.name)} hidden={hidden}>
       <div className="tk-stats">
         {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
         {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
@@ -448,10 +448,12 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // own chunk. Until then the result is the one the server rendered, as long
   // as the form still holds the state that result was computed for.
   const [fn, setFn] = useState(() => engineNow(tool));
+  const [engineError, setEngineError] = useState(false);
   useEffect(() => {
     if (fn) return undefined;
     let live = true;
-    loadEngine(tool).then((f) => { if (live) setFn(() => f); });
+    // A chunk that cannot load (offline, a stale deploy) says so instead of leaving the tool blank.
+    loadEngine(tool).then((f) => { if (live) setFn(() => f); }, () => { if (live) setEngineError(true); });
     return () => { live = false; };
   }, [tool, fn]);
 
@@ -494,6 +496,11 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // the closed "More options" opens it: an error is never out of sight.
   const hiddenError = errorField && !shown(errorField) ? errorField : null;
   const advancedError = Boolean(errorField && errorField.advanced && shown(errorField));
+  // The browser changed the form (today's date, a saved currency) before the
+  // engine chunk arrived: the server's result keeps its place, hidden, until
+  // the new one is computed, so the page below the tool does not jump.
+  const holding = !result && !fn && !engineError && Boolean(initial && initial.ok) && !tool.random;
+  const shownResult = result || (holding ? initial : null);
   useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
@@ -512,10 +519,11 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
           <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
         </div>
       ) : null}
-      {result && result.ok && (settled || !tool.random) ? <ResultView tool={tool} result={result} t={t} /> : null}
-      {result && result.ok && tool.output.headline?.format === 'money' && result.input.currency ? (
-        <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
+      {shownResult && shownResult.ok && (settled || !tool.random) ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} /> : null}
+      {shownResult && shownResult.ok && tool.output.headline?.format === 'money' && shownResult.input.currency ? (
+        <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} />
       ) : null}
+      {engineError && !result ? <Notice tone="bad">{t.msg('engine_unavailable')}</Notice> : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
       {hiddenError ? <Notice tone="bad"><strong>{hiddenError.label}</strong> {t.msg(result.errorCode) || t.checkValue}</Notice> : null}
       {tool.needsPlaces && !places && !placesError ? (
