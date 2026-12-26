@@ -427,3 +427,20 @@ test('HELOC calculator: a step chart of the payment over the draw and repayment 
   assert.equal(m.marks.length, 1);
   assert.equal(m.aria, 'Monthly payment: €354.17 (Year 1), €433.91 (Year 30). Repayment starts: 10.');
 });
+
+test('chart: an x mark name moves to the bottom when the data fills the top; names stack only when they overlap', () => {
+  const chart = (kind, marks) => ({ label: 'P', path: 'rows', kind, x: { path: 'x', label: 'Year', format: 'int' }, series: [{ path: 'a', label: 'A', format: 'money' }], marks });
+  const fmt = fmtIn('en');
+  // A payment that steps up near the top of the axis just after the mark.
+  const high = Array.from({ length: 30 }, (_, i) => ({ x: i + 1, a: i < 10 ? 350 : 480 }));
+  const m1 = chartModel(chart('step', [{ path: 'm', label: 'Change' }]), { rows: high, m: 10 }, fmt, 'en');
+  assert.deepEqual([m1.marks[0].v, m1.marks[0].row, m1.marks[0].side], ['bottom', 0, 'right']);
+  // A rising line leaves the top free on the left: two names close together stack.
+  const rising = Array.from({ length: 31 }, (_, i) => ({ x: i, a: (100 * i) / 30 }));
+  const two = [{ path: 'm', label: 'One' }, { path: 'n', label: 'Two' }];
+  const m2 = chartModel(chart('line', two), { rows: rising, m: 3, n: 5 }, fmt, 'en');
+  assert.deepEqual(m2.marks.map((k) => [k.v, k.row]), [['top', 0], ['top', 1]]);
+  // Far apart, they share the top row (the one past 60% of the width writes its name to the left).
+  const m3 = chartModel(chart('line', two), { rows: rising, m: 3, n: 20 }, fmt, 'en');
+  assert.deepEqual(m3.marks.map((k) => [k.v, k.row, k.side]), [['top', 0, 'right'], ['top', 0, 'left']]);
+});

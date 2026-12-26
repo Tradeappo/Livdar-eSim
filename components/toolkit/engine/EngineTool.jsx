@@ -326,8 +326,8 @@ function ChartView({ chart, values, fv, lang }) {
             {m.lines.map((l) => (l.dots ? <g key={'d' + l.path}><path d={l.dots} stroke="#ffffff" strokeWidth="12" strokeLinecap="round" style={stroke} /><path d={l.dots} stroke={l.color} strokeWidth="8" strokeLinecap="round" style={stroke} /></g> : null))}
           </svg>
           {m.marks.map((k) => (
-            <span key={'t' + k.path} className={`tk-engine-chart-mark is-${k.axis === 'x' ? k.side : `y is-${k.side}`}`} aria-hidden="true"
-              style={k.axis === 'x' ? { left: `${k.left}%`, top: `${k.row * 1.4}em` } : { top: `${k.top}%` }}>{k.text}</span>
+            <span key={'t' + k.path} className={`tk-engine-chart-mark is-${k.axis === 'x' ? `${k.side} is-${k.v}` : `y is-${k.side}`}`} aria-hidden="true"
+              style={k.axis === 'x' ? { left: `${k.left}%`, [k.v === 'bottom' ? 'bottom' : 'top']: `${k.row * 1.4}em` } : { top: `${k.top}%` }}>{k.text}</span>
           ))}
         </div>
         <div className="tk-engine-chart-x" aria-hidden="true">

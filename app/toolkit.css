@@ -550,6 +550,7 @@
 .tk-engine-chart-mark { position: absolute; margin-top: 3px; padding: 0 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.88); font-weight: 700; color: var(--ink); white-space: nowrap; }
 .tk-engine-chart-mark.is-right { margin-left: 3px; }
 .tk-engine-chart-mark.is-left { margin-left: -3px; transform: translateX(-100%); }
+.tk-engine-chart-mark.is-bottom { margin-top: 0; margin-bottom: 3px; }
 .tk-engine-chart-mark.is-y { margin-top: -3px; transform: translateY(-100%); }
 .tk-engine-chart-mark.is-y.is-start { left: 0; }
 .tk-engine-chart-mark.is-y.is-end { right: 0; }
