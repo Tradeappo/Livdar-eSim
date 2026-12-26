@@ -353,7 +353,7 @@ function ResultView({ tool, result, t }) {
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.table ? (
-        <div className="tk-engine-table-wrap">
+        <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
           <table className="tk-engine-table">
             <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
             <tbody>
