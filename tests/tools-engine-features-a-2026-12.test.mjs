@@ -753,3 +753,19 @@ test('millionaire calculator: balance by age chart with the target line', () => 
   assert.equal(late.byAge[late.byAge.length - 1].age, 56);
   assert.equal(late.lateAge, 45);
 });
+
+test('opportunity cost calculator: both values and the money put in, year by year', () => {
+  const v = run('opportunity-cost-calculator');
+  assert.deepEqual(shown('opportunity-cost-calculator', v), ['59014.54', '59014.54', '0', '30000', '29014.54']);
+  // 30,000 at 7% a year, against money spent: 30,000 x 1.07^y and 0.
+  assert.equal(v.yearly.length, 11);
+  for (const y of [0, 5, 10]) near(v.yearly[y].alt, 30000 * 1.07 ** y, 0.006, `alternative, year ${y}`);
+  assert.ok(v.yearly.every((r) => r.choice === 0 && r.spent === 30000));
+  assert.equal(v.yearly[10].alt - v.yearly[10].choice, v.cost);
+  // 200 a month at 7% / 12 against 2%: the money put in grows by 2,400 a year.
+  const m = run('opportunity-cost-calculator', { mode: 'monthly', amount: 200, choicePct: 2 });
+  assert.deepEqual(m.yearly[0], { year: 0, alt: 0, choice: 0, spent: 0 });
+  near(m.yearly[1].alt, (200 * ((1 + 0.07 / 12) ** 12 - 1)) / (0.07 / 12), 0.006, 'alternative after a year');
+  near(m.yearly[1].choice, (200 * ((1 + 0.02 / 12) ** 12 - 1)) / (0.02 / 12), 0.006, 'choice after a year');
+  assert.equal(m.yearly[3].spent, 7200);
+});
