@@ -553,3 +553,14 @@ test('exponential growth calculator: solve for the rate or the periods from a fi
   assert.equal(slow.curve[40].t, 10);
   assert.equal(chartModel(tool.output.chart, slow, fmtIn('en'), 'en').marks.length, 0);
 });
+
+test('chart: on a phone the thinned x ticks keep the round values', () => {
+  const chart = { label: 'B', path: 'rows', kind: 'line', x: { path: 'x', label: 'Year', format: 'num1' }, series: [{ path: 'a', label: 'A', format: 'money' }] };
+  const visible = (rows) => chartModel(chart, { rows }, fmtIn('en'), 'en').xTicks.filter((t) => !t.minor).map((t) => t.v);
+  // 0 to 2.83 years by 0.5: 0, 1 and 2 stay; 0, 2, 4, 6, 8, 10: 0, 4 and 8; 1 to 6: 2, 4 and 6.
+  assert.deepEqual(visible([{ x: 0, a: 5 }, { x: 1, a: 3 }, { x: 2, a: 1 }, { x: 2.83, a: 0 }]), [0, 1, 2]);
+  assert.deepEqual(visible([{ x: 0, a: 1 }, { x: 10, a: 2 }]), [0, 4, 8]);
+  assert.deepEqual(visible([1, 2, 3, 4, 5, 6].map((x) => ({ x, a: x }))), [2, 4, 6]);
+  // Five ticks or fewer: all of them.
+  assert.deepEqual(visible([{ x: 0, a: 1 }, { x: 30, a: 2 }]), [0, 10, 20, 30]);
+});
