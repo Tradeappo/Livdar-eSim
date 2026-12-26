@@ -110,7 +110,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
                 {t.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}
               </ul>
               <p>{t.data}</p>
-              <p className="tk-reviewed">{U.reviewed} <time dateTime={REVIEWED}>{reviewed}</time>.</p>
+              <p className="tk-reviewed">{U.reviewed}{lang === 'ja' ? '：' : ' '}<time dateTime={REVIEWED}>{reviewed}</time>{lang === 'ja' ? '' : '.'}</p>
             </Fold>
           </div>
 
