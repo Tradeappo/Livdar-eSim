@@ -332,10 +332,13 @@ function CodeVisual({ value, label, file }) {
 }
 
 // A result table. A column marked `hideEmpty` is left out when no row has a
-// value in it; a column with `labelPath` takes its heading from the values
-// (formatted with `labelFormat`), so a grid can name the rates it shows.
+// value in it, and so is a whole table marked `hideEmpty` that has no rows; a
+// column with `labelPath` takes its heading from the values (formatted with
+// `labelFormat`), so a grid can name the rates it shows.
+const tableRows = (table, values) => pick(values, table.path) || [];
+const tableShown = (table, values) => !table.hideEmpty || tableRows(table, values).length > 0;
 function ResultTable({ table, values, fv, label }) {
-  const rows = pick(values, table.path) || [];
+  const rows = tableRows(table, values);
   const columns = table.columns.filter((c) => !c.hideEmpty || rows.some((r) => r?.[c.path] != null));
   const head = (c) => (c.labelPath && pick(values, c.labelPath) != null ? fv(c.labelFormat || 'text', pick(values, c.labelPath)) : c.label);
   return (
@@ -373,8 +376,8 @@ function ResultView({ tool, result, t, hidden = false }) {
       ) : null}
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
-      {o.table ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
-      {(o.tables || []).map((tb) => (
+      {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
+      {(o.tables || []).filter((tb) => tableShown(tb, values)).map((tb) => (
         <figure key={tb.path} className="tk-engine-bars">
           <figcaption>{tb.label}</figcaption>
           <ResultTable table={tb} values={values} fv={fv} label={tb.label} />
