@@ -193,3 +193,22 @@ test('discount-calculator: solve backwards for the original price or the discoun
     assert.equal(e.method.length, tool.method.length, `${lang} method`);
   }
 });
+
+test('kva-calculator: kVA from kW and the power factor', () => {
+  // S = P / pf: 40 kW at 0.8 is 50 kVA; Q = √(50² - 40²) = 30 kvar; three phase
+  // at 400 V the line current is 50,000 / (√3 x 400) = 72.17 A.
+  const r = run('kva-calculator', { find: 'fromKw', phase: 'three', volts: 400, kw: 40, pf: 0.8 });
+  near(r.values.result.n, 50, 1e-6);
+  near(r.values.kvar.n, 30, 1e-4);
+  near(r.values.amps.n, 50000 / (Math.sqrt(3) * 400), 1e-4);
+  // Single phase, 2 kW at a power factor of 1 at 230 V: 2 kVA, 2,000 / 230 = 8.6957 A.
+  const s = run('kva-calculator', { find: 'fromKw', phase: 'single', volts: 230, kw: 2, pf: 1 });
+  near(s.values.result.n, 2, 1e-6);
+  near(s.values.amps.n, 2000 / 230, 1e-4);
+  assert.equal(run('kva-calculator', { find: 'fromKw', pf: 0 }).errorCode, 'division_by_zero');
+  // The default (√3 x 400 x 100 / 1,000 = 69.28 kVA) is unchanged, and the kW
+  // field changes nothing while kVA is found from volts and amps.
+  near(run('kva-calculator').values.result.n, 69.282, 1e-6);
+  assert.deepEqual(run('kva-calculator', { kw: 999 }).values, run('kva-calculator').values);
+  assert.equal(engineToolBySlug('kva-calculator').inputs.find((i) => i.name === 'find').default, 'kva');
+});
