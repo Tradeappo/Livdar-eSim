@@ -143,7 +143,7 @@
 .tk-result-pending { min-height: 21rem; }
 .tk-error { font-size: 0.79rem; font-weight: 700; color: var(--bad); }
 
-.tk input[type="text"], .tk input[type="date"], .tk select {
+.tk input[type="text"], .tk input[type="date"], .tk .tk-list input[type="time"], .tk select {
   width: 100%; min-width: 0; height: 48px; padding: 0 14px; font: inherit; font-size: 1rem; font-weight: 500; color: var(--ink);
   background-color: var(--field); border: 1px solid var(--line-strong); border-radius: 11px; outline: none; -webkit-appearance: none; appearance: none;
 }
@@ -151,7 +151,7 @@
 .tk input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .tk input::placeholder { color: var(--faint); }
 .tk select { padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; text-overflow: ellipsis; }
-.tk input[type="text"]:focus, .tk input[type="date"]:focus, .tk select:focus { background-color: #ffffff; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(8, 121, 83, 0.14); }
+.tk input[type="text"]:focus, .tk input[type="date"]:focus, .tk .tk-list input[type="time"]:focus, .tk select:focus { background-color: #ffffff; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(8, 121, 83, 0.14); }
 .tk .has-error input, .tk .has-error select { border-color: var(--bad); background-color: #fef2f2; }
 .tk-input-wrap { position: relative; display: flex; align-items: center; }
 .tk-input-wrap input { padding-right: 4.6em; }
@@ -518,6 +518,10 @@
 .tk-place-kind { flex: none; min-width: 42px; padding: 3px 6px; border-radius: 7px; background: var(--tile); font-size: 0.74rem; font-weight: 800; text-align: center; }
 .tk-locate { justify-self: start; }
 .tk-engine-row { grid-template-columns: minmax(0, 1fr) 36px; align-items: end; }
+/* A list with many fields per row takes the full form width (field.wide). */
+@media (min-width: 760px) {
+  .tk-grid-2 > .tk-list-wide { grid-column: 1 / -1; }
+}
 .tk-engine-lines, .tk-engine-assumptions { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .tk-engine-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #ffffff; font-size: 0.9rem; }
 .tk-engine-assumptions li { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }

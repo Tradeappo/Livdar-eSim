@@ -64,11 +64,11 @@ export function TextInput({ label, value, onChange, error, hint, name, type = 't
   );
 }
 
-export function DateInput({ label, value, onChange, error, hint, name, min, max }) {
+export function DateInput({ label, value, onChange, error, hint, name, min, max, type = 'date' }) {
   return (
     <Field label={label} hint={hint} error={error}>
       {({ id, describedBy, invalid }) => (
-        <input id={id} name={name} type="date" value={value} min={min} max={max} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />
+        <input id={id} name={name} type={type} value={value} min={min} max={max} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />
       )}
     </Field>
   );

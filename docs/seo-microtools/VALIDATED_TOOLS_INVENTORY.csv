@@ -992,3 +992,8 @@ QP003,lawn-mowing-calculator,Lawn Mowing Calculator,EVERYDAY,khLawnMowing,APPROV
 QP004,roof-snow-load-calculator,Roof Snow Load Calculator,EVERYDAY,khSnowLoad,HOLD,regulated,false,risk.reviewed,false,
 QP005,phase-shift-calculator,Phase Shift Calculator,EVERYDAY,khPhaseShift,APPROVED,low,true,,true,
 QP006,shower-cost-calculator,Shower Cost Calculator,EVERYDAY,khShowerCost,APPROVED,low,true,,true,
+LA001,old-currency-to-euro-converter,Old Currency to Euro Converter,EVERYDAY,l1OldCurrency,HOLD,low,true,,false,
+LA002,early-payment-discount-calculator,Early Payment Discount Calculator,EVERYDAY,l1EarlyPayment,HOLD,low,true,,false,
+LA003,freight-class-calculator,Freight Class Calculator,EVERYDAY,l1FreightClass,HOLD,low,true,,false,
+LA004,time-until-calculator,Time Until Calculator,EVERYDAY,l1TimeUntil,HOLD,low,true,,false,
+LA005,time-card-calculator,Time Card Calculator,EVERYDAY,l1TimeCard,HOLD,low,true,,false,

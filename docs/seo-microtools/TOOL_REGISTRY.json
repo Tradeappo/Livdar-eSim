@@ -55351,6 +55351,236 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "LA001",
+      "slug": "old-currency-to-euro-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "finance",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1OldCurrency",
+      "riskClass": "low",
+      "name": "Old Currency to Euro Converter",
+      "title": "Old Currency to Euro Converter: Marks, Francs, Lire | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "oldCurrency",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "direction",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "inflation-calculator",
+        "money-counter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA002",
+      "slug": "early-payment-discount-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "finance",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1EarlyPayment",
+      "riskClass": "low",
+      "name": "Early Payment Discount Calculator",
+      "title": "Early Payment Discount Calculator: 2/10 Net 30 | LIVDAR",
+      "inputs": [
+        {
+          "name": "invoice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "discount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "discountDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "netDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "loanRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "discount-calculator",
+        "late-payment-interest-calculator",
+        "apr-apy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA003",
+      "slug": "freight-class-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "work",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1FreightClass",
+      "riskClass": "low",
+      "name": "Freight Class Calculator",
+      "title": "Freight Class Calculator: Density and NMFC Class | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pieces",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dimensional-weight-calculator",
+        "pallet-calculator",
+        "container-loading-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA004",
+      "slug": "time-until-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "everyday",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1TimeUntil",
+      "riskClass": "low",
+      "name": "Time Until Calculator",
+      "title": "Time Until Calculator: How Long Until or Since | LIVDAR",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "zone",
+          "type": "zone",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "days-between-dates-calculator",
+        "time-calculator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA005",
+      "slug": "time-card-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "work",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1TimeCard",
+      "riskClass": "low",
+      "name": "Time Card Calculator",
+      "title": "Time Card Calculator: Weekly Hours, Breaks and Pay | LIVDAR",
+      "inputs": [
+        {
+          "name": "shifts",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overtimeAfter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rounding",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "work-hours-calculator",
+        "overtime-calculator",
+        "decimal-hours-converter"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

@@ -158,7 +158,7 @@ function ListInput({ field, rows, onChange, errorField, t }) {
   const full = field.maxItems !== undefined && rows.length >= field.maxItems;
   const min = field.minItems || 0;
   return (
-    <fieldset className="tk-list">
+    <fieldset className={field.wide ? 'tk-list tk-list-wide' : 'tk-list'}>
       <legend>{field.label}</legend>
       {rows.map((row, idx) => (
         <div className="tk-card tk-engine-row" key={idx}>
@@ -168,6 +168,7 @@ function ListInput({ field, rows, onChange, errorField, t }) {
               const label = `${i.label}`;
               if (i.type === 'select') return <Select key={i.name} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
               if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
+              if (i.type === 'time') return <DateInput key={i.name} type="time" label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && (t.msg('invalid_time') || t.checkValue)} />;
               return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} />;
             })}
           </div>
