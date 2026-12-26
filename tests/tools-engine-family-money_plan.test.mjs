@@ -12,16 +12,17 @@ test('rent affordability: 30%, 40x and 50/30/20 rules', () => {
   // 60,000 / 12 = 5,000; 30% = 1,500; 40x: 60,000 / 40 = 1,500; needs: 2,500 - 300 - 600 = 1,600.
   const v = mpRentAffordability({ income: 60000, period: 'year', debts: 300, rule: 'pct30', otherNeeds: 600, targetRent: 0 }).values;
   assert.deepEqual([v.maxRent, v.yearlyRent, v.sharePct, v.shareWithDebts, v.grossMonthly], [1500, 18000, 30, 36, 5000]);
-  assert.deepEqual(v.table.map((r) => [r.rule, r.maxRent]), [['pct30', 1500], ['x40', 1500], ['needs', 1600]]);
+  // No take-home pay: the 50/30/20 row (2,500 - 300 - 600 = 1,600 on gross) is left out of the table.
+  assert.deepEqual(v.table.map((r) => [r.rule, r.maxRent]), [['pct30', 1500], ['x40', 1500]]);
   assert.equal(v.incomeForTarget, null, 'no target rent: hidden');
-  assert.equal(v.table[2].basis, null);
+  assert.equal(v.table[1].basis, null);
   assert.equal(v.guarantorIncome, null);
   assert.equal(v.table[0].incomeNeeded, null);
   // NYC: 2,800 x 40 = 112,000; guarantor 80x = 224,000; 95,000 / 40 = 2,375.
   const n = mpRentAffordability({ income: 95000, period: 'year', debts: 0, rule: 'x40', otherNeeds: 600, targetRent: 2800 }).values;
   assert.deepEqual([n.maxRent, n.incomeForTarget, n.guarantorIncome, n.targetSharePct], [2375, 112000, 224000, 35.37]);
   assert.equal(n.table[0].incomeNeeded, 112000, '30% rule: 2,800 / 0.3 x 12');
-  assert.deepEqual(n.table.map((r) => r.basis), ['gross', 'gross', 'takeHome']);
+  assert.deepEqual(n.table.map((r) => r.basis), ['gross', 'gross']);
   assert.equal(n.takeHomeForTarget, null);
   // 50/30/20 on take-home: 3,300 x 0.5 - 250 - 700 = 700; (1,400 + 250 + 700) / 0.5 x 12 = 56,400.
   const b = mpRentAffordability({ income: 4200, period: 'month', debts: 250, rule: 'needs', netMonthly: 3300, otherNeeds: 700, targetRent: 1400 }).values;
