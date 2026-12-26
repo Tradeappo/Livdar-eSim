@@ -814,3 +814,21 @@ test('retirement runway calculator: savings left by year until they run out', ()
   assert.equal(long.years, 250);
   assert.ok(long.drawdown.length <= 62 && long.drawdown[long.drawdown.length - 1].balance === 0);
 });
+
+test('FIRE calculator: savings chart on the way to the FIRE number', () => {
+  const v = run('fire-calculator');
+  assert.deepEqual(shown('fire-calculator', v), ['750000', '21', '700000']);
+  // 50,000 growing 4% a year with 20,000 added after growth: closed form.
+  const at = (y) => 50000 * 1.04 ** y + (20000 * (1.04 ** y - 1)) / 0.04;
+  assert.equal(v.growth.length, 22);
+  near(v.growth[10].savings, at(10), 0.006, 'savings after 10 years');
+  assert.ok(at(20) < 750000 && at(21) >= 750000);
+  assert.deepEqual(v.growth[21], { year: 21, savings: Math.round(at(21) * 100) / 100, paidIn: 470000 });
+  const m = chartModel(toolOf('fire-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.deepEqual(m.marks.map((k) => k.text), ['FIRE number: €750,000.00', 'Reached in year: 21']);
+  // Never reached within 100 years: every other year, the target still drawn.
+  const never = run('fire-calculator', { annualContribution: 0, savings: 1000, realReturnPct: 0 });
+  assert.equal(never.years, null);
+  assert.deepEqual([never.growth.length, never.growth[1].year, never.growth[50].year], [51, 2, 100]);
+  assert.equal(chartModel(toolOf('fire-calculator').output.chart, never, fmtIn('en'), 'en').marks.length, 1);
+});
