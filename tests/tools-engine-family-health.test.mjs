@@ -72,7 +72,8 @@ test('bmr: Mifflin-St Jeor and Harris-Benedict revised', () => {
 test('tdee: BMR x FAO/WHO/UNU PAL', () => {
   const v = hlTdee({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65, activity: 'p153' }).values;
   // 1345.25 x 1.53 = 2058.2; x 1.76 = 2367.6
-  assert.deepEqual([v.tdee, v.bmr, v.pal, v.activityKcal, v.tdeeKj], [2058, 1345, 1.53, 713, 8611]);
+  // kJ from the unrounded energy (2,058.2 kcal x 4.184), as the BMR tool converts.
+  assert.deepEqual([v.tdee, v.bmr, v.pal, v.activityKcal, v.tdeeKj], [2058, 1345, 1.53, 713, 8612]);
   assert.deepEqual(v.table.map((r) => r.kcal), [1883, 2058, 2368, 2691, 3027, 3229]);
   assert.equal(hlTdee({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65, activity: 'custom', palCustom: 2 }).values.tdee, 2691);
   assert.throws(() => hlTdee({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65, activity: 'custom', palCustom: 3 }), code('above_max', 'palCustom'));
