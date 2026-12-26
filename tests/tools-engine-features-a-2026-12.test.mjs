@@ -498,3 +498,58 @@ test('mortgage points calculator: net gain chart from minus the cost of the poin
   assert.equal(m.yTicks[0].text.startsWith('-€'), true);
   assert.equal(m.aria, 'Net gain with the lower balance: -€6,000.00 (Year 0), +€29,893.23 (Year 30). Payment savings minus points: -€6,000.00 (Year 0), +€29,893.23 (Year 30). Break even: 5.08. Years kept: 10.');
 });
+
+test('exponential growth calculator: solve for the rate or the periods from a final value; curve chart with the doubling time', async () => {
+  const { outputFor } = await import('../lib/tools-engine/run-core.js');
+  const slug = 'exponential-growth-calculator';
+  const tool = toolOf(slug);
+  const v = run(slug);
+  // Today's answer is unchanged.
+  assert.deepEqual([v.value.n, v.doubling, v.halving, v.rows.length, v.solvedRate, v.solvedT], [1628.89462678, 14.2067, null, 11, null, null]);
+  // The rate that doubles 1,000 in 10 periods: 2^(1/10) - 1 = 7.1773%, or ln 2 / 10 = 6.9315% continuously.
+  const rate = run(slug, { solve: 'rate', x1: 2000 });
+  near(rate.solvedRate, (2 ** 0.1 - 1) * 100, 0.00006, 'rate');
+  near(run(slug, { solve: 'rate', x1: 2000, model: 'continuous' }).solvedRate, (Math.LN2 / 10) * 100, 0.00006, 'continuous rate');
+  assert.equal(rate.value.n, 2000);
+  assert.equal(rate.doubling, 10);
+  // 1,000 down to 500 in 3 periods: 0.5^(1/3) - 1 = -20.63%, with a half time of 3.
+  const down = run(slug, { solve: 'rate', x1: 500, t: 3 });
+  near(down.solvedRate, (0.5 ** (1 / 3) - 1) * 100, 0.00006, 'decay rate');
+  assert.equal(down.halving, 3);
+  // The periods to reach 2,000 at 5%: ln 2 / ln 1.05 = 14.2067, or ln 2 / 0.05 = 13.8629.
+  near(run(slug, { solve: 't', x1: 2000 }).solvedT, Math.LN2 / Math.log(1.05), 0.00006, 'periods');
+  near(run(slug, { solve: 't', x1: 2000, model: 'continuous' }).solvedT, Math.LN2 / 0.05, 0.00006, 'continuous periods');
+  assert.equal(run(slug, { solve: 't', x1: 1000 }).solvedT, 0);
+  // Out of reach: growth to a smaller value, decay to a larger one, no growth at all, t = 0.
+  const fails = (over) => runTool(tool, { ...resolveDefaults(tool, {}), ...over });
+  assert.deepEqual([fails({ solve: 't', x1: 500 }).errorCode, fails({ solve: 't', x1: 500 }).field], ['below_min', 'x1']);
+  assert.equal(fails({ solve: 't', x1: 3000, rate: -20 }).errorCode, 'above_max');
+  assert.equal(fails({ solve: 't', x1: 3000, rate: 0 }).errorCode, 'above_max');
+  assert.deepEqual([fails({ solve: 'rate', t: 0 }).errorCode, fails({ solve: 'rate', t: 0 }).field], ['below_min', 't']);
+  // The answer leads: the rate or the periods become the headline.
+  assert.equal(outputFor(tool.output, { solve: 'rate' }).headline.path, 'solvedRate');
+  assert.equal(outputFor(tool.output, { solve: 't' }).headline.path, 'solvedT');
+  assert.equal(outputFor(tool.output, { solve: 'value' }).headline.path, 'value');
+  // A field hidden in a mode changes nothing there.
+  const same = (a, b) => assert.equal(JSON.stringify(a), JSON.stringify(b));
+  same(run(slug, { x1: 5000 }), v);
+  same(run(slug, { solve: 'rate', x1: 2000, rate: 12 }), rate);
+  same(run(slug, { solve: 't', x1: 2000, t: 3 }), run(slug, { solve: 't', x1: 2000 }));
+  for (const f of ['rate', 't', 'x1']) assert.ok(tool.inputs.find((i) => i.name === f).showWhen.field === 'solve');
+  // The curve runs on to the doubling time (14.21 periods, after t = 10), with both marked.
+  assert.equal(v.curve.length, 41);
+  near(v.curve[40].t, 14.2067, 0.0001, 'curve end');
+  near(v.curve[40].value.n, 2000, 0.01, 'doubled at the end');
+  assert.equal(v.tMark, 10);
+  const m = chartModel(tool.output.chart, v, fmtIn('en'), 'en');
+  assert.deepEqual(m.marks.map((k) => k.text), ['Doubling time: 14.21', 'After t periods: 10']);
+  // 500 falling 20% for 6 periods: the half time (3.11) comes before t, so the curve ends at t.
+  const decay = run(slug, { x0: 500, rate: -20, t: 6 });
+  assert.equal(decay.curve[40].t, 6);
+  assert.equal(decay.tMark, null);
+  assert.deepEqual(chartModel(tool.output.chart, decay, fmtIn('en'), 'en').marks.map((k) => k.text), ['Half time: 3.11']);
+  // A doubling time far beyond t (0.1% a period) is not drawn.
+  const slow = run(slug, { rate: 0.1 });
+  assert.equal(slow.curve[40].t, 10);
+  assert.equal(chartModel(tool.output.chart, slow, fmtIn('en'), 'en').marks.length, 0);
+});
