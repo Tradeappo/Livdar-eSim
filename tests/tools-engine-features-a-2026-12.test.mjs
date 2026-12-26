@@ -854,3 +854,21 @@ test('debt consolidation calculator: debt left over time on both paths', () => {
   assert.deepEqual(b[b.length - 1], { month: 48, now: 0, loan: 0 });
   assert.equal(b.find((x) => x.month === 47).now, 0);
 });
+
+test('balance transfer calculator: card balance over time on both paths', () => {
+  const v = run('balance-transfer-calculator');
+  assert.deepEqual(shown('balance-transfer-calculator', v), ['1044.94', '1285.72', '240.78', '150', '26', '21', '1400', '343.33']);
+  const b = v.balances;
+  // Rows at 0, 12, the end of the promotion (15), 24 and both payoffs (21, 26).
+  assert.deepEqual(b.map((x) => x.month), [0, 12, 15, 21, 24, 26]);
+  // With the transfer: 5,150 at 0% falls by 250 a month for 15 months.
+  assert.deepEqual([b[0].moved, b[1].moved, b[2].moved], [5150, 2150, 1400]);
+  assert.equal(b[2].moved, v.leftAfterIntro);
+  // Keeping the card: 5,000 at 22% / 12, by the closed form after 12 payments of 250.
+  const r = 0.22 / 12;
+  near(b[1].now, 5000 * (1 + r) ** 12 - (250 * ((1 + r) ** 12 - 1)) / r, 0.006, 'card after a year');
+  assert.deepEqual([b[3].moved, b[5].now, b[5].moved], [0, 0, 0]);
+  assert.equal(v.promoEnds, 15);
+  // No promotion: no mark.
+  assert.equal(run('balance-transfer-calculator', { introMonths: 0 }).promoEnds, null);
+});
