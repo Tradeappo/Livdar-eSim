@@ -71,6 +71,10 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       assert.ok(LOCALIZED_FORMATS.includes(s.format), `${where} format ${s.format}`);
     }
     if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    for (const tb of o.tables || []) {
+      assert.ok(t.tableLabels?.[tb.path], `${where} table ${tb.path}`);
+      for (const c of tb.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    }
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
   }
 });

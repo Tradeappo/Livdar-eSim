@@ -331,6 +331,27 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
+// A result table. A column marked `hideEmpty` is left out when no row has a
+// value in it; a column with `labelPath` takes its heading from the values
+// (formatted with `labelFormat`), so a grid can name the rates it shows.
+function ResultTable({ table, values, fv, label }) {
+  const rows = pick(values, table.path) || [];
+  const columns = table.columns.filter((c) => !c.hideEmpty || rows.some((r) => r?.[c.path] != null));
+  const head = (c) => (c.labelPath && pick(values, c.labelPath) != null ? fv(c.labelFormat || 'text', pick(values, c.labelPath)) : c.label);
+  return (
+    <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
+      <table className="tk-engine-table">
+        <thead><tr>{columns.map((c) => <th key={c.path} scope="col">{head(c)}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i}>{columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
@@ -352,18 +373,13 @@ function ResultView({ tool, result, t, hidden = false }) {
       ) : null}
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
-      {o.table ? (
-        <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
-          <table className="tk-engine-table">
-            <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
-            <tbody>
-              {(pick(values, o.table.path) || []).map((row, i) => (
-                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
+      {o.table ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
+      {(o.tables || []).map((tb) => (
+        <figure key={tb.path} className="tk-engine-bars">
+          <figcaption>{tb.label}</figcaption>
+          <ResultTable table={tb} values={values} fv={fv} label={tb.label} />
+        </figure>
+      ))}
       {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
       {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
       {result.assumptions.length ? (
