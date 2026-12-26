@@ -592,3 +592,21 @@ test('retirement savings calculator: savings by age chart, every year from today
   for (const r of v.rows) assert.deepEqual(v.yearly.find((y) => y.age === r.age), r);
   assert.equal(v.yearly[31].balance, v.nominal);
 });
+
+test('SIP calculator: value and amount invested chart, with the value before costs when there is a yearly cost', () => {
+  const v = run('sip-calculator');
+  assert.deepEqual(shown('sip-calculator', v).slice(0, 4), ['208962.13', '90000', '118962.13', '132.18']);
+  // 500 a month at the start of each month, 10% / 12 a month: after a year
+  // FV = 500 x ((1 + i)^12 - 1) / i x (1 + i).
+  const i = 0.1 / 12;
+  near(v.rows[0].value, (500 * ((1 + i) ** 12 - 1) / i) * (1 + i), 0.006, 'value after a year');
+  assert.deepEqual(v.first, { year: 0, invested: 0, value: 0, gains: 0, beforeCost: null });
+  assert.ok(v.rows.every((r) => !('beforeCost' in r)), 'no third line without a cost');
+  const tool = toolOf('sip-calculator');
+  assert.equal(chartModel(tool.output.chart, v, fmtIn('en'), 'en').legend.length, 2);
+  // With a 1% cost, the value without it is the plan at the full 10%.
+  const c = run('sip-calculator', { costPct: 1 });
+  assert.deepEqual(c.rows.map((r) => r.beforeCost), v.rows.map((r) => r.value));
+  near(c.rows[0].value, (500 * ((1 + 0.09 / 12) ** 12 - 1) / (0.09 / 12)) * (1 + 0.09 / 12), 0.006, 'value after a year at 9%');
+  assert.equal(chartModel(tool.output.chart, c, fmtIn('en'), 'en').legend.length, 3);
+});
