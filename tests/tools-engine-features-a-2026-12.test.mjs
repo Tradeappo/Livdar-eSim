@@ -719,3 +719,16 @@ test('529 calculator: balance chart with the cost of college as a line to reach'
   // No years to save: nothing to chart.
   assert.equal(chartModel(toolOf('529-calculator').output.chart, run('529-calculator', { years: 0 }), fmtIn('en', 'USD'), 'en'), null);
 });
+
+test('chart: an x mark name keeps clear of a y mark name before it keeps clear of the data', () => {
+  const chart = (marks) => ({ label: 'P', path: 'rows', kind: 'line', x: { path: 'x', label: 'Year', format: 'int' }, y: { format: 'numCompact' }, series: [{ path: 'a', label: 'A', format: 'num2' }], marks });
+  // A falling line in the lower half; the y mark's name sits above its line, near the top at the right end
+  // (a y mark at the very top writes its name above the plot, out of the way).
+  const rows = Array.from({ length: 31 }, (_, x) => ({ x, a: 50 - (50 * x) / 30 }));
+  const both = chartModel(chart([{ path: 'cap', label: 'Cap', axis: 'y' }, { path: 'm', label: 'M' }]), { rows, cap: 70, m: 25 }, fmtIn('en'), 'en');
+  assert.equal(both.marks[0].side, 'end');
+  assert.equal(both.marks[1].v, 'bottom');
+  // Without the y mark the top is free.
+  const alone = chartModel(chart([{ path: 'm', label: 'M' }]), { rows, m: 25 }, fmtIn('en'), 'en');
+  assert.equal(alone.marks[0].v, 'top');
+});
