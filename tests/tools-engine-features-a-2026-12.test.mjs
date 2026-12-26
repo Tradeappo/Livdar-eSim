@@ -688,3 +688,18 @@ test('future value calculator: balance and amount paid in chart from the amount 
   near(w.rows[9].balance, 10000 * 1.05 ** 10 + (100 * (1.05 ** 10 - 1)) / i, 0.006, 'year 10 with payments');
   assert.equal(m.aria, 'Balance: €10,000.00 (Year 0), €31,725.26 (Year 10). Paid in to date: €10,000.00 (Year 0), €22,000.00 (Year 10).');
 });
+
+test('expense ratio calculator: chart of the three balances every year', () => {
+  const v = run('expense-ratio-calculator');
+  assert.deepEqual(shown('expense-ratio-calculator', v), ['7046.43', '31650.42', '38696.84', '3906.57', '107', '37930.22', '6279.8', '10000']);
+  // 10,000 at 7% before fees: with a 1% fee each year x 1.07 x 0.99; 0.1%: x 1.07 x 0.999; none: x 1.07.
+  assert.equal(v.growth.length, 21);
+  assert.deepEqual(v.growth[0], { year: 0, balance: 10000, balance2: 10000, noFee: 10000 });
+  for (const y of [1, 10, 20]) {
+    near(v.growth[y].balance, 10000 * (1.07 * 0.99) ** y, 0.006, `this fund, year ${y}`);
+    near(v.growth[y].balance2, 10000 * (1.07 * 0.999) ** y, 0.006, `fund to compare, year ${y}`);
+    near(v.growth[y].noFee, 10000 * 1.07 ** y, 0.006, `no fees, year ${y}`);
+  }
+  // The table keeps every fifth year; the chart has them all.
+  for (const r of v.rows) assert.deepEqual(v.growth[r.year], r);
+});
