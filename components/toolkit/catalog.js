@@ -191,6 +191,11 @@ export const ART = {
   'emi-calculator': { src: toolkitPublic('art/emi-calculator.webp'), w: 200, h: 137 },
   'fd-calculator': { src: toolkitPublic('art/fd-calculator.webp'), w: 200, h: 129 },
   'currency-converter': { src: toolkitPublic('art/currency-converter.webp'), w: 200, h: 129 },
+  'old-currency-to-euro-converter': { src: toolkitPublic('art/old-currency-to-euro-converter.webp'), w: 200, h: 114 },
+  'early-payment-discount-calculator': { src: toolkitPublic('art/early-payment-discount-calculator.webp'), w: 200, h: 149 },
+  'freight-class-calculator': { src: toolkitPublic('art/freight-class-calculator.webp'), w: 200, h: 143 },
+  'time-until-calculator': { src: toolkitPublic('art/time-until-calculator.webp'), w: 200, h: 125 },
+  'time-card-calculator': { src: toolkitPublic('art/time-card-calculator.webp'), w: 200, h: 142 },
   'time-zone-overlap-calculator': { src: toolkitPublic('art/time-zone-overlap-calculator.webp'), w: 161, h: 106 },
 };
 
