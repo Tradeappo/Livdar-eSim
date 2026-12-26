@@ -496,11 +496,12 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // the closed "More options" opens it: an error is never out of sight.
   const hiddenError = errorField && !shown(errorField) ? errorField : null;
   const advancedError = Boolean(errorField && errorField.advanced && shown(errorField));
-  // The browser changed the form (today's date, a saved currency) before the
-  // engine chunk arrived: the server's result keeps its place, hidden, until
-  // the new one is computed, so the page below the tool does not jump.
-  const holding = !result && !fn && !engineError && Boolean(initial && initial.ok) && !tool.random;
-  const shownResult = result || (holding ? initial : null);
+  // The result for the browser's own form is not known yet (today's date or a
+  // saved currency before the engine chunk arrived, a random tool before its
+  // seed is set): the server's result keeps its place, hidden, so the page
+  // below the tool does not jump.
+  const holding = (tool.random && !settled) || (!result && !fn && !engineError);
+  const shownResult = holding ? (result || initial) : result;
   useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
@@ -519,7 +520,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
           <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
         </div>
       ) : null}
-      {shownResult && shownResult.ok && (settled || !tool.random) ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} /> : null}
+      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} /> : null}
       {shownResult && shownResult.ok && tool.output.headline?.format === 'money' && shownResult.input.currency ? (
         <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} />
       ) : null}

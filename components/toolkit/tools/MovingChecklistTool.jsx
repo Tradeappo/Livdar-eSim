@@ -8,10 +8,16 @@ import { restoreTicks, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const LABEL = { overdue: 'Overdue', today: 'Today', upcoming: 'Upcoming', 'done-window': 'Past' };
 
+const STAND_IN_TODAY = '2026-01-01';
+
 export default function MovingChecklistTool() {
   const { box, touch, complete } = useToolAnalytics('moving-checklist-generator');
-  const [today, setToday] = useState('');
-  const [moveDate, setMoveDate] = useState('');
+  // The server and the first render use a stand-in day 70 days before the move,
+  // which gives the same list as the reader's own day, so the checklist keeps its
+  // place (hidden until the browser's date replaces it) and the page does not jump.
+  const [today, setToday] = useState(STAND_IN_TODAY);
+  const [moveDate, setMoveDate] = useState(() => addDays(STAND_IN_TODAY, 70));
+  const [settled, setSettled] = useState(false);
   const [opts, setOpts] = useState({ international: false, from: 'rent', method: 'movers', children: false, pets: false, car: false });
   const [ticked, setTicked] = useState({});
 
@@ -20,6 +26,7 @@ export default function MovingChecklistTool() {
     setToday(t);
     setMoveDate(addDays(t, 70));
     setTicked(restoreTicks(loadLocal(STORAGE_KEYS.movingTicks, null)) || {});
+    setSettled(true);
   }, []);
 
   const result = useMemo(() => (today ? movingChecklist({ moveDate, today, ...opts }) : null), [moveDate, today, opts]);
@@ -37,7 +44,7 @@ export default function MovingChecklistTool() {
   return (
     <div className="tk-tool" ref={box}>
       <div className="tk-inputs">
-        <DateInput label="Moving day" value={moveDate} onChange={(v) => { touch('move-date'); setMoveDate(v); }} error={moveDate && !isIsoDate(moveDate) ? 'Enter a valid date.' : undefined} name="move-date" />
+        <DateInput label="Moving day" value={settled ? moveDate : ''} onChange={(v) => { touch('move-date'); setMoveDate(v); }} error={moveDate && !isIsoDate(moveDate) ? 'Enter a valid date.' : undefined} name="move-date" />
         <div className="tk-grid-2">
           <Segmented label="Where to" value={opts.international ? 'abroad' : 'home'} onChange={(v) => set('international')(v === 'abroad')} options={[{ value: 'home', label: 'Same country' }, { value: 'abroad', label: 'Abroad' }]} name="where" />
           <Segmented label="How you move" value={opts.method} onChange={set('method')} options={[{ value: 'movers', label: 'Movers' }, { value: 'self', label: 'Myself' }]} name="method" />
@@ -49,7 +56,7 @@ export default function MovingChecklistTool() {
           <Check label="I have a car" checked={opts.car} onChange={set('car')} name="car" />
         </div>
       </div>
-      <Result title="Moving checklist">
+      <Result title="Moving checklist" hidden={!settled}>
         {!result ? null : !result.ok ? <Notice tone="warn">{result.error}</Notice> : (
           <>
             <div className="tk-countdown">
