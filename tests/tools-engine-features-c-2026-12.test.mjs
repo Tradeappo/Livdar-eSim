@@ -234,3 +234,30 @@ test('heating-cost-calculator: two or three systems side by side on the same hea
   assert.equal(d.values.cheapest, null);
   assert.equal(d.values.cost, 1111.11);
 });
+
+test('discounted-cash-flow-calculator: sensitivity grid of value per share', () => {
+  // Second method: the first stage as a growing annuity in closed form,
+  // FCF0 x q (1 - q^n) / (1 - q) with q = (1 + g) / (1 + r) (n x FCF0 when
+  // r = g), plus the Gordon
+  // terminal value FCF0 (1 + g)^n (1 + gT) / (r - gT) discounted n years,
+  // less net debt, over the shares. Defaults: 1,000,000, 8% for 5 years, net
+  // debt 2,000,000, 1,000,000 shares.
+  const value = (r, gT) => {
+    const g = 0.08; const n = 5; const q = (1 + g) / (1 + r);
+    const pv = Math.abs(1 - q) < 1e-12 ? 1e6 * n : 1e6 * ((q * (1 - q ** n)) / (1 - q)); // q = 1 at r = g
+    const tv = (1e6 * (1 + g) ** n * (1 + gT)) / (r - gT);
+    return (pv + tv / (1 + r) ** n - 2e6) / 1e6;
+  };
+  const r = run('discounted-cash-flow-calculator');
+  assert.deepEqual(r.values.gridGrowth, [1.5, 2, 2.5, 3, 3.5]);
+  assert.deepEqual(r.values.grid.map((x) => x.rate), [8, 9, 10, 11, 12]);
+  for (const row of r.values.grid) {
+    r.values.gridGrowth.forEach((gT, i) => near(row[`v${i}`], value(row.rate / 100, gT / 100), 0.006));
+  }
+  assert.equal(r.values.grid[2].v2, r.values.perShare); // the centre is the headline, 15.20
+  // Steps of 2 points around a 3% rate: rates below zero are left out, and a
+  // cell where the growth is not below the rate stays empty.
+  const s = run('discounted-cash-flow-calculator', { discountPct: 3, terminalPct: 2, gridRateStep: 2, gridGrowthStep: 0.5 });
+  assert.deepEqual(s.values.grid.map((x) => x.rate), [1, 3, 5, 7]);
+  assert.equal(s.values.grid[0].v0, null); // 1% rate, 1% growth
+});
