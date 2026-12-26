@@ -326,3 +326,26 @@ test('gpa-calculator: letter grades on the 4.0 scale and a cumulative GPA', () =
   const de = localizeTool(tool, 'de');
   near(runTool(de, resolveDefaults(de, { today: '2026-12-27' })).values.average, 1.727);
 });
+
+test('pond-calculator: the deepest point sizes the liner, the average depth the water', () => {
+  // 10 x 8 ft, 2 ft deep on average and 3 ft at the deepest, 1 ft overlap:
+  // liner (10 + 2 x 3 + 2 x 1) by (8 + 2 x 3 + 2 x 1) = 18 x 16 ft = 288 ft²;
+  // water 10 x 8 x 2 = 160 ft³ = 160 x 1,728 / 231 US gallons, as without it.
+  const flat = run('pond-calculator', { unit: 'ft', shape: 'rect', length: 10, width: 8, depth: 2, overlap: 1, turnover: 2 });
+  const deep = run('pond-calculator', { unit: 'ft', shape: 'rect', length: 10, width: 8, depth: 2, overlap: 1, turnover: 2, maxDepth: 3 });
+  near(deep.values.linerLength.n, 18);
+  near(deep.values.linerWidth.n, 16);
+  near(deep.values.linerArea.n, 288);
+  near(deep.values.volume.n, (160 * 1728) / 231, 1e-3);
+  assert.deepEqual(deep.values.volume, flat.values.volume);
+  near(flat.values.linerLength.n, 16);
+  // Round pond 2.5 m across, 0.6 m average and 0.9 m deepest, 0.3 m overlap: 2.5 + 1.8 + 0.6 = 4.9 m.
+  const round = run('pond-calculator', { unit: 'm', shape: 'round', length: 2.5, depth: 0.6, overlap: 0.3, turnover: 1, maxDepth: 0.9 });
+  near(round.values.linerLength.n, 4.9);
+  near(round.values.cubic.n, Math.PI * 1.25 ** 2 * 0.6, 1e-3);
+  // A deepest point above the average is refused; left empty, nothing changes.
+  assert.equal(run('pond-calculator', { depth: 2, maxDepth: 1.5 }).field, 'maxDepth');
+  assert.deepEqual(run('pond-calculator', { maxDepth: '' }).values, run('pond-calculator').values);
+  const field = engineToolBySlug('pond-calculator').inputs.find((i) => i.name === 'maxDepth');
+  assert.ok(field.advanced && field.required === false);
+});
