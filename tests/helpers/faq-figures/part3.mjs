@@ -185,7 +185,7 @@ export default function checks({ run, has, n, engineToolBySlug }) {
   const tb = (s) => v.table.find((r) => r.speed === s).minutes;
   has(sd, 0, `= ${v.minutes / 60} hours`, `take ${hm(tb(120))} at 120`, `and ${tb(5) / 60} hours at a walking`);
   v = run(sd, { mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 });
-  has(sd, 1, `average of ${v.mph} mph`, `about ${v.kmh} km/h`, `${n(v.speed, 1)} mph`);
+  has(sd, 1, `average of ${v.mph} mph`, `about ${v.kmh} km/h`, `${n(v.speed.n, 1)} mph`);
   v = run(sd, { mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 });
   has(sd, 2, `= ${v.km} km`, `about ${v.mi} miles`);
 

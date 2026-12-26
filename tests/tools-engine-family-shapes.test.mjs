@@ -372,7 +372,7 @@ test('lines: crossing, exact fractions, perpendicular, parallel and identical', 
   const v = shLines({ line1: 'y = 2x + 1', line2: 'y = -x + 4' }).values;
   assert.equal(v.point, '(1, 3)');
   assert.deepEqual([v.x.n, v.y.n], [1, 3]);
-  assert.deepEqual(v.angle, { n: 71.5651, u: '°' }); // atan 3
+  assert.deepEqual(v.angle, { n: 71.565051, u: '°' }); // atan 3
   assert.equal(v.exact, null);
   const p = shLines({ line1: '(0, 0) (4, 2)', line2: '3x + 2y = 7' }).values;
   assert.equal(p.point, '(1.75, 0.875)');
