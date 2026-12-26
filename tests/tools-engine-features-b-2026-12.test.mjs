@@ -110,3 +110,20 @@ test('volume-converter: imperial quarts, pints and fluid ounces, cubic feet and 
   const universal = engineToolBySlug('unit-converter').inputs.find((i) => i.name === 'from').options.map((o) => o.value);
   assert.ok(!['volume.qtUk', 'volume.pintUk', 'volume.flozUk'].some((c) => universal.includes(c)));
 });
+
+test('pounds-to-tons: the nearby rows are a step apart that grows with the value', () => {
+  const rows = (input) => run('pounds-to-tons', input).values.nearby.map((r) => [r.from.n, r.to.n]);
+  // 5,000 lb: a fifth of the value is 1,000 lb, so rows 3,000 to 7,000 lb, which
+  // are 1.5 to 3.5 US tons at 2,000 lb a ton: five different values.
+  assert.deepEqual(rows({}), [[3000, 1.5], [4000, 2], [5000, 2.5], [6000, 3], [7000, 3.5]]);
+  // 3,500 lb: a fifth is 700, the largest 1, 2 or 5 step below it is 500 lb.
+  assert.deepEqual(rows({ value: 3500, from: 'lb' }), [[2500, 1.25], [3000, 1.5], [3500, 1.75], [4000, 2], [4500, 2.25]]);
+  // 10,000 lb: steps of 2,000 lb, one US ton apart.
+  assert.deepEqual(rows({ value: 10000, from: 'lb' }).map(([, t]) => t), [3, 4, 5, 6, 7]);
+  // From tons the step was already half a ton, and stays so.
+  assert.deepEqual(rows({ value: 2.5, from: 'tonUs' }).map(([t]) => t), [1.5, 2, 2.5, 3, 3.5]);
+  // The headline and stats do not move: 5,000 lb is 2.5 US tons.
+  const d = run('pounds-to-tons');
+  near(d.values.headline.n, 2.5);
+  near(d.values.tonUk.n, 5000 / 2240);
+});
