@@ -16,6 +16,11 @@ Branch `release/toolkit-2027-values`, cut from the live Wave 12 commit 88203bbe:
   results come from the engine. Reviewed here; it rides with this release so it needs no deployment of its own.
   Before the cut: export, compare (the 5 converter pages and their localized pages should change in body only,
   with 0 head differences), check every new example result against the exact factors, and sweep.
+- merged on 2026-12-22 after the owner's confirmation: the 12 embeddable tools (202bbc59 and afb664a9, merge
+  e8e38d7c), docs/seo-microtools/EMBEDS.md. They add the gallery `/en/toolkit/embed/` (indexable, in
+  en-toolkit.xml), 12 noindex embed pages and one "Embed this tool on your site" link on the 12 English tool pages.
+  Independent PASS on e8e38d7c. Until this release is deployed, the embed URLs answer 404 on livdar.com by design
+  (EMBEDS.md, "Status").
 
 ## Values switched (official sources read on 21 December 2026)
 
@@ -84,6 +89,25 @@ which is still the deployed version (Worker version 96a29d8c):
 
 The semantic digest was not recomputed. The export must be run again on the final commit.
 
+## Changes reviewed after the rehearsal (26 December 2026)
+
+- Merged: PR #159 (112fce10), language links on the English tool pages and on every hub, and related tools taken
+  from a family starting after the tool. Production export against 4cce0964: 1314 pages, 0 added or removed,
+  0 head differences, 0 JSON-LD differences; visible text changed on 995 pages (672 English tool pages, 10 hubs,
+  313 localized pages: the language block and the related tools). Pages reached by plain links from /en/toolkit/:
+  938 before, 1314 after; 0 broken Toolkit links; links to noindex pages unchanged (the gallery previews).
+  `verify-toolkit-artifact.mjs --expect-localized`: 0 findings. 2906 toolkit and engine tests pass; dash check and
+  strategic data gate clean; readiness files in sync (only `links_in` changes). The comparison in step 6 will
+  therefore show more pages with changed text than the rehearsal did; it must still show 0 head differences.
+- Not merged: PR #158 (a wide and a sidebar height per embed in the gallery). Measured over every option of each
+  select and five number inputs at 260, 320, 340, 640 and 720 px, three suggestions are lower than the tallest state:
+  daylight-saving-time-dates (any zone that changes its clocks: 1980 px at 260 and 927 px at 640, suggested 740
+  and 520), jet-lag-calculator (2024 and 987, suggested 2020 and 980) and clothing-size-converter (1805 and 1234,
+  suggested 1760 and 1200). Returned to its author; a corrected version can still come in by 30 December, 12:00 UTC.
+- Known from the same measurement: the snippet heights fit every default state at 340 px, but some states are
+  taller and scroll inside the frame: daylight saving 1710 px (snippet 680), jet lag 1608 (1540), tip and currency
+  exchange cost with an amount of 99999: 816 and 808 (760). Nothing overflows sideways.
+
 ## Steps for the deploy on or after 1 January 2027
 
 1. Re-check the values on the official pages, on or after 1 January 2027:
@@ -108,7 +132,8 @@ The semantic digest was not recomputed. The export must be run again on the fina
    semantic digest; record the numbers here in a new commit and push the branch.
 7. Send the commit, the digest and the rollback version to the independent verifier; deploy only after its PASS,
    through the migration session (the only deployer).
-8. After the deploy: live check of the two pages and of a HOLD sample, consent check, one sitemap resubmission,
+8. After the deploy: live check of the two pages, of the 13 embed URLs (EMBEDS.md, "Live check after the deploy")
+   and of a HOLD sample, consent check, one sitemap resubmission,
    a release note, and the same commits on the integration branch.
 
 ## Rollback

@@ -6,9 +6,10 @@ import QuickLinks from '../QuickLinks.jsx';
 import AppDock from '../AppDock.jsx';
 import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
+import LanguageLinks from '../LanguageLinks.jsx';
 import JsonLd from '../../JsonLd.jsx';
 import { ToolArt } from '../ToolCard.jsx';
-import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi, publishedLocalizedLangs } from '../../../lib/tools-engine/i18n/index.js';
+import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi, hubVersionLinks, publishedLocalizedLangs } from '../../../lib/tools-engine/i18n/index.js';
 import { TOOLKIT_BASE } from '../../../lib/toolkit/registry.js';
 import { breadcrumbSchema } from '../../../lib/seo.js';
 
@@ -42,7 +43,7 @@ export default function LocalizedHub({ lang }) {
             <h2 id="tk-continue">{L.continueIn}</h2>
             <QuickLinks lang={lang} pagePath={localizedHubPath(lang)} />
           </section>
-          <p><a href={TOOLKIT_BASE} hrefLang="en" lang="en">LIVDAR Tools (English)</a></p>
+          <LanguageLinks label={L.languages} links={hubVersionLinks(TOOLKIT_BASE, lang)} />
         </div>
         <ToolkitFooter lang={lang} pagePath={localizedHubPath(lang)} />
       </main>

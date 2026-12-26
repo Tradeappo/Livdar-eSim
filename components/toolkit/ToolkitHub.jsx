@@ -8,6 +8,7 @@
 // from other tools.
 import JsonLd from '../JsonLd.jsx';
 import ToolCard, { ToolArt } from './ToolCard.jsx';
+import LanguageLinks from './LanguageLinks.jsx';
 import ToolkitSearch from './ToolkitSearch.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
@@ -19,6 +20,7 @@ import { hubTool } from '../../lib/tools-engine/hub.js';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 import { toolTopic } from '../../lib/toolkit/topics.js';
 import { toolPath } from '../../lib/toolkit/registry.js';
+import { hubVersionLinks } from '../../lib/tools-engine/i18n/index.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
@@ -143,6 +145,7 @@ export default function ToolkitHub() {
           {HUB_GROUPS.filter((g) => g.tail).map((g) => <Group key={g.key} g={g} />)}
           <MoreTools />
         </div>
+        <LanguageLinks label="Languages" links={hubVersionLinks(TOOLKIT_BASE)} />
         <ToolkitFooter slug="hub" />
       </main>
       <AppDock slug="hub" />

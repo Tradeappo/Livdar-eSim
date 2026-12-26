@@ -25,12 +25,12 @@ const PROD = { VERCEL_ENV: 'production' };
 // is filled, so it is counted from the packs (tests/tools-engine-i18n-tm.test.mjs
 // checks those pages).
 const MEMORY = Object.values(LOCALE_PACKS).reduce((n, p) => n + Object.values(p.tools).filter((t) => t.auto === 'tm').length, 0);
-const GENERATED = 602 + MEMORY;
-test('localized pages: 374 hand-written, 602 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 374);
-  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 602);
+const GENERATED = 574 + MEMORY;
+test('localized pages: 402 hand-written, 574 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 402);
+  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 574);
   assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'tm').length, MEMORY);
-  assert.equal(LOCALIZED_PAGES.length, 381 + GENERATED);
+  assert.equal(LOCALIZED_PAGES.length, 409 + GENERATED);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -149,7 +149,7 @@ test('publication: production routes, indexes and links in hreflang exactly the 
     if (!langs.length) assert.equal(alt, null, key(p));
     else assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...langs].sort(), key(p));
   }
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 381 + GENERATED);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 409 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   // In preview every localized page is linked: English first, then each language with a page.
@@ -163,7 +163,7 @@ test('interface strings are complete in every language and carry no dash variant
   const keys = Object.keys(UI.de);
   for (const lang of Object.keys(UI)) {
     assert.deepEqual(Object.keys(UI[lang]).sort(), [...keys].sort(), lang);
-    assert.deepEqual(Object.keys(UI[lang].cta).sort(), ['areas', 'move', 'pulse', 'stay', 'walkingTour', 'work'], lang);
+    assert.deepEqual(Object.keys(UI[lang].cta).sort(), ['areas', 'atlas', 'move', 'plan', 'pulse', 'stay', 'walkingTour', 'work'], lang);
     assert.ok(TOOL_LOCALES[lang], lang);
   }
   const all = JSON.stringify([UI, MESSAGES_L10N, Object.fromEntries(Object.entries(LOCALE_PACKS).map(([k, v]) => [k, { a: v.assumptions, t: v.tools }]))]);
