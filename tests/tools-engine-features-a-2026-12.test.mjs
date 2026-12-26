@@ -402,3 +402,28 @@ test('mortgage payoff calculator: a chart of both balances from today', () => {
   // Year 1 balance with 2,000 a month at 6.5%, by the closed form.
   near(v.rows[0].extra, balanceAfter(250000, 0.065 / 12, 2000, 12), 0.006, 'balance with the extra after a year');
 });
+
+test('HELOC calculator: a step chart of the payment over the draw and repayment periods', () => {
+  const v = run('heloc-calculator');
+  assert.deepEqual(shown('heloc-calculator', v).slice(0, 5), ['354.17', '"interestOnly"', '433.91', '79.74', '22.52']);
+  // 50,000 at 8.5%: interest only = 50,000 x 0.085 / 12; then 20 years of
+  // P = L r / (1 - (1 + r)^-240).
+  const io = (50000 * 0.085) / 12; const r = 0.085 / 12; const P = (50000 * r) / (1 - (1 + r) ** -240);
+  assert.equal(v.timeline.length, 30);
+  near(v.timeline[0].payment, io, 0.006, 'year 1');
+  near(v.timeline[9].payment, io, 0.006, 'year 10, the last of the draw period');
+  near(v.timeline[10].payment, P, 0.006, 'year 11, repayment');
+  assert.equal(v.drawEnds, 10);
+  // A draw period ending inside a year gets its own point, so the step falls at 2.5.
+  const h = run('heloc-calculator', { drawYears: 2.5, repayYears: 3 });
+  assert.deepEqual(h.timeline.map((p) => p.year), [1, 2, 2.5, 3, 4, 5, 5.5]);
+  assert.equal(h.timeline[2].payment, h.timeline[0].payment);
+  assert.ok(h.timeline[3].payment > h.timeline[2].payment);
+  // No draw period: repayment from the first month, no mark.
+  const n = run('heloc-calculator', { drawYears: 0 });
+  assert.equal(n.drawEnds, null);
+  assert.ok(n.timeline.every((p) => p.payment === n.repayPayment));
+  const m = chartModel(toolOf('heloc-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.equal(m.marks.length, 1);
+  assert.equal(m.aria, 'Monthly payment: €354.17 (Year 1), €433.91 (Year 30). Repayment starts: 10.');
+});
