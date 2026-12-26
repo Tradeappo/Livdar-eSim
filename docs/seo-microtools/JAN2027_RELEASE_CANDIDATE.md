@@ -29,7 +29,7 @@ late-payment-interest-calculator, reference rates for interest that starts to ru
 - EU minimum (Directive 2011/7/EU, Article 3 (2): the rate in force on 1 January): ECB main refinancing operations
   2.90%, with effect from 23 December 2026. Statutory rate 10.90%.
 - Germany (§ 247 (1) BGB): base rate 2.02% from 1 January 2027, worked out by the rule of the law (1.52% plus the
-  rise of the ECB rate from 2.40% to 2.90%). The Bundesbank had not yet published it on 21 December 2026: see step 1.
+  rise of the ECB rate from 2.40% to 2.90%). Confirmed: the Bundesbank published 2.02% on 22 December 2026.
   11.02% between businesses, 7.02% with a consumer (§ 288 BGB).
 - UK (Order 2002, article 4: the rate in force on 31 December): Bank Rate 4.00% since 5 November 2026. 12%.
 - Defaults: 10,000 due on 29 January 2027, paid 29 April 2027 (90 days): UK 295.89, EU 268.77, Germany 271.73
@@ -46,6 +46,18 @@ motorway-vignette-checker:
 - Slovenia (car 16, 32, 117.50; motorcycle 8, 32, 58.70): the DARS shop did not load from this environment on
   21 December 2026: see step 1.
 
+## Source check of 24 December 2026
+
+- Bundesbank press release of 22 December 2026: 2.02% from 1 January 2027. Bank of England, 17 December 2026: Bank Rate
+  held at 4%, next decision 4 February 2027. Both match the tool.
+- ASFINAG (2027) and Hungary (2027 rates also on nemzetimobilfizetes.gov.hu): all values match. Czechia and Slovakia: the
+  official pages still show the values above.
+- Slovenia: confirmed on the DARS shop (evinjeta.dars.si/en), read in a browser: 2A 16, 32, 117.50; class 1 8, 32, 58.70,
+  equal to the tool; 2B 32, 64.10, 235. The page announces no change for 2027. Read it once more on 1 January (step 1).
+- Fixed: the vehicle option said "Car, van or motorhome", but vans can cost more in Slovenia (2B) and Hungary (D2).
+- Later: the press reports a Hungarian decree making annual vignettes sold from 1 July 2027 valid for 365 days. The limit
+  note about 31 January needs a change by then.
+
 ## Checks run on this branch (2026-12-21)
 
 - 3705 tests, 0 failures; every generator in sync (`--check`); regression: no undeclared change; dash check,
@@ -57,6 +69,25 @@ motorway-vignette-checker:
 - Visual sweep of the two added pages and the hub at 390 and 1280 px: 6 page loads, 0 failing.
 - Semantic digest: pages 1302 (with 404.html), other 26,
   4b46a5603ea4100e20d7d422b33fdb42443ad2a476897f40cabe15da45123a22.
+
+## Rehearsal of 25 December 2026 (local, nothing deployed)
+
+Production exports of this branch at ea90adc4 (after the embeds and PR #150) and of the live Wave 12 commit 88203bbe,
+which is still the deployed version (Worker version 96a29d8c):
+
+- 1314 pages (938 English, 376 localized), 2766 files, no file over 5 MiB. These numbers replace the ones of
+  21 December above.
+- Against Wave 12: 1299 of 1299 pages kept, 0 removed, 15 added: the 2 tools, the embed gallery and 12 embed pages.
+  0 head differences (title, meta, canonical, hreflang); visible text changed on 42 pages: the long-tail examples, the
+  embed link on 12 tool pages, the hub and related tools. JSON-LD changed on the English hub only.
+- `verify-toolkit-artifact.mjs --expect-localized` reported 24 false findings, because it did not know the embed pages
+  (noindex, canonical on the tool page). It now checks exactly that for the 12 pages; result: 0 findings.
+- The 9 long-tail examples agree with the exact factors.
+- Visual sweep of 42 pages (the 2 tools, hub, embeds, 5 converters and localized versions) at 390 and 1280 px: 84 page
+  loads, 0 failing.
+- The affiliate loader is already excluded from `/en/toolkit/embed/` in the live front Worker (version 5602feca).
+
+The semantic digest was not recomputed. The export must be run again on the final commit.
 
 ## Steps for the deploy on or after 1 January 2027
 
@@ -78,8 +109,7 @@ motorway-vignette-checker:
 5. Run the gates: `npm test` (0 failures), every generator with `--check`, `npm run regression`, `npm run
    dashcheck`, `node scripts/tools-engine/i18n-audit.mjs`, `node scripts/security/strategic-data-gate.mjs`.
 6. Export (`node scripts/finops/export-toolkit.mjs --env production`), `verify-toolkit-artifact.mjs
-   --expect-localized`, compare with the live artifact (15 pages added: the 2 tools, the embed gallery and the 12
-   embed pages; 0 head differences; e8e38d7c measured this), visual sweep,
+   --expect-localized`, compare with the live artifact (only the 15 pages listed in the rehearsal added, 0 head differences), visual sweep,
    semantic digest; record the numbers here in a new commit and push the branch.
 7. Send the commit, the digest and the rollback version to the independent verifier; deploy only after its PASS,
    through the migration session (the only deployer).

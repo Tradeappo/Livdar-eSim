@@ -8,10 +8,13 @@
 // JSON-LD that parses, and every internal /xx/toolkit/ link resolving to a page in the
 // artifact (a link to a HOLD tool would be a 404 in production). The page set must be the
 // published tools: the original Toolkit tools, the hub, the APPROVED engine tools and, only
-// with --expect-localized, their approved localized pages. Exit 1 on any finding.
+// with --expect-localized, their approved localized pages. The embed pages (lib/toolkit/embeds.js)
+// are the one exception: each must exist, be noindex and have its tool page as canonical.
+// Exit 1 on any finding.
 import fs from 'node:fs';
 import path from 'node:path';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
+import { EMBED_BASE, EMBED_SLUGS, embedPath } from '../../lib/toolkit/embeds.js';
 
 const args = process.argv.slice(2);
 const dir = path.resolve(args.find((a) => !a.startsWith('--')) || 'artifacts/toolkit-static/production');
@@ -38,14 +41,19 @@ for (const u of hold) if (present.has(u)) bad(u, 'HOLD or BLOCKED tool present i
 const localized = pages.filter((p) => !p.startsWith('/en/'));
 if (localized.length && !expectLocalized) bad('artifact', `${localized.length} localized pages present without --expect-localized`);
 
+// Embed page -> its tool page. The gallery (EMBED_BASE) is an ordinary indexable page.
+const embeds = new Map(EMBED_SLUGS.map((s) => [embedPath(s), `/en/toolkit/${s}/`]));
+for (const u of [EMBED_BASE, ...embeds.keys()]) if (!present.has(u)) bad(u, 'embed page missing from the artifact');
+for (const p of pages) if (p.startsWith(EMBED_BASE) && p !== EMBED_BASE && !embeds.has(p)) bad(p, 'embed page not in EMBED_SLUGS');
+
 const attr = (tag, name) => { const m = tag.match(new RegExp(name + '="([^"]*)"')); return m ? m[1] : null; };
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dir, p, 'index.html'), 'utf8');
   const links = html.match(/<link[^>]+>/g) || [];
   const canon = links.filter((l) => /rel="canonical"/.test(l)).map((l) => attr(l, 'href'));
-  if (canon.length !== 1 || canon[0] !== SITE + p) bad(p, `canonical ${JSON.stringify(canon)}`);
+  if (canon.length !== 1 || canon[0] !== SITE + (embeds.get(p) || p)) bad(p, `canonical ${JSON.stringify(canon)}`);
   const robots = (html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
-  if (/noindex/.test(robots) !== staging) bad(p, `robots ${robots || 'missing'}`);
+  if (/noindex/.test(robots) !== (staging || embeds.has(p))) bad(p, `robots ${robots || 'missing'}`);
   for (const l of links.filter((x) => /rel="alternate"/.test(x) && /hreflang=/.test(x))) {
     const href = attr(l, 'href') || '';
     const rel = href.replace(SITE, '');
@@ -61,8 +69,13 @@ for (const p of pages) {
   }
 }
 const headers = path.join(dir, '_headers');
-if (fs.existsSync(headers) && /X-Robots-Tag:\s*noindex/i.test(fs.readFileSync(headers, 'utf8'))) {
-  console.log('note: _headers sets X-Robots-Tag noindex for /*; production must not serve it (check the live response headers after the upload).');
+if (!staging && fs.existsSync(headers)) {
+  // Rules are a path line followed by indented headers; only the embed rule may say noindex.
+  let rule = '';
+  for (const line of fs.readFileSync(headers, 'utf8').split('\n')) {
+    if (/^\S/.test(line)) rule = line.trim();
+    else if (/X-Robots-Tag:\s*noindex/i.test(line) && rule !== `${EMBED_BASE}:slug/`) bad('_headers', `X-Robots-Tag noindex for ${rule}`);
+  }
 }
 console.log(`artifact ${dir}: ${pages.length} pages (${pages.length - localized.length} English, ${localized.length} localized); APPROVED engine tools ${approved.length}`);
 console.log(findings.length ? findings.join('\n') + `\n${findings.length} finding(s)` : '0 findings');
