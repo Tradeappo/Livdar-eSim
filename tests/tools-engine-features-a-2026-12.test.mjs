@@ -630,3 +630,19 @@ test('SWP calculator: balance and total withdrawn chart, ending where the money 
   assert.equal(ok.runsOutAt, null);
   assert.equal(ok.drawdown[ok.drawdown.length - 1].year, 20);
 });
+
+test('annuity calculator: balance and total paid out chart', () => {
+  const v = run('annuity-calculator');
+  assert.deepEqual(shown('annuity-calculator', v), ['2890.69', '300', 'null', '867207.28', '367207.28', '0.4074']);
+  // 500,000 at 5% a year (i = 1.05^(1/12) - 1 a month), paid at the end of each month:
+  // P = B i / (1 - (1 + i)^-300); after 12 payouts the balance is the closed form.
+  const i = 1.05 ** (1 / 12) - 1; const P = (500000 * i) / (1 - (1 + i) ** -300);
+  assert.deepEqual(v.drawdown[0], { year: 0, balance: 500000, paidSoFar: 0 });
+  near(v.drawdown[1].balance, balanceAfter(500000, i, P, 12), 0.006, 'balance after a year');
+  near(v.drawdown[1].paidSoFar, 12 * P, 0.006, 'paid after a year');
+  assert.equal(v.drawdown.length, 26);
+  assert.deepEqual([v.drawdown[25].balance, v.drawdown[25].paidSoFar], [0, v.totalPaid]);
+  // With a 2% yearly increase the second year pays 2% more each month.
+  const up = run('annuity-calculator', { increasePct: 2 });
+  near(up.drawdown[2].paidSoFar - up.drawdown[1].paidSoFar, 12 * up.payment * 1.02, 0.08, 'second year (the payout shown is rounded to the cent)');
+});
