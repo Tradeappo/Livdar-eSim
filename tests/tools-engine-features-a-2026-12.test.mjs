@@ -832,3 +832,25 @@ test('FIRE calculator: savings chart on the way to the FIRE number', () => {
   assert.deepEqual([never.growth.length, never.growth[1].year, never.growth[50].year], [51, 2, 100]);
   assert.equal(chartModel(toolOf('fire-calculator').output.chart, never, fmtIn('en'), 'en').marks.length, 1);
 });
+
+test('debt consolidation calculator: debt left over time on both paths', () => {
+  const v = run('debt-consolidation-calculator');
+  assert.deepEqual(shown('debt-consolidation-calculator', v), ['1315.73', '570', '465.87', '104.13', 'null', '17500', '6177.28', '47', '525', '4861.55']);
+  const b = v.balances;
+  // Rows at 0, each year end, each debt's payoff month and the end of the loan.
+  assert.deepEqual(b.map((x) => x.month), [...new Set([0, 12, 24, 36, ...v.rows.map((x) => x.months), 47, 48])].sort((x, y) => x - y));
+  assert.deepEqual(b[0], { month: 0, now: 17500, loan: 18025 });
+  // Each debt run month by month on its own (interest, then the payment).
+  const left = (bal, apr, pay, k) => { for (let i = 0; i < k && bal > 0.005; i++) bal = bal * (1 + apr / 1200) - Math.min(pay, bal * (1 + apr / 1200)); return bal > 0.005 ? bal : 0; };
+  const now12 = left(6000, 24, 200, 12) + left(3500, 19, 120, 12) + left(8000, 12, 250, 12);
+  near(b.find((x) => x.month === 12).now, now12, 0.01, 'debts as now after a year');
+  // The loan by its own schedule, month by month: 18,025 at 11% / 12 with the level payment.
+  const r = 0.11 / 12;
+  const pay = (18025 * r) / (1 - (1 + r) ** -48);
+  near(pay, 465.87, 0.005, 'loan payment');
+  let loan = 18025;
+  for (let i = 0; i < 12; i++) loan = loan * (1 + r) - pay;
+  near(b.find((x) => x.month === 12).loan, loan, 0.006, 'loan after a year');
+  assert.deepEqual(b[b.length - 1], { month: 48, now: 0, loan: 0 });
+  assert.equal(b.find((x) => x.month === 47).now, 0);
+});
