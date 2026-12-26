@@ -299,3 +299,24 @@ test('mortgage calculator: yearly repayment table, balance chart and an extra mo
   near(de.interestSaved, 24000, 0.005, 'equal capital saving');
   assert.deepEqual(de.timeSaved, [5, 0, 0]);
 });
+
+test('auto loan calculator: balance and interest paid at the end of each year of the chosen term', () => {
+  const v = run('auto-loan-calculator');
+  assert.deepEqual(shown('auto-loan-calculator', v), ['585.03', '29900', '2100', '5201.67', '3000', '38101.67', '43101.67']);
+  // 29,900 at 6.5% over 60 months: B_k by the closed form and the interest paid
+  // so far = k payments minus the principal repaid (L - B_k).
+  const L = 29900; const r = 0.065 / 12; const P = (L * r) / (1 - (1 + r) ** -60);
+  assert.equal(v.yearly.length, 6);
+  assert.deepEqual(v.yearly[0], { year: 0, balance: L, interestPaid: 0 });
+  for (const k of [1, 2, 3, 4]) {
+    const b = balanceAfter(L, r, P, 12 * k);
+    near(v.yearly[k].balance, b, 0.006, `balance after ${k} years`);
+    near(v.yearly[k].interestPaid, 12 * k * P - (L - b), 0.006, `interest after ${k} years`);
+  }
+  assert.equal(v.yearly[5].balance, 0);
+  near(v.yearly[5].interestPaid, v.totalInterest, 0.006, 'interest over the term');
+  // 72 months: 7 points, the last one at year 6.
+  const w = run('auto-loan-calculator', { months: '72' });
+  assert.equal(w.yearly.length, 7);
+  near(w.yearly[6].interestPaid, 6288.42, 0.006, 'interest over 72 months');
+});
