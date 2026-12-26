@@ -25,12 +25,12 @@ const PROD = { VERCEL_ENV: 'production' };
 // is filled, so it is counted from the packs (tests/tools-engine-i18n-tm.test.mjs
 // checks those pages).
 const MEMORY = Object.values(LOCALE_PACKS).reduce((n, p) => n + Object.values(p.tools).filter((t) => t.auto === 'tm').length, 0);
-const GENERATED = 602 + MEMORY;
-test('localized pages: 374 hand-written, 602 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 374);
-  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 602);
+const GENERATED = 601 + MEMORY;
+test('localized pages: 375 hand-written, 601 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 375);
+  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 601);
   assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'tm').length, MEMORY);
-  assert.equal(LOCALIZED_PAGES.length, 381 + GENERATED);
+  assert.equal(LOCALIZED_PAGES.length, 382 + GENERATED);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -150,7 +150,7 @@ test('publication: production routes, indexes and links in hreflang exactly the 
     if (!langs.length) assert.equal(alt, null, key(p));
     else assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...langs].sort(), key(p));
   }
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 381 + GENERATED);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 382 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   // In preview every localized page is linked: English first, then each language with a page.
