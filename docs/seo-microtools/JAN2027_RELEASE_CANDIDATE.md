@@ -107,6 +107,23 @@ The semantic digest was not recomputed. The export must be run again on the fina
 - Known from the same measurement: the snippet heights fit every default state at 340 px, but some states are
   taller and scroll inside the frame: daylight saving 1710 px (snippet 680), jet lag 1608 (1540), tip and currency
   exchange cost with an amount of 99999: 816 and 808 (760). Nothing overflows sideways.
+- Taken: 0371a60a, white text on the green LIVDAR buttons that are links. `.tk a { color: inherit }` beat `.tk-btn`,
+  so these buttons showed rgb(16,24,39) on rgb(8,121,83), contrast 3.27:1, below WCAG AA; seen live on 26 December on
+  English, localized and original tool pages. Now 5.43:1; ghost buttons unchanged (17.77:1). Only this CSS rule was
+  taken from dad30b1b (PR #152). Export: 0 head and 0 body differences on all 1314 pages (the CSS file only).
+- Not taken: the rest of PR #152 (dad30b1b and cc257e7d), new button targets (trip planner, Atlas, stays) for about
+  45 engine tools and the same two buttons on the ten original tools. It changes what about 55 live tools offer, adds
+  strings in 9 languages and changes the registry and the quality gate: a product change for its own wave after
+  1 January, not a small fix. That wave should also check what the trip planner calls upstream, so that more
+  traffic to /plan costs nothing.
+- PR #158, second version (d228a44b, merged locally on top of 0371a60a, not on the branch): the daylight saving
+  snippet goes from 680 to 1740 and jet lag from 1540 to 1620, because the daylight saving tool opens on the
+  visitor's own zone. Measured from 8 visitor time zones, every default state now fits every suggested height.
+  Over every select option and amounts up to 25,000,000, these are still taller than suggested: jet lag 2024 px at
+  260 and 987 at 720 (America/Anchorage; suggested 2020 and 980); clothing size 1805, 1761, 1221 and 1234 at 260,
+  320, 640 and 720 for a size between two chart sizes such as 7 (suggested 1760 and 1200); tip 816 and currency
+  exchange cost 808 at 340 for an amount of 99999 (snippet 760); rent increase 882 at 340 for 25,000,000 (snippet
+  840). Waiting for a third version or an explicit statement of which inputs the heights leave out.
 
 ## Steps for the deploy on or after 1 January 2027
 
