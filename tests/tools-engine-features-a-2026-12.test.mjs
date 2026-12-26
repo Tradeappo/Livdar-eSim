@@ -577,3 +577,18 @@ test('credit card interest calculator: balance and interest drawdown chart', () 
   assert.deepEqual(v.drawdown[3], { year: 2.83, balance: 0, interestPaid: 1773.28 });
   assert.equal(v.drawdown.length, v.rows.length + 1);
 });
+
+test('retirement savings calculator: savings by age chart, every year from today', () => {
+  const v = run('retirement-savings-calculator');
+  assert.deepEqual(shown('retirement-savings-calculator', v), ['1026644.47', '465861.03', '32', '50000', '265362.18', '711282.29', '923.79']);
+  assert.deepEqual(v.now, { age: 35, balance: 50000, real: 50000, contributed: 50000 });
+  assert.equal(v.yearly.length, 32);
+  // Year 1 by hand: 50,000 grows a year at 6% and 12 payments of 500 at the
+  // monthly rate 1.06^(1/12) - 1, paid at the end of each month.
+  const rm = 1.06 ** (1 / 12) - 1;
+  near(v.yearly[0].balance, 50000 * 1.06 + (500 * ((1 + rm) ** 12 - 1)) / rm, 0.006, 'balance at 36');
+  near(v.yearly[0].real, v.yearly[0].balance / 1.025, 0.011, "today's money at 36");
+  // The every-five-years table rows are the same points.
+  for (const r of v.rows) assert.deepEqual(v.yearly.find((y) => y.age === r.age), r);
+  assert.equal(v.yearly[31].balance, v.nominal);
+});
