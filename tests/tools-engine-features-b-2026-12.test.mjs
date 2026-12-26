@@ -127,3 +127,27 @@ test('pounds-to-tons: the nearby rows are a step apart that grows with the value
   near(d.values.headline.n, 2.5);
   near(d.values.tonUk.n, 5000 / 2240);
 });
+
+test('percentage-calculator: reverse percentage, A is B% of what number', () => {
+  // 12 is 15% of 80, since 80 x 15 / 100 = 12; so the whole is 12 x 100 / 15 = 80.
+  let r = run('percentage-calculator', { mode: 'whole', a: 12, b: 15 });
+  near(r.values.headline.n, 80);
+  // 45 is 30% of 150 (150 x 0.3 = 45), and 7 is 200% of 3.5.
+  near(run('percentage-calculator', { mode: 'whole', a: 45, b: 30 }).values.headline.n, 150);
+  near(run('percentage-calculator', { mode: 'whole', a: 7, b: 200 }).values.headline.n, 3.5);
+  assert.equal(run('percentage-calculator', { mode: 'whole', a: 12, b: 0 }).errorCode, 'division_by_zero');
+  // The default question is unchanged (15% of 80 = 12), and the table of every
+  // question gains the reverse one: 15 is 80% of 18.75.
+  r = run('percentage-calculator');
+  near(r.values.headline.n, 12);
+  near(r.values.rows.find((x) => x.q === 'whole').answer.n, 18.75);
+  const tool = engineToolBySlug('percentage-calculator');
+  assert.equal(tool.inputs.find((i) => i.name === 'mode').default, 'of');
+  const langs = entries('percentage-calculator');
+  assert.equal(langs.length, 9);
+  for (const [lang, e] of langs) {
+    assert.ok(e.options?.mode?.whole && e.terms?.whole, lang);
+    assert.equal(e.method.length, tool.method.length, `${lang} method`);
+    assert.ok(e.method[2].includes('80'), `${lang} method line`);
+  }
+});
