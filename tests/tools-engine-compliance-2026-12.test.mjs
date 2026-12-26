@@ -116,3 +116,28 @@ test('market example inputs name real examples and inputs, and the examples run'
   }
   assert.ok(n >= 0);
 });
+
+test('display rounding uses the decimal the engine meant; small quantities keep 4 digits; years have no separator', async () => {
+  // 4,990 lb in short tons is 2.4949999999999997 as a double: it shows 2.5, not 2.49.
+  assert.equal(formatValue('num2', 4990 * 0.45359237 / 907.18474), '2.5');
+  assert.equal(formatValue('money4', 4215 / 12000), '€0.3513');
+  assert.equal(formatValue('qty', { n: 0.0000025, u: 'kg' }), '0.0000025 kg');
+  assert.equal(formatValue('qty', { n: 6.875e-6, u: 'F' }), '0.000006875 F');
+  assert.equal(formatValue('qty', { n: 0.0012, u: 'MHz' }), '0.0012 MHz');
+  assert.equal(formatValue('year', 2027), '2027');
+  assert.equal(formatValue('year', 1990, { locale: 'de' }), '1990');
+  // Percent spacing as each language writes it.
+  assert.equal(formatValue('pct', 5.12, { locale: 'it' }), '5,12%');
+  assert.equal(formatValue('pct', 5.12, { locale: 'pt' }), '5,12%');
+  assert.equal(formatValue('pct', 5.12, { locale: 'id' }), '5,12%');
+  assert.equal(formatValue('pct', 5.12, { locale: 'de' }), '5,12\u00a0%');
+  // Korean writes the weekday in brackets.
+  assert.equal(formatValue('isoDate', '2027-02-07', { locale: 'ko' }), '2027년 2월 7일 (일)');
+  // Example inputs: a year without separator, a date in the page language.
+  const { exampleResults: results } = await import('../lib/tools-engine/examples.js');
+  const { localizeTool } = await import('../lib/tools-engine/i18n/client.js');
+  const rmd = results(engineToolBySlug('rmd-calculator'))[0];
+  assert.ok(!/\b2,0\d\d\b/.test(rmd.resultText + rmd.inputText), rmd.resultText);
+  const ja = results(localizeTool(engineToolBySlug('japanese-era-converter'), 'ja'));
+  assert.ok(ja.every((e) => !/1,9\d\d|2,0\d\d/.test(e.inputText)), ja.map((e) => e.inputText).join(' / '));
+});

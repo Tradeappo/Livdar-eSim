@@ -118,7 +118,8 @@ test('example text is in the language of the page', () => {
   const pl = exampleResults(localizeTool(engineToolBySlug('salary-converter'), 'pl'), null)[0];
   assert.match(pl.resultText, /^Rocznie: 52\u00a0000,00\u00a0zł$/);
   const es = exampleResults(localizeTool(engineToolBySlug('days-between-dates-calculator'), 'es'), null)[0];
-  assert.equal(es.inputText, 'Fecha de inicio: 2027-01-01; Fecha de fin: 2027-12-31; Contar también la fecha de fin: sí');
+  // Dates in the page's language, not ISO.
+  assert.equal(es.inputText, 'Fecha de inicio: vie, 1 de enero de 2027; Fecha de fin: vie, 31 de diciembre de 2027; Contar también la fecha de fin: sí');
   assert.equal(es.resultText, 'Días: 365 días');
 });
 
