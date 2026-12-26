@@ -114,3 +114,32 @@ test('circle-skirt-calculator: fabric to buy for the fabric width, with the layo
   assert.equal(c.values.layout, 'one');
   near(c.values.buyLong.n, (2 * (70 / Math.PI + 62.5)) / 100, 1e-9);
 });
+
+test('mortar-calculator: dry materials from the wet volume and the mix', () => {
+  // By hand, default wall (215 x 65 x 102.5 mm bricks, 10 mm joints, 10 m², 10%):
+  // mortar per brick = 225 x 75 x 102.5 - 215 x 65 x 102.5 mm³ = 297,250 mm³,
+  // 1 / (0.225 x 0.075) = 59.259 bricks per m², so V = 10 x 59.259 x 0.00029725
+  // x 1.1 = 0.193763 m³. Mix 1:4 (IS 10067: 0.96 m³ sand per m³): sand =
+  // 0.186012 m³, cement = sand / 4 = 0.046503 m³ x 94 lb/ft³ (1,505.736 kg/m³)
+  // = 70.021 kg, 3 bags of 25 kg; sand weight 0.186012 x 1,361.569 = 253.27 kg.
+  const r = run('mortar-calculator');
+  assert.ok(r.ok);
+  const V = 10 * (1 / (0.225 * 0.075)) * 0.00029725 * 1.1;
+  near(r.values.m3.n, V, 1e-12);
+  near(r.values.sandVol.n, 0.96 * V, 1e-12);
+  near(r.values.cementVol.n, (0.96 * V) / 4, 1e-12);
+  near(r.values.cementMass.n, 70.021, 1e-3);
+  assert.equal(r.values.cementBags, 3);
+  near(r.values.sandMass.n, 253.27, 0.01);
+  assert.equal(r.values.limeVol, null);
+  near(r.values.dryFactor.n, 0.96 + 0.24, 1e-12);
+  // 1:1:6: lime 0.16 m³ per m³, cement = sand / 6 = 0.16 m³ per m³ too; in feet the
+  // volumes divide by 0.3048³ and weights by 0.45359237.
+  const l = run('mortar-calculator', { mix: '1:1:6' });
+  near(l.values.limeVol.n, 0.16 * V, 1e-12);
+  near(l.values.cementVol.n, 0.16 * V, 1e-12);
+  near(l.values.dryFactor.n, 1.28, 1e-12);
+  const i = run('mortar-calculator', { unit: 'imperial', length: 7.625, height: 2.25, depth: 3.625, joint: 0.375, area: 100, waste: 10, mix: '1:6', bag: '94lb' });
+  near(i.values.sandVol.n, i.values.ft3.n * 0.99, 1e-9);
+  near(i.values.cementMass.n, (i.values.ft3.n * 0.99 / 6) * 94, 1e-9);
+});
