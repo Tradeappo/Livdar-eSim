@@ -19,7 +19,7 @@ const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
 
 export default function EngineCta({ slug, path, label, line, pagePath, inCity, secondary }) {
   const [place, setPlace] = useState(null);
-  // The Atlas compares countries: a city means nothing to its hub.
+  // The Atlas hub lists countries: a city means nothing to it.
   const dest = path.endsWith('/atlas/') ? null : place;
   useEffect(() => {
     const on = (e) => setPlace(e.detail?.destination || null);

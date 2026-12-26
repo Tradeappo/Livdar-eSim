@@ -1097,7 +1097,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "gpa-calculator",
         "moving-checklist-generator",
@@ -2002,7 +2002,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "plan",
       "related": [
         "commute-cost-calculator",
         "hotel-cost-calculator"
@@ -2081,7 +2081,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "atlas",
       "related": [
         "currency-exchange-cost-calculator",
         "salary-converter"
@@ -2427,7 +2427,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "fire-calculator",
         "salary-converter"
@@ -3272,7 +3272,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "heating-cost-calculator",
         "moving-checklist-generator",
@@ -3756,7 +3756,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "stay",
       "related": [
         "per-diem-calculator",
         "team-retreat-budget-calculator"
@@ -3840,7 +3840,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "stay",
       "related": [
         "conference-trip-budget-calculator",
         "accommodation-cost-comparison"
@@ -4043,7 +4043,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "walkingTour",
+      "cta": "plan",
       "related": [
         "walking-time-calculator",
         "sunrise-sunset-calculator"
@@ -4087,7 +4087,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "atlas",
       "related": [
         "schengen-calculator",
         "days-between-dates-calculator"
@@ -4418,7 +4418,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "pulse",
+      "cta": "plan",
       "related": [
         "savings-goal-calculator",
         "trip-expense-splitter"
@@ -4506,7 +4506,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "where-to-go-by-weather",
         "relocation-budget-calculator"
@@ -6794,7 +6794,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "stay",
       "related": [
         "per-diem-calculator",
         "conference-trip-budget-calculator",
@@ -6863,7 +6863,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "stay",
+      "cta": "plan",
       "related": [
         "layover-calculator",
         "date-calculator"
@@ -7183,7 +7183,7 @@
       "sourceIds": [
         "schengenCode"
       ],
-      "cta": "move",
+      "cta": "plan",
       "related": [
         "schengen-calculator",
         "days-between-dates-calculator"
@@ -15954,7 +15954,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "home-affordability-calculator",
         "debt-to-income-ratio-calculator",
@@ -16643,7 +16643,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "rent-affordability-calculator",
         "debt-to-income-ratio-calculator",
@@ -18392,7 +18392,7 @@
       "sourceIds": [
         "iana-tz"
       ],
-      "cta": "pulse",
+      "cta": "plan",
       "related": [
         "time-zone-converter",
         "flight-arrival-time-calculator",
@@ -22756,7 +22756,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "atlas",
       "related": [
         "salary-converter",
         "part-time-salary-calculator",
@@ -38519,7 +38519,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "plan",
       "related": [
         "passport-validity-checker",
         "international-driving-permit-checker",
@@ -51081,7 +51081,7 @@
         "noaaOisst",
         "geonames"
       ],
-      "cta": "stay",
+      "cta": "atlas",
       "related": [
         "feels-like-temperature-calculator",
         "sunrise-sunset-calculator",
@@ -51130,7 +51130,7 @@
       "sourceIds": [
         "nceiNormals"
       ],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "soil-calculator",
         "grass-seed-calculator",
@@ -51209,7 +51209,7 @@
       "sourceIds": [
         "openHolidaysSchool"
       ],
-      "cta": "stay",
+      "cta": "plan",
       "related": [
         "holiday-entitlement-calculator",
         "school-year-by-birthday-calculator",
