@@ -71,3 +71,20 @@ test('power-analysis-calculator: table of power against the sample size per grou
   // Power rises with the sample size.
   for (let i = 1; i < rows.length; i += 1) assert.ok(rows[i].power.n > rows[i - 1].power.n);
 });
+
+test('hammock-hang-calculator: hang point height above the ground for a sit height', () => {
+  // By hand, 4.5 m between the trees, a 3 m hammock, 30° and a 0.45 m seat:
+  // tan 30° = 0.5773503; seat below the ends = 1.5 x 0.5773503 = 0.8660 m;
+  // hang point = 0.45 + 2.25 x 0.5773503 = 1.7490 m; ends at 0.45 + 0.8660 = 1.3160 m.
+  const r = run('hammock-hang-calculator');
+  assert.ok(r.ok);
+  near(r.values.sag.n, 0.866025, 1e-6);
+  near(r.values.hang.n, 1.749038, 1e-6);
+  near(r.values.endHeight.n, 1.316025, 1e-6);
+  // Second check: hang = end height + the strap rise already shown.
+  near(r.values.hang.n, r.values.endHeight.n + r.values.rise.n, 1e-12);
+  // Feet: 15 ft apart, 10 ft hammock, 30°, 1.5 ft seat: 1.5 + 7.5 x 0.5773503 = 5.8301 ft.
+  const u = run('hammock-hang-calculator', { unit: 'us', weight: 180, angle: 30, distance: 15, hammock: 10, sit: 1.5 });
+  assert.equal(u.values.hang.u, 'ft');
+  near(u.values.hang.n, 5.830127, 1e-6);
+});
