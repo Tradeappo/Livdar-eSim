@@ -610,3 +610,23 @@ test('SIP calculator: value and amount invested chart, with the value before cos
   near(c.rows[0].value, (500 * ((1 + 0.09 / 12) ** 12 - 1) / (0.09 / 12)) * (1 + 0.09 / 12), 0.006, 'value after a year at 9%');
   assert.equal(chartModel(tool.output.chart, c, fmtIn('en'), 'en').legend.length, 3);
 });
+
+test('SWP calculator: balance and total withdrawn chart, ending where the money runs out', () => {
+  const v = run('swp-calculator');
+  assert.deepEqual(shown('swp-calculator', v), ['0', '"runsOut"', '19', '6', '887671.27', '387671.27', '3854.01', 'null']);
+  // 500,000, 4,000 taken at the start of each month, the rest growing at 7% / 12:
+  // after k withdrawals B_k = (B_{k-1} - 4,000)(1 + i), so B_12 = 500,000 (1 + i)^12 - 4,000 (1 + i) ((1 + i)^12 - 1) / i.
+  const i = 0.07 / 12; const g = (1 + i) ** 12;
+  assert.deepEqual(v.drawdown[0], { year: 0, balance: 500000, withdrawn: 0 });
+  near(v.drawdown[1].balance, 500000 * g - (4000 * (1 + i) * (g - 1)) / i, 0.006, 'balance after a year');
+  assert.equal(v.drawdown[1].withdrawn, 48000);
+  // Year 19, month 6: the 222nd withdrawal empties it, 18 years and 5 months in.
+  const last = v.drawdown[v.drawdown.length - 1];
+  assert.deepEqual([last.year, last.balance, last.withdrawn], [18.42, 0, 887671.27]);
+  assert.equal(v.runsOutAt, 18.42);
+  assert.equal(v.drawdown.length, 20);
+  // A plan that lasts: no mark, the line runs to the last year.
+  const ok = run('swp-calculator', { withdrawal: 3000 });
+  assert.equal(ok.runsOutAt, null);
+  assert.equal(ok.drawdown[ok.drawdown.length - 1].year, 20);
+});
