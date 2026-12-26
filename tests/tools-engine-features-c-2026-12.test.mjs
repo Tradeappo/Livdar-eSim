@@ -216,3 +216,21 @@ test('deadweight-loss-calculator: price ceiling, price floor, subsidy and before
   // The default tax run keeps its headline.
   assert.equal(run('deadweight-loss-calculator').values.dwl, 37.5);
 });
+
+test('heating-cost-calculator: two or three systems side by side on the same heat demand', () => {
+  // By hand, 10,000 kWh of heat: gas boiler at 90% and 0.10 a kWh buys
+  // 11,111 kWh for 1,111.11; a heat pump with COP 3 at 0.30 buys 3,333 kWh for
+  // 1,000.00; an oil boiler at 85% and 0.11 buys 11,765 kWh for 1,294.12, plus
+  // 50 of standing charges = 1,344.12.
+  const r = run('heating-cost-calculator', { compare: [{ system: 'heatpump', efficiencyPct: 300, price: 0.3, standing: 0 }, { system: 'oil', efficiencyPct: 85, price: 0.11, standing: 50 }] });
+  assert.ok(r.ok);
+  assert.equal(r.values.cost, 1111.11);
+  assert.deepEqual(r.values.rows.map((x) => [x.system, x.bought, x.cost, x.diff]), [['main', 11111, 1111.11, 0], ['heatpump', 3333, 1000, -111.11], ['oil', 11765, 1344.12, 233.01]]);
+  assert.equal(r.values.cheapest, 'heatpump');
+  assert.equal(r.values.saving, 111.11);
+  // Without other systems the table stays empty and the stats are as before.
+  const d = run('heating-cost-calculator');
+  assert.deepEqual(d.values.rows, []);
+  assert.equal(d.values.cheapest, null);
+  assert.equal(d.values.cost, 1111.11);
+});
