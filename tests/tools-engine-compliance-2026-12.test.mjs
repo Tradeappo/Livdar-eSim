@@ -177,3 +177,15 @@ test('T9 converter: the short answer counts the multi-tap presses the engine cou
   const said = Number(/hello world takes (\d+) presses/.exec(t9.answer)[1]);
   assert.equal(said, r.values.presses);
 });
+
+test('weeks in a year: the short answer gives the weekday counts the table shows (260 to 262)', async () => {
+  const { localizeTool } = await import('../lib/tools-engine/i18n/client.js');
+  const wk = engineToolBySlug('weeks-in-a-year');
+  const seen = new Set();
+  for (let year = 2000; year <= 2040; year++) seen.add(runTool(wk, { year }).values.weekdays);
+  assert.deepEqual([...seen].sort(), [260, 261, 262]);
+  assert.equal(runTool(wk, { year: 2032 }).values.weekdays, 262);
+  assert.match(wk.answer, /260 to 262 weekdays, 262 in a leap year that starts between Monday and Thursday, such as 2032/);
+  assert.match(localizeTool(wk, 'pl').answer, /od 260 do 262 dni/);
+  assert.match(localizeTool(wk, 'pt').answer, /de 260 a 262 dias/);
+});
