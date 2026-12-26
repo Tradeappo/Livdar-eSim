@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { outputFor } from '../lib/tools-engine/run-core.js';
 import { LOCALE_PACKS } from '../lib/tools-engine/i18n/client.js';
 
 const run = (slug, input = {}) => {
@@ -149,5 +150,46 @@ test('percentage-calculator: reverse percentage, A is B% of what number', () => 
     assert.ok(e.options?.mode?.whole && e.terms?.whole, lang);
     assert.equal(e.method.length, tool.method.length, `${lang} method`);
     assert.ok(e.method[2].includes('80'), `${lang} method line`);
+  }
+});
+
+test('discount-calculator: solve backwards for the original price or the discount', () => {
+  // Default unchanged: 30% off 80 = 80 x 0.7 = 56, saving 24.
+  let r = run('discount-calculator');
+  near(r.values.final, 56);
+  near(r.values.saved, 24);
+  assert.equal(r.values.original, null);
+  // Original price from the sale price: 56 / 0.7 = 80; with an extra 20% off,
+  // 44.80 / (0.7 x 0.8) = 80 and the total discount is 1 - 0.56 = 44%.
+  r = run('discount-calculator', { mode: 'original', salePrice: 56, pct: 30 });
+  near(r.values.original, 80);
+  near(r.values.saved, 24);
+  r = run('discount-calculator', { mode: 'original', salePrice: 44.8, pct: 30, extraPct: 20 });
+  near(r.values.original, 80);
+  near(r.values.effectivePct, 44);
+  near(r.values.afterFirst, 56);
+  // Discount from two prices: (80 - 56) / 80 = 30%; (120 - 90) / 120 = 25%.
+  near(run('discount-calculator', { mode: 'pct', price: 80, salePrice: 56 }).values.effectivePct, 30);
+  near(run('discount-calculator', { mode: 'pct', price: 120, salePrice: 90 }).values.effectivePct, 25);
+  // Impossible cases are refused rather than answered.
+  assert.equal(run('discount-calculator', { mode: 'pct', price: 50, salePrice: 60 }).field, 'salePrice');
+  assert.equal(run('discount-calculator', { mode: 'pct', price: 0, salePrice: 0 }).errorCode, 'division_by_zero');
+  assert.equal(run('discount-calculator', { mode: 'original', salePrice: 10, pct: 100 }).errorCode, 'division_by_zero');
+  // The answer asked for leads: the original price, or the discount.
+  const tool = engineToolBySlug('discount-calculator');
+  assert.equal(outputFor(tool.output, { mode: 'original' }).headline.path, 'original');
+  assert.equal(outputFor(tool.output, { mode: 'pct' }).headline.path, 'effectivePct');
+  assert.equal(outputFor(tool.output, { mode: 'final' }).headline.path, 'final');
+  // A field hidden in a mode changes nothing there.
+  const same = (mode, a, b) => assert.deepEqual(run('discount-calculator', { mode, ...a }).values, run('discount-calculator', { mode, ...b }).values, mode);
+  same('final', { salePrice: 10 }, { salePrice: 99 });
+  same('original', { price: 10 }, { price: 99 });
+  same('pct', { pct: 10, extraPct: 5 }, { pct: 50, extraPct: 0 });
+  const langs = entries('discount-calculator');
+  assert.deepEqual(langs.map(([l]) => l).sort(), ['de', 'es', 'fr', 'it', 'pl']);
+  for (const [lang, e] of langs) {
+    assert.ok(e.labels?.mode && e.labels?.salePrice && e.out?.original, lang);
+    assert.deepEqual(Object.keys(e.options?.mode || {}).sort(), ['final', 'original', 'pct'], lang);
+    assert.equal(e.method.length, tool.method.length, `${lang} method`);
   }
 });
