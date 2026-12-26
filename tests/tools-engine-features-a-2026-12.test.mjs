@@ -769,3 +769,23 @@ test('opportunity cost calculator: both values and the money put in, year by yea
   near(m.yearly[1].choice, (200 * ((1 + 0.02 / 12) ** 12 - 1)) / (0.02 / 12), 0.006, 'choice after a year');
   assert.equal(m.yearly[3].spent, 7200);
 });
+
+test('equity vesting calculator: vesting timeline with the cliff and today marked', () => {
+  const v = run('equity-vesting-calculator');
+  assert.deepEqual(shown('equity-vesting-calculator', v), ['1800', '3000', '37.5', '100', '30']);
+  // 4,800 over 4 years with a 12 month cliff: nothing, then 1,200 at month 12 and 100 more each month.
+  const t = v.timeline;
+  assert.deepEqual(t.slice(0, 4), [{ month: 0, vested: 0 }, { month: 12, vested: 0 }, { month: 12, vested: 1200 }, { month: 13, vested: 1200 }]);
+  assert.deepEqual(t[t.length - 1], { month: 48, vested: 4800 });
+  // Read off the timeline at month 18 (today): 1,800, the headline.
+  const at18 = t.filter((p) => p.month <= 18).pop().vested;
+  assert.equal(at18, v.vested);
+  assert.deepEqual([v.cliff, v.now], [12, 18]);
+  const m = chartModel(toolOf('equity-vesting-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.deepEqual(m.marks.map((k) => k.text), ['Cliff: 12', 'Now: 18']);
+  assert.equal(m.aria, 'Vested: 0 (Months since the grant 0), 4,800 (Months since the grant 48). Cliff: 12. Now: 18.');
+  // No cliff: no mark, shares vest from the first month.
+  const flat = run('equity-vesting-calculator', { cliffMonths: 0 });
+  assert.equal(flat.cliff, null);
+  assert.deepEqual(flat.timeline.slice(1, 3), [{ month: 1, vested: 0 }, { month: 1, vested: 100 }]);
+});
