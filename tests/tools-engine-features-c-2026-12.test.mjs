@@ -179,3 +179,40 @@ test('p-value-calculator: chi-square and F statistics with their degrees of free
   // The default z run keeps its headline.
   assert.equal(run('p-value-calculator').values.p.n, 0.049996);
 });
+
+test('deadweight-loss-calculator: price ceiling, price floor, subsidy and before and after', () => {
+  // Second method: the loss as the integral of (demand - supply) over the
+  // quantity between the two outcomes, by Simpson's rule, on demand
+  // P = 100 - 2Q and supply P = 10 + Q (market: 30 units at 40).
+  const simpson = (g, lo, hi, n = 200) => { const h = (hi - lo) / n; let s = g(lo) + g(hi); for (let i = 1; i < n; i += 1) s += g(lo + i * h) * (i % 2 ? 4 : 2); return (s * h) / 3; };
+  const gap = (q) => Math.abs((100 - 2 * q) - (10 + q));
+  // Ceiling 30: sellers offer 20 units; loss over 20..30.
+  const ce = run('deadweight-loss-calculator', { mode: 'ceiling', ceiling: 30 });
+  near(ce.values.dwl, simpson(gap, 20, 30), 1e-6);
+  assert.equal(ce.values.qAfter, 20);
+  assert.equal(ce.values.shortage, 15); // buyers want (100 - 30) / 2 = 35
+  near(ce.values.surplusBefore - ce.values.surplusAfter, ce.values.dwl, 1e-9);
+  // Floor 50: buyers take 25 units; loss over 25..30.
+  const fl = run('deadweight-loss-calculator', { mode: 'floor', floor: 50 });
+  near(fl.values.dwl, simpson(gap, 25, 30), 1e-6);
+  assert.equal(fl.values.excess, 15); // sellers offer 40
+  // Subsidy 15: 35 units, buyers pay 30, sellers get 45; the cost 525 minus the
+  // surplus gain (1,837.50 - 1,350) leaves 37.50, the integral over 30..35.
+  const su = run('deadweight-loss-calculator', { mode: 'subsidy', subsidy: 15 });
+  near(su.values.dwl, simpson(gap, 30, 35), 1e-6);
+  near(su.values.subsidyCost - (su.values.surplusAfter - su.values.surplusBefore), su.values.dwl, 1e-9);
+  assert.equal(su.values.buyerPrice, 30); assert.equal(su.values.sellerPrice, 45);
+  // A ceiling above the market price does not bind.
+  assert.equal(run('deadweight-loss-calculator', { mode: 'ceiling', ceiling: 45 }).values.dwl, 0);
+  // Textbook check (OpenStax, Principles of Economics 3e, 3.5): a floor of 12
+  // on a market at 8 and 1,800 cuts the quantity demanded to 1,400. Demand
+  // through both points: P = 26 - 0.01Q; with supply P = 0.8 + 0.004Q (also at
+  // 8 for 1,800) the loss J + K = 0.5 x (12 - 6.4) x 400 = 1,120.
+  const ox = run('deadweight-loss-calculator', { mode: 'floor', a: 26, b: 0.01, c: 0.8, d: 0.004, floor: 12 });
+  near(ox.values.qAfter, 1400, 1e-6);
+  near(ox.values.dwl, 1120, 1e-6);
+  // Before and after: 0.5 x (50 - 40) x (30 - 25) = 25.
+  assert.equal(run('deadweight-loss-calculator', { mode: 'change' }).values.dwl, 25);
+  // The default tax run keeps its headline.
+  assert.equal(run('deadweight-loss-calculator').values.dwl, 37.5);
+});
