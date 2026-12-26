@@ -5,6 +5,7 @@ import { contentLocales, ui } from '../../lib/content/index.js';
 import { consentStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
 import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
+import { gtmConsentLoader } from '../../lib/gtm-consent.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
@@ -47,7 +48,6 @@ export default async function LangLayout({ children, params }) {
     'function gtag(){dataLayer.push(arguments);}',
     'gtag("consent","default",' + JSON.stringify(CONSENT_DEFAULT) + ');',
     'gtag("set","ads_data_redaction",true);',
-    'gtag("set","url_passthrough",true);',
   ].join('');
 
   return (
@@ -68,8 +68,12 @@ export default async function LangLayout({ children, params }) {
         {children}
         <ConsentBanner strings={consentStrings(locale)} />
         {GTM_ID ? (
+          // Strict consent: the container (GA4) is requested only after statistics
+          // consent, now or on an earlier visit. Before a choice or after a refusal no
+          // request goes to Google Tag Manager or Analytics. The script comes from
+          // lib/gtm-consent.js, which the Atlas Worker prints too.
           <Script id="livdar-gtm" strategy="afterInteractive">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+            {gtmConsentLoader(GTM_ID)}
           </Script>
         ) : null}
         {CLARITY_ID ? (

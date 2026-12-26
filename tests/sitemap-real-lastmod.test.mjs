@@ -19,7 +19,7 @@ import { contentLocales, publishedDestinationIds, publishedRegionIds, publishedG
 
 // Fixed reference: the newest date any override or family may carry. Raise it
 // only together with a new date, to the merge day of the PR that changed the page.
-const REFERENCE = Date.parse('2026-12-17T23:59:59.999Z');
+const REFERENCE = Date.parse('2026-12-26T23:59:59.999Z');
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
 // The dates this change derives from git history (merge commits on main).
@@ -28,8 +28,8 @@ const EXPECTED_ROUTES = {
   esimHub: '2026-12-17T00:00:00.000Z', // #139 05d6fe2
   regionsHub: '2026-11-30T00:00:00.000Z', // #58 f6afc57
   guidesHub: '2026-11-30T00:00:00.000Z', // #58 f6afc57
-  privacy: '2026-12-10T00:00:00.000Z', // #108 4521612
-  cookies: '2026-12-10T00:00:00.000Z', // #108 4521612
+  privacy: '2026-12-26T00:00:00.000Z', // #155
+  cookies: '2026-12-26T00:00:00.000Z', // #155
 };
 
 test('family dates and route overrides are valid ISO dates, not in the future', () => {
