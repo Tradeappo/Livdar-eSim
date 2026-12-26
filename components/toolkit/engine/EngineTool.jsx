@@ -17,7 +17,7 @@ import { toState, staticState, browserDefaults } from '../../../lib/tools-engine
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
-import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
+import { appDestinationFor, appDestinationForOption } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
 import { assumptionIn, messageIn, fill } from '../../../lib/tools-engine/i18n/browser.js';
 
@@ -464,7 +464,8 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     if (result.ok) {
       lastError.current = '';
       const placeField = [...tool.inputs].reverse().find((f) => f.type === 'place');
-      const dest = placeField ? appDestinationFor(state[placeField.name]) : null;
+      const cityField = placeField ? null : tool.inputs.find((f) => f.type === 'select' && f.name === 'city');
+      const dest = placeField ? appDestinationFor(state[placeField.name]) : cityField ? appDestinationForOption(cityField, state.city) : null;
       window.dispatchEvent(new CustomEvent(TOOL_DESTINATION_EVENT, { detail: { destination: dest ? dest.name : null } }));
       complete(JSON.stringify(result.values).slice(0, 200));
     } else if (lastError.current !== result.errorCode + result.field) {
