@@ -44,3 +44,27 @@ test('pounds-to-stone: stone and pounds as a result and as an entry', () => {
     assert.ok(e.method.some((m) => m.includes('10 st 10 lb')), `${lang} method line`);
   }
 });
+
+test('feet-to-cm: feet and inches as a result and as an entry', () => {
+  // 180 cm / 2.54 = 70.866 in = 5 x 12 + 10.866, so 5 ft 10.9 in.
+  assert.equal(run('feet-to-cm', { value: 180, from: 'cm' }).values.feetInches, '5 ft 10.9 in');
+  // The default 6 ft = 72 in exactly: 6 ft 0 in, and still 182.88 cm.
+  const d = run('feet-to-cm');
+  near(d.values.headline.n, 182.88);
+  assert.equal(d.values.feetInches, '6 ft 0 in');
+  // 5 ft 10 in entered together: (5 x 12 + 10) x 2.54 = 177.8 cm.
+  const r = run('feet-to-cm', { value: 5, from: 'ft', plusIn: 10 });
+  near(r.values.headline.n, 177.8);
+  near(r.values.in.n, 70);
+  // The inches field only counts with feet chosen.
+  assert.deepEqual(run('feet-to-cm', { value: 180, from: 'cm', plusIn: 10 }).values, run('feet-to-cm', { value: 180, from: 'cm' }).values);
+  const tool = engineToolBySlug('feet-to-cm');
+  assert.deepEqual(tool.inputs.find((i) => i.name === 'plusIn').showWhen, { field: 'from', in: ['ft'] });
+  assert.ok(!tool.limits.join(' ').includes('convert the inches separately'));
+  const langs = entries('feet-to-cm');
+  assert.equal(langs.length, 9);
+  for (const [lang, e] of langs) {
+    assert.ok(e.labels?.plusIn && e.out?.feetInches, lang);
+    assert.equal(e.method.length, tool.method.length, `${lang} method`);
+  }
+});
