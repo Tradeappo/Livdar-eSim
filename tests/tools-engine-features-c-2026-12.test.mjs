@@ -300,3 +300,35 @@ test('road-trip-planner: fuel needed and fuel cost for the whole trip', () => {
   assert.equal(d.values.fuelQty, null);
   assert.equal(d.values.days, 3);
 });
+
+test('debt-payoff-calculator: several debts, avalanche or snowball, and the payment for a date', () => {
+  // By hand at 0%: debt A 1,000 paid 100 a month, debt B 500 paid 50, with 150
+  // extra (300 a month). Equal rates: the smaller balance first. Month 1: B 300,
+  // A 900; month 2: B 100, A 800; month 3: B paid off (50 + 50), the other 100
+  // goes to A: 600; months 4 and 5: A gets 300, paid off in month 5.
+  const z = { balance: 1000, aprPct: 0, payment: 100, others: [{ label: 'B', balance: 500, aprPct: 0, payment: 50 }] };
+  const r = run('debt-payoff-calculator', { ...z, extra: 150 });
+  assert.ok(r.ok);
+  assert.deepEqual(r.values.payoff, [0, 10, 0]); // without the extra: 10 months each
+  assert.deepEqual(r.values.extraPayoff, [0, 5, 0]);
+  assert.deepEqual(r.values.rows.map((x) => [x.debt, x.paidOff[1]]), [['B', 3], ['A', 5]]);
+  // Debt free within 5 months: 1,500 / 5 = 300 a month in total, by hand.
+  assert.equal(run('debt-payoff-calculator', { ...z, targetMonths: 5 }).values.payNeeded, 300);
+  // Avalanche pays less interest than snowball when the costlier debt is larger:
+  // A 3,000 at 24% and B 1,000 at 12%, 100 and 40 a month, 200 extra.
+  const two = { balance: 3000, aprPct: 24, payment: 100, extra: 200, others: [{ label: 'B', balance: 1000, aprPct: 12, payment: 40 }] };
+  const av = run('debt-payoff-calculator', { ...two, strategy: 'avalanche' });
+  const sn = run('debt-payoff-calculator', { ...two, strategy: 'snowball' });
+  assert.ok(av.values.extraPayoff && sn.values.extraPayoff);
+  const interestWithExtra = (x) => x.values.interest - x.values.extraInterestSaved;
+  assert.ok(interestWithExtra(av) < interestWithExtra(sn));
+  near(av.values.otherOrderInterest, interestWithExtra(sn), 0.011);
+  // One debt, debt free within 24 months: the annuity payment, checked by
+  // running the balance down month by month with that payment.
+  const one = run('debt-payoff-calculator', { targetMonths: 24 });
+  let bal = 5000; const m = 0.22 / 12;
+  for (let i = 0; i < 24; i += 1) bal = bal * (1 + m) - one.values.payNeeded;
+  near(bal, 0, 0.12);
+  // The default keeps its headline.
+  assert.deepEqual(run('debt-payoff-calculator').values.payoff, [4, 4, 0]);
+});
