@@ -388,3 +388,17 @@ test('rent vs buy calculator: net cost of both for every year, the break-even ye
   assert.equal(never.breakEvenYear, null);
   assert.equal(never.breakEvenNote, 'never');
 });
+
+test('mortgage payoff calculator: a chart of both balances from today', () => {
+  const v = run('mortgage-payoff-calculator');
+  assert.deepEqual(shown('mortgage-payoff-calculator', v).slice(0, 1), ['[17,6,0]']);
+  assert.deepEqual(v.first, { year: 0, base: 250000, extra: 250000 });
+  // With a lump sum, the plan with the extra starts lower.
+  assert.deepEqual(run('mortgage-payoff-calculator', { extra: 0, lump: 10000, targetYears: 15 }).first, { year: 0, base: 250000, extra: 240000 });
+  // The chart draws today's balance, then the table's rows: 22 years for the regular payment.
+  const m = chartModel(toolOf('mortgage-payoff-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.equal(v.rows.length, 22);
+  assert.equal(m.aria, 'Balance, with the extra: €250,000.00 (Year 0), €0.00 (Year 22). Balance, regular payment only: €250,000.00 (Year 0), €0.00 (Year 22).');
+  // Year 1 balance with 2,000 a month at 6.5%, by the closed form.
+  near(v.rows[0].extra, balanceAfter(250000, 0.065 / 12, 2000, 12), 0.006, 'balance with the extra after a year');
+});
