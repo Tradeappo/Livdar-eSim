@@ -29,6 +29,7 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { ENGINE_WIDGETS } from './widgets.jsx';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -497,6 +498,8 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   }, [result]);
 
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
+  // A tool's own control (widgets.jsx) writes several fields at once.
+  const setFields = (kind) => (patch) => { touch(kind); setState((s) => ({ ...s, ...patch })); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
   // `showWhen: { field, in: [...] }` shows an input only while another input
@@ -527,6 +530,10 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
+        {(tool.widgets || []).map((w) => {
+          const Widget = ENGINE_WIDGETS[w.kind];
+          return Widget ? <Widget key={w.kind} widget={w} state={state} onFields={setFields(w.kind)} lang={t.lang || 'en'} /> : null;
+        })}
         {advanced.length ? (
           <details className="tk-more" ref={more}>
             <summary>{t.moreOptions}</summary>
