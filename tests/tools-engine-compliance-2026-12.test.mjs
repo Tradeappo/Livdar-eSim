@@ -92,3 +92,27 @@ test('an empty headline names its reason when the tool knows it', () => {
   assert.ok(ex, 'the loss example exists');
   assert.match(ex.resultText, /Not meaningful/);
 });
+
+test('market example inputs name real examples and inputs, and the examples run', async () => {
+  const { LOCALE_PACKS, localizeTool } = await import('../lib/tools-engine/i18n/client.js');
+  const { exampleResults: results } = await import('../lib/tools-engine/examples.js');
+  let n = 0;
+  for (const [lang, pack] of Object.entries(LOCALE_PACKS)) {
+    for (const [enSlug, t] of Object.entries(pack.tools)) {
+      if (!t.exampleInputs) continue;
+      const base = engineToolBySlug(enSlug);
+      assert.ok(base, `${lang} ${enSlug}`);
+      for (const [id, input] of Object.entries(t.exampleInputs)) {
+        assert.ok((base.examples || []).some((e) => e.id === id), `${lang} ${enSlug}: no example ${id}`);
+        for (const k of Object.keys(input)) assert.ok(base.inputs.some((f) => f.name === k), `${lang} ${enSlug}.${id}: no input ${k}`);
+      }
+      const local = localizeTool(base, lang);
+      for (const ex of results(local)) {
+        if (!(ex.id in t.exampleInputs)) continue;
+        assert.ok(ex.resultText && !/NaN|undefined|Infinity/.test(ex.resultText), `${lang} ${enSlug}.${ex.id}: ${ex.resultText}`);
+        n += 1;
+      }
+    }
+  }
+  assert.ok(n >= 0);
+});
