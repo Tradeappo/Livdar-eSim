@@ -261,3 +261,26 @@ test('discounted-cash-flow-calculator: sensitivity grid of value per share', () 
   assert.deepEqual(s.values.grid.map((x) => x.rate), [1, 3, 5, 7]);
   assert.equal(s.values.grid[0].v0, null); // 1% rate, 1% growth
 });
+
+test('road-trip-budget-calculator: fuel cost from the distance, the fuel economy and the price', () => {
+  // By hand: 1,200 km at 7 L/100 km = 84 L, at 1.80 a litre = 151.20. Lines:
+  // 151.20 + tolls 40 + 6 nights x 90 + 2 x 7 x 35 + 2 x 60 + parking 30 =
+  // 1,371.20; reserve 10% = 137.12; total 1,508.32.
+  const r = run('road-trip-budget-calculator', { fuelFrom: 'distance', distance: 1200, economyUnit: 'l100km', economy: 7, fuelPrice: 1.8 });
+  assert.ok(r.ok);
+  assert.deepEqual(r.values.fuelQty, { n: 84, u: 'L' });
+  assert.equal(r.values.fuelCost, 151.2);
+  assert.equal(r.values.total, 1508.32);
+  // mpg (US): 500 miles at 25 mpg = 20 US gallons, at 3.50 a gallon = 70.00.
+  const us = run('road-trip-budget-calculator', { fuelFrom: 'distance', distance: 500, economyUnit: 'mpg_us', economy: 25, fuelPrice: 3.5 });
+  near(us.values.fuelQty.n, 20, 1e-9); assert.equal(us.values.fuelQty.u, 'US gal');
+  assert.equal(us.values.fuelCost, 70);
+  // mpg (UK): 300 miles at 45 mpg = 6.667 UK gallons = 30.31 L, at 1.40 a litre = 42.43.
+  const uk = run('road-trip-budget-calculator', { fuelFrom: 'distance', distance: 300, economyUnit: 'mpg_uk', economy: 45, fuelPrice: 1.4 });
+  near(uk.values.fuelQty.n, (300 / 45) * 4.54609, 0.05);
+  near(uk.values.fuelCost, (300 / 45) * 4.54609 * 1.4, 0.005);
+  // km/L: 600 km at 15 km/L = 40 L.
+  assert.equal(run('road-trip-budget-calculator', { fuelFrom: 'distance', distance: 600, economyUnit: 'kml', economy: 15, fuelPrice: 2 }).values.fuelCost, 80);
+  // The default, with the fuel total entered, keeps its headline.
+  assert.equal(run('road-trip-budget-calculator').values.total, 1617);
+});
