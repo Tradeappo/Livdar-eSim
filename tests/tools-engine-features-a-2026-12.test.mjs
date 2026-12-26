@@ -444,3 +444,26 @@ test('chart: an x mark name moves to the bottom when the data fills the top; nam
   const m3 = chartModel(chart('line', two), { rows: rising, m: 3, n: 20 }, fmt, 'en');
   assert.deepEqual(m3.marks.map((k) => [k.v, k.row, k.side]), [['top', 0, 'right'], ['top', 0, 'left']]);
 });
+
+test('ARM mortgage calculator: a step chart of the payment at your index and in the worst case', () => {
+  const v = run('arm-mortgage-calculator');
+  assert.equal(v.headline.toFixed(2), '2398.20');
+  assert.equal(v.firstReset.toFixed(2), '2571.69');
+  assert.equal(v.worstPayment.toFixed(2), '3623.77');
+  // 400,000 over 30 years at 6%: P0 = L r / (1 - (1 + r)^-360); after 5 years the rest
+  // is repaid over 300 months at 6.75% (index 4 + margin 2.75, within the 2 point cap).
+  const r0 = 0.06 / 12; const P0 = (400000 * r0) / (1 - (1 + r0) ** -360);
+  const B5 = balanceAfter(400000, r0, P0, 60); const r6 = 0.0675 / 12;
+  const P6 = (B5 * r6) / (1 - (1 + r6) ** -300);
+  near(v.rows[4].payment, P0, 0.006, 'year 5, still fixed');
+  near(v.rows[5].payment, P6, 0.006, 'year 6, after the first reset');
+  // The worst case steps 8%, 10%, then 11% (the 6% start + the 5 point lifetime cap).
+  assert.deepEqual(v.rows.slice(4, 9).map((r) => r.worstRate), [6, 8, 10, 11, 11]);
+  assert.equal(v.resetYear, 5);
+  const m = chartModel(toolOf('arm-mortgage-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.equal(m.lines.length, 2);
+  // Flat over each year, then a vertical step at the end of year 5 (x = 5 / 30 of the width).
+  const jump = m.lines[0].d.match(/L166\.7 ([\d.]+)L166\.7 ([\d.]+)/);
+  assert.ok(m.lines[0].d.startsWith('M0 ') && jump && Number(jump[2]) < Number(jump[1]));
+  assert.equal(m.aria, 'Payment at your index: €2,398.20 (Year 1), €2,571.69 (Year 30). Worst case payment: €2,398.20 (Year 1), €3,623.77 (Year 30). First adjustment: 5.');
+});
