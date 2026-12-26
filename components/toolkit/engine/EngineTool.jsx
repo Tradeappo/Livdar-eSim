@@ -140,8 +140,27 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
   );
 }
 
-function ZoneInput({ field, value, onChange, error, zones }) {
-  const options = (zones.includes(value) ? zones : [value, ...zones]).map((z) => ({ value: z, label: z.replace(/_/g, ' ') }));
+// On a page in another language, a zone also carries its name in that
+// language from the browser (Intl longGeneric: "Nordamerikanische
+// Ostküstenzeit", "アメリカ東部時間"). Only once the browser list is loaded, so the
+// server render and the first client render stay the same.
+function zoneName(z, lang) {
+  try {
+    const part = new Intl.DateTimeFormat(lang, { timeZone: z, timeZoneName: 'longGeneric' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName');
+    return part && !/^(GMT|UTC)/.test(part.value) ? part.value : '';
+  } catch {
+    return '';
+  }
+}
+
+function ZoneInput({ field, value, onChange, error, zones, lang }) {
+  const local = lang && lang !== 'en' && zones.length > 0;
+  const label = (z) => {
+    const id = z.replace(/_/g, ' ');
+    const name = local ? zoneName(z, lang) : '';
+    return name ? `${name} (${id})` : id;
+  };
+  const options = (zones.includes(value) ? zones : [value, ...zones]).map((z) => ({ value: z, label: label(z) }));
   return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
 }
 
@@ -271,7 +290,7 @@ function Input({ field, value, onChange, error, ctx }) {
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
     case 'zone':
-      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} />;
+      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} lang={t.lang} />;
     case 'place':
       return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} />;
     default:
