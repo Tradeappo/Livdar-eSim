@@ -381,3 +381,25 @@ test('bpm-calculator: tap tempo from the tap times', () => {
   assert.equal(tapFields(many, 'count').fields.beats, '31');
   assert.deepEqual(run('bpm-calculator').values.headline, { n: 120, u: 'BPM' });
 });
+
+test('streaming-bitrate-calculator: YouTube minimum and recommended bitrate for the format', () => {
+  // By hand from the YouTube Help table (Mbps): 1440p60 H.264 is 8 to 34,
+  // AV1 or H.265 is 6 to 24; 1080p60 H.264 is 6 to 17. With a 10 Mbps upload at
+  // 75% and 160 kbps audio the video gets 7,500 - 160 = 7,340 kbps: below 8,000
+  // for 1440p60 in H.264, within 6,000 to 24,000 in AV1, within 6,000 to 17,000
+  // for 1080p60, and above 6,000 recommended for 720p30 in AV1 (2 to 6).
+  const y = run('streaming-bitrate-calculator', { platform: 'youtube', format: '1440p60', codec: 'h264' }).values;
+  near(y.video.n, 7340); near(y.platformMin.n, 8000); near(y.platformRec.n, 34000); assert.equal(y.platformFit, 'below');
+  const a = run('streaming-bitrate-calculator', { platform: 'youtube', format: '1440p60', codec: 'av1hevc' }).values;
+  near(a.platformMin.n, 6000); near(a.platformRec.n, 24000); assert.equal(a.platformFit, 'within');
+  assert.equal(run('streaming-bitrate-calculator', { platform: 'youtube', format: '1080p60' }).values.platformFit, 'within');
+  const s = run('streaming-bitrate-calculator', { platform: 'youtube', format: '720p30', codec: 'av1hevc' }).values;
+  near(s.platformRec.n, 6000); assert.equal(s.platformFit, 'above');
+  // 4K at 60 fps in H.264 needs at least 14 Mbps: a 50 Mbps upload at 80% gives
+  // 40,000 - 320 = 39,680 kbps, within 14,000 to 50,000.
+  const k = run('streaming-bitrate-calculator', { upload: 50, share: 80, audio: 320, format: '2160p60', platform: 'youtube' }).values;
+  near(k.platformMin.n, 14000); near(k.platformRec.n, 50000); assert.equal(k.platformFit, 'within');
+  // No platform: no comparison, and the default result is unchanged.
+  const d = run('streaming-bitrate-calculator').values;
+  assert.equal(d.platformMin, null); assert.equal(d.platformFit, null); near(d.video.n, 7340);
+});
