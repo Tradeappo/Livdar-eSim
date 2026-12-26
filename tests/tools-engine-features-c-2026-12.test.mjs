@@ -31,3 +31,24 @@ test('eoq-calculator: what-if table of order sizes around the EOQ', () => {
   const r750 = p.values.rows.find((x) => x.size === 750);
   near(r750.ordering, 800, 1e-9); near(r750.holding, 900, 1e-9); near(r750.total, 1700, 1e-9);
 });
+
+test('turbo-size-calculator: table over several rpm points', () => {
+  // Airflow = power x AFR x BSFC / 60 (the answer's rule): 290 x 12 x 0.55 / 60 = 31.9 lb/min.
+  // Second method for the pressure ratio: manifold pressure scales with air mass
+  // flow / rpm, so at 4,500 rpm and 290 hp it is the 7,200 rpm value x (290 / 400)
+  // x (7,200 / 4,500); the ratio is (that + 2 psi) / (14.7 - 1 psi).
+  const r = run('turbo-size-calculator');
+  assert.ok(r.ok);
+  near(r.values.pr.n, 3.1456, 1e-4);
+  const rows = r.values.rows;
+  assert.deepEqual(rows.map((x) => x.rpm), [4500, 6000, 7200]);
+  near(rows[0].airflow.n, 31.9, 1e-9);
+  const map4500 = r.values.map.n * (290 / 400) * (7200 / 4500);
+  near(rows[0].pr.n, (map4500 + 2) / 13.7, 1e-9);
+  // The target point repeats the headline.
+  near(rows[2].pr.n, r.values.pr.n, 1e-12);
+  // Metric: kW and kg/s; 215 kW x 335 g/kWh x 12 / 3,600,000 = 0.24008 kg/s.
+  const m = run('turbo-size-calculator', { unit: 'metric', power: 300, bsfc: 335, temp: 55, ambient: 101.3, lossBefore: 7, lossAfter: 14, points: [{ rpm: 4500, power: 215 }] });
+  assert.equal(m.values.rows[0].airflow.u, 'kg/s');
+  near(m.values.rows[0].airflow.n, (215 * 335 * 12) / 3600000, 1e-12);
+});
