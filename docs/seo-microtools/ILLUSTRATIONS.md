@@ -2,21 +2,43 @@
 
 One illustration per tool, found by the tool's English slug. Localized pages and
 cards reuse the image of their English tool. A tool without an image shows a
-text-only card and no image beside its title, as before. No image is generated in
-this repository: the library is made outside it, in the style the owner approved
-("Livdar Soft Realistic 3D"), and only imported here.
+text-only card and no image beside its title, as before. The style is the one the
+owner approved ("Livdar Soft Realistic 3D"). Masters come from outside the
+repository or from the scenes in `scripts/tools-engine/art/` (see Render); both go
+through the same import.
 
 ## Contract
 
 | | |
 | --- | --- |
-| Master (delivered) | `<slug>.png`, 1200 x 900 px (4:3), transparent background, no text, digits, logos, flags or faces |
+| Master (delivered) | `<slug>.png`, 1200 x 900 px, at least 800 x 600 (4:3), transparent background, no text, digits, logos, flags or faces |
 | Web file (made here) | `public/toolkit/art/<slug>.webp`, 400 x 300 px, WebP with alpha, at most 20 KB |
 | Display | tool cards up to 190 x 116 CSS px, tool title 96 x 80 (84 x 70 on phones), hub mini cards 56 x 42; `object-fit: contain`, so the 4:3 image keeps its shape |
 | Alt text | empty: the image is decorative, the card and page carry the name |
 | Slugs | the 1,000 slugs of the inventory: the ten original tools (`lib/toolkit/registry.js`) and the 990 engine pages (`lib/tools-engine/tools.js`) |
 
 The masters are not committed (about 1 MB each); keep them with the external library.
+
+## Render
+
+`scripts/tools-engine/art/` draws masters from 3D objects with Blender on the CPU:
+free, local, nothing is sent anywhere.
+
+```bash
+python -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
+/tmp/bv/bin/python scripts/tools-engine/art/render.py <folder> [slug ...] [--part 1/2]
+```
+
+- `kit.py`: colours, materials, light, camera (it fits the frame by itself).
+- `props.py`: the objects (coin, house, calendar, airliner, balance ...), reusable
+  in any scene.
+- `scenes.py`: one composition per tool, from its brief in `ILLUSTRATION_MANIFEST.md`.
+  Where a brief asks for digits or labels, the scene leaves them out: the contract
+  comes first.
+- `render.py` skips masters that exist, so an interrupted run continues.
+  For a quick look use `--width 320 --samples 12`.
+
+`scripts/tools-engine/render-art.py` holds the eight earlier scenes.
 
 ## Import
 
