@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { chmodBits, chmodToggle } from '../lib/tools-engine/widget-logic.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
@@ -331,4 +332,26 @@ test('debt-payoff-calculator: several debts, avalanche or snowball, and the paym
   near(bal, 0, 0.12);
   // The default keeps its headline.
   assert.deepEqual(run('debt-payoff-calculator').values.payoff, [4, 4, 0]);
+});
+
+test('chmod-calculator: the permission grid reads and writes the field in use', () => {
+  // By hand: 755 is owner 7 (rwx), group 5 (r-x), others 5 (r-x). Turning group
+  // write on gives 775; setuid on gives 4775; owner execute off then shows a
+  // capital S in the letters (rwSrwxr-x) and 4675 in octal.
+  assert.deepEqual(chmodBits({ from: 'octal', octal: '755' }), [0, 7, 5, 5]);
+  let s = { from: 'octal', octal: '755' };
+  s = { ...s, ...chmodToggle(s, 2, 2, true) }; assert.equal(s.octal, '775');
+  s = { ...s, ...chmodToggle(s, 0, 4, true) }; assert.equal(s.octal, '4775');
+  s = { ...s, ...chmodToggle(s, 1, 1, false) }; assert.equal(s.octal, '4675');
+  const r = run('chmod-calculator', { from: 'octal', octal: s.octal });
+  assert.equal(r.values.symbolic, 'rwSrwxr-x');
+  // In the letters field the grid writes letters: rw-r----- with others read
+  // on is rw-r--r-- (644); the sticky bit on others without execute is T.
+  let y = { from: 'symbolic', symbolic: 'rw-r-----' };
+  y = { ...y, ...chmodToggle(y, 3, 4, true) }; assert.equal(y.symbolic, 'rw-r--r--');
+  y = { ...y, ...chmodToggle(y, 0, 1, true) }; assert.equal(y.symbolic, 'rw-r--r-T');
+  assert.equal(run('chmod-calculator', { from: 'symbolic', symbolic: y.symbolic }).values.headline, '1644');
+  // An unreadable field starts the grid from nothing; the default is unchanged.
+  assert.equal(chmodBits({ from: 'octal', octal: '9' }), null);
+  assert.equal(run('chmod-calculator').values.headline, '755');
 });
