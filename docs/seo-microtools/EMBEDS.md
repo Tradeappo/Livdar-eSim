@@ -1,8 +1,20 @@
 # Embeddable tools
 
-Status: prepared on branch `claude/toolkit-embeds-2026-12-22`, not in any wave.
-Publishing needs the owner's approval, because it changes a production response
-header (framing) on the new paths.
+Status (26 December 2026): approved by the owner and merged into the 1 January 2027
+release candidate (`release/toolkit-2027-values`, merge e8e38d7c). Not live yet.
+
+Until that release is deployed, every `/en/toolkit/embed/` URL answers the Toolkit
+404 page on livdar.com. This is expected, not a fault:
+
+- the live Toolkit build is Wave 12 (88203bbe), which has no embed pages;
+- no live page links to them: on 26.12.2026 the live tool pages had no embed link and
+  `/sitemap/en-toolkit.xml` listed no embed URL;
+- in the release candidate, the gallery and the 12 pages answer 200 (local Workers
+  runtime, 26.12.2026).
+
+The pages become public with the 1 January release, through the migration session,
+after the verifier's PASS on the final candidate. See "Routing and languages" and
+"Live check after the deploy" below.
 
 ## What it is
 
@@ -145,9 +157,52 @@ personal data is stored.
 3. Links: the Links report in Search Console lists the sites that link to the tool
    pages; check the hosts found in step 2 against it once a month.
 
-Once the owner adds `CF_ANALYTICS_TOKEN` (Account Analytics Read) to
-`livdar-seo-monitor`, steps 1 and 2 run there as a daily job and store the counts in
-its private bucket. Until then they can be run by hand with the same token.
+Steps 1 and 2 run as a daily job of `livdar-seo-monitor`, which stores the counts in
+its private bucket: `rum/<day>-embeds.json`, and `fromEmbeds` in `rum/<day>.json`. Its
+`CF_ANALYTICS_TOKEN` (Account Analytics Read and Zone Analytics Read) has been in
+place since 25.12.2026. The job runs at 00:45 UTC and reports the previous day.
+Before the release, any count on `/en/toolkit/embed/` is a 404 (see "Status").
+
+## Routing and languages
+
+Read from the live `livdar-origin-fallback` Worker on 26.12.2026:
+
+- Every `/en/toolkit/` path goes to `livdar-toolkit`, and its answer is returned as is,
+  a 404 included (`x-livdar-origin: toolkit`). The embed pages need no change in that
+  Worker: they answer as soon as the deployed artifact holds them.
+- The affiliate wrapper already skips `/en/toolkit/embed` (`LIVDAR_NO_AFFILIATE`). A
+  direct visit therefore gets neither the `impact-site-verification` meta nor the
+  marketing gate script.
+- For the other Toolkit languages, a 404 from `livdar-toolkit` falls back to the site
+  Worker. For example, `/de/toolkit/embed/tip-calculator/` answers the site's 404 page.
+
+Embed pages exist only in English, for the 12 slugs in `EMBED_SLUGS`:
+`generateStaticParams` returns the language `en` only. Another language or another
+slug answers 404 by design, and no page links there. The link check of the candidate's
+export on 26.12.2026 found 13 embed URLs (the gallery and the 12 pages), all existing,
+none outside English, linked only from the 12 English tool pages.
+
+The export stops if an embed page or the gallery is missing (`missing embed`, `missing
+embed gallery` in `scripts/finops/export-toolkit.mjs`), so a deployed artifact cannot
+lack one.
+
+A path under `/en/toolkit/embed/` that is not one of the 12 also gets the embed
+headers, because the `_headers` rule matches any slug. That path is the Toolkit 404
+page: noindex, with nothing on it to act on.
+
+## Live check after the deploy
+
+1. `/en/toolkit/embed/` answers 200 with `X-Frame-Options: SAMEORIGIN`, is indexable,
+   and is listed in `/sitemap/en-toolkit.xml`.
+2. Each of the 12 `/en/toolkit/embed/<slug>/` pages answers 200 with:
+   - `x-livdar-origin: toolkit` and `X-Robots-Tag: noindex`;
+   - `frame-ancestors *` in the CSP and no `X-Frame-Options`;
+   - no `Set-Cookie` and no `impact-site-verification` meta.
+3. `/en/toolkit/tip-calculator/` keeps `X-Frame-Options: SAMEORIGIN` and links
+   `/en/toolkit/embed/#tip-calculator`.
+4. `/de/toolkit/embed/tip-calculator/` still answers 404.
+5. One embed works inside a cross-site iframe: it computes, its credit link opens in a
+   new tab, and it makes no third party request.
 
 ## Rollback
 

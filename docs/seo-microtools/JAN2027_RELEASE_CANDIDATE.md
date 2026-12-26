@@ -16,6 +16,11 @@ Branch `release/toolkit-2027-values`, cut from the live Wave 12 commit 88203bbe:
   results come from the engine. Reviewed here; it rides with this release so it needs no deployment of its own.
   Before the cut: export, compare (the 5 converter pages and their localized pages should change in body only,
   with 0 head differences), check every new example result against the exact factors, and sweep.
+- merged on 2026-12-22 after the owner's confirmation: the 12 embeddable tools (202bbc59 and afb664a9, merge
+  e8e38d7c), docs/seo-microtools/EMBEDS.md. They add the gallery `/en/toolkit/embed/` (indexable, in
+  en-toolkit.xml), 12 noindex embed pages and one "Embed this tool on your site" link on the 12 English tool pages.
+  Independent PASS on e8e38d7c. Until this release is deployed, the embed URLs answer 404 on livdar.com by design
+  (EMBEDS.md, "Status").
 
 ## Values switched (official sources read on 21 December 2026)
 
@@ -73,11 +78,13 @@ motorway-vignette-checker:
 5. Run the gates: `npm test` (0 failures), every generator with `--check`, `npm run regression`, `npm run
    dashcheck`, `node scripts/tools-engine/i18n-audit.mjs`, `node scripts/security/strategic-data-gate.mjs`.
 6. Export (`node scripts/finops/export-toolkit.mjs --env production`), `verify-toolkit-artifact.mjs
-   --expect-localized`, compare with the live artifact (only the 2 pages added, 0 head differences), visual sweep,
+   --expect-localized`, compare with the live artifact (15 pages added: the 2 tools, the embed gallery and the 12
+   embed pages; 0 head differences; e8e38d7c measured this), visual sweep,
    semantic digest; record the numbers here in a new commit and push the branch.
 7. Send the commit, the digest and the rollback version to the independent verifier; deploy only after its PASS,
    through the migration session (the only deployer).
-8. After the deploy: live check of the two pages and of a HOLD sample, consent check, one sitemap resubmission,
+8. After the deploy: live check of the two pages, of the 13 embed URLs (EMBEDS.md, "Live check after the deploy")
+   and of a HOLD sample, consent check, one sitemap resubmission,
    a release note, and the same commits on the integration branch.
 
 ## Rollback
