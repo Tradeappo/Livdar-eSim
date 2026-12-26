@@ -320,3 +320,26 @@ test('auto loan calculator: balance and interest paid at the end of each year of
   assert.equal(w.yearly.length, 7);
   near(w.yearly[6].interestPaid, 6288.42, 0.006, 'interest over 72 months');
 });
+
+test('biweekly mortgage calculator: both plans year by year, in a table and a balance chart', () => {
+  const v = run('biweekly-mortgage-calculator');
+  assert.deepEqual(shown('biweekly-mortgage-calculator', v), ['88121.79', '1896.2', '948.1', '382633.47', '294511.68', '628', '24.2', '5.8', '1896.2']);
+  // 300,000 at 6.5%: the monthly plan pays P = L r / (1 - (1 + r)^-360) with r = 6.5% / 12;
+  // the biweekly plan pays P / 2 every two weeks at 6.5% / 26. Balances by the closed form.
+  const L = 300000; const rm = 0.065 / 12; const rb = 0.065 / 26;
+  const P = (L * rm) / (1 - (1 + rm) ** -360);
+  assert.equal(v.yearly.length, 30);
+  assert.deepEqual(v.start, { year: 0, monthlyBalance: L, biweeklyBalance: L });
+  for (const y of [1, 10, 20]) {
+    near(v.yearly[y - 1].monthlyBalance, balanceAfter(L, rm, P, 12 * y), 0.006, `monthly balance, year ${y}`);
+    near(v.yearly[y - 1].biweeklyBalance, balanceAfter(L, rb, P / 2, 26 * y), 0.006, `biweekly balance, year ${y}`);
+  }
+  // Year 1 interest = payments minus principal repaid.
+  near(v.yearly[0].monthlyInterest, 12 * P - (L - balanceAfter(L, rm, P, 12)), 0.006, 'monthly interest, year 1');
+  near(v.yearly[0].biweeklyInterest, 13 * P - (L - balanceAfter(L, rb, P / 2, 26)), 0.006, 'biweekly interest, year 1');
+  // The biweekly plan is repaid in year 25 (628 payments / 26 = 24.15 years); the monthly one in year 30.
+  assert.ok(v.yearly[24].biweeklyBalance === 0 && v.yearly[23].biweeklyBalance > 0);
+  assert.equal(v.yearly[29].monthlyBalance, 0);
+  near(sum(v.yearly, 'monthlyInterest'), v.interestMonthly, 0.05, 'monthly interest adds up');
+  near(sum(v.yearly, 'biweeklyInterest'), v.interestBiweekly, 0.05, 'biweekly interest adds up');
+});
