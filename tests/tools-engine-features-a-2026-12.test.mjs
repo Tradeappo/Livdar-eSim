@@ -440,9 +440,14 @@ test('chart: an x mark name moves to the bottom when the data fills the top; nam
   const two = [{ path: 'm', label: 'One' }, { path: 'n', label: 'Two' }];
   const m2 = chartModel(chart('line', two), { rows: rising, m: 3, n: 5 }, fmt, 'en');
   assert.deepEqual(m2.marks.map((k) => [k.v, k.row]), [['top', 0], ['top', 1]]);
-  // Far apart, they share the top row (the one past 60% of the width writes its name to the left).
-  const m3 = chartModel(chart('line', two), { rows: rising, m: 3, n: 20 }, fmt, 'en');
-  assert.deepEqual(m3.marks.map((k) => [k.v, k.row, k.side]), [['top', 0, 'right'], ['top', 0, 'left']]);
+  // Far apart, they share the top row.
+  const m3 = chartModel(chart('line', two), { rows: rising, m: 3, n: 15 }, fmt, 'en');
+  assert.deepEqual(m3.marks.map((k) => [k.v, k.row, k.side]), [['top', 0, 'right'], ['top', 0, 'right']]);
+  // A name too long for the room right of its line is written to the left.
+  const long = chartModel(chart('line', [{ path: 'm', label: 'Original maturity' }]), { rows: rising, m: 18 }, fmt, 'en');
+  assert.equal(long.marks[0].side, 'left');
+  const short = chartModel(chart('line', [{ path: 'm', label: 'End' }]), { rows: rising, m: 20 }, fmt, 'en');
+  assert.equal(short.marks[0].side, 'right');
 });
 
 test('ARM mortgage calculator: a step chart of the payment at your index and in the worst case', () => {
