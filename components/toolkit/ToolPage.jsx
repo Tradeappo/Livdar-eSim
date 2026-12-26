@@ -8,6 +8,8 @@
 
 import JsonLd from '../JsonLd.jsx';
 import QuickLinks from './QuickLinks.jsx';
+import ContinueButtons from './ContinueButtons.jsx';
+import { CTA_BY_SLUG } from '../../lib/tools-engine/ctas.js';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import ToolCard from './ToolCard.jsx';
@@ -64,7 +66,8 @@ export default function ToolPage({ slug }) {
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">Continue in LIVDAR</h2>
-            <QuickLinks slug={slug} />
+            <ContinueButtons slug={slug} />
+            <QuickLinks slug={slug} exclude={CTA_BY_SLUG[slug]} />
           </section>
 
           <div className="tk-folds">

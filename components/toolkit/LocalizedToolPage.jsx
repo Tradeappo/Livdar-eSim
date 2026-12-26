@@ -8,6 +8,8 @@
 import JsonLd from '../JsonLd.jsx';
 import { autonym } from '../../lib/tools-engine/i18n/locales.js';
 import QuickLinks from './QuickLinks.jsx';
+import ContinueButtons from './ContinueButtons.jsx';
+import { CTA_BY_SLUG } from '../../lib/tools-engine/ctas.js';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import { fuelClientL10n, FUEL_EN_SLUG } from '../../lib/tools-engine/i18n/toolkit-fuel.js';
@@ -70,7 +72,8 @@ export default function LocalizedToolPage({ enSlug, lang }) {
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">{U.continueIn}</h2>
-            <QuickLinks slug={enSlug} lang={lang} pagePath={path} />
+            <ContinueButtons slug={enSlug} lang={lang} pagePath={path} />
+            <QuickLinks slug={enSlug} lang={lang} pagePath={path} exclude={CTA_BY_SLUG[enSlug]} />
           </section>
 
           <div className="tk-folds">

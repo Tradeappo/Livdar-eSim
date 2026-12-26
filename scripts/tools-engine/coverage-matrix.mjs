@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 import { runGate } from '../../lib/tools-engine/quality-gate.js';
 import { placeIndex } from '../../lib/tools-engine/places.js';
-import { secondaryCta } from '../../lib/tools-engine/ctas.js';
+import { primaryCta, secondaryCta } from '../../lib/tools-engine/ctas.js';
 import { relatedSlugs } from '../../lib/tools-engine/related.js';
 import { ENGINE_FAQ, FAQ_L10N } from '../../lib/tools-engine/faq.js';
 import { LOCALIZED_PAGES } from '../../lib/tools-engine/i18n/index.js';
@@ -45,7 +45,7 @@ for (const t of PAGE_TOOLS) {
     faq: faqLangs.join(' '),
     jsonld: ['WebApplication', 'BreadcrumbList', faqLangs.length ? 'FAQPage' : null].filter(Boolean).join(' '),
     sources: (t.sources || []).length,
-    cta: `${t.cta} + ${secondaryCta(t)}`,
+    cta: `${primaryCta(t)} + ${secondaryCta(t)}`,
     links_out: relatedSlugs(t, PAGE_TOOLS).length,
     gate: gate.passed ? 'pass' : 'fail: ' + gate.failed.join(' '),
   });

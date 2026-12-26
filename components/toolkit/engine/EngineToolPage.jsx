@@ -30,20 +30,11 @@ import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
 import { breadcrumbSchema, webPageSchema, faqSchema } from '../../../lib/seo.js';
 import { faqFor } from '../../../lib/tools-engine/faq.js';
 import { SITE_URL } from '../../../lib/routes.js';
-import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
+import { ctaView, primaryCta, secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 import { isEmbedSlug, EMBED_BASE } from '../../../lib/toolkit/embeds.js';
-
-const CTA = {
-  pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
-  areas: { path: '/#areas', label: 'Explore areas', line: 'Neighbourhoods and what they are like to live in.' },
-  work: { path: '/#work', label: 'Find work', line: 'Live job listings by city.' },
-  stay: { path: '/#stay', label: 'Find a stay', line: 'Places to stay, by neighbourhood.' },
-  move: { path: '/#move', label: 'Plan getting around', line: 'Airports, rail and metro, with line status.' },
-  walkingTour: { path: '/walking-tour', label: 'Watch walking tours', line: 'Street-level video of the cities in LIVDAR.' },
-};
 
 let placesCache = null;
 function places() {
@@ -94,10 +85,11 @@ export default function EngineToolPage({ slug, lang }) {
   const related = local ? [] : relatedSlugs(base).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean).slice(0, RELATED_SHOWN);
   const relatedLocal = local ? localizedRelated(lang, base) : [];
   const versions = local ? [{ lang: 'en', href: toolPath(slug), name: 'English' }, ...localizedVersions(slug).filter((p) => p.lang !== lang && routedLocalizedPages().some((r) => r.lang === p.lang && r.slug === p.slug)).map((p) => ({ lang: p.lang, href: localizedPath(p.lang, p.slug) }))] : [];
-  const ctaBase = CTA[tool.cta];
-  const cta = ctaBase && local && UI[lang].cta[tool.cta] ? { ...ctaBase, label: UI[lang].cta[tool.cta][0], line: UI[lang].cta[tool.cta][1] } : ctaBase;
+  const first = primaryCta(base);
   const second = secondaryCta(base);
-  const cta2 = CTA[second] ? (local && UI[lang].cta[second] ? { ...CTA[second], label: UI[lang].cta[second][0], line: UI[lang].cta[second][1] } : CTA[second]) : null;
+  const words = local ? UI[lang].cta : null;
+  const cta = ctaView(first, local ? lang : 'en', words);
+  const cta2 = ctaView(second, local ? lang : 'en', words);
   // A localized page is a preview until its localization is approved and this is the production build.
   const preview = local ? !localizedRobots(localizedPage(lang, tool.slug)).index : tool.status !== 'APPROVED';
   const art = ART[base.slug];
@@ -141,7 +133,7 @@ export default function EngineToolPage({ slug, lang }) {
             <h2 id="tk-continue">{L.continueIn}</h2>
             {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
             {cta2 ? <EngineCtaIsland slug={slug} path={cta2.path} label={cta2.label} line={cta2.line} secondary {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
-            <QuickLinks slug={slug} exclude={[tool.cta, second]} {...(local ? { lang, pagePath } : {})} />
+            <QuickLinks slug={slug} exclude={[first, second]} {...(local ? { lang, pagePath } : {})} />
           </section>
 
           <div className="tk-folds">
