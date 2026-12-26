@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { outputFor } from '../lib/tools-engine/run-core.js';
-import { LOCALE_PACKS } from '../lib/tools-engine/i18n/client.js';
+import { LOCALE_PACKS, localizeTool, translateAssumption } from '../lib/tools-engine/i18n/client.js';
+import { GPA_LETTER_POINTS } from '../lib/tools-engine/engines/money.js';
+import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
@@ -280,4 +282,47 @@ test('car-cost-per-km-calculator: miles and mpg, with US or UK gallons', () => {
   assert.deepEqual(Object.keys(e.options.unit).sort(), ['km', 'miUk', 'miUs']);
   assert.equal(e.method.length, tool.method.length);
   assert.doesNotMatch(e.limits[1], /convertido a L\/100 km/);
+});
+
+test('gpa-calculator: letter grades on the 4.0 scale and a cumulative GPA', () => {
+  // The scale as Indiana University Indianapolis publishes it (grading system page, read 2026-12-27).
+  assert.deepEqual(GPA_LETTER_POINTS, { 'A+': 4, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 });
+  const tool = engineToolBySlug('gpa-calculator');
+  const letters = tool.inputs.find((i) => i.name === 'letterItems').item.find((i) => i.name === 'letter').options.map((o) => o.value);
+  assert.deepEqual(letters, Object.keys(GPA_LETTER_POINTS));
+  // A-, B+ and A with 6, 4 and 5 credits: (3.7 x 6 + 3.3 x 4 + 4 x 5) / 15 = 55.4 / 15 = 3.693.
+  let r = run('gpa-calculator', { scale: 'letter' });
+  near(r.values.average, 3.693);
+  // B, C-, D+, F and A+ with 3, 4, 2, 1 and 3 credits: (9 + 6.8 + 2.6 + 0 + 12) / 13 = 2.338.
+  r = run('gpa-calculator', { scale: 'letter', letterItems: [{ letter: 'B', weight: 3 }, { letter: 'C-', weight: 4 }, { letter: 'D+', weight: 2 }, { letter: 'F', weight: 1 }, { letter: 'A+', weight: 3 }] });
+  near(r.values.average, 2.338);
+  near(r.values.totalWeight, 13);
+  assert.equal(run('gpa-calculator', { scale: 'letter', letterItems: [{ letter: 'E+', weight: 3 }] }).errorCode, 'invalid_option');
+  // Cumulative: 3.5 over 30 credits and 55.4 points over 15 more: (105 + 55.4) / 45 = 3.564;
+  // 3.0 over 60 credits with the letter grades above: (180 + 55.4) / 75 = 3.139.
+  near(run('gpa-calculator', { prevGpa: 3.5, prevCredits: 30 }).values.cumulative, 3.564);
+  near(run('gpa-calculator', { scale: 'letter', prevGpa: 3, prevCredits: 60 }).values.cumulative, 3.139);
+  assert.equal(run('gpa-calculator', { prevGpa: 3.5, prevCredits: 0 }).values.cumulative, null);
+  // The default (3.693 on 15 credits) is unchanged, and the hidden list changes nothing.
+  r = run('gpa-calculator');
+  assert.deepEqual([r.values.average, r.values.totalWeight, r.values.cumulative], [3.693, 15, null]);
+  assert.deepEqual(run('gpa-calculator', { letterItems: [{ letter: 'F', weight: 9 }] }).values, r.values);
+  assert.deepEqual(run('gpa-calculator', { scale: 'letter', items: [{ grade: 1, weight: 9 }] }).values, run('gpa-calculator', { scale: 'letter' }).values);
+  assert.equal(tool.inputs.find((i) => i.name === 'scale').default, 'points');
+  assert.ok(tool.inputs.filter((i) => ['prevGpa', 'prevCredits'].includes(i.name)).every((i) => i.advanced && i.required === false));
+  assert.ok(tool.sourceIds.every((id) => ENGINE_SOURCES[id]?.commercialReuse));
+  assert.match(tool.method[1], /Schools differ/);
+  const letterNote = run('gpa-calculator', { scale: 'letter' }).assumptions[0];
+  const langs = entries('gpa-calculator');
+  assert.deepEqual(langs.map(([l]) => l).sort(), ['de', 'ja']);
+  for (const [lang, e] of langs) {
+    assert.ok(e.labels.scale && e.labels.letterItems && e.labels.prevGpa && e.labels.prevCredits && e.out.cumulative, lang);
+    assert.deepEqual(Object.keys(e.options.scale).sort(), ['letter', 'points'], lang);
+    assert.ok(e.items.letterItems.letter && e.items.letterItems.weight, lang);
+    assert.equal(e.method.length, tool.method.length, `${lang} method`);
+    assert.notEqual(translateAssumption(lang, letterNote), letterNote, `${lang} assumption`);
+  }
+  // The German page still opens on German grades: (1.7 x 6 + 2.3 x 4 + 1.3 x 5) / 15 = 1.727.
+  const de = localizeTool(tool, 'de');
+  near(runTool(de, resolveDefaults(de, { today: '2026-12-27' })).values.average, 1.727);
 });
