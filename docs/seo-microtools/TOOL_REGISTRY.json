@@ -903,7 +903,22 @@
       "title": "Electricity Cost Calculator: Bill from kWh and Tariff | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "kwh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "watts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hoursPerDay",
           "type": "number",
           "advanced": false
         },
@@ -1346,12 +1361,34 @@
       "title": "Weighted GPA Calculator: Grade Average by Credits | LIVDAR",
       "inputs": [
         {
+          "name": "scale",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "items",
           "type": "list",
           "advanced": false
+        },
+        {
+          "name": "letterItems",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "prevGpa",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "prevCredits",
+          "type": "number",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "gpaLetterScale"
+      ],
       "cta": "areas",
       "related": [
         "study-abroad-budget-calculator"
@@ -1555,7 +1592,17 @@
       "title": "Car Cost per km Calculator: True Cost of Driving | LIVDAR",
       "inputs": [
         {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "kmPerYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "milesPerYear",
           "type": "number",
           "advanced": false
         },
@@ -1565,7 +1612,17 @@
           "advanced": false
         },
         {
+          "name": "mpg",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "fuelPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuelPriceGallon",
           "type": "number",
           "advanced": false
         },
@@ -1600,7 +1657,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "nistUnits"
+      ],
       "cta": "move",
       "related": [
         "ev-vs-petrol-cost-calculator",
@@ -8777,7 +8836,17 @@
       "title": "Discount Calculator: Sale Price, % Off and Extra Discounts | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salePrice",
           "type": "number",
           "advanced": false
         },
@@ -14000,6 +14069,11 @@
           "name": "from",
           "type": "select",
           "advanced": false
+        },
+        {
+          "name": "plusLb",
+          "type": "number",
+          "advanced": false
         }
       ],
       "sourceIds": [
@@ -14073,6 +14147,11 @@
         {
           "name": "from",
           "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "plusIn",
+          "type": "number",
           "advanced": false
         }
       ],
@@ -14597,6 +14676,11 @@
           "advanced": false
         },
         {
+          "name": "plusIn",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "to",
           "type": "select",
           "advanced": false
@@ -14646,7 +14730,8 @@
         }
       ],
       "sourceIds": [
-        "nistUnits"
+        "nistUnits",
+        "ukImperialCapacity"
       ],
       "cta": "stay",
       "related": [
@@ -26852,6 +26937,11 @@
         },
         {
           "name": "kva",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "kw",
           "type": "number",
           "advanced": false
         },

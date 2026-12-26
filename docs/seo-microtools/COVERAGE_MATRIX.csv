@@ -16,7 +16,7 @@ T0060,ev-vs-petrol-cost-calculator,engine,APPROVED,transport,low,en,all ISO 4217
 T0038,fuel-range-calculator,engine,APPROVED,transport,low,en de pt,,yes,,en de pt,WebApplication BreadcrumbList FAQPage,1,move + pulse,17,pass
 T0045,carpool-cost-calculator,engine,APPROVED,transport,low,en de es,all ISO 4217 + ECB compare,,,en de es,WebApplication BreadcrumbList FAQPage,0,move + pulse,12,pass
 T0062,mileage-reimbursement-calculator,engine,APPROVED,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,work + pulse,11,pass
-T0143,electricity-cost-calculator,engine,APPROVED,relocation,low,en de pl pt,all ISO 4217 + ECB compare,,,en de pl pt,WebApplication BreadcrumbList FAQPage,0,stay + areas,18,pass
+T0143,electricity-cost-calculator,engine,APPROVED,relocation,low,en de pl pt,all ISO 4217 + ECB compare,yes,,en de pl pt,WebApplication BreadcrumbList FAQPage,0,stay + areas,18,pass
 T0121,tip-calculator,engine,APPROVED,travel,low,en es pl fr,all ISO 4217 + ECB compare,,,en es pl fr,WebApplication BreadcrumbList FAQPage,0,pulse + stay,10,pass
 T0182,per-diem-calculator,engine,APPROVED,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,1,stay + pulse,5,pass
 T0264,study-abroad-budget-calculator,engine,APPROVED,relocation,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,areas + stay,12,pass
@@ -24,12 +24,12 @@ T0231,medical-travel-budget-planner,engine,BLOCKED,travel,health,en,all ISO 4217
 T0253,treatment-quote-comparison,engine,BLOCKED,travel,health,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,stay + areas,1,fail: content.examples risk.reviewed
 T0022,points-value-calculator,engine,APPROVED,travel,low,en pt,all ISO 4217 + ECB compare,,,en pt,WebApplication BreadcrumbList FAQPage,0,move + stay,14,pass
 T0337,cruise-drink-package-calculator,engine,APPROVED,travel,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,0,stay + walkingTour,3,pass
-T0270,gpa-calculator,engine,APPROVED,relocation,low,en de ja,,,,en de ja,WebApplication BreadcrumbList FAQPage,0,areas + stay,13,pass
+T0270,gpa-calculator,engine,APPROVED,relocation,low,en de ja,,,,en de ja,WebApplication BreadcrumbList FAQPage,2,areas + stay,13,pass
 T0297,sunrise-sunset-calculator,engine,APPROVED,travel,low,en de pl ja,,,cities and airports,en de pl ja,WebApplication BreadcrumbList FAQPage,3,walkingTour + stay,19,pass
 T0315,hiking-time-calculator,engine,APPROVED,travel,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,walkingTour + stay,13,pass
 T0077,cycling-time-calculator,engine,APPROVED,transport,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + pulse,13,pass
 T0043,driving-time-calculator,engine,APPROVED,transport,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,15,pass
-T0040,car-cost-per-km-calculator,engine,APPROVED,transport,low,en es,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,24,pass
+T0040,car-cost-per-km-calculator,engine,APPROVED,transport,low,en es,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + stay,24,pass
 T0046,car-rental-cost-calculator,engine,APPROVED,transport,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,16,pass
 T0052,parking-cost-calculator,engine,APPROVED,transport,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,12,pass
 T0057,ev-charging-time-calculator,engine,APPROVED,transport,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + stay,14,pass
@@ -259,7 +259,7 @@ V0053,cubic-centimeters-to-liters,engine,APPROVED,everyday,low,en de es pl pt ja
 V0054,tons-to-metric-tons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + work,109,pass
 V0055,cubic-inches-to-gallons,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,1,work + move,110,pass
 V0056,length-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,113,pass
-V0057,volume-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,stay + move,116,pass
+V0057,volume-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,stay + move,116,pass
 V0058,unit-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,stay + move,117,pass
 V0231,rpm-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,work + areas,113,pass
 V0232,frequency-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,work + areas,112,pass
