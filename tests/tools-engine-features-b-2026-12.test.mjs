@@ -68,3 +68,21 @@ test('feet-to-cm: feet and inches as a result and as an entry', () => {
     assert.equal(e.method.length, tool.method.length, `${lang} method`);
   }
 });
+
+test('length-converter: miles, nautical miles, and feet and inches', () => {
+  // 1 mi = 1,609.344 m and 1 nmi = 1,852 m exactly (NIST SP 811).
+  near(run('length-converter', { value: 26.2, from: 'mi', to: 'km' }).values.headline.n, 26.2 * 1.609344);
+  near(run('length-converter', { value: 10, from: 'nmi', to: 'mi' }).values.headline.n, 18520 / 1609.344);
+  near(run('length-converter', { value: 1, from: 'km', to: 'mi' }).values.headline.n, 1000 / 1609.344);
+  // 5 ft 10 in = 70 x 2.54 = 177.8 cm; the default 6 ft = 182.88 cm = 6 ft 0 in.
+  near(run('length-converter', { value: 5, from: 'ft', plusIn: 10, to: 'cm' }).values.headline.n, 177.8);
+  const d = run('length-converter');
+  near(d.values.headline.n, 182.88);
+  assert.equal(d.values.feetInches, '6 ft 0 in');
+  assert.equal(run('length-converter', { value: 180, from: 'cm', to: 'ft' }).values.feetInches, '5 ft 10.9 in');
+  // The inches field only counts with feet as the unit entered.
+  assert.deepEqual(run('length-converter', { value: 180, from: 'cm', plusIn: 3 }).values, run('length-converter', { value: 180, from: 'cm' }).values);
+  const tool = engineToolBySlug('length-converter');
+  for (const name of ['from', 'to']) assert.ok(['mi', 'nmi'].every((c) => tool.inputs.find((i) => i.name === name).options.some((o) => o.value === c)), name);
+  assert.match(tool.method[0], /1 mi = 1609\.344 m; 1 nmi = 1852 m\./);
+});
