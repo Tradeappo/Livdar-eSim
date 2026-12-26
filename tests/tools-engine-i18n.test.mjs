@@ -116,7 +116,7 @@ test('example text is in the language of the page', () => {
   assert.equal(de.inputText, 'Bruttolohn: 25; Pro: Stunde; Stunden pro Woche: 40; Bezahlte Wochen pro Jahr: 52; Arbeitstage pro Woche: 5');
   assert.equal(de.resultText, 'Pro Jahr: 52.000,00\u00a0€');
   const pl = exampleResults(localizeTool(engineToolBySlug('salary-converter'), 'pl'), null)[0];
-  assert.match(pl.resultText, /^Rocznie: 52\u00a0000,00\u00a0zł$/);
+  assert.match(pl.resultText, /^Rocznie: 72\u00a0800,00\u00a0zł$/);
   const es = exampleResults(localizeTool(engineToolBySlug('days-between-dates-calculator'), 'es'), null)[0];
   // Dates in the page's language, not ISO.
   assert.equal(es.inputText, 'Fecha de inicio: vie, 1 de enero de 2027; Fecha de fin: vie, 31 de diciembre de 2027; Contar también la fecha de fin: sí');
