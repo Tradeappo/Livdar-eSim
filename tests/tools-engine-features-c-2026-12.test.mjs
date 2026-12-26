@@ -284,3 +284,19 @@ test('road-trip-budget-calculator: fuel cost from the distance, the fuel economy
   // The default, with the fuel total entered, keeps its headline.
   assert.equal(run('road-trip-budget-calculator').values.total, 1617);
 });
+
+test('road-trip-planner: fuel needed and fuel cost for the whole trip', () => {
+  // By hand: 420 + 310 + 560 = 1,290 km at 6.5 L/100 km = 83.85 L, at 1.75 a
+  // litre = 146.74. In miles: 1,290 miles at 30 mpg (US) = 43 US gallons, at
+  // 3.20 a gallon = 137.60. Fuel economy 0 leaves fuel out (the default).
+  const r = run('road-trip-planner', { economy: 6.5, economyUnit: 'l100km', fuelPrice: 1.75 });
+  assert.ok(r.ok);
+  assert.deepEqual(r.values.fuelQty, { n: 83.9, u: 'L' });
+  assert.equal(r.values.fuelCost, 146.74);
+  const mi = run('road-trip-planner', { unit: 'mi', speed: 50, economy: 30, economyUnit: 'mpg_us', fuelPrice: 3.2 });
+  near(mi.values.fuelQty.n, 43, 1e-9);
+  near(mi.values.fuelCost, 137.6, 1e-9);
+  const d = run('road-trip-planner');
+  assert.equal(d.values.fuelQty, null);
+  assert.equal(d.values.days, 3);
+});
