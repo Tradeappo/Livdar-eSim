@@ -68,7 +68,12 @@ frame, which is what a phone shows, and stays in the snippet. On 26.12.2026 the 
 framed from another origin at 260 to 720 px (local export of 4cce0964): all work, none
 overflows sideways, none makes a request to another host. The fixed height leaves up to about 580 px
 of blank space in a 640 to 720 px column (jet lag) and scrolls inside a sidebar under
-340 px. The gallery therefore lists both heights per tool (`EMBED_FIT`).
+340 px. The gallery therefore lists both heights per tool (`EMBED_FIT`), measured with
+"More options" closed; an opened panel can scroll in the frame.
+
+Measure with a visitor time zone that changes its clocks, not UTC. The daylight saving tool opens on
+the visitor's zone: 652 px of content in UTC, 1711 px in London, at a 340 px frame. Its height was
+680 until 26.12.2026 and is now 1740; jet lag went from 1540 to 1620.
 
 ## Headers
 
