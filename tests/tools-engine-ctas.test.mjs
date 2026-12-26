@@ -8,6 +8,7 @@ import { CTA_BY_SLUG, CTA_KEYS, ATLAS_HUB_LANGS, ctaView, primaryCta, secondaryC
 import { APP_DESTINATIONS, appDestinationForOption, ctaHref } from '../lib/tools-engine/destinations.js';
 import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { TOOL_SLUGS } from '../lib/toolkit/registry.js';
+import { TOOLKIT_L10N } from '../lib/tools-engine/i18n/index.js';
 import { UI } from '../lib/tools-engine/i18n/ui.js';
 
 test('the table names existing tools and two different known sections', () => {
@@ -61,4 +62,13 @@ test('every tool page template shows the buttons', () => {
 test('the green button keeps its white text when it is a link', () => {
   const css = readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8');
   assert.match(css, /\.tk a\.tk-btn:not\(\.tk-btn-ghost\) \{ color: #ffffff; \}/);
+});
+
+test('every language of an original tool has its own words for both buttons', () => {
+  // JSX does not load in node:test, so the words of the languages without an interface pack are read from the source.
+  const extra = readFileSync(new URL('../components/toolkit/ContinueButtons.jsx', import.meta.url), 'utf8');
+  for (const [slug, langs] of Object.entries(TOOLKIT_L10N)) for (const lang of Object.keys(langs)) for (const key of CTA_BY_SLUG[slug]) {
+    const row = extra.match(new RegExp(`^  ${lang}: \\{.*$`, 'm'))?.[0] || '';
+    assert.ok(UI[lang]?.cta[key] || row.includes(`${key}: [`), `${slug} ${lang} ${key}`);
+  }
 });
