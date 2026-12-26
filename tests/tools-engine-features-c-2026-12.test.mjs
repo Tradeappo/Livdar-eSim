@@ -88,3 +88,29 @@ test('hammock-hang-calculator: hang point height above the ground for a sit heig
   assert.equal(u.values.hang.u, 'ft');
   near(u.values.hang.n, 5.830127, 1e-6);
 });
+
+test('circle-skirt-calculator: fabric to buy for the fabric width, with the layout', () => {
+  // By hand, full circle, 28 in waist, 24 in long, 1 in hem, 5/8 in seams:
+  // r = 28 / 2π = 4.45634, R = 29.45634 in. On 45 in fabric one piece (58.91 in
+  // square) does not fit; two halves (58.91 x 30.08 in each) go one after the
+  // other along the fabric: 2 x 58.91268 = 117.8254 in = 3.2729 yd; four
+  // quarters (30.08 in square) take 4 x 30.08134 = 120.3254 in.
+  const r = run('circle-skirt-calculator');
+  assert.ok(r.ok);
+  assert.equal(r.values.layout, 'halves');
+  assert.equal(r.values.pieces, 2);
+  near(r.values.buy.n, 117.8254, 1e-4);
+  near(r.values.buyLong.n, 117.8254 / 36, 1e-5);
+  assert.equal(r.values.rows[0].fits, 'tooWide');
+  near(r.values.rows[2].length.n, 120.3254, 1e-4);
+  // On 60 in fabric the one piece square fits: 58.91 in of fabric.
+  const w = run('circle-skirt-calculator', { fabric: 60 });
+  assert.equal(w.values.layout, 'one');
+  near(w.values.buy.n, 2 * (28 / (2 * Math.PI) + 25), 1e-9);
+  // Centimetres: a half circle, 70 cm waist, 60 cm long, 2.5 cm hem on 115 cm:
+  // R = 70 / π + 62.5 = 84.7817 cm; one piece 169.56 x 84.78 cm turned with the
+  // 84.78 cm side across, 169.56 cm = 1.70 m.
+  const c = run('circle-skirt-calculator', { unit: 'cm', type: 'half', waist: 70, length: 60, seam: 1.5, hem: 2.5, fabric: 115 });
+  assert.equal(c.values.layout, 'one');
+  near(c.values.buyLong.n, (2 * (70 / Math.PI + 62.5)) / 100, 1e-9);
+});
