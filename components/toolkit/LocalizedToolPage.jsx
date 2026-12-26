@@ -83,8 +83,8 @@ export default function LocalizedToolPage({ enSlug, lang }) {
                 {t.examples.map((ex) => (
                   <article key={ex.id} className="tk-example">
                     <h3>{ex.title}</h3>
-                    <p><strong>{U.input}.</strong> {ex.input}</p>
-                    <p><strong>{U.result}.</strong> {ex.result}</p>
+                    <p><strong>{U.input}{lang === 'ja' ? '。' : '.'}</strong> {ex.input}</p>
+                    <p><strong>{U.result}{lang === 'ja' ? '。' : '.'}</strong> {ex.result}</p>
                   </article>
                 ))}
               </div>
