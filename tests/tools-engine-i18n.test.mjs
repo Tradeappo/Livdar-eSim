@@ -71,6 +71,16 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       assert.ok(LOCALIZED_FORMATS.includes(s.format), `${where} format ${s.format}`);
     }
     if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    // A chart: its caption, axis, series and marks. The x axis or a series that
+    // is also a column of the table it draws may take that column's name.
+    if (o.chart) {
+      const col = (path) => (o.table && o.chart.path === o.table.path ? t.cols?.[path] : undefined);
+      assert.ok(t.chart?.label, `${where} chart label`);
+      assert.ok(t.chart?.x || col(o.chart.x.path), `${where} chart x`);
+      for (const s of o.chart.series) assert.ok(t.chart?.series?.[s.path] || col(s.path), `${where} chart series ${s.path}`);
+      for (const m of o.chart.marks || []) assert.ok(t.chart?.marks?.[m.path], `${where} chart mark ${m.path}`);
+      if (o.chart.fit) assert.ok(t.chart?.fit, `${where} chart fit`);
+    }
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
   }
 });

@@ -532,6 +532,31 @@
 .tk-engine-bars-track { height: 12px; border-radius: 6px; background: #eef1f6; overflow: hidden; }
 .tk-engine-bars-track span { display: block; height: 100%; border-radius: 6px; background: currentColor; color: #3b5bdb; }
 .tk-engine-bars-value { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+/* Engine chart (output.chart, lib/tools-engine/chart.js): an SVG plot stretched
+   to a box of fixed proportions (no layout shift), the tick labels in HTML at
+   the page's size. The y labels sit on the gridlines: the column reaches half a
+   line above and below the plot. */
+.tk-engine-chart { margin: 0; padding: 14px 16px; border-radius: 14px; background: #ffffff; }
+.tk-engine-chart figcaption { font-weight: 600; margin-bottom: 12px; }
+.tk-engine-chart-body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; font-size: 0.72rem; line-height: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tk-engine-chart-y { display: flex; flex-direction: column; justify-content: space-between; margin: -7px 0; text-align: right; white-space: nowrap; }
+.tk-engine-chart-plot { position: relative; width: 100%; aspect-ratio: 2 / 1; min-height: 150px; max-height: 240px; }
+.tk-engine-chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tk-engine-chart-x { grid-column: 2; position: relative; height: 14px; margin-top: 6px; }
+.tk-engine-chart-xname { grid-column: 2; margin-top: 4px; text-align: right; font-weight: 600; }
+.tk-engine-chart-x span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.tk-engine-chart-x span.is-start { transform: none; }
+.tk-engine-chart-x span.is-end { transform: translateX(-100%); }
+.tk-engine-chart-mark { position: absolute; margin-top: 3px; padding: 0 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.88); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.tk-engine-chart-mark.is-right { margin-left: 3px; }
+.tk-engine-chart-mark.is-left { margin-left: -3px; transform: translateX(-100%); }
+.tk-engine-chart-mark.is-y { margin-top: -3px; transform: translateY(-100%); }
+.tk-engine-chart-mark.is-y.is-start { left: 0; }
+.tk-engine-chart-mark.is-y.is-end { right: 0; }
+.tk-engine-chart-legend { margin-top: 10px; }
+@media (max-width: 559px) {
+  .tk-engine-chart-x span.is-minor { display: none; }
+}
 .tk-engine-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .tk-engine-table th, .tk-engine-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .tk-engine-table th { font-size: 0.74rem; color: var(--muted); }

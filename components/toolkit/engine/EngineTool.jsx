@@ -16,6 +16,7 @@ import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.j
 import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
+import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
 import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
@@ -300,6 +301,54 @@ function BarChart({ rows, label, format, opts }) {
   );
 }
 
+// A line, area, step or scatter chart of rows the engine computed (output.chart;
+// the model, its spec and its text alternative are in lib/tools-engine/chart.js).
+// Plain SVG stretched to a box of fixed proportions, so the page never moves;
+// the tick labels are HTML at the page's own size, readable at any width. The
+// SVG states the first and last values and the marks; the table or the stats
+// carry every figure.
+function ChartView({ chart, values, fv, lang }) {
+  const m = chartModel(chart, values, fv, lang);
+  if (!m) return null;
+  const stroke = { fill: 'none', vectorEffect: 'non-scaling-stroke' };
+  return (
+    <figure className="tk-engine-chart">
+      <figcaption>{chart.label}</figcaption>
+      <div className="tk-engine-chart-body">
+        <div className="tk-engine-chart-y" aria-hidden="true">{[...m.yTicks].reverse().map((t) => <span key={t.v}>{t.text}</span>)}</div>
+        <div className="tk-engine-chart-plot">
+          <svg viewBox={`0 0 ${VB} ${VB}`} preserveAspectRatio="none" role="img" aria-label={m.aria} focusable="false">
+            {m.yTicks.map((t) => <path key={t.v} d={`M0 ${t.y}H${VB}`} stroke={t.zero ? '#c3cad5' : '#e8ebee'} strokeWidth={t.zero ? 1.5 : 1} style={stroke} />)}
+            {m.lines.map((l) => (l.area ? <path key={'a' + l.path} d={l.area} fill={l.color} fillOpacity="0.1" stroke="none" /> : null))}
+            {m.marks.map((k) => <path key={'m' + k.path} d={k.d} stroke="#536174" strokeWidth="1.5" strokeDasharray="6 4" style={stroke} />)}
+            {m.fit ? <path d={m.fit.d} stroke="#536174" strokeWidth="1.5" strokeDasharray="6 4" style={stroke} /> : null}
+            {m.lines.map((l) => (l.d ? <path key={'l' + l.path} d={l.d} stroke={l.color} strokeWidth="2" strokeDasharray={l.dash || undefined} strokeLinejoin="round" strokeLinecap={l.dash === '2 4' ? 'round' : 'butt'} style={stroke} /> : null))}
+            {m.lines.map((l) => (l.dots ? <g key={'d' + l.path}><path d={l.dots} stroke="#ffffff" strokeWidth="12" strokeLinecap="round" style={stroke} /><path d={l.dots} stroke={l.color} strokeWidth="8" strokeLinecap="round" style={stroke} /></g> : null))}
+          </svg>
+          {m.marks.map((k) => (
+            <span key={'t' + k.path} className={`tk-engine-chart-mark is-${k.axis === 'x' ? k.side : `y is-${k.side}`}`} aria-hidden="true"
+              style={k.axis === 'x' ? { left: `${k.left}%`, top: `${k.row * 1.4}em` } : { top: `${k.top}%` }}>{k.text}</span>
+          ))}
+        </div>
+        <div className="tk-engine-chart-x" aria-hidden="true">
+          {m.xTicks.map((t) => <span key={t.v} className={[t.minor ? 'is-minor' : '', t.edge ? `is-${t.edge}` : ''].join(' ').trim() || undefined} style={{ left: `${t.left}%` }}>{t.text}</span>)}
+        </div>
+        <span className="tk-engine-chart-xname" aria-hidden="true">{chart.x.label}</span>
+      </div>
+      {m.legend.length > 1 ? (
+        <p className="tk-legend tk-engine-chart-legend">
+          {m.legend.map((s) => (
+            <span key={s.path}>
+              <svg width="18" height="8" viewBox="0 0 18 8" aria-hidden="true" focusable="false"><path d="M1 4H17" stroke={s.color} strokeWidth="2.5" strokeDasharray={s.dash || undefined} strokeLinecap={s.dash === '2 4' ? 'round' : 'butt'} fill="none" /></svg>
+              {s.label}
+            </span>
+          ))}
+        </p>
+      ) : null}
+    </figure>
+  );
+}
+
 // A QR matrix (rows of '0' and '1') or a 1D barcode (a string of '0' and '1'
 // modules) as an SVG drawn from the engine's values, with an SVG download.
 // Pure data in, no image library; the quiet zone is part of the drawing.
@@ -351,6 +400,7 @@ function ResultView({ tool, result, t, hidden = false }) {
         </ul>
       ) : null}
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
+      {o.chart ? <ChartView chart={o.chart} values={values} fv={fv} lang={t.lang} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.table ? (
         <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
