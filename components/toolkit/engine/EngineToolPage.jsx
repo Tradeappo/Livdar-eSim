@@ -131,7 +131,7 @@ export default function EngineToolPage({ slug, lang }) {
           </header>
 
           <section className="tk-app" aria-label={tool.name}>
-            <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang) : null} initial={initial} />
+            <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang, slug) : null} initial={initial} />
           </section>
           {!local && !preview && isEmbedSlug(slug) ? (
             <p className="tk-embed-offer" style={{ margin: '12px 0 28px', fontSize: '0.85rem', textAlign: 'right' }}><a href={EMBED_BASE + '#' + slug} style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Embed this tool on your site</a></p>

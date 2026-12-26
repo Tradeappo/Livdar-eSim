@@ -20,6 +20,7 @@ import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
 import { assumptionIn, messageIn, fill } from '../../../lib/tools-engine/i18n/browser.js';
+import { resultTextIn } from '../../../lib/tools-engine/i18n/result-text.js';
 
 // Tells the page's LIVDAR button which app destination this result is about.
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
@@ -46,7 +47,7 @@ const EN = {
 function strings(l10n) {
   if (!l10n) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
   const u = l10n.ui;
-  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
+  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a), txt: (v) => resultTextIn(l10n.assumptions, l10n.lang, v) };
 }
 
 // The place file is fetched once per page, only by tools that need it.
@@ -336,7 +337,8 @@ function ResultView({ tool, result, t }) {
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = tool.output;
   // 'term' values are keys the tool names in its own words (tool.terms).
-  const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
+  // A 'text' result of a memory page is translated by its template (i18n/result-text.js).
+  const fv = (format, v) => (format === 'text' && tool.resultText && t.txt && v != null) ? t.txt(v) : formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (
     <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
