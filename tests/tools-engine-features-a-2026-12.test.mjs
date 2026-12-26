@@ -670,3 +670,21 @@ test('PPF calculator: balance and deposits chart, with the original maturity mar
   assert.equal(ext.maturityYear, 15);
   assert.equal(chartModel(toolOf('ppf-calculator').output.chart, ext, fmtIn('en', 'INR'), 'en').marks[0].text, 'Original maturity: 15');
 });
+
+test('future value calculator: balance and amount paid in chart from the amount now', () => {
+  const v = run('future-value-calculator');
+  assert.deepEqual(shown('future-value-calculator', v), ['16288.95', '16288.95', 'null', '10000', '6288.95', '5', 'null']);
+  assert.deepEqual(v.first, { year: 0, paid: 10000, interest: 0, balance: 10000 });
+  // 10,000 at 5% compounded yearly: 10,000 x 1.05^y.
+  for (const y of [1, 5, 10]) near(v.rows[y - 1].balance, 10000 * 1.05 ** y, 0.006, `year ${y}`);
+  // With 100 a month at the end of each month: payments FV = 100 x ((1 + i)^12 - 1) / i after a year,
+  // with i = 1.05^(1/12) - 1 a month.
+  const w = run('future-value-calculator', { payment: 100 });
+  const i = 1.05 ** (1 / 12) - 1;
+  near(w.rows[0].balance, 10500 + (100 * ((1 + i) ** 12 - 1)) / i, 0.006, 'year 1 with payments');
+  const m = chartModel(toolOf('future-value-calculator').output.chart, w, fmtIn('en'), 'en');
+  assert.equal(m.lines[0].area.length > 0, true);
+  // After 10 years: 10,000 x 1.05^10 + 100 x (1.05^10 - 1) / i = 16,288.95 + 15,436.31.
+  near(w.rows[9].balance, 10000 * 1.05 ** 10 + (100 * (1.05 ** 10 - 1)) / i, 0.006, 'year 10 with payments');
+  assert.equal(m.aria, 'Balance: €10,000.00 (Year 0), €31,725.26 (Year 10). Paid in to date: €10,000.00 (Year 0), €22,000.00 (Year 10).');
+});
