@@ -477,3 +477,24 @@ test('chart: negative compact ticks take a plain hyphen in every language', asyn
   assert.equal(compactText('en-GB', -2500), '-2.5k');
   assert.equal(compactText('en-GB', -0), '0');
 });
+
+test('mortgage points calculator: net gain chart from minus the cost of the points, crossing zero at break even', () => {
+  const v = run('mortgage-points-calculator');
+  assert.equal(v.headline, 61);
+  assert.equal(v.net.toFixed(2), '9073.18');
+  // 300,000 over 30 years: 7% without points, 6.5% with 2 points (6,000).
+  const L = 300000; const r0 = 0.07 / 12; const r1 = 0.065 / 12;
+  const P0 = (L * r0) / (1 - (1 + r0) ** -360); const P1 = (L * r1) / (1 - (1 + r1) ** -360);
+  assert.deepEqual(v.first, { year: 0, simple: -6000, net: -6000 });
+  near(v.rows[4].simple, (P0 - P1) * 60 - 6000, 0.006, 'payment savings minus points after 5 years');
+  near(v.rows[4].net, P0 * 60 + balanceAfter(L, r0, P0, 60) - (P1 * 60 + balanceAfter(L, r1, P1, 60) + 6000), 0.006, 'net gain after 5 years');
+  // The payment savings alone pass zero between years 5 and 6 (month 61); the net gain,
+  // helped by the lower balance, already turns positive in year 4.
+  assert.ok(v.rows[4].simple < 0 && v.rows[5].simple > 0);
+  assert.ok(v.rows[2].net < 0 && v.rows[3].net > 0);
+  assert.equal(v.kept, 10);
+  const m = chartModel(toolOf('mortgage-points-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.ok(m.yTicks.some((t) => t.zero), 'a stronger zero line');
+  assert.equal(m.yTicks[0].text.startsWith('-€'), true);
+  assert.equal(m.aria, 'Net gain with the lower balance: -€6,000.00 (Year 0), +€29,893.23 (Year 30). Payment savings minus points: -€6,000.00 (Year 0), +€29,893.23 (Year 30). Break even: 5.08. Years kept: 10.');
+});
