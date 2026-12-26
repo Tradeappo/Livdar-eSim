@@ -11,6 +11,7 @@ import { outputFor } from '../lib/tools-engine/run-core.js';
 import { LOCALE_PACKS, localizeTool, translateAssumption } from '../lib/tools-engine/i18n/client.js';
 import { GPA_LETTER_POINTS } from '../lib/tools-engine/engines/money.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
+import { wordless } from '../lib/tools-engine/i18n/audit.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
@@ -238,6 +239,8 @@ test('electricity-cost-calculator: kWh from the appliance power, hours a day and
   assert.deepEqual(run('electricity-cost-calculator', { watts: 50, hoursPerDay: 9 }).values, r.values);
   assert.deepEqual(run('electricity-cost-calculator', { mode: 'appliance', kwh: 9999 }).values, run('electricity-cost-calculator', { mode: 'appliance' }).values);
   const tool = engineToolBySlug('electricity-cost-calculator');
+  // The watt symbol is the same in every language (as V and kW are).
+  assert.ok(wordless('W'));
   const langs = entries('electricity-cost-calculator');
   assert.deepEqual(langs.map(([l]) => l).sort(), ['de', 'pl', 'pt']);
   for (const [lang, e] of langs) {
