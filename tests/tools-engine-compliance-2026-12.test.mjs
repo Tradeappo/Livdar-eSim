@@ -167,3 +167,13 @@ test('localized pages: era readings in Hangul, unit words in the plural, the Bra
   assert.equal(pt.output.headline.path, 'perThousand');
   assert.equal(pt.output.headline.label, 'Valor do milheiro');
 });
+
+test('T9 converter: the short answer counts the multi-tap presses the engine counts', () => {
+  const t9 = engineToolBySlug('t9-text-converter');
+  const r = runTool(t9, { ...resolveDefaults(t9, { today: '2026-12-26', localZone: 'UTC' }), mode: 'encode', text: 'hello world' });
+  const taps = '44 33 555 555 666 0 9 666 777 555 3';
+  assert.equal(r.values.multitap, taps);
+  assert.equal(r.values.presses, taps.replace(/ /g, '').length);
+  const said = Number(/hello world takes (\d+) presses/.exec(t9.answer)[1]);
+  assert.equal(said, r.values.presses);
+});
