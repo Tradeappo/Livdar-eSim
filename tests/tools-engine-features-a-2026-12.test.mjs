@@ -789,3 +789,28 @@ test('equity vesting calculator: vesting timeline with the cliff and today marke
   assert.equal(flat.cliff, null);
   assert.deepEqual(flat.timeline.slice(1, 3), [{ month: 1, vested: 0 }, { month: 1, vested: 100 }]);
 });
+
+test('retirement runway calculator: savings left by year until they run out', () => {
+  const v = run('retirement-runway-calculator');
+  assert.deepEqual(shown('retirement-runway-calculator', v), ['17.4', '209']);
+  // 300,000, drawing 1,700 at the end of each month at 2% / 12: month by month.
+  const d = v.drawdown;
+  assert.equal(d[0].balance, 300000);
+  let b = 300000;
+  for (let k = 1; k <= 120; k++) b = b * (1 + 0.02 / 12) - 1700;
+  near(d[10].balance, b, 0.01, 'balance after 10 years');
+  assert.deepEqual([d.length, d[17].year, d[18].year, d[18].balance], [19, 17, 17.43, 0]);
+  const m = chartModel(toolOf('retirement-runway-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.equal(m.marks[0].text, 'Run out after: 17.4 years');
+  // At 0%: a straight line, 300,000 / 1,700 = 176.5 months.
+  const flat = run('retirement-runway-calculator', { realReturnPct: 0 });
+  near(flat.drawdown[5].balance, 300000 - 1700 * 60, 0.001, 'balance after 5 years at 0%');
+  // Lasting indefinitely: no chart.
+  const forever = run('retirement-runway-calculator', { realReturnPct: 8 });
+  assert.equal(forever.drawdown, undefined);
+  assert.equal(chartModel(toolOf('retirement-runway-calculator').output.chart, forever, fmtIn('en'), 'en'), null);
+  // A very long runway: one point every few years, about 60 at most.
+  const long = run('retirement-runway-calculator', { monthlySpend: 900, realReturnPct: 0 });
+  assert.equal(long.years, 250);
+  assert.ok(long.drawdown.length <= 62 && long.drawdown[long.drawdown.length - 1].balance === 0);
+});
