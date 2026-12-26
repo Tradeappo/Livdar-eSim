@@ -564,3 +564,16 @@ test('chart: on a phone the thinned x ticks keep the round values', () => {
   // Five ticks or fewer: all of them.
   assert.deepEqual(visible([{ x: 0, a: 1 }, { x: 30, a: 2 }]), [0, 10, 20, 30]);
 });
+
+test('credit card interest calculator: balance and interest drawdown chart', () => {
+  const v = run('credit-card-interest-calculator');
+  assert.deepEqual(shown('credit-card-interest-calculator', v), ['1773.28', '34', '6773.28', '92.48', '1.85']);
+  // 5,000 at 22% APR, 200 a month: monthly rate (1 + 0.22 / 365)^(365 / 12) - 1.
+  const r = (1 + 0.22 / 365) ** (365 / 12) - 1;
+  assert.deepEqual(v.drawdown[0], { year: 0, balance: 5000, interestPaid: 0 });
+  near(v.drawdown[1].balance, balanceAfter(5000, r, 200, 12), 0.006, 'balance after a year');
+  near(v.drawdown[2].interestPaid, 24 * 200 - (5000 - balanceAfter(5000, r, 200, 24)), 0.006, 'interest after two years');
+  // The last point is the 34th payment: 2.83 years, nothing left, all the interest paid.
+  assert.deepEqual(v.drawdown[3], { year: 2.83, balance: 0, interestPaid: 1773.28 });
+  assert.equal(v.drawdown.length, v.rows.length + 1);
+});
