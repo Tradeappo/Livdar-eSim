@@ -143,3 +143,39 @@ test('mortar-calculator: dry materials from the wet volume and the mix', () => {
   near(i.values.sandVol.n, i.values.ft3.n * 0.99, 1e-9);
   near(i.values.cementMass.n, (i.values.ft3.n * 0.99 / 6) * 94, 1e-9);
 });
+
+test('p-value-calculator: chi-square and F statistics with their degrees of freedom', () => {
+  // Published table values (NIST/SEMATECH e-Handbook 1.3.6.7.4 and 1.3.6.7.3,
+  // three decimals): chi-square upper critical values df 1: 3.841 (5%), df 3:
+  // 11.345 (1%), df 10: 23.209 (1%), df 30: 59.703 (0.1%), df 100: 124.342
+  // (5%); lower tail df 5: 1.145 (5%), 0.554 (1%); F upper 5%: (1, 10) 4.965,
+  // (2, 10) 4.103, (5, 10) 3.326, (4, 30) 2.690, (10, 10) 2.978, (2, 100)
+  // 3.087; F upper 1%: (1, 10) 10.044, (5, 10) 5.636, (3, 20) 4.938.
+  const crit = (input, i) => run('p-value-calculator', input).values.rows[i].critical.n;
+  const A = { '10%': 0, '5%': 1, '1%': 2, '0.1%': 3 };
+  near(crit({ dist: 'chi2', stat: 1, df: 1, tail: 'right' }, A['5%']), 3.841, 5e-4);
+  near(crit({ dist: 'chi2', stat: 1, df: 3, tail: 'right' }, A['1%']), 11.345, 5e-4);
+  near(crit({ dist: 'chi2', stat: 1, df: 10, tail: 'right' }, A['1%']), 23.209, 5e-4);
+  near(crit({ dist: 'chi2', stat: 1, df: 30, tail: 'right' }, A['0.1%']), 59.703, 5e-4);
+  near(crit({ dist: 'chi2', stat: 1, df: 100, tail: 'right' }, A['5%']), 124.342, 5e-4);
+  near(crit({ dist: 'chi2', stat: 1, df: 5, tail: 'left' }, A['5%']), 1.145, 5e-4);
+  near(crit({ dist: 'chi2', stat: 1, df: 5, tail: 'left' }, A['1%']), 0.554, 5e-4);
+  const F = (d1, d2, a) => crit({ dist: 'f', stat: 1, df: d1, df2: d2, tail: 'right' }, A[a]);
+  for (const [d1, d2, a, v] of [[1, 10, '5%', 4.965], [2, 10, '5%', 4.103], [5, 10, '5%', 3.326], [4, 30, '5%', 2.690], [10, 10, '5%', 2.978], [2, 100, '5%', 3.087], [1, 10, '1%', 10.044], [5, 10, '1%', 5.636], [3, 20, '1%', 4.938]]) near(F(d1, d2, a), v, 5e-4);
+  // Closed forms as a second method: chi-square with 2 df has P(X > x) =
+  // exp(-x/2), so x = 9.2 gives 0.010052; F with 2 and 2 df has P(F > f) =
+  // 1 / (1 + f), so f = 4 gives 0.2. Two tailed chi-square with 10 df at 20:
+  // twice the right tail.
+  const c2 = run('p-value-calculator', { dist: 'chi2', stat: 9.2, df: 2, tail: 'right' });
+  near(c2.values.p.n, Math.exp(-4.6), 1e-6);
+  const f22 = run('p-value-calculator', { dist: 'f', stat: 4, df: 2, df2: 2, tail: 'right' });
+  near(f22.values.p.n, 0.2, 1e-6);
+  const two = run('p-value-calculator', { dist: 'chi2', stat: 20, df: 10, tail: 'two' });
+  near(two.values.p.n, 2 * two.values.right.n, 2e-6);
+  // At α = 10% two tailed, 5% in each tail: NIST df 10 gives 3.940 and 18.307.
+  near(two.values.rows[0].lowCritical.n, 3.940, 5e-4);
+  near(two.values.rows[0].critical.n, 18.307, 5e-4);
+  assert.equal(run('p-value-calculator', { dist: 'chi2', stat: -1, df: 3 }).ok, false);
+  // The default z run keeps its headline.
+  assert.equal(run('p-value-calculator').values.p.n, 0.049996);
+});
