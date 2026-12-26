@@ -13,7 +13,8 @@ import ToolIsland from './ToolIsland.jsx';
 import { fuelClientL10n, FUEL_EN_SLUG } from '../../lib/tools-engine/i18n/toolkit-fuel.js';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
-import { TOOL_UI, ART } from './catalog.js';
+import { TOOL_UI } from './catalog.js';
+import { toolArt } from '../../lib/toolkit/art.js';
 import { getTool, toolPath, REVIEWED } from '../../lib/toolkit/registry.js';
 import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, routedLocalizedPages, localizedCard, localizedRobots } from '../../lib/tools-engine/i18n/index.js';
 import { toolSchema, siteNodes } from '../../lib/toolkit/schema.js';
@@ -37,7 +38,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
   const page = localizedVersions(enSlug).find((p) => p.lang === lang);
   const published = !!page && localizedRobots(page).index;
   const ui = TOOL_UI[enSlug] || {};
-  const art = ART[enSlug];
+  const art = toolArt(enSlug);
   const path = localizedPath(lang, t.slug);
   const routed = routedLocalizedPages();
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: U.tools, path: localizedHubPath(lang) }, { name: t.name, path }];

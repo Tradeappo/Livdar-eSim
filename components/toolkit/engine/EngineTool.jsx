@@ -28,7 +28,7 @@ import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
 import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '../../../lib/tools-engine/currencies.js';
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
-import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
+import { NumberInput, DateInput, Select, Segmented, Check, Field, Result, Stat, Meter, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
@@ -236,13 +236,34 @@ function KeypadText({ field, value, onChange, error, t }) {
   );
 }
 
+// A slider goes with a numeric field whose bounds make a sensible span around
+// its default (a rate, a percentage, a term in years, an angle); not with
+// open-ended amounts, whose max is only a sanity bound.
+const niceStep = (span) => {
+  const raw = span / 200;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw);
+};
+export function sliderRange(field) {
+  if ((field.type !== 'number' && field.type !== 'integer') || field.min == null || field.max == null || typeof field.default !== 'number') return null;
+  const span = field.max - field.min;
+  if (!(span > 0) || field.default < field.min || field.default > field.max) return null;
+  if (!(span <= 120 || (span <= 1000 && field.default >= span / 40))) return null;
+  const step = field.step || (field.type === 'integer' ? 1 : niceStep(span));
+  return { min: field.min, max: field.max, step };
+}
+
+// A select of two to four short choices reads better as a segmented control.
+export const segmentedSelect = (field) => field.type === 'select' && !field.picker && field.options.length >= 2 && field.options.length <= 4
+  && field.options.reduce((a, o) => a + String(o.label).length, 0) <= 26;
+
 function Input({ field, value, onChange, error, ctx }) {
   const t = ctx.t;
   const common = { label: field.label, error, name: field.name };
   switch (field.type) {
     case 'number':
     case 'integer':
-      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={field.hint} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} />;
+      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={field.hint} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} range={sliderRange(field)} decimal={decimalOf(t.lang)} />;
     case 'date':
       return <DateInput {...common} value={value || ''} onChange={onChange} />;
     case 'datetime-local':
@@ -269,6 +290,7 @@ function Input({ field, value, onChange, error, ctx }) {
         );
       }
       if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
+      if (segmentedSelect(field)) return <Segmented label={field.label} value={String(value)} options={field.options.map((o) => ({ ...o, value: String(o.value) }))} onChange={(v) => onChange(field.options.find((o) => String(o.value) === v)?.value ?? v)} name={field.name} />;
       return <Select {...common} value={value} options={field.options} onChange={onChange} />;
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
@@ -344,6 +366,8 @@ function ResultView({ tool, result, t }) {
     <Result title={t.resultOf(tool.name)}>
       <div className="tk-stats">
         {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? t.notMeaningful : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {o.headline?.format === 'pct' && typeof pick(values, o.headline.path) === 'number' && pick(values, o.headline.path) >= 0 && pick(values, o.headline.path) <= 100
+          ? <div className="tk-stat-meter"><Meter value={pick(values, o.headline.path)} max={100} /></div> : null}
         {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
@@ -450,20 +474,32 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // own chunk. Until then the result is the one the server rendered, as long
   // as the form still holds the state that result was computed for.
   const [fn, setFn] = useState(() => engineNow(tool));
+  const [engineFailed, setEngineFailed] = useState(false);
   useEffect(() => {
     if (fn) return undefined;
     let live = true;
-    loadEngine(tool).then((f) => { if (live) setFn(() => f); });
+    loadEngine(tool).then((f) => { if (live) setFn(() => f); }, () => { if (live) setEngineFailed(true); });
     return () => { live = false; };
   }, [tool, fn]);
 
-  const result = useMemo(() => {
+  const computed = useMemo(() => {
     if (!fn) return state === rendered.current ? initial : null;
     return resultFor(fn, tool, state, places);
   }, [fn, tool, state, places, initial]);
+  // While the engine chunk is still on its way and the form no longer holds
+  // the server-rendered state (today's date, the reader's currency), the last
+  // result keeps its room, hidden (.tk-calculating), so the page below it does
+  // not jump and no figure for the stand-in values is shown. Never
+  // for a random tool: its server result comes from a fixed stand-in seed (a
+  // password anyone could compute), so it is never shown. If the chunk fails
+  // to load, the stale result goes away instead of staying.
+  const lastShown = useRef(initial);
+  if (computed) lastShown.current = computed;
+  const calculating = !computed && !fn && !engineFailed && !tool.random;
+  const result = computed || (calculating ? lastShown.current : null);
 
   useEffect(() => {
-    if (!result) return;
+    if (!result || calculating) return;
     if (result.ok) {
       lastError.current = '';
       const placeField = [...tool.inputs].reverse().find((f) => f.type === 'place');
@@ -475,7 +511,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
       pushEvent(TOOL_ERROR, { tool_id: slug, tool_type: 'livdar-tool', surface: 'toolkit', page_path: pagePath, error_code: result.errorCode, tool_field: String(result.field).split('.')[0] });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result]);
+  }, [result, calculating]);
 
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
@@ -492,7 +528,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
 
   return (
-    <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
+    <div className={calculating ? 'tk-tool tk-engine tk-calculating' : 'tk-tool tk-engine'} ref={box} aria-busy={settled && !calculating ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (

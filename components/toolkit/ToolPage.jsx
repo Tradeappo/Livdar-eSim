@@ -13,7 +13,8 @@ import ToolIsland from './ToolIsland.jsx';
 import ToolCard from './ToolCard.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
-import { TOOL_UI, ART } from './catalog.js';
+import { TOOL_UI } from './catalog.js';
+import { toolArt } from '../../lib/toolkit/art.js';
 import { TOOLKIT_BASE, toolPath, getTool, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
 import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
@@ -39,7 +40,7 @@ export default function ToolPage({ slug }) {
     { name: tool.name, path },
   ];
   const related = tool.related.map(getTool).filter(Boolean);
-  const art = ART[slug];
+  const art = toolArt(slug);
 
   return (
     <>

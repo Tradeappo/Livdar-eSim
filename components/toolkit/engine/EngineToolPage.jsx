@@ -3,21 +3,20 @@
 // answer, worked examples, method, limits and sources, related tools, the
 // footer and the app's bottom navigation.
 //
-// No illustration: the approved 3D set covers the ten published tools only,
-// and the identity is not to be extended without an approved asset. A tool
-// that is not approved shows a small preview banner and is noindex.
+// A tool shows its illustration (lib/toolkit/art.js, by English slug) beside
+// the title, in its cards and on the hubs, once it has one; until then none. A tool that is
+// not approved shows a small preview banner and is noindex.
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import JsonLd from '../../JsonLd.jsx';
 import QuickLinks from '../QuickLinks.jsx';
 import AppDock from '../AppDock.jsx';
-import ToolCard from '../ToolCard.jsx';
+import ToolCard, { ToolArt } from '../ToolCard.jsx';
 import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
 import EngineIsland, { EngineCtaIsland } from './EngineIsland.jsx';
 import { TOOLKIT_BASE, getTool, toolPath } from '../../../lib/toolkit/registry.js';
-import { ART } from '../catalog.js';
 import { engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../../../lib/tools-engine/tools.js';
 import { isRoutedEngineSlug } from '../../../lib/tools-engine/routing.js';
 import { exampleResults } from '../../../lib/tools-engine/examples.js';
@@ -100,7 +99,6 @@ export default function EngineToolPage({ slug, lang }) {
   const cta2 = CTA[second] ? (local && UI[lang].cta[second] ? { ...CTA[second], label: UI[lang].cta[second][0], line: UI[lang].cta[second][1] } : CTA[second]) : null;
   // A localized page is a preview until its localization is approved and this is the production build.
   const preview = local ? !localizedRobots(localizedPage(lang, tool.slug)).index : tool.status !== 'APPROVED';
-  const art = ART[base.slug];
   const reviewedOn = base.reviewed || ENGINE_TOOLKIT_REVIEWED; // a tool added later carries its own date
   const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(reviewedOn + 'T00:00:00Z')) : formatDate(reviewedOn);
 
@@ -123,7 +121,7 @@ export default function EngineToolPage({ slug, lang }) {
             )
           ) : null}
           <header className="tk-tool-hero">
-            {art ? <img className="tk-art" src={art.src} width={art.w} height={art.h} alt="" fetchPriority="high" decoding="async" /> : null}
+            <ToolArt slug={slug} eager />
             <div>
               <h1>{tool.h1}</h1>
               <p className="tk-intro">{tool.intro}</p>
@@ -198,7 +196,7 @@ export default function EngineToolPage({ slug, lang }) {
               <ul className="tk-cards">
                 {relatedLocal.map((r) => (
                   <li key={r.slug} className="tk-card-li">
-                    <a className="tk-tool-card" href={r.href}><span className="tk-copy"><strong>{r.name}</strong><small>{r.line}</small></span></a>
+                    <a className="tk-tool-card" href={r.href}><ToolArt slug={r.enSlug} /><span className="tk-copy"><strong>{r.name}</strong><small>{r.line}</small></span></a>
                   </li>
                 ))}
               </ul>
