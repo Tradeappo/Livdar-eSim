@@ -86,3 +86,27 @@ test('length-converter: miles, nautical miles, and feet and inches', () => {
   for (const name of ['from', 'to']) assert.ok(['mi', 'nmi'].every((c) => tool.inputs.find((i) => i.name === name).options.some((o) => o.value === c)), name);
   assert.match(tool.method[0], /1 mi = 1609\.344 m; 1 nmi = 1852 m\./);
 });
+
+test('volume-converter: imperial quarts, pints and fluid ounces, cubic feet and inches', () => {
+  // UK Weights and Measures Act 1985: gallon 4.54609 L, quart 1/4 gallon,
+  // pint 0.56826125 L (1/8 gallon), fluid ounce 1/20 pint.
+  near(run('volume-converter', { value: 1, from: 'pintUk', to: 'ml' }).values.headline.n, 568.26125);
+  near(run('volume-converter', { value: 1, from: 'qtUk', to: 'pintUk' }).values.headline.n, 2);
+  near(run('volume-converter', { value: 20, from: 'flozUk', to: 'pintUk' }).values.headline.n, 1);
+  near(run('volume-converter', { value: 1, from: 'galUk', to: 'flozUk' }).values.headline.n, 160);
+  // A US pint is 0.473176473 L, so a UK pint is 0.56826125 / 0.473176473 = 1.20095 US pints.
+  near(run('volume-converter', { value: 1, from: 'pintUk', to: 'pintUs' }).values.headline.n, 0.56826125 / 0.473176473);
+  // 1 ft = 0.3048 m, so 1 ft³ = 0.3048³ m³ = 28.316846592 L = 12³ = 1,728 in³; 1 in³ = 2.54³ = 16.387064 mL.
+  near(run('volume-converter', { value: 1, from: 'ft3', to: 'l' }).values.headline.n, 28.316846592);
+  near(run('volume-converter', { value: 1, from: 'ft3', to: 'in3' }).values.headline.n, 1728);
+  near(run('volume-converter', { value: 1, from: 'in3', to: 'ml' }).values.headline.n, 16.387064);
+  // The default (10 L in US gallons) is unchanged: 10 / 3.785411784.
+  near(run('volume-converter').values.headline.n, 10 / 3.785411784);
+  const tool = engineToolBySlug('volume-converter');
+  assert.ok(tool.sourceIds.includes('ukImperialCapacity'));
+  const order = tool.inputs.find((i) => i.name === 'to').options.map((o) => o.value);
+  assert.deepEqual(order.slice(6, 10), ['qtUs', 'qtUk', 'pintUs', 'pintUk']);
+  // The universal unit converter keeps its own list without them.
+  const universal = engineToolBySlug('unit-converter').inputs.find((i) => i.name === 'from').options.map((o) => o.value);
+  assert.ok(!['volume.qtUk', 'volume.pintUk', 'volume.flozUk'].some((c) => universal.includes(c)));
+});
