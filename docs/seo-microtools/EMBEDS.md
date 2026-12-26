@@ -61,6 +61,15 @@ frame belongs to livdar.com and does not count as a link from the other site.
 6. Same approved Toolkit components and styles as the tool pages (EngineTool,
    toolkit.css). No new illustration, icon or design.
 
+## Frame height
+
+An iframe has one fixed height; the content does not. `EMBED_HEIGHTS` fits a 340 px
+frame, which is what a phone shows, and stays in the snippet. On 26.12.2026 the 12 embeds were
+framed from another origin at 260 to 720 px (local export of 4cce0964): all work, none
+overflows sideways, none makes a request to another host. The fixed height leaves up to about 580 px
+of blank space in a 640 to 720 px column (jet lag) and scrolls inside a sidebar under
+340 px. The gallery therefore lists both heights per tool (`EMBED_FIT`).
+
 ## Headers
 
 The lines come from `scripts/finops/toolkit-headers.mjs`, which the export and the
