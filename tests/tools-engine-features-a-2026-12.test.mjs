@@ -220,3 +220,82 @@ test('chart: the server renders the chart from the default result, the same each
   assert.match(a, /<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Value: €[\d,.]+ \(Year 1\), €208,962\.13 \(Year 15\)\. Invested: €[\d,.]+ \(Year 1\), €90,000\.00 \(Year 15\)\."/);
   assert.match(a, /class="tk-legend tk-engine-chart-legend"/);
 });
+
+// ---- The money tools -------------------------------------------------------------
+
+const { ENGINE_TOOLS } = await import('../lib/tools-engine/tools.js');
+const { runTool, resolveDefaults } = await import('../lib/tools-engine/run.js');
+const toolOf = (slug) => ENGINE_TOOLS.find((t) => t.slug === slug);
+const run = (slug, over = {}) => {
+  const t = toolOf(slug);
+  const r = runTool(t, { ...resolveDefaults(t, { today: '2026-12-27', localZone: 'UTC' }), ...over });
+  assert.ok(r.ok, `${slug} ${JSON.stringify(over)}: ${r.errorCode} ${r.field}`);
+  return r.values;
+};
+const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} vs ${b}`);
+const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
+// The headline and every stat of a tool's output, as the page shows them.
+const shown = (slug, values) => {
+  const o = toolOf(slug).output;
+  return [o.headline, ...(o.stats || [])].map((s) => JSON.stringify(values[s.path] ?? null));
+};
+// A balance after k level payments A at monthly rate r (the closed form).
+const balanceAfter = (L, r, A, k) => L * (1 + r) ** k - (A * ((1 + r) ** k - 1)) / r;
+
+test('mortgage calculator: yearly repayment table, balance chart and an extra monthly payment', () => {
+  const L = 240000; const r = 0.04 / 12; const n = 300;
+  const P = (L * r) / (1 - (1 + r) ** -n);
+  const v = run('mortgage-calculator');
+  // The headline and stats are unchanged.
+  assert.deepEqual(shown('mortgage-calculator', v).slice(0, 7), ['1266.81', '1266.81', '240000', '140042.53', '380042.53', '80', '2.33']);
+  assert.equal(v.extraInterest, null); assert.equal(v.interestSaved, null); assert.equal(v.timeSaved, null);
+  // 25 yearly rows: the principal adds up to the loan, the interest to the total, the balance ends at 0.
+  assert.equal(v.yearly.length, 25);
+  near(sum(v.yearly, 'principal'), L, 0.05, 'principal repaid');
+  near(sum(v.yearly, 'interest'), 140042.53, 0.05, 'interest');
+  assert.equal(v.yearly[24].balance, 0);
+  // Year 1 by the closed form: B12 = L(1 + r)^12 - P((1 + r)^12 - 1) / r.
+  const b12 = balanceAfter(L, r, P, 12);
+  near(v.yearly[0].balance, b12, 0.006, 'balance after a year');
+  near(v.yearly[0].interest, 12 * P - (L - b12), 0.006, 'interest in year 1');
+  // The chart starts at the loan in year 0 and has no second line without an extra payment.
+  assert.deepEqual(v.balances[0], { year: 0, balance: L, baseBalance: null });
+  assert.equal(v.balances.length, 26);
+  assert.ok(v.balances.every((b) => b.baseBalance === null));
+
+  // Equal capital: 800 a month, so 9,600 of principal a year; year 1 interest is
+  // r x (240,000 + 239,200 + ... + 231,200) = r x (12 x 240,000 - 800 x 66) = 9,424.
+  const d = run('mortgage-calculator', { schedule: 'decreasing' });
+  assert.deepEqual(shown('mortgage-calculator', d).slice(0, 7), ['1600', '802.67', '240000', '120400', '360400', '80', '4']);
+  assert.ok(d.yearly.every((y) => Math.abs(y.principal - 9600) < 0.01));
+  near(d.yearly[0].interest, 9424, 0.005, 'equal capital, year 1 interest');
+  near(sum(d.yearly, 'interest'), 120400, 0.05, 'equal capital, total interest');
+
+  // 200 extra a month on equal payments: A = P + 200 clears the loan after
+  // ln(1 / (1 - Lr / A)) / ln(1 + r) = 236.9 months, so in 237 (5 years 3 months sooner).
+  const A = P + 200;
+  const months = Math.ceil(Math.log(1 / (1 - (L * r) / A)) / Math.log(1 + r));
+  assert.equal(months, 237);
+  const lastPay = balanceAfter(L, r, A, months - 1) * (1 + r);
+  const interestWith = (months - 1) * A + lastPay - L;
+  const e = run('mortgage-calculator', { extra: 200 });
+  assert.deepEqual(shown('mortgage-calculator', e).slice(0, 7), shown('mortgage-calculator', v).slice(0, 7), 'the plan without the extra payment keeps its figures');
+  near(e.extraInterest, interestWith, 0.006, 'interest with the extra payment');
+  near(e.interestSaved, 140042.53 - e.extraInterest, 0.0001, 'interest saved');
+  assert.deepEqual(e.timeSaved, [5, 3, 0]);
+  assert.equal(e.yearly.length, 20);
+  near(sum(e.yearly, 'principal'), L, 0.05, 'principal with the extra payment');
+  // The chart compares both balances; the line with the extra payment ends at 0 in year 20.
+  assert.deepEqual(e.balances[0], { year: 0, balance: L, baseBalance: L });
+  assert.equal(e.balances[20].balance, 0);
+  assert.equal(e.balances[21].balance, null);
+  assert.equal(e.balances[25].baseBalance, 0);
+  near(e.balances[1].balance, balanceAfter(L, r, A, 12), 0.006, 'balance after a year with the extra payment');
+
+  // 200 extra on equal capital: 1,000 of principal a month, 240 months, and the
+  // interest is L x r x (240 + 1) / 2 = 96,400: 24,000 less, 5 years sooner.
+  const de = run('mortgage-calculator', { schedule: 'decreasing', extra: 200 });
+  near(de.extraInterest, 96400, 0.005, 'equal capital with extra');
+  near(de.interestSaved, 24000, 0.005, 'equal capital saving');
+  assert.deepEqual(de.timeSaved, [5, 0, 0]);
+});
