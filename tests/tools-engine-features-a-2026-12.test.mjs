@@ -363,3 +363,28 @@ test('home equity loan calculator: balance and interest paid by year, also for a
   // No equity under the limit: nothing to chart.
   assert.deepEqual(run('home-equity-loan-calculator', { homeValue: 300000, balance: 250000 }).yearly, []);
 });
+
+test('rent vs buy calculator: net cost of both for every year, the break-even year and its mark', () => {
+  const v = run('rent-vs-buy-calculator');
+  assert.deepEqual(shown('rent-vs-buy-calculator', v).slice(0, 5), ['"buy"', '64281.57', '102293.87', '1266.81', '139433.19']);
+  // Year 1 by hand: buying = 60,000 deposit + 15,000 buying costs + 12 payments
+  // + 3,000 upkeep - (300,000 x 1.02 x 0.97 - balance after 12 payments);
+  // renting = 1,300 x 12 - 75,000 x 3% = 13,350.
+  const L = 240000; const r = 0.04 / 12; const P = (L * r) / (1 - (1 + r) ** -300);
+  near(v.rows[0].buyNet, 60000 + 15000 + 12 * P + 3000 - (300000 * 1.02 * 0.97 - balanceAfter(L, r, P, 12)), 0.006, 'buying, year 1');
+  assert.equal(v.rows[0].rentNet, 13350);
+  // Year 0: selling straight away costs the buying and selling costs, 15,000 + 9,000.
+  assert.deepEqual(v.start, { year: 0, buyNet: 24000, rentNet: 0 });
+  // The row of your stay (7 years) is the result above; one row per year of the 25 year term.
+  assert.equal(v.rows.length, 25);
+  assert.deepEqual([v.rows[6].buyNet, v.rows[6].rentNet], [v.buyNet, v.rentNet]);
+  // Renting is cheaper up to year 3 (43,151.30 against 41,263.52), buying from year 4.
+  assert.ok(v.rows[2].buyNet > v.rows[2].rentNet && v.rows[3].buyNet <= v.rows[3].rentNet);
+  assert.equal(v.breakEvenYear, 4);
+  assert.equal(v.breakEvenNote, null);
+  assert.equal(v.horizon, 7);
+  // A rent so low that buying never catches up within the term.
+  const never = run('rent-vs-buy-calculator', { rent: 100 });
+  assert.equal(never.breakEvenYear, null);
+  assert.equal(never.breakEvenNote, 'never');
+});
