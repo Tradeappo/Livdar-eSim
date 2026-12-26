@@ -11,7 +11,7 @@
 // event carries a value the reader typed, a place or a location.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { resolveDefaults, resultFor } from '../../../lib/tools-engine/run-core.js';
+import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
@@ -334,7 +334,7 @@ function CodeVisual({ value, label, file }) {
 function ResultView({ tool, result, t }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
-  const o = tool.output;
+  const o = outputFor(tool.output, result.input);
   // 'term' values are keys the tool names in its own words (tool.terms).
   const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (
