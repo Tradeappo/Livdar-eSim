@@ -703,3 +703,19 @@ test('expense ratio calculator: chart of the three balances every year', () => {
   // The table keeps every fifth year; the chart has them all.
   for (const r of v.rows) assert.deepEqual(v.growth[r.year], r);
 });
+
+test('529 calculator: balance chart with the cost of college as a line to reach', () => {
+  const v = run('529-calculator');
+  assert.deepEqual(shown('529-calculator', v), ['84975.15', '191191.04', '44.45', '106215.9', '615.23', '50000', '34975.15']);
+  assert.deepEqual(v.first, { year: 0, paidIn: 5000, balance: 5000 });
+  // 5,000 now and 250 at the end of each month at 6% / 12: after a year
+  // 5,000 x 1.005^12 + 250 x (1.005^12 - 1) / 0.005.
+  near(v.rows[0].balance, 5000 * 1.005 ** 12 + (250 * (1.005 ** 12 - 1)) / 0.005, 0.006, 'balance after a year');
+  const m = chartModel(toolOf('529-calculator').output.chart, v, fmtIn('en', 'USD'), 'en');
+  assert.equal(m.marks[0].axis, 'y');
+  assert.equal(m.marks[0].text, 'Cost of college: US$191,191.04');
+  // The axis reaches the cost even though the balance stays below it.
+  assert.ok(m.yTicks[m.yTicks.length - 1].v >= 191191.04);
+  // No years to save: nothing to chart.
+  assert.equal(chartModel(toolOf('529-calculator').output.chart, run('529-calculator', { years: 0 }), fmtIn('en', 'USD'), 'en'), null);
+});
