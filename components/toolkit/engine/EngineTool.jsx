@@ -394,6 +394,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const [placesError, setPlacesError] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const lastError = useRef('');
+  const more = useRef(null);
 
   // Dynamic defaults (today, now, the reader's zone) are the browser's own,
   // so they are set after mount and the server never renders a stale date.
@@ -478,22 +479,29 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
   // `showWhen: { field, in: [...] }` shows an input only while another input
-  // holds one of the listed values (the Wi-Fi fields of the QR code tool).
-  const shown = (f) => !f.hidden && (!f.showWhen || f.showWhen.in.includes(String(state[f.showWhen.field])));
+  // holds one of the listed values (the Wi-Fi fields of the QR code tool); a
+  // list of them must all hold.
+  const shown = (f) => !f.hidden && (!f.showWhen || [].concat(f.showWhen).every((w) => w.in.includes(String(state[w.field]))));
   const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
   const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
   const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : '';
-  const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
+  const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
+  const otherError = result && !result.ok && !errorField && !listError ? t.msg(result.errorCode) || t.checkValues : '';
+  // An error on an input that this mode hides is named in a notice, and one in
+  // the closed "More options" opens it: an error is never out of sight.
+  const hiddenError = errorField && !shown(errorField) ? errorField : null;
+  const advancedError = Boolean(errorField && errorField.advanced && shown(errorField));
+  useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
     <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (
-          <details className="tk-more">
+          <details className="tk-more" ref={more}>
             <summary>{t.moreOptions}</summary>
             <div className="tk-inputs tk-more-body">{advanced.map(render)}</div>
           </details>
@@ -509,6 +517,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
         <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
       ) : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
+      {hiddenError ? <Notice tone="bad"><strong>{hiddenError.label}</strong> {t.msg(result.errorCode) || t.checkValue}</Notice> : null}
       {tool.needsPlaces && !places && !placesError ? (
         // The result waits for the place index: its room is kept so the page does not move.
         <div className={result ? undefined : 'tk-result-pending'}><p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p></div>
