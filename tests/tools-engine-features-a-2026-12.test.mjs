@@ -467,3 +467,13 @@ test('ARM mortgage calculator: a step chart of the payment at your index and in 
   assert.ok(m.lines[0].d.startsWith('M0 ') && jump && Number(jump[2]) < Number(jump[1]));
   assert.equal(m.aria, 'Payment at your index: €2,398.20 (Year 1), €2,571.69 (Year 30). Worst case payment: €2,398.20 (Year 1), €3,623.77 (Year 30). First adjustment: 5.');
 });
+
+test('chart: negative compact ticks take a plain hyphen in every language', async () => {
+  const { compactText } = await import('../lib/tools-engine/zero.js');
+  for (const intl of ['en-GB', 'de-DE', 'pt-BR', 'sv-SE', 'fi-FI', 'nb-NO']) {
+    const t = compactText(intl, -6000, { style: 'currency', currency: 'EUR' });
+    assert.ok(t.startsWith('-') && !/\u2212/.test(t), `${intl}: ${t}`);
+  }
+  assert.equal(compactText('en-GB', -2500), '-2.5k');
+  assert.equal(compactText('en-GB', -0), '0');
+});
