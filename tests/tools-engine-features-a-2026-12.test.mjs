@@ -732,3 +732,24 @@ test('chart: an x mark name keeps clear of a y mark name before it keeps clear o
   const alone = chartModel(chart([{ path: 'm', label: 'M' }]), { rows, m: 25 }, fmtIn('en'), 'en');
   assert.equal(alone.marks[0].v, 'top');
 });
+
+test('millionaire calculator: balance by age chart with the target line', () => {
+  const v = run('millionaire-calculator');
+  assert.deepEqual(shown('millionaire-calculator', v), ['56', '26', '"Reached in 26 years"', '686.63', '1382300.95', '526234.72']);
+  // From 30 to the chosen 60 (the target comes first, at 56): 31 points.
+  assert.deepEqual([v.byAge.length, v.byAge[0].age, v.byAge[30].age], [31, 30, 60]);
+  // 20,000 and 1,000 at the end of each month at 7% / 12, by the closed form.
+  const i = 0.07 / 12;
+  const fv = (n) => 20000 * (1 + i) ** n + (1000 * ((1 + i) ** n - 1)) / i;
+  near(v.byAge[1].balance, fv(12), 0.006, 'balance at 31');
+  assert.equal(v.byAge[30].balance, v.atTargetAge);
+  // The target is crossed between 55 and 56.
+  assert.ok(v.byAge[25].balance < 1000000 && v.byAge[26].balance >= 1000000);
+  assert.deepEqual([v.goal, v.lateAge], [1000000, null]);
+  const m = chartModel(toolOf('millionaire-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.deepEqual(m.marks.map((k) => k.text), ['Target: €1,000,000.00', 'Reached at age: 56']);
+  // Chosen age before the target is reached: the chart runs on to the target and marks the chosen age.
+  const late = run('millionaire-calculator', { targetAge: 45 });
+  assert.equal(late.byAge[late.byAge.length - 1].age, 56);
+  assert.equal(late.lateAge, 45);
+});
