@@ -567,6 +567,8 @@
 .tk-engine-figure-label.is-alert { color: var(--bad); font-weight: 700; }
 .tk-engine-figure-label.is-small { font-size: 0.72rem; }
 .tk-engine-figure-label.is-chip { border-radius: 4px; background: #ffffff; font-size: 0.72rem; text-align: center; text-shadow: none; }
+.tk-engine-figure-label.is-n, .tk-engine-figure-label.is-s, .tk-engine-figure-label.is-c { text-align: center; }
+.tk-engine-figure-label.is-w, .tk-engine-figure-label.is-nw, .tk-engine-figure-label.is-sw { text-align: right; }
 .tk-engine-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .tk-engine-page .tk-tool-hero { margin-top: 4px; }
 .tk-lab { display: grid; gap: 8px; margin: 16px 0 40px; padding: 0; list-style: none; }

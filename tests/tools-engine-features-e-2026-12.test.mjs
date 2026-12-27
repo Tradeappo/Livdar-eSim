@@ -109,6 +109,14 @@ test('figure model: a label that would cover a line or another label takes a fre
   assert.match(cm.aria, /y = 2/);
 });
 
+test('figure model: a label with a leader gets a thin line from the point it names', () => {
+  const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
+  const m = figureModel(SPEC, data, en);
+  assert.equal(m.shapes.length, 2);
+  assert.equal(m.shapes[0].stroke, STYLES.guide.stroke);
+  assert.match(m.shapes[0].d, /^M[\d.]+ [\d.]+L[\d.]+ [\d.]+$/);
+});
+
 test('figure model: a reflex angle is marked the long way round', () => {
   // The corner (0, 0) between rays to (1, 0) and (0, 1): 90° one way, 270° the other.
   const arc = (reflex) => figureModel(SPEC, figure({ shapes: [{ type: 'angle', at: [0, 0], from: [1, 0], to: [0, 1], reflex, style: 'thin' }] }), en).shapes[0].d;
