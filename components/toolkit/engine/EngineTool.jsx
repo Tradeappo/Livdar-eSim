@@ -325,10 +325,21 @@ function ChartView({ chart, values, fv, lang }) {
             {m.lines.map((l) => (l.d ? <path key={'l' + l.path} d={l.d} stroke={l.color} strokeWidth="2" strokeDasharray={l.dash || undefined} strokeLinejoin="round" strokeLinecap={l.dash === '2 4' ? 'round' : 'butt'} style={stroke} /> : null))}
             {m.lines.map((l) => (l.dots ? <g key={'d' + l.path}><path d={l.dots} stroke="#ffffff" strokeWidth="12" strokeLinecap="round" style={stroke} /><path d={l.dots} stroke={l.color} strokeWidth="8" strokeLinecap="round" style={stroke} /></g> : null))}
           </svg>
-          {m.marks.map((k) => (
-            <span key={'t' + k.path} className={`tk-engine-chart-mark is-${k.axis === 'x' ? `${k.side} is-${k.v}` : `y is-${k.side}`}`} aria-hidden="true"
-              style={k.axis === 'x' ? { left: `${k.left}%`, [k.v === 'bottom' ? 'bottom' : 'top']: `${k.row * 1.4}em` } : { top: `${k.top}%` }}>{k.text}</span>
-          ))}
+          {m.marks.map((k) => {
+            const cls = `tk-engine-chart-mark is-${k.axis === 'x' ? `${k.side} is-${k.v}` : `y is-${k.side}`}`;
+            if (k.axis !== 'x') return <span key={'t' + k.path} className={cls} aria-hidden="true" style={{ top: `${k.top}%` }}>{k.text}</span>;
+            const at = { [k.v === 'bottom' ? 'bottom' : 'top']: `${k.row * 1.4}em` };
+            if (k.side !== 'end' && k.side !== 'start') return <span key={'t' + k.path} className={cls} aria-hidden="true" style={{ left: `${k.left}%`, ...at }}>{k.text}</span>;
+            // A name that may not fit beside its line: next to the line where the
+            // plot is wide enough, slid along it to stay inside where it is not
+            // (the gap before or after it gives way first).
+            const gap = <span className="tk-engine-chart-markgap" style={{ flexBasis: `calc(${k.side === 'end' ? k.left : Math.round((100 - k.left) * 10) / 10}% + 3px)` }} />;
+            return (
+              <span key={'t' + k.path} className={`tk-engine-chart-markrow is-${k.side}`} aria-hidden="true" style={at}>
+                {k.side === 'end' ? gap : null}<span className={cls}>{k.text}</span>{k.side === 'start' ? gap : null}
+              </span>
+            );
+          })}
         </div>
         <div className="tk-engine-chart-x" aria-hidden="true">
           {m.xTicks.map((t) => <span key={t.v} className={[t.minor ? 'is-minor' : '', t.edge ? `is-${t.edge}` : ''].join(' ').trim() || undefined} style={{ left: `${t.left}%` }}>{t.text}</span>)}

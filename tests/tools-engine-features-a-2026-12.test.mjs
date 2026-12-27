@@ -444,10 +444,14 @@ test('chart: an x mark name moves to the bottom when the data fills the top; nam
   const m3 = chartModel(chart('line', two), { rows: rising, m: 3, n: 15 }, fmt, 'en');
   assert.deepEqual(m3.marks.map((k) => [k.v, k.row, k.side]), [['top', 0, 'right'], ['top', 0, 'right']]);
   // A name too long for the room right of its line is written to the left.
-  const long = chartModel(chart('line', [{ path: 'm', label: 'Original maturity' }]), { rows: rising, m: 18 }, fmt, 'en');
+  const long = chartModel(chart('line', [{ path: 'm', label: 'Original maturity' }]), { rows: rising, m: 22 }, fmt, 'en');
   assert.equal(long.marks[0].side, 'left');
   const short = chartModel(chart('line', [{ path: 'm', label: 'End' }]), { rows: rising, m: 20 }, fmt, 'en');
   assert.equal(short.marks[0].side, 'right');
+  // A name that fits on neither side is written across its line, against the
+  // edge of the plot on the side with more room, never past it.
+  const sides = (m) => chartModel(chart('line', [{ path: 'm', label: 'Original maturity' }]), { rows: rising, m }, fmt, 'en').marks[0].side;
+  assert.deepEqual([sides(18), sides(12)], ['start', 'end']);
 });
 
 test('ARM mortgage calculator: a step chart of the payment at your index and in the worst case', () => {

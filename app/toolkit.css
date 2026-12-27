@@ -552,6 +552,10 @@
 .tk-engine-chart-mark.is-left { margin-left: -3px; transform: translateX(-100%); }
 .tk-engine-chart-mark.is-bottom { margin-top: 0; margin-bottom: 3px; }
 .tk-engine-chart-mark.is-y { margin-top: -3px; transform: translateY(-100%); }
+.tk-engine-chart-markrow { position: absolute; left: 0; right: 0; display: flex; }
+.tk-engine-chart-markrow.is-start { justify-content: flex-end; }
+.tk-engine-chart-markgap { flex: 0 1 auto; min-width: 0; }
+.tk-engine-chart-markrow .tk-engine-chart-mark { position: static; flex: none; }
 .tk-engine-chart-mark.is-y.is-start { left: 0; }
 .tk-engine-chart-mark.is-y.is-end { right: 0; }
 .tk-engine-chart-legend { margin-top: 10px; }
