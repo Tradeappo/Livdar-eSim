@@ -32,15 +32,23 @@ one deployment, not two.
 - UK ETA checker (dd7c5ff0): airside transit needs no ETA, but GOV.UK says a Direct Airside Transit visa may be
   needed depending on the nationality. A visa national, or someone unsure of their group, is now told to check it;
   the transit visa page is a source and the domain review record is updated.
+- Source links and the top bar (b7eef7b8 and 1e789f04 by the compliance session, merged at 106b5414 after a
+  non-author review): four source links that answer 404 are replaced (the IAU list of resolutions, the current KMK
+  agreement of 6 June 2024, the Iowa State fact sheet A3-24 on field capacity, checked in the documents), and on
+  the 376 localized pages the LIVDAR mark of the top bar leads to the hub in the page's language.
 
-## Checks run on 9fbee0c7
+## Checks run on 106b5414
 
-- `node --test tests/*.test.mjs`: 3811 tests, 3797 pass, 0 fail, 14 skipped (Atlas shards generated first).
+- `node --test tests/*.test.mjs`: 3812 tests, 3798 pass, 0 fail, 14 skipped (Atlas shards generated first).
 - Every generator in sync (`--check`): build-docs, coverage-matrix, edge-paths, engine-loaders, quality-registry,
   readiness; `i18n-tm.mjs --report --check`; dash check 0; strategic data gate 0 findings (2 on baselined Atlas
   paths); i18n audit 0 untranslated strings.
 - Production export: 1312 pages (936 English, 376 localized), 2763 files; `verify-toolkit-artifact.mjs
-  --expect-localized`: 0 findings, 912 approved engine tools.
+  --expect-localized`: 0 findings, 912 approved engine tools. Semantic digest: pages 1313, other 26,
+  acfbf796b3696fc2c85a8633626e4c4968410d14fba61028abb8b71d73131bfe.
+- Against the export of 9fbee0c7, before that merge: only the mark link on the 376 localized pages, the replaced
+  source links and the method sentence of acres-per-hour-calculator change. The stand-in check and the browser
+  checks below ran on the 9fbee0c7 export.
 - Against the Wave 13a export (e6a7d76a): 0 pages added, 0 removed; head differences on the 108 pages of the head
   corrections only; JSON-LD changed on 118 pages (107 of those, and corrected FAQ answers on 11 others); visible text
   changed on 764 pages (the branch and fixes above; most other body differences are React element ids).
