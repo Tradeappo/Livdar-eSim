@@ -231,3 +231,28 @@ test('right-triangle-calculator: legs a and b at the right angle, α opposite a'
   const h = shape(run('right-triangle-calculator', { given: 'cA', c: 10, angle: 30 }).values.figure, 'polygon').points;
   nearPt(h[1], [8.6603, 0], 1e-4); nearPt(h[2], [0, 5], 1e-4);
 });
+
+test('quadrilateral-calculator: the solved shape to scale, diagonals dashed, the circle when cyclic', () => {
+  const f = run('quadrilateral-calculator').values.figure;
+  const [A, B, C, D] = shape(f, 'polygon').points;
+  // a = 5 along x; D at 7 cm and 70°: (7 cos 70°, 7 sin 70°) = (2.394141, 6.577848). Angle B by
+  // the law of cosines in triangles ABD and CBD is 102.78344°, so C = B + 6 (cos 77.21656°,
+  // sin 77.21656°) = (6.327600, 5.851280), 4 cm from D; diagonal AC = 8.618352.
+  nearPt(A, [0, 0]); nearPt(B, [5, 0]); nearPt(D, [2.394141, 6.577848]); nearPt(C, [6.3276, 5.85128]);
+  near(dist(C, D), 4); near(dist(A, C), 8.618352);
+  assert.equal(f.shapes.filter((s) => s.type === 'line' && s.style === 'dashed').length, 2);
+  assert.equal(labelOf(f, 'BD').value.n, 7.0752);
+  assert.equal(f.shapes.some((s) => s.type === 'circle'), false);
+  // Cyclic: R = √((ab + cd)(ac + bd)(ad + bc)) / (4 x area) = √(58 x 62 x 59) / (4 x √840)
+  // = 3.973161; every corner lies on that circle.
+  const c = run('quadrilateral-calculator', { mode: 'cyclic' }).values.figure;
+  const circle = shape(c, 'circle');
+  near(circle.r, 3.973161, 1e-4);
+  for (const p of shape(c, 'polygon').points) near(dist(p, circle.at), circle.r, 1e-3);
+  // A dart: a = 4, b = 1, c = 2.5, d = 5 and A = 20° has B = 232.05°, drawn the other way round.
+  const dart = run('quadrilateral-calculator', { a: 4, b: 1, c: 2.5, d: 5, angle: 20 }).values.figure;
+  assert.deepEqual(dart.shapes.filter((s) => s.type === 'angle').map((s) => Boolean(s.reflex)), [false, true, false, false]);
+  // A square has four right angles, drawn as squares.
+  const sq = run('quadrilateral-calculator', { a: 4, b: 4, c: 4, d: 4, angle: 90 }).values.figure;
+  assert.deepEqual(sq.shapes.filter((s) => s.type === 'angle').map((s) => s.right), [true, true, true, true]);
+});
