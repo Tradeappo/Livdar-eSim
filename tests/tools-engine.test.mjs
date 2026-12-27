@@ -195,6 +195,8 @@ test('mobility: gallon conversions, EV against fuel, range, carpool', () => {
   assert.equal(ev.fuelCost, 34.13);
   assert.equal(ev.cheaper, 'ev');
   assert.equal(money.fuelRange({ litres: 40, l100km: 6.5, reserveLitres: 5 }).values.km, 538);
+  // The consumption stat the page declares: the economy entered, in L/100 km.
+  assert.equal(money.fuelRange({ litres: 40, l100km: 100 / 15, reserveLitres: 5 }).values.l100km, 6.67);
   assert.throws(() => money.fuelRange({ litres: 4, l100km: 6.5, reserveLitres: 5 }), (e) => e.code === 'reserve_above_fuel');
   const c = money.carpool({ distanceKm: 120, l100km: 6.5, fuelPrice: 1.75, tolls: 6, parking: 0, people: 3 }).values;
   assert.equal(c.total, 19.65);
