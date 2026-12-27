@@ -17,6 +17,7 @@ const view = engine.slice(engine.indexOf('function ResultView('), engine.indexOf
 const ui = read('../components/toolkit/ui.jsx');
 const compare = read('../components/toolkit/CurrencyCompare.jsx');
 const css = read('../app/toolkit.css');
+const moving = read('../components/toolkit/tools/MovingChecklistTool.jsx');
 
 test('the stand-in is still the one the server renders for', () => {
   assert.equal(STAND_IN.today, '2026-01-01');
@@ -46,4 +47,14 @@ test('every value of a result goes through StandIn while the box waits', () => {
   assert.match(view, /<Notice key=\{w\} tone="warn">\{show\(/);
   assert.match(view, /<li key=\{a\}>\{show\(t\.asm\(a\)\)\}<\/li>/);
   assert.match(compare, /\{blank \? <StandIn text=\{formatMoney\(r\.value, r\.currency, \{ locale \}\)\} \/> : formatMoney\(r\.value, r\.currency, \{ locale \}\)\}/);
+});
+
+test('the moving checklist draws its stand-in dates too', () => {
+  // Its first render is for a stand-in day 70 days before the move: the same counts and
+  // statuses as the reader's, but dates in 2026 that are not theirs.
+  assert.match(moving, /const STAND_IN_TODAY = '2026-01-01';/);
+  assert.match(moving, /const day = \(iso\) => \(settled \? formatDate\(iso\) : <StandIn text=\{formatDate\(iso\)\} \/>\);/);
+  const jsx = moving.slice(moving.indexOf('return ('));
+  assert.equal((jsx.match(/formatDate\(/g) || []).length, 0, 'every date in the markup goes through day()');
+  assert.equal((jsx.match(/\bday\(/g) || []).length, 3);
 });

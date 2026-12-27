@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { movingChecklist } from '../../../lib/toolkit/calc/moving-checklist.js';
 import { formatDate, todayIso, addDays, isIsoDate } from '../../../lib/toolkit/dates.js';
-import { DateInput, Segmented, Check, Result, Meter, Notice, SavedLocally, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
+import { DateInput, Segmented, Check, Result, Meter, Notice, SavedLocally, StandIn, useToolAnalytics, loadLocal, saveLocal, clearLocal } from '../ui.jsx';
 import { restoreTicks, STORAGE_KEYS } from '../../../lib/toolkit/storage.js';
 
 const LABEL = { overdue: 'Overdue', today: 'Today', upcoming: 'Upcoming', 'done-window': 'Past' };
@@ -39,6 +39,9 @@ export default function MovingChecklistTool() {
   const tick = (key) => { touch('tick'); setTicked((t) => { const n = { ...t, [key]: !t[key] }; saveLocal(STORAGE_KEYS.movingTicks, n); return n; }); };
   const clearSaved = () => { clearLocal(STORAGE_KEYS.movingTicks); setTicked({}); };
   const phases = result && result.ok ? [...new Set(result.tasks.map((t) => t.phase))] : [];
+  // The stand-in list has the reader's counts and statuses but not their dates:
+  // until the browser's date arrives those are drawn, not page text (StandIn).
+  const day = (iso) => (settled ? formatDate(iso) : <StandIn text={formatDate(iso)} />);
   const done = result && result.ok ? result.tasks.filter((t) => ticked[t.text]).length : 0;
 
   return (
@@ -62,11 +65,11 @@ export default function MovingChecklistTool() {
             <div className="tk-countdown">
               <div className="tk-countdown-num">
                 <strong>{result.daysLeft >= 0 ? result.daysLeft : 'Moved'}</strong>
-                <span>{result.daysLeft >= 0 ? (result.daysLeft === 1 ? 'day to go' : 'days to go') : formatDate(moveDate)}</span>
+                <span>{result.daysLeft >= 0 ? (result.daysLeft === 1 ? 'day to go' : 'days to go') : day(moveDate)}</span>
               </div>
               <div className="tk-countdown-side">
                 <Meter label="Tasks done" valueText={`${done} of ${result.tasks.length}`} value={done} max={result.tasks.length} tone={done === result.tasks.length ? 'ok' : 'brand'} />
-                <p className={'tk-overdue' + (result.overdue ? ' is-bad' : '')}>{result.overdue ? `${result.overdue} overdue` : 'Nothing overdue'} · {formatDate(moveDate)}</p>
+                <p className={'tk-overdue' + (result.overdue ? ' is-bad' : '')}>{result.overdue ? `${result.overdue} overdue` : 'Nothing overdue'} · {day(moveDate)}</p>
               </div>
             </div>
             <div className="tk-groups">
@@ -78,7 +81,7 @@ export default function MovingChecklistTool() {
                       <li key={t.text}>
                         <label className={ticked[t.text] ? 'is-done' : undefined}>
                           <input type="checkbox" checked={Boolean(ticked[t.text])} onChange={() => tick(t.text)} />
-                          <span><strong>{t.text}</strong> <small className={'tk-due tk-' + t.status}>{LABEL[t.status]}: {formatDate(t.due)}</small></span>
+                          <span><strong>{t.text}</strong> <small className={'tk-due tk-' + t.status}>{LABEL[t.status]}: {day(t.due)}</small></span>
                         </label>
                       </li>
                     ))}
