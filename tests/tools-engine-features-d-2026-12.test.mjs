@@ -238,3 +238,58 @@ test('line intersection calculator: both lines around the crossing, parallel lin
   const same = run(slug, { line1: 'y = 2x + 1', line2: '2y = 4x + 2' });
   assert.ok(same.points.every((p) => p.y1 === p.y2));
 });
+
+test('phase shift calculator: the curve with and without the shift over a period, the shift on the midline', () => {
+  const slug = 'phase-shift-calculator';
+  const deg = Math.PI / 180;
+  // y = 3 sin(2x - 90°) + 1: shift 90 / 2 = 45° to the right, period 360 / 2 = 180°. The chart runs
+  // from 0 to 45 + 180 = 225 in 200 steps of 1.125.
+  const v = run(slug);
+  assert.deepEqual([num(v.shift), v.direction, num(v.period)], [45, 'to the right', 180]);
+  assert.equal(v.curve.length, 201);
+  v.curve.forEach((p, i) => {
+    near(p.x, i * 1.125, 1e-9, `x ${i}`);
+    near(p.shifted, 3 * Math.sin((2 * p.x - 90) * deg) + 1, 1e-5, `shifted at ${p.x}`);
+    near(p.plain, 3 * Math.sin(2 * p.x * deg) + 1, 1e-5, `plain at ${p.x}`);
+    // 45 is 40 steps: the shifted curve is the plain one moved 45 to the right.
+    if (i >= 40) near(p.shifted, v.curve[i - 40].plain, 1e-5, `moved by 45 at ${p.x}`);
+    assert.equal(p.shiftAt, i <= 40 ? 1 : null, `segment at ${p.x}`);
+  });
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 3);
+  assert.equal(m.aria, 'With the phase shift: -2 (x 0), 1 (x 225). Without it (C = 0): 1 (x 0), 4 (x 225). Phase shift, on the midline: 1 (x 0), 1 (x 45).');
+  // y = -2 cos(0.5x + 1) in radians: C = -1, so the shift is -1 / 0.5 = -2 (to the left) and the period
+  // 2π / 0.5 = 4π. The chart runs from -2 to 4π, with x = 0 added for the end of the segment.
+  const rad = run(slug, { mode: 'function', fn: 'cos', angleUnit: 'rad', amplitude: -2, b: 0.5, c: -1, d: 0 });
+  assert.equal(rad.curve.length, 202);
+  near(rad.curve[0].x, -2, 1e-12, 'start');
+  near(rad.curve.at(-1).x, 4 * Math.PI, 1e-4, 'end');
+  for (const p of rad.curve) {
+    near(p.shifted, -2 * Math.cos(0.5 * p.x + 1), 1e-5, `shifted at ${p.x}`);
+    near(p.plain, -2 * Math.cos(0.5 * p.x), 1e-5, `plain at ${p.x}`);
+  }
+  assert.deepEqual(rad.curve.filter((p) => p.shiftAt !== null).map((p) => p.shiftAt).at(-1), 0);
+  assert.equal(rad.curve.filter((p) => p.shiftAt !== null).at(-1).x, 0);
+  assert.equal(chartOf(slug, rad).aria, 'With the phase shift: -2 (x -2), -1.08 (x 12.57). Without it (C = 0): -1.08 (x -2), -2 (x 12.57). Phase shift, on the midline: 0 (x -2), 0 (x 0).');
+  // A signal delay has no curve in x: no chart.
+  assert.equal(chartOf(slug, run(slug, { mode: 'signal', frequency: 60, delay: 4 })), null);
+  // C = 2000 with B = 2: a shift of 1000°, more than three periods, is drawn by its part within one
+  // cycle, 1000 - 5 x 180 = 100°, where the shifted sine crosses its midline going up.
+  const far = run(slug, { c: 2000 });
+  assert.equal(num(far.shift), 1000);
+  near(far.curve.at(-1).x, 280, 1e-9, 'one period after 100');
+  const at100 = far.curve.find((p) => p.x === 100);
+  near(at100.shifted, 1, 1e-9, 'shifted at 100');
+  assert.equal(far.curve.filter((p) => p.shiftAt !== null).at(-1).x, 100);
+  // No shift: both curves are the same and no segment is drawn.
+  const none = run(slug, { c: 0 });
+  assert.ok(none.curve.every((p) => p.shifted === p.plain && p.shiftAt === null));
+  assert.equal(chartOf(slug, none).lines.length, 2);
+  // B = -2, C = 90: shift -45; the shifted curve is the plain one moved 45 to the left.
+  const negB = run(slug, { b: -2 });
+  near(negB.curve[0].x, -45, 1e-9, 'starts at the shift');
+  const step = negB.curve[1].x - negB.curve[0].x;
+  const k = Math.round(45 / step);
+  near(k * step, 45, 1e-9, '45 is a whole number of steps');
+  for (let i = 0; i + k < negB.curve.length; i += 1) near(negB.curve[i].shifted, negB.curve[i + k].plain, 1e-5, `moved left at ${negB.curve[i].x}`);
+});
