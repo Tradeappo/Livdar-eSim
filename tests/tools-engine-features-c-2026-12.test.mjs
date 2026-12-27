@@ -403,3 +403,26 @@ test('streaming-bitrate-calculator: YouTube minimum and recommended bitrate for 
   const d = run('streaming-bitrate-calculator').values;
   assert.equal(d.platformMin, null); assert.equal(d.platformFit, null); near(d.video.n, 7340);
 });
+
+test('reverberation-time-calculator: material presets from UFC 3-450-01 Table C-4', () => {
+  // By hand: a 6 x 5 x 2.5 m room has a 30 m² floor and ceiling, 2 x 11 x 2.5
+  // = 55 m² of walls, 115 m² in all and 75 m³. At 500 Hz heavy carpet on felt is
+  // 0.57, smooth plaster on lath 0.06, gypsum board 0.05 (Table C-4), so
+  // A = 17.1 + 1.8 + 2.75 = 21.65 m² and T = 0.16100 x 75 / 21.65 = 0.5577 s;
+  // Eyring: 0.16100 x 75 / (115 x -ln(1 - 21.65 / 115)) = 12.075 / 23.9856 = 0.5034 s.
+  const K = 0.161; // 24 ln(10) / 343.24 m/s, as the method states
+  const v = run('reverberation-time-calculator', { length: 6, width: 5, height: 2.5, floorMat: 'carpetPad', ceilingMat: 'plasterLath', wallsMat: 'gypsum' }).values;
+  near(v.absorption.n, 21.65, 1e-9);
+  near(v.sabine.n, (K * 75) / 21.65, 1e-4);
+  near(v.sabine.n, 0.5577, 1e-4);
+  near(v.eyring.n, 0.5034, 1e-4);
+  assert.deepEqual(v.rows.map((r) => [r.surface, r.alpha.n, r.absorption.n]), [['floor', 0.57, 30 * 0.57], ['ceiling', 0.06, 30 * 0.06], ['walls', 0.05, 55 * 0.05]]);
+  // At 125 Hz the same room: 0.08, 0.14, 0.29: A = 2.4 + 4.2 + 15.95 = 22.55 m².
+  near(run('reverberation-time-calculator', { length: 6, width: 5, height: 2.5, floorMat: 'carpetPad', ceilingMat: 'plasterLath', wallsMat: 'gypsum', band: '125' }).values.absorption.n, 22.55, 1e-9);
+  // A typed coefficient still counts for a surface left on "Enter a coefficient":
+  // floor 0.1 typed, ceiling plaster smooth on brick at 1 kHz 0.03, walls brick 0.04.
+  // 6 x 5 x 3 m: 30 x 0.1 + 30 x 0.03 + 66 x 0.04 = 3 + 0.9 + 2.64 = 6.54 m².
+  near(run('reverberation-time-calculator', { floor: 0.1, ceilingMat: 'plasterSmooth', wallsMat: 'brick', band: '1000' }).values.absorption.n, 6.54, 1e-9);
+  // The default keeps the typed coefficients: 0.5963 s.
+  near(run('reverberation-time-calculator').values.sabine.n, 0.5963, 1e-4);
+});
