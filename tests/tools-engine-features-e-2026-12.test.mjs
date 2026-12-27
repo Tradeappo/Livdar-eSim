@@ -631,3 +631,29 @@ test('resistor-color-code-calculator: the resistor with its bands in their colou
   // Every colour the code uses has a fill of six hex digits.
   for (const c of ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey', 'white', 'gold', 'silver', 'pink']) assert.match(PH_BAND_HEX[c], /^#[0-9a-f]{6}$/);
 });
+
+test("pascals-triangle-generator: the rows drawn as a triangle, C(n, k) and the two above it marked", () => {
+  // 8 rows, C(7, 3) = 35 = C(6, 2) + C(6, 3) = 15 + 20 (6 x 5 / 2 = 15, 6 x 5 x 4 / 6 = 20).
+  const f = run('pascals-triangle-generator').values.figure;
+  const muted = f.shapes.filter((s) => s.style === 'muted');
+  assert.equal(muted.length, 36); // 1 + 2 + ... + 8 cells
+  const centre = (s) => [s.at[0] + s.w / 2, s.at[1] + s.h / 2];
+  const lit = f.shapes.find((s) => s.style === 'highlight');
+  const blue = f.shapes.filter((s) => s.style === 'fill');
+  const valueAt = (p) => f.labels.find((l) => near2(l.at, p)).value;
+  assert.equal(valueAt(centre(lit)), 35);
+  assert.deepEqual(blue.map((s) => valueAt(centre(s))), [15, 20]);
+  // Each entry sits midway between the two above it, one row lower.
+  const [a, b] = blue.map(centre); const c = centre(lit);
+  near(c[0], (a[0] + b[0]) / 2); assert.ok(c[1] < a[1]);
+  assert.match(figureModel(tool('pascals-triangle-generator').output.figure, f, en).aria, /Rows drawn: 8.*C\(7, 3\) = 35.*C\(6, 2\) = 15.*C\(6, 3\) = 20/);
+  // 30 rows asked: row 10 holds C(10, 5) = 252, too wide for the drawing, so 10 rows are drawn
+  // (55 cells) and the note says the rest are in the table; C(52, 5) is not among them.
+  const big = run('pascals-triangle-generator', { rows: 30, n: 52, k: 5 }).values.figure;
+  assert.equal(big.shapes.filter((s) => s.style === 'muted').length, 55);
+  assert.equal(big.note, 'somePlain');
+  assert.ok(!big.shapes.some((s) => s.style === 'highlight'));
+  // An edge entry has no two entries above it to mark.
+  const edge = run('pascals-triangle-generator', { rows: 5, n: 4, k: 0 }).values.figure;
+  assert.equal(edge.shapes.filter((s) => s.style === 'fill').length, 0);
+});
