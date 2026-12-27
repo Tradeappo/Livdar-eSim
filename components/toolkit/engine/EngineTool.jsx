@@ -333,7 +333,7 @@ function ChartView({ chart, values, fv, lang }) {
   const stroke = { fill: 'none', vectorEffect: 'non-scaling-stroke' };
   return (
     <figure className="tk-engine-chart">
-      <figcaption>{chart.label}</figcaption>
+      <figcaption>{m.label ?? chart.label}</figcaption>
       <div className="tk-engine-chart-body">
         <div className="tk-engine-chart-y" aria-hidden="true">{[...m.yTicks].reverse().map((t) => <span key={t.v}>{t.text}</span>)}</div>
         <div className="tk-engine-chart-plot">
@@ -345,6 +345,7 @@ function ChartView({ chart, values, fv, lang }) {
             {m.lines.map((l) => (l.d ? <path key={'l' + l.path} d={l.d} stroke={l.color} strokeWidth="2" strokeDasharray={l.dash || undefined} strokeLinejoin="round" strokeLinecap={l.dash === '2 4' ? 'round' : 'butt'} style={stroke} /> : null))}
             {/* Points last, the first series' on top where two series meet. */}
             {[...m.lines].reverse().map((l) => (l.dots ? <g key={'d' + l.path}><path d={l.dots} stroke="#ffffff" strokeWidth="12" strokeLinecap="round" style={stroke} /><path d={l.dots} stroke={l.color} strokeWidth="8" strokeLinecap="round" style={stroke} /></g> : null))}
+            {(m.points || []).map((k) => <g key={'p' + k.path}><path d={k.d} stroke="#ffffff" strokeWidth="14" strokeLinecap="round" style={stroke} /><path d={k.d} stroke="#536174" strokeWidth="9" strokeLinecap="round" style={stroke} /></g>)}
           </svg>
           {m.marks.map((k) => {
             const cls = `tk-engine-chart-mark is-${k.axis === 'x' ? `${k.side} is-${k.v}` : `y is-${k.side}`}`;
@@ -361,6 +362,8 @@ function ChartView({ chart, values, fv, lang }) {
               </span>
             );
           })}
+          {/* A point's name beside its dot. */}
+          {(m.points || []).map((k) => <span key={'q' + k.path} className="tk-engine-chart-mark" aria-hidden="true" style={{ left: `${k.left}%`, top: `${k.top}%`, margin: 0, transform: `translate(${k.h === 'left' ? 'calc(-100% - 7px)' : '7px'}, ${k.v === 'above' ? 'calc(-100% - 5px)' : '5px'})` }}>{k.text}</span>)}
         </div>
         <div className="tk-engine-chart-x" aria-hidden="true">
           {m.xTicks.map((t) => <span key={t.v} className={[t.minor ? 'is-minor' : '', t.edge ? `is-${t.edge}` : ''].join(' ').trim() || undefined} style={{ left: `${t.left}%` }}>{t.text}</span>)}
