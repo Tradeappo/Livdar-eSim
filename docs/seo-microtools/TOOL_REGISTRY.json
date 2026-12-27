@@ -11,7 +11,7 @@
       "category": "travel",
       "family": "flights",
       "engine": "GEO",
-      "function": "placeDistance",
+      "function": "ksRouteMap",
       "riskClass": "low",
       "name": "Flight Distance",
       "title": "Flight Distance Calculator: Airports and Cities | LIVDAR",
@@ -39,7 +39,8 @@
       ],
       "sourceIds": [
         "ourairports",
-        "geonames"
+        "geonames",
+        "naturalEarthLand"
       ],
       "cta": "move",
       "related": [
@@ -52358,7 +52359,8 @@
       ],
       "sourceIds": [
         "geonames",
-        "ourairports"
+        "ourairports",
+        "naturalEarthLand"
       ],
       "cta": "pulse",
       "related": [

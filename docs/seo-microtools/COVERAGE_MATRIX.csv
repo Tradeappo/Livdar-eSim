@@ -1,5 +1,5 @@
 id,slug,source,status,category,risk,languages,currency,units,places,faq,jsonld,sources,cta,links_out,gate
-T0017,flight-distance-calculator,engine,APPROVED,travel,low,en de pl pt,,yes,cities and airports,en de pl pt,WebApplication BreadcrumbList FAQPage,2,move + stay,23,pass
+T0017,flight-distance-calculator,engine,APPROVED,travel,low,en de pl pt,,yes,cities and airports,en de pl pt,WebApplication BreadcrumbList FAQPage,3,move + stay,23,pass
 T0002,nearest-airport-finder,engine,APPROVED,travel,low,en de es pl pt ja id,,yes,cities and airports,en de es pl pt ja id,WebApplication BreadcrumbList FAQPage,2,move + stay,15,pass
 T0075,walking-time-calculator,engine,APPROVED,travel,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,walkingTour + pulse,21,pass
 T0300,time-zone-converter,engine,APPROVED,work,low,en de ja ko,,yes,time zones,en de ja ko,WebApplication BreadcrumbList FAQPage,1,work + pulse,31,pass
@@ -930,7 +930,7 @@ QR013,egg-boiling-time-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebAp
 QR014,gallons-per-square-foot-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,16,pass
 QR015,half-square-triangle-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,move + areas,16,pass
 QS001,speed-of-light-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,work + areas,14,pass
-QS002,antipode-calculator,engine,APPROVED,everyday,low,en,,yes,cities and airports,en,WebApplication BreadcrumbList FAQPage,3,pulse + areas,14,pass
+QS002,antipode-calculator,engine,APPROVED,everyday,low,en,,yes,cities and airports,en,WebApplication BreadcrumbList FAQPage,4,pulse + areas,14,pass
 QS003,cell-doubling-time-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,work + areas,16,pass
 QS004,countersink-depth-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,work + areas,14,pass
 QS005,natural-gas-converter,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,work + areas,15,pass
