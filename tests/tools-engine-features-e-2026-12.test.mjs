@@ -480,3 +480,23 @@ test('recessed-lighting-calculator: the ceiling plan to scale with the grid, spa
   assert.deepEqual(shape(one, 'dots').points, [[1, 0.75]]);
   assert.equal(one.shapes.filter((s) => s.type === 'dim').length, 2);
 });
+
+test('pallet-calculator: one layer from above, the boxes along each side and the way they face', () => {
+  const f = run('pallet-calculator').values.figure;
+  // EUR 1,200 x 800 mm with 400 x 300 mm boxes: 3 x 2 = 6 one way, 1,200 / 300 = 4 by
+  // 800 / 400 = 2, so 8, the other way: the 300 mm side runs along the pallet length.
+  const g = shape(f, 'grid');
+  assert.deepEqual([g.at, g.w, g.h, g.nx, g.ny], [[0, 0], 300, 400, 4, 2]);
+  const [along, across] = f.labels;
+  assert.deepEqual([along.count, along.value.n, across.count, across.value.n], [4, 300, 2, 400]);
+  const m = figureModel(tool('pallet-calculator').output.figure, f, en);
+  assert.deepEqual(m.labels.slice(0, 2).map((l) => l.text), ['4 × 300 mm', '2 × 400 mm']);
+  assert.match(m.aria, /Boxes per layer: 8/);
+  // A count of a value of four digits takes the page's number format.
+  const one = run('pallet-calculator', { boxL: 1000, boxW: 700 }).values.figure;
+  assert.equal(figureModel(tool('pallet-calculator').output.figure, one, fmtIn('de'), 'de').labels[0].text, '1 × 1.000 mm');
+  // 350 x 270 mm boxes: 4 x 2 = 8 with the 270 mm side along the length, centred with
+  // (1,200 - 4 x 270) / 2 = 60 mm and (800 - 2 x 350) / 2 = 50 mm to spare at each edge.
+  const gap = shape(run('pallet-calculator', { boxL: 350, boxW: 270 }).values.figure, 'grid');
+  assert.deepEqual([gap.at, gap.nx, gap.ny, gap.w, gap.h], [[60, 50], 4, 2, 270, 350]);
+});
