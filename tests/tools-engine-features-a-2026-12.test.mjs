@@ -982,3 +982,28 @@ test('schedule: localized from the pack key schedule, and part of the translatio
   assert.ok(entry, reason);
   assert.deepEqual(entry.schedule, { label: 'Tilgungsplan nach Jahren', cols: { year: 'Jahr', balance: 'Restschuld am Jahresende' } });
 });
+
+test('auto loan calculator: yearly repayment schedule under the comparison of terms', () => {
+  const v = run('auto-loan-calculator');
+  // Total cost = total paid + the trade-in value (38,101.67 + 5,000).
+  assert.deepEqual(shown('auto-loan-calculator', v), ['585.03', '29900', '2100', '5201.67', '3000', '38101.67', '43101.67']);
+  // 29,900 at 6.5% / 12 over 60 months, by the closed form at each year end.
+  const r = 0.065 / 12;
+  const pay = (29900 * r) / (1 - (1 + r) ** -60);
+  const left = (k) => 29900 * (1 + r) ** k - (pay * ((1 + r) ** k - 1)) / r;
+  assert.deepEqual(v.schedule.map((x) => x.year), [1, 2, 3, 4, 5]);
+  for (const y of [1, 3]) {
+    near(v.schedule[y - 1].principal, left(12 * (y - 1)) - left(12 * y), 0.011, `principal in year ${y}`);
+    near(v.schedule[y - 1].interest, 12 * pay - (left(12 * (y - 1)) - left(12 * y)), 0.011, `interest in year ${y}`);
+    near(v.schedule[y - 1].balance, left(12 * y), 0.006, `balance after year ${y}`);
+  }
+  // The principal adds up to the amount financed and the interest to the total interest.
+  near(sum(v.schedule, 'principal'), 29900, 0.001, 'principal');
+  near(sum(v.schedule, 'interest'), 5201.67, 0.011, 'interest');
+  assert.equal(v.schedule[4].balance, 0);
+  // The comparison of terms is still the main table.
+  const o = toolOf('auto-loan-calculator').output;
+  assert.deepEqual([o.table.path, o.schedule.path], ['terms', 'schedule']);
+  // 84 months: seven rows.
+  assert.equal(run('auto-loan-calculator', { months: '84' }).schedule.length, 7);
+});
