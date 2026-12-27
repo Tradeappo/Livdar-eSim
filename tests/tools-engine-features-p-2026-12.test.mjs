@@ -5,6 +5,7 @@
 // example named in the comment next to it), never read back from the engine.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { dfMinimumWage, DF_MIN_WAGE, DF_MIN_WAGE_NEXT } from '../lib/tools-engine/families/datafacts/engines.js';
 import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728, PLUSVALIA_MAX_COEF, PLUSVALIA_TABLE_FROM } from '../lib/tools-engine/families/regrules/engines.js';
 import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
 import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions, rlSeguro, seguroInstalmentCount, PL_INDEX_2026, PL_MIN_PENSION_2026 } from '../lib/tools-engine/families/reglabour/engines.js';
@@ -264,4 +265,38 @@ test('plusvalía: the maximum coefficients of RDL 29/2026, art. 10, convalidated
   assert.match(t.limits[0], /no table for 2027 had been published on 27 December 2026/);
   assert.ok(t.sources.some((s) => /BOE-A-2026-23755/.test(s.name)) && t.sources.some((s) => /BOE-A-2026-20823/.test(s.name)));
   assert.doesNotMatch(t.inputs.find((i) => i.name === 'coefSource').hint, /not confirmed/);
+});
+
+// ---- Minimum wage by country: the newest published rates --------------------------------------------
+test('minimum wage: newest published rates with the date they apply from; current figures stay the default', () => {
+  held('minimum-wage-by-country');
+  // Default unchanged: Spain, Eurostat July 2026, 1,425 a month; 1,425 x 12 / 52 / 40 = 8.22 an hour.
+  assert.deepEqual(pick(run('minimum-wage-by-country'), ['monthly', 'hourly', 'eur', 'from', 'nextStatus']), [1425, 8.22, 1425, null, null]);
+  const mw = (country, hours = 40) => dfMinimumWage({ country, hours, rates: 'next' }).values;
+  // Germany, § 1 MiLoV5: 14.60 x 40 x 52 / 12 = 2,530.67 a month, 30,368 a year, from 1 January 2027.
+  assert.deepEqual(pick(mw('de'), ['official', 'monthly', 'yearly', 'from', 'nextStatus', 'eur']), [14.6, 2530.67, 30368, '2027-01-01', 'nextRead', null]);
+  // France at 35 hours: 12.51 x 35 x 52 / 12 = 1,897.35, the monthly SMIC Service-Public gives; from 1 December 2026.
+  assert.deepEqual(pick(mw('fr', 35), ['monthly', 'from']), [1897.35, '2026-12-01']);
+  // Spain, Real Decreto 1013/2026: 18,004 / 12 = 1,500.33 a month (Eurostat spreads the 14 payments), 18,004 a year.
+  assert.deepEqual(pick(mw('es'), ['monthly', 'yearly', 'hourly']), [1500.33, 18004, 8.66]);
+  // Poland, Dz.U. 2026 poz. 1213: 4,950 PLN; 4,950 x 12 / 52 / 40 = 28.56 an hour.
+  assert.deepEqual(pick(mw('pl'), ['monthly', 'hourly', 'cur']), [4950, 28.56, 'PLN']);
+  for (const [k, amount] of [['nl', 15.29], ['ie', 14.94]]) assert.equal(mw(k).official, amount, k);
+  for (const [k, amount] of [['cz', 24900], ['sk', 972], ['bg', 660], ['hr', 1130], ['lv', 820], ['ee', 997], ['tr', 42966]]) assert.equal(mw(k).monthly, amount, k);
+  // A country without a newer official rate read keeps its current figure and says so.
+  assert.deepEqual(pick(mw('uk', 37.5), ['official', 'from', 'nextStatus']), [12.71, null, 'nextNone']);
+  assert.deepEqual(pick(mw('pt'), ['monthly', 'eur', 'nextStatus']), [1073, 1073, 'nextNone']);
+  assert.equal(Object.keys(DF_MIN_WAGE_NEXT).length, 13);
+  for (const [k, r] of Object.entries(DF_MIN_WAGE_NEXT)) {
+    assert.ok(DF_MIN_WAGE[k], k);
+    assert.match(r.from, /^2026-12-01$|^2027-01-01$/, k);
+  }
+  const rows = mw('de').all;
+  assert.equal(rows.length, Object.keys(DF_MIN_WAGE).length);
+  assert.deepEqual(pick(rows.find((r) => r.country === 'de'), ['perHour', 'perMonth', 'from']), [14.6, null, '2027-01-01']);
+  assert.deepEqual(pick(rows.find((r) => r.country === 'us'), ['perHour', 'from']), [7.25, null]);
+  const t = engineToolBySlug('minimum-wage-by-country');
+  const rates = t.inputs.find((i) => i.name === 'rates');
+  assert.deepEqual([rates.default, rates.advanced], ['current', true]);
+  for (const k of ['milov5', 'smicDec2026', 'rijksoverheid', 'si533', 'duPl2027', 'rd1013', 'mpsvCz2027', 'skOzn2027', 'bgPms2027', 'hrNn2027', 'lvMk2027', 'eeGov2027', 'trCsgb2027', 'nextRead', 'nextNone']) assert.ok(t.terms[k], k);
 });
