@@ -59,9 +59,9 @@ test('deposit return: the England and Wales example lists only what applies ther
   assert.match(ew.inputText, /Deposit amount to be returned: 1200/);
 });
 
-test('inheritance: the number of children is listed only where it counts (Gütertrennung with children)', () => {
+test('inheritance: the number of children is listed only where children inherit (each child in equal parts, § 1924 BGB)', () => {
   const ex = new Map(exampleResults(engineToolBySlug('inheritance-share-calculator'), null).map((e) => [e.id, e.inputText]));
-  assert.doesNotMatch(ex.get('zugewinn'), /Number of children/);
+  assert.match(ex.get('zugewinn'), /Number of children: /);
   assert.doesNotMatch(ex.get('parents'), /Number of children/);
   assert.match(ex.get('trennung'), /Number of children: /);
 });

@@ -317,6 +317,21 @@
       "state": "built"
     },
     {
+      "id": "govUkNoticeEnd",
+      "provider": "UK Government (GOV.UK)",
+      "dataset": "When a notice period ends: it usually runs from the start of the day after the notice is handed in (Handing in your notice), and the employment ends when it expires, with the worked example of one week of notice given on 21 September 2026 ending on 28 September 2026 (Dismissal: your rights)",
+      "url": "https://www.gov.uk/dismissal/notice-periods-payments",
+      "licence": "Open Government Licence v3.0",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "store": "rule ruNoticeEnd in lib/tools-engine/families/regrules/engines.js",
+      "derived": "last day = day notice is given + 7 days for each week of statutory notice",
+      "refresh": "check each January and when the guidance or section 86 of the Employment Rights Act 1996 changes; read 2026-12-27 (gov.uk/handing-in-your-notice/giving-notice and gov.uk/dismissal/notice-periods-payments)",
+      "cost": 0,
+      "state": "built"
+    },
+    {
       "id": "burlg",
       "provider": "Bundesministerium der Justiz",
       "dataset": "Bundesurlaubsgesetz (BUrlG), sections 3 and 5",
@@ -643,6 +658,21 @@
       "store": "LATE_REGIMES.deB2b and LATE_REGIMES.deConsumer in lib/tools-engine/engines/batch18.js; the reader can enter another base rate",
       "derived": null,
       "refresh": "check every 1 January and 1 July; read 2026-12-19 on gesetze-im-internet.de and the Bundesbank Basiszinssatz page (1.27% from 1 January 2026, 1.52% from 1 July 2026)",
+      "cost": 0,
+      "state": "built"
+    },
+    {
+      "id": "bgbRelativesShares",
+      "provider": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+      "dataset": "§ 1924 BGB (children in equal parts; the descendants of a child who died take that child’s place), § 1925 BGB (parents alone and in equal parts; the part of a parent who died to that parent’s descendants, or to the other parent if there are none) and § 1931 (2) BGB (the spouse takes the whole estate with no relatives of the first or second order and no grandparents)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__1924.html",
+      "licence": "statute, not protected by copyright in Germany (§ 5 UrhG)",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Gesetzliche Erbfolge: §§ 1924, 1925 and 1931 BGB.",
+      "store": "rules in ruInheritance, lib/tools-engine/families/regrules/engines.js",
+      "derived": "each child = the relatives’ part / number of children; each parent = half of it, or all of it when the other parent died without descendants",
+      "refresh": "on any amendment of §§ 1924 to 1931 BGB, else yearly; read 2026-12-27 on gesetze-im-internet.de (__1924.html, __1925.html, __1931.html)",
       "cost": 0,
       "state": "built"
     },

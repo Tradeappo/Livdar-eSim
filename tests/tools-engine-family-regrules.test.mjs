@@ -2,8 +2,9 @@
 // 19 December 2026) and every worked answer on the pages, reproduced by the
 // engines. Cases that rest on a value the official page did not confirm are
 // run with that value as the reader's input, as the page does; cases whose
-// rule was not read at all (the split among children or parents, the
-// German and Polish modules) are checked to stay out of the result.
+// rule was not read at all (the German and Polish modules) are checked to
+// stay out of the result. The split among children or parents (§§ 1924 and
+// 1925 BGB) was read on 27 December 2026 and is computed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -151,7 +152,7 @@ test('maternity leave: pack cases 1 to 8 (EWC Sunday, 11 and 15 weeks, 52 weeks,
 });
 
 // ---- 4. UK statutory minimum notice ---------------------------------------------------------------------------
-test('notice period: UK pack cases 1 to 5 (s.86), the end date and the other countries left out', () => {
+test('notice period: UK pack cases 1 to 5 (s.86), the end date from the day after notice and the other countries left out', () => {
   const run = (start, given, by = 'employer') => ruNotice({ start, given, by }).values;
   assert.equal(run('2026-12-01', '2026-12-22').weeks, 0);
   assert.equal(run('2026-12-01', '2026-12-22').rule, 'underMonth');
@@ -168,8 +169,12 @@ test('notice period: UK pack cases 1 to 5 (s.86), the end date and the other cou
   assert.equal(runEx('notice-period-calculator', 'fifteen').weeks, 12);
   const t = tool('notice-period-calculator');
   assert.ok(!t.simulation);
-  assert.ok(!t.output.stats.some((s) => /end/i.test(s.path)), 'no end date while its convention is unconfirmed');
-  assert.ok(t.limits.some((l) => /No end date/.test(l)) && t.limits.some((l) => /Germany, Poland and France/.test(l)));
+  // GOV.UK, read on 27 December 2026: the notice usually runs from the day after it is given; 1 week given on
+  // 21 September 2026 ends on 28 September 2026. The page states the convention and its limits.
+  assert.deepEqual([run('2025-10-07', '2026-09-21').end, c3.end, run('2026-12-01', '2026-12-22').end], ['2026-09-28', '2027-03-01', null]);
+  assert.equal(t.output.stats.find((s) => s.path === 'end').format, 'isoDateOrNone');
+  assert.ok(t.method.some((m) => /day after the notice is given/.test(m) && /28 September 2026/.test(m)));
+  assert.ok(t.limits.some((l) => /day after it is given/.test(l)) && t.limits.some((l) => /Germany, Poland and France/.test(l)));
 });
 
 // ---- 5. UK Statutory Sick Pay ---------------------------------------------------------------------------------
@@ -236,7 +241,7 @@ test('UK ETA: pack cases 1 to 9 (named groups, exemptions, transit, 6 months, va
 });
 
 // ---- 7. German statutory spouse shares -----------------------------------------------------------------------------
-test('inheritance shares: pack cases 1 to 7 (spouse share verified; split among relatives not computed)', () => {
+test('inheritance shares: pack cases 1 to 7 (spouse share verified; each child and parent from §§ 1924 and 1925)', () => {
   const run = (o) => ruInheritance({ law: 'de', will: false, regime: 'zugewinn', relatives: 'children', children: 2, ...o }).values;
   const c1 = run({});
   assert.deepEqual([c1.spousePct, c1.basePct, c1.zugewinnPct, c1.groupPct, c1.childPct, c1.spouse], [50, 25, 25, 50, null, 'f1_2']);
@@ -249,8 +254,10 @@ test('inheritance shares: pack cases 1 to 7 (spouse share verified; split among 
   const c5 = run({ relatives: 'parents' });
   assert.deepEqual([c5.spousePct, c5.spouse, c5.groupPct], [75, 'f3_4', 25]);
   assert.equal(run({ regime: 'trennung', relatives: 'parents' }).spousePct, 50);
-  // Case 7 (no spouse, 3 children) rests on § 1924, not read: out of scope.
-  assert.deepEqual([run({ regime: 'none', children: 3 }).verdict, run({ regime: 'none' }).spousePct], ['noSpouse', null]);
+  // Case 7 (no spouse, 3 children): § 1924 (4), read on 27 December 2026, children in equal parts, 1/3 each.
+  const c7 = run({ regime: 'none', children: 3 });
+  assert.deepEqual([c7.verdict, c7.spousePct, c7.eachChildPct, c7.split], ['noSpouse', null, 33.3333, 'c1924']);
+  assert.equal(run({ regime: 'none' }).spousePct, null);
   // The applicable law gate comes first.
   assert.equal(run({ law: 'other' }).verdict, 'otherLaw');
   assert.equal(run({ law: 'unsure' }).spousePct, null);
