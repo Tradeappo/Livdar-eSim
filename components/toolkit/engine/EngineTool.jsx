@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
-import { toState, staticState, browserDefaults, isShown } from '../../../lib/tools-engine/form-state.js';
+import { toState, staticState, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -623,7 +623,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const { box, touch, complete } = useToolAnalytics(slug, { lang: t.lang || 'en', path: pagePath });
   const [state, setState] = useState(() => staticState(tool, lang));
   const rendered = useRef(state);
-  const [settled, setSettled] = useState(() => !browserDefaults(tool));
+  const [settled, setSettled] = useState(() => !waitsForBrowser(tool, state));
   const [zones, setZones] = useState([]);
   const [places, setPlaces] = useState(null);
   const [placesError, setPlacesError] = useState(false);
