@@ -6,6 +6,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728 } from '../lib/tools-engine/families/regrules/engines.js';
+import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
+import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
@@ -74,4 +76,83 @@ test('car tax: rates announced for 1 April 2027 (Budget 2026, Annex A), only the
   assert.equal(t.inputs.find((i) => i.name === 'rateYear').advanced, true);
   assert.ok(t.sources.some((s) => /V149/.test(s.name)) && t.sources.some((s) => /Budget 2026/.test(s.name)));
   for (const k of ['yearOnly2728', 'notAnnounced', 'y2627', 'y2728']) assert.ok(t.terms[k], k);
+});
+
+// ---- UK take-home pay: workplace pension and student loans ---------------------------------------
+test('take-home pay: the default result and every worked example are unchanged; the new fields are advanced and off', () => {
+  held('take-home-pay-calculator');
+  const t = engineToolBySlug('take-home-pay-calculator');
+  // 35,000: tax (35,000 - 12,570) x 20% = 4,486; NI (35,000 - 12,570) x 8% = 1,794.40; net 28,719.60, 2,393.30 a month.
+  const d = run('take-home-pay-calculator');
+  assert.deepEqual(pick(d, ['netYear', 'netMonth', 'tax', 'ni', 'pensionFromPay', 'pensionTotal', 'studentLoan', 'postgradLoan']), [28719.6, 2393.3, 4486, 1794.4, null, null, null, null]);
+  assert.deepEqual(d.table.map((r) => [r.pension, r.loans]), [[null, null], [null, null], [null, null]]);
+  assert.equal(example('take-home-pay-calculator', 'higher').netYear, 45357.4);
+  assert.equal(example('take-home-pay-calculator', 'taper').netYear, 72357.4);
+  assert.equal(example('take-home-pay-calculator', 'month').netMonth, 2453.3);
+  for (const name of ['pension', 'pensionPct', 'employerPct', 'pensionBasis', 'studentPlan', 'postgrad']) assert.equal(t.inputs.find((i) => i.name === name).advanced, true, name);
+  assert.deepEqual(['pension', 'studentPlan', 'postgrad'].map((n) => t.inputs.find((i) => i.name === n).default), ['none', 'none', false]);
+  for (const id of ['ukStudentLoans2627', 'ukWorkplacePension2627']) assert.ok(t.sourceIds.includes(id) && ENGINE_SOURCES[id].commercialReuse, id);
+});
+
+test('take-home pay: student and Postgraduate Loans per pay period (HMRC specification and the GOV.UK worked examples)', () => {
+  // Period thresholds, rounded down to the penny, as Rates and thresholds for employers 2026 to 2027 lists them.
+  const th = (annual, n) => ukLoanPeriodThreshold(annual, n) / 100;
+  assert.deepEqual([26900, 29385, 33795, 25000, 21000].map((a) => th(a, 12)), [2241.66, 2448.75, 2816.25, 2083.33, 1750]);
+  assert.deepEqual([26900, 29385, 33795, 25000, 21000].map((a) => th(a, 52)), [517.3, 565.09, 649.9, 480.76, 403.84]);
+  // GOV.UK, Plan 1 on 33,000 a year: 2,750 a month, (2,750 - 2,241.66) x 9% = 45.75, so 45 a month.
+  assert.equal(ukLoanDeduction(2750, 26900, 9, 12), 45);
+  assert.equal(takeHomePay({ gross: 33000, studentPlan: 'plan1' }).values.studentLoan, 45 * 12);
+  // GOV.UK, Plan 4 on 36,000 a year: (3,000 - 2,816.25) x 9% = 16.54, so 16 a month.
+  assert.equal(takeHomePay({ gross: 36000, studentPlan: 'plan4' }).values.studentLoan, 16 * 12);
+  // GOV.UK, Plan 1 and Plan 2 on 3,200 a month: the lowest threshold, Plan 1: (3,200 - 2,241.66) x 9% = 86.25, so 86.
+  assert.equal(takeHomePay({ gross: 3200, period: 'month', studentPlan: 'plan1' }).values.studentLoan, 86 * 12);
+  // GOV.UK, Plan 2 and a Postgraduate Loan on 2,500 a month: 6% of (2,500 - 1,750) = 45 and
+  // 9% of (2,500 - 2,448.75) = 4.61, so 4: 49 a month in all.
+  const both = takeHomePay({ gross: 2500, period: 'month', studentPlan: 'plan2', postgrad: true }).values;
+  assert.deepEqual([both.studentLoan, both.postgradLoan], [4 * 12, 45 * 12]);
+  // Weekly pay of 600, Plan 2: (600 - 565.09) x 9% = 3.14, so 3 a week, 156 a year.
+  assert.equal(takeHomePay({ gross: 600, period: 'week', studentPlan: 'plan2' }).values.studentLoan, 156);
+  // Below the threshold: nothing. Plan 5: 2,083.33 a month; 25,000 a year is 2,083.33 a month, not above it.
+  assert.equal(takeHomePay({ gross: 25000, studentPlan: 'plan5' }).values.studentLoan, 0);
+  // 35,000 with Plan 2 and a Postgraduate Loan: monthly 2,916.67; (2,916.67 - 2,448.75) x 9% = 42.11 -> 42;
+  // (2,916.67 - 1,750) x 6% = 70.0002 -> 70. Net: 28,719.60 - 504 - 840 = 27,375.60.
+  const v = takeHomePay({ gross: 35000, studentPlan: 'plan2', postgrad: true }).values;
+  assert.deepEqual(pick(v, ['studentLoan', 'postgradLoan', 'netYear']), [504, 840, 27375.6]);
+  assert.deepEqual(v.table.map((r) => r.loans), [1344, 112, 25.85]);
+});
+
+test('take-home pay: workplace pension by net pay arrangement, relief at source and salary sacrifice', () => {
+  // GOV.UK example: on qualifying earnings of 1,000 a month you put in 40, the government adds 10 and your
+  // employer 30: 80 in all. Pay of 18,240 a year = 6,240 + 12,000 of qualifying earnings.
+  const ras = takeHomePay({ gross: 18240, pension: 'ras', pensionPct: 5, employerPct: 3 }).values;
+  assert.deepEqual([ras.pensionFromPay / 12, ras.pensionTotal / 12], [40, 80]);
+  // Relief at source: tax and NI on the full pay: (18,240 - 12,570) x 20% = 1,134 and x 8% = 453.60;
+  // net 18,240 - 1,134 - 453.60 - 480 = 16,172.40.
+  assert.deepEqual(pick(ras, ['tax', 'ni', 'netYear']), [1134, 453.6, 16172.4]);
+  // Net pay arrangement: 600 before tax: tax (17,640 - 12,570) x 20% = 1,014, NI still on 18,240: 453.60;
+  // net 18,240 - 1,014 - 453.60 - 600 = 16,172.40, the same as relief at source for a basic rate taxpayer.
+  const net = takeHomePay({ gross: 18240, pension: 'net' }).values;
+  assert.deepEqual(pick(net, ['tax', 'ni', 'pensionFromPay', 'netYear']), [1014, 453.6, 600, 16172.4]);
+  // Salary sacrifice of 600: pay 17,640, tax 1,014, NI (17,640 - 12,570) x 8% = 405.60; net 16,220.40.
+  const sac = takeHomePay({ gross: 18240, pension: 'sacrifice' }).values;
+  assert.deepEqual(pick(sac, ['tax', 'ni', 'netYear', 'pensionTotal']), [1014, 405.6, 16220.4, 960]);
+  // Qualifying earnings stop at 50,270: on 60,000, 5% of (50,270 - 6,240) = 2,201.50; nothing below 6,240.
+  assert.equal(takeHomePay({ gross: 60000, pension: 'net' }).values.pensionFromPay, 2201.5);
+  assert.equal(takeHomePay({ gross: 6000, pension: 'net' }).values.pensionFromPay, 0);
+  // Higher rate, 5% of all pay on 60,000 (3,000). Net pay: tax on 57,000: 37,700 x 20% + 6,730 x 40% = 10,232,
+  // NI 3,210.60, net 43,557.40. Relief at source: tax 11,432, 2,400 from pay, net 42,957.40; the other 600 of
+  // higher rate relief is claimed from HMRC.
+  const hn = takeHomePay({ gross: 60000, pension: 'net', pensionBasis: 'full' }).values;
+  const hr = takeHomePay({ gross: 60000, pension: 'ras', pensionBasis: 'full' }).values;
+  assert.deepEqual(pick(hn, ['tax', 'ni', 'netYear']), [10232, 3210.6, 43557.4]);
+  assert.deepEqual(pick(hr, ['tax', 'pensionFromPay', 'netYear']), [11432, 2400, 42957.4]);
+  // Net pay of 10% on 110,000 (11,000) brings the taxed pay to 99,000: the full allowance comes back.
+  // Tax 37,700 x 20% + 48,730 x 40% = 27,032; NI 3,016 + 59,730 x 2% = 4,210.60; net 67,757.40.
+  assert.deepEqual(pick(takeHomePay({ gross: 110000, pension: 'net', pensionPct: 10, pensionBasis: 'full' }).values, ['personalAllowance', 'tax', 'netYear']), [12570, 27032, 67757.4]);
+  // Salary sacrifice also lowers the pay the student loan is worked out on: 35,000 - 1,438 = 33,562, monthly
+  // 2,796.83; (2,796.83 - 2,448.75) x 9% = 31.33 -> 31. Tax 4,198.40, NI (33,562 - 12,570) x 8% = 1,679.36.
+  const ss = takeHomePay({ gross: 35000, pension: 'sacrifice', studentPlan: 'plan2' }).values;
+  assert.deepEqual(pick(ss, ['studentLoan', 'tax', 'ni', 'netYear']), [372, 4198.4, 1679.36, 27312.24]);
+  assert.throws(() => takeHomePay({ gross: 30000, pension: 'other' }), (e) => e.code === 'invalid_option' && e.field === 'pension');
+  assert.throws(() => takeHomePay({ gross: 30000, studentPlan: 'plan3' }), (e) => e.code === 'invalid_option' && e.field === 'studentPlan');
 });
