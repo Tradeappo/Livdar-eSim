@@ -114,11 +114,11 @@ test('car tax: pack cases 1 to 8 (first year by CO2 and fuel, 200 standard, 640 
   // Band edges of the first year table.
   assert.deepEqual([ruVedFirstYear(50, false).rate, ruVedFirstYear(51, false).rate, ruVedFirstYear(255, true).rate, ruVedFirstYear(256, false).rate], [115, 135, 5690, 5690]);
   assert.deepEqual([ruVedFirstYear(150, false).rate, ruVedFirstYear(150, true).rate], [560, 1410]);
-  // Electric threshold 50,000; seventh year: no supplement; supplement with 6 months: not given by GOV.UK.
+  // Electric threshold 50,000; seventh year: no supplement; supplement with 6 months: 352 (V149, from 1 April 2026).
   assert.equal(run({ payment: 'supplement', fuel: 'electric', listPrice: 45000 }).amount, 200);
   assert.equal(run({ payment: 'later', listPrice: 45000 }).amount, 200);
   const six = run({ payment: 'supplement', listPrice: 45000, method: 'six' });
-  assert.deepEqual([six.amount, six.status], [null, 'supplementYearOnly']);
+  assert.deepEqual([six.amount, six.status], [352, 'ok']);
   assert.equal(run({ registered: '2017-03-31' }).status, 'before2017');
   assert.equal(run({ payment: 'supplement', fuel: 'alternative', listPrice: 45000, altThreshold: 50000 }).amount, 200, 'the alternative fuel threshold is the reader input');
   assert.equal(runEx('car-tax-calculator', 'expensive').amount, 640);
