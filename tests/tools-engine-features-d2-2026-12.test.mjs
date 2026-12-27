@@ -239,11 +239,14 @@ test('chart point mark: a dot with its name and coordinates, placed off the data
   assert.deepEqual(m.marks, [], 'a point is not an x or y mark');
   assert.equal(m.points.length, 1);
   // At the top of the plot the name cannot go above: below and to the right, clear of the curve.
-  assert.deepEqual(m.points[0], { path: 'fx', axis: 'point', d: 'M250 0h0', left: 25, top: 0, h: 'right', v: 'below', text: 'Focus: (1, 20)' });
+  assert.deepEqual(m.points[0], { path: 'fx fy', axis: 'point', d: 'M250 0h0', left: 25, top: 0, h: 'right', v: 'below', text: 'Focus: (1, 20)' });
   assert.match(m.aria, /\. Focus: \(1, 20\)\.$/);
   // One coordinate only, in its own format; a value with a unit keeps it.
   m = chartModel(chart([{ ...focus, show: 'x' }, { axis: 'point', path: 'gx', yPath: 'gy', label: 'Top', show: 'y', yFormat: 'qty' }]), { rows: sq, fx: 1, fy: 20, gx: 4, gy: { n: 16, u: 'm' } }, fmt, 'en');
   assert.deepEqual(m.points.map((p) => p.text), ['Focus: 1', 'Top: 16 m']);
+  // Two points on one x keep their own names (the chart view's keys).
+  m = chartModel(chart([focus, { ...focus, yPath: 'gy', label: 'Other' }]), { rows: sq, fx: 1, fy: 20, gy: 3 }, fmt, 'en');
+  assert.deepEqual(m.points.map((p) => p.path), ['fx fy', 'fx gy']);
   // A decimal comma: the coordinates are parted by a semicolon.
   m = chartModel(chart([focus]), { rows: sq, fx: 1.5, fy: 2.5 }, fmtIn('de'), 'de');
   assert.equal(m.points[0].text, 'Focus: (1,5; 2,5)');
