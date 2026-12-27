@@ -564,6 +564,7 @@
 .tk-engine-figure-label.is-strong { font-weight: 700; }
 .tk-engine-figure-label.is-muted { color: var(--muted); }
 .tk-engine-figure-label.is-accent { color: var(--accent); font-weight: 700; }
+.tk-engine-figure-label.is-blue { color: #3b5bdb; font-weight: 700; }
 .tk-engine-figure-label.is-alert { color: var(--bad); font-weight: 700; }
 .tk-engine-figure-label.is-small { font-size: 0.72rem; }
 .tk-engine-figure-label.is-chip { border-radius: 4px; background: #ffffff; font-size: 0.72rem; text-align: center; text-shadow: none; }

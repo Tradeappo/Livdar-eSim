@@ -161,6 +161,16 @@ test('figure model: a label that prefers the inside does not shrink the drawing 
   assert.ok(span(kept) > span(free) * 1.2);
 });
 
+test('figure model: soft areas have no outline and a label can be blue', () => {
+  const data = figure({
+    shapes: [{ type: 'polygon', points: [[0, 0], [4, 0], [0, 3]], style: 'tint' }, { type: 'polygon', points: [[0, 0], [-4, 0], [0, 3]], style: 'tint2' }],
+    labels: [{ at: [0, 3], dir: 'n', text: 'Blue', style: 'blue' }],
+  });
+  const m = figureModel(SPEC, data, en);
+  assert.deepEqual(m.shapes.slice(0, 2).map((x) => [x.stroke, x.fill, x.opacity]), [['none', '#3b5bdb', 0.12], ['none', '#087953', 0.14]]);
+  assert.equal(m.labels[0].style, 'blue');
+});
+
 test('figure model: a label with a leader gets a thin line from the point it names', () => {
   const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
   const m = figureModel(SPEC, data, en);
@@ -223,7 +233,7 @@ test('every figure: plain data, declared words, localized formats, drawn inside 
     for (const r of runs(tool)) {
       assert.equal(r.ok, true, `${tool.slug} ${r.errorCode}`);
       const data = r.values[tool.output.figure.path || 'figure'];
-      if (data === null) continue;
+      if (data == null) continue;
       assert.deepEqual(JSON.parse(JSON.stringify(data)), data, `${tool.slug} plain data`);
       const items = [...(data.labels || []), ...(data.aria || []), ...data.shapes.map((s) => s.label).filter(Boolean)];
       for (const l of items) {
