@@ -27,7 +27,7 @@ import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
 import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '../../../lib/tools-engine/currencies.js';
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
-import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
+import { NumberInput, DateInput, Select, Check, Field, Result, Stat, StandIn, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
@@ -367,8 +367,9 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
-function ResultView({ tool, result, t, hidden = false }) {
+function ResultView({ tool, result, t, hidden = false, blank = false }) {
   const values = result.values;
+  const show = (text) => (blank ? <StandIn text={text} /> : text);
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = outputFor(tool.output, result.input);
   // 'term' values are keys the tool names in its own words (tool.terms).
@@ -376,13 +377,13 @@ function ResultView({ tool, result, t, hidden = false }) {
   return (
     <Result title={t.resultOf(tool.name)} hidden={hidden}>
       <div className="tk-stats">
-        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
-        {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
+        {o.headline ? <Stat big tone="brand" blank={blank} label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} blank={blank} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
         <ul className="tk-engine-lines">
           {values[o.lines].filter((l) => l.amount).map((l) => (
-            <li key={l.label}><span>{l.label}</span><strong>{formatValue('money', l.amount, opts)}</strong></li>
+            <li key={l.label}><span>{l.label}</span><strong>{show(formatValue('money', l.amount, opts))}</strong></li>
           ))}
         </ul>
       ) : null}
@@ -394,16 +395,16 @@ function ResultView({ tool, result, t, hidden = false }) {
             <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
             <tbody>
               {(pick(values, o.table.path) || []).map((row, i) => (
-                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
+                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{show(c.format ? fv(c.format, row[c.path]) : row[c.path])}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : null}
-      {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
+      {result.warnings.map((w) => <Notice key={w} tone="warn">{show(t.msg(w) || w)}</Notice>)}
       {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
       {result.assumptions.length ? (
-        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{t.asm(a)}</li>)}</ul>
+        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{show(t.asm(a))}</li>)}</ul>
       ) : null}
     </Result>
   );
@@ -539,6 +540,10 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // below the tool does not jump.
   const holding = (tool.random && !settled) || (!result && !fn && !engineError);
   const shownResult = holding ? (result || initial) : result;
+  // A result computed for the stand-in date, time or zone (staticState) is
+  // never page text: the server's render, the first one in the browser, and the
+  // server's result while a family's chunk is still on its way.
+  const blank = !settled || (holding && browserDefaults(tool));
   useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
@@ -557,9 +562,9 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
           <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
         </div>
       ) : null}
-      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} /> : null}
+      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} blank={blank} /> : null}
       {shownResult && shownResult.ok && tool.output.headline?.format === 'money' && shownResult.input.currency ? (
-        <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} />
+        <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} blank={blank} />
       ) : null}
       {engineError && !result ? <Notice tone="bad">{t.msg('engine_unavailable')}</Notice> : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}

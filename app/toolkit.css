@@ -231,6 +231,8 @@
 .tk-stat-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
 /* A value shrinks to its tile before it wraps; one still too long for its tile breaks instead of running past it. */
 .tk-stat-value { font-size: min(1.3rem, 14cqi); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: break-word; }
+/* A stand-in value (StandIn in components/toolkit/ui.jsx): drawn, not page text. */
+.tk-standin::before { content: attr(data-v); }
 .tk-stat-sub { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk-stat-big { grid-column: 1 / -1; }
 .tk-stat-big .tk-stat-value { font-size: min(1.9rem, 12cqi); }

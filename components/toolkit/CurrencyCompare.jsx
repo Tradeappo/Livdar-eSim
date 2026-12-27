@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { compareIn, hasRate, FX, POPULAR, currencyLabel, isCurrencyCode, PREFERENCE_KEY } from '../../lib/tools-engine/currencies.js';
 import { formatMoney } from '../../lib/toolkit/money.js';
+import { StandIn } from './ui.jsx';
 
 const WORDS = {
   en: { ecb: 'ECB', title: 'In other currencies', note: (src, date) => `At the European Central Bank reference rates of ${date}. Reference rates are for information; banks and card schemes apply their own rates and fees.`, none: 'No reference rate is published for this currency, so it is not converted.', add: 'Add a currency', rate: 'rate' },
@@ -32,7 +33,8 @@ function savedTargets() {
   try { return JSON.parse(window.localStorage.getItem(COMPARE_KEY) || '[]').filter(isCurrencyCode); } catch { return []; }
 }
 
-export default function CurrencyCompare({ amount, from, lang = 'en', hidden = false }) {
+// `blank`: the amount was computed for a stand-in date (StandIn in ui.jsx).
+export default function CurrencyCompare({ amount, from, lang = 'en', hidden = false, blank = false }) {
   const w = WORDS[lang] || WORDS.en;
   const locale = INTL[lang] || 'en-GB';
   // The server and the first render in the browser show the same default list (no hydration mismatch);
@@ -62,7 +64,7 @@ export default function CurrencyCompare({ amount, from, lang = 'en', hidden = fa
               {rows.map((r) => (
                 <li key={r.currency}>
                   <span title={currencyLabel(r.currency, lang)}>{r.currency}</span>
-                  <strong>{formatMoney(r.value, r.currency, { locale })}</strong>
+                  <strong>{blank ? <StandIn text={formatMoney(r.value, r.currency, { locale })} /> : formatMoney(r.value, r.currency, { locale })}</strong>
                 </li>
               ))}
             </ul>
