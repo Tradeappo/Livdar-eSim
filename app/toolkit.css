@@ -566,11 +566,9 @@
 .tk-engine-table th, .tk-engine-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .tk-engine-table th { font-size: 0.74rem; color: var(--muted); }
 .tk-engine-table td { font-variant-numeric: tabular-nums; }
-.tk-engine-table caption { padding: 12px 10px 4px; font-weight: 600; text-align: left; }
 @media (max-width: 480px) {
   .tk-engine-table { font-size: 0.8rem; }
   .tk-engine-table th, .tk-engine-table td { padding: 8px 6px; }
-  .tk-engine-table caption { padding: 10px 6px 4px; }
 }
 .tk-engine-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .tk-engine-page .tk-tool-hero { margin-top: 4px; }

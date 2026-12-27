@@ -71,11 +71,6 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       assert.ok(LOCALIZED_FORMATS.includes(s.format), `${where} format ${s.format}`);
     }
     if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
-    // A second table (output.schedule): its caption and every column.
-    if (o.schedule) {
-      assert.ok(t.schedule?.label, `${where} schedule label`);
-      for (const c of o.schedule.columns) assert.ok(t.schedule?.cols?.[c.path], `${where} schedule column ${c.path}`);
-    }
     // A chart: its caption, axis, series and marks. The x axis or a series that
     // is also a column of the table it draws may take that column's name.
     if (o.chart) {

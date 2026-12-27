@@ -136,10 +136,6 @@ function forbiddenEnglish(page) {
   add(o.headline?.label, lo.headline?.label);
   (o.stats || []).forEach((s, i) => add(s.label, lo.stats?.[i]?.label));
   (o.table?.columns || []).forEach((c, i) => add(c.label, lo.table?.columns?.[i]?.label));
-  if (o.schedule) {
-    add(o.schedule.label, lo.schedule?.label);
-    o.schedule.columns.forEach((c, i) => add(c.label, lo.schedule?.columns?.[i]?.label));
-  }
   add(o.bars?.label, lo.bars?.label);
   if (o.chart) {
     add(o.chart.label, lo.chart?.label);

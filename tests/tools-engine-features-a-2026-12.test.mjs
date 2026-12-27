@@ -928,61 +928,6 @@ test('revenue growth calculator: revenue against the compound growth path', () =
   assert.deepEqual(m.legend.map((s) => s.label), ['Revenue', 'At the compound growth rate']);
 });
 
-// ---- The second table (output.schedule) --------------------------------------
-
-test('schedule: a second table under the main one, with its caption, in a keyboard-scrollable region', { skip: !renderTool && 'dev dependencies not installed' }, async () => {
-  const { ENGINE_TOOLS } = await import('../lib/tools-engine/tools.js');
-  const { resultFor } = await import('../lib/tools-engine/run-core.js');
-  const { engineFunction } = await import('../lib/tools-engine/engines/index.js');
-  const { staticState } = await import('../lib/tools-engine/form-state.js');
-  const base = ENGINE_TOOLS.find((t) => t.slug === 'sip-calculator');
-  const def = JSON.parse(JSON.stringify({ ...base, output: { ...base.output, schedule: { path: 'rows', label: 'Year by year', columns: [{ path: 'year', label: 'Year', format: 'int' }, { path: 'value', label: 'Value', format: 'money' }] } } }));
-  const initial = JSON.parse(JSON.stringify(resultFor(engineFunction(def.engineId, def.fn), def, staticState(def), null)));
-  const html = renderTool({ slug: def.slug, def, initial });
-  assert.equal(html, renderTool({ slug: def.slug, def, initial }));
-  const regions = html.match(/<div class="tk-engine-table-wrap" tabindex="0" role="region" aria-label="[^"]*">/g);
-  assert.equal(regions.length, 2);
-  assert.equal(regions[1], '<div class="tk-engine-table-wrap" tabindex="0" role="region" aria-label="Year by year">');
-  // The main table keeps its markup (no caption); the schedule shows its label.
-  assert.equal((html.match(/<caption>/g) || []).length, 1);
-  assert.match(html, /<table class="tk-engine-table"><caption>Year by year<\/caption><thead><tr><th scope="col">Year<\/th><th scope="col">Value<\/th><\/tr><\/thead><tbody><tr><td>1<\/td><td>€[\d,.]+<\/td><\/tr>/);
-  assert.ok(html.indexOf('aria-label="Year by year"') > html.indexOf('class="tk-engine-table-wrap"'));
-  // No rows: no schedule.
-  const none = JSON.parse(JSON.stringify(initial));
-  none.values.rows = [];
-  assert.equal((renderTool({ slug: def.slug, def, initial: none }).match(/<caption>/g) || []).length, 0);
-  // Tabular numbers, like the main table.
-  assert.match(read('app/toolkit.css'), /\.tk-engine-table td \{ font-variant-numeric: tabular-nums; \}/);
-});
-
-test('schedule: localized from the pack key schedule, and part of the translation memory', async () => {
-  const { toolStrings, tmEntry } = await import('../lib/tools-engine/i18n/auto/tm.js');
-  const tool = { slug: 'schedule-l10n-probe', name: 'x', inputs: [], examples: [], output: {
-    headline: { path: 'a', format: 'money', label: 'A' },
-    table: { path: 'terms', columns: [{ path: 'months', label: 'Term' }] },
-    schedule: { path: 'rows', label: 'Repayment schedule by year', columns: [{ path: 'year', label: 'Year' }, { path: 'balance', label: 'Balance at year end', format: 'money' }] },
-  } };
-  const packs = LOCALE_PACKS.fr.tools;
-  packs[tool.slug] = { slug: 'x', name: 'x', out: { a: 'A' }, cols: { months: 'Durée' }, schedule: { label: 'Échéancier par année', cols: { year: 'Année', balance: 'Capital restant dû en fin d’année' } } };
-  try {
-    const o = localizeTool(tool, 'fr').output;
-    assert.equal(o.schedule.label, 'Échéancier par année');
-    assert.deepEqual(o.schedule.columns.map((c) => c.label), ['Année', 'Capital restant dû en fin d’année']);
-    assert.equal(o.schedule.path, 'rows');
-    assert.deepEqual(o.table.columns.map((c) => c.label), ['Durée']);
-  } finally {
-    delete packs[tool.slug];
-  }
-  assert.ok(['Repayment schedule by year', 'Year', 'Balance at year end'].every((s) => toolStrings(tool).includes(s)));
-  // A memory page carries the schedule's words too.
-  const page = { ...tool, title: 'Probe | LIVDAR', description: 'A probe tool with a schedule, long enough for the description of a page in German or any language.', method: [], limits: [] };
-  const de = { 'Repayment schedule by year': 'Tilgungsplan nach Jahren', Year: 'Jahr', 'Balance at year end': 'Restschuld am Jahresende' };
-  const strings = Object.fromEntries(toolStrings(page).map((x) => [x, de[x] ?? x]));
-  const { entry, reason } = tmEntry(page, { strings, slugs: { [tool.slug]: 'tilgungsplan-probe' } }, [], () => false, 'de');
-  assert.ok(entry, reason);
-  assert.deepEqual(entry.schedule, { label: 'Tilgungsplan nach Jahren', cols: { year: 'Jahr', balance: 'Restschuld am Jahresende' } });
-});
-
 test('auto loan calculator: yearly repayment schedule under the comparison of terms', () => {
   const v = run('auto-loan-calculator');
   // Total cost = total paid + the trade-in value (38,101.67 + 5,000).

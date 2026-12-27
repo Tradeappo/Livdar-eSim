@@ -417,25 +417,6 @@ function ResultTable({ table, values, fv, label }) {
   );
 }
 
-// output.schedule = { path, label, columns }: a second table under the main
-// one (a loan's yearly schedule beside its comparison of terms), shown with its
-// label as a caption and left out when it has no rows.
-function EngineTable({ spec, rows, fv, label, caption }) {
-  return (
-    <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
-      <table className="tk-engine-table">
-        {caption ? <caption>{caption}</caption> : null}
-        <thead><tr>{spec.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i}>{spec.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
@@ -459,7 +440,6 @@ function ResultView({ tool, result, t, hidden = false }) {
       {o.chart ? <ChartView chart={o.chart} values={values} fv={fv} lang={t.lang} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
-      {o.schedule && (pick(values, o.schedule.path) || []).length ? <EngineTable spec={o.schedule} rows={pick(values, o.schedule.path)} fv={fv} label={o.schedule.label} caption={o.schedule.label} /> : null}
       {(o.tables || []).filter((tb) => tableShown(tb, values)).map((tb) => (
         <figure key={tb.path} className="tk-engine-bars">
           <figcaption>{tb.label}</figcaption>

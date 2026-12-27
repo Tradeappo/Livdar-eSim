@@ -31,7 +31,7 @@ const langsOf = (slug) => ['en', ...LOCALIZED_PAGES.filter((p) => p.enSlug === s
 const rows = [];
 for (const t of PAGE_TOOLS) {
   const o = t.output || {};
-  const outs = [o.headline, ...(o.stats || []), ...((o.table && o.table.columns) || []), ...((o.schedule && o.schedule.columns) || [])].filter(Boolean);
+  const outs = [o.headline, ...(o.stats || []), ...((o.table && o.table.columns) || [])].filter(Boolean);
   const inputs = t.inputs || [];
   const money = outs.some((s) => MONEY.has(s.format));
   const gate = GATE[t.slug];
