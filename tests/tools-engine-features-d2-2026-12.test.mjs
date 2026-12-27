@@ -466,3 +466,30 @@ test('deadweight loss calculator: supply and demand with the deadweight loss sha
   // From prices and quantities before and after there is nothing to draw.
   assert.equal(run(slug, { mode: 'change' }).curves, undefined);
 });
+
+test('phase shift calculator: the midline as a full line in the legend, the shift marked', () => {
+  const slug = 'phase-shift-calculator';
+  const deg = Math.PI / 180;
+  // y = 3 sin(2x - 90°) + 1: midline y = 1, shift 90 / 2 = 45°, period 180°.
+  let v = run(slug);
+  assert.deepEqual(shown(slug, v).slice(0, 2), ['45 °', 'to the right']);
+  assert.ok(v.curve.every((p) => p.mid === 1), 'midline y = D across the chart');
+  assert.deepEqual(v.shiftDrawn, { n: 45, u: '°' });
+  // The shifted curve starts at x = 45 the cycle the plain one starts at x = 0.
+  const at = (x) => v.curve.find((p) => p.x === x);
+  near(at(45).shifted, at(0).plain, 1e-9, 'cycle start');
+  near(at(45).shifted, 3 * Math.sin(0) + 1, 1e-9, 'on the midline for a sine');
+  let m = chartOf(slug, v);
+  assert.deepEqual(m.legend.map((l) => l.label), ['With the phase shift', 'Without it (C = 0)', 'Midline (y = D)']);
+  assert.deepEqual(m.marks.map((k) => [k.text, k.left]), [['Phase shift: 45 °', 20]]);
+  // y = -2 cos(0.5x + 1) in radians: midline 0, shift -2 rad, at the left edge.
+  v = run(slug, { mode: 'function', fn: 'cos', angleUnit: 'rad', amplitude: -2, b: 0.5, c: -1, d: 0 });
+  m = chartOf(slug, v);
+  assert.deepEqual(m.marks.map((k) => [k.text, k.left]), [['Phase shift: -2 rad', 0]]);
+  near(v.curve.find((p) => p.x === -2).shifted, -2 * Math.cos(0), 1e-9, 'a cosine starts its cycle at its extreme');
+  // A shift of 1125° with B = 2 (period 180°) is drawn by its part within one cycle: 1125 - 6 x 180 = 45°.
+  v = run(slug, { c: 2250 });
+  assert.equal(shown(slug, v)[0], '1,125 °');
+  assert.deepEqual(v.shiftDrawn, { n: 45, u: '°' });
+  near(3 * Math.sin((2 * 45 - 2250) * deg) + 1, 1, 1e-9, '1125° and 45° give the same graph');
+});
