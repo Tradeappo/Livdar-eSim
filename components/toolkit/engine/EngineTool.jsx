@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
-import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
+import { toState, staticState, browserDefaults, isShown } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -680,8 +680,9 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const ctx = { zones, places, placesError, t };
   // `showWhen: { field, in: [...] }` shows an input only while another input
   // holds one of the listed values (the Wi-Fi fields of the QR code tool); a
-  // list of them must all hold.
-  const shown = (f) => !f.hidden && (!f.showWhen || [].concat(f.showWhen).every((w) => w.in.includes(String(state[w.field]))));
+  // list of them must all hold, and `{ any: [...] }` holds when one of its
+  // alternatives does (see isShown in form-state.js).
+  const shown = (f) => isShown(f, state);
   const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
   const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
   const render = (f) => (f.type === 'list'
