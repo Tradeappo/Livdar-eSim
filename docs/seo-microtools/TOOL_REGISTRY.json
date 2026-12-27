@@ -38439,7 +38439,9 @@
           "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "govUkNoticeEnd"
+      ],
       "cta": "work",
       "related": [
         "sick-pay-calculator",
@@ -38638,9 +38640,16 @@
           "name": "children",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "parentsAlive",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "bgbRelativesShares"
+      ],
       "cta": "move",
       "related": [
         "bike-leasing-calculator",
