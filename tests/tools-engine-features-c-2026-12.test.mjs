@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { chmodBits, chmodToggle, tapAdd, tapFields } from '../lib/tools-engine/widget-logic.js';
+import { readFileSync } from 'node:fs';
+import { placeIndex } from '../lib/tools-engine/places.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
@@ -425,4 +427,41 @@ test('reverberation-time-calculator: material presets from UFC 3-450-01 Table C-
   near(run('reverberation-time-calculator', { floor: 0.1, ceilingMat: 'plasterSmooth', wallsMat: 'brick', band: '1000' }).values.absorption.n, 6.54, 1e-9);
   // The default keeps the typed coefficients: 0.5963 s.
   near(run('reverberation-time-calculator').values.sabine.n, 0.5963, 1e-4);
+});
+
+test('antipode-calculator: start from a place, nearest listed city to the antipode', () => {
+  const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
+  const t = engineToolBySlug('antipode-calculator');
+  const at = (input) => runTool(t, { ...resolveDefaults(t, { today: '2026-12-26' }), ...input }, { places });
+  // Second method: the spherical law of cosines on the same 6,371.0088 km sphere
+  // (the tool uses the haversine form), over every listed city.
+  const R = 6371.0088, rad = Math.PI / 180;
+  const cosLaw = (a, b) => R * Math.acos(Math.min(1, Math.sin(a.lat * rad) * Math.sin(b.lat * rad) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lon - a.lon) * rad)));
+  const closest = (p) => places.cities.reduce((best, c) => { const km = cosLaw(p, c); return !best || km < best.km ? { c, km } : best; }, null);
+  // Madrid (the default, 40.4168, -3.7038): antipode -40.4168, 176.2962, nearest
+  // listed city Wellington (NZ) at -41.287, 174.776 in the list, about 160 km away.
+  const d = at({});
+  assert.equal(d.values.latDms, '40° 25′ 0.5″ S');
+  const m = closest({ lat: -40.4168, lon: 176.2962 });
+  assert.equal(m.c.name, 'Wellington');
+  near(d.values.nearest.km, m.km, 1e-6);
+  assert.equal(d.values.nearestCity, `Wellington (NZ), ${Math.round(m.km)} km`);
+  assert.equal(Math.round(m.km), 160);
+  // Picking Shanghai (31.222, 121.458) gives -31.222, -58.542: Paraná (AR), 197 km.
+  const sh = places.cities.find((c) => c.name === 'Shanghai');
+  const s = at({ from: 'place', place: sh });
+  near(s.values.latitude.n, -31.222); near(s.values.longitude.n, -58.542);
+  const ps = closest({ lat: -31.222, lon: -58.542 });
+  assert.equal(s.values.nearestCity, `${ps.c.name} (${ps.c.country}), ${Math.round(ps.km)} km`);
+  assert.equal(ps.c.name, 'Paraná');
+  // An airport works too: JFK (40.63945, -73.77932) has its antipode at
+  // -40.63945, 106.22068, and the result matches typing those coordinates.
+  const j = at({ from: 'place', place: places.get('JFK') });
+  const typed = at({ lat: 40.63945, lon: -73.77932 });
+  assert.equal(j.values.latDms, typed.values.latDms); assert.equal(j.values.nearestCity, typed.values.nearestCity);
+  // Without the place index (the page before it loads) the antipode still shows.
+  const none = runTool(t, resolveDefaults(t, { today: '2026-12-26' }));
+  assert.equal(none.ok, true); assert.equal(none.values.nearestCity, null); assert.equal(none.values.lonDms, '176° 17′ 46.3″ E');
+  // A place outside the globe is an error on the place field.
+  assert.equal(runTool(t, { ...resolveDefaults(t, { today: '2026-12-26' }), from: 'place', place: { kind: 'point', name: 'X', lat: 95, lon: 0 } }).field, 'place');
 });
