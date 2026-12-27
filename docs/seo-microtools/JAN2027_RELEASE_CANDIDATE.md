@@ -125,6 +125,23 @@ The semantic digest was not recomputed. The export must be run again on the fina
   exchange cost 808 at 340 for an amount of 99999 (snippet 760); rent increase 882 at 340 for 25,000,000 (snippet
   840). Waiting for a third version or an explicit statement of which inputs the heights leave out.
 
+## Compliance audit candidate (27 December 2026): Wave 13, not this release
+
+claude/toolkit-jan1-2026-12-27 at ba5dceda (compliance audit session): 47 commits, 164 files over a1217f36. Production
+export against a1217f36: 0 pages added or removed, 0 head differences, JSON-LD changed on 19 pages (the corrected
+question lists), body markup changed on 1298 pages. That is far more than the small fixes this release takes, and
+its corrected questions depend on fixes elsewhere in the branch, so they cannot ship alone. A release that carries
+dated values should not depend on it: it becomes Wave 13, deployed after this release is verified live, with a
+non-author review that includes a domain review of the five approved regulated tools its diff touches
+(late-payment-interest-calculator, pet-travel-document-checklist, and through field-visibility.js
+flight-delay-compensation-calculator, passport-validity-checker and inheritance-share-calculator) and of the
+Brazilian hourly divisor note in 10e1cbb4. This release stays a1217f36, plus PR #158 if its third version passes,
+plus one exception: the late-payment band fix of e0083499 (the s. 5A band tested on the debt in pounds, converted at
+the dated ECB rates already on a1217f36; GBP as the default currency). It is a known wrong legal output in a
+regulated tool that this release re-publishes, it applies alone to a1217f36, and the tool has no localized pages.
+It joins only as its own commit, handed over by 30 December 12:00 UTC, after a non-author domain review recorded in
+domain-reviews.js. Otherwise it ships with Wave 13.
+
 ## Steps for the deploy on or after 1 January 2027
 
 1. Re-check the values on the official pages, on or after 1 January 2027:
