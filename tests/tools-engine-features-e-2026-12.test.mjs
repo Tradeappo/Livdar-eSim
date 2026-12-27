@@ -161,3 +161,39 @@ test('every figure: plain data, declared words, localized formats, drawn inside 
     }
   }
 });
+
+// ---- The tools ------------------------------------------------------------------------------------------
+
+const tool = (slug) => PAGE_TOOLS.find((t) => t.slug === slug);
+const run = (slug, input = {}) => {
+  const t = tool(slug);
+  const r = runTool(t, { ...resolveDefaults(t, { today: '2026-12-27', localZone: 'UTC' }), ...input });
+  assert.equal(r.ok, true, `${slug} ${r.errorCode}`);
+  return r;
+};
+const shape = (fig, type, style) => fig.shapes.find((s) => s.type === type && (!style || s.style === style));
+const labelOf = (fig, text) => [...fig.labels, ...fig.shapes.map((s) => s.label).filter(Boolean)].find((l) => l.text === text || l.word === text);
+const near = (a, b, eps = 1e-3) => assert.ok(Math.abs(a - b) <= eps, `${a} vs ${b}`);
+const nearPt = (p, q, eps = 1e-3) => { near(p[0], q[0], eps); near(p[1], q[1], eps); };
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+
+test('triangle-calculator: the solved triangle to scale, sides and angles labelled', () => {
+  const r = run('triangle-calculator');
+  const f = r.values.figure;
+  // SSS 5, 6, 7 cm: cos A = (6² + 7² - 5²) / (2 x 6 x 7) = 60 / 84, so C = (6 cos A, 6 sin A)
+  // = (4.285714, 4.199125) with A at the origin and B at (7, 0).
+  const [A, B, C] = shape(f, 'polygon').points;
+  nearPt(A, [0, 0]); nearPt(B, [7, 0]); nearPt(C, [4.285714, 4.199125]);
+  near(dist(B, C), 5); near(dist(A, C), 6);
+  assert.deepEqual(labelOf(f, 'a').value, { n: 5, u: 'cm' });
+  assert.deepEqual(labelOf(f, 'c').value, { n: 7, u: 'cm' });
+  // Angles from the law of cosines, by hand: A = 44.4153°, B = 57.1217°, C = 78.4630°.
+  near(labelOf(f, 'A').value.n, 44.4153, 1e-4); near(labelOf(f, 'B').value.n, 57.1217, 1e-4); near(labelOf(f, 'C').value.n, 78.463, 1e-4);
+  assert.equal(f.note, 'toScale');
+  // A right angle is drawn as a square: 3, 4, 5 has its right angle at C.
+  const right = run('triangle-calculator', { a: 3, b: 4, c: 5 }).values.figure;
+  assert.deepEqual(right.shapes.filter((s) => s.type === 'angle').map((s) => Boolean(s.right)), [false, false, true]);
+  // SAS 8, 11 m and 40°: c² = 64 + 121 - 176 cos 40° = 50.1777, c = 7.0836 m.
+  const sas = run('triangle-calculator', { given: 'sas', unit: 'm', a: 8, b: 11, C: 40 }).values.figure;
+  near(shape(sas, 'polygon').points[1][0], 7.0836, 1e-4);
+});
