@@ -39,7 +39,8 @@ test('savings-bond-calculator: the default mode and its worked examples keep the
   assert.equal(r.input.mode, 'project');
   const v = r.values;
   assert.deepEqual([v.value, v.interest, v.penalty, v.ratePct, v.effectivePct, v.annualizedPct, v.topUp], [11612.25, 1612.25, 158.87, 5.51, 5.59, 5.11, null]);
-  assert.equal(v.heldValue, undefined);
+  // No held value in this mode: null, as every engine with modes returns the results of the other mode.
+  assert.equal(v.heldValue, null);
   assert.equal(outputFor(tool.output, r.input).headline.path, 'value');
   // Without a mode the engine is the one it was.
   const B = { series: 'I', amount: 10000, months: 36, fixedPct: 1.4, inflationPct: 2.04, eeRatePct: 2.9 };

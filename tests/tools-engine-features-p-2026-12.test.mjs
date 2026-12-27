@@ -207,7 +207,8 @@ test('13th month: two instalments net of INSS and IRRF (Lei 4.749/1965, Decreto 
   // The amount received instead of the rule: 3,000 - 1,400 - 248.60 = 1,351.40.
   assert.equal(net({ firstInstalment: 'amount', firstAmount: 1400 }).second, 1351.4);
   // Mexico: the aguinaldo only, whatever the view.
-  assert.equal(rl13thMonth({ ...T, country: 'mx', view: 'net' }).values.first, undefined);
+  // No Brazilian instalments for an aguinaldo: null, as every engine with modes returns the results of another rule.
+  assert.equal(rl13thMonth({ ...T, country: 'mx', view: 'net' }).values.first, null);
   const t = engineToolBySlug('13th-month-pay-calculator');
   for (const n of ['firstInstalment', 'firstAmount', 'dependants']) assert.equal(t.inputs.find((i) => i.name === n).advanced, true, n);
   assert.equal(t.inputs.find((i) => i.name === 'view').default, 'gross');
