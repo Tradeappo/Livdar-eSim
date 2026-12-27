@@ -232,6 +232,7 @@ const labelOf = (fig, text) => [...fig.labels, ...fig.shapes.map((s) => s.label)
 const near = (a, b, eps = 1e-3) => assert.ok(Math.abs(a - b) <= eps, `${a} vs ${b}`);
 const nearPt = (p, q, eps = 1e-3) => { near(p[0], q[0], eps); near(p[1], q[1], eps); };
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const near2 = (p, q, eps = 1e-3) => Math.abs(p[0] - q[0]) <= eps && Math.abs(p[1] - q[1]) <= eps;
 
 test('triangle-calculator: the solved triangle to scale, sides and angles labelled', () => {
   const r = run('triangle-calculator');
@@ -429,4 +430,24 @@ test('gambrel-roof-calculator: the profile to scale with the break points, both 
   const q = shape(g, 'polyline').points;
   nearPt(q[1], [5, 8.6603]); nearPt(q[2], [15, 14.4338]); nearPt(q[3], [25, 8.6603]);
   near(labelOf(g, 'height').value.n, 14.4338);
+});
+
+test('birdsmouth-cut-calculator: the notch on the plate to scale, with seat, heel and height above plate', () => {
+  const f = run('birdsmouth-cut-calculator').values.figure;
+  // 6 in 12, 7.25 in rafter, 3.5 in seat: the seat cut from the corner (0, 0) to (3.5, 0), the
+  // heel cut down to (0, -3.5 x 6 / 12) = (0, -1.75); the bottom edge through both ends.
+  const poly = shape(f, 'polygon', 'body').points;
+  const iP = poly.findIndex((p) => near2(p, [0, -1.75]));
+  assert.ok(iP >= 0);
+  nearPt(poly[iP + 1], [0, 0]); nearPt(poly[iP + 2], [3.5, 0]);
+  // Height above plate: the top edge, 7.25 / cos 26.565° = 8.105674 above the bottom edge on a
+  // plumb line, crosses x = 0 at 8.105674 - 1.75 = 6.355674.
+  const hap = f.shapes.find((s) => s.type === 'line' && s.style === 'dashed' && s.to[0] === 0);
+  nearPt(hap.to, [0, 6.355674]);
+  near(labelOf(f, 'hap').value.n, 6.355674);
+  // Notch depth square to the rafter: 3.5 sin 26.565° = 1.565248, to the foot (0.7, -1.4).
+  const nd = f.shapes.find((s) => s.type === 'line' && s.style === 'dashed' && s.to[0] !== 0);
+  nearPt(nd.to, [0.7, -1.4]); near(dist([0, 0], nd.to), 1.565248);
+  near(labelOf(f, 'heel').value.n, 1.75); near(labelOf(f, 'seat').value.n, 3.5);
+  near(shape(f, 'angle').label.value.n, Math.atan(0.5) * 180 / Math.PI);
 });
