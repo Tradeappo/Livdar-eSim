@@ -685,7 +685,7 @@ RL008,ppk-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare
 RU001,capital-gains-tax-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
 RU002,car-tax-calculator,engine,HOLD,transport,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,move + work,6,fail: risk.reviewed
 RU003,maternity-leave-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,4,fail: risk.reviewed
-RU004,notice-period-calculator,engine,APPROVED,work,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,4,work + move,5,pass
+RU004,notice-period-calculator,engine,APPROVED,work,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,5,work + move,5,pass
 RU005,sick-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
 RU006,etias-eta-checker,engine,APPROVED,travel,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + stay,6,pass
 RU007,inheritance-share-calculator,engine,APPROVED,finance,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,5,move + work,4,pass
