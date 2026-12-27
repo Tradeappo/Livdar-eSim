@@ -1,0 +1,153 @@
+// Feature additions of December 2026 (batch d2): more charts for statistics,
+// maths and economics tools, drawn by the chart output of the engine tools
+// (output.chart, lib/tools-engine/chart.js). Each test checks that the figures
+// a page already showed are unchanged, then the chart's rows against values
+// computed independently here (by hand, a closed form or a second method),
+// never read back from the engine, and the chart's text alternative.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chartModel } from '../lib/tools-engine/chart.js';
+import { formatValue } from '../lib/tools-engine/format.js';
+import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
+import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+
+const fmtIn = (lang, currency = 'EUR') => (format, v) => formatValue(format, v, { currency, locale: lang });
+const toolOf = (slug) => ENGINE_TOOLS.find((t) => t.slug === slug);
+const run = (slug, over = {}) => {
+  const t = toolOf(slug);
+  const r = runTool(t, { ...resolveDefaults(t, { today: '2026-12-27', localZone: 'UTC' }), ...over });
+  assert.ok(r.ok, `${slug} ${JSON.stringify(over)}: ${r.errorCode} ${r.field}`);
+  return r.values;
+};
+const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} vs ${b}`);
+// The chart of a tool for a result, as the page draws it in English.
+const chartOf = (slug, values) => chartModel(toolOf(slug).output.chart, values, fmtIn('en'), 'en');
+// The headline and every stat as the page shows them (formatted in English).
+const shown = (slug, values) => {
+  const o = toolOf(slug).output;
+  return [o.headline, ...(o.stats || [])].map((s) => (values[s.path] == null ? null : formatValue(s.format, s.format === 'term' ? (toolOf(slug).terms?.[values[s.path]] ?? values[s.path]) : values[s.path], { currency: 'EUR' })));
+};
+// The standard normal distribution function (Abramowitz and Stegun 26.2.17,
+// error below 7.5e-8), written out here, apart from the engines' erf.
+const Phi = (z) => {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const tail = (Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI)) * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - tail : tail;
+};
+// The area under the drawn rows of a series (trapezoids between neighbours with a value).
+const areaOf = (rows, key) => rows.reduce((s, r, i) => (i && r[key] !== null && rows[i - 1][key] !== null ? s + ((r.x - rows[i - 1].x) * (r[key] + rows[i - 1][key])) / 2 : s), 0);
+// Runs of a series: [first x, last x] of each stretch of rows with a value.
+const runsOf = (rows, key) => {
+  const out = [];
+  let open = null;
+  rows.forEach((r, i) => {
+    if (r[key] !== null && open === null) open = r.x;
+    if (r[key] === null && open !== null) { out.push([open, rows[i - 1].x]); open = null; }
+  });
+  if (open !== null) out.push([open, rows[rows.length - 1].x]);
+  return out;
+};
+
+test('p-value calculator: the curve of the statistic with the area of the p-value shaded', () => {
+  const slug = 'p-value-calculator';
+  // Default: z = 1.96, two tailed. The figures the page showed are unchanged.
+  let v = run(slug);
+  assert.deepEqual(shown(slug, v), ['0.05', null, 'Significant: reject the null hypothesis', '1.96', null, '0.975', '0.025', '0.05']);
+  let rows = v.curve;
+  // From -4 to 4, both tails beyond ±1.96 shaded (two runs), the middle not.
+  assert.equal(rows[0].x, -4);
+  assert.equal(rows[rows.length - 1].x, 4);
+  assert.deepEqual(runsOf(rows, 'p'), [[-4, -1.96], [1.96, 4]]);
+  assert.deepEqual(runsOf(rows, 'rest'), [[-1.96, 1.96]]);
+  const phi = (x) => Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI);
+  const at = (x) => rows.find((r) => r.x === x);
+  // φ(1.96) = e^(-1.9208) / √(2π) = 0.0584409; both series meet there.
+  near(at(1.96).p, 0.0584409, 1e-7, 'φ(1.96)');
+  assert.equal(at(1.96).rest, at(1.96).p);
+  near(at(0).rest, 1 / Math.sqrt(2 * Math.PI), 1e-6, 'φ(0)');
+  // Each value to 6 significant digits.
+  for (const r of rows) near(r.p ?? r.rest, phi(r.x), 5e-6 * phi(r.x) + 1e-12, `φ(${r.x})`);
+  // The shaded area is the p-value, less the two tails beyond ±4:
+  // 2 x (Φ(-1.96) - Φ(-4)) = 2 x (0.0249979 - 0.0000317) = 0.0499324.
+  near(areaOf(rows, 'p'), 2 * (Phi(-1.96) - Phi(-4)), 2e-4, 'shaded area');
+  let m = chartOf(slug, v);
+  assert.equal(m.lines.length, 2);
+  assert.match(m.lines[0].area, /^M.*ZM.*Z$/, 'two shaded areas');
+  assert.match(m.aria, /Statistic: 1\.96\.$/);
+
+  // t = 2.5 with 10 degrees of freedom, two tailed: the density
+  // Γ(5.5) / (√(10π) Γ(5)) x (1 + 2.5²/10)^-5.5, with Γ(5.5) = 945/32 x √π and Γ(5) = 24.
+  v = run(slug, { dist: 't', stat: 2.5, df: 10, tail: 'two' });
+  rows = v.curve;
+  const tPdf = (x) => ((945 / 32) * Math.sqrt(Math.PI)) / (Math.sqrt(10 * Math.PI) * 24) * (1 + (x * x) / 10) ** -5.5;
+  near(tPdf(2.5), 0.0269387, 1e-6, 'hand value of the t density');
+  near(rows.find((r) => r.x === 2.5).p, tPdf(2.5), 1e-7, 't density at 2.5');
+  near(rows.find((r) => r.x === 0).rest, tPdf(0), 1e-6, 't density at 0');
+  assert.deepEqual(runsOf(rows, 'p'), [[-4, -2.5], [2.5, 4]]);
+
+  // t = -1.5 with 20 degrees of freedom, left tailed: only the left tail.
+  v = run(slug, { dist: 't', stat: -1.5, df: 20, tail: 'left' });
+  assert.deepEqual(runsOf(v.curve, 'p'), [[-4, -1.5]]);
+  assert.deepEqual(runsOf(v.curve, 'rest'), [[-1.5, 4]]);
+
+  // Chi-square 9.2 with 3 degrees of freedom, right tailed: the density
+  // √x e^(-x/2) / (2^1.5 Γ(1.5)), Γ(1.5) = √π / 2, and the right tail in closed form,
+  // P(X > x) = 2 (1 - Φ(√x)) + √(2x/π) e^(-x/2).
+  v = run(slug, { dist: 'chi2', stat: 9.2, df: 3, tail: 'right' });
+  assert.deepEqual(shown(slug, v), ['0.0267', null, 'Significant: reject the null hypothesis', '7.81', null, '0.9733', '0.0267', '0.0535']);
+  rows = v.curve;
+  const c3 = (x) => (Math.sqrt(x) * Math.exp(-x / 2)) / (2 ** 1.5 * (Math.sqrt(Math.PI) / 2));
+  const s3 = (x) => 2 * (1 - Phi(Math.sqrt(x))) + Math.sqrt((2 * x) / Math.PI) * Math.exp(-x / 2);
+  near(s3(9.2), 0.026747, 2e-6, 'closed form tail');
+  near(rows.find((r) => r.x === 9.2).p, c3(9.2), 1e-7, 'chi-square density at 9.2');
+  assert.equal(rows[0].x, 0);
+  const end = rows[rows.length - 1].x;
+  // The curve runs to where it is 1% of its peak, c3(1) at the mode k - 2 = 1.
+  near(c3(end), c3(1) / 100, 1e-6, 'the right end at 1% of the peak');
+  assert.deepEqual(runsOf(rows, 'p'), [[9.2, end]]);
+  near(areaOf(rows, 'p'), s3(9.2) - s3(end), 2e-4, 'shaded area');
+  assert.match(chartOf(slug, v).aria, /Statistic: 9\.2\.$/);
+
+  // F = 4.1 with 3 and 20: the density √((3x)³ 20²⁰ / (3x + 20)²³) / (x B(1.5, 10)),
+  // B(1.5, 10) = Γ(1.5) Γ(10) / Γ(11.5) with Γ(11.5) = 10.5 x 9.5 x ... x 0.5 x √π.
+  v = run(slug, { dist: 'f', stat: 4.1, df: 3, df2: 20, tail: 'right' });
+  let g115 = Math.sqrt(Math.PI);
+  for (let k = 0.5; k <= 10.5; k += 1) g115 *= k;
+  const B = ((Math.sqrt(Math.PI) / 2) * 362880) / g115;
+  const fPdf = (x) => Math.exp(0.5 * (3 * Math.log(3 * x) + 20 * Math.log(20) - 23 * Math.log(3 * x + 20))) / (x * B);
+  near(v.curve.find((r) => r.x === 4.1).p, fPdf(4.1), 1e-7, 'F density at 4.1');
+  assert.deepEqual(runsOf(v.curve, 'p').length, 1);
+
+  // Chi-square 20 with 10 degrees of freedom, two tailed: the right tail
+  // e^(-10) x (1 + 10 + 10²/2 + 10³/6 + 10⁴/24) = 0.0292527 and the left tail with the
+  // same area, below the q where the distribution function 1 - e^(-q/2) Σ (q/2)^j / j!
+  // reaches 0.0292527 (found here by bisection).
+  v = run(slug, { dist: 'chi2', stat: 20, df: 10, tail: 'two' });
+  const cdf10 = (x) => 1 - Math.exp(-x / 2) * [0, 1, 2, 3, 4].reduce((s, j) => s + (x / 2) ** j / [1, 1, 2, 6, 24][j], 0);
+  const right = 1 - cdf10(20);
+  near(right, 0.0292527, 1e-7, 'right tail by hand');
+  let [lo, hi] = [0, 10];
+  for (let i = 0; i < 100; i += 1) { const mid = (lo + hi) / 2; if (cdf10(mid) < right) lo = mid; else hi = mid; }
+  rows = v.curve;
+  const runs = runsOf(rows, 'p');
+  assert.equal(runs.length, 2);
+  assert.equal(runs[0][0], 0);
+  near(runs[0][1], lo, 1e-5, 'the other end of the two tailed area');
+  assert.equal(runs[1][0], 20);
+  // The left shaded area is that tail: the curve starts at 0, nothing is cut.
+  const leftRows = rows.filter((r) => r.x <= runs[0][1]);
+  near(areaOf(leftRows, 'p'), right, 3e-4, 'left shaded area');
+
+  // Chi-square with 1 degree of freedom rises without limit at 0: the curve comes
+  // into the chart at twice its height at the median, (Φ⁻¹(0.75))² = 0.4549364,
+  // where the density is e^(-x/2) / √(2πx) = 0.471136.
+  v = run(slug, { dist: 'chi2', stat: 3.84, df: 1, tail: 'right' });
+  rows = v.curve;
+  const c1 = (x) => Math.exp(-x / 2) / Math.sqrt(2 * Math.PI * x);
+  near(c1(0.4549364), 0.471136, 1e-6, 'density at the median');
+  assert.equal(rows[0].x, 0);
+  assert.equal(rows[0].rest, null);
+  const firstDrawn = rows.find((r) => r.rest !== null);
+  near(firstDrawn.rest, 2 * 0.471136, 0.002, 'the cut');
+  assert.ok(rows.every((r) => (r.p ?? r.rest ?? 0) <= 2 * 0.471136 + 1e-6), 'nothing above the cut');
+});
