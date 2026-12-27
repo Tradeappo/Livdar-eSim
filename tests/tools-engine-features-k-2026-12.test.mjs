@@ -134,8 +134,9 @@ test('inheritance: defaults and examples keep every figure; the form asks what t
   assert.deepEqual(keep(ex.parents), [75, 'ok', 'f3_4', 50, 25, 25, null, 'h1931ParentsZugewinn']);
   // The parents example: both parents alive, as its title says, 1/8 each.
   assert.equal(ex.parents.parentPct, 12.5);
+  // The parents' question is on the form, not under More options: its default (both alive) decides the split.
   const field = t.inputs.find((f) => f.name === 'parentsAlive');
-  assert.equal(field.advanced, true);
+  assert.ok(!field.advanced);
   assert.equal(field.default, 'both');
   assert.equal(shown('inheritance-share-calculator', 'parentsAlive', { relatives: 'parents' }), true);
   assert.equal(shown('inheritance-share-calculator', 'parentsAlive', { relatives: 'children' }), false);
@@ -149,10 +150,22 @@ test('inheritance: defaults and examples keep every figure; the form asks what t
     assert.equal(shown('inheritance-share-calculator', name, { ...state, law: 'other' }), false, `${name} other law`);
     assert.equal(shown('inheritance-share-calculator', name, { ...state, law: 'unsure' }), false, `${name} law unsure`);
     assert.equal(shown('inheritance-share-calculator', name, { ...state, regime: 'gemeinschaft' }), false, `${name} Gütergemeinschaft`);
+    // With a will the tool stops before the regime and the relatives (ruInheritance checks the will first).
+    assert.equal(shown('inheritance-share-calculator', name, { ...state, will: true }), false, `${name} will`);
+    assert.equal(shown('inheritance-share-calculator', name, { ...state, will: false }), true, `${name} no will`);
   }
+  assert.equal(shown('inheritance-share-calculator', 'regime', { will: true }), false);
+  assert.equal(shown('inheritance-share-calculator', 'regime', {}), true);
+  assert.equal(run('inheritance-share-calculator', { will: true, regime: 'gemeinschaft' }).verdict, 'will');
   assert.ok(t.sourceIds.includes('bgbRelativesShares') && ENGINE_SOURCES.bgbRelativesShares.commercialReuse);
   assert.ok(t.sources.some((s) => /§ 1924 BGB/.test(s.name) && /read on 27 December 2026/.test(s.name)));
   assert.ok(t.sources.some((s) => /§ 1925 BGB/.test(s.name) && /read on 27 December 2026/.test(s.name)));
+  // § 1926 BGB (third order) and the EU Succession Regulation (Articles 21 to 23), read on 27 December 2026.
+  assert.ok(t.sources.some((s) => /§ 1926 BGB/.test(s.name) && /read on 27 December 2026/.test(s.name)));
+  assert.ok(t.sources.some((s) => /650\/2012/.test(s.name) && /21, 22, 23/.test(s.name) && /read on 27 December 2026/.test(s.name)));
+  assert.ok(!JSON.stringify(t).includes('not read for this tool') && !t.limits.some((l) => /Regulation was not read/.test(l)));
+  assert.match(t.terms.notSplit, /§ 1926/);
+  assert.match(t.terms.gemeinschaft, /§ 1482 BGB/);
   assert.ok(!t.method.some((m) => /not read and is not computed/.test(m)));
 });
 
