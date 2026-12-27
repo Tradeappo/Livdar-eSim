@@ -51300,8 +51300,18 @@
       "title": "Frost Date Calculator US: Last and First Freeze Dates | LIVDAR",
       "inputs": [
         {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "station",
           "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "zip",
+          "type": "text",
           "advanced": false
         },
         {
@@ -51321,7 +51331,9 @@
         }
       ],
       "sourceIds": [
-        "nceiNormals"
+        "nceiNormals",
+        "nceiNormalsArchive",
+        "censusGazetteerZcta"
       ],
       "cta": "areas",
       "related": [

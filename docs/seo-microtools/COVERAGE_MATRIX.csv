@@ -910,7 +910,7 @@ QM017,whip-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication Br
 QM018,triathlon-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,walkingTour + pulse,20,pass
 OD001,selic-monetary-correction-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + areas,10,pass
 OD002,sea-temperature-by-month,engine,APPROVED,travel,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,3,stay + pulse,8,pass
-OD003,frost-date-calculator,engine,APPROVED,everyday,low,en,,,,en,WebApplication BreadcrumbList FAQPage,1,areas + move,9,pass
+OD003,frost-date-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,3,areas + move,9,pass
 OD004,school-holidays-by-country,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,3,stay + pulse,8,pass
 OD005,embassy-finder,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,9,pass
 OD006,aurora-viewing-planner,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,11,walkingTour + stay,9,pass
