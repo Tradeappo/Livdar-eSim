@@ -282,3 +282,36 @@ test('statutory pension: the page keeps every result it showed; the new fields a
   assert.ok(!EN.limits.some((l) => /retirement age by year of birth is not checked/.test(l)), 'the old limit is gone');
   assert.deepEqual(checkTool(EN).failed, ['risk.reviewed'], 'only the domain review is missing');
 });
+
+// Survivor pension: the counted income from gross pay or profit with the flat deductions of § 18b (5) SGB IV
+// (40% for employees, 27.5% for civil servants, 39.8% for the self-employed), then the allowance of 1,122.53 EUR
+// and the 40% offset as before.
+test('survivor pension: the counted income from gross pay or profit (§ 18b SGB IV)', () => {
+  const EN = engineToolBySlug('survivor-pension-calculator');
+  const v = (o = {}) => run(EN, o).values;
+  // Employee, 3,000: 3,000 x 0.60 = 1,800.00; above the allowance 1,800 - 1,122.53 = 677.47; 40% = 270.988
+  // -> 270.99; 55% of 1,913.40 = 1,052.37; paid 1,052.37 - 270.99 = 781.38.
+  const w = v({ incomeType: 'wages' });
+  assert.deepEqual([w.counted, w.deductionPct, w.above, w.offset, w.paid], [1800, 40, 677.47, 270.99, 781.38]);
+  // Civil servant, 3,000: x 0.725 = 2,175.00; 1,052.47 above; 420.988 -> 420.99; paid 631.38.
+  const c = v({ incomeType: 'civil' });
+  assert.deepEqual([c.counted, c.deductionPct, c.offset, c.paid], [2175, 27.5, 420.99, 631.38]);
+  // Self-employed, profit 3,000: x 0.602 = 1,806.00; 683.47 above; 273.388 -> 273.39; paid 778.98.
+  const s = v({ incomeType: 'self' });
+  assert.deepEqual([s.counted, s.deductionPct, s.offset, s.paid], [1806, 39.8, 273.39, 778.98]);
+  // At the edge: 1,870.88 x 0.6 = 1,122.528 -> 1,122.53, exactly the allowance: no offset.
+  assert.deepEqual([v({ incomeType: 'wages', grossIncome: 1870.88 }).counted, v({ incomeType: 'wages', grossIncome: 1870.88 }).state], [1122.53, 'noOffset']);
+  // With one orphan child the allowance is 1,360.64: 1,800 - 1,360.64 = 439.36; 175.744 -> 175.74; paid 876.63.
+  assert.equal(v({ incomeType: 'wages', children: 1 }).paid, 876.63);
+  // The default (net income entered) and every worked example show what they showed.
+  assert.deepEqual(shown(EN, run(EN)), ['€701.38', '€1,052.37', '€1,122.53', '€877.47', '€350.99', '€1,913.40', 'Reduced by the income offset', null, null]);
+  assert.deepEqual(EN.examples.map((e) => [e.id, run(EN, e.input).values.paid]), [['base', 701.38], ['child', 796.63], ['low', 1052.37]]);
+  assert.deepEqual(visible(EN, {}), ['basis', 'points', 'sharePct', 'incomeType', 'income', 'children', 'currency']);
+  assert.deepEqual(visible(EN, { incomeType: 'self' }), ['basis', 'points', 'sharePct', 'incomeType', 'grossIncome', 'children', 'currency']);
+  assert.deepEqual([EN.status, EN.riskClass], ['HOLD', 'regulated']);
+  assert.deepEqual(EN.sourceIds, ['sgb4Paragraph18b']);
+  assert.match(ENGINE_SOURCES.sgb4Paragraph18b.refresh, /read 2026-12-27/);
+  assert.ok(EN.method.some((m) => /§ 18b \(5\) SGB IV/.test(m)));
+  assert.ok(!EN.limits.some((l) => /are not applied\. Remarriage/.test(l) && /^Net income is your input/.test(l)), 'the old limit is gone');
+  assert.deepEqual(checkTool(EN).failed, ['risk.reviewed'], 'only the domain review is missing');
+});
