@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728 } from '../lib/tools-engine/families/regrules/engines.js';
 import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
-import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions, rlSeguro, seguroInstalmentCount } from '../lib/tools-engine/families/reglabour/engines.js';
+import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions, rlSeguro, seguroInstalmentCount, PL_INDEX_2026, PL_MIN_PENSION_2026 } from '../lib/tools-engine/families/reglabour/engines.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
@@ -235,4 +235,17 @@ test('seguro-desemprego: instalments by claim and months worked (Lei 7.998/1990,
   assert.equal(t.output.headline.ifNull, 'rule');
   for (const k of ['first4', 'first5', 'firstNone', 'second3', 'second4', 'second5', 'secondNone', 'third3', 'third4', 'third5', 'thirdNone']) assert.ok(t.terms[k], k);
   assert.equal(t.inputs.find((i) => i.name === 'count').default, 'manual');
+});
+
+// ---- Poland pension indexation -----------------------------------------------------------------------
+test('Poland pension: the 2026 index stays (Monitor Polski 2026 poz. 202); the 2027 index is not published and the page says so', () => {
+  held('poland-pension-calculator');
+  // Komunikat of 11 February 2026: 105.3%. ZUS: minimum pension 1,978.49 from 1 March 2026.
+  assert.deepEqual([PL_INDEX_2026, PL_MIN_PENSION_2026], [1.053, 1978.49]);
+  // 3,000 x 1.053 = 3,159.00 (default, unchanged).
+  assert.deepEqual(pick(run('poland-pension-calculator'), ['pension', 'increase']), [3159, 159]);
+  const t = engineToolBySlug('poland-pension-calculator');
+  assert.match(t.limits[0], /1 March 2027 was not published on 27 December 2026/);
+  assert.match(t.limits[0], /Dz\.U\. 2026 poz\. 1018/);
+  assert.ok(t.sources.some((s) => /Monitor Polski 2026 poz\. 202/.test(s.name)));
 });
