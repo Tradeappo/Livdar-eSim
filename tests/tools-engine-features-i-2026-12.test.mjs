@@ -103,3 +103,23 @@ test('stem and leaf plot: too many stem lines has its own message, in every lang
     assert.match(m.too_many_stems, /100/, `${lang}: the limit`);
   }
 });
+
+test('retaining wall: the block depth is checked against the base trench, counts unchanged', () => {
+  const slug = 'retaining-wall-calculator';
+  // 12 in blocks in the default 2 ft trench, and in a 1 ft trench: they fit.
+  assert.deepEqual(run(slug).warnings, []);
+  assert.deepEqual(run(slug, { baseWidth: 1 }).warnings, []);
+  // A 9 in trench under 12 in blocks: they overhang; blocks and gravel stay as they were.
+  const narrow = run(slug, { baseWidth: 0.75 });
+  assert.deepEqual(narrow.warnings, ['trench_narrower_than_block']);
+  assert.equal(narrow.values.result, run(slug).values.result);
+  // A trench of 0 counts no gravel base, so there is nothing to check.
+  assert.deepEqual(run(slug, { baseWidth: 0 }).warnings, []);
+  // Metric: 300 mm deep blocks in a 0.2 m trench, and in the 0.6 m of the metric preset.
+  const metric = { unit: 'metric', length: 6, height: 0.9, blockL: 400, blockH: 150, blockD: 300, baseDepth: 150, drainWidth: 0.3 };
+  assert.deepEqual(run(slug, { ...metric, baseWidth: 0.2 }).warnings, ['trench_narrower_than_block']);
+  assert.deepEqual(run(slug, { ...metric, baseWidth: 0.6 }).warnings, []);
+  assert.match(MESSAGES.trench_narrower_than_block, /block depth/);
+  assert.ok(Object.keys(MESSAGES_L10N).length >= 9);
+  for (const [lang, m] of Object.entries(MESSAGES_L10N)) assert.ok(m.trench_narrower_than_block && m.trench_narrower_than_block !== MESSAGES.trench_narrower_than_block, `${lang}: trench_narrower_than_block`);
+});
