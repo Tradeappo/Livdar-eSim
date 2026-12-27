@@ -340,6 +340,7 @@ function ChartView({ chart, values, fv, lang }) {
           <svg viewBox={`0 0 ${VB} ${VB}`} preserveAspectRatio="none" role="img" aria-label={m.aria} focusable="false">
             {m.yTicks.map((t) => <path key={t.v} d={`M0 ${t.y}H${VB}`} stroke={t.zero ? '#c3cad5' : '#e8ebee'} strokeWidth={t.zero ? 1.5 : 1} style={stroke} />)}
             {m.lines.map((l) => (l.area ? <path key={'a' + l.path} d={l.area} fill={l.color} fillOpacity="0.1" stroke="none" /> : null))}
+            {(m.fills || []).map((a) => <path key={a.path} d={a.d} fill={a.color} fillOpacity={a.opacity} stroke="none" />)}
             {m.marks.map((k) => <path key={'m' + k.path} d={k.d} stroke="#536174" strokeWidth="1.5" strokeDasharray="6 4" style={stroke} />)}
             {m.fit ? <path d={m.fit.d} stroke="#536174" strokeWidth="1.5" strokeDasharray="6 4" style={stroke} /> : null}
             {m.lines.map((l) => (l.d ? <path key={'l' + l.path} d={l.d} stroke={l.color} strokeWidth="2" strokeDasharray={l.dash || undefined} strokeLinejoin="round" strokeLinecap={l.dash === '2 4' ? 'round' : 'butt'} style={stroke} /> : null))}
@@ -374,7 +375,7 @@ function ChartView({ chart, values, fv, lang }) {
         <p className="tk-legend tk-engine-chart-legend">
           {m.legend.map((s) => (
             <span key={s.path}>
-              <svg width="18" height="8" viewBox="0 0 18 8" aria-hidden="true" focusable="false"><path d="M1 4H17" stroke={s.color} strokeWidth="2.5" strokeDasharray={s.dash || undefined} strokeLinecap={s.dash === '2 4' ? 'round' : 'butt'} fill="none" /></svg>
+              <svg width="18" height="8" viewBox="0 0 18 8" aria-hidden="true" focusable="false">{s.opacity ? <rect x="1" width="16" height="8" rx="2" fill={s.color} fillOpacity={s.opacity} /> : <path d="M1 4H17" stroke={s.color} strokeWidth="2.5" strokeDasharray={s.dash || undefined} strokeLinecap={s.dash === '2 4' ? 'round' : 'butt'} fill="none" />}</svg>
               {s.label}
             </span>
           ))}
