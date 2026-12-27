@@ -87,16 +87,15 @@ test('batch 18 tools: HOLD, regulated, quality gate, sources, currency, simulati
   for (const slug of SLUGS) {
     const t = engineToolBySlug(slug);
     assert.ok(t, slug + ' is registered');
-    // late-payment-interest-calculator: 2027 values reviewed on 2026-12-21, its band fix on 2026-12-27. It is
-    // approved on 1 January 2027, when those values come into force (approvals.js); until then it is HOLD with a
-    // recorded domain review. The UK payroll and tax tools stay HOLD (owner rule).
-    const reviewed = slug === 'late-payment-interest-calculator';
-    assert.equal(t.status, 'HOLD', slug + ' is HOLD until its release');
+    // late-payment-interest-calculator: 2027 values reviewed on 2026-12-21, released on 1 January 2027; the UK
+    // payroll and tax tools stay HOLD (owner rule).
+    const released = slug === 'late-payment-interest-calculator';
+    assert.equal(t.status, released ? 'APPROVED' : 'HOLD', slug + ' starts as HOLD');
     assert.equal(t.riskClass, 'regulated', slug);
-    if (reviewed) assert.equal(t.domainReview, true, slug);
+    if (released) assert.equal(t.domainReview, true, slug);
     else assert.notEqual(t.domainReview, true, slug + ': no domain review recorded yet');
     assert.ok(heldOrRecorded(t), slug);
-    assert.deepEqual(checkTool(t, { today: '2026-12-19' }).checks.filter((c) => !c.pass).map((c) => c.id), reviewed ? [] : ['risk.reviewed'], slug);
+    assert.deepEqual(checkTool(t, { today: '2026-12-19' }).checks.filter((c) => !c.pass).map((c) => c.id), released ? [] : ['risk.reviewed'], slug);
     assert.ok(t.sourceIds.length > 0, slug);
     for (const id of t.sourceIds) assert.ok(ENGINE_SOURCES[id]?.commercialReuse, slug + ' ' + id);
     assert.equal(t.simulation, true, slug);
