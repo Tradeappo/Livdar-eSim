@@ -190,7 +190,24 @@ function ListInput({ field, rows, onChange, errorField, t }) {
               const label = `${i.label}`;
               if (i.type === 'select') return <Select key={i.name} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
               if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
-              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} />;
+              // A text or date-time cell is its own input type, as the same field is
+              // outside a list, so a phone opens the keyboard it needs (letters for a
+              // name or a note, the date and time picker for a booking).
+              if (i.type === 'text') {
+                return (
+                  <Field key={i.name} label={label} error={err && t.checkValue}>
+                    {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={i.maxLength || 80} placeholder={i.placeholder} value={row[i.name] || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => set(idx, i.name, e.target.value)} />}
+                  </Field>
+                );
+              }
+              if (i.type === 'datetime-local' || i.type === 'time') {
+                return (
+                  <Field key={i.name} label={label} error={err && t.msg(i.type === 'time' ? 'invalid_time' : 'invalid_datetime')}>
+                    {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type={i.type} value={row[i.name] || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => set(idx, i.name, e.target.value)} />}
+                  </Field>
+                );
+              }
+              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} inputMode={i.type === 'integer' ? 'numeric' : 'decimal'} />;
             })}
           </div>
           <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={t.removeRow(idx + 1)} disabled={rows.length <= min} />
