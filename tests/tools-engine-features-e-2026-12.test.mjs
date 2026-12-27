@@ -451,3 +451,26 @@ test('birdsmouth-cut-calculator: the notch on the plate to scale, with seat, hee
   near(labelOf(f, 'heel').value.n, 1.75); near(labelOf(f, 'seat').value.n, 3.5);
   near(shape(f, 'angle').label.value.n, Math.atan(0.5) * 180 / Math.PI);
 });
+
+test('recessed-lighting-calculator: the ceiling plan to scale with the grid, spacings and wall offsets', () => {
+  const f = run('recessed-lighting-calculator').values.figure;
+  // 5 x 4 m at 300 lx with 800 lm lights: 6,000 lm / 800 = 7.5, so 8 lights, laid out 3 x 3;
+  // spacings 5 / 3 = 1.6667 m and 4 / 3 = 1.3333 m, half of each from the walls.
+  const lights = shape(f, 'dots').points;
+  assert.equal(lights.length, 9);
+  const xs = [...new Set(lights.map((p) => p[0]))].sort((a, b) => a - b);
+  const ys = [...new Set(lights.map((p) => p[1]))].sort((a, b) => a - b);
+  [0.8333, 2.5, 4.1667].forEach((x, i) => near(xs[i], x));
+  [0.6667, 2, 3.3333].forEach((y, i) => near(ys[i], y));
+  const room = shape(f, 'rect');
+  assert.deepEqual([room.at, room.w, room.h], [[0, 0], 5, 4]);
+  const dims = f.shapes.filter((s) => s.type === 'dim');
+  assert.deepEqual(dims.map((d) => d.label.word), ['spacing', 'spacing', 'wall', 'wall']);
+  near(dims[0].label.value.n, 5 / 3); near(dims[1].label.value.n, 4 / 3);
+  near(dims[2].label.value.n, 5 / 6); near(dims[3].label.value.n, 4 / 6);
+  nearPt(dims[2].from, [4.1667, 4]); nearPt(dims[2].to, [5, 4]);
+  // One light in a small room: no spacings, the light in the middle, half the room from each wall.
+  const one = run('recessed-lighting-calculator', { length: 2, width: 1.5, target: 100, lumens: 800 }).values.figure;
+  assert.deepEqual(shape(one, 'dots').points, [[1, 0.75]]);
+  assert.equal(one.shapes.filter((s) => s.type === 'dim').length, 2);
+});
