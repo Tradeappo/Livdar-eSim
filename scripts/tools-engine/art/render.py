@@ -1,7 +1,7 @@
 """Renders the illustration masters of the Toolkit. Free: Blender on the CPU, nothing leaves the machine.
 
     pip install bpy pillow
-    python scripts/tools-engine/art/render.py <folder> [slug ...] [--part 1/2] [--width 800] [--samples 16]
+    python scripts/tools-engine/art/render.py <folder> [slug ...] [--part 1/2] [--width 800] [--samples 8]
     node scripts/tools-engine/import-art.mjs <folder>
 
 Without slugs it renders every scene of the scenes files; a master that is already in the folder is
@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import kit
 from scenes import SCENES
-import scenes_travel, scenes_measure, scenes_home, scenes_science, scenes_money, scenes_physics  # noqa: F401  (they add their scenes to SCENES)
+import scenes_travel, scenes_measure, scenes_home, scenes_science, scenes_money, scenes_physics, scenes_works  # noqa: F401  (they add their scenes to SCENES)
 from PIL import Image, ImageChops
 
 
@@ -41,7 +41,7 @@ def main():
     p.add_argument('slugs', nargs='*')
     p.add_argument('--part', default='1/1')
     p.add_argument('--width', type=int, default=800)
-    p.add_argument('--samples', type=int, default=16)
+    p.add_argument('--samples', type=int, default=8)
     o = p.parse_args()
     unknown = [s for s in o.slugs if s not in SCENES]
     if unknown:

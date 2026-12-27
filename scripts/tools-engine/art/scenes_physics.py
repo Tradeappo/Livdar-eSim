@@ -1,5 +1,4 @@
 """Mechanics, electricity, chemistry, statistics, geometry and number tools: one composition per tool."""
-from kit import _shade
 from props_works import *
 from scenes import scene
 from scenes_measure import at, scene_of
@@ -29,9 +28,9 @@ def push(x0, x1, y, z, r=.06, c=GREEN):
 @scene('friction-calculator')
 def _():
     box(0, 0, .07, 3.2, 1.3, .14, stone('#B9AE9C'), .03)
-    crate(.15, .05, z=.14, s=1.0)
-    push(-1.5, -.65, .05, .6, .09)
-    push(1.45, .85, -.35, .25, .06, RED)
+    wood_crate(.15, .05, z=.14, s=1.0)
+    push(-1.55, -.45, -.05, .62, .09)
+    push(1.5, .8, -.5, .3, .06, RED)
 
 
 scene_of('pressure-calculator', at(dial, .55, .2, s=1.25, needle=60), at(weight, -.85, .1, s=1.45))
@@ -43,7 +42,7 @@ def _():
         tube([(-1.1, y, 0), (-1.1, y, 2.3)], .07, wood())
     cyl(-1.1, 0, 2.2, .26, .34, wood(), .02, (90, 0, 0))
     tube([(-.84, 0, 2.2), (-.84, 0, 1.45)], .025, rubber('#8A6A42'))
-    crate(-.84, -.02, z=.75, s=.75)
+    wood_crate(-.84, -.02, z=.75, s=.75)
     arrow([(.15, 0, .15), (.15, 0, 1.7)], .09)
     ruler(1.05, .2, l=2.2, w=.4, rz=-20)
 
@@ -92,7 +91,7 @@ def _():
 
 
 scene_of('pendulum-calculator', at(pendulum, -.25, .1, s=1.0), at(stopwatch, 1.05, -.5, s=.75))
-scene_of('efficiency-calculator', at(motor, -.45, .25, s=1.15), at(bolt, -1.35, -.45, s=.55), at(bulb, 1.05, .0, s=.75), at(pie, .35, -.75, s=.7, share=.78, c=GREEN, on=GREY))
+scene_of('efficiency-calculator', at(motor, -.45, .25, s=1.15), at(bolt, -1.35, -.45, s=.55), at(bulb, 1.05, .0, s=.75), at(pie, .35, -.75, s=.7, share=.78, c=GREY, on=GREEN))
 
 
 @scene('braking-distance-calculator')
@@ -120,7 +119,7 @@ def _():
 def _():
     seesaw(0, 0, a=9, s=1.15)
     with group(0, 0, .74, (0, 9, 0)):
-        crate(1.2, 0, z=.05, s=.7)
+        wood_crate(1.2, 0, z=.05, s=.7)
         weight(-1.3, 0, z=.05, s=.7)
 
 
@@ -183,12 +182,12 @@ scene_of('carnot-efficiency-calculator', at(steam_engine, 0, .15, s=1.05), at(fl
 
 @scene('doppler-effect-calculator')
 def _():
-    van(-.15, .1, s=1.0, c=RED)
+    van(-.15, .1, s=.72, c=RED)
     m = plastic(BLUE)
     for i, r in enumerate((.35, .55, .75)):
-        tube(arc(1.15, .75, r * .7, r, 55, -55, y=0), .035, m)
+        tube(arc(.95, .6, r * .7, r, 55, -55, y=0), .035, m)
     for i, r in enumerate((.45, .85)):
-        tube(arc(-1.35, .75, r * .7, r, 125, 235, y=0), .035, plastic(ORANGE))
+        tube(arc(-1.2, .6, r * .7, r, 125, 235, y=0), .035, plastic(ORANGE))
 
 
 @scene('redshift-calculator')
@@ -230,7 +229,7 @@ def _():
 
 # ---------- Chemistry ----------
 scene_of('molarity-calculator', at(flask, -.45, .2, s=1.3), at(salt_dish, .85, -.05, s=1.0))
-scene_of('specific-heat-calculator', at(pot, -.4, .25, s=1.1), at(flame, .85, .35, s=.85), at(thermometer, 1.35, -.35, s=.75, c=RED))
+scene_of('specific-heat-calculator', at(pot, -.4, .25, s=1.1), at(thermometer, 1.1, -.05, s=.9, c=RED))
 
 
 @scene('flow-rate-calculator')
@@ -244,12 +243,12 @@ scene_of('concentration-calculator', at(beaker, -1.05, .25, s=.85, fill='#CDEBD8
 scene_of('percent-yield-calculator', at(funnel, -.5, .2, z=.85, s=.95), at(beaker, -.5, .2, s=.8, fill='#8E6FD6', level=.5), at(digital_scale, .85, -.1, s=.95), at(salt_dish, .85, .05, z=.27, s=.55, c=PURPLE))
 scene_of('molality-calculator', at(beaker, -.65, .25, s=1.15), at(digital_scale, .75, .05, s=1.0), at(salt_dish, .75, .2, z=.28, s=.65))
 scene_of('boiling-point-calculator', at(pot, -.35, .2, s=1.25, c=BLUE), at(thermometer, 1.1, .0, s=1.05, c=RED))
-scene_of('mole-fraction-calculator', at(marble_jar, -.35, .2, s=1.25, colours=(BLUE, BLUE, BLUE, ORANGE)), at(pie, 1.0, -.45, s=.85, share=.25, c=ORANGE, on=BLUE))
+scene_of('mole-fraction-calculator', at(marble_jar, -.35, .2, s=1.25, colours=(BLUE, BLUE, BLUE, ORANGE)), at(pie, 1.0, -.45, s=.85, share=.25, c=BLUE, on=ORANGE))
 
 
 @scene('tnt-equivalent-calculator')
 def _():
-    crate(-.65, .3, s=1.15)
+    wood_crate(-.65, .3, s=1.15)
     for i, (x, z) in enumerate(((.5, .17), (.86, .17), (1.22, .17), (.68, .48), (1.04, .48))):
         cyl(x, -.15, z, .165, 1.2, paper('#D9483B'), .02, (90, 0, 0))
     for x in (.34, 1.38):
@@ -378,19 +377,6 @@ scene_of('crosswind-calculator', at(runway, 0, .05, s=1.0), at(light_plane, -.3,
 scene_of('wind-correction-angle-calculator', at(light_plane, -.35, .3, z=.65, s=1.0), at(compass_rose, .85, -.45, s=.95))
 
 
-@prop
-def compass_rose(r=.6):
-    """A round compass lying on the ground, without letters."""
-    cyl(0, 0, .08, r, .16, coin_gold(), .03)
-    cyl(0, 0, .17, r * .88, .02, paper('#FBF3E0'), .005)
-    for i in range(8):
-        a = math.radians(i * 45)
-        k = r * (.72 if i % 2 == 0 else .42)
-        n = (-math.sin(a) * r * .1, math.cos(a) * r * .1)
-        shape([(0, 0), (k * .3 * math.cos(a) + n[0], k * .3 * math.sin(a) + n[1]), (k * math.cos(a), k * math.sin(a)), (k * .3 * math.cos(a) - n[0], k * .3 * math.sin(a) - n[1])], .03, plastic(RED if i == 2 else DARK if i % 2 == 0 else ORANGE), .004, z=.2, rot=(0, 0, 0))
-    ball(0, 0, .23, r * .09, coin_gold())
-
-
 # ---------- Statistics ----------
 @scene('p-value-calculator')
 def _():
@@ -448,7 +434,7 @@ def _():
 
 @scene('empirical-rule-calculator')
 def _():
-    bell_curve(0, .2, s=1.25, bands=((-.5, .5, GREEN), (-1.0, 1.0, BLUE), (-1.5, 1.5, ORANGE)))
+    bell_curve(0, .2, s=1.25, bands=(GREEN, BLUE, ORANGE))
 
 
 scene_of('margin-of-error-calculator', at(target, -.45, .25, s=1.1, off=(.18, .12)), at(caliper, .75, -.45, s=.85))
@@ -519,7 +505,7 @@ def _():
 @scene('winning-percentage-calculator')
 def _():
     trophy(-.35, .2, s=1.15)
-    pie(.95, -.25, s=.95, share=.7, c=GREEN, on=GREY)
+    pie(.95, -.25, s=.95, share=.7, c=GREY, on=GREEN)
 
 
 @scene('birthday-paradox-calculator')
@@ -574,7 +560,7 @@ def _():
 @scene('ellipse-calculator')
 def _():
     p = [(1.35 * math.cos(a), .85 * math.sin(a)) for a in [math.tau * i / 60 for i in range(60)]]
-    shape(p, .16, plastic(MINT), .03, z=.08, rot=(0, 0, 0))
+    shape(p, .16, plastic(MINT), .03, z=.08, rot=(-90, 0, 0))
     tube([(x, y, .17) for x, y in p + p[:1]], .04, plastic(GREEN))
     for x in (-1.05, 1.05):
         cyl(x, 0, .3, .04, .28, steel(), .01)
@@ -594,7 +580,7 @@ def _():
 @scene('annulus-calculator')
 def _():
     n = 64
-    shape([circle(1.2, 0, 0, n), circle(.62, 0, 0, n)[::-1]], .3, plastic(GREEN), .04, z=.15, rot=(0, 0, 0))
+    shape([circle(1.2, 0, 0, n), circle(.62, 0, 0, n)[::-1]], .3, plastic(GREEN), .04, z=.15, rot=(-90, 0, 0))
     ruler(.2, -1.15, l=2.0, w=.35)
 
 
@@ -613,7 +599,7 @@ def _():
     def oval(k, z, c, t=.06):
         r = .8 * k
         p = circle(r, .75, 0, 24, -90, 90) + circle(r, -.75, 0, 24, 90, 270)
-        shape(p, t, c, .01, z=z, rot=(0, 0, 0))
+        shape(p, t, c, .01, z=z, rot=(-90, 0, 0))
     oval(1.25, .05, tex('#C4593B', '#A8472D', .9, 10, .5, 60))
     for k in (1.1, .97):
         r = .8 * k
@@ -625,10 +611,10 @@ def _():
 
 @scene('tube-calculator')
 def _():
-    with group(-.1, .2, .6, (0, 90, 15)):
+    with group(-.1, .3, .6, (0, 90, -28)):
         n = 48
-        shape([circle(.6, 0, 0, n), circle(.42, 0, 0, n)[::-1]], 2.4, tex('#D27A3A', '#B8602A', .35, 4, .1, metal=.8), .02, rot=(0, 0, 0))
-    caliper(.6, -.9, s=.8)
+        shape([circle(.6, 0, 0, n), circle(.42, 0, 0, n)[::-1]], 2.4, tex('#D27A3A', '#B8602A', .35, 4, .1, metal=.8), .02, rot=(-90, 0, 0))
+    caliper(-.3, -.8, s=.8)
 
 
 @scene('frustum-calculator')
@@ -977,7 +963,7 @@ def _():
 @scene('digit-sum-calculator')
 def _():
     blank_tiles(-.35, .4, s=1.0, n=5)
-    arrow([(-.3, -.15, .35), (-.3, -.75, .2)], .05)
+    arrow([(-1.0, -.45, .2), (-.02, -.6, .28)], .05)
     box(.45, -.6, .3, .6, .6, .6, plastic(YELLOW), .08)
 
 
@@ -986,39 +972,6 @@ def _():
     sheet_squares(-.35, .25)
     eraser(.95, -.15, s=.85)
     pencil(.55, -.75, s=1.1)
-
-
-@prop
-def sheet_squares(c='#FBF6EA'):
-    """A squared pad with counters instead of digits: two rows, a line, and the result."""
-    box(0, 0, .08, 2.0, 1.7, .16, paper(c), .02)
-    m = plastic('#A9CBE0')
-    for i in range(1, 8):
-        box(-1 + i * .25, 0, .162, .01, 1.7, .004, m, 0)
-    for i in range(1, 7):
-        box(0, -.85 + i * .243, .162, 2.0, .01, .004, m, 0)
-    for j, (y, cols, col) in enumerate(((.5, (0, 1, 2, 3), GREEN), (.1, (1, 2, 3), ORANGE), (-.5, (0, 1, 3), BLUE))):
-        for i in cols:
-            cyl(-.35 + i * .33, y, .19, .12, .07, plastic(col), .02)
-    box(.15, -.2, .175, 1.5, .04, .03, plastic(DARK), .01)
-
-
-@prop
-def chalkboard_blank():
-    """Column addition with counters: three rows of beads above a line and one row under it."""
-    box(0, .15, 1.15, 2.6, .12, 1.9, tex('#2F6B4C', '#285C41', .9, 8, .2, 60), .02)
-    m = wood()
-    for q in ((0, 1.15 + .97, 2.75, .12), (0, 1.15 - .97, 2.75, .12)):
-        box(q[0], .13, q[1], q[2], .2, q[3], m, .02)
-    for x in (-1.32, 1.32):
-        box(x, .13, 1.15, .12, .2, 2.0, m, .02)
-    for j, (z, cols, col) in enumerate(((1.75, (1, 2, 3), YELLOW), (1.35, (0, 2, 3), ORANGE), (.6, (0, 1, 2, 3), GREEN))):
-        for i in cols:
-            cyl(-.55 + i * .42, .05, z, .13, .08, plastic(col), .02, (90, 0, 0))
-    box(.05, .07, .98, 1.9, .04, .045, plastic(WHITE), .01)
-    plus(-1.0, .03, z=1.15, s=.36, c=WHITE)
-    for x in (-.9, .9):
-        box(x, .35, .1, .2, .7, .2, m, .03)
 
 
 @scene('bit-shift-calculator')
@@ -1086,17 +1039,6 @@ scene_of('musical-note-frequency-calculator', at(piano_keys, -.15, .35, s=1.05),
 scene_of('image-file-size-calculator', at(photo_print, -.45, .3, s=1.15), at(sd_card, .85, -.2, s=1.0))
 
 
-@prop
-def sd_card(c=BLUE):
-    """A memory card standing on a small foot."""
-    with group(0, 0, .1, (-12, 0, 0)):
-        shape([(-.4, 0), (.4, 0), (.4, 1.0), (.2, 1.2), (-.4, 1.2)], .1, plastic(c), .02)
-        shape([(-.3, .12), (.3, .12), (.3, .62), (-.3, .62)], .02, paper(CREAM), .004, y=-.06)
-        for i in range(5):
-            box(-.3 + i * .12, .055, 1.02, .07, .02, .2, coin_gold(), .004)
-    box(0, .02, .06, .95, .4, .12, wood(), .03)
-
-
 scene_of('focal-length-calculator', at(lens, -.35, .2, s=1.15), at(ruler, .55, -.75, l=2.0, w=.35))
 scene_of('exposure-calculator', at(camera_tripod, -.45, .3, s=1.05), at(sun, .95, .35, z=.9, s=.65), at(gauge, .85, -.45, s=.65))
 scene_of('film-exposure-calculator', at(film_roll, -.35, .2, s=1.25), at(sun, 1.05, .4, z=.9, s=.7))
@@ -1160,13 +1102,6 @@ def _():
     cake(1.05, -.25, s=.75)
 
 
-scene_of('grade-percentage-calculator', at(report, -.55, .3, s=1.2), at(pie, .8, .1, s=1.0, share=.85, c=GREEN, on=GREY), at(pencil, .5, -.75, s=1.0))
+scene_of('grade-percentage-calculator', at(report, -.55, .3, s=1.2), at(pie, .8, .1, s=1.0, share=.85, c=GREY, on=GREEN), at(pencil, .5, -.75, s=1.0))
 scene_of('money-weight-calculator', at(digital_scale, -.1, .15, s=1.35), at(banknote, -.35, .3, z=.4, s=.95), coins(.45, .05, 5, .3, .4))
 scene_of('paper-weight-calculator', at(digital_scale, -.1, .15, s=1.4), at(ream, -.1, .25, z=.4, s=1.0))
-
-
-@prop
-def ream():
-    """A stack of paper sheets."""
-    for i in range(12):
-        box(.01 * ((i * 7) % 5 - 2), .01 * ((i * 3) % 5 - 2), .02 + i * .045, 1.35, .98, .04, paper('#F6EBD3' if i % 2 else '#FBF3E0'), .004)

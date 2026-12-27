@@ -21,7 +21,7 @@ def brick_wall(cols=5, rows=6, c=BRICK, step=0, bw=.5, bh=.24, top=None):
             f = rnd.uniform(.85, 1.12)
             box((x + x1) / 2, 0, (j + .5) * bh, x1 - x - .03, .36, bh - .03, stone(_shade(c, f)), .018)
             x = x1
-        box(-cut / 2, 0, (j + .5) * bh, w - cut - .03, .31, bh, joint, 0)
+        box(-cut / 2, 0, (j + .5) * bh, w - cut - .08, .31, bh, joint, 0)
     if top:
         box(0, 0, rows * bh + .05, w + .1, .46, .1, stone(top), .02)
 
@@ -1104,3 +1104,122 @@ def lined_wall():
         box(0, -.08, z, 1.32, .14, .12, plastic(WHITE), .02)
     box(0, -.04, 1.05, 1.1, .04, 1.1, pane('#A9DCF2'), 0)
     tube([(-.69, -.08, .4), (-.69, -.08, 1.72)], .028, plastic(GREEN))
+
+
+@prop
+def compass_rose(r=.6):
+    """A round compass lying on the ground, without letters."""
+    cyl(0, 0, .08, r, .16, coin_gold(), .03)
+    cyl(0, 0, .17, r * .88, .02, paper('#FBF3E0'), .005)
+    for i in range(8):
+        a = math.radians(i * 45)
+        k = r * (.72 if i % 2 == 0 else .42)
+        n = (-math.sin(a) * r * .1, math.cos(a) * r * .1)
+        shape([(0, 0), (k * .3 * math.cos(a) + n[0], k * .3 * math.sin(a) + n[1]), (k * math.cos(a), k * math.sin(a)), (k * .3 * math.cos(a) - n[0], k * .3 * math.sin(a) - n[1])], .03, plastic(RED if i == 2 else DARK if i % 2 == 0 else ORANGE), .004, z=.2, rot=(-90, 0, 0))
+    ball(0, 0, .23, r * .09, coin_gold())
+
+
+@prop
+def sheet_squares(c='#FBF6EA'):
+    """A squared pad with counters instead of digits: two rows, a line, and the result."""
+    box(0, 0, .08, 2.0, 1.7, .16, paper(c), .02)
+    m = plastic('#A9CBE0')
+    for i in range(1, 8):
+        box(-1 + i * .25, 0, .162, .01, 1.7, .004, m, 0)
+    for i in range(1, 7):
+        box(0, -.85 + i * .243, .162, 2.0, .01, .004, m, 0)
+    for j, (y, cols, col) in enumerate(((.5, (0, 1, 2, 3), GREEN), (.1, (1, 2, 3), ORANGE), (-.5, (0, 1, 3), BLUE))):
+        for i in cols:
+            cyl(-.35 + i * .33, y, .19, .12, .07, plastic(col), .02)
+    box(.15, -.2, .175, 1.5, .04, .03, plastic(DARK), .01)
+
+
+@prop
+def chalkboard_blank():
+    """Column addition with counters: three rows of beads above a line and one row under it."""
+    box(0, .15, 1.15, 2.6, .12, 1.9, tex('#2F6B4C', '#285C41', .9, 8, .2, 60), .02)
+    m = wood()
+    for q in ((0, 1.15 + .97, 2.75, .12), (0, 1.15 - .97, 2.75, .12)):
+        box(q[0], .13, q[1], q[2], .2, q[3], m, .02)
+    for x in (-1.32, 1.32):
+        box(x, .13, 1.15, .12, .2, 2.0, m, .02)
+    for j, (z, cols, col) in enumerate(((1.75, (1, 2, 3), YELLOW), (1.35, (0, 2, 3), ORANGE), (.6, (0, 1, 2, 3), GREEN))):
+        for i in cols:
+            cyl(-.55 + i * .42, .05, z, .13, .08, plastic(col), .02, (90, 0, 0))
+    box(.05, .07, .98, 1.9, .04, .045, plastic(WHITE), .01)
+    plus(-1.0, .03, z=1.15, s=.36, c=WHITE)
+    for x in (-.9, .9):
+        box(x, .35, .1, .2, .7, .2, m, .03)
+
+
+@prop
+def sd_card(c=BLUE):
+    """A memory card standing on a small foot."""
+    with group(0, 0, .1, (-12, 0, 0)):
+        shape([(-.4, 0), (.4, 0), (.4, 1.0), (.2, 1.2), (-.4, 1.2)], .1, plastic(c), .02)
+        shape([(-.3, .12), (.3, .12), (.3, .62), (-.3, .62)], .02, paper(CREAM), .004, y=-.06)
+        for i in range(5):
+            box(-.3 + i * .12, .055, 1.02, .07, .02, .2, coin_gold(), .004)
+    box(0, .02, .06, .95, .4, .12, wood(), .03)
+
+
+@prop
+def ream():
+    """A stack of paper sheets."""
+    for i in range(12):
+        box(.01 * ((i * 7) % 5 - 2), .01 * ((i * 3) % 5 - 2), .02 + i * .045, 1.35, .98, .04, paper('#F6EBD3' if i % 2 else '#FBF3E0'), .004)
+
+
+@prop
+def gear(r=.5, c='#8A939A', teeth=12, t=.16):
+    out = []
+    for i in range(teeth):
+        a = math.tau * i / teeth
+        w = math.tau / teeth
+        for k, q in ((-.3, 1), (-.18, 1.2), (.18, 1.2), (.3, 1)):
+            out.append((q * r * math.cos(a + k * w), 1.2 * r + q * r * math.sin(a + k * w)))
+    shape([out, circle(r * .35, 0, 1.2 * r, 30)[::-1]], t, tex(c, _shade(c, .85), .3, 4, .05, metal=.7), .015)
+
+
+@prop
+def odometer(n=6):
+    """Counter wheels with colours instead of digits."""
+    box(0, .05, .35, n * .36 + .3, .4, .7, plastic(DARK), .08)
+    for i in range(n):
+        x = (i - (n - 1) / 2) * .36
+        cyl(x, -.08, .35, .26, .32, plastic(WHITE if i < n - 1 else ORANGE), .02, (0, 90, 0))
+        box(x, -.345, .35, .17, .012, .2, plastic(COLOURS[i % 6] if i < n - 1 else WHITE), .04)
+
+
+@prop
+def wood_crate(k=1.0):
+    """A closed wooden box with a frame and a diagonal board on each side."""
+    m, f = planks('#D9A464', '#B9793F'), wood('#B97F48', '#8A5A2F')
+    box(0, 0, k / 2, k * .94, k * .94, k * .94, m, .01)
+    e, t = k / 2 - .06, .13
+    for a in (-e, e):
+        for b in (-e, e):
+            box(a, b, k / 2, t, t, k, f, .015)
+        for z in (.065, k - .065):
+            box(0, a, z, 2 * e - t, t, t, f, .01)
+            box(a, 0, z, t, 2 * e - t, t, f, .01)
+    d = 1.05 * k
+    box(0, -k / 2 + .02, k / 2, d, .05, .12, f, .01, (0, -45, 0))
+    box(k / 2 - .02, 0, k / 2, .05, d, .12, f, .01, (45, 0, 0))
+
+
+@prop
+def fishing_reel(c=GREEN):
+    """A spinning reel under a piece of rod, with a full spool of line."""
+    cork = tex('#D9B27C', '#B98A52', .9, 14, .4, 60)
+    cyl(0, 0, 1.75, .1, 2.6, plastic(DARK), .02, (0, 90, 0))
+    cyl(-1.0, 0, 1.75, .14, .8, cork, .05, (0, 90, 0))
+    box(0, 0, 1.6, .7, .16, .1, steel(), .03)
+    tube(smooth([(0, 0, 1.58), (-.03, 0, 1.3), (-.12, 0, .95)], 7, False), .09, plastic(c))
+    ball(-.2, 0, .8, .32, plastic(c), (1.15, .9, 1))
+    for x, r, h, m in ((.2, .36, .08, steel()), (.45, .3, .46, tex('#BFE3C8', '#9FCFAB', .5, 40, .5, 90)), (.72, .38, .09, coin_gold()), (.8, .12, .12, plastic(DARK))):
+        cyl(x, 0, .8, r, h, m, .02, (0, 90, 0))
+    tube([(.2, .44 * math.cos(a), .8 + .44 * math.sin(a)) for a in [math.radians(d) for d in range(-100, 101, 10)]], .025, steel())
+    tube([(-.2, -.25, .8), (-.2, -.55, .8), (-.2, -.6, .4)], .04, steel())
+    cyl(-.2, -.72, .4, .09, .28, cork, .03, (90, 0, 0))
+    tube(smooth([(.45, -.3, .8), (.95, -.3, 1.2), (1.3, 0, 1.6)], 7, False), .008, plastic(WHITE))

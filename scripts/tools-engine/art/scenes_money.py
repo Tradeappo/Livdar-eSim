@@ -3,7 +3,7 @@ from props_works import *
 from kit import _mesh, _shade
 from scenes import scene
 from scenes_measure import at, scene_of
-from scenes_travel import on_balance, swap
+from scenes_travel import on_balance
 
 
 def cal(x, y, *cells, **o):
@@ -506,17 +506,6 @@ def _():
     arrow([(.3, -.7, .22), (-.25, -.7, .22)], .045, plastic(ORANGE))
 
 
-@prop
-def gear(r=.5, c='#8A939A', teeth=12, t=.16):
-    out = []
-    for i in range(teeth):
-        a = math.tau * i / teeth
-        w = math.tau / teeth
-        for k, q in ((-.3, 1), (-.18, 1.2), (.18, 1.2), (.3, 1)):
-            out.append((q * r * math.cos(a + k * w), 1.2 * r + q * r * math.sin(a + k * w)))
-    shape([out, circle(r * .35, 0, 1.2 * r, 30)[::-1]], t, tex(c, _shade(c, .85), .3, 4, .05, metal=.7), .015)
-
-
 # ---------- Property ----------
 scene_of('cap-rate-calculator', at(apartments, -.5, .4, s=.95), at(percent, .95, -.1, s=.85), coins(.25, -.75, 5, .36))
 
@@ -559,16 +548,6 @@ def _():
     road(0, .3, l=3.8, w=1.35)
     car(-.25, .3, z=.07, s=.9, c=GREEN)
     odometer(.35, -.8, s=1.05)
-
-
-@prop
-def odometer(n=6):
-    """Counter wheels with colours instead of digits."""
-    box(0, .05, .35, n * .36 + .3, .4, .7, plastic(DARK), .08)
-    for i in range(n):
-        x = (i - (n - 1) / 2) * .36
-        cyl(x, -.08, .35, .26, .32, plastic(WHITE if i < n - 1 else ORANGE), .02, (0, 90, 0))
-        box(x, -.345, .35, .17, .012, .2, plastic(COLOURS[i % 6] if i < n - 1 else WHITE), .04)
 
 
 scene_of('miles-per-year-calculator', at(car, -.45, .45, s=.95, c=RED), cal(1.0, .15, (1, 1), s=.85), at(odometer, .1, -.75, s=1.0))
@@ -653,9 +632,9 @@ def _():
 
 @scene('portfolio-beta-calculator')
 def _():
-    basket(-.3, .15, s=1.3)
+    mixing_bowl(-.3, .15, s=1.3, fill=None)
     for x, y, s, c in ((-.6, .05, .75, '#EFC8A0'), (-.1, .1, .95, '#F4E7CF'), (.2, .25, .7, '#D9A77A'), (-.4, .4, .85, '#F4E7CF'), (.05, -.1, .6, '#EFC8A0')):
-        egg(x, y, z=.72, s=s, c=c)
+        egg(x, y, z=.62, s=s, c=c)
     weight(1.1, -.35, s=.9)
     weight(1.55, .0, s=.6)
 
