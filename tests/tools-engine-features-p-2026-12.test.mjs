@@ -5,7 +5,7 @@
 // example named in the comment next to it), never read back from the engine.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728 } from '../lib/tools-engine/families/regrules/engines.js';
+import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728, PLUSVALIA_MAX_COEF, PLUSVALIA_TABLE_FROM } from '../lib/tools-engine/families/regrules/engines.js';
 import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
 import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions, rlSeguro, seguroInstalmentCount, PL_INDEX_2026, PL_MIN_PENSION_2026 } from '../lib/tools-engine/families/reglabour/engines.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
@@ -248,4 +248,20 @@ test('Poland pension: the 2026 index stays (Monitor Polski 2026 poz. 202); the 2
   assert.match(t.limits[0], /1 March 2027 was not published on 27 December 2026/);
   assert.match(t.limits[0], /Dz\.U\. 2026 poz\. 1018/);
   assert.ok(t.sources.some((s) => /Monitor Polski 2026 poz\. 202/.test(s.name)));
+});
+
+// ---- Spain plusvalía municipal --------------------------------------------------------------------------
+test('plusvalía: the maximum coefficients of RDL 29/2026, art. 10, convalidated on 12 November 2026; no 2027 table published', () => {
+  held('plusvalia-municipal-calculator');
+  // RDL 29/2026, art. 10 (BOE-A-2026-20823), with effect from 1 December 2026, the same table as the consolidated
+  // article 107.4: under 1 year 0.17; 1 to 20 years and more as listed.
+  assert.deepEqual(PLUSVALIA_MAX_COEF, [0.17, 0.16, 0.16, 0.17, 0.17, 0.19, 0.21, 0.23, 0.24, 0.25, 0.22, 0.18, 0.14, 0.12, 0.11, 0.11, 0.11, 0.11, 0.13, 0.20, 0.30]);
+  assert.equal(PLUSVALIA_TABLE_FROM, '2026-12-01');
+  // Default: 50,000 x 0.22 (10 full years) = 11,000; x 30% = 3,300 (unchanged).
+  assert.equal(run('plusvalia-municipal-calculator').tax, 3300);
+  const t = engineToolBySlug('plusvalia-municipal-calculator');
+  assert.match(t.limits[0], /convalidated on 12 November 2026/);
+  assert.match(t.limits[0], /no table for 2027 had been published on 27 December 2026/);
+  assert.ok(t.sources.some((s) => /BOE-A-2026-23755/.test(s.name)) && t.sources.some((s) => /BOE-A-2026-20823/.test(s.name)));
+  assert.doesNotMatch(t.inputs.find((i) => i.name === 'coefSource').hint, /not confirmed/);
 });
