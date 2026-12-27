@@ -142,6 +142,25 @@ regulated tool that this release re-publishes, it applies alone to a1217f36, and
 It joins only as its own commit, handed over by 30 December 12:00 UTC, after a non-author domain review recorded in
 domain-reviews.js. Otherwise it ships with Wave 13.
 
+## Late-payment band fix (27 December 2026): taken
+
+- dca9300a (compliance audit session, parent a1217f36), merged in ecb1cf83: the s. 5A fixed sum is tested on the
+  debt in pounds. The engine hunks are byte for byte the late-payment hunks of e0083499. 3 files: the engine, this
+  tool's spec (GBP default, the ukGbpOnly term, the method sentence, two limits sentences, EUR in the eu and deB2b
+  examples) and tests/tools-engine-late-payment-bands.test.mjs (5 tests).
+- Non-author domain review, recorded in b29feb2c: section 5A (2) read again on legislation.gov.uk (less than 1,000
+  pounds: 40; 1,000 or more but less than 10,000: 70; 10,000 or more: 100; nothing on other currencies); the ECB data
+  portal gives 0.83848 GBP per EUR on 17 December 2026, the value in data/fx-rates.js. Engine runs: 10,000 GBP gives
+  100; 10,000 EUR = 8,384.80 GBP gives 70; 1,000 EUR = 838.48 GBP gives 40; 1,000 GBP gives 70; 999.99 GBP gives 40;
+  11,926.40 EUR = 10,000.05 GBP gives 100; 5,000 USD = 3,914.11 GBP gives 70; AED gives no band (ukGbpOnly); EU and
+  DE still EUR 40. The limits sentence on the conversion day was asked for in this review. The domain review test
+  pinned source read dates to 20, 21 or 24 December; it now accepts any written date.
+- Checks on b29feb2c: `npm test` 3,723 tests, 3,709 pass, 0 fail, 14 skipped; every generator `--check` up to date
+  (only QUALITY_REGISTRY.csv changed, the record date); dash check 0; strategic data gate 0 (2 baselined Atlas).
+  Production export: 1314 pages, verify-toolkit-artifact 0 findings; against the a1217f36 export 0 pages added or
+  removed, 0 head and 0 JSON-LD differences, visible body text changed on one page (late-payment: the default
+  amounts in £ instead of €).
+
 ## Steps for the deploy on or after 1 January 2027
 
 1. Re-check the values on the official pages, on or after 1 January 2027:
@@ -168,6 +187,8 @@ domain-reviews.js. Otherwise it ships with Wave 13.
    through the migration session (the only deployer).
 8. After the deploy: live check of the two pages, of the 13 embed URLs (EMBEDS.md, "Live check after the deploy")
    and of a HOLD sample, consent check, one sitemap resubmission,
+   on the late-payment page also the band fix: the default (10,000 GBP, UK) shows £295.89 and GBP 100, and 10,000
+   EUR under the UK rule names 8,384.80 GBP and gives GBP 70,
    a release note, and the same commits on the integration branch.
 
 ## Rollback
