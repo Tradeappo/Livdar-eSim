@@ -917,3 +917,13 @@ test('chart: where two series meet, the points of the first series are drawn on 
   const amber = html.lastIndexOf('stroke="#d97706" stroke-width="8"');
   assert.ok(blue > 0 && amber > 0 && blue > amber);
 });
+
+test('revenue growth calculator: revenue against the compound growth path', () => {
+  const v = run('revenue-growth-calculator');
+  assert.deepEqual(shown('revenue-growth-calculator', v), ['12.7498', '16.2162', '43.3333', '12.7819', '12.7498', '520000', '3']);
+  // CAGR from 1.2m to 1.72m in 3 steps: (1.72 / 1.2)^(1/3) - 1 = 12.75%.
+  const g = Math.cbrt(1720000 / 1200000);
+  assert.deepEqual(v.rows.map((r) => r.trend), [1200000, Math.round(1200000 * g * 100) / 100, Math.round(1200000 * g * g * 100) / 100, 1720000]);
+  const m = chartModel(toolOf('revenue-growth-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.deepEqual(m.legend.map((s) => s.label), ['Revenue', 'At the compound growth rate']);
+});
