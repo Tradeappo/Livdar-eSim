@@ -1029,3 +1029,10 @@ test('home equity loan calculator: the schedule is shown under the payments by t
   assert.ok(none.includes('aria-label="Home Equity Loan Calculator"'));
   assert.ok(!none.includes('Repayment schedule by year'));
 });
+
+test('further result tables: the figure may be narrower than its table, which then scrolls inside it', () => {
+  // A grid item keeps its content's width unless its min-width is 0: without
+  // this rule a wide further table widened the whole result past a phone screen.
+  assert.match(read('app/toolkit.css'), /\.tk \.tk-result > \.tk-engine-bars \{ min-width: 0; \}/);
+  assert.match(read('app/toolkit.css'), /\.tk-engine-table-wrap \{ overflow-x: auto;/);
+});
