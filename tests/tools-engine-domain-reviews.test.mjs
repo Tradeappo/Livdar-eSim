@@ -45,7 +45,8 @@ test('domain reviews: every record names a regulated HOLD page tool, with date, 
     assert.ok(r.sources.length > 0 || (r.note || '').length > 20, `${slug}: sources, or a note saying why there is none`);
     for (const s of r.sources) {
       assert.match(s.url, /^https:\/\//, slug);
-      assert.match(s.name, /read on 2[014] December 2026/, slug);
+      // Every source says on which day it was read (a later review reads again on a later day).
+      assert.match(s.name, /read on \d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d/, slug);
     }
     assert.equal(t.domainReview, true, slug);
     assert.equal(t.domainReviewedOn, r.date, slug);
