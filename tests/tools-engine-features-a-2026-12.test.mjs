@@ -892,3 +892,14 @@ test('bike commute savings calculator: net saving chart crossing zero at the pay
   assert.equal(never.running, undefined);
   assert.equal(chartModel(toolOf('bike-commute-savings-calculator').output.chart, never, fmtIn('en'), 'en'), null);
 });
+
+test('future salary calculator: salary year by year, in today’s money too', () => {
+  const v = run('future-salary-calculator');
+  assert.deepEqual(shown('future-salary-calculator', v).map((x) => Number(x).toFixed(2)), ['67195.82', '52493.27', '17195.82', '34.39', '4.99', '5599.65', '573193.97']);
+  assert.deepEqual(v.first, { year: 0, salary: 50000, real: 50000 });
+  // 50,000 with 3% raises: after 5 years 50,000 x 1.03^5, worth that / 1.025^5 today.
+  near(v.rows[4].salary, 50000 * 1.03 ** 5, 1e-6, 'salary after 5 years');
+  near(v.rows[4].real, (50000 * 1.03 ** 5) / 1.025 ** 5, 1e-6, 'in today’s money');
+  const m = chartModel(toolOf('future-salary-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.equal(m.aria, 'Salary: €50,000.00 (Year 0), €67,195.82 (Year 10). In today’s money: €50,000.00 (Year 0), €52,493.27 (Year 10).');
+});
