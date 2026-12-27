@@ -97,3 +97,29 @@ test("pascals-triangle-generator: every row asked for is drawn, readable, in a b
   assert.equal(d.coefficient, '35');
   assert.equal(d.rule, 'C(7, 3) = C(6, 2) + C(6, 3) = 15 + 20 = 35');
 });
+
+// ---- hex-color-converter: a colour picker in the result ----------------------------------------------
+
+test('hex-color-converter: the colour picker shows the result colour and writes into the colour input', () => {
+  const t = tool('hex-color-converter');
+  // The picker names the tool's own text input and the HEX result it shows.
+  assert.deepEqual(t.output.picker, { input: 'color', path: 'headline', label: 'Pick a colour' });
+  assert.equal(t.inputs.find((f) => f.name === t.output.picker.input).type, 'text');
+  // The browser's colour control takes #rrggbb only: every way of typing a colour gives one.
+  for (const color of ['#1E90FF', '#abc', 'rgb(30, 144, 255)', 'hsl(210, 100%, 56%)', 'cmyk(88%, 44%, 0%, 0%)', '30, 144, 255']) {
+    assert.match(run('hex-color-converter', { color }).values.headline, /^#[0-9A-F]{6}$/, color);
+  }
+  // A colour picked (the control gives lower case, the page writes upper case) is read back as
+  // itself: #FF7F50 is FF = 255, 7F = 127, 50 = 80.
+  for (const picked of ['#ff7f50', '#FF7F50']) {
+    const v = run('hex-color-converter', { color: picked }).values;
+    assert.equal(v.headline, '#FF7F50');
+    assert.equal(v.rgb, 'rgb(255, 127, 80)');
+  }
+  // The default run keeps its headline and stats.
+  const d = run('hex-color-converter').values;
+  assert.equal(d.headline, '#1E90FF');
+  assert.equal(d.rgb, 'rgb(30, 144, 255)');
+  assert.equal(d.contrastWhite, '3.23:1');
+  assert.equal(d.contrastBlack, '6.48:1');
+});

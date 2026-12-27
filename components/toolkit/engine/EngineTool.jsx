@@ -552,7 +552,22 @@ function TonePlayer({ spec, data }) {
   return <button type="button" className="tk-btn tk-btn-ghost" onClick={playing ? stop : play}>{playing ? spec.stop : spec.label}</button>;
 }
 
-function ResultView({ tool, result, t, hidden = false }) {
+// A colour picker in the result (output.picker: { input, path, label }): the
+// browser's own colour control, with its label, showing the colour of the
+// result (path, a #RRGGBB value) and writing the colour picked into the input
+// it names, as typing there would, so the page works out the new result.
+function ColourPicker({ spec, value, onPick }) {
+  const id = `tk-pick-${spec.input}`;
+  const hex = /^#[0-9a-f]{6}$/i.test(String(value)) ? String(value).toLowerCase() : '#000000';
+  return (
+    <Field label={spec.label} id={id}>
+      <input id={id} type="color" value={hex} onChange={(e) => onPick(e.target.value.toUpperCase())} />
+    </Field>
+  );
+}
+
+// `onInput(name)` sets an input as the form does (output.picker writes one).
+function ResultView({ tool, result, t, hidden = false, onInput = null }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = outputFor(tool.output, result.input);
@@ -575,6 +590,7 @@ function ResultView({ tool, result, t, hidden = false }) {
       {o.chart ? <ChartView chart={o.chart} values={values} fv={fv} lang={t.lang} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.figure ? <FigureView figure={o.figure} values={values} fv={fv} lang={t.lang} /> : null}
+      {o.picker && onInput ? <ColourPicker spec={o.picker} value={pick(values, o.picker.path)} onPick={onInput(o.picker.input)} /> : null}
       {o.tones ? <TonePlayer spec={o.tones} data={pick(values, o.tones.path)} /> : null}
       {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
       {(o.tables || []).filter((tb) => tableShown(tb, values)).map((tb) => (
@@ -746,7 +762,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
           <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
         </div>
       ) : null}
-      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} /> : null}
+      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} onInput={set} /> : null}
       {shownResult && shownResult.ok && tool.output.headline?.format === 'money' && shownResult.input.currency ? (
         <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} />
       ) : null}
