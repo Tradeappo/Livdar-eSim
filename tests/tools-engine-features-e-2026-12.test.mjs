@@ -109,6 +109,35 @@ test('figure model: a label that would cover a line or another label takes a fre
   assert.match(cm.aria, /y = 2/);
 });
 
+test('figure model: a label beside a slanted side sits straight out from it, clear of the line', () => {
+  // A side at 60° from (0, 0) to (5, 8.66); its outward normal (-0.866, 0.5) puts the label up
+  // and to the left: the middle of the label lies on the normal through the anchor, and its
+  // nearest corner (lower right) is the gap away from the side.
+  const side = [[0, 0], [5, 5 * Math.sqrt(3)]];
+  const data = figure({ shapes: [{ type: 'line', from: side[0], to: side[1] }], labels: [{ at: [2.5, 2.5 * Math.sqrt(3)], dir: [-Math.sqrt(3) / 2, 0.5], gap: 5, text: 'a', value: 10, format: 'num0' }] });
+  const m = figureModel(SPEC, data, en);
+  const l = m.labels[0];
+  assert.equal(l.dir, 'c');
+  // Offset (px, y down) along the normal: [-0.866, -0.5] times (gap + w/2 x 0.866 + h/2 x 0.5).
+  assert.ok(l.dx < 0 && l.dy < 0);
+  near(l.dy / l.dx, 0.5 / (Math.sqrt(3) / 2), 1e-2);
+});
+
+test('figure model: a narrow angle marked beside puts its label next to its arc, outside the angle', () => {
+  // A 20° angle at (10, 0) between the level line to (0, 0) and the slope up to (0, 3.64);
+  // beside the level side, the label sits under that side (y down positive), left of the corner.
+  const data = figure({ shapes: [
+    { type: 'line', from: [10, 0], to: [0, 0], style: 'guide' },
+    { type: 'line', from: [10, 0], to: [0, 10 * Math.tan(20 * Math.PI / 180)] },
+    { type: 'angle', at: [10, 0], from: [0, 0], to: [0, 10 * Math.tan(20 * Math.PI / 180)], near: true, beside: 'from', label: { value: 20, format: 'num0', style: 'small' } },
+  ] });
+  const m = figureModel(SPEC, data, en);
+  const l = m.labels[0];
+  assert.equal(l.dir, 'c');
+  assert.ok(l.dx < 0, 'left of the corner');
+  assert.ok(l.dy > 0, 'below the level side');
+});
+
 test('figure model: a label with a leader gets a thin line from the point it names', () => {
   const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
   const m = figureModel(SPEC, data, en);
