@@ -202,3 +202,83 @@ test('parental benefit: the page keeps every result it showed, and the gross pay
   assert.ok(EN.method.some((m) => /ElterngeldPlus/.test(m)));
   assert.deepEqual(checkTool(EN).failed, ['risk.reviewed'], 'only the domain review is missing');
 });
+
+// Statutory pension: the start from a date of birth (§ 235 SGB VI, the BMAS table of retirement ages; § 77 SGB VI
+// as the BMAS states it: 0.3% less a month early, 0.5% more a month late) and the net pension after the health and
+// care contributions of a compulsorily insured pensioner at the 2026 rates (BMG, BMAS).
+test('statutory pension: the regular age and the months early or late from a date of birth', () => {
+  const EN = engineToolBySlug('statutory-pension-calculator');
+  const birth = (b, start, o = {}) => run(EN, { ageFrom: 'birth', birth: b, start, ...o }).values;
+  // Born 15 July 1964: 67, completed at the end of 14 July 2031, so the pension runs from 1 August 2031.
+  const a = birth('1964-07-15', '2031-08-01');
+  assert.deepEqual([a.regularFrom, a.regularAge, a.startTiming, a.startMonths, a.earliestFrom, a.startCheck, a.monthly],
+    ['2031-08-01', [67, 0, 0], 'regular', 0, '2027-08-01', 'regularOrLate', 1913.4]);
+  // Born on the 1st: 67 is completed at the end of 30 June 2031, so July (BGB §§ 187 and 188); 63 likewise.
+  const first = birth('1964-07-01', '2031-07-01');
+  assert.deepEqual([first.regularFrom, first.earliestFrom, first.startMonths], ['2031-07-01', '2027-07-01', 0]);
+  // At 63, 48 months early: 1 - 48 x 0.003 = 0.856 (the BMAS table: born 1964, from 63, 14.4% less);
+  // 45 x 0.856 = 38.52 points x 42.52 = 1,637.8704 -> 1,637.87.
+  const early = birth('1964-07-15', '2027-08-01');
+  assert.deepEqual([early.startTiming, early.startMonths, early.factor, early.personal, early.monthly, early.startCheck], ['early', 48, 0.856, 38.52, 1637.87, 'earlyOk']);
+  // Any day of the start month counts as the month; one month before 63 is flagged.
+  assert.equal(birth('1964-07-15', '2027-08-20').startMonths, 48);
+  assert.equal(birth('1964-07-15', '2027-07-01').startCheck, 'beforeEarliest');
+  // Born 20 May 1958: 66, from 1 June 2024; from 63 that is 36 months early, 10.8% less (BMAS table): 0.892.
+  const y58 = birth('1958-05-20', '2021-06-01');
+  assert.deepEqual([y58.regularFrom, y58.regularAge, y58.startMonths, y58.factor], ['2024-06-01', [66, 0, 0], 36, 0.892]);
+  // Born 10 March 1960: 66 and 4 months, from 1 August 2026; a start in January 2027 is 5 months late:
+  // 1 + 5 x 0.005 = 1.025; 45 x 1.025 = 46.125 x 42.52 = 1,961.235 -> 1,961.24.
+  const late = birth('1960-03-10', '2027-01-01');
+  assert.deepEqual([late.regularAge, late.regularFrom, late.startTiming, late.startMonths, late.factor, late.monthly], [[66, 4, 0], '2026-08-01', 'late', 5, 1.025, 1961.24]);
+  // The staircase edges: 1946 still 65 (from 1 January 2012 for a birth on 31 December 1946), 1947 adds a month.
+  assert.deepEqual([birth('1946-12-31', '2012-01-01').regularAge, birth('1946-12-31', '2012-01-01').regularFrom], [[65, 0, 0], '2012-01-01']);
+  assert.deepEqual([birth('1947-01-15', '2012-03-01').regularAge, birth('1947-01-15', '2012-03-01').regularFrom], [[65, 1, 0], '2012-03-01']);
+  // 29 February: no 29 February in 2031 or 2027, so the age is completed at the end of February; pay from March.
+  assert.deepEqual([birth('1964-02-29', '2031-03-01').regularFrom, birth('1964-02-29', '2031-03-01').earliestFrom], ['2031-03-01', '2027-03-01']);
+  // In this mode the statutory 0.3% and 0.5% apply, whatever the hidden manual fields hold.
+  assert.equal(birth('1964-07-15', '2027-08-01', { earlyPct: 1 }).factor, 0.856);
+  fails(EN, { ageFrom: 'birth', birth: '1929-12-31' });
+  fails(EN, { ageFrom: 'birth', birth: '1964-07-15', start: '2041-09-01' }); // 121 months late
+});
+
+test('statutory pension: the net pension after health and care insurance (KVdR, 2026 rates)', () => {
+  const EN = engineToolBySlug('statutory-pension-calculator');
+  const v = (o = {}) => run(EN, o).values;
+  // 1,913.40: health 7.3% + 2.9% / 2 = 8.75% -> 167.4225 -> 167.42; care 3.6% -> 68.8824 -> 68.88;
+  // 1,913.40 - 167.42 - 68.88 = 1,677.10.
+  assert.deepEqual([v().kvShare, v().healthContrib, v().careRate, v().careContrib, v().net], [8.75, 167.42, 3.6, 68.88, 1677.1]);
+  // Childless: 4.2% -> 80.3628 -> 80.36; net 1,665.62.
+  assert.deepEqual([v({ care: 'childless' }).careContrib, v({ care: 'childless' }).net], [80.36, 1665.62]);
+  // Two children under 25 counted from the second: 3.6 - 0.5 = 3.1% (BMG: 3 children 3.10%) -> 59.3154 -> 59.32;
+  // four or more: 2.6% (BMG: 5 children and more 2.60%).
+  assert.deepEqual([v({ under25: 2 }).careRate, v({ under25: 2 }).careContrib, v({ under25: 2 }).net], [3.1, 59.32, 1686.66]);
+  assert.equal(v({ under25: 4 }).careRate, 2.6);
+  // An insurer at 3.5%: (14.6 + 3.5) / 2 = 9.05% -> 173.1627 -> 173.16.
+  assert.equal(v({ kvz: 3.5 }).healthContrib, 173.16);
+  // Above the ceiling: 150 points = 6,378.00; contributions on 5,812.50 only: 508.59375 -> 508.59 and 209.25;
+  // 6,378.00 - 508.59 - 209.25 = 5,660.16.
+  assert.deepEqual([v({ points: 150 }).healthContrib, v({ points: 150 }).careContrib, v({ points: 150 }).net], [508.59, 209.25, 5660.16]);
+  // Voluntary or private insurance: not modelled, so no net figure.
+  assert.deepEqual([v({ health: 'other' }).net, v({ health: 'other' }).healthContrib], [null, null]);
+});
+
+test('statutory pension: the page keeps every result it showed; the new fields and rows only add', () => {
+  const EN = engineToolBySlug('statutory-pension-calculator');
+  assert.deepEqual(shown(EN, run(EN)), ['€1,913.40', '€22,960.80', '€42.52', '1.00', '45.00', '€0.00', '4.24%',
+    null, null, null, null, null, null, '€1,677.10', '€167.42', '8.75%', '€68.88', '3.6%']);
+  assert.deepEqual(EN.examples.map((e) => [e.id, run(EN, e.input).values.monthly]), [['base', 1913.4], ['early', 1775.64], ['late', 2028.2]]);
+  assert.ok(exampleResults(EN).every((e) => e.ok), 'examples run');
+  const birthView = shown(EN, run(EN, { ageFrom: 'birth' }));
+  assert.deepEqual(birthView.slice(7, 13), ['Fri 1 Aug 2031', '67 years', 'At the regular age', '0 months', 'Sun 1 Aug 2027', 'At or after the regular age: no reduction']);
+  assert.deepEqual(visible(EN, {}), ['points', 'period', 'ageFrom', 'timing', 'health', 'kvz', 'care', 'under25', 'currency']);
+  assert.deepEqual(visible(EN, { timing: 'early' }), ['points', 'period', 'ageFrom', 'timing', 'months', 'earlyPct', 'health', 'kvz', 'care', 'under25', 'currency']);
+  assert.deepEqual(visible(EN, { ageFrom: 'birth', timing: 'early' }), ['points', 'period', 'ageFrom', 'birth', 'start', 'health', 'kvz', 'care', 'under25', 'currency']);
+  assert.deepEqual(visible(EN, { health: 'other' }), ['points', 'period', 'ageFrom', 'timing', 'health', 'currency']);
+  for (const n of ['health', 'kvz', 'care', 'under25']) assert.equal(EN.inputs.find((f) => f.name === n).advanced, true, n);
+  assert.deepEqual([EN.status, EN.riskClass, EN.simulation], ['HOLD', 'regulated', true]);
+  for (const id of EN.sourceIds) assert.equal(ENGINE_SOURCES[id].commercialReuse, true, id);
+  for (const id of ['bmasRentenberechnung', 'bmgBeitraege', 'bmgPflegeFinanzierung']) assert.match(ENGINE_SOURCES[id].refresh, /read 2026-12-27/, id);
+  assert.ok(EN.method.some((m) => /§ 235 SGB VI/.test(m)) && EN.method.some((m) => /Net pension/.test(m)));
+  assert.ok(!EN.limits.some((l) => /retirement age by year of birth is not checked/.test(l)), 'the old limit is gone');
+  assert.deepEqual(checkTool(EN).failed, ['risk.reviewed'], 'only the domain review is missing');
+});
