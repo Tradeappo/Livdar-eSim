@@ -3,12 +3,16 @@
 // start and end are date and time fields, a count opens the numeric keypad. Before,
 // every cell that was not a select or a date was drawn as a decimal number field, so
 // a phone opened a number pad for a name or an ISO date and time.
-// The list also takes the whole width of a two-column form.
+// The list also takes the whole width of a two-column form, and the row before it
+// is not left half empty: the field alone in that row takes the whole row too
+// (lib/tools-engine/form-layout.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ENGINE_TOOLS, engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { staticState, isShown } from '../lib/tools-engine/form-state.js';
+import { aloneBefore, listsAfterLoneField } from '../lib/tools-engine/form-layout.js';
 
 const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
 const list = src.slice(src.indexOf('function ListInput('), src.indexOf('const KEYPAD = ['));
@@ -41,6 +45,79 @@ test('the six approved tools whose lists hold a text or date-time cell', () => {
 test('a list takes the whole width of the form, a date-time cell the whole row of its card', () => {
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > \.tk-list \{ grid-column: 1 \/ -1; \}/);
   assert.match(css, /\.tk-engine-row \.tk-keep-2 > \.tk-field:has\(> input\[type="datetime-local"\]\) \{ grid-column: 1 \/ -1; \}/);
+});
+
+// Two-column placement in order, as the grid does it: a whole-row item starts a
+// row of its own. True when a half-width item sits alone in its row right before
+// a whole-row item, the right half of that row left empty.
+function halfEmptyRowBeforeWhole(whole) {
+  const rows = [];
+  let cur = [];
+  whole.forEach((w, k) => {
+    if (w) { if (cur.length) rows.push(cur); rows.push([k]); cur = []; } else { cur.push(k); if (cur.length === 2) { rows.push(cur); cur = []; } }
+  });
+  if (cur.length) rows.push(cur);
+  return rows.some((r, i) => r.length === 1 && !whole[r[0]] && rows[i + 1] && whole[rows[i + 1][0]]);
+}
+
+test('form layout: the field left alone before a list takes the row too', () => {
+  const f = (s) => s.split(' ').map((x, k) => ({ name: `${x}${k}`, type: x === 'L' ? 'list' : x }));
+  const lists = (s) => [...listsAfterLoneField(f(s))];
+  assert.deepEqual(lists('select L'), ['L1']);
+  assert.deepEqual(lists('select number L'), []);
+  assert.deepEqual(lists('L number'), []);
+  // Two lists: each counts the fields since the previous one.
+  assert.deepEqual(lists('number L number L'), ['L1', 'L3']);
+  assert.deepEqual(lists('number number number L number number L'), ['L3']);
+  assert.deepEqual(lists('L L'), []);
+  assert.deepEqual([...aloneBefore([false, true, false, false, true, false, true])], [0, 5]);
+  // Counted on the fields shown: in the capacitance calculator the mode select is
+  // alone before the list only in the modes that hide the plate fields.
+  const cap = engineToolBySlug('capacitance-calculator');
+  const shownIn = (mode) => cap.inputs.filter((x) => !x.advanced && isShown(x, { ...staticState(cap), mode }));
+  assert.deepEqual([...listsAfterLoneField(shownIn('plate'))], []);
+  assert.deepEqual([...listsAfterLoneField(shownIn('series'))], ['caps']);
+});
+
+test('form layout: no list tool leaves a row half empty before a list, in any mode', () => {
+  let tools = 0;
+  let states = 0;
+  for (const tool of ENGINE_TOOLS.filter((t) => (t.inputs || []).some((x) => x.type === 'list'))) {
+    tools++;
+    // Every state a reader reaches by changing one select that shows or hides fields.
+    const base = staticState(tool);
+    const controllers = new Set();
+    const walk = (w) => { if (!w) return; if (Array.isArray(w)) w.forEach(walk); else if (w.any) w.any.forEach(walk); else controllers.add(w.field); };
+    tool.inputs.forEach((x) => walk(x.showWhen));
+    const variants = [base];
+    for (const name of controllers) {
+      const field = tool.inputs.find((x) => x.name === name);
+      if (field && field.type === 'select') for (const o of field.options) variants.push({ ...base, [name]: o.value });
+    }
+    for (const state of variants) {
+      states++;
+      const basic = tool.inputs.filter((x) => !x.advanced && isShown(x, state));
+      const marked = listsAfterLoneField(basic);
+      const whole = basic.map((x, k) => x.type === 'list' || (k + 1 < basic.length && marked.has(basic[k + 1].name)));
+      assert.ok(!halfEmptyRowBeforeWhole(whole), `${tool.slug} ${JSON.stringify(basic.map((x) => x.name))}`);
+    }
+  }
+  assert.ok(tools >= 50 && states > tools, `${tools} tools, ${states} states`);
+});
+
+test('form layout: EngineTool marks the list, the CSS widens the field before it, nothing moves', () => {
+  // Counted on the inputs shown in this state, so a field hidden by showWhen does not count.
+  assert.match(src, /import \{ listsAfterLoneField \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
+  assert.match(src, /const basic = tool\.inputs\.filter\(\(f\) => !f\.advanced && shown\(f\)\);/);
+  assert.match(src, /const afterLone = listsAfterLoneField\(basic\);/);
+  assert.match(src, /<ListInput [^>]*afterLone=\{afterLone\.has\(f\.name\)\} \/>/);
+  assert.match(src, /<div className="tk-grid-2" key=\{formKey\}>\{basic\.map\(render\)\}<\/div>/);
+  assert.match(list, /<fieldset className=\{afterLone \? 'tk-list tk-after-lone' : 'tk-list'\}>/);
+  assert.match(css, /\.tk-inputs > \.tk-grid-2 > :has\(\+ \.tk-after-lone\) \{ grid-column: 1 \/ -1; \}/);
+  // Widened, never moved: the order on screen stays the focus order (WCAG 2.4.3).
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(rules, /(^|[\s;{])order\s*:/m);
+  assert.doesNotMatch(rules, /grid-auto-flow:[^;}]*dense/);
 });
 
 test('an error on a whole list is named in a notice, as a cell error is', () => {

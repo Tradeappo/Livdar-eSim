@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
+import { listsAfterLoneField } from '../../../lib/tools-engine/form-layout.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -168,7 +169,7 @@ function ZoneInput({ field, value, onChange, error, zones, lang }) {
   return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
 }
 
-function ListInput({ field, rows, onChange, errorField, t }) {
+function ListInput({ field, rows, onChange, errorField, t, afterLone = false }) {
   const blank = () => Object.fromEntries(field.item.map((i) => {
     if (i.type === 'select') {
       const used = new Set(rows.map((r) => r[i.name]));
@@ -180,7 +181,7 @@ function ListInput({ field, rows, onChange, errorField, t }) {
   const full = field.maxItems !== undefined && rows.length >= field.maxItems;
   const min = field.minItems || 0;
   return (
-    <fieldset className="tk-list">
+    <fieldset className={afterLone ? 'tk-list tk-after-lone' : 'tk-list'}>
       <legend>{field.label}</legend>
       {rows.map((row, idx) => (
         <div className="tk-card tk-engine-row" key={idx}>
@@ -727,8 +728,12 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const shown = (f) => isShown(f, state);
   const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
   const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
+  // A list takes both columns of the form; the field left alone in the row
+  // before it takes the whole row too (form-layout.js). Counted on the fields
+  // shown in this state; the list is marked and the CSS widens that field.
+  const afterLone = listsAfterLoneField(basic);
   const render = (f) => (f.type === 'list'
-    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
+    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} afterLone={afterLone.has(f.name)} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
   const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
   // An error on a whole list (a booking that ends before it starts) has no

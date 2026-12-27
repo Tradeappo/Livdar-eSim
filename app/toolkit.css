@@ -141,6 +141,11 @@
 /* A list of rows takes the whole width of the form, also where the form has two
    columns, so the two columns of each row stay readable. */
 .tk-inputs > .tk-grid-2 > .tk-list { grid-column: 1 / -1; }
+/* The field left alone in the row before such a list takes the whole row too, so
+   that row is not half empty. EngineTool marks the list (form-layout.js counts the
+   fields shown); the field is widened, never moved, so the focus order stays the
+   order on screen. */
+.tk-inputs > .tk-grid-2 > :has(+ .tk-after-lone) { grid-column: 1 / -1; }
 /* A date and time cell takes the whole row of its card, so the time shows too. */
 .tk-engine-row .tk-keep-2 > .tk-field:has(> input[type="datetime-local"]) { grid-column: 1 / -1; }
 .tk-hint { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
