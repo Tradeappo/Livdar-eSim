@@ -30,9 +30,11 @@ test('etias-eta-checker: the nationality is asked again in airside transit', () 
     for (const permission of [false, true]) assert.equal(isShown(nationality, { ...base, route, permission }), true, `${route}, permission ${permission}`);
   }
   for (const passport of ['britishIrish', 'dual', 'botc']) assert.equal(isShown(nationality, { ...base, passport }), false, passport);
-  // The answer is unchanged: no ETA in airside transit (GOV.UK ETA page: "You do not need an ETA to travel to the UK if
-  // ... you're transiting through a UK airport without passing through border control (airside)").
-  for (const n of ['usa', 'europe', 'visa', 'unsure']) assert.equal(runTool(tool, { ...base, route: 'airside', nationality: n }).values.verdict, 'airside', n);
+  // No ETA in airside transit (GOV.UK ETA page: "You do not need an ETA to travel to the UK if ... you're transiting
+  // through a UK airport without passing through border control (airside)"). Since dd7c5ff0 (Wave 13b) a visa national,
+  // or someone unsure of their group, is also told to check the Direct Airside Transit visa: the field now matters there.
+  for (const n of ['usa', 'europe']) assert.equal(runTool(tool, { ...base, route: 'airside', nationality: n }).values.verdict, 'airside', n);
+  for (const n of ['visa', 'unsure']) assert.equal(runTool(tool, { ...base, route: 'airside', nationality: n }).values.verdict, 'airsideCheck', n);
 });
 
 test('international-driving-permit-checker: the length of stay is asked for every country and licence', () => {
