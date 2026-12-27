@@ -3,7 +3,7 @@
 Everything is built from simple solids in Blender (pip install bpy), CPU only.
 A prop is a function decorated with @prop: it is called with a position on the
 floor, a turn in degrees and a scale, and builds its parts around the origin,
-facing the camera (which looks along +y, from slightly above and to the right).
+facing the camera (which looks along +y, from above and well to the right: a three-quarter view).
 """
 import functools, math
 import bpy
@@ -15,6 +15,8 @@ RED, ORANGE, GOLD, YELLOW = '#D9402F', '#EE8130', '#F2B01E', '#FFC93C'
 BLUE, SKY, NAVY, PURPLE, PINK = '#3E7FD6', '#8EC5E8', '#27406B', '#8779D9', '#F29BA8'
 GREY, MID, DARK = '#B9BCC0', '#8B9197', '#3A3F45'
 WOOD, WALNUT, CARD = '#A9683B', '#7E4A28', '#D2A26B'
+
+TURN = 30  # degrees the camera stands to the right of the scene
 
 _materials, _parents = {}, []
 
@@ -30,32 +32,92 @@ def _linear(h):
     return [((x + .055) / 1.055) ** 2.4 if x > .04045 else x / 12.92 for x in c] + [1]
 
 
-def mat(colour, rough=.42, metal=0, glass=0, glow=0):
-    key = (colour, rough, metal, glass, glow)
+def _shade(h, f):
+    return '#' + ''.join(f'{max(0, min(255, round(int(h[i:i + 2], 16) * f))):02X}' for i in (1, 3, 5))
+
+
+def tex(colour, dark=None, rough=.4, scale=2.5, bump=.05, grain=None, metal=0, coat=0, stretch=(1, 1, 1), leather=False, glow=0):
+    """A surface that is not one flat colour: soft patches of two tones, and a fine relief.
+
+    scale: size of the patches (higher is smaller); grain: size of the relief;
+    stretch: (6, 6, .6) makes the pattern run along z, as in wood.
+    """
+    key = ('tex', colour, dark, rough, scale, bump, grain, metal, coat, stretch, leather, glow)
+    if key in _materials:
+        return _materials[key]
+    m = bpy.data.materials.new('tex')
+    m.use_nodes = True
+    nodes, link = m.node_tree.nodes, m.node_tree.links.new
+    b = next(n for n in nodes if n.type == 'BSDF_PRINCIPLED')
+    where, mapping = nodes.new('ShaderNodeTexCoord'), nodes.new('ShaderNodeMapping')
+    mapping.inputs['Scale'].default_value = stretch
+    link(where.outputs['Object'], mapping.inputs[0])
+    patches = nodes.new('ShaderNodeTexNoise')
+    patches.inputs['Scale'].default_value, patches.inputs['Detail'].default_value = scale, 6
+    link(mapping.outputs[0], patches.inputs['Vector'])
+    ramp = nodes.new('ShaderNodeValToRGB')
+    lo, hi = ramp.color_ramp.elements
+    lo.position, hi.position = .3, .72
+    lo.color, hi.color = _linear(dark or _shade(colour, .84)), _linear(colour)
+    link(patches.outputs[0], ramp.inputs[0])
+    link(ramp.outputs[0], b.inputs['Base Color'])
+    relief = nodes.new('ShaderNodeTexVoronoi' if leather else 'ShaderNodeTexNoise')
+    relief.inputs['Scale'].default_value = grain or scale * 6
+    link((where.outputs['Object'] if leather else mapping.outputs[0]), relief.inputs['Vector'])
+    height = nodes.new('ShaderNodeBump')
+    height.inputs['Strength'].default_value, height.inputs['Distance'].default_value = bump, .02
+    link(relief.outputs[0], height.inputs['Height'])
+    link(height.outputs[0], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value, b.inputs['Metallic'].default_value = rough, metal
+    b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = coat, .08
+    if glow:
+        b.inputs['Emission Color'].default_value, b.inputs['Emission Strength'].default_value = _linear(colour), glow
+    _materials[key] = m
+    return m
+
+
+def film(colour, opacity, rough=.03):
+    """A clear film for glass. Real refraction turns black or grainy on a transparent background."""
+    key = ('film', colour, opacity, rough)
     if key not in _materials:
-        m = bpy.data.materials.new(str(key))
+        m = bpy.data.materials.new('film')
         m.use_nodes = True
         b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
         b.inputs['Base Color'].default_value = _linear(colour)
-        b.inputs['Roughness'].default_value = rough
-        b.inputs['Metallic'].default_value = metal
-        # Glass is a clear film, not real refraction: that turns black or grainy on a transparent background.
-        b.inputs['Alpha'].default_value = 1 - glass
-        if glow:
-            b.inputs['Emission Color'].default_value = _linear(colour)
-            b.inputs['Emission Strength'].default_value = glow
+        b.inputs['Roughness'].default_value, b.inputs['Alpha'].default_value = rough, opacity
         _materials[key] = m
     return _materials[key]
+
+
+def wood(c='#A5683B', d='#74421F'): return tex(c, d, .5, 3, .4, stretch=(6, 6, .7))
+def planks(c='#A5683B', d='#74421F'): return tex(c, d, .5, 3, .4, stretch=(.7, 6, 6))
+def leather(c='#8A4B28', d=None): return tex(c, d or _shade(c, .6), .42, 3, .5, 70, coat=.15, leather=True)
+def cardboard(): return tex('#D9A86C', '#BF8A4E', .8, 4, .3, 50)
+def paper(c='#FFFCF4'): return tex(c, _shade(c, .95), .75, 2, .06, 90)
+def rubber(c='#2B2F33'): return tex(c, None, .55, 6, .2, 80)
+def plastic(c, rough=.32): return tex(c, _shade(c, .88), rough, 1.6, .03, 120, coat=.45)
+def stone(c='#CFC5B5'): return tex(c, _shade(c, .78), .8, 6, .5, 40)
+
+
+_by_colour = {WOOD: wood, WALNUT: lambda: wood('#7E4A28', '#54301A'), CARD: cardboard, DARK: rubber,
+              WHITE: lambda: plastic('#F9F9F6', .4), PAPER: paper, CREAM: lambda: paper('#F8EBD0')}
+
+
+def mat(colour, rough=.42, metal=0, glow=0):
+    if metal or glow or colour not in _by_colour:
+        return tex(colour, _shade(colour, .88), rough, 1.8, .03 if rough < .6 else .25, 120 if rough < .6 else 40, metal, .35 if rough < .5 and not metal else 0, glow=glow)
+    return _by_colour[colour]()
 
 
 def M(c):
     return mat(c) if isinstance(c, str) else c
 
 
-def coin_gold(): return mat('#F0A915', .28, .45)
-def coin_core(): return mat('#E0930A', .35, .45)
-def steel(): return mat('#C9CED3', .22, .7)
-def glass(tint='#DDF3EA'): return mat(tint, .03, 0, .72)
+def coin_gold(): return tex('#F2B632', '#D98F14', .24, 3, .08, metal=.75)
+def coin_core(): return tex('#E3A021', '#C98412', .3, 3, .08, metal=.75)
+def steel(): return tex('#CDD3D8', '#A7AEB4', .24, 3, .03, metal=.8)
+def glass(tint='#DDF3EA'): return film(tint, .24)
+def pane(c='#6FA9CF'): return tex(c, _shade(c, .8), .06, 1, 0, coat=.6)
 
 
 def _place(o, x, y, z, rot):
@@ -262,8 +324,8 @@ def stage():
     bg.inputs[0].default_value, bg.inputs[1].default_value = (1, 1, 1, 1), .55
 
 
-def frame(fill=.9):
-    """Points the camera at the objects and moves it until they fill the 4:3 frame."""
+def frame(fill=.94, turn=TURN):
+    """Points the camera at the objects, from `turn` degrees to their right, and moves it until they fill the 4:3 frame."""
     sc = bpy.context.scene
     bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()
@@ -280,7 +342,11 @@ def frame(fill=.9):
     co = bpy.data.objects.new('c', cam)
     sc.collection.objects.link(co)
     sc.camera = co
-    d = Vector((.12, -1, .36)).normalized()
+    a = math.radians(turn)
+    d = Vector((math.sin(a), -math.cos(a), .4)).normalized()
+    for o in sc.objects:
+        if o.type == 'LIGHT':
+            o.matrix_world = Matrix.Rotation(a, 4, 'Z') @ o.matrix_world
     q = (-d).to_track_quat('-Z', 'Y')
     co.rotation_euler = q.to_euler()
     right, up = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0))

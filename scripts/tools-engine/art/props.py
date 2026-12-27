@@ -2,24 +2,29 @@
 
 No prop carries text, digits, brands, flags, currency signs or faces."""
 import math, random
+from pathlib import Path
+from mathutils import Quaternion
 from kit import *
-from kit import _mesh
+from kit import _mesh, _shade
 
 
 # ---------- Money ----------
 @prop
-def coin(r=.34, flat=True):
-    with group(rot=(0, 0, 0) if flat else (90, 0, 0)):
-        cyl(0, 0, .06, r, .12, coin_gold(), .025)
-        torus(0, 0, .12, r * .8, .022, coin_gold())
-        cyl(0, 0, .118, r * .42, .02, coin_core(), .008)
+def coin(r=.34, m=None, core=None):
+    m, core = m or coin_gold(), core or coin_core()
+    n = 60
+    edge = [(r * (1 if i % 2 else .972) * math.cos(math.pi * i / n), r * (1 if i % 2 else .972) * math.sin(math.pi * i / n)) for i in range(2 * n)]
+    shape(edge, .105, m, .012, z=.055, flat=True)
+    torus(0, 0, .105, r * .86, .02, m)
+    cyl(0, 0, .1, r * .76, .02, core, .005)
+    shape([(r * (.42 if i % 2 == 0 else .19) * math.sin(math.pi * i / 5), r * (.42 if i % 2 == 0 else .19) * math.cos(math.pi * i / 5)) for i in range(10)], .05, m, .015, z=.115, flat=True)
 
 
 @prop
 def stack(n=4, r=.34, seed=1):
     rnd = random.Random(seed * 31 + n)
     for i in range(n):
-        coin(rnd.uniform(-.02, .02), rnd.uniform(-.02, .02), z=i * .125, r=r)
+        coin(rnd.uniform(-.025, .025), rnd.uniform(-.025, .025), z=i * .112, r=r, rz=rnd.uniform(0, 90))
 
 
 def stacks(x, y, heights, gap=.78, r=.34):
@@ -29,28 +34,51 @@ def stacks(x, y, heights, gap=.78, r=.34):
 
 @prop
 def big_coin(r=.6):
-    cyl(0, 0, r, r, .18, coin_gold(), .045, (90, 0, 0), 96)
-    torus(0, -.09, r, r * .82, .035, coin_gold(), (90, 0, 0))
-    disc(0, -.09, r, r * .44, .04, coin_core(), .015)
+    """A coin standing on its edge, its face to the camera."""
+    coin(0, r * .16, z=r, r=r / 1.0, s=1, tilt=90, rz=0)
 
 
 @prop
-def banknote(c='#5DB07E', w=1.6, h=.84):
-    box(0, 0, h / 2, w, .06, h, c, .02)
-    shape([rounded(w - .16, h - .16, .05, 0, h / 2), rounded(w - .24, h - .24, .04, 0, h / 2)], .03, PAPER, .004, y=-.03)
-    disc(0, -.03, h / 2, h * .25, .04, PAPER, .01)
+def banknote(c='#5DB07E', w=1.6, h=.84, n=5):
+    """A thin bundle of notes, fanned a little."""
+    for i in range(n):
+        a = (i - n + 1) * 1.6
+        with group(0, .03 * i, 0, (0, -a, 0)):
+            box(0, 0, h / 2, w, .018, h, paper(_shade(c, 1.12) if i % 2 else c), .004)
+    ink, light = paper(_shade(c, .62)), paper('#E9F5EC')
+    for g, m in ((.1, light), (.17, ink)):
+        shape([rounded(w - g, h - g, .05, 0, h / 2), rounded(w - g - .035, h - g - .035, .04, 0, h / 2)], .012, m, .002, y=-.012)
+    for r in (.29, .245):
+        torus(0, -.014, h / 2, h * r, .009, ink, (90, 0, 0))
+    disc(0, -.012, h / 2, h * .22, .015, light, .004)
+    shape([(h * (.15 if i % 2 == 0 else .07) * math.sin(math.pi * i / 6), h / 2 + h * (.15 if i % 2 == 0 else .07) * math.cos(math.pi * i / 6)) for i in range(12)], .02, ink, .003, y=-.016)
     for s in (-1, 1):
-        disc(s * w * .33, -.03, h / 2, .06, .04, PAPER, .01)
+        for q in (-1, 1):
+            disc(s * w * .37, -.012, h / 2 + q * h * .26, .055, .016, ink, .004)
+        for i in range(4):
+            tube([(s * w * .24 + .03 * math.sin(k * 1.2 + i), -.012, h * (.24 + .52 * k / 14)) for k in range(15)], .005, ink)
 
 
 @prop
 def card(c=GREEN, chip=True):
-    shape(rounded(1.7, 1.06, .13, 0, .53), .08, c, .02)
+    body, line = tex(c, _shade(c, .8), .22, 1.4, 0, coat=.8), tex('#EEF1F2', metal=.4, rough=.3)
+    shape(rounded(1.7, 1.06, .1, 0, .53), .055, body, .015)
+    for i in range(5):
+        tube([(x, -.029, .53 + .3 * math.sin(x * 1.7 + 1) + (i - 2) * .05) for x in [-.8 + k * .08 for k in range(21)]], .005, tex(_shade(c, 1.25)))
     if chip:
-        box(-.52, -.045, .62, .3, .03, .22, mat('#F0A915', .28, .45), .02)
-        box(0, -.042, .87, 1.68, .02, .14, DARK, .005)
+        gold = coin_gold()
+        shape(rounded(.3, .24, .05, -.55, .62), .03, gold, .008, y=-.026)
+        for z in (.58, .66):
+            box(-.55, -.043, z, .28, .006, .008, tex('#8A5A12'), .001)
+        for x in (-.61, -.49):
+            box(x, -.043, .62, .008, .006, .22, tex('#8A5A12'), .001)
         for i in range(3):
-            box(-.5 + i * .32, -.042, .25, .22, .02, .07, WHITE, .008)
+            tube(arc(-.35, .62, .07 + i * .055, .07 + i * .055, -45, 45, -.03), .009, line)
+        for i in range(4):
+            for k in range(4):
+                box(-.66 + i * .36 + k * .068, -.032, .33, .042, .02, .075, line, .008)
+        box(-.42, -.03, .15, .56, .014, .045, line, .004)
+        shape(rounded(.26, .17, .03, .62, .17), .014, line, .004, y=-.028)
 
 
 @prop
@@ -71,7 +99,12 @@ def piggy(c=PINK):
 
 def jar(x, y, layers=6, s=1, lid=True, z=0):
     with group(x, y, z, s=s):
-        lathe([(0, .03), (.78, .03), (.93, .1), (.97, .26), (.97, 1.62), (.9, 1.82), (.74, 1.93), (.72, 2.05), (.67, 2.05), (.69, 1.9), (.85, 1.78), (.92, 1.6), (.92, .28), (.88, .15), (.75, .09), (0, .09)], glass())
+        lathe([(.7, .02), (.9, .06), (.97, .2), (.97, 1.62), (.9, 1.82), (.74, 1.93), (.74, 2.02)], film('#D3ECE6', .2))
+        for r, h, w in ((.74, 2.04, .05), (.74, 1.94, .025), (.88, .06, .05)):
+            torus(0, 0, h, r, w, film('#C4E4DC', .55))
+        for a in (232, 246):
+            t = math.radians(a)
+            tube([(.965 * math.cos(t), .965 * math.sin(t), .35), (.965 * math.cos(t), .965 * math.sin(t), 1.55)], .02 if a == 246 else .04, film('#FFFFFF', .6))
         if lid:
             cyl(0, 0, 2.14, .8, .26, GREEN, .06)
             cyl(0, 0, 2.3, .68, .08, DEEP, .03)
@@ -79,8 +112,8 @@ def jar(x, y, layers=6, s=1, lid=True, z=0):
         for l in range(layers):
             for q in range(6):
                 a = 2 * math.pi * q / 6 + l * .55
-                coin(.5 * math.cos(a), .5 * math.sin(a), z=.14 + l * .17 + rnd.uniform(0, .03), r=.31, tilt=rnd.uniform(-14, 14), lean=rnd.uniform(-14, 14))
-            coin(0, 0, z=.16 + l * .17, r=.3, tilt=rnd.uniform(-10, 10))
+                coin(.52 * math.cos(a), .52 * math.sin(a), z=.1 + l * .17 + rnd.uniform(0, .03), r=.36, tilt=rnd.uniform(-16, 16), lean=rnd.uniform(-16, 16))
+            coin(0, 0, z=.12 + l * .17, r=.34, tilt=rnd.uniform(-10, 10))
 
 
 @prop
@@ -92,18 +125,31 @@ def money_bag(c='#C99A62'):
 
 @prop
 def wallet():
-    box(0, 0, .55, 1.7, .4, 1.1, WALNUT, .1)
-    box(0, -.03, .5, 1.72, .42, .72, WOOD, .09)
-    box(.62, -.2, .52, .55, .12, .3, WALNUT, .05)
-    disc(.55, -.28, .52, .08, .05, coin_gold())
+    skin, dark, thread = leather(), leather('#6B381D', '#45210F'), tex('#E8C48A')
+    for i, c in enumerate(('#5DB07E', '#8FCBA4')):
+        box(.02 - i * .06, .05 + i * .06, .8 + i * .05, 1.5, .03, .8, paper(c), .006)
+    box(0, .14, .55, 1.7, .09, 1.1, skin, .04)
+    box(0, -.02, .47, 1.7, .26, .94, skin, .1)
+    stitches([(-.77, .87), (-.77, .08), (.77, .08), (.77, .87), (-.77, .87)], -.153, thread)
+    box(.62, -.16, .5, .5, .08, .28, dark, .05)
+    disc(.5, -.21, .5, .08, .05, coin_gold(), .02)
 
 
 @prop
-def price_tag(c=GREEN, string=True, h=1.7, w=1.1):
-    shape([smooth_corner_tag(w, h), circle(.1, 0, h - .3)], .12, c, .03)
-    torus(0, -.06, h - .3, .13, .03, steel(), (90, 0, 0))
+def price_tag(c=GREEN, string=True, h=1.7, w=1.1, mark=None):
+    """mark: 'percent' puts a raised percent sign on the tag."""
+    card_ = tex(c, _shade(c, .84), .5, 3, .2, 60)
+    shape([smooth_corner_tag(w, h), circle(.1, 0, h - .3)], .12, card_, .03)
+    if h > 1:
+        k = w * .39
+        stitches([(-k, .1), (k, .1), (k, h - .62)], -.066, tex('#DDF3E4'))
+        stitches([(-k, .1), (-k, h - .62)], -.066, tex('#DDF3E4'))
+    torus(0, -.06, h - .3, .13, .035, coin_gold(), (90, 0, 0))
+    if mark == 'percent':
+        percent(0, -.09, z=.24, s=.5, c=WHITE)
     if string:
-        tube(smooth([(0, -.08, h - .3), (.12, -.16, h + .05), (.42, -.05, h + .22), (.6, .1, h + .02)], 8, False), .025, CREAM)
+        rope = tex('#EBD9B4', '#B99F6D', .9, 30, 1)
+        tube(smooth([(0, -.08, h - .3), (.12, -.16, h + .05), (.42, -.05, h + .22), (.6, .1, h + .02)], 8, False), .032, rope)
 
 
 def smooth_corner_tag(w, h):
@@ -112,10 +158,10 @@ def smooth_corner_tag(w, h):
 
 @prop
 def percent(c=GREEN, h=1.7):
+    m = plastic(c, .25)
     for x, z in ((-.42, h * .74), (.42, h * .26)):
-        torus(x, 0, z, h * .15, h * .065, c, (90, 0, 0))
-    a = Vector((-.42, 0, .07 * h)), Vector((.42, 0, .93 * h))
-    tube([tuple(a[0]), tuple(a[1])], h * .062, c)
+        torus(x, 0, z, h * .15, h * .068, m, (90, 0, 0))
+    tube([(-.42, 0, .07 * h), (.42, 0, .93 * h)], h * .064, m)
 
 
 @prop
@@ -127,71 +173,94 @@ def envelope(c=CREAM):
 
 # ---------- Paper ----------
 @prop
-def calendar(marks=(), c=GREEN, rows=3, ring=None, ring_colour=RED, coins=()):
-    """marks, coins: (row, column) cells shown green or with a coin; ring: a ring around a cell."""
-    with group(0, .62, 0, (12, 0, 0)):
-        box(0, 0, .85, 1.7, .09, 1.62, '#DAD8D2', .05)
-    with group(rot=(-12, 0, 0)):
-        box(0, 0, .85, 1.7, .09, 1.62, WHITE, .05)
-        box(0, -.012, 1.5, 1.72, .115, .36, c, .05)
+def calendar(marks=(), c='#0F9A58', rows=3, ring=None, ring_colour=RED, coins=()):
+    """A desk calendar. marks: (row, column) cells shown in colour; ring: a ring around a cell."""
+    top, metal, page = plastic(c, .3), steel(), paper('#FFFFFF')
+    with group(0, .72, 0, (15, 0, 0)):
+        box(0, 0, .82, 1.72, .05, 1.64, cardboard(), .02)
+    with group(rot=(-14, 0, 0)):
+        for i in range(5):
+            box(.004 * (i % 2), .05 - i * .02, .83 - .004 * i, 1.7, .017, 1.62, page, .004)
+        box(0, -.02, 1.5, 1.74, .14, .36, top, .04)
         for r in range(rows):
             for q in range(4):
-                cx, cz = -.57 + q * .38, 1.08 - r * (.34 if rows == 3 else .27)
-                box(cx, -.05, cz, .25, .04, .21 if rows == 3 else .17, c if (r, q) in marks else '#BFC3C6', .025)
-                if (r, q) in coins:
-                    coin(cx, -.02, z=cz - .15, r=.15, tilt=90)
+                x, z = -.6 + q * .4, 1.08 - r * .36
+                box(x, -.045, z, .29, .025, .24, plastic(c, .35) if (r, q) in marks else tex('#C9D0D5', '#B8C0C6', .5), .02)
         if ring:
-            torus(-.57 + ring[1] * .38, -.08, 1.08 - ring[0] * .34, .2, .035, ring_colour, (90, 0, 0))
-        for q in (-.5, 0, .5):
-            torus(q, .08, 1.7, .13, .035, mat(DARK, .3, .4), (0, 90, 0))
+            torus(-.6 + ring[1] * .4, -.075, 1.08 - ring[0] * .36, .225, .03, tex(ring_colour, coat=.5), (90, 0, 0))
+        for q in (-.55, 0, .55):
+            torus(q, .1, 1.7, .15, .032, metal, (0, 90, 0))
+            cyl(q, -.095, 1.58, .045, .02, rubber(), .004, (90, 0, 0))
 
 
 @prop
-def sheet(c=PAPER, head=DEEP, lines=5, tick=False, cross=False, w=1.3, h=1.75, seal=False, stand=-10):
+def sheet(c='#FFFCF4', head=DEEP, lines=6, tick=False, seal=False, w=1.35, h=1.8, stand=-10):
+    """A few sheets clipped together."""
     with group(rot=(stand, 0, 0)):
-        f = .3
-        shape([(-w / 2, 0), (w / 2, 0), (w / 2, h - f), (w / 2 - f, h), (-w / 2, h)], .07, c, .015)
-        shape([(w / 2 - f, h), (w / 2 - f, h - f), (w / 2, h - f)], .06, '#E3D3B4', .01, y=-.03)
-        box(-w / 2 + .36, -.045, h - .27, .42, .03, .13, head, .02)
+        for i, a in ((2, 3.0), (1, -2.0)):
+            box(.02 * i, .03 * i, h / 2, w, .02, h, paper(), .004, (0, a, 0))
+        f = .26
+        shape([(-w / 2, 0), (w / 2, 0), (w / 2, h - f), (w / 2 - f, h), (-w / 2, h)], .03, paper(c), .006)
+        shape([(w / 2 - f, h), (w / 2 - f, h - f), (w / 2, h - f)], .03, paper('#E9DCC2'), .006, y=-.02)
+        box(-w * .2, -.022, h * .85, w * .4, .012, .11, plastic(head, .6), .003)
         for i in range(lines):
-            box(-.06 if i % 3 else 0, -.045, h - .56 - i * .2, w - (.44 if i % 3 else .3), .03, .07, GREY, .015)
+            box(-.05 if i % 3 else 0, -.022, h * .72 - i * h * .105, w * (.68 if i % 3 else .78), .01, .055, tex('#A9B0B6'), .003)
+        if seal:
+            disc(w * .27, -.04, h * .16, .17, .05, tex('#C8342B', '#A3241D', .4, 5, .4), .02)
         if tick:
             check(w / 2 - .2, -.12, s=.42, z=.04)
-        if cross:
-            disc(w / 2 - .2, -.1, .22, .2, .08, RED, .02)
-        if seal:
-            disc(w / 2 - .3, -.07, .3, .17, .07, RED, .02)
 
 
 @prop
 def report(rows=5, circles=False, ring=RED):
+    """A clipboard with a marked sheet."""
+    ink, lead = tex('#59616A'), tex('#A9B0B6')
     with group(rot=(-10, 0, 0)):
-        box(0, 0, 1.0, 1.5, .09, 2.0, CREAM, .05)
-        box(0, -.02, 1.8, 1.52, .1, .36, GREEN, .05)
+        box(0, .03, 1.02, 1.62, .08, 2.14, wood('#B9793F', '#83502A'), .05)
+        for i, a in ((1, 1.5), (0, 0)):
+            box(0, -.02 - .012 * (1 - i), .98, 1.44, .014, 1.94, paper('#FFFEF9'), .003, (0, a, 0))
+        box(-.28, -.042, 1.68, .66, .012, .12, plastic(GREEN, .6), .003)
         for i in range(rows):
-            z = 1.42 - i * .27
+            z = 1.4 - i * .27
             if circles:
-                box(-.2, -.06, z, .75, .04, .1, GREY, .02)
-                disc(.45, -.06, z, .1, .05, MINT if i != 2 else GREEN, .015)
+                box(-.5, -.042, z, .16, .01, .06, ink, .003)
+                box(-.06, -.042, z, .6, .01, .045, lead, .003)
+                disc(.48, -.05, z, .1, .04, plastic(GREEN if i == 2 else '#A9DFBD', .4), .015)
             else:
-                box(-.48, -.06, z, .26, .04, .13, DEEP, .02)
+                box(-.5, -.042, z, .22, .01, .07, ink, .003)
                 w = (.7, .5, .8, .4, .6)[i % 5]
-                box(-.24 + w / 2, -.06, z, w, .04, .13, MINT if i % 2 else GREEN, .02)
+                box(.08, -.04, z, .86, .01, .12, tex('#E3E9E5'), .003)
+                box(-.35 + w / 2, -.052, z, w, .03, .12, plastic('#6CC08B' if i % 2 else GREEN, .4), .012)
         if circles:
-            torus(.45, -.1, 1.42 - 2 * .27, .18, .03, ring, (90, 0, 0))
+            torus(.48, -.09, 1.4 - 2 * .27, .18, .03, plastic(ring), (90, 0, 0))
+        box(0, -.07, 2.0, .66, .1, .16, steel(), .035)
+        box(0, -.09, 2.12, .3, .09, .16, steel(), .04)
 
 
 @prop
-def receipt(w=.85, h=1.6, tick=False, lines=5):
-    n = 7
-    zig = [(w / 2 - i * w / n, .09 if i % 2 else 0) for i in range(n + 1)]
-    shape([(-w / 2, h), (w / 2, h)] + zig, .06, WHITE, .008)
-    box(-.1, -.035, h - .2, w * .5, .02, .1, DEEP, .01)
-    for i in range(lines):
-        box(-w * .16, -.035, h - .45 - i * .18, w * .42, .02, .06, GREY, .01)
-        box(w * .3, -.035, h - .45 - i * .18, w * .16, .02, .06, MID, .01)
-    if tick:
-        check(w / 2, -.12, s=.4, z=.05)
+def receipt(w=1.0, h=1.65, lines=6, tick=False):
+    """A till receipt leaning back a little, its top edge curling."""
+    m = paper('#F6E8CC')  # cream: white paper disappears on a white card
+    n = 26
+    prof = [(.1 * (i / n) + .32 * max(0, (i / n - .8) / .2) ** 2 * .35, h * i / n) for i in range(n + 1)]
+    vs = []
+    for y, z in prof:
+        vs += [(-w / 2, y, z), (w / 2, y, z), (-w / 2, y + .02, z), (w / 2, y + .02, z)]
+    fs = []
+    for i in range(n):
+        a, b = 4 * i, 4 * i + 4
+        fs += [(a, a + 1, b + 1, b), (a + 3, a + 2, b + 2, b + 3), (a + 1, a + 3, b + 3, b + 1), (a + 2, a, b, b + 2)]
+    fs += [(0, 2, 3, 1), (4 * n, 4 * n + 1, 4 * n + 3, 4 * n + 2)]
+    _mesh(vs, fs, m, 0, 0, 0, 0, (0, 0, 0), smooth=False)
+    lean = -math.degrees(math.atan(.1 / h))
+    with group(rot=(lean, 0, 0)):
+        box(-w * .16, -.012, h * .8, w * .46, .012, h * .06, plastic('#0F8F55', .6), .003)
+        for i in range(lines):
+            z = h * (.68 - i * .095)
+            box(-w * .15, -.012, z, w * (.5 if i % 2 == 0 else .42), .01, h * .03, tex('#9AA1A7'), .002)
+            box(w * .32, -.012, z, w * .18, .01, h * .03, tex('#59616A'), .002)
+        if tick:
+            check(w / 2, -.12, s=.42, z=.05)
 
 
 @prop
@@ -321,10 +390,10 @@ def bolt(c=YELLOW, h=1.2):
 
 
 @prop
-def pin(c=GREEN, h=1.5):
+def pin(c=RED, h=1.5):
     r = h * .3
-    outline = [(0, 0)] + circle(r, 0, h - r, 40, -28, 208)
-    shape([outline, circle(r * .42, 0, h - r)], h * .2, c, h * .055)
+    m = tex(c, _shade(c, .86), .25, 2, 0, coat=.6)
+    shape([[(0, 0)] + circle(r, 0, h - r, 40, -28, 208), circle(r * .42, 0, h - r)], h * .2, m, h * .055)
 
 
 @prop
@@ -336,16 +405,16 @@ def flag(c=GREEN, h=1.5):
 
 
 @prop
-def sun(r=.55, c=YELLOW, rays=10, z0=None, half=False):
+def sun(r=.55, c=YELLOW, rays=12, z0=None, half=False):
     zc = z0 if z0 is not None else (0 if half else r * 1.75)
-    ball(0, 0, zc, r, mat(c, .4, 0, 0, .25))
+    ball(0, 0, zc, r, tex(c, '#FFB21E' if c == YELLOW else None, .3, 1.5, .1, 12, coat=.4, glow=.3))
     for i in range(rays):
         a = 2 * math.pi * i / rays
         if half and math.sin(a) < .05:
             continue
-        x, z = math.cos(a), math.sin(a)
-        with group(x * r * 1.5, 0, zc + z * r * 1.5, (0, 90 - math.degrees(a), 0)):
-            cyl(0, 0, 0, r * .12, r * .36, ORANGE if c == YELLOW else c, r * .08)
+        k = 1.42 if i % 2 else 1.5
+        with group(math.cos(a) * r * k, 0, zc + math.sin(a) * r * k, (0, 90 - math.degrees(a), 0)):
+            cyl(0, 0, 0, r * .15, r * (.3 if i % 2 else .46), plastic(ORANGE if c == YELLOW else c), r * .03, r2=r * .05)
 
 
 @prop
@@ -367,18 +436,16 @@ def cloud(c='#E3EFF8', s2=1):
 
 @prop
 def snowflake(c='#7FC4EE', r=.6):
-    for i in range(3):
-        a = math.radians(i * 60 + 90)
-        dx, dz = math.cos(a), math.sin(a)
-        tube([(-dx * r, 0, r - dz * r), (dx * r, 0, r + dz * r)], .055, c)
-        for s in (-1, 1):
-            ball(s * dx * r, 0, r + s * dz * r, .055, c)
-            for t in (-1, 1):
-                b = a + t * math.radians(50) + (math.pi if s < 0 else 0)
-                x0, z0 = s * dx * r * .58, r + s * dz * r * .58
-                p = (x0 + math.cos(b) * r * .32, 0, z0 + math.sin(b) * r * .32)
-                tube([(x0, 0, z0), p], .042, c)
-                ball(*p, .042, c)
+    ice = tex('#A9DCF8', '#6BB6E8', .08, 3, .15, 20, coat=1)
+    for i in range(6):
+        with group(0, 0, r, (0, i * 60, 0)):
+            tube([(0, 0, 0), (0, 0, r)], .05, ice)
+            ball(0, 0, r, .068, ice)
+            for k, l in ((.4, .24), (.68, .3)):
+                for s in (-1, 1):
+                    tube([(0, 0, r * k), (s * r * l, 0, r * (k + l * .75))], .036, ice)
+                    ball(s * r * l, 0, r * (k + l * .75), .04, ice)
+    disc(0, 0, r, .12, .12, ice, .03)
 
 
 @prop
@@ -394,15 +461,17 @@ def drop(c='#58AEE6', r=.2):
 
 
 @prop
-def leaf(c='#2FA35B', l=1.8):
+def leaf(c='#3BA64F', l=1.8):
     side = [(l * t, l * .27 * math.sin(math.pi * t ** .8)) for t in [i / 24 for i in range(25)]]
+    vein = tex('#B9DE9B')
     with group(rot=(0, -38, 0)):
-        shape(side + [(a, -b) for a, b in reversed(side[1:-1])], .12, c, .04)
-        tube([(-.35, -.05, 0), (l * .93, -.08, 0)], .03, '#BFE8C8')
-        for i in range(1, 6):
+        shape(side + [(a, -b) for a, b in reversed(side[1:-1])], .09, tex(c, _shade(c, .68), .3, 4, .45, 22, coat=.4), .04)
+        tube(smooth([(-.4, .04, -.06), (0, -.05, 0), (l * .5, -.065, .01), (l * .96, -.045, 0)], 6, False), .026, vein)
+        for i in range(1, 9):
             for s in (-1, 1):
-                x = l * (.12 + i * .13)
-                tube([(x, -.075, 0), (x + .15, -.075, s * l * .17 * math.sin(math.pi * (x / l) ** .8))], .016, '#BFE8C8')
+                x = l * (.06 + i * .09)
+                e = l * .235 * math.sin(math.pi * (x / l + .09) ** .8)
+                tube(smooth([(x, -.052, 0), (x + .1, -.056, s * e * .5), (x + .25, -.05, s * e)], 4, False), .011, vein)
 
 
 # ---------- Time ----------
@@ -414,31 +483,35 @@ def _hands(r, h, m, y, c=DARK, second=None):
 
 
 @prop
-def clock(r=.95, h=-52, m=60, c=GREEN, feet=False, bells=False, inner=False, sector=None):
+def clock(r=.95, h=-52, m=60, c='#0F9A58', feet=False, bells=False, inner=False, sector=None):
     zc = r + (.1 if feet or bells else 0)
+    rim, face, ink = plastic(c, .25), paper('#FFFFFF'), rubber('#22282D')
     with group(z=zc, rot=(-5, 0, 0)):
-        disc(0, 0, 0, r, .34, c, .07)
-        disc(0, -.17, 0, r * .84, .04, WHITE, .01)
+        disc(0, .05, 0, r * .96, .4, rim, .1)
+        torus(0, -.15, 0, r * .92, r * .085, rim, (90, 0, 0))
+        torus(0, -.17, 0, r * .84, r * .022, steel(), (90, 0, 0))
+        disc(0, -.13, 0, r * .85, .06, face, .005)
         if sector:
-            shape([(0, 0)] + circle(r * .8, 0, 0, 30, *sector), .03, '#7ED3A0', .003, y=-.19)
-        for i in range(12):
-            a = i * 30
-            l = .16 if i % 3 == 0 else .08
+            shape([(0, 0)] + circle(r * .76, 0, 0, 30, *sector), .012, plastic('#7ED3A0', .5), .002, y=-.168)
+        for i in range(60 if r > .7 else 12):
+            hour = i % (5 if r > .7 else 1) == 0
+            a = i * (6 if r > .7 else 30)
+            t, l = math.radians(a), (.13 if hour else .05) * r
+            box(r * .72 * math.sin(t), -.168, r * .72 * math.cos(t), (.045 if hour else .015) * r, .014, l, ink, .002, (0, a, 0))
+        for a, l, w, y in ((h, .44, .075, -.19), (m, .62, .05, -.21)):
             t = math.radians(a)
-            box(r * .7 * math.sin(t), -.2, r * .7 * math.cos(t), .05 if i % 3 else .07, .03, l * r, DARK, .008, (0, a, 0))
-            if inner:
-                disc(r * .48 * math.sin(t), -.2, r * .48 * math.cos(t), .035, .03, GREEN, .005)
-        _hands(r, h, m, -.22)
+            box(r * l * .42 * math.sin(t), y, r * l * .42 * math.cos(t), w * r, .02, l * r * 1.16, ink, .008, (0, a, 0))
+        disc(0, -.22, 0, .065 * r, .05, plastic(RED), .01)
     if feet or bells:
         for s in (-1, 1):
-            cyl(s * r * .55, 0, .14, .08, .32, DARK if bells else DEEP, .02, (0, s * -22, 0))
+            cyl(s * r * .55, 0, .13, .07, .32, steel(), .03, (0, s * -22, 0))
     if bells:
         for s in (-1, 1):
             with group(s * r * .62, 0, zc + r * .84, (0, s * 36, 0)):
-                ball(0, 0, 0, r * .3, mat('#F0A915', .25, .5), (1, 1, .72))
-                cyl(0, 0, r * .25, .04, .12, DARK, .01)
-        cyl(0, 0, zc + r * 1.12, .04, .3, DARK, .01)
-        ball(0, 0, zc + r * 1.12 + .16, .08, DARK)
+                ball(0, 0, 0, r * .3, coin_gold(), (1, 1, .72))
+                cyl(0, 0, r * .25, .04, .12, steel(), .01)
+        cyl(0, 0, zc + r * 1.12, .04, .3, steel(), .01)
+        ball(0, 0, zc + r * 1.12 + .16, .08, steel())
 
 
 @prop
@@ -484,66 +557,96 @@ def punch_card():
 
 # ---------- Travel ----------
 @prop
-def airliner(c=WHITE, accent=GREEN):
+def airliner(accent='#0F8F55'):
     """Flies to the right, seen from the side."""
-    with group(rot=(0, 0, 0)):
-        loft([(-1.55, .05, .14, .24), (-1.2, .15, .04, .3), (-.7, .24, -.18, .29), (0, .27, -.24, .29), (.8, .27, -.24, .29), (1.2, .22, -.2, .23), (1.42, .12, -.13, .1), (1.5, .04, -.06, .02)], c, 2.1)
-        for s in (-1, 1):
-            shape([(.42, s * .1), (.02, s * .1), (-.72, s * 1.5), (-.46, s * 1.5)], .08, accent, .03, z=-.1, flat=True)
-            shape([(-1.05, s * .05), (-1.35, s * .05), (-1.62, s * .58), (-1.46, s * .58)], .06, accent, .02, z=.2, flat=True)
-            cyl(.02, s * .62, -.24, .12, .4, MID, .04, (0, 90, 0))
-            for i in range(7):
-                disc(-.62 + i * .23, s * .262, .1, .05, .03, NAVY, .008)
-        shape([(-1.0, .2), (-1.42, .2), (-1.72, .92), (-1.46, .92)], .09, accent, .03)
-        box(1.24, 0, .1, .16, .3, .1, NAVY, .03, (0, 24, 0))
-
-
-@prop
-def globe(r=.8, stand=True):
-    z = r + (.4 if stand else 0)
-    ball(0, 0, z, r, mat('#3F92D9', .3))
-    rnd = random.Random(4)
-    for lon, lat, w in ((-120, 28, .42), (-105, 42, .36), (-92, 12, .24), (-70, -18, .34), (-66, -36, .2), (-30, 48, .3), (-20, 12, .36), (-8, -14, .28), (-46, 66, .22), (8, 40, .34), (-134, 52, .2)):
-        a, b = math.radians(lon), math.radians(lat)
-        d = Vector((math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)))
-        o = ball(0, 0, 0, w * r, mat('#48B05C', .5), (1, rnd.uniform(.7, 1), .14))
-        o.location = d * r * .985 + Vector((0, 0, z))
-        o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
-    if stand:
-        tube(arc(0, z, r * 1.14, r * 1.14, -80, 95), .05, coin_gold())
-        cyl(.1, 0, .2, .07, .36, coin_gold(), .02)
-        cyl(.1, 0, .06, .45, .12, WOOD, .04)
-
-
-@prop
-def suitcase(c=GREEN, h=1.5, w=1.1, tag=None, handle=True):
-    box(0, 0, h / 2 + .14, w, .56, h, c, .13)
-    for i in (-1, 0, 1):
-        box(i * w * .27, -.28, h / 2 + .14, .07, .06, h * .78, DEEP if c == GREEN else M(c), .025)
+    body, paint, window_ = plastic('#F6F7F8', .22), plastic(accent, .28), pane('#23394F')
+    loft([(-1.75, .03, .2, .3), (-1.45, .11, .04, .32), (-1.0, .2, -.13, .31), (-.4, .255, -.23, .3), (.7, .255, -.23, .3), (1.15, .225, -.2, .26), (1.42, .15, -.15, .15), (1.56, .05, -.07, .02)], body, 2)
     for s in (-1, 1):
+        shape([(.55, s * .12), (-.05, s * .12), (-.72, s * 1.62), (-.5, s * 1.66)], .07, body, .028, z=-.1, flat=True)
+        shape([(-.5, s * 1.46), (-.68, s * 1.52), (-.86, s * 1.72), (-.72, s * 1.74)], .09, paint, .03, z=-.06, flat=True)
+        shape([(-1.15, s * .04), (-1.48, s * .04), (-1.74, s * .66), (-1.56, s * .68)], .05, body, .02, z=.2, flat=True)
+        cyl(.12, s * .66, -.27, .135, .46, body, .05, (0, 90, 0))
+        cyl(.35, s * .66, -.27, .115, .03, rubber('#30363C'), .01, (0, 90, 0))
+        cyl(.1, s * .66, -.27, .139, .1, paint, .005, (0, 90, 0))
+        for i in range(12):
+            disc(-.92 + i * .15, s * .249, .09, .032, .03, window_, .008)
+        box(-.2, s * .256, -.02, 2.2, .012, .035, paint, .004)
+        box(1.24, s * .1, .135, .13, .14, .08, window_, .025, (0, 28, s * 18))
+    shape([(-1.05, .24), (-1.5, .24), (-1.84, 1.0), (-1.58, 1.0)], .07, paint, .028)
+
+
+@prop
+def globe(r=.8, stand=True, lon=5):
+    """The real continents (Natural Earth, public domain, painted in earth.jpg); lon is the meridian at the front."""
+    z = r + (.4 if stand else 0)
+    o = ball(0, 0, z, r, WHITE)
+    o.data.materials.clear()
+    m = bpy.data.materials.new('earth')
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    t = m.node_tree.nodes.new('ShaderNodeTexImage')
+    t.image = bpy.data.images.load(str(Path(__file__).parent / 'earth.jpg'))
+    m.node_tree.links.new(t.outputs[0], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = .32, .4
+    o.data.materials.append(m)
+    o.rotation_mode = 'QUATERNION'
+    o.rotation_quaternion = Quaternion((math.cos(math.radians(TURN)), math.sin(math.radians(TURN)), 0), math.radians(24)) @ Quaternion((0, 0, 1), math.radians(TURN - 90 - lon))
+    if stand:
+        tube(arc(0, z, r * 1.12, r * 1.12, -78, 95), .045, coin_gold())
+        cyl(.08, 0, .2, .07, .36, coin_gold(), .02)
+        cyl(.08, 0, .06, .45, .12, wood(), .04)
+
+
+@prop
+def suitcase(c='#2FB893', h=1.6, w=1.3, handle=True):
+    shell, corner, metal = tex(c, _shade(c, .82), .32, 2, .05, 120, coat=.5), rubber(), steel()
+    for s in (-1, 1):
+        box(0, s * .17, h / 2 + .17, w, .32, h, shell, .12)
+    box(0, 0, h / 2 + .17, w + .01, .05, h + .01, corner, .1)
+    for s in (-1, 1):
+        for i in range(7):
+            box((i - 3) * w * .125, s * .335, h / 2 + .17, .05, .05, h * .8, shell, .024)
+        for x in (-1, 1):
+            for z in (0, 1):
+                ball(x * (w / 2 - .1), s * .24, .27 + z * (h - .2), .135, corner, (1, .85, 1))
+    for x in (-1, 1):
+        for y in (-1, 1):
+            box(x * w * .36, y * .2, .13, .13, .13, .1, corner, .03)
+            cyl(x * w * .36, y * .2, .08, .08, .07, rubber('#3E444A'), .02, (0, 90, 0))
         if handle:
-            cyl(s * w * .2, .08, h + .42, .035, .62, steel(), .005)
-        for y in (-.18, .18):
-            cyl(s * w * .36, y, .1, .1, .1, DARK, .02, (0, 90, 0))
+            cyl(x * w * .2, .1, h + .5, .032, .72, metal, .005)
     if handle:
-        box(0, .08, h + .74, w * .52, .12, .1, DARK, .04)
-    else:
-        tube([(-.2, 0, h + .12), (-.2, 0, h + .34), (.2, 0, h + .34), (.2, 0, h + .12)], .045, DARK)
-    if tag:
-        price_tag(w * .55, -.32, s=.3, z=h * .72, c=tag)
+        box(0, .1, h + .88, w * .54, .13, .12, corner, .05)
+    tube(smooth([(-.2, -.02, h + .17), (-.18, -.02, h + .27), (.18, -.02, h + .27), (.2, -.02, h + .17)], 6, False), .045, corner)
+    box(w * .28, -.375, h * .72 + .17, .2, .03, .12, metal, .02)
 
 
 @prop
 def cruise_ship():
-    shape([(-1.7, .8), (-1.5, .05), (1.3, .05), (1.95, .8)], .8, NAVY, .08)
-    box(.02, 0, .82, 3.3, .78, .08, RED, .02)
-    for i, (l, x) in enumerate(((2.7, -.1), (2.2, -.2), (1.5, -.3))):
-        box(x, 0, 1.03 + i * .33, l, .64 - i * .08, .31, WHITE, .05)
-        for q in range(int(l / .32)):
-            box(x - l / 2 + .24 + q * .32, -.33 + i * .04, 1.05 + i * .33, .16, .03, .14, SKY, .02)
-    for x in (-.75, -.15):
-        cyl(x, 0, 2.02, .2, .5, RED, .03)
-        cyl(x, 0, 2.2, .205, .13, DARK, .02)
+    white, blue, glass_ = plastic('#FBFBF8', .3), plastic(NAVY, .25), pane('#4F8DB8')
+    shape([(-1.7, .8), (-1.62, .3), (-1.4, .05), (1.2, .05), (1.6, .35), (2.05, .84)], .8, blue, .09)
+    shape([(-1.72, .8), (-1.7, .68), (1.86, .68), (2.05, .84)], .83, white, .02)
+    shape([(-1.42, .04), (1.22, .04), (1.36, .16), (-1.52, .16)], .82, plastic(RED), .02)
+    for q in range(14):
+        disc(-1.45 + q * .2, -.4, .47, .045, .04, white, .01)
+        disc(-1.45 + q * .2, -.41, .47, .03, .04, glass_, .004)
+    for i, (l, x) in enumerate(((2.8, -.12), (2.45, -.2), (1.95, -.26), (1.3, -.34))):
+        z, d = .98 + i * .27, .7 - i * .07
+        box(x, 0, z, l, d, .25, white, .06)
+        box(x, 0, z + .13, l + .06, d + .06, .035, white, .012)
+        for q in range(int(l / .2)):
+            box(x - l / 2 + .16 + q * .2, -d / 2, z, .12, .03, .13, glass_, .012)
+        box(x + l / 2, 0, z + .02, .03, d - .16, .11, glass_, .01)
+        for q in range(int(l / .12)):
+            box(x - l / 2 + .06 + q * .12, -d / 2 - .025, z + .19, .012, .012, .1, steel(), .001)
+        box(x, -d / 2 - .025, z + .24, l, .014, .014, steel(), .002)
+    for q in range(5):
+        ball(-.95 + q * .36, -.4, .87, .085, plastic(ORANGE), (1.7, .7, .8))
+    for x in (-.8, -.25):
+        with group(x, 0, 2.02, (0, -8, 0)):
+            cyl(0, 0, .1, .17, .5, plastic(RED), .03)
+            cyl(0, 0, .3, .176, .13, rubber(), .02)
+    cyl(.28, 0, 2.15, .02, .5, white, .004)
 
 
 @prop
@@ -564,13 +667,31 @@ def cocktail(c='#F59A3C'):
 
 @prop
 def tower():
-    lathe([(0, 0), (.42, 0), (.3, .5), (.24, 1.5), (.3, 1.62), (0, 1.62)], CREAM)
-    cyl(0, 0, 1.68, .5, .12, DEEP, .03)
-    cyl(0, 0, 1.94, .42, .42, mat('#6FB4DE', .12), .03, v=10, r2=.55)
-    cyl(0, 0, 2.2, .62, .12, DEEP, .04)
-    cyl(0, 0, 2.5, .03, .5, RED, .005)
-    for z in (.45, .9, 1.3):
-        box(0, -.3 + z * .04, z, .16, .06, .16, SKY, .02)
+    wall, trim = tex('#F4E7CF', '#DCC8A4', .75, 3, .3, 40), plastic(DEEP)
+    box(0, 0, .12, 1.3, 1.0, .24, wall, .03)
+    box(0, 0, .26, 1.36, 1.06, .06, trim, .02)
+    lathe([(0, .2), (.4, .2), (.29, .6), (.24, 1.5), (.34, 1.66), (0, 1.66)], wall)
+    cyl(0, 0, 1.7, .56, .1, trim, .03)
+    for i in range(20):
+        a = i * math.tau / 20
+        cyl(.52 * math.cos(a), .52 * math.sin(a), 1.82, .012, .16, steel(), .002)
+    torus(0, 0, 1.9, .52, .016, steel())
+    cyl(0, 0, 1.96, .38, .44, pane(), .02, v=12, r2=.5)
+    for i in range(12):
+        a = i * math.tau / 12
+        tube([(.385 * math.cos(a), .385 * math.sin(a), 1.75), (.505 * math.cos(a), .505 * math.sin(a), 2.17)], .022, plastic(WHITE))
+    cyl(0, 0, 2.23, .58, .12, trim, .04)
+    cyl(0, 0, 2.32, .34, .1, plastic(WHITE), .03)
+    cyl(0, 0, 2.62, .025, .6, plastic(RED), .005)
+    ball(0, 0, 2.93, .05, plastic(RED))
+    torus(.16, 0, 2.45, .1, .02, steel(), (0, 60, 30))
+    for a in (-60, 0, 60):
+        for z in (.72, 1.05, 1.36):
+            t = math.radians(a - 60)
+            r = .3 - (z - .5) * .05
+            with group(r * math.cos(t), r * math.sin(t), z, (0, 0, a + 30)):
+                box(0, 0, 0, .15, .05, .18, plastic(WHITE), .01)
+                box(0, -.02, 0, .1, .05, .13, pane(), .005)
 
 
 @prop
@@ -605,8 +726,10 @@ def power_bank():
 
 @prop
 def socket():
-    box(0, 0, .9, 1.6, .14, 1.6, WHITE, .09)
-    disc(0, -.07, .9, .58, .08, '#E4E3DD', .02)
+    rim = plastic('#CDE8D8', .35)
+    box(0, .02, .9, 1.6, .12, 1.6, rim, .05)
+    box(0, -.04, .9, 1.36, .12, 1.36, plastic('#F1F2EE'), .06)
+    disc(0, -.08, .9, .58, .08, '#DEDDD6', .02)
     disc(0, -.1, .9, .48, .06, '#CFCEC8', .02)
     for s in (-1, 1):
         disc(s * .2, -.13, .9, .075, .04, DARK, .005)
@@ -673,32 +796,47 @@ CAR = [(-1.45, .28), (-1.5, .5), (-1.42, .82), (-1.0, .9), (-.72, 1.28), (.3, 1.
 
 
 @prop
-def car(c=RED, electric=False):
-    """Drives to the right, seen from the side."""
-    shape(smooth(CAR, 5), 1.16, mat(c, .28), .11)
-    shape(smooth([(-.88, .92), (-.64, 1.2), (-.22, 1.21), (-.22, .92)], 3), 1.2, mat('#35506B', .12), .02)
-    shape(smooth([(-.1, .92), (-.1, 1.21), (.24, 1.21), (.52, .92)], 3), 1.2, mat('#35506B', .12), .02)
-    for x in (-.86, .88):
-        for y in (-.52, .52):
-            cyl(x, y, .32, .32, .22, DARK, .06, (90, 0, 0))
-            cyl(x, y * 1.02, .32, .17, .23, steel(), .03, (90, 0, 0))
-    for y in (-.36, .36):
-        box(1.44, y, .62, .1, .22, .14, mat('#FFF3C4', .2), .04)
-        box(-1.46, y, .66, .08, .2, .12, mat('#A81F1B', .3), .03)
-    box(0, 0, .3, 2.7, 1.0, .1, DARK, .03)
-    box(-.02, -.6, .76, .2, .03, .05, steel(), .01)
-    if electric:
-        bolt(-.02, -.62, s=.3, z=.38, c=WHITE)
+def car(c='#E2463A', electric=False):
+    """Drives to the right."""
+    paint, glass_, trim, chrome = tex(c, _shade(c, .9), .2, 1, 0, coat=.8), pane('#4A6B86'), rubber(), steel()
+    loft([(-1.72, .5, .34, .72), (-1.62, .62, .26, .86), (-1.1, .68, .22, .93), (-.3, .7, .2, .93), (.6, .7, .2, .9), (1.25, .66, .22, .8), (1.64, .56, .26, .66), (1.74, .44, .34, .56)], paint, 4)
+    loft([(-1.22, .5, .8, .92), (-.86, .56, .8, 1.26), (-.4, .56, .8, 1.36), (.12, .55, .8, 1.33), (.5, .54, .8, 1.08), (.86, .5, .78, .86)], glass_, 3.6)
+    loft([(-.98, .46, 1.18, 1.25), (-.75, .52, 1.26, 1.36), (-.35, .53, 1.33, 1.42), (.05, .52, 1.31, 1.4), (.24, .46, 1.22, 1.3)], paint, 4)
+    for s in (-1, 1):
+        for a, b in (((-1.06, .92), (-.8, 1.29)), ((-.3, .92), (-.3, 1.36))):
+            tube([(a[0], s * (.56 if a[0] == b[0] else .5), a[1]), (b[0], s * (.52 if a[0] == b[0] else .45), b[1])], .035, paint)
+        for x in (-1.02, 1.04):
+            cyl(x, s * .6, .33, .385, .2, trim, .02, (90, 0, 0))
+            cyl(x, s * .63, .32, .32, .24, rubber('#23272B'), .07, (90, 0, 0))
+            cyl(x, s * .66, .32, .2, .22, chrome, .03, (90, 0, 0))
+            for i in range(5):
+                a = math.radians(i * 72)
+                box(x + .11 * math.cos(a), s * .775, .32 + .11 * math.sin(a), .16, .012, .035, rubber('#5B636B'), .004, (0, -i * 72, 0))
+        for x in (-.32, .52):
+            box(x, s * .695, .58, .012, .02, .52, trim, .003)
+        for x in (-.52, .3):
+            box(x, s * .71, .74, .15, .03, .035, chrome, .012)
+        box(.62, s * .68, .98, .12, .16, .11, paint, .04)
+        ball(1.55, s * .42, .6, .13, plastic('#FDF7DC', .1), (.7, 1, .7))
+        box(-1.66, s * .42, .7, .1, .2, .13, plastic('#B3211B', .2), .035)
+        box(0, s * .69, .27, 2.0, .04, .07, trim, .015)
+    box(1.7, 0, .48, .08, .5, .12, trim, .03)
+    box(1.74, 0, .34, .04, .8, .06, trim, .02)
+    box(-1.72, 0, .5, .04, .36, .1, paper('#FFFFFF'), .01)
 
 
 @prop
 def road(l=4.2, w=1.5, y0=0):
-    box(0, y0, .03, l, w, .06, mat('#5B636B', .8), .02)
+    asphalt, paint, kerb = tex('#5B6067', '#43484E', .9, 9, .9, 70), tex('#FFFDF3', '#DDD9C8', .7, 12, .2), stone('#C6C1B6')
+    box(0, y0, .02, l, w, .1, asphalt, .015)
     for s in (-1, 1):
-        box(0, y0 + s * (w / 2 - .09), .065, l, .05, .02, WHITE, .004)
+        box(0, y0 + s * (w / 2 - .13), .073, l, .045, .012, paint, .003)
+        n = int(l / .42)
+        for i in range(n):
+            box(-l / 2 + (i + .5) * l / n, y0 + s * (w / 2 + .05), .05, l / n * .97, .12, .17, kerb, .025)
     n = int(l / .7)
     for i in range(n):
-        box(-l / 2 + (i + .5) * l / n, y0, .065, .38, .07, .02, WHITE, .004)
+        box(-l / 2 + (i + .5) * l / n, y0, .073, .38, .06, .012, paint, .003)
 
 
 @prop
@@ -729,24 +867,37 @@ def bend(c='#5B636B'):
 @prop
 def charger_plug(c=GREEN):
     """An electric car plug on its cable, pointing right."""
-    with group(z=.62):
-        cyl(0, 0, 0, .3, .7, c, .08, (0, 90, 0))
-        cyl(.42, 0, 0, .24, .2, DARK, .03, (0, 90, 0))
-        for y, z in ((-.1, .07), (.1, .07), (0, -.1)):
-            cyl(.55, y, z, .045, .16, steel(), .01, (0, 90, 0))
-        box(-.35, 0, -.32, .26, .24, .62, c, .09, (0, 24, 0))
-        tube(smooth([(-.48, 0, -.52), (-.7, 0, -.56), (-1.05, .1, -.52), (-1.25, .3, -.35)], 8, False), .075, DARK)
+    shell, grip, metal = plastic(c, .28), rubber(), steel()
+    with group(z=.72):
+        loft([(-.42, .2, -.2, .22), (-.3, .29, -.28, .3), (.25, .31, -.3, .32), (.36, .27, -.26, .28)], shell, 2.6)
+        torus(.3, 0, 0, .29, .035, grip, (0, 90, 0))
+        cyl(.46, 0, 0, .25, .26, grip, .03, (0, 90, 0))
+        cyl(.585, 0, 0, .2, .04, rubber('#14171A'), .005, (0, 90, 0))
+        for i in range(7):
+            a = math.tau * i / 6
+            y, z = (0, 0) if i == 6 else (.12 * math.cos(a), .12 * math.sin(a))
+            cyl(.64, y, z, .038, .14, metal, .012, (0, 90, 0))
+        tube(smooth([(-.3, 0, -.02), (-.5, 0, -.2), (-.58, 0, -.5), (-.6, 0, -.6)], 8, False), .15, shell)
+        tube(smooth([(-.36, -.02, -.12), (-.5, -.05, -.3), (-.55, -.05, -.52)], 8, False), .115, grip)
+        ball(-.02, -.02, .31, .09, grip, (1.5, 1, .5))
+        shape([(-.03, .13), (-.13, -.02), (-.02, -.02), (-.05, -.15), (.1, .03), (0, .03), (.05, .13)], .03, plastic(YELLOW), .006, y=-.31)
+        tube(smooth([(-.6, 0, -.58), (-.72, 0, -.64), (-1.05, .1, -.64), (-1.3, .4, -.62), (-1.1, .8, -.62)], 10, False), .08, grip)
 
 
 @prop
 def nozzle(c=RED):
     """A fuel pump nozzle, pointing left."""
-    with group(z=.7):
-        box(.12, 0, 0, .75, .3, .34, c, .1)
-        tube(smooth([(-.2, 0, .02), (-.55, 0, .04), (-.78, 0, -.1), (-.92, 0, -.36)], 8, False), .085, steel())
-        box(.48, 0, -.32, .26, .26, .7, DARK, .09, (0, -22, 0))
-        tube(smooth([(.3, 0, -.12), (.12, 0, -.3), (.2, 0, -.52), (.42, 0, -.56)], 8, False), .035, DARK)
-        tube(smooth([(.62, 0, -.6), (.85, 0, -.64), (1.15, .1, -.55), (1.35, .3, -.35)], 8, False), .085, DARK)
+    shell, grip, metal = plastic(c, .28), rubber(), steel()
+    with group(z=.78):
+        loft([(-.3, .12, -.12, .12), (-.18, .17, -.18, .18), (.3, .19, -.2, .2), (.55, .15, -.2, .13)], shell, 3)
+        tube(smooth([(-.26, 0, 0), (-.58, 0, .03), (-.8, 0, -.1), (-.96, 0, -.4)], 8, False), .085, metal)
+        for i in range(5):
+            torus(-.3 - i * .035, 0, .008, .092, .018, metal, (0, 90, 0))
+        tube(smooth([(.42, 0, -.06), (.56, 0, -.3), (.62, 0, -.56)], 8, False), .125, grip)
+        tube(smooth([(.3, 0, -.16), (.1, 0, -.3), (.14, 0, -.54), (.36, 0, -.64), (.6, 0, -.6)], 8, False), .04, shell)
+        tube(smooth([(.28, 0, -.16), (.26, 0, -.34), (.36, 0, -.48)], 6, False), .03, metal)
+        torus(.63, 0, -.6, .1, .035, metal)
+        tube(smooth([(.62, 0, -.58), (.72, 0, -.68), (1.05, .1, -.7), (1.3, .4, -.69), (1.1, .8, -.69)], 10, False), .085, grip)
 
 
 @prop
@@ -766,16 +917,24 @@ def gauge(r=1.0, needle=48, zones=((180, 130, RED), (130, 80, YELLOW), (80, 0, G
 def sneaker(c=GREEN):
     """Points right."""
     outline = smooth([(-1.05, 0), (-.95, -.3), (-.4, -.32), (.2, -.36), (.8, -.4), (1.2, -.18), (1.2, .15), (.8, .36), (.2, .3), (-.4, .3), (-.95, .3)], 6)
-    shape(outline, .26, WHITE, .08, z=.13, flat=True)
-    shape([(a * .98, b * .98) for a, b in outline], .08, GREEN if c != GREEN else DEEP, .02, z=.04, flat=True)
-    loft([(-1.0, .2, .22, .98), (-.85, .28, .2, 1.12), (-.5, .29, .2, 1.05), (-.15, .29, .2, .92), (.25, .31, .2, .72), (.65, .34, .2, .56), (.98, .3, .2, .47), (1.16, .14, .22, .36)], c, 2.5)
-    ball(-.62, 0, 1.06, .24, DARK, (1.35, .8, .35), (0, 10, 0))
-    for i in range(4):
-        x = -.12 + i * .2
-        z = .93 - i * .1
-        tube([(x, -.2, z - .03), (x + .02, 0, z + .03), (x, .2, z - .03)], .035, YELLOW)
-    shape([(-.55, .34), (.1, .3), (.55, .4), (.0, .44), (-.42, .62)], .03, WHITE, .008, y=-.315)
-    box(-1.02, 0, .8, .07, .22, .4, WHITE, .03, (0, 6, 0))
+    knit, suede, sole, lace = tex(c, _shade(c, .74), .8, 9, .8, 60), leather(_shade(c, .72)), plastic('#FAFAF5', .5), tex('#FFFDF4', '#E6E2D3', .8, 20, .4)
+    shape(outline, .24, sole, .08, z=.15, flat=True)
+    shape([(a * 1.01, b * 1.02) for a, b in outline], .035, suede, .01, z=.19, flat=True)
+    shape([(a * .98, b * .98) for a, b in outline], .08, rubber(), .02, z=.04, flat=True)
+    loft([(-1.0, .2, .22, .98), (-.85, .28, .2, 1.12), (-.5, .29, .2, 1.05), (-.15, .29, .2, .92), (.25, .31, .2, .72), (.65, .34, .2, .56), (.98, .3, .2, .47), (1.16, .14, .22, .36)], knit, 2.5)
+    loft([(.72, .352, .2, .47), (.92, .335, .2, .43), (1.08, .26, .2, .39), (1.2, .12, .22, .33)], suede, 2.5)
+    loft([(-1.06, .16, .22, .8), (-.95, .265, .2, .9), (-.72, .3, .2, .78), (-.62, .298, .2, .6)], suede, 2.5)
+    torus(-.62, 0, 1.075, .2, .075, suede, (0, 9, 0))
+    ball(-.62, 0, 1.06, .2, rubber('#1E2225'), (1.25, .95, .2), (0, 10, 0))
+    loft([(-.3, .1, .98, 1.2), (-.18, .13, .9, 1.12), (.2, .13, .72, .86), (.52, .11, .58, .7)], suede, 2.5)
+    for i in range(5):
+        x, z = -.2 + i * .165, 1.0 - i * .085
+        for s in (-1, 1):
+            tube([(x, s * .23, z - .11), (x + .1, -s * .02, z + .06 - i * .008)], .028, lace)
+            ball(x, s * .235, z - .11, .035, steel())
+    for s in (-1, 1):
+        tube(smooth([(-.24, 0, 1.12), (-.3, s * .16, 1.2), (-.14, s * .3, 1.08), (-.2, s * .05, 1.1)], 6, False), .025, lace)
+    stitches([(-.82, .5), (-.5, .74), (-.18, .66), (.2, .36), (.62, .36)], -.315, lace)
 
 
 @prop
@@ -789,28 +948,40 @@ def road_sign(c=GREEN, h=1.9, arrow_mark=True):
 
 # ---------- Home ----------
 @prop
-def house(c=CREAM, roof=RED, garden=True):
+def house(garden=True, coarse=False):
+    """About 3 wide with its garden. coarse: fewer tiles, for a small house in a scene."""
+    wall, trim = tex('#F6E6C6', '#EBD5AC', .75, 3, .25, 60), plastic('#FBFAF5', .45)
     if garden:
-        box(0, 0, .07, 2.55, 2.0, .14, mat('#4FAE3D', .7), .06)
-    box(0, .1, .78, 1.65, 1.4, 1.3, c, .04)
-    shape([(-.81, 0), (.81, 0), (0, .86)], 1.36, c, .02, y=.1, z=1.42)
-    a, l = math.degrees(math.atan2(.86, .81)), 1.42
-    for s in (-1, 1):
-        box(s * .5, .1, 1.93, l, 1.72, .12, mat(roof, .5), .04, (0, s * a, 0))
-    box(.45, .45, 2.2, .26, .26, .7, c, .03)
-    box(.45, .45, 2.56, .34, .34, .1, mat(roof, .5), .03)
-    box(.02, -.62, .5, .42, .08, .76, '#9A5B34', .03)
-    ball(.15, -.68, .5, .035, coin_gold())
-    for x in (-.5, .52):
-        box(x, -.61, .86, .4, .07, .44, WHITE, .02)
-        box(x, -.64, .86, .29, .05, .33, mat(SKY, .15), .01)
-        box(x, -.665, .86, .03, .03, .33, WHITE, 0)
-        box(x, -.665, .86, .29, .03, .03, WHITE, 0)
-    disc(0, -.62, 1.72, .15, .08, mat(SKY, .15))
-    torus(0, -.65, 1.72, .16, .03, WHITE, (90, 0, 0))
+        box(0, 0, .06, 3.1, 2.7, .12, tex('#79C254', '#4E9A38', .8, 7, .8, 50), .05)
+        box(0, -1.06, .13, .62, .62, .05, stone('#D9CDB8'), .02)
+    box(0, 0, .2, 1.98, 1.68, .18, stone('#B9AE9E'), .02)
+    box(0, 0, .92, 1.86, 1.56, 1.4, wall, .02)
+    shape([(-.93, 0), (.93, 0), (0, .98)], 1.54, wall, .01, z=1.6)
+    with group(z=2.7):
+        for side in (-1, 1):
+            tiled_slope(1.62, 1.98, math.degrees(math.atan2(.98, .93)), side, *((5, 6) if coarse else (9, 10)))
+    for j in range(9):
+        cyl(0, -.88 + j * .22, 2.76, .085, .23, tex('#C94532', '#A93224', .5, 2, .15), .02, (90, 0, 0))
+    box(.52, .42, 2.6, .34, .34, .8, tex('#C98F6B', '#A66C4A', .8, 8, .5), .02)
+    box(.52, .42, 3.02, .44, .44, .09, trim, .02)
+    cyl(.52, .42, 3.1, .1, .14, tex('#B5553A', '#8E3E28'), .01)
+    box(0, -.8, .72, .6, .08, 1.06, trim, .02)
+    box(0, -.83, .7, .48, .07, .98, wood(), .015)
+    for x in (-.11, .11):
+        for z, h in ((.46, .34), (.88, .3)):
+            box(x, -.87, z, .15, .03, h, wood(), .02)
+    ball(.18, -.9, .68, .03, coin_gold())
+    box(0, -1.0, .17, .74, .4, .1, stone(), .02)
+    box(0, -1.02, 1.36, .86, .42, .06, tex('#C94532', '#A93224', .5, 2, .15), .02, (14, 0, 0))
+    window(-.6, -.79, z=1.0)
+    window(.6, -.79, z=1.0)
+    window(0, -.79, z=1.95, w=.34, h=.38)
+    window(.94, -.35, 90, z=1.0)
+    window(.94, .38, 90, z=1.0)
     if garden:
-        for x, y, r in ((-.95, -.72, .27), (-1.02, -.3, .22), (.88, -.72, .24), (1.05, -.35, .27), (-.6, -.82, .19)):
-            ball(x, y, .12 + r * .75, r, mat('#3C9A35', .75))
+        for i, (x, y, r) in enumerate(((-1.12, -.98, .3), (-.72, -1.06, .24), (.68, -1.08, .25), (1.2, -1.0, .3), (1.28, -.4, .26), (1.3, .2, .3), (-1.3, -.4, .28))):
+            bush(x, y, z=.1, r=r, seed=i)
+        tree(-1.2, .75, s=1.25, seed=9)
 
 
 @prop
@@ -828,36 +999,49 @@ def apartments(c='#6E8FD0', floors=5):
 
 @prop
 def door_open(c=GREEN):
-    for x in (-.62, .62):
-        box(x, 0, 1.15, .14, .2, 2.3, WHITE, .03)
-    box(0, 0, 2.34, 1.38, .2, .14, WHITE, .03)
-    box(0, .1, 1.14, 1.12, .04, 2.26, '#FCE9BE', .01)
-    with group(.55, -.05, 0, (0, 0, 58)):
-        box(-.55, 0, 1.14, 1.1, .1, 2.22, c, .03)
-        for z in (.62, 1.62):
-            box(-.55, -.05, z, .72, .05, .72, DEEP, .03)
-        ball(-.96, -.1, 1.08, .07, coin_gold())
-    box(0, -.2, .03, 1.4, .5, .06, CARD, .02)
+    trim, leaf_ = plastic('#FBFAF5', .45), plastic(c, .35)
+    for x in (-.66, .66):
+        box(x, 0, 1.2, .18, .26, 2.4, trim, .03)
+        box(x, -.13, 1.2, .07, .05, 2.36, trim, .012)
+    box(0, 0, 2.46, 1.62, .28, .18, trim, .03)
+    box(0, -.04, 2.58, 1.74, .36, .07, trim, .02)
+    box(0, .12, 1.2, 1.16, .03, 2.36, tex('#FFE9B5', '#FFDF96', .8, glow=.35), .005)
+    with group(.56, -.1, .06, (0, 0, 62)):
+        box(-.55, 0, 1.12, 1.1, .1, 2.24, leaf_, .02)
+        for z, h in ((.5, .66), (1.55, 1.0)):
+            for x in (-.8, -.3):
+                box(x, -.045, z, .38, .05, h, plastic(DEEP), .02)
+                box(x, -.062, z, .28, .05, h - .1, leaf_, .025)
+        cyl(-.99, -.07, 1.02, .07, .03, coin_gold(), .01, (90, 0, 0))
+        ball(-.99, -.14, 1.02, .075, coin_gold())
+        box(-.99, -.055, .86, .05, .02, .1, coin_gold(), .008)
+    box(0, -.05, .03, 1.66, .5, .08, stone(), .02)
+    box(.0, -.78, .03, 1.1, .66, .06, tex('#B98A55', '#8E6234', .95, 14, 1, 60), .03)
 
 
 @prop
 def key(c=None, l=1.5):
-    m = c or coin_gold()
-    torus(0, 0, l - .32, .27, .085, m, (90, 0, 0))
-    cyl(0, 0, (l - .55) / 2, .075, l - .55, m, .02)
-    for z, w in ((.1, .3), (.3, .22)):
-        box(w / 2, 0, z, w, .12, .12, m, .025)
-    disc(0, 0, l - .62, .12, .14, m, .03)
+    m = c or tex('#F2B632', '#D08A12', .2, 3, .06, metal=.8)
+    torus(0, 0, l - .32, .27, .08, m, (90, 0, 0))
+    torus(0, 0, l - .32, .15, .03, m, (90, 0, 0))
+    for i in range(4):
+        a = math.tau * i / 4
+        tube([(.15 * math.cos(a), 0, l - .32 + .15 * math.sin(a)), (.27 * math.cos(a), 0, l - .32 + .27 * math.sin(a))], .035, m)
+    cyl(0, 0, (l - .55) / 2, .07, l - .55, m, .02)
+    for z in (.04, l - .62, l - .74):
+        torus(0, 0, z, .075, .035, m)
+    shape([(0, .1), (.3, .1), (.3, .24), (.22, .24), (.22, .3), (.3, .3), (.3, .46), (.18, .46), (.18, .38), (0, .38)], .09, m, .018)
 
 
 @prop
 def bulb(on=True):
-    with group(rot=(0, 0, 0)):
-        lathe(smooth([(.24, .5), (.27, .72), (.52, 1.1), (.55, 1.45), (.36, 1.78), (.02, 1.9)], 8, False), mat('#FFD75E' if on else '#E8EEF2', .15, 0, 0, .35 if on else 0))
-        for i in range(4):
-            torus(0, 0, .16 + i * .1, .22, .055, steel())
-        cyl(0, 0, .28, .2, .4, steel(), .02)
-        cyl(0, 0, .05, .12, .1, DARK, .02)
+    glow_ = tex('#FFD95F' if on else '#E8EEF2', '#FFC02E' if on else '#D3DCE2', .06, 1.2, 0, coat=1, glow=.45 if on else 0)
+    lathe(smooth([(.24, .5), (.27, .72), (.52, 1.1), (.55, 1.45), (.36, 1.78), (.02, 1.9)], 8, False), glow_)
+    n = 60
+    tube([(.225 * math.cos(i * math.tau / 15), .225 * math.sin(i * math.tau / 15), .12 + i * .38 / n) for i in range(n + 1)], .035, steel())
+    cyl(0, 0, .3, .215, .42, steel(), .02)
+    cyl(0, 0, .5, .25, .06, steel(), .02)
+    lathe([(0, 0), (.07, 0), (.17, .1), (0, .1)], rubber())
 
 
 @prop
@@ -931,39 +1115,56 @@ def soft_tape(c=GREEN, turns=1.8):
 
 @prop
 def paint_tin(c='#6CC08B'):
-    cyl(0, 0, .62, .62, 1.24, steel(), .03)
-    cyl(0, 0, .6, .632, .72, c, .01)
-    torus(0, 0, 1.24, .6, .045, steel())
-    cyl(0, 0, 1.2, .55, .04, c, .01)
-    tube(arc(0, 1.0, .64, .72, 200, 340, -.12), .028, steel())
-    ball(.28, -.6, 1.12, .11, c, (1, .4, 1.4))
+    metal, wet = steel(), tex(c, _shade(c, .95), .08, 1, 0, coat=1)
+    cyl(0, 0, .62, .62, 1.24, metal, .03)
+    cyl(0, 0, .58, .632, .74, paper('#FFFDF6'), .01)
+    cyl(0, 0, .5, .637, .34, plastic(c), .01)
+    for z in (.04, 1.2):
+        torus(0, 0, z, .62, .035, metal)
+    torus(0, 0, 1.25, .56, .045, metal)
+    cyl(0, 0, 1.19, .54, .06, wet, .01)
+    for s in (-1, 1):
+        ball(s * .63, 0, .98, .09, metal, (.5, 1, 1))
+    tube(arc(0, .98, .7, .78, 180, 360, -.12), .024, metal)
+    cyl(0, -.12, .2, .05, .3, wood(), .02, (0, 90, 0))
+    for x, l, r in ((-.1, .5, .06), (.08, .34, .05), (.22, .62, .07), (.36, .28, .045)):
+        y = -math.sqrt(.65 ** 2 - x * x)
+        tube([(x, y + .02, 1.28), (x, y, 1.24), (x, y, 1.24 - l)], r, wet)
+        ball(x, y, 1.24 - l, r * 1.25, wet)
 
 
 @prop
 def roller(c='#6CC08B'):
-    cyl(0, 0, 1.7, .22, 1.1, mat(c, .8), .06, (0, 90, 0))
-    tube([(.55, 0, 1.7), (.75, 0, 1.7), (.75, 0, 1.3), (0, 0, 1.1), (0, 0, .85)], .04, steel())
-    cyl(0, 0, .45, .11, .9, ORANGE, .04)
+    fleece = tex(c, _shade(c, .72), .9, 14, 1, 45)
+    cyl(0, 0, 1.7, .24, 1.1, fleece, .09, (0, 90, 0))
+    for s in (-1, 1):
+        cyl(s * .55, 0, 1.7, .1, .05, rubber(), .015, (0, 90, 0))
+    tube(smooth([(.55, 0, 1.7), (.76, 0, 1.68), (.76, 0, 1.32), (.05, 0, 1.12), (0, 0, .85)], 6, False), .036, steel())
+    lathe([(0, 0), (.09, 0), (.12, .06), (.1, .3), (.13, .62), (.09, .84), (.06, .9), (0, .9)], plastic(ORANGE))
+    for i in range(6):
+        torus(0, 0, .2 + i * .07, .11, .012, rubber())
 
 
 @prop
 def half_wall(c='#8ED3A8'):
-    box(0, 0, 1.15, 2.7, .16, 2.3, WHITE, .03)
-    edge = [(.15 + .1 * math.sin(i * 1.4), .02 + i * 2.26 / 24) for i in range(25)]
-    shape([(-1.33, .02)] + edge + [(-1.33, 2.28)], .05, c, .01, y=-.09)
-    box(0, -.12, .12, 2.7, .1, .24, '#E7E3D8', .02)
+    box(0, 0, 1.15, 2.7, .16, 2.3, tex('#F6F3EA', '#E6E0D0', .85, 4, .35, 50), .03)
+    edge = [(.15 + .13 * math.sin(i * 1.4), .3 + i * 1.98 / 24) for i in range(25)]
+    shape([(-1.33, .28)] + edge + [(-1.33, 2.28)], .03, tex(c, _shade(c, .9), .5, 3, .5, 26, stretch=(1, 1, .4)), .01, y=-.085)
+    box(0, -.12, .14, 2.7, .1, .28, plastic(WHITE), .025)
+    box(0, -.15, .03, 2.7, .12, .06, plastic(WHITE), .02)
 
 
 @prop
 def tiles(n=4, m=3):
-    box(0, 0, .04, n * .66 + .1, m * .66 + .1, .08, '#D9D4C8', .02)
+    rnd = random.Random(6)
+    box(0, 0, .04, n * .66 + .1, m * .66 + .1, .08, stone('#BDB6A8'), .02)
+    looks = [tex(c, d, .16, s, .02, 30, coat=.7) for c, d, s in (('#F7EBD3', '#DDC49B', 3), ('#EFDCBB', '#CFAF80', 4), ('#FBF2E0', '#E3CDA6', 2.5))]
     for i in range(n):
         for j in range(m):
-            if (i, j) == (n - 1, 0):
-                continue
-            box((i - (n - 1) / 2) * .66, (j - (m - 1) / 2) * .66, .12, .6, .6, .1, (CREAM, '#EAD6B4')[(i + j) % 2], .03)
+            if (i, j) != (n - 1, 0):
+                box((i - (n - 1) / 2) * .66, (j - (m - 1) / 2) * .66, .12, .61, .61, .1, rnd.choice(looks), .022, (0, 0, rnd.choice((0, 90, 180))))
     with group((n - 1) / 2 * .66 + .12, -(m - 1) / 2 * .66 - .1, .42, (22, 14, 6)):
-        box(0, 0, 0, .6, .6, .1, GREEN, .03)
+        box(0, 0, 0, .61, .61, .1, tex('#2A9E63', '#16703F', .14, 4, .02, coat=.8), .022)
 
 
 @prop
@@ -979,12 +1180,19 @@ def scissors(c=RED):
 
 # ---------- Work, study, celebration ----------
 @prop
-def briefcase(c=WOOD):
-    box(0, 0, .65, 1.7, .5, 1.2, mat(c, .5), .1)
-    box(0, 0, .82, 1.73, .53, .1, WALNUT, .03)
-    tube([(-.3, 0, 1.2), (-.3, 0, 1.45), (.3, 0, 1.45), (.3, 0, 1.2)], .055, WALNUT)
+def briefcase():
+    skin, dark, thread, brass = leather(), leather('#5E3019', '#3B1C0D'), tex('#E8C48A'), coin_gold()
+    box(0, 0, .65, 1.7, .5, 1.24, skin, .12)
+    shape([(-.86, 1.24), (.86, 1.24), (.86, .74), (.6, .52), (-.6, .52), (-.86, .74)], .06, skin, .025, y=-.26)
+    stitches([(-.79, 1.16), (-.79, .77), (-.57, .59), (.57, .59), (.79, .77), (.79, 1.16)], -.297, thread)
     for s in (-1, 1):
-        box(s * .5, -.27, .82, .2, .06, .22, coin_gold(), .025)
+        box(s * .48, -.29, .66, .19, .06, .56, dark, .025)
+        box(s * .48, -.33, .5, .25, .05, .2, brass, .03)
+        box(s * .48, -.36, .5, .11, .04, .1, steel(), .015)
+        box(s * .3, 0, 1.29, .12, .2, .07, brass, .02)
+        for z in (.12, 1.18):
+            ball(s * .78, -.2, z, .1, brass, (1, 1, .8))
+    tube(smooth([(-.3, 0, 1.3), (-.28, 0, 1.5), (.28, 0, 1.5), (.3, 0, 1.3)], 8, False), .06, dark)
 
 
 @prop
@@ -1091,38 +1299,63 @@ def cake(tiers=1, candle=True, cut=False, c=PINK):
         r *= .66
     if candle:
         cyl(0, 0, z + .36, .06, .5, GREEN, .01)
-        ball(0, 0, z + .74, .08, mat('#FFB02E', .4, 0, 0, .8), (1, 1, 1.7))
+        ball(0, 0, z + .74, .08, mat('#FFB02E', .4, 0, .8), (1, 1, 1.7))
 
 
 @prop
 def basket(c=GREEN):
     """A shopping basket with groceries."""
-    for i, z in enumerate((.1, .3, .5, .7)):
-        w = 1.5 + i * .1
-        d = .9 + i * .06
+    m = plastic(c, .35)
+    for i, z in enumerate((.1, .26, .42, .58, .76)):
+        w, d = 1.5 + i * .08, .9 + i * .05
         for s in (-1, 1):
-            box(0, s * d / 2, z, w, .07, .11, c, .025)
-            box(s * w / 2, 0, z, .07, d, .11, c, .025)
-    for i in range(6):
+            box(0, s * d / 2, z, w + .05, .06, .09 if i < 4 else .15, m, .025)
+            box(s * w / 2, 0, z, .06, d, .09 if i < 4 else .15, m, .025)
+    for i in range(11):
         for s in (-1, 1):
-            box(-.7 + i * .28, s * .5, .42, .06, .07, .72, c, .02, (s * -7, 0, 0))
-    box(0, 0, .05, 1.5, .9, .06, DEEP, .02)
-    box(-.4, .1, .75, .42, .3, 1.0, '#F4EFE2', .04)
-    box(-.4, .1, .82, .43, .31, .4, SKY, .02)
-    ball(.12, -.1, .8, .24, RED)
-    ball(.5, .02, .78, .23, ORANGE)
-    cyl(.28, .25, 1.0, .1, 1.1, '#E2B06A', .08, (0, 22, 0))
-    tube([(-.88, 0, .76), (-.72, 0, 1.45), (.72, 0, 1.45), (.88, 0, .76)], .055, DEEP)
+            box(-.7 + i * .14, s * .5, .42, .045, .06, .72, m, .018, (s * -7, 0, 0))
+    box(0, 0, .05, 1.5, .9, .06, plastic(DEEP), .02)
+    milk = plastic('#FBFAF5', .4)
+    box(-.48, .1, .8, .4, .34, 1.0, milk, .03)
+    box(-.48, .1, .8, .41, .35, .36, plastic('#4FA3DC'), .02)
+    shape([(-.2, 0), (.2, 0), (.03, .2), (-.03, .2)], .34, milk, .012, x=-.48, y=.1, z=1.3)
+    for x, y, r, a in ((.05, -.12, .23, '#D93B33'), (.43, -.16, .22, '#E4572F')):
+        ball(x, y, .85, r, tex(a, '#A8201F' if a == '#D93B33' else '#D98A1E', .2, 2, 0, coat=.7), (1, 1, .92))
+        tube([(x, y, 1.03), (x + .03, y, 1.12)], .016, wood())
+        ball(x + .1, y, 1.11, .08, tex('#4FA63F'), (1.2, .6, .18), (0, -20, 0))
+    crust = tex('#D9954A', '#A8621F', .75, 5, .7, 20)
+    with group(.3, .25, 1.05, (0, 22, 0)):
+        ball(0, 0, 0, 1, crust, (.13, .13, .72))
+        for i in range(4):
+            box(0, -.11, -.1 + i * .17, .17, .05, .035, tex('#F3D9A4', rough=.8), .015, (0, 28, 0))
+    for i in range(5):
+        a = i * 1.26
+        ball(.68 + .1 * math.cos(a), .12 + .1 * math.sin(a), .95 + .05 * (i % 2), .16, tex('#6CBF4B', '#3C8F31', .6, 6, .6, 16), (1, 1, 1.2))
+    for s in (-1, 1):
+        ball(s * .9, 0, .8, .08, plastic(DEEP))
+    tube(smooth([(-.9, 0, .8), (-.8, 0, 1.4), (-.4, 0, 1.62), (.4, 0, 1.62), (.8, 0, 1.4), (.9, 0, .8)], 8, False), .05, plastic(DEEP))
+    tube([(-.36, 0, 1.62), (.36, 0, 1.62)], .075, rubber())
 
 
 @prop
 def plant(h=1.3, leaves=5, coins=False):
-    tube(smooth([(0, 0, 0), (.05, 0, h * .4), (-.03, 0, h * .75), (.02, 0, h)], 8, False), .05, '#3C9A35')
-    for i in range(leaves):
-        s = 1 if i % 2 else -1
-        z = h * (.4 + .6 * i / (leaves - 1))
-        l = .52 - .05 * i
-        ball(s * l * .8, -.02, z + .14, l, '#34A853', (1, .5, .2), (0, s * -28, 0))
+    tube(smooth([(0, 0, 0), (.05, 0, h * .4), (-.03, 0, h * .75), (.02, 0, h)], 8, False), .045, tex('#5BA83A'))
+    m, vein = tex('#4DB848', '#2C8A35', .3, 4, .4, 16, coat=.5), tex('#BFE59B')
+    for i in range(leaves + 2):
+        a = i * 137.5
+        z = h * (.32 + .68 * i / (leaves + 1))
+        l = .62 - .045 * i
+        with group(0, 0, z, (0, 0, a)):
+            with group(rot=(35 if a % 360 > 180 else -35, -30 - i * 5, 0)):
+                vs = []
+                for t in (k / 14 for k in range(15)):
+                    half = l * (.42 * math.sin(math.pi * t ** .75) + .004)
+                    vs += [(l * t, q * half, (.3 * abs(q)) * half - .35 * (l * t) ** 2) for q in (-1, -.5, 0, .5, 1)]
+                fs = [(k * 5 + q, k * 5 + 5 + q, k * 5 + 6 + q, k * 5 + 1 + q) for k in range(14) for q in range(4)]
+                o = _mesh(vs, fs, m, 0, 0, 0, 0, (0, 0, 0), smooth=True)
+                thick = o.modifiers.new('t', 'SOLIDIFY')
+                thick.thickness = .025
+                tube([(l * t, 0, .03 - .35 * (l * t) ** 2) for t in (0, .25, .5, .75, .95)], .012, vein)
 
 
 @prop
@@ -1133,14 +1366,22 @@ def bars(heights=(.6, .95, 1.35, 1.8), c=GREEN, w=.36, gap=.48):
 
 @prop
 def line_chart(pts=((0, .3), (.5, .7), (1, .6), (1.6, 1.4)), c=GREEN, w=2.0, h=1.7, tip=True):
-    box(0, 0, h / 2, w, .1, h, WHITE, .05)
-    for i in range(1, 4):
-        box(0, -.055, h * i / 4, w - .24, .02, .025, GREY, .003)
+    """A chart pinned to a wooden board, its line raised above the paper."""
+    box(0, .02, h / 2, w + .22, .12, h + .22, wood('#B9793F', '#83502A'), .04)
+    box(0, -.055, h / 2, w, .03, h, paper('#FFFEF9'), .008)
+    grid = tex('#C3D3CA')
+    for i in range(1, 7):
+        box(0, -.073, h * i / 7, w - .12, .008, .012, grid, .001)
+    for i in range(1, 9):
+        box(-w / 2 + w * i / 9, -.073, h / 2, .012, .008, h - .12, grid, .001)
     k = (w - .4) / max(p[0] for p in pts)
-    line = [(-w / 2 + .2 + a * k, -.13, b) for a, b in pts]
-    (arrow if tip else tube)(line, .06, c)
+    line = [(-w / 2 + .2 + a * k, -.15, b) for a, b in pts]
+    shape([(line[0][0], .08)] + [(p[0], p[2]) for p in line] + [(line[-1][0], .08)], .035, plastic('#A9DFBD', .5), .008, y=-.085)
+    (arrow if tip else tube)(line, .06, plastic(c))
     for p in line[:-1] if tip else line:
-        ball(*p, .1, c)
+        ball(*p, .1, plastic(c))
+    for s in (-1, 1):
+        ball(s * (w / 2 - .1), -.1, h - .08, .06, plastic(RED, .2))
 
 
 @prop
@@ -1300,29 +1541,49 @@ def folded(c=MINT, n=3):
 
 @prop
 def ring_sizer():
-    lathe([(0, 0), (.62, 0), (.62, .14), (.36, .16), (.12, 2.2), (.02, 2.28)], WHITE)
-    for i in range(7):
-        z = .45 + i * .24
-        torus(0, 0, z, .365 - (z - .16) * .1177, .012, GREEN if i == 3 else MID)
+    """A jeweller's stepped ring stick on a wooden foot."""
+    lathe([(0, 0), (.56, 0), (.58, .1), (.5, .2), (.3, .24), (.26, .34), (0, .34)], wood('#9A5F33', '#653A1C'))
+    metal = steel()
+    lathe([(0, .3), (.33, .3), (.1, 2.2), (.06, 2.28), (0, 2.3)], metal)
+    for i in range(13):
+        z = .46 + i * .13
+        torus(0, 0, z, .33 - (z - .3) * .121, .007, rubber())
+    torus(0, 0, 1.0, .3, .062, coin_gold(), (6, 0, 0))
 
 
 @prop
 def gold_ring(r=.55, stone=False):
-    torus(0, 0, r + .08, r, .085, mat('#F0A915', .16, .8), (90, 0, 0))
+    gold = tex('#F6BE3E', '#E29A1B', .14, 2, 0, metal=.85)
+    torus(0, 0, r + .06, r, .08, gold, (90, 0, 0))
     if stone:
-        cyl(0, 0, 2 * r + .28, .2, .2, mat('#BFE6FA', .05), .02, v=8, r2=.26)
+        z = 2 * r + .2
+        cyl(0, 0, z - .03, .06, .12, gold, .01, v=20, r2=.15)
+        gem = tex('#D8F1FC', '#8CCDEB', .03, 7, 0, coat=1)
+        cyl(0, 0, z + .1, .02, .2, gem, .002, v=8, r2=.25)
+        cyl(0, 0, z + .25, .25, .1, gem, .002, v=8, r2=.16)
+        for a in (45, 135, 225, 315):
+            t = math.radians(a)
+            tube([(.1 * math.cos(t), .1 * math.sin(t), z), (.235 * math.cos(t), .235 * math.sin(t), z + .24)], .022, gold)
 
 
 @prop
 def thermometer(level=.62, c=GREEN, h=2.1):
-    """Stands upright, slightly leaning back."""
+    """An outdoor thermometer on a wooden board, leaning back a little."""
+    red, ink = tex(c, _shade(c, .8), .1, 1, 0, coat=.8), rubber()
     with group(rot=(-4, 0, 0)):
-        shape(rounded(.62, h, .3, 0, h / 2), .18, WHITE, .06)
-        ball(0, -.12, .36, .2, mat(c, .2))
-        cyl(0, -.12, .36 + (h - .75) / 2, .085, h - .75, glass('#E8F2F6'), .03)
-        cyl(0, -.13, .36 + (h - .8) * level / 2, .07, (h - .8) * level, mat(c, .2), .02)
-        for i in range(7):
-            box(.21, -.1, .7 + i * (h - 1.05) / 6, .1 if i % 2 else .15, .03, .035, DARK, .005)
+        shape(rounded(.74, h, .16, 0, h / 2), .12, wood('#B9793F', '#83502A'), .035)
+        shape(rounded(.58, h - .16, .12, 0, h / 2), .05, plastic('#FFFEFA', .4), .012, y=-.07)
+        ball(0, -.15, .34, .16, red)
+        cyl(0, -.14, .3 + (h - .62) / 2, .062, h - .62, glass('#E8F2F6'), .03)
+        cyl(0, -.15, .36 + (h - .8) * level / 2, .044, (h - .8) * level, red, .02)
+        torus(0, -.14, .53, .075, .018, steel())
+        torus(0, -.14, h - .42, .075, .018, steel())
+        n = 25
+        for i in range(n):
+            w = .13 if i % 6 == 0 else .07
+            for s in (-1, 1):
+                box(s * (.1 + w / 2), -.1, .62 + i * (h - 1.15) / (n - 1), w, .012, .013 if i % 6 else .022, ink, .002)
+        cyl(0, -.09, h - .15, .035, .03, steel(), .008, (90, 0, 0))
 
 
 @prop
@@ -1338,3 +1599,97 @@ def luggage_scale():
 
 def cone_arrow_up(x, y, z0, z1, r=.1, c=GREEN):
     arrow([(x, y, z0), (x, y, z1)], r, c)
+
+
+@prop
+def bush(r=.3, seed=1, light='#5CB53F', dark='#2F7D2A'):
+    rnd = random.Random(seed)
+    m = tex(light, dark, .65, 5, .6, 14)
+    for _ in range(16):
+        a, h = rnd.uniform(0, 6.28), rnd.random()
+        k = r * .62 * math.sqrt(1 - h * h * .8)
+        ball(k * math.cos(a), k * math.sin(a), r * .35 + h * r * .75, r * rnd.uniform(.34, .5), m)
+
+
+@prop
+def tree(seed=1):
+    cyl(0, 0, .35, .07, .7, wood('#8A5A34', '#5F3B20'), .01)
+    bush(0, 0, z=.5, r=.5, seed=seed, light='#6CC04A', dark='#37892F')
+
+
+@prop
+def window(w=.36, h=.5, shutters=True):
+    frame_, glass_ = plastic('#FBFAF5', .45), pane()
+    box(0, 0, 0, w, .1, h, frame_, .02)
+    box(0, -.03, 0, w - .12, .08, h - .12, glass_, .005)
+    box(0, -.06, 0, .035, .05, h - .1, frame_, .005)
+    box(0, -.06, 0, w - .1, .05, .035, frame_, .005)
+    box(0, -.08, -h / 2 - .02, w + .12, .14, .06, frame_, .015)
+    if shutters:
+        for s in (-1, 1):
+            box(s * (w / 2 + .1), -.02, 0, .16, .06, h + .02, plastic('#1F8A56', .45), .015)
+
+
+def tiled_slope(length, depth, turn, side, rows=9, cols=10, seed=4):
+    """Roof tiles from the ridge at the origin down one side (-1 left, 1 right)."""
+    rnd = random.Random(seed + side)
+    m = [tex('#D8503B', '#B83A2A', .5, 2, .15), tex('#C94532', '#A93224', .5, 2, .15), tex('#E05C45', '#C4412F', .5, 2, .15)]
+    with group(rot=(0, side * turn, 0)):
+        box(side * length / 2, 0, 0, length, depth, .05, m[1], .01)
+        for i in range(rows):
+            for j in range(cols):
+                box(side * (.1 + i * (length - .08) / rows), -depth / 2 + (j + .5) * depth / cols, .05, length / rows * 1.3, depth / cols * .96, .05, rnd.choice(m), .02, (0, side * 5, 0))
+
+
+def stitches(points, y, m, gap=.075):
+    """Sewing thread along a line drawn on a face that looks at the camera."""
+    for (x0, z0), (x1, z1) in zip(points, points[1:]):
+        d = math.hypot(x1 - x0, z1 - z0)
+        n = max(1, round(d / gap))
+        for i in range(n):
+            t = (i + .5) / n
+            box(x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t, gap * .62, .014, .016, m, .004, (0, -math.degrees(math.atan2(z1 - z0, x1 - x0)), 0))
+
+
+@prop
+def sea(w=4.0, d=2.4):
+    """A slab of water with waves on it."""
+    n, k = 60, 36
+    top = [[(-w / 2 + w * i / n, -d / 2 + d * j / k, .34 + .045 * math.sin(i * .5 + j * .22 + math.sin(j * .3)) + .03 * math.sin(i * .23 - j * .55)) for i in range(n + 1)] for j in range(k + 1)]
+    vs = [v for r in top for v in r]
+    row = n + 1
+    fs = [(j * row + i, j * row + i + 1, (j + 1) * row + i + 1, (j + 1) * row + i) for j in range(k) for i in range(n)]
+    ring = [i for i in range(row)] + [j * row + n for j in range(1, k + 1)] + [k * row + i for i in range(n - 1, -1, -1)] + [j * row for j in range(k - 1, 0, -1)]
+    base = len(vs)
+    vs += [(vs[i][0], vs[i][1], 0) for i in ring]
+    m = len(ring)
+    fs += [(ring[i], base + i, base + (i + 1) % m, ring[(i + 1) % m]) for i in range(m)] + [tuple(base + i for i in range(m - 1, -1, -1))]
+    _mesh(vs, fs, tex('#3FA0DC', '#2175B4', .1, 3, .5, 9, coat=1), 0, 0, 0, 0, (0, 0, 0), smooth=True)
+
+
+@prop
+def ground(w=2.6, h=.9, seed=2):
+    """A grassy hill with a few bushes and a tree."""
+    ball(0, 0, 0, 1, tex('#7CC655', '#4B9A39', .85, 5, .9, 30), (w / 2, .75, h))
+    rnd = random.Random(seed)
+    for i in range(4):
+        x = rnd.uniform(-.32, .32) * w
+        z = h * math.sqrt(max(0, 1 - (2 * x / w) ** 2 - .16))
+        bush(x, -.3, z=z - .08, r=.13, seed=i)
+
+
+@prop
+def bill_folder():
+    """An open leather bill folder with the receipt and the coins left on it."""
+    skin, thread = leather('#7A3F22', '#4F2512'), tex('#E2B27A')
+    box(0, 0, .05, 2.7, 1.75, .1, skin, .05)
+    with group(0, .86, .06, (64, 0, 0)):
+        box(0, .86, 0, 2.7, 1.72, .1, skin, .05)
+        for i in range(34):
+            box(-1.24 + i * .075, 1.62, .055, .045, .012, .012, thread, 0)
+    for i in range(34):
+        box(-1.24 + i * .075, -.8, .105, .045, .012, .012, thread, 0)
+    receipt(-.62, .36, z=.1, tilt=-14)
+    stack(.45, .1, z=.1, n=5, seed=2)
+    stack(1.0, -.32, z=.1, n=3, seed=4)
+    coin(.35, -.55, z=.1)
