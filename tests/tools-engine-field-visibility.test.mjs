@@ -10,7 +10,22 @@ import { isShown } from '../lib/tools-engine/form-state.js';
 
 const sig = (r) => JSON.stringify([r.values, r.warnings, r.assumptions]);
 const valid = (f, x) => Number.isFinite(x) && (f.max == null || x <= f.max) && (f.min == null || x >= f.min) && (f.exclusiveMin == null || x > f.exclusiveMin) && (f.exclusiveMax == null || x < f.exclusiveMax);
-const tries = (f, v) => [...new Set([v * 1.37, v * 0.61, v * 10, v * 0.1, v + 1, v - 1, 1, 2, 5, 50, 0, f.min, f.max].filter((x) => x != null).map((x) => (f.type === 'integer' ? Math.round(x) : x)))].filter((x) => x !== v && valid(f, x));
+const numberTries = (f, v) => [...new Set([v * 1.37, v * 0.61, v * 10, v * 0.1, v + 1, v - 1, 1, 2, 5, 50, 0, f.min, f.max].filter((x) => x != null).map((x) => (f.type === 'integer' ? Math.round(x) : x)))].filter((x) => x !== v && valid(f, x));
+const addDays = (d, n) => { const t = Date.parse(`${String(d).slice(0, 10)}T00:00:00Z`); return Number.isFinite(t) ? new Date(t + n * 864e5).toISOString().slice(0, 10) : null; };
+// Other values to try in a field, by its type (selects, units, dates and text too).
+function tries(f, v) {
+  switch (f.type) {
+    case 'number': case 'integer': return numberTries(f, Number(v));
+    case 'select': return (f.options || []).map((o) => o.value).filter((x) => String(x) !== String(v));
+    case 'boolean': return [!v];
+    case 'date': return (v ? [addDays(v, 1), addDays(v, 45), addDays(v, 400), addDays(v, -200), addDays(v, -3000)] : ['2027-01-15', '2026-06-01', '2025-01-01', '2020-01-01', '2028-06-01']).filter(Boolean);
+    case 'text': return ['', `${v ?? ''}1`, '1', 'Ab 1', 'NASA and the UN', '3 4 5', '2, 4, 4, 5, 9'].filter((x) => x !== v);
+    default: return [];
+  }
+}
+// A choice with presets is tried with them (as the form applies them) and without
+// (a unit choice whose presets convert the values still changes how they are read).
+const changes = (f, x) => (f.presets?.[x] ? [{ [f.name]: x, ...f.presets[x] }, { [f.name]: x }] : [{ [f.name]: x }]);
 const withValue = (control, st, value) => ({ ...st, [control.name]: control.type === 'boolean' ? value === 'true' : value, ...(control.presets?.[value] || {}) });
 const valuesOf = (c) => (c.type === 'boolean' ? ['true', 'false'] : c.options.map((o) => String(o.value)));
 
@@ -24,10 +39,10 @@ const controlsOf = (showWhen) => [...new Set([].concat(showWhen || []).flatMap((
 // that the result needs (no default) matters when a value gives a result.
 function matters(tool, field, state) {
   const r0 = runTool(tool, state);
-  const xs = tries(field, Number(state[field.name]));
-  if (!r0.ok) return r0.field === field.name && xs.some((x) => runTool(tool, { ...state, [field.name]: x }).ok) ? true : null;
+  const xs = tries(field, state[field.name]).flatMap((x) => changes(field, x));
+  if (!r0.ok) return r0.field === field.name && xs.some((ch) => runTool(tool, { ...state, ...ch }).ok) ? true : null;
   const s0 = sig(r0);
-  return xs.some((x) => { const r = runTool(tool, { ...state, [field.name]: x }); return !r.ok || sig(r) !== s0; });
+  return xs.some((ch) => { const r = runTool(tool, { ...state, ...ch }); return !r.ok || sig(r) !== s0; });
 }
 
 // Every combination of the values of the inputs that decide whether a field is
