@@ -28546,6 +28546,11 @@
           "name": "predict",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "plot",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],

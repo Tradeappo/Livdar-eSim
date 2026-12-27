@@ -427,8 +427,9 @@ test('deadweight loss calculator: supply and demand with the deadweight loss sha
   }
   assert.equal(v.curves[v.curves.length - 1].q, 45);
   let m = pageChart(slug, v);
-  assert.deepEqual(m.legend.map((l) => l.label), ['Demand', 'Supply', 'Supply with the tax']);
-  assert.equal(m.lines[0].area.split('Z').length - 1, 1, 'one shaded area');
+  // The three lines, then the shaded areas (batch f), the loss last, in one piece.
+  assert.deepEqual(m.legend.map((l) => l.label), ['Demand', 'Supply', 'Supply with the tax', 'Consumer surplus', 'Producer surplus', 'Tax revenue', 'Deadweight loss']);
+  assert.equal(m.fills[m.fills.length - 1].d.split('Z').length - 1, 1, 'one loss area');
   assert.deepEqual(m.marks.map((k) => k.text), ['Before: 30', 'After: 25']);
   assert.deepEqual(m.points.map((k) => k.text), ['€40.00', '€50.00', '€35.00']);
   assert.match(m.aria, /Before: 30\. After: 25\. Market price: €40\.00\. Demand price: €50\.00\. Supply price: €35\.00\.$/);
@@ -438,7 +439,7 @@ test('deadweight loss calculator: supply and demand with the deadweight loss sha
   near(gap(v), 150, 1e-9, 'ceiling triangle');
   assert.deepEqual([v.markAfter, v.priceDemand, v.priceSupply], [20, 60, 30]);
   assert.ok(v.curves.every((r) => r.shifted === null));
-  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Demand', 'Supply']);
+  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Demand', 'Supply', 'Consumer surplus', 'Producer surplus', 'Deadweight loss']);
   // A price floor of 50: buyers take 25; the loss 0.5 x (50 - 35) x 5 = 37.5.
   v = run(slug, { mode: 'floor', floor: 50 });
   near(gap(v), 37.5, 1e-9, 'floor triangle');
@@ -448,7 +449,7 @@ test('deadweight loss calculator: supply and demand with the deadweight loss sha
   near(gap(v), 37.5, 1e-9, 'subsidy triangle');
   assert.deepEqual([v.dwlFrom, v.dwlTo, v.priceDemand, v.priceSupply], [30, 35, 30, 45]);
   assert.deepEqual(v.curves.filter((r) => r.shifted !== null).map((r) => r.q)[0], 5);
-  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Demand', 'Supply', 'Supply with the subsidy']);
+  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Demand', 'Supply', 'Supply with the subsidy', 'Consumer surplus', 'Producer surplus', 'Cost of the subsidy', 'Deadweight loss']);
   // A tax of 95 stops trade: the whole surplus 0.5 x 90 x 30 = 1350 is lost and
   // shaded; no prices after, and the moved supply is above the chart.
   v = run(slug, { tax: 95 });
@@ -461,7 +462,8 @@ test('deadweight loss calculator: supply and demand with the deadweight loss sha
   v = run(slug, { mode: 'ceiling', ceiling: 45 });
   assert.deepEqual([v.dwlFrom, v.markAfter, v.priceDemand], [null, null, null]);
   m = pageChart(slug, v);
-  assert.equal(m.lines[0].area, '');
+  // No loss shaded: only the two surpluses (batch f).
+  assert.deepEqual(m.legend.filter((l) => l.opacity).map((l) => l.label), ['Consumer surplus', 'Producer surplus']);
   assert.deepEqual(m.points.map((k) => k.text), ['€40.00']);
   // From prices and quantities before and after there is nothing to draw.
   assert.equal(run(slug, { mode: 'change' }).curves, undefined);
