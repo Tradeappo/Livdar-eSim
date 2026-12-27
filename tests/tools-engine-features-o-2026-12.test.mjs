@@ -305,3 +305,15 @@ test('401k-calculator: the projection drawn from year 0, with your own deferrals
   const capped = (await chartOf('401k-calculator', { deferralPct: 30 })).values.table[0];
   assert.deepEqual([capped.deferred, capped.contributed], [24500, 27500]);
 });
+
+test('ira-calculator: the projected balance over what was paid in, from year 0', async () => {
+  const ira = await chartOf('ira-calculator');
+  assert.deepEqual(ira.t.output.chart.series.map((s) => s.path), ['balance', 'contributed']);
+  assert.deepEqual(ira.values.first, { year: 0, contributed: 0, balance: 0 });
+  // 7,500 a year at 5% for 25 years.
+  near(ira.values.table.at(-1).balance, annuity(7500, 0.05, 25), 0.005);
+  assert.equal(ira.values.table.at(-1).contributed, 187500);
+  assert.equal(ira.model.aria, `Projected balance: ${en('money', 0)} (Year 0), ${en('money', 357953.24)} (Year 25). Paid in so far: ${en('money', 0)} (Year 0), ${en('money', 187500)} (Year 25).`);
+  assert.equal(ira.values.projected, 357953.24);
+  assert.equal(ira.t.output.chart.label, 'Projected balance and what was paid in, by year');
+});
