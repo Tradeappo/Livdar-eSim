@@ -77,3 +77,16 @@ test('Korean particles follow the last syllable', () => {
   assert.deepEqual(['미터', '킬로그램', '파스칼', '톤'].map(ro), ['미터로', '킬로그램으로', '파스칼로', '톤으로']);
   for (const s of PAIRS) { const e = autoConvertEntry(s, 'ko'); if (e) assert.doesNotMatch(JSON.stringify(e), /\((으|은|을|이)\)/, s.slug); }
 });
+
+test('converter titles carry the symbols people search with, and pound pages name the pound they use', () => {
+  const page = (lang, slug) => LOCALE_PACKS[lang].tools[slug];
+  assert.match(page('es', 'cc-to-ml').title, /\(cc a ml\)/);
+  assert.match(page('pt', 'cc-to-ml').title, /cc para ml/);
+  assert.match(page('es', 'kpa-to-psi').title, /kPa a psi/);
+  assert.match(page('es', 'mpa-to-psi').title, /MPa a psi/);
+  for (const slug of ['pounds-to-grams', 'mg-to-lbs']) {
+    assert.match(page('fr', slug).limits.at(-1), /livre anglo-saxonne \(lb\).*500 g/, slug);
+    assert.match(page('id', slug).answer, /pon internasional \(lb\)/, slug);
+  }
+  assert.doesNotMatch(page('fr', 'grams-to-kg')?.limits.at(-1) || '', /anglo-saxonne/);
+});
