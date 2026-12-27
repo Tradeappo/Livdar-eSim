@@ -115,11 +115,12 @@ export function Check({ label, checked, onChange, name }) {
   );
 }
 
-export function Stat({ label, value, sub, tone, big }) {
+// `blank`: the value was computed for a stand-in, not for the reader (StandIn).
+export function Stat({ label, value, sub, tone, big, blank = false }) {
   return (
     <div className={'tk-stat' + (tone ? ' tk-' + tone : '') + (wideValue(value) ? (big ? ' tk-stat-big tk-stat-long' : ' tk-stat-wide') : big ? ' tk-stat-big' : '')}>
       <span className="tk-stat-label">{label}</span>
-      <strong className="tk-stat-value">{value}</strong>
+      <strong className="tk-stat-value">{blank ? <StandIn text={value} /> : value}</strong>
       {sub ? <span className="tk-stat-sub">{sub}</span> : null}
     </div>
   );
@@ -179,6 +180,15 @@ export function AddButton({ onClick, disabled, children }) {
 
 // `hidden` keeps a result's place without showing it (EngineTool, while the
 // result for the browser's own defaults is being computed).
+// A value computed for a stand-in date, time or zone (STAND_IN in
+// lib/tools-engine/form-state.js) while the tool box waits, hidden, for the
+// browser's own: CSS draws it from the attribute (app/toolkit.css), so it keeps
+// its exact room and nothing moves when the real value replaces it, but it is
+// not page text that a crawler without JavaScript would read as the answer.
+export function StandIn({ text }) {
+  return <span className="tk-standin" data-v={text} />;
+}
+
 export function Result({ children, title = 'Result', hidden = false }) {
   return (
     <section className="tk-result" aria-live="polite" aria-label={title} aria-hidden={hidden ? 'true' : undefined} style={hidden ? { visibility: 'hidden' } : undefined}>

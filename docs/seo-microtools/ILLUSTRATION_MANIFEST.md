@@ -214,7 +214,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | K0032 | School Year by Birthday | APPROVED | School year by birthday | a small school backpack beside a desk calendar with one day ringed and a cherry blossom twig | `public/toolkit/art/school-year-by-birthday-calculator.webp` |
 | K0033 | Tesouro Direto Calculator | APPROVED | Government bond savings | a stack of paper bond certificates with a ribbon, a stack of coins growing in steps and an hourglass | `public/toolkit/art/tesouro-direto-calculator.webp` |
 | K0034 | Poupanca Calculator | APPROVED | Savings account growing monthly | a piggy bank beside a monthly calendar page with one day ringed and a small stack of coins growing | `public/toolkit/art/poupanca-calculator.webp` |
-| K0035 | Late Payment Interest Calculator | APPROVED | Interest on a late invoice | a paper invoice with an overdue stamp beside a desk calendar with days crossed out and a small stack of coins growing | `public/toolkit/art/late-payment-interest-calculator.webp` |
+| K0035 | Late Payment Interest Calculator | HOLD | Interest on a late invoice | a paper invoice with an overdue stamp beside a desk calendar with days crossed out and a small stack of coins growing | `public/toolkit/art/late-payment-interest-calculator.webp` |
 | K0036 | Stamp Duty Calculator (England and Northern Ireland) | HOLD | Tax on buying a home | a terraced house with a sold sign, a set of keys and a rubber stamp on a paper form | `public/toolkit/art/stamp-duty-calculator.webp` |
 | K0037 | Take-Home Pay Calculator (UK) | HOLD | Pay after tax | a payslip with a few lines struck through beside a wallet and a small stack of coins | `public/toolkit/art/take-home-pay-calculator.webp` |
 | V0001 | Cups to Quarts | APPROVED | Cups and quarts | a measuring cup beside a quart jar of stock with a green lid | `public/toolkit/art/cups-to-quarts.webp` |
@@ -427,7 +427,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | HL012 | Body Surface Area Calculator | BLOCKED | the outer surface of a body | a simple wooden artist mannequin standing on a block beside a soft tape measure | `public/toolkit/art/body-surface-area-calculator.webp` |
 | DF001 | Gold Value Calculator | APPROVED | Value of gold jewellery from weight and purity | a small gold ring, a thin gold chain and a tiny gold bar on a jeweller's pocket scale, a loupe beside them | `public/toolkit/art/gold-value-calculator.webp` |
 | DF002 | Passport Photo Size by Country | APPROVED | Official passport photo sizes | a blank passport photo frame with a head silhouette, a small ruler, a closed passport booklet and a pair of scissors | `public/toolkit/art/passport-photo-size-by-country.webp` |
-| DF003 | Motorway Vignette Checker | APPROVED | Motorway vignettes for a road trip in central Europe | a small car on a curving motorway through green hills, a blank windscreen sticker shape and a road sign post with blank panels | `public/toolkit/art/motorway-vignette-checker.webp` |
+| DF003 | Motorway Vignette Checker | HOLD | Motorway vignettes for a road trip in central Europe | a small car on a curving motorway through green hills, a blank windscreen sticker shape and a road sign post with blank panels | `public/toolkit/art/motorway-vignette-checker.webp` |
 | DF004 | Minimum Wage by Country | HOLD | Minimum wages compared across countries | a desk clock, a small stack of coins and a pay envelope beside a tiny globe | `public/toolkit/art/minimum-wage-by-country.webp` |
 | DF005 | EU Import VAT Calculator | HOLD | VAT and customs on a parcel bought online | a cardboard parcel with a blank customs label, a small calculator and a delivery van | `public/toolkit/art/eu-import-vat-calculator.webp` |
 | DF006 | City Tourist Tax Calculator | HOLD | Tourist tax for a city hotel stay | a hotel room key with a blank tag, a small suitcase, a bell on a reception desk and a tiny city skyline | `public/toolkit/art/city-tourist-tax-calculator.webp` |
@@ -1336,12 +1336,12 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/kubki-us-na-kwarty-amerykanskie/` | cups-to-quarts | `public/toolkit/art/cups-to-quarts.webp` (to be made) |
 | `/pl/toolkit/stopnie-celsjusza-na-kelwiny/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-kwarty-amerykanskie/` | gallons-to-quarts | `public/toolkit/art/gallons-to-quarts.webp` (to be made) |
-| `/pl/toolkit/mililitry-na-lyzeczki-us/` | ml-to-teaspoons | `public/toolkit/art/ml-to-teaspoons.webp` (to be made) |
-| `/pl/toolkit/kubki-us-na-lyzki-us/` | cups-to-tablespoons | `public/toolkit/art/cups-to-tablespoons.webp` (to be made) |
+| `/pl/toolkit/mililitry-na-lyzeczki-amerykanskie/` | ml-to-teaspoons | `public/toolkit/art/ml-to-teaspoons.webp` (to be made) |
+| `/pl/toolkit/kubki-us-na-lyzki-amerykanskie/` | cups-to-tablespoons | `public/toolkit/art/cups-to-tablespoons.webp` (to be made) |
 | `/pl/toolkit/kubki-us-na-litry/` | cups-to-liters | `public/toolkit/art/cups-to-liters.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-uncje-plynu-us/` | gallons-to-ounces | `public/toolkit/art/gallons-to-ounces.webp` (to be made) |
 | `/pl/toolkit/uncje-plynu-us-na-kwarty-amerykanskie/` | ounces-to-quarts | `public/toolkit/art/ounces-to-quarts.webp` (to be made) |
-| `/pl/toolkit/uncje-plynu-us-na-lyzki-us/` | ounces-to-tablespoons | `public/toolkit/art/ounces-to-tablespoons.webp` (to be made) |
+| `/pl/toolkit/uncje-plynu-us-na-lyzki-amerykanskie/` | ounces-to-tablespoons | `public/toolkit/art/ounces-to-tablespoons.webp` (to be made) |
 | `/pl/toolkit/kubki-us-na-mililitry/` | cups-to-ml | `public/toolkit/art/cups-to-ml.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-pinty-amerykanskie/` | gallons-to-pints | `public/toolkit/art/gallons-to-pints.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-mililitry/` | gallons-to-ml | `public/toolkit/art/gallons-to-ml.webp` (to be made) |
@@ -1349,8 +1349,8 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/pl/toolkit/kubki-us-na-galony-amerykanskie/` | cups-to-gallons | `public/toolkit/art/cups-to-gallons.webp` (to be made) |
 | `/pl/toolkit/litry-na-metry-szescienne/` | liters-to-cubic-meters | `public/toolkit/art/liters-to-cubic-meters.webp` (to be made) |
 | `/pl/toolkit/mililitry-na-kwarty-amerykanskie/` | ml-to-quarts | `public/toolkit/art/ml-to-quarts.webp` (to be made) |
-| `/pl/toolkit/uncje-plynu-us-na-lyzeczki-us/` | ounces-to-teaspoons | `public/toolkit/art/ounces-to-teaspoons.webp` (to be made) |
-| `/pl/toolkit/kubki-us-na-lyzeczki-us/` | cups-to-teaspoons | `public/toolkit/art/cups-to-teaspoons.webp` (to be made) |
+| `/pl/toolkit/uncje-plynu-us-na-lyzeczki-amerykanskie/` | ounces-to-teaspoons | `public/toolkit/art/ounces-to-teaspoons.webp` (to be made) |
+| `/pl/toolkit/kubki-us-na-lyzeczki-amerykanskie/` | cups-to-teaspoons | `public/toolkit/art/cups-to-teaspoons.webp` (to be made) |
 | `/pl/toolkit/kubki-us-na-pinty-amerykanskie/` | cups-to-pints | `public/toolkit/art/cups-to-pints.webp` (to be made) |
 | `/pl/toolkit/centylitry-na-litry/` | cl-to-liters | `public/toolkit/art/cl-to-liters.webp` (to be made) |
 | `/pl/toolkit/litry-na-mililitry/` | liters-to-ml | `public/toolkit/art/liters-to-ml.webp` (to be made) |
@@ -1631,6 +1631,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/kalkulator-dana-pensiun/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-tanggal/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-lembur/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
+| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (to be made) |
 | `/id/toolkit/cangkir-as-ke-kuart-as/` | cups-to-quarts | `public/toolkit/art/cups-to-quarts.webp` (to be made) |
 | `/id/toolkit/derajat-celsius-ke-kelvin/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/id/toolkit/galon-as-ke-kuart-as/` | gallons-to-quarts | `public/toolkit/art/gallons-to-quarts.webp` (to be made) |
@@ -1669,7 +1670,6 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/galon-as-ke-meter-kubik/` | gallons-to-cubic-meters | `public/toolkit/art/gallons-to-cubic-meters.webp` (to be made) |
 | `/id/toolkit/mililiter-ke-pint-as/` | ml-to-pints | `public/toolkit/art/ml-to-pints.webp` (to be made) |
 | `/id/toolkit/kilogram-ke-ons-amerika/` | kg-to-ounces | `public/toolkit/art/kg-to-ounces.webp` (to be made) |
-| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (to be made) |
 | `/id/toolkit/ekar-ke-hektare/` | acres-to-hectares | `public/toolkit/art/acres-to-hectares.webp` (to be made) |
 | `/id/toolkit/sentimeter-ke-milimeter/` | cm-to-mm | `public/toolkit/art/cm-to-mm.webp` (to be made) |
 | `/id/toolkit/gram-ke-kilogram/` | grams-to-kg | `public/toolkit/art/grams-to-kg.webp` (to be made) |

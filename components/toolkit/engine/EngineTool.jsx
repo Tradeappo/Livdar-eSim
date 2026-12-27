@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
-import { toState, staticState, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
+import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -28,7 +28,7 @@ import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
 import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '../../../lib/tools-engine/currencies.js';
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
-import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
+import { NumberInput, DateInput, Select, Check, Field, Result, Stat, StandIn, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { ENGINE_WIDGETS } from './widgets.jsx';
 import { figureModel } from '../../../lib/tools-engine/figure.js';
@@ -441,17 +441,17 @@ function CodeVisual({ value, label, file }) {
 // `labelFormat`), so a grid can name the rates it shows.
 const tableRows = (table, values) => pick(values, table.path) || [];
 const tableShown = (table, values) => !table.hideEmpty || tableRows(table, values).length > 0;
-function ResultTable({ table, values, fv, label }) {
+function ResultTable({ table, values, fv, label, show = (text) => text }) {
   const rows = tableRows(table, values);
   const columns = table.columns.filter((c) => !c.hideEmpty || rows.some((r) => r?.[c.path] != null));
   const head = (c) => (c.labelPath && pick(values, c.labelPath) != null ? fv(c.labelFormat || 'text', pick(values, c.labelPath)) : c.label);
   return (
     <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
       <table className="tk-engine-table">
-        <thead><tr>{columns.map((c) => <th key={c.path} scope="col">{head(c)}</th>)}</tr></thead>
+        <thead><tr>{columns.map((c) => <th key={c.path} scope="col">{c.labelPath ? show(head(c)) : head(c)}</th>)}</tr></thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i}>{columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
+            <tr key={i}>{columns.map((c) => <td key={c.path}>{show(c.format ? fv(c.format, row[c.path]) : row[c.path])}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -567,8 +567,9 @@ function ColourPicker({ spec, value, onPick }) {
 }
 
 // `onInput(name)` sets an input as the form does (output.picker writes one).
-function ResultView({ tool, result, t, hidden = false, onInput = null }) {
+function ResultView({ tool, result, t, hidden = false, blank = false, onInput = null }) {
   const values = result.values;
+  const show = (text) => (blank ? <StandIn text={text} /> : text);
   const o = outputFor(tool.output, result.input);
   // A result in a currency of its own (output.currencyPath: the past prices
   // of the inflation calculator are in the currency of the index's country).
@@ -578,13 +579,13 @@ function ResultView({ tool, result, t, hidden = false, onInput = null }) {
   return (
     <Result title={t.resultOf(tool.name)} hidden={hidden}>
       <div className="tk-stats">
-        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
-        {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
+        {o.headline ? <Stat big tone="brand" blank={blank} label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} blank={blank} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
         <ul className="tk-engine-lines">
           {values[o.lines].filter((l) => l.amount).map((l) => (
-            <li key={l.label}><span>{l.label}</span><strong>{formatValue('money', l.amount, opts)}</strong></li>
+            <li key={l.label}><span>{l.label}</span><strong>{show(formatValue('money', l.amount, opts))}</strong></li>
           ))}
         </ul>
       ) : null}
@@ -594,17 +595,17 @@ function ResultView({ tool, result, t, hidden = false, onInput = null }) {
       {o.figure ? <FigureView figure={o.figure} values={values} fv={fv} lang={t.lang} /> : null}
       {o.picker && onInput ? <ColourPicker spec={o.picker} value={pick(values, o.picker.path)} onPick={onInput(o.picker.input)} /> : null}
       {o.tones ? <TonePlayer spec={o.tones} data={pick(values, o.tones.path)} /> : null}
-      {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
+      {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} show={show} label={o.table.label || tool.name} /> : null}
       {(o.tables || []).filter((tb) => tableShown(tb, values)).map((tb) => (
         <figure key={tb.path} className="tk-engine-bars">
           <figcaption>{tb.label}</figcaption>
-          <ResultTable table={tb} values={values} fv={fv} label={tb.label} />
+          <ResultTable table={tb} values={values} fv={fv} show={show} label={tb.label} />
         </figure>
       ))}
-      {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
+      {result.warnings.map((w) => <Notice key={w} tone="warn">{show(t.msg(w) || w)}</Notice>)}
       {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
       {result.assumptions.length ? (
-        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{t.asm(a)}</li>)}</ul>
+        <ul className="tk-engine-assumptions">{result.assumptions.map((a) => <li key={a}>{show(t.asm(a))}</li>)}</ul>
       ) : null}
     </Result>
   );
@@ -729,8 +730,11 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
-  const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : '';
   const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
+  // An error on a whole list (a booking that ends before it starts) has no
+  // cell to show it, so the notice names it, as it does for a cell's error.
+  const wholeListError = errorField && errorField.type === 'list' && shown(errorField) ? t.msg(result.errorCode) || t.checkValues : '';
+  const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : wholeListError;
   const otherError = result && !result.ok && !errorField && !listError ? t.msg(result.errorCode) || t.checkValues : '';
   // An error on an input that this mode hides is named in a notice, and one in
   // the closed "More options" opens it: an error is never out of sight.
@@ -742,6 +746,10 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // below the tool does not jump.
   const holding = (tool.random && !settled) || (!result && !fn && !engineError);
   const shownResult = holding ? (result || initial) : result;
+  // A result computed for the stand-in date, time or zone (staticState) is
+  // never page text: the server's render, the first one in the browser, and the
+  // server's result while a family's chunk is still on its way.
+  const blank = !settled || (holding && browserDefaults(tool));
   useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
@@ -764,9 +772,9 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
           <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
         </div>
       ) : null}
-      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} onInput={set} /> : null}
+      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} blank={blank} onInput={set} /> : null}
       {shownResult && shownResult.ok && tool.output.headline?.format === 'money' && shownResult.input.currency ? (
-        <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} />
+        <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} blank={blank} />
       ) : null}
       {engineError && !result ? <Notice tone="bad">{t.msg('engine_unavailable')}</Notice> : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}

@@ -205,6 +205,15 @@ test('UK ETA: pack cases 1 to 9 (named groups, exemptions, transit, 6 months, va
   assert.equal(run({ passport: 'britishIrish' }).verdict, 'britishIrish');
   assert.equal(run({ passport: 'dual', nationality: 'canada' }).verdict, 'dual');
   assert.equal(run({ nationality: 'australia', route: 'airside' }).verdict, 'airside');
+  // Airside: no ETA, but GOV.UK says a Direct Airside Transit visa may be needed depending on the nationality, so a
+  // visa national, or someone unsure of their group, is told to check it (review of 27 December 2026).
+  for (const nationality of ['visa', 'unsure']) {
+    const a = run({ nationality, route: 'airside' });
+    assert.deepEqual([a.verdict, a.cost, a.validUntil, a.decision], ['airsideCheck', null, null, null], nationality);
+  }
+  for (const nationality of ['usa', 'canada', 'australia', 'europe']) assert.equal(run({ nationality, route: 'airside' }).verdict, 'airside', nationality);
+  assert.match(tool('etias-eta-checker').terms.airsideCheck, /^No ETA airside, but you might need a Direct Airside Transit visa: check your nationality on GOV\.UK$/);
+  assert.ok(tool('etias-eta-checker').sources.some((x) => x.url === 'https://www.gov.uk/transit-visa' && /read on 27 December 2026/.test(x.name)));
   assert.equal(run({ nationality: 'australia', route: 'landside' }).verdict, 'etaTransit');
   assert.equal(run({ months: 8 }).verdict, 'tooLong');
   const exp = run({ expiry: '2027-11-11' });
