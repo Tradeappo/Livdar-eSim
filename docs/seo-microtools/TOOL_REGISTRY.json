@@ -7222,6 +7222,21 @@
           "advanced": false
         },
         {
+          "name": "notice",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rerouteOffered",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
+          "name": "rerouteEarlyHours",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "rerouteDelayHours",
           "type": "number",
           "advanced": true

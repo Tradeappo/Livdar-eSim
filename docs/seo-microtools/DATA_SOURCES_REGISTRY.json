@@ -25,9 +25,9 @@
       "commercialReuse": true,
       "storageRights": true,
       "attribution": "Source: Regulation (EC) No 261/2004 (EUR-Lex); UK Regulation 261/2004 (legislation.gov.uk, OGL v3.0).",
-      "store": "constants EU261 in lib/tools-engine/engines/plan2.js",
+      "store": "constants EU261 and EU261_NOTICE_REROUTE in lib/tools-engine/engines/plan2.js",
       "derived": null,
-      "refresh": "on any amendment of the Regulation; checked 2026-12-17 against the official text; amended by Regulation (EU) 2026/2202 from 2027-10-23, modelled by EU261_AMENDED_FROM",
+      "refresh": "on any amendment of the Regulation; checked 2026-12-17 against the official text; Article 5(1)(c) and (4), EU and UK texts, and Article 5(5) as amended checked 2026-12-27; amended by Regulation (EU) 2026/2202 from 2027-10-23, modelled by EU261_AMENDED_FROM",
       "cost": 0,
       "state": "built"
     },
