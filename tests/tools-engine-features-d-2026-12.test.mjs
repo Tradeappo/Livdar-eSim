@@ -10,6 +10,7 @@ import { chartModel } from '../lib/tools-engine/chart.js';
 import { formatValue } from '../lib/tools-engine/format.js';
 import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { sxRegression } from '../lib/tools-engine/families/statistics/engines.js';
 
 const fmtIn = (lang, currency = 'EUR') => (format, v) => formatValue(format, v, { currency, locale: lang });
 const toolOf = (slug) => ENGINE_TOOLS.find((t) => t.slug === slug);
@@ -81,4 +82,41 @@ test('correlation coefficient calculator: scatter of the pairs, from the smalles
   assert.deepEqual(mixed.rows.map((r) => num(r.x)), [9, 2, 6, 2]);
   // Decimal commas: 1,5; 2,5; 3,5 against 4; 2; 1.
   assert.deepEqual(run(slug, { x: '1,5; 2,5; 3,5', y: '4; 2; 1' }).points, [{ x: 1.5, y: 4 }, { x: 2.5, y: 2 }, { x: 3.5, y: 1 }]);
+});
+
+test('linear regression calculator: scatter with the least squares line and the predicted point', () => {
+  const slug = 'linear-regression-calculator';
+  const v = run(slug);
+  assert.equal(v.equation, 'ŷ = 3.6875x + 47.0625');
+  assert.equal(num(v.yHat), 72.875);
+  assert.equal(v.rows.length, 7);
+  // Normal equations by hand: n = 7, Σx = 43, Σy = 488, Σxy = 3,200, Σx² = 319, so
+  // b = (7 x 3,200 - 43 x 488) / (7 x 319 - 43²) = 1,416 / 384 = 3.6875 and a = (488 - 3.6875 x 43) / 7 = 47.0625.
+  const b = (7 * 3200 - 43 * 488) / (7 * 319 - 43 * 43);
+  const a = (488 - b * 43) / 7;
+  assert.equal(b, 3.6875);
+  assert.equal(a, 47.0625);
+  // The line from x = 2 to x = 10: 54.4375 to 83.9375; the prediction at x = 7 is a + 7b = 72.875.
+  assert.deepEqual(v.fitLine, [[2, a + 2 * b], [10, a + 10 * b]]);
+  assert.deepEqual(v.points.map((p) => [p.x, p.y ?? null, p.p ?? null]), [[2, 55, null], [3, 60, null], [5, 62, null], [6, 70, null], [7, null, a + 7 * b], [8, 75, null], [9, 80, null], [10, 86, null]]);
+  const m = chartOf(slug, v);
+  assert.equal((m.lines[0].dots.match(/M/g) || []).length, 7);
+  assert.equal((m.lines[1].dots.match(/M/g) || []).length, 1);
+  assert.deepEqual(m.legend.map((l) => l.label), ['Data', 'Prediction', 'Least squares line']);
+  assert.equal(m.aria, 'Data: 55 (x 2), 86 (x 10). Prediction: 72.88 (x 7).');
+  // Five points, predicting x = 6 beyond them: b = (5 x 66 - 15 x 20) / (5 x 55 - 15²) = 0.6,
+  // a = (20 - 0.6 x 15) / 5 = 2.2. The line runs on to the prediction, 2.2 + 0.6 x 6 = 5.8.
+  const ext = run(slug, { x: '1, 2, 3, 4, 5', y: '2, 4, 5, 4, 5', predict: 6 });
+  assert.equal(num(ext.yHat), 5.8);
+  assert.deepEqual(ext.fitLine, [[1, 2.8], [6, 5.8]]);
+  assert.deepEqual(ext.points[ext.points.length - 1], { x: 6, p: 5.8 });
+  // With no x to predict (the engine alone; the page fills the field with its default), the chart
+  // is the pairs and the line between the smallest and largest x.
+  const plain = sxRegression({ x: '2, 3, 5, 6, 8, 9, 10', y: '55, 60, 62, 70, 75, 80, 86' }).values;
+  assert.equal(plain.yHat, null);
+  assert.equal(plain.points.length, 7);
+  assert.deepEqual(plain.fitLine.map((p) => p[0]), [2, 10]);
+  const mp = chartOf(slug, plain);
+  assert.deepEqual(mp.legend.map((l) => l.label), ['Data', 'Least squares line']);
+  assert.equal(mp.aria, 'Data: 55 (x 2), 86 (x 10).');
 });
