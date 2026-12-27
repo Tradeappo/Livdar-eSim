@@ -144,6 +144,23 @@ test('figure model: a count of a value reads "4 × 300 mm", both numbers in the 
   assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, '1.200 × 1.500 mm');
 });
 
+test('figure model: a label that prefers the inside does not shrink the drawing to clear a dashed line', () => {
+  // The label's first place runs over the dashed line; the next free place sticks out on the
+  // left. Kept inside, it stays over the dashed line and the axis keeps its length.
+  const data = (inside) => figure({
+    shapes: [{ type: 'line', from: [0, 0], to: [100, 0], style: 'thin' }, { type: 'line', from: [14, 0], to: [14, 40], style: 'dashed' }],
+    labels: [
+      { at: [0, 0], dir: 's', fixed: true, text: 'zero' }, { at: [100, 0], dir: 's', fixed: true, text: 'hundred' },
+      { at: [10, 20], dir: 'ne', gap: 3, text: 'A rather long label here', ...(inside ? { inside: true } : {}) },
+    ],
+  });
+  const span = (m) => m.labels.find((l) => l.text === 'hundred').left - m.labels.find((l) => l.text === 'zero').left;
+  const kept = figureModel(SPEC, data(true), en); const free = figureModel(SPEC, data(false), en);
+  assert.equal(kept.labels[2].dir, 'ne');
+  assert.notEqual(free.labels[2].dir, 'ne');
+  assert.ok(span(kept) > span(free) * 1.2);
+});
+
 test('figure model: a label with a leader gets a thin line from the point it names', () => {
   const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
   const m = figureModel(SPEC, data, en);
