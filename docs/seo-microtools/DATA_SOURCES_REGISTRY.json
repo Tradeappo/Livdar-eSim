@@ -870,6 +870,21 @@
       "refresh": "utility guide, check yearly; read 2026-12-27",
       "cost": 0,
       "state": "built"
+    },
+    {
+      "id": "hcsfNorm",
+      "provider": "Banque de France, ACPR and CCSF (on the norm of the Haut Conseil de stabilité financière, HCSF)",
+      "dataset": "HCSF decision D-HCSF-2021-7 on the conditions for granting home loans, amended by D-HCSF-2023-2 and D-HCSF-2023-6: effort rate at most 35% (the yearly charges of all the borrower's loans, mandatory borrower insurance included, over net income before tax), maturity at most 25 years, a flexibility of 20% of the new home loans of each quarter that may depart from either criterion (facts cited, nothing copied)",
+      "url": "https://www.banque-france.fr/system/files/2026-03/2025S2_RSF_vFinale.pdf",
+      "licence": "cited reference: the two figures and the definition of the norm are named as facts with the source, no text is reproduced",
+      "commercialReuse": true,
+      "storageRights": false,
+      "attribution": "French HCSF norm: Banque de France, Rapport sur la stabilité financière; ACPR, Le financement de l'habitat en 2024; CCSF report 2026.",
+      "store": "constant HCSF_MAX in lib/tools-engine/families/money_plan/engines.js; the 20% flexibility in the texts only",
+      "derived": "room before 35% = 0.35 x income - payments, never below 0; income for 35% = payments / 0.35",
+      "refresh": "on any HCSF decision on home loans, else yearly; read 2026-12-27: Banque de France, Rapport sur la stabilité financière, décembre 2025 (PDF of March 2026: the binding norm, 35%, 25 years or 27 in specific cases, flexibility of 20% of production, used at 16.8% in Q3 2025), ACPR Analyses et synthèses n° 174 (July 2025, glossary: effort rate on net income before tax, all loans counted), CCSF report 2026 (mandatory borrower insurance counted in the HCSF maximum effort rate) and Banque de France, Évaluation des risques, décembre 2023 (20% of quarterly production); the decision itself on economie.gouv.fr and Légifrance blocks automated reading",
+      "cost": 0,
+      "state": "built"
     }
   ],
   "missing": [

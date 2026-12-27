@@ -16164,12 +16164,19 @@
           "advanced": false
         },
         {
+          "name": "reference",
+          "type": "select",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "hcsfNorm"
+      ],
       "cta": "move",
       "related": [
         "home-affordability-calculator",
