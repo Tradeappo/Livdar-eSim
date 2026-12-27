@@ -3,6 +3,7 @@
 // start and end are date and time fields, a count opens the numeric keypad. Before,
 // every cell that was not a select or a date was drawn as a decimal number field, so
 // a phone opened a number pad for a name or an ISO date and time.
+// The list also takes the whole width of a two-column form.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,6 +11,7 @@ import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 
 const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
 const list = src.slice(src.indexOf('function ListInput('), src.indexOf('const KEYPAD = ['));
+const css = readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8');
 
 test('every item type used in a list has its own branch in ListInput', () => {
   const types = new Set();
@@ -33,4 +35,9 @@ test('text and date-time cells are text and date-time inputs, numbers keep their
 test('the six approved tools whose lists hold a text or date-time cell', () => {
   const slugs = ENGINE_TOOLS.filter((t) => t.slug && (t.inputs || []).some((f) => f.type === 'list' && (f.item || []).some((i) => ['text', 'datetime-local', 'time'].includes(i.type)))).map((t) => t.slug).sort();
   assert.deepEqual(slugs, ['adding-machine', 'generator-wattage-calculator', 'heat-loss-calculator', 'itinerary-overlap-checker', 'pert-calculator', 'portfolio-beta-calculator']);
+});
+
+test('a list takes the whole width of the form, a date-time cell the whole row of its card', () => {
+  assert.match(css, /\.tk-inputs > \.tk-grid-2 > \.tk-list \{ grid-column: 1 \/ -1; \}/);
+  assert.match(css, /\.tk-engine-row \.tk-keep-2 > \.tk-field:has\(> input\[type="datetime-local"\]\) \{ grid-column: 1 \/ -1; \}/);
 });

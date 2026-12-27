@@ -138,6 +138,11 @@
 .tk-field > label, .tk-segmented > legend, .tk-shares > legend { padding: 0; font-size: 0.82rem; font-weight: 700; color: #334155; }
 .tk-list > legend { padding: 0; margin: 0 0 8px; font-size: 1rem; font-weight: 750; color: var(--ink); }
 .tk-list { display: grid; gap: 10px; }
+/* A list of rows takes the whole width of the form, also where the form has two
+   columns, so the two columns of each row stay readable. */
+.tk-inputs > .tk-grid-2 > .tk-list { grid-column: 1 / -1; }
+/* A date and time cell takes the whole row of its card, so the time shows too. */
+.tk-engine-row .tk-keep-2 > .tk-field:has(> input[type="datetime-local"]) { grid-column: 1 / -1; }
 .tk-hint { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk .tk-hint { margin: 0; }
 .tk-result-pending { min-height: 21rem; }
