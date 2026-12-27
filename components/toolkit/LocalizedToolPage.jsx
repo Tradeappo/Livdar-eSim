@@ -17,9 +17,7 @@ import ToolkitFooter from './ToolkitFooter.jsx';
 import { TOOL_UI, ART } from './catalog.js';
 import { getTool, toolPath, REVIEWED } from '../../lib/toolkit/registry.js';
 import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, toolVersionLinks, routedLocalizedPages, localizedCard, localizedRobots } from '../../lib/tools-engine/i18n/index.js';
-import { toolSchema, siteNodes } from '../../lib/toolkit/schema.js';
-import { webPageSchema, breadcrumbSchema, faqSchema } from '../../lib/seo.js';
-import { SITE_URL } from '../../lib/routes.js';
+import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
 
 function Fold({ id, title, children }) {
   return (
@@ -46,7 +44,6 @@ export default function LocalizedToolPage({ enSlug, lang }) {
   const own = routed.filter((p) => p.lang === lang);
   const related = after(own, own.find((p) => p.enSlug === enSlug)).filter((p) => p.enSlug !== enSlug).slice(0, 6).map(localizedCard);
   const reviewed = new Intl.DateTimeFormat(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(REVIEWED + 'T00:00:00Z'));
-  const app = { ...toolSchema({ ...base, name: t.name, description: t.description }), url: SITE_URL + path, inLanguage: lang };
 
   return (
     <>
@@ -134,7 +131,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
         <ToolkitFooter slug={enSlug} lang={lang} pagePath={path} />
       </main>
       <AppDock slug={enSlug} lang={lang} pagePath={path} />
-      <JsonLd data={[app, webPageSchema({ name: t.title, description: t.description, path, locale: lang, dateModified: REVIEWED }), breadcrumbSchema(crumbs), faqSchema(t.faq), ...siteNodes()]} />
+      <JsonLd data={toolPageJsonLd({ path, lang, locale: lang, h1: t.h1, name: t.name, title: t.title, description: t.description, category: base.category, faq: t.faq, dateModified: REVIEWED }, crumbs)} />
     </>
   );
 }

@@ -1,12 +1,18 @@
 // LIVDAR Tools: every @id a toolkit page refers to in its JSON-LD is defined
-// on the same page.
+// on the same page, and the page nodes are connected: the WebPage names the
+// WebApplication as its main entity, its breadcrumb trail and its publisher.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { TOOLS, TOOLKIT_BASE, toolPath } from '../lib/toolkit/registry.js';
-import { toolPageJsonLd, hubJsonLd } from '../lib/toolkit/schema.js';
+import { toolPageJsonLd, registryToolPage, hubJsonLd } from '../lib/toolkit/schema.js';
 import { SITE_URL } from '../lib/routes.js';
+import { PAGE_TOOLS, engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../lib/tools-engine/tools.js';
+import { faqFor } from '../lib/tools-engine/faq.js';
+import { routedLocalizedPages, localizeTool, localizedPath, localizedHubPath, memoryFaq, UI, TOOL_LOCALES } from '../lib/tools-engine/i18n/index.js';
+
+const PRODUCTION = { VERCEL_ENV: 'production' };
 
 function ids(nodes) {
   const defined = new Set();
@@ -24,15 +30,84 @@ function ids(nodes) {
 
 const crumbsFor = (t) => [{ name: 'LIVDAR', path: '/' }, { name: 'Tools', path: TOOLKIT_BASE }, { name: t.name, path: toolPath(t.slug) }];
 
+// Every published tool page, described as the page components describe it to
+// toolPageJsonLd: the registry tools (ToolPage), the APPROVED engine tools in
+// English and their approved localized versions (EngineToolPage).
+function publishedToolPages() {
+  const pages = TOOLS.map((t) => ({ id: t.slug, page: registryToolPage(t), crumbs: crumbsFor(t) }));
+  for (const t of PAGE_TOOLS.filter((x) => x.status === 'APPROVED')) {
+    pages.push({ id: t.slug, page: { path: toolPath(t.slug), lang: 'en', locale: 'en', h1: t.h1, name: t.name, title: t.title, description: t.description, category: t.category, faq: faqFor(t.slug, 'en'), dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs: crumbsFor(t) });
+  }
+  for (const p of routedLocalizedPages(PRODUCTION).filter((x) => x.kind === 'engine')) {
+    const base = engineToolBySlug(p.enSlug);
+    const t = localizeTool(base, p.lang);
+    const own = faqFor(p.enSlug, p.lang);
+    const path = localizedPath(p.lang, t.slug);
+    pages.push({
+      id: `${p.lang}:${p.enSlug}`,
+      page: { path, lang: p.lang, locale: TOOL_LOCALES[p.lang].intl, h1: t.h1, name: t.name, title: t.title, description: t.description, category: base.category, faq: own.length ? own : memoryFaq(p.lang, p.enSlug), dateModified: ENGINE_TOOLKIT_REVIEWED },
+      crumbs: [{ name: 'LIVDAR', path: '/' }, { name: UI[p.lang].tools, path: localizedHubPath(p.lang) }, { name: t.name, path }],
+    });
+  }
+  return pages;
+}
+
 test('tool pages: no dangling @id; Organization and WebSite defined once', () => {
   for (const t of TOOLS) {
-    const nodes = toolPageJsonLd(t, crumbsFor(t));
+    const nodes = toolPageJsonLd(registryToolPage(t), crumbsFor(t)).filter(Boolean);
     const { defined, referenced } = ids(nodes);
     for (const r of referenced) assert.ok(defined.has(r), `${t.slug}: ${r} referenced but not defined`);
     assert.ok(referenced.has(`${SITE_URL}/#organization`) && referenced.has(`${SITE_URL}/#website`), t.slug);
     assert.equal(nodes.filter((n) => n['@type'] === 'Organization').length, 1, t.slug);
     assert.equal(nodes.filter((n) => n['@type'] === 'WebSite').length, 1, t.slug);
     assert.deepEqual(nodes.slice(0, 4).map((n) => n['@type']), ['WebApplication', 'WebPage', 'BreadcrumbList', 'FAQPage'], t.slug);
+  }
+});
+
+test('every published tool page: one connected graph, every @id it refers to defined on the page', () => {
+  const pages = publishedToolPages();
+  assert.ok(pages.length > TOOLS.length + 900, `${pages.length} pages`);
+  for (const { id, page, crumbs } of pages) {
+    const nodes = toolPageJsonLd(page, crumbs).filter(Boolean);
+    const { defined, referenced } = ids(nodes);
+    for (const r of referenced) assert.ok(defined.has(r), `${id}: ${r} referenced but not defined`);
+    const url = SITE_URL + page.path;
+    const app = nodes.find((n) => n['@type'] === 'WebApplication');
+    const webPage = nodes.find((n) => n['@type'] === 'WebPage');
+    const trail = nodes.find((n) => n['@type'] === 'BreadcrumbList');
+    assert.equal(app['@id'], url + '#app', id);
+    assert.equal(app.url, url, id);
+    assert.equal(trail['@id'], url + '#breadcrumb', id);
+    assert.deepEqual(webPage.mainEntity, { '@id': app['@id'] }, id);
+    assert.deepEqual(webPage.breadcrumb, { '@id': trail['@id'] }, id);
+    assert.deepEqual(webPage.publisher, { '@id': `${SITE_URL}/#organization` }, id);
+    assert.equal(webPage.url, url, id);
+    assert.equal(webPage.inLanguage, page.locale, id);
+    assert.equal(nodes.filter((n) => n['@type'] === 'Organization').length, 1, id);
+    assert.equal(nodes.filter((n) => n['@type'] === 'WebSite').length, 1, id);
+    // The last crumb is the page itself.
+    assert.equal(trail.itemListElement.at(-1).item, url, id);
+  }
+});
+
+test('the WebApplication is named as the page names it: the H1, the card name as alternateName where it is another name', () => {
+  let alternates = 0;
+  for (const { id, page, crumbs } of publishedToolPages()) {
+    const app = toolPageJsonLd(page, crumbs).find((n) => n && n['@type'] === 'WebApplication');
+    assert.equal(app.name, page.h1, id);
+    if (page.name.toLowerCase() === page.h1.toLowerCase()) assert.equal(app.alternateName, undefined, id);
+    else { assert.equal(app.alternateName, page.name, id); alternates++; }
+    assert.equal(app.inLanguage, page.lang, id);
+  }
+  assert.ok(alternates > 0);
+});
+
+test('a page in another language does not call the site English', () => {
+  for (const { id, page, crumbs } of publishedToolPages()) {
+    const site = toolPageJsonLd(page, crumbs).find((n) => n && n['@type'] === 'WebSite');
+    if (page.lang === 'en') assert.equal(site.inLanguage, 'en', id);
+    else assert.equal('inLanguage' in site, false, id);
+    assert.equal(site['@id'], `${SITE_URL}/#website`, id);
   }
 });
 

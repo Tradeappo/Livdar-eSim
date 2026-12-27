@@ -25,10 +25,8 @@ import { engineFunction } from '../../../lib/tools-engine/engines/index.js';
 import { staticState } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
 import LanguageLinks from '../LanguageLinks.jsx';
-import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
-import { breadcrumbSchema, webPageSchema, faqSchema } from '../../../lib/seo.js';
+import { toolPageJsonLd } from '../../../lib/toolkit/schema.js';
 import { faqFor } from '../../../lib/tools-engine/faq.js';
-import { SITE_URL } from '../../../lib/routes.js';
 import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { after, relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
@@ -215,7 +213,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: ENGINE_TOOLKIT_REVIEWED }), breadcrumbSchema(crumbs), ...(faq.length ? [faqSchema(faq)] : []), ...siteNodes()]} />
+      <JsonLd data={toolPageJsonLd({ path: pagePath, lang: local ? lang : 'en', locale: local ? TOOL_LOCALES[lang].intl : 'en', h1: tool.h1, name: tool.name, title: tool.title, description: tool.description, category: base.category, faq, dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs)} />
     </>
   );
 }
