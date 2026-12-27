@@ -569,8 +569,10 @@ function ColourPicker({ spec, value, onPick }) {
 // `onInput(name)` sets an input as the form does (output.picker writes one).
 function ResultView({ tool, result, t, hidden = false, onInput = null }) {
   const values = result.values;
-  const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
   const o = outputFor(tool.output, result.input);
+  // A result in a currency of its own (output.currencyPath: the past prices
+  // of the inflation calculator are in the currency of the index's country).
+  const opts = { currency: (o.currencyPath && pick(values, o.currencyPath)) || result.input.currency || 'EUR', locale: t.lang };
   // 'term' values are keys the tool names in its own words (tool.terms).
   const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (

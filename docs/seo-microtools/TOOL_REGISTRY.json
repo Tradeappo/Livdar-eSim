@@ -4801,6 +4801,11 @@
       "title": "Inflation Calculator: Future Cost and Real Value | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "amount",
           "type": "number",
           "advanced": false
@@ -4821,12 +4826,36 @@
           "advanced": false
         },
         {
+          "name": "index",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fromYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "toYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "blsCpiU",
+        "eurostatHicpAind",
+        "inseeIpc",
+        "destatisVpi",
+        "estatCpiJapan",
+        "gusCpi",
+        "ineIpc",
+        "onsCpi"
+      ],
       "cta": "work",
       "related": [
         "salary-converter",
