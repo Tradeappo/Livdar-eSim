@@ -191,3 +191,36 @@ test('power analysis calculator: power curve against the sample size per group',
   assert.equal(v.perGroup, 34);
   for (const r of v.curve) near(r.power, one(r.n), 1e-4, `paired power at ${r.n}`);
 });
+
+// chart.js, fill: 'between': the first series washed down to the second.
+test('chart fill between: the area between the first two series, whole or from one x to another', () => {
+  const chart = (extra = {}) => ({ label: 'Band', path: 'rows', kind: 'line', x: { path: 'x', label: 'x', format: 'num2' }, series: [{ path: 'hi', label: 'Upper', format: 'num2' }, { path: 'lo', label: 'Lower', format: 'num2' }], ...extra });
+  const rows = [[0, 2, 0], [1, 3, 1], [2, 4, 1], [3, 3, 1], [4, 2, 0]].map(([x, hi, lo]) => ({ x, hi, lo }));
+  const fmt = fmtIn('en');
+  // x 0 to 4 on 0 to 1000 (250 a unit), y 0 to 4 on 1000 to 0 (250 a unit).
+  const plain = chartModel(chart(), { rows }, fmt, 'en');
+  assert.equal(plain.lines[0].area, '', 'a line without fill has no area');
+  const m = chartModel(chart({ fill: 'between' }), { rows }, fmt, 'en');
+  assert.equal(m.lines[0].area, 'M0 500L250 250L500 0L750 250L1000 500L1000 1000L750 750L500 750L250 750L0 1000Z');
+  assert.equal(m.lines[1].area, '');
+  // Everything else is as without the fill.
+  assert.deepEqual({ ...m, lines: m.lines.map((l) => ({ ...l, area: '' })) }, plain);
+  // A missing value on either series breaks the area: two stretches, each of two rows.
+  const gap = rows.map((r) => (r.x === 2 ? { ...r, lo: null } : r));
+  assert.equal(chartModel(chart({ fill: 'between' }), { rows: gap }, fmt, 'en').lines[0].area, 'M0 500L250 250L250 750L0 1000ZM750 250L1000 500L1000 1000L750 750Z');
+  // From x = 3.5 to x = 0.5 (either order): the ends read along both lines,
+  // 2.5 and 0.5 at x = 0.5 and at x = 3.5.
+  const part = chartModel(chart({ fill: { between: true, from: 'b', to: 'a' } }), { rows, a: 0.5, b: { n: 3.5 } }, fmt, 'en');
+  assert.equal(part.lines[0].area, 'M125 375L250 250L500 0L750 250L875 375L875 875L750 750L500 750L250 750L125 875Z');
+  // No range value, or an empty range: no area.
+  assert.equal(chartModel(chart({ fill: { between: true, from: 'b', to: 'a' } }), { rows, a: 0.5, b: null }, fmt, 'en').lines[0].area, '');
+  assert.equal(chartModel(chart({ fill: { between: true, from: 'a', to: 'b' } }), { rows, a: 2, b: 2 }, fmt, 'en').lines[0].area, '');
+  // 'area' with the fill: washed to the second series, not to zero.
+  const area = chartModel(chart({ kind: 'area', fill: 'between' }), { rows }, fmt, 'en');
+  assert.equal(area.lines[0].area, m.lines[0].area);
+  assert.match(chartModel(chart({ kind: 'area' }), { rows }, fmt, 'en').lines[0].area, /^M0 1000L0 500L/);
+  // One series: nothing to wash to. A step or scatter chart ignores the fill.
+  assert.equal(chartModel({ ...chart({ fill: 'between' }), series: [chart().series[0]] }, { rows }, fmt, 'en').lines[0].area, '');
+  assert.equal(chartModel(chart({ kind: 'step', fill: 'between' }), { rows }, fmt, 'en').lines[0].area, '');
+  assert.equal(chartModel(chart({ kind: 'scatter', fill: 'between' }), { rows }, fmt, 'en').lines[0].area, '');
+});
