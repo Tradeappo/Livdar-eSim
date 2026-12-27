@@ -440,3 +440,59 @@ test('vertical curve calculator: road profile, grade lines, PVC, PVI, PVT and th
   const flat = run(slug, { g1: 2, g2: 2 });
   assert.ok(flat.profile.every((p) => Math.abs(p.road - (100 + 0.02 * (p.station - 1000))) < 1e-9 && (p.grades === null || p.grades === p.road)));
 });
+
+test('gini coefficient calculator: Lorenz curve, line of equality and the share of the bottom 40%', () => {
+  const slug = 'gini-coefficient-calculator';
+  const xs = [12000, 18000, 25000, 32000, 41000, 55000, 70000, 95000, 140000, 250000];
+  const total = xs.reduce((a, b) => a + b, 0);
+  // Gini from all pairs: sum of |xi - xj| / (2 n² mean).
+  let pairs = 0;
+  for (const a of xs) for (const b of xs) pairs += Math.abs(a - b);
+  const gini = pairs / (2 * xs.length ** 2 * (total / xs.length));
+  const v = run(slug);
+  near(v.gini, gini, 5e-5, 'gini');
+  // Every whole percent (the ten people fall on 10%, 20%, ...), 40% twice for the line up to the curve.
+  assert.equal(v.curve.length, 102);
+  const cum = xs.map((_, i) => xs.slice(0, i + 1).reduce((a, b) => a + b, 0) / total * 100);
+  const at = (p) => {
+    const k = p / 10;
+    const lo = Math.floor(k);
+    const below = lo === 0 ? 0 : cum[lo - 1];
+    return lo >= 10 ? 100 : below + (k - lo) * (cum[lo] - below);
+  };
+  for (const r of v.curve) {
+    near(r.lorenz, at(r.share), 1e-4, `Lorenz at ${r.share}%`);
+    assert.equal(r.equal, r.share);
+  }
+  // Twice the area between the line of equality and the curve (trapezoids over the rows) is the Gini.
+  let area = 0;
+  for (let i = 1; i < v.curve.length; i += 1) area += ((v.curve[i].share - v.curve[i - 1].share) / 100) * ((v.curve[i].lorenz + v.curve[i - 1].lorenz) / 200);
+  near(1 - 2 * area, gini, 1e-5, 'twice the area');
+  // The bottom 40%: 12,000 + 18,000 + 25,000 + 32,000 = 87,000 of 738,000 = 11.7886%.
+  const stem = v.curve.filter((r) => r.stem !== null);
+  assert.deepEqual(stem.map((r) => [r.share, r.stem]), [[40, 0], [40, 11.7886]]);
+  assert.equal(v.bottom40Pct, 11.7886);
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 3);
+  assert.equal(m.lines[0].dots, '');
+  assert.equal(m.aria, 'Lorenz curve: 0% (Share of people 0%), 100% (Share of people 100%). Line of equality: 0% (Share of people 0%), 100% (Share of people 100%). Share held by the bottom 40%: 0% (Share of people 40%), 11.79% (Share of people 40%).');
+  // Six salaries: each person is a row (16.67%, 33.33%, 66.67%, 83.33% added to the whole percents).
+  // The bottom 40% hold 41,000 + 42,000 + 0.4 x 43,500 = 100,400 of 262,000 = 38.3206%.
+  const eq = run(slug, { values: '41000, 42000, 43500, 44000, 45000, 46500' });
+  assert.equal(eq.curve.length, 106);
+  assert.deepEqual(eq.curve.find((r) => r.share === 33.3333), { share: 33.3333, lorenz: 31.6794, equal: 33.3333, stem: null });
+  assert.equal(eq.curve.filter((r) => r.stem !== null)[1].stem, 38.3206);
+  let eqArea = 0;
+  for (let i = 1; i < eq.curve.length; i += 1) eqArea += ((eq.curve[i].share - eq.curve[i - 1].share) / 100) * ((eq.curve[i].lorenz + eq.curve[i - 1].lorenz) / 200);
+  near(1 - 2 * eqArea, eq.gini, 5e-5, 'six salaries');
+  // One person holds everything: the bottom 40% hold nothing, so no line is drawn up to the curve.
+  const one = run(slug, { values: '0, 0, 0, 0, 0, 100' });
+  assert.ok(one.curve.every((r) => r.stem === null));
+  assert.equal(one.curve.find((r) => r.share === 83.3333).lorenz, 0);
+  // Two values, 1 and 3: the bottom 40% hold 0.8 of 4 = 20%.
+  assert.equal(run(slug, { values: '1, 3' }).curve.filter((r) => r.stem !== null)[1].stem, 20);
+  // More than 200 values: whole percents only. For 1 to 250, the bottom 100 hold 5,050 of 31,375.
+  const many = run(slug, { values: Array.from({ length: 250 }, (_, i) => i + 1).join(', ') });
+  assert.equal(many.curve.length, 102);
+  near(many.curve.filter((r) => r.stem !== null)[1].stem, (5050 / 31375) * 100, 1e-4, 'bottom 40% of 250');
+});
