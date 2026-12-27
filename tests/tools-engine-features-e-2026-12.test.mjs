@@ -95,6 +95,25 @@ test('figure model: a label that would cover a line or another label takes a fre
   // A fixed label keeps its place.
   const fixed = figureModel(SPEC, figure({ ...data, labels: [figLabel([3, 0], 'e', 'x', { fixed: true })] }), en);
   assert.equal(fixed.labels[0].dir, 'e');
+  // A label may cover the line it sits on (on), and an optional label that can
+  // only sit over another one is left out of the drawing but not of the text alternative.
+  const lineWith = (on) => figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, 0], alts: [[5, 3]], dir: 'c', text: 'x', value: 1, format: 'num0', on }] });
+  const tops = [lineWith(undefined), lineWith([[0, 0], [10, 0]])].map((d) => figureModel(SPEC, d, en).labels[0].top);
+  assert.ok(tops[0] < tops[1], 'without on the label leaves the line; with on it stays on it');
+  const crowd = figure({
+    shapes: [{ type: 'rect', at: [0, 0], w: 1, h: 1 }],
+    labels: [{ at: [0.5, 0.5], dir: 'c', text: 'first', fixed: true }, { at: [0.5, 0.5], dir: 'c', text: 'y', value: 2, format: 'num0', optional: true }],
+  });
+  const cm = figureModel(SPEC, crowd, en);
+  assert.deepEqual(cm.labels.map((l) => l.text), ['first']);
+  assert.match(cm.aria, /y = 2/);
+});
+
+test('figure model: a reflex angle is marked the long way round', () => {
+  // The corner (0, 0) between rays to (1, 0) and (0, 1): 90° one way, 270° the other.
+  const arc = (reflex) => figureModel(SPEC, figure({ shapes: [{ type: 'angle', at: [0, 0], from: [1, 0], to: [0, 1], reflex, style: 'thin' }] }), en).shapes[0].d;
+  assert.match(arc(false), /A[\d.]+ [\d.]+ 0 0 0 /);
+  assert.match(arc(true), /A[\d.]+ [\d.]+ 0 1 0 /);
 });
 
 test('figure model: helpers push side labels outwards and corner names away from the centre', () => {
