@@ -132,7 +132,7 @@ test('debt to income: the French page opens on the HCSF norm, keeps the 36% and 
   assert.equal(FR.inputs.find((f) => f.name === 'housing').hint, 'Mensualité du prêt immobilier avec assurance ; le loyer compte avec les repères américains, pas pour la norme du HCSF');
   // The worked example with housing only, and the rent case of answer 2, say the same.
   assert.deepEqual(exampleResults(FR).map((e) => e.title), ['6 000 de revenus, 2 300 de mensualités', 'Logement seul avec 8 500 de revenus par mois']);
-  assert.match(FAQ_L10N.fr[SLUG][1].a.replace(/\s/g, ' '), /Avec les repères américains, si le loyer est votre seule charge, comme 2 100 € pour 8 500 € de revenus, les deux valent 24,71 %\./);
+  assert.match(FAQ_L10N.fr[SLUG][1].a.replace(/\s/g, ' '), /Avec les repères américains, si le loyer est votre seule charge, sans crédit auto ni autre crédit, comme 2 100 € pour 8 500 € de revenus, les deux valent 24,71 %\./);
   // The English page keeps its wording.
   assert.equal(EN.inputs.find((f) => f.name === 'other').hint, 'Personal loans, child support, other loans');
   assert.match(ENGINE_FAQ[SLUG][3].a, /other debts such as personal loans or child support/);
