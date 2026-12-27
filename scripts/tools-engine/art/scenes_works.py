@@ -266,8 +266,10 @@ scene_of('lawn-mowing-calculator', at(lawn, 0, .25, s=1.1), at(mower, -.2, .2, z
 def _():
     house(0, .15, s=1.0)
     m = tex('#F4F8FB', '#E3ECF3', .8, 8, .5, 30)
-    for i, (x, z, r) in enumerate(((-.62, 1.5, .3), (-.3, 1.68, .3), (.02, 1.86, .28), (.35, 1.68, .3), (.66, 1.5, .3))):
-        ball(x, -.2, z, r, m, (1.1, 2.0, .6))
+    for side in (-1, 1):
+        box(side * .58, .15, 2.3, 1.5, 2.0, .2, m, .09, (0, side * 46.5, 0))
+        for y in (-.72, -.3, .12, .55, 1.0):
+            ball(side * 1.08, y, 1.72, .24, m, (1.0, 1.15, .75))
     snowflake(1.35, -.55, s=.6)
     snowflake(-1.35, -.35, z=1.2, s=.45)
 
