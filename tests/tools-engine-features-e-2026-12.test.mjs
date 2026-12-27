@@ -408,3 +408,25 @@ test('roof-truss-calculator: a truss too low to hold the rise label gets it abov
   assert.ok(post.leader && post.at[1] > 1.3333);
   nearPt(post.leader, [4, 0.8]);
 });
+
+test('gambrel-roof-calculator: the profile to scale with the break points, both angles and the rafters', () => {
+  const f = run('gambrel-roof-calculator').values.figure;
+  // Half circle layout, 24 ft: r = 12, the break points at 45° on the circle, (12 - 12 cos 45°,
+  // 12 sin 45°) = (3.5147, 8.4853) and (20.4853, 8.4853), the ridge at (12, 12).
+  const pts = shape(f, 'polyline').points;
+  [[0, 0], [3.5147, 8.4853], [12, 12], [20.4853, 8.4853], [24, 0]].forEach((p, i) => nearPt(pts[i], p));
+  for (const p of pts) near(dist(p, [12, 0]), 12);
+  // Rafters are chords 2 r sin 22.5° = 9.1844 ft.
+  near(labelOf(f, 'lower').value.n, 24 * Math.sin(Math.PI / 8));
+  near(labelOf(f, 'upper').value.n, 24 * Math.sin(Math.PI / 8));
+  assert.ok(labelOf(f, 'breakPoint'));
+  const [lowA, upA] = f.shapes.filter((s) => s.type === 'angle');
+  near(lowA.label.value.n, 67.5); near(upA.label.value.n, 22.5);
+  nearPt(upA.at, [20.4853, 8.4853]); assert.equal(upA.beside, 'from');
+  // Own layout, 30 ft, 60° and 30°, 5 ft lower run: break point (5, 5 tan 60°) = (5, 8.6603),
+  // ridge (15, 8.6603 + 10 tan 30°) = (15, 14.4338).
+  const g = run('gambrel-roof-calculator', { layout: 'custom', unit: 'ft', span: 30, length: 40, lowerAngle: 60, upperAngle: 30, breakRun: 5 }).values.figure;
+  const q = shape(g, 'polyline').points;
+  nearPt(q[1], [5, 8.6603]); nearPt(q[2], [15, 14.4338]); nearPt(q[3], [25, 8.6603]);
+  near(labelOf(g, 'height').value.n, 14.4338);
+});
