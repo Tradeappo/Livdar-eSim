@@ -185,6 +185,17 @@ test('figure model: a symbol before a value, never a word', () => {
   assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, 'Side\n× 1.000');
 });
 
+test('figure model: white and black sample text for a colour swatch', () => {
+  // On a swatch, sample text is pure white or pure black with no halo, the colours a contrast
+  // ratio with white or black is worked out for.
+  const d = figure({ shapes: [{ type: 'rect', at: [0, 0], w: 20, h: 10, style: 'swatch', fill: '#808080' }],
+    labels: [{ at: [10, 7], dir: 'c', text: 'a', style: 'white' }, { at: [10, 3], dir: 'c', text: 'b', style: 'black' }] });
+  assert.deepEqual(figureModel(SPEC, d, en).labels.map((l) => l.style), ['white', 'black']);
+  const css = fs.readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8');
+  assert.match(css, /\.tk-engine-figure-label\.is-white \{ color: #ffffff; text-shadow: none; \}/);
+  assert.match(css, /\.tk-engine-figure-label\.is-black \{ color: #000000; text-shadow: none; \}/);
+});
+
 test("figure model: a short dimension's label moves past its end when its middle is taken", () => {
   // A 4 mm dimension right after a 40 mm one in a drawing 300 wide: their labels, "40 mm" and
   // "4 mm", would overlap over the middles, so the short one sits in line past its far end.
