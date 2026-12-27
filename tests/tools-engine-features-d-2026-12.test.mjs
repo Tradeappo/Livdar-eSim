@@ -150,3 +150,40 @@ test('stock beta calculator: scatter of stock against market returns with the le
   assert.equal(m.aria, 'Stock return: -2.2% (Market return -1.8%), 4% (Market return 2.9%).');
   assert.deepEqual(m.legend.map((l) => l.label), ['Stock return', 'Least squares line, slope = beta']);
 });
+
+test('slope calculator: the two points, the line through them and the y-intercept', () => {
+  const slug = 'slope-calculator';
+  const v = run(slug);
+  assert.deepEqual([v.slope, v.fraction, v.equation, num(v.intercept)], ['0.666667', '2/3', 'y = 0.6667x + 1.3333', 1.333333]);
+  assert.equal(v.rows.length, 5);
+  // Through (1, 2) and (4, 4): m = 2/3, b = 2 - 2/3 = 4/3. x = 0 is within two runs (6) of the points,
+  // so the range is 0 to 4, padded by 15% of 4 (0.6) on each side: the line from (-0.6, 0.9333) to (4.6, 4.4).
+  const line = (x) => (2 / 3) * x + 4 / 3;
+  assert.deepEqual(v.points, [{ x: -0.6 }, { x: 0, cut: 1.333333 }, { x: 1, pt: 2 }, { x: 4, pt: 4 }, { x: 4.6 }]);
+  near(v.fitLine[0][0], -0.6, 1e-9, 'line start');
+  near(v.fitLine[0][1], line(-0.6), 1e-6, 'line at -0.6');
+  near(v.fitLine[1][1], line(4.6), 1e-6, 'line at 4.6');
+  const m = chartOf(slug, v);
+  assert.equal((m.lines[0].dots.match(/M/g) || []).length, 2);
+  assert.equal((m.lines[1].dots.match(/M/g) || []).length, 1);
+  assert.equal(m.aria, 'Points: 2 (x 1), 4 (x 4). y-intercept: 1.33 (x 0).');
+  // The line ends at the edges of the plot: it spans the whole range drawn.
+  assert.ok(m.fit.d.startsWith('M0 ') && /L1000 /.test(m.fit.d), m.fit.d);
+  // Through (-2, 5) and (3, -5): m = -2, b = 1; range -2 to 3 padded by 0.75: y from 6.5 down to -6.5.
+  const neg = run(slug, { x1: -2, y1: 5, x2: 3, y2: -5 });
+  assert.deepEqual(neg.fitLine, [[-2.75, 6.5], [3.75, -6.5]]);
+  assert.deepEqual(neg.points.find((p) => 'cut' in p), { x: 0, cut: 1 });
+  // A vertical line through (3, 1) and (3, 6): drawn at x = 3 from 0.25 to 6.75 (15% of the rise beyond
+  // each point), with the range 3 ± 2.5 around it and no intercept.
+  const vert = run(slug, { x1: 3, y1: 1, x2: 3, y2: 6 });
+  assert.deepEqual(vert.fitLine, [[3, 0.25], [3, 6.75]]);
+  assert.deepEqual(vert.points, [{ x: 0.5 }, { x: 3, pt: 1 }, { x: 3, pt: 6 }, { x: 5.5 }]);
+  assert.equal(chartOf(slug, vert).aria, 'Points: 1 (x 3), 6 (x 3).');
+  // Far from x = 0 (more than two runs away), no intercept is drawn: (100, 5) and (104, 9) stay readable.
+  const far = run(slug, { x1: 100, y1: 5, x2: 104, y2: 9 });
+  assert.ok(!far.points.some((p) => 'cut' in p));
+  assert.deepEqual(far.fitLine, [[99.4, 4.4], [104.6, 9.6]]);
+  // Exactly two runs away is still drawn: (2, 0) and (3, 1) show the intercept (0, -2).
+  assert.deepEqual(run(slug, { x1: 2, y1: 0, x2: 3, y2: 1 }).points.find((p) => 'cut' in p), { x: 0, cut: -2 });
+  assert.ok(!run(slug, { x1: 2.5, y1: 0, x2: 3.5, y2: 1 }).points.some((p) => 'cut' in p));
+});
