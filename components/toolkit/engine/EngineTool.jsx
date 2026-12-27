@@ -323,7 +323,8 @@ function ChartView({ chart, values, fv, lang }) {
             {m.marks.map((k) => <path key={'m' + k.path} d={k.d} stroke="#536174" strokeWidth="1.5" strokeDasharray="6 4" style={stroke} />)}
             {m.fit ? <path d={m.fit.d} stroke="#536174" strokeWidth="1.5" strokeDasharray="6 4" style={stroke} /> : null}
             {m.lines.map((l) => (l.d ? <path key={'l' + l.path} d={l.d} stroke={l.color} strokeWidth="2" strokeDasharray={l.dash || undefined} strokeLinejoin="round" strokeLinecap={l.dash === '2 4' ? 'round' : 'butt'} style={stroke} /> : null))}
-            {m.lines.map((l) => (l.dots ? <g key={'d' + l.path}><path d={l.dots} stroke="#ffffff" strokeWidth="12" strokeLinecap="round" style={stroke} /><path d={l.dots} stroke={l.color} strokeWidth="8" strokeLinecap="round" style={stroke} /></g> : null))}
+            {/* Points last, the first series' on top where two series meet. */}
+            {[...m.lines].reverse().map((l) => (l.dots ? <g key={'d' + l.path}><path d={l.dots} stroke="#ffffff" strokeWidth="12" strokeLinecap="round" style={stroke} /><path d={l.dots} stroke={l.color} strokeWidth="8" strokeLinecap="round" style={stroke} /></g> : null))}
           </svg>
           {m.marks.map((k) => {
             const cls = `tk-engine-chart-mark is-${k.axis === 'x' ? `${k.side} is-${k.v}` : `y is-${k.side}`}`;

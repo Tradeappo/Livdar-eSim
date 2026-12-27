@@ -903,3 +903,17 @@ test('future salary calculator: salary year by year, in today’s money too', ()
   const m = chartModel(toolOf('future-salary-calculator').output.chart, v, fmtIn('en'), 'en');
   assert.equal(m.aria, 'Salary: €50,000.00 (Year 0), €67,195.82 (Year 10). In today’s money: €50,000.00 (Year 0), €52,493.27 (Year 10).');
 });
+
+test('chart: where two series meet, the points of the first series are drawn on top', { skip: !renderTool && 'dev dependencies not installed' }, async () => {
+  const { ENGINE_TOOLS } = await import('../lib/tools-engine/tools.js');
+  const { resultFor } = await import('../lib/tools-engine/run-core.js');
+  const { engineFunction } = await import('../lib/tools-engine/engines/index.js');
+  const { staticState } = await import('../lib/tools-engine/form-state.js');
+  const base = ENGINE_TOOLS.find((t) => t.slug === 'sip-calculator');
+  const def = JSON.parse(JSON.stringify({ ...base, output: { ...base.output, chart: { label: 'P', path: 'rows', kind: 'line', x: { path: 'year', label: 'Year', format: 'int' }, series: [{ path: 'value', label: 'Value', format: 'money' }, { path: 'invested', label: 'Invested', format: 'money' }] } } }));
+  const initial = JSON.parse(JSON.stringify(resultFor(engineFunction(def.engineId, def.fn), def, staticState(def), null)));
+  const html = renderTool({ slug: def.slug, def, initial });
+  const blue = html.lastIndexOf('stroke="#3b5bdb" stroke-width="8"');
+  const amber = html.lastIndexOf('stroke="#d97706" stroke-width="8"');
+  assert.ok(blue > 0 && amber > 0 && blue > amber);
+});
