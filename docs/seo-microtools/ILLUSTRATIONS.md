@@ -31,7 +31,9 @@ python -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
 
 - `kit.py`: colours, materials, light, camera (it fits the frame by itself).
 - `props.py`: the objects (coin, house, calendar, airliner, balance ...), reusable
-  in any scene.
+  in any scene. More objects by theme: `props_travel.py`, `props_measure.py`,
+  `props_home.py`, `props_science.py`, `props_things.py` (sport, food, music, devices),
+  `props_works.py` (building, machines, crafts).
 - Look (chosen by the owner on 27 December 2026): realistic and detailed. One to three
   large objects, seen from a three-quarter view (the camera stands 30 degrees to the
   right), every surface with its own texture and relief: `tex`, `wood`, `leather`,
@@ -41,12 +43,13 @@ python -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
 - No detail that reads as a brand (two overlapping circles on a bank card, a swoosh or
   three stripes on a shoe).
 - `earth.jpg`: the globe's surface, painted from Natural Earth land data (public domain).
-- `scenes.py`: one composition per tool, from its brief in `ILLUSTRATION_MANIFEST.md`.
+- `scenes.py` and `scenes_*.py`: one composition per tool, from its brief in
+  `ILLUSTRATION_MANIFEST.md`. A new file of scenes must be imported in `render.py`.
   Where a brief asks for digits or labels, the scene leaves them out: the contract
   comes first.
 - `render.py` skips masters that exist, so an interrupted run continues.
-  For a quick look use `--width 320 --samples 12`. Scenes with glass (jar, cocktail)
-  need `--samples 110`, or the glass comes out grainy.
+  For a quick look use `--width 320 --samples 4`. Scenes with clear glass (jar, beaker)
+  get four times the samples by themselves, or the glass would come out grainy.
 
 `scripts/tools-engine/render-art.py` holds the eight earlier scenes.
 
@@ -61,8 +64,9 @@ node scripts/tools-engine/import-art.mjs <folder of masters> --missing /tmp/miss
   wide, fully transparent corners. A file that fails is not written; the run lists
   every failure and exits non-zero.
 - Converts locally with sharp (no network, no paid service): fit into 400 x 300,
-  WebP quality from 86 down until the file is at most 20 KB; below 68 the picture is
-  scaled with a softer kernel first, which keeps detailed images clean.
+  WebP quality from 86 down until the file is at most 20 KB; before it goes below 68,
+  the transparency is saved more tightly and the picture is scaled with a softer
+  kernel, which keeps detailed images (spokes, railings) clean.
 - The ten original tools keep their approved art unless `--replace-originals` is
   given.
 - Rewrites `lib/toolkit/art-manifest.json` (size and content hash per slug) and,

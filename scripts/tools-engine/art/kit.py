@@ -89,6 +89,10 @@ def film(colour, opacity, rough=.03):
     return _materials[key]
 
 
+def has_glass():
+    return any(m.name.startswith('film') and m.users for m in bpy.data.materials)
+
+
 def wood(c='#A5683B', d='#74421F'): return tex(c, d, .5, 3, .4, stretch=(6, 6, .7))
 def planks(c='#A5683B', d='#74421F'): return tex(c, d, .5, 3, .4, stretch=(.7, 6, 6))
 def leather(c='#8A4B28', d=None): return tex(c, d or _shade(c, .6), .42, 3, .5, 70, coat=.15, leather=True)

@@ -32,11 +32,12 @@ export async function convertMaster(file) {
   const alphaAt = (x, y) => data[(y * info.width + x) * info.channels + 3];
   const corners = [alphaAt(0, 0), alphaAt(info.width - 1, 0), alphaAt(0, info.height - 1), alphaAt(info.width - 1, info.height - 1)];
   if (corners.some((a) => a > 8)) throw new Error('the corners are not transparent: remove the background');
-  // The sharp kernel first; an image too rich in detail for it gets the softer one rather than a very low quality.
-  for (const [kernel, lowest] of [['lanczos3', 68], ['mitchell', 50]]) {
+  // Most bytes of a detailed image (spokes, railings) are its transparency, so that is reduced first;
+  // then the softer kernel, rather than a very low quality.
+  for (const [kernel, lowest, alphaQuality] of [['lanczos3', 68, 90], ['lanczos3', 68, 70], ['mitchell', 50, 50]]) {
     const resized = sharp(file).resize(WEB_W, WEB_H, { fit: 'contain', kernel, background: { r: 0, g: 0, b: 0, alpha: 0 } });
     for (let q = 86; q >= lowest; q -= 6) {
-      const out = await resized.clone().webp({ quality: q, alphaQuality: 90, effort: 6, smartSubsample: true }).toBuffer();
+      const out = await resized.clone().webp({ quality: q, alphaQuality, effort: 6, smartSubsample: true }).toBuffer();
       if (out.length <= ART_MAX_BYTES) return { out, quality: q };
     }
   }

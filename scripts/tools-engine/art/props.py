@@ -194,7 +194,7 @@ def calendar(marks=(), c='#0F9A58', rows=3, ring=None, ring_colour=RED, coins=()
 
 
 @prop
-def sheet(c='#FFFCF4', head=DEEP, lines=6, tick=False, seal=False, w=1.35, h=1.8, stand=-10):
+def sheet(c='#FBF0D9', head=DEEP, lines=6, tick=False, seal=False, w=1.35, h=1.8, stand=-10):
     """A few sheets clipped together."""
     with group(rot=(stand, 0, 0)):
         for i, a in ((2, 3.0), (1, -2.0)):
@@ -285,16 +285,6 @@ def books(colours=(GREEN, ORANGE, BLUE)):
 
 
 @prop
-def city_map(route=True):
-    for i in range(4):
-        with group(-.96 + i * .64, 0, 0, (0, 0, 24 if i % 2 else -24)):
-            box(0, 0, .72, .7, .05, 1.44, PAPER if i % 2 else '#EFE3C6', .015)
-            box((.08, -.1, .1, -.06)[i], -.03, .9, .3, .02, .34, '#B5DDB0', .01)
-            box(0, -.03, .42, .7, .02, .07, SKY, .005)
-            box((-.12, .15, -.1, .1)[i], -.032, .72, .06, .02, 1.36, WHITE, .005)
-
-
-@prop
 def notebook_plan():
     """A floor plan drawn on a sheet lying on the floor."""
     box(0, 0, .03, 2.6, 1.9, .06, PAPER, .02)
@@ -323,16 +313,6 @@ def pen(l=1.3, c=NAVY):
         cyl(0, 0, 0, .09, l, c, .02)
         cyl(0, 0, l / 2 + .12, .085, .24, coin_gold(), .01, r2=.02)
         cyl(0, 0, -l * .22, .1, .1, coin_gold(), .015)
-
-
-@prop
-def ticket(c=GREEN, w=1.7, h=.86, plane_mark=False):
-    n = [(-w / 2, 0), (w / 2, 0)] + [(w / 2 - .11 * math.sin(math.radians(a)), h / 2 - .11 * math.cos(math.radians(a))) for a in range(0, 181, 15)] + [(w / 2, h), (-w / 2, h)] + [(-w / 2 + .11 * math.sin(math.radians(a)), h / 2 + .11 * math.cos(math.radians(a))) for a in range(0, 181, 15)]
-    shape(n, .07, c, .012)
-    for i in range(5):
-        box(w * .2, -.036, .12 + i * .155, .03, .02, .08, WHITE, .005)
-    box(-.22, -.036, h * .62, w * .42, .02, .12, WHITE, .01)
-    box(-.32, -.036, h * .32, w * .3, .02, .08, MINT if c != MINT else WHITE, .01)
 
 
 # ---------- Signs and marks ----------
@@ -695,15 +675,6 @@ def tower():
 
 
 @prop
-def passport(c='#8E2A45'):
-    box(0, 0, .85, 1.2, .16, 1.7, c, .06)
-    torus(0, -.09, 1.0, .33, .025, coin_gold(), (90, 0, 0))
-    tube([(-.33, -.09, 1.0), (.33, -.09, 1.0)], .018, coin_gold())
-    tube(arc(0, 1.0, .16, .33, 0, 360, -.09), .018, coin_gold())
-    box(0, -.09, .42, .55, .02, .07, coin_gold(), .01)
-
-
-@prop
 def sizer():
     for x in (-.86, .86):
         for y in (-.5, .5):
@@ -758,37 +729,8 @@ def camera_tripod():
 
 
 @prop
-def skyline(c=('#4F86D9', '#F0A36B', '#8779D9', '#5FB6A6'), dome=False):
-    for i, (x, h, w) in enumerate(((-1.25, 1.1, .6), (-.6, 1.65, .62), (.75, 1.35, .6), (1.4, .95, .6))):
-        box(x, .2, h / 2, w, .6, h, c[i], .05)
-        for r in range(int(h / .32)):
-            for s in (-1, 1):
-                box(x + s * .14, -.11, .24 + r * .3, .13, .04, .16, '#FCEFC7', .015)
-    if dome:
-        box(.08, 0, .5, .95, .9, 1.0, CREAM, .05)
-        lathe(smooth([(.44, 1.0), (.5, 1.25), (.3, 1.62), (.02, 1.85)], 8, False), DEEP, .08, 0)
-        cyl(.08, 0, 1.95, .02, .25, coin_gold(), .003)
-        for r in (-1, 1):
-            cyl(.08 + r * .66, -.3, .95, .1, 1.9, WHITE, .02)
-            lathe([(.15, 1.9), (.15, 1.96), (.09, 2.1), (.005, 2.32)], DEEP, .08 + r * .66, -.3)
-        shape([(-.16, 0), (.16, 0), (.16, .38), (0, .6), (-.16, .38)], .05, WALNUT, .015, x=.08, y=-.46)
-    else:
-        box(.08, .1, .95, .64, .6, 1.9, GREEN, .05)
-        for r in range(5):
-            for s in (-1, 1):
-                box(.08 + s * .15, -.22, .28 + r * .33, .14, .04, .18, '#FCEFC7', .015)
-
-
-@prop
 def hill(w=2.6, h=.9, c='#58B368'):
     ball(0, 0, 0, 1, mat(c, .7), (w / 2, .75, h))
-
-
-@prop
-def mountains():
-    for x, y, h, w in ((-.55, .2, 1.8, 1.0), (.55, .35, 1.35, .9)):
-        cyl(x, y, h / 2, w, h, mat('#7C8FA5', .7), .04, v=7, r2=.03)
-        cyl(x, y, h * .85, w * .37, h * .34, WHITE, .02, v=7, r2=.03)
 
 
 # ---------- On the road ----------
@@ -982,19 +924,6 @@ def house(garden=True, coarse=False):
         for i, (x, y, r) in enumerate(((-1.12, -.98, .3), (-.72, -1.06, .24), (.68, -1.08, .25), (1.2, -1.0, .3), (1.28, -.4, .26), (1.3, .2, .3), (-1.3, -.4, .28))):
             bush(x, y, z=.1, r=r, seed=i)
         tree(-1.2, .75, s=1.25, seed=9)
-
-
-@prop
-def apartments(c='#6E8FD0', floors=5):
-    h = floors * .42 + .2
-    box(0, 0, h / 2, 1.5, 1.1, h, c, .06)
-    box(0, 0, h + .04, 1.62, 1.2, .12, NAVY, .03)
-    for f in range(floors):
-        for q in range(3):
-            if f == 0 and q == 1:
-                box(0, -.56, .3, .34, .06, .56, WALNUT, .02)
-            else:
-                box(-.46 + q * .46, -.56, .36 + f * .42, .26, .06, .27, '#FCEFC7', .02)
 
 
 @prop
@@ -1482,19 +1411,6 @@ def chalkboard():
 
 
 @prop
-def van(c=GREEN):
-    shape([(-1.5, .3), (.55, .3), (.55, 1.65), (-1.5, 1.65)], 1.16, WHITE, .08)
-    box(-.48, 0, .62, 2.06, 1.18, .2, c, .03)
-    shape(smooth([(.5, .3), (.5, 1.42), (.95, 1.42), (1.3, .92), (1.5, .82), (1.52, .3)], 2), 1.12, mat(c, .28), .09)
-    shape([(.72, .92), (.72, 1.28), (.94, 1.28), (1.18, .92)], 1.16, mat('#35506B', .12), .02)
-    for x in (-.92, .98):
-        for y in (-.52, .52):
-            cyl(x, y, .32, .32, .22, DARK, .06, (90, 0, 0))
-            cyl(x, y * 1.02, .32, .17, .23, steel(), .03, (90, 0, 0))
-    box(1.5, -.34, .6, .08, .2, .14, mat('#FFF3C4', .2), .04)
-
-
-@prop
 def person(c=GREEN, h=1.0):
     """A plain game-piece figure."""
     lathe(smooth([(.3 * h, 0), (.3 * h, .08 * h), (.2 * h, .3 * h), (.13 * h, .68 * h), (.02, .74 * h)], 6, False), c)
@@ -1524,13 +1440,6 @@ def folding_ruler(c=YELLOW):
                 box(-.05, -.04, -l / 2 + .1 + q * .14, .08 if q % 3 else .13, .01, .02, DARK, 0)
     for i, (a, b) in enumerate(p[1:-1]):
         disc(a, -.07, b, .07, .06, steel(), .015)
-
-
-@prop
-def shirt(c='#F7B6C0', trim=WHITE):
-    s = [(-.42, 0), (.42, 0), (.44, .85), (.72, .68), (.92, 1.0), (.42, 1.42), (.2, 1.46), (.1, 1.36), (-.1, 1.36), (-.2, 1.46), (-.42, 1.42), (-.92, 1.0), (-.72, .68), (-.44, .85)]
-    shape(s, .22, c, .08)
-    box(0, -.11, .3, .84, .03, .09, trim, .01)
 
 
 @prop
