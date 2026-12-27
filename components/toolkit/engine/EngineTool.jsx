@@ -333,7 +333,7 @@ function ChartView({ chart, values, fv, lang }) {
   const stroke = { fill: 'none', vectorEffect: 'non-scaling-stroke' };
   return (
     <figure className="tk-engine-chart">
-      <figcaption>{chart.label}</figcaption>
+      <figcaption>{m.label ?? chart.label}</figcaption>
       <div className="tk-engine-chart-body">
         <div className="tk-engine-chart-y" aria-hidden="true">{[...m.yTicks].reverse().map((t) => <span key={t.v}>{t.text}</span>)}</div>
         <div className="tk-engine-chart-plot">

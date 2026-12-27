@@ -258,3 +258,25 @@ test('chart point mark: a dot with its name and coordinates, placed off the data
   m = chartModel(chart([{ ...focus, label: 'P' }]), { rows: [{ x: 0, y: 0 }, { x: 4, y: 4 }], fx: 2, fy: 3 }, fmt, 'en');
   assert.deepEqual([m.points[0].h, m.points[0].v, m.points[0].text], ['left', 'above', 'P: (2, 3)']);
 });
+
+// chart.js, labelPath: a chart or a series named from the result values.
+test('chart label paths: the caption and a series named by the result, the label when missing', () => {
+  const chart = { label: 'Curve with the part below shaded', labelPath: 'cap', labelFormat: 'term', path: 'rows', kind: 'area', x: { path: 'x', label: 'x', format: 'num2' }, series: [{ path: 'a', label: 'Below, shaded', labelPath: 'on', labelFormat: 'term', format: 'num2' }, { path: 'b', label: 'Above', format: 'num2' }] };
+  const rows = [{ x: 0, a: 1, b: null }, { x: 1, a: 2, b: 2 }, { x: 2, a: null, b: 1 }];
+  const terms = { capAbove: 'Curve with the part above shaded', onAbove: 'Above, shaded' };
+  // The page's formatter resolves a term in the tool's own words.
+  const fmt = (format, v) => formatValue(format, format === 'term' ? (terms[v] ?? v) : v, { currency: 'EUR' });
+  const named = chartModel(chart, { rows, cap: 'capAbove', on: 'onAbove' }, fmt, 'en');
+  assert.equal(named.label, 'Curve with the part above shaded');
+  assert.deepEqual(named.legend.map((l) => l.label), ['Above, shaded', 'Above']);
+  assert.match(named.aria, /^Above, shaded: 1 \(x 0\), 2 \(x 1\)\. Above: 2 \(x 1\), 1 \(x 2\)\.$/);
+  // Missing values: the labels stand and the model has no caption of its own,
+  // as a chart without label paths (the chart view writes chart.label).
+  const plain = chartModel(chart, { rows, cap: null }, fmt, 'en');
+  assert.equal('label' in plain, false);
+  assert.deepEqual(plain.legend.map((l) => l.label), ['Below, shaded', 'Above']);
+  const { labelPath, labelFormat, ...noPaths } = chart;
+  assert.deepEqual(plain, chartModel({ ...noPaths, series: noPaths.series.map(({ labelPath: p, labelFormat: f, ...s }) => s) }, { rows }, fmt, 'en'));
+  // 'text' by default: the value as it is.
+  assert.equal(chartModel({ ...chart, labelFormat: undefined }, { rows, cap: 'Written by the engine' }, fmt, 'en').label, 'Written by the engine');
+});
