@@ -2128,6 +2128,11 @@
           "advanced": true
         },
         {
+          "name": "extra",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -27419,6 +27424,11 @@
       "title": "Exponential Growth Calculator: Doubling and Half Time | LIVDAR",
       "inputs": [
         {
+          "name": "solve",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "model",
           "type": "select",
           "advanced": false
@@ -27435,6 +27445,11 @@
         },
         {
           "name": "t",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "x1",
           "type": "number",
           "advanced": false
         }
