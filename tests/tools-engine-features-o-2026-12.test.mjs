@@ -330,3 +330,21 @@ test('ike-ikze-calculator: the projected value over what was paid in, from year 
   // No years: nothing to draw.
   assert.equal((await chartOf('ike-ikze-calculator', { years: 0 })).model, null);
 });
+
+test('ppk-calculator: the projected balance over what was paid in, with your own contributions inside it', async () => {
+  const { t, values, model } = await chartOf('ppk-calculator');
+  assert.deepEqual(t.output.chart.series.map((s) => s.path), ['balance', 'paidIn', 'fromYou']);
+  assert.deepEqual(values.first, { year: 0, paidIn: 0, balance: 0, fromYou: 0 });
+  // 160 from you and 120 from the employer a month; 250 welcome payment at the end of year 1.
+  const g = 1.05 ** (1 / 12);
+  const balance10 = 280 * ((1.05 ** 10 - 1) / (g - 1)) + 250 * 1.05 ** 9;
+  const last = values.table.at(-1);
+  near(last.balance, balance10, 0.01);
+  assert.deepEqual([last.paidIn, last.fromYou], [33850, 19200]);
+  values.table.forEach((row, i) => assert.equal(row.fromYou, 1920 * (i + 1)));
+  assert.match(model.aria, /^Projected balance: .* \(Year 10\)\. Paid in so far, by you, your employer and the state: .*\(Year 10\)\. Your own contributions so far: .*\(Year 10\)\.$/);
+  assert.deepEqual([values.monthly, values.employee, values.employer, values.paidIn], [280, 160, 120, 33850]);
+  // One year with the annual payment, no return: 3,360 + 250 + 240 = 3,850 paid in, 1,920 of it from you.
+  const one = (await chartOf('ppk-calculator', { annualEligible: true, years: 1, returnPct: 0 })).values.table;
+  assert.deepEqual(one, [{ year: 1, paidIn: 3850, balance: 3850, fromYou: 1920 }]);
+});
