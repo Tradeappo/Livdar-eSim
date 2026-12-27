@@ -185,6 +185,13 @@ test('figure model: a symbol before a value, never a word', () => {
   assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, 'Side\n× 1.000');
 });
 
+test('figure model: a small drawing keeps its size when it has a largest scale', () => {
+  const cell = (maxScale) => figure({ shapes: [{ type: 'rect', at: [0, 0], w: 20, h: 18, style: 'muted' }], maxScale });
+  const width = (m) => { const xs = points(m.shapes[0].d).map((p) => p[0]); return Math.max(...xs) - Math.min(...xs); };
+  near(width(figureModel(SPEC, cell(1.5), en)), 30);
+  assert.ok(width(figureModel(SPEC, cell(), en)) > 200);
+});
+
 test('figure model: a label with a leader gets a thin line from the point it names', () => {
   const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
   const m = figureModel(SPEC, data, en);
