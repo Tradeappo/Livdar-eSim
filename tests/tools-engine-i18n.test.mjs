@@ -94,6 +94,8 @@ test('every translated tool is complete: page text, all inputs, options, outputs
     }
     // A sound: the words of its button (output.tones).
     if (o.tones) for (const k of ['label', 'stop']) assert.ok(t.tones?.[k], `${where} tones ${k}`);
+    // A colour picker: its label (output.picker).
+    if (o.picker) assert.ok(t.picker?.label, `${where} picker label`);
   }
 });
 

@@ -710,11 +710,11 @@ test("pascals-triangle-generator: the rows drawn as a triangle, C(n, k) and the 
   const [a, b] = blue.map(centre); const c = centre(lit);
   near(c[0], (a[0] + b[0]) / 2); assert.ok(c[1] < a[1]);
   assert.match(figureModel(tool('pascals-triangle-generator').output.figure, f, en).aria, /Rows drawn: 8.*C\(7, 3\) = 35.*C\(6, 2\) = 15.*C\(6, 3\) = 20/);
-  // 30 rows asked: row 10 holds C(10, 5) = 252, too wide for the drawing, so 10 rows are drawn
-  // (55 cells) and the note says the rest are in the table; C(52, 5) is not among them.
+  // 30 rows asked: every row is drawn (1 + 2 + ... + 30 = 465 cells, a wide figure that
+  // scrolls sideways); C(52, 5) is not among them.
   const big = run('pascals-triangle-generator', { rows: 30, n: 52, k: 5 }).values.figure;
-  assert.equal(big.shapes.filter((s) => s.style === 'muted').length, 55);
-  assert.equal(big.note, 'somePlain');
+  assert.equal(big.shapes.filter((s) => s.style === 'muted').length, 465);
+  assert.equal(big.note, 'allPlain');
   assert.ok(!big.shapes.some((s) => s.style === 'highlight'));
   // An edge entry has no two entries above it to mark.
   const edge = run('pascals-triangle-generator', { rows: 5, n: 4, k: 0 }).values.figure;

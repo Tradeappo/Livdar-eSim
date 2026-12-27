@@ -609,6 +609,16 @@
 .tk-engine-figure-label.is-black { color: #000000; text-shadow: none; }
 .tk-engine-figure-label.is-n, .tk-engine-figure-label.is-s, .tk-engine-figure-label.is-c { text-align: center; }
 .tk-engine-figure-label.is-w, .tk-engine-figure-label.is-nw, .tk-engine-figure-label.is-sw { text-align: right; }
+/* A colour picker in the result (output.picker): the browser's own control in the look of a field. */
+.tk input[type="color"] { width: 100%; min-width: 0; height: 48px; padding: 4px; background-color: var(--field); border: 1px solid var(--line-strong); border-radius: 11px; cursor: pointer; }
+.tk input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.tk input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 8px; }
+.tk input[type="color"]::-moz-color-swatch { border: 0; border-radius: 8px; }
+/* A wide figure: drawn at its own size in px, in a box that scrolls sideways (not the page). */
+.tk .tk-result > .tk-engine-figure.is-wide { min-width: 0; }
+.tk-engine-figure-scroll { overflow-x: auto; overflow-y: hidden; }
+.tk-engine-figure-box.is-wide { max-width: none; }
+.tk-engine-figure-box.is-wide .tk-engine-figure-label { --u: 1px; }
 .tk-engine-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .tk-engine-page .tk-tool-hero { margin-top: 4px; }
 .tk-lab { display: grid; gap: 8px; margin: 16px 0 40px; padding: 0; list-style: none; }
