@@ -6,11 +6,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { TOOLS, TOOLKIT_BASE, toolPath } from '../lib/toolkit/registry.js';
-import { toolPageJsonLd, registryToolPage, hubJsonLd } from '../lib/toolkit/schema.js';
+import { toolPageJsonLd, registryToolPage, hubJsonLd, localizedHubJsonLd } from '../lib/toolkit/schema.js';
 import { SITE_URL } from '../lib/routes.js';
 import { PAGE_TOOLS, engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../lib/tools-engine/tools.js';
 import { faqFor } from '../lib/tools-engine/faq.js';
-import { routedLocalizedPages, localizeTool, localizedPath, localizedHubPath, memoryFaq, UI, TOOL_LOCALES } from '../lib/tools-engine/i18n/index.js';
+import { routedLocalizedPages, localizeTool, localizedPath, localizedHubPath, localizedCard, hubUi, publishedLocalizedLangs, memoryFaq, UI, TOOL_LOCALES } from '../lib/tools-engine/i18n/index.js';
 
 const PRODUCTION = { VERCEL_ENV: 'production' };
 
@@ -133,4 +133,31 @@ test('hub: no dangling @id', () => {
   const { defined, referenced } = ids(nodes);
   for (const r of referenced) assert.ok(defined.has(r), `${r} referenced but not defined`);
   assert.equal(nodes[0]['@type'], 'CollectionPage');
+});
+
+// The hub of each published language lists its tools as the English hub does:
+// a CollectionPage whose items are the hub's cards, in order, with their names
+// and links, and the site nodes it refers to.
+test('localized hubs: a CollectionPage of the tools the hub lists, every @id defined', () => {
+  const langs = publishedLocalizedLangs(PRODUCTION);
+  assert.equal(langs.length, 9);
+  for (const lang of langs) {
+    const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: UI[lang].tools, path: localizedHubPath(lang) }];
+    const nodes = localizedHubJsonLd(lang, crumbs, PRODUCTION);
+    const { defined, referenced } = ids(nodes);
+    for (const r of referenced) assert.ok(defined.has(r), `${lang}: ${r} referenced but not defined`);
+    assert.deepEqual(nodes.map((n) => n['@type']), ['CollectionPage', 'BreadcrumbList', 'Organization', 'WebSite'], lang);
+    const [page, , , site] = nodes;
+    const cards = routedLocalizedPages(PRODUCTION).filter((p) => p.lang === lang).map(localizedCard);
+    assert.ok(cards.length > 0, lang);
+    assert.equal(page.name, hubUi(lang).hubTitle, lang);
+    assert.equal(page.description, hubUi(lang).hubDescription, lang);
+    assert.equal(page.url, SITE_URL + localizedHubPath(lang), lang);
+    assert.equal(page.inLanguage, lang, lang);
+    assert.equal(page.mainEntity.numberOfItems, cards.length, lang);
+    assert.deepEqual(page.mainEntity.itemListElement.map((i) => [i.position, i.name, i.url]), cards.map((c, i) => [i + 1, c.name, SITE_URL + c.href]), lang);
+    assert.equal('inLanguage' in site, false, lang);
+  }
+  // On a preview nothing is indexable, so the hub lists no tool in its data.
+  assert.equal(localizedHubJsonLd('de', [{ name: 'LIVDAR', path: '/' }], { VERCEL_ENV: 'preview' })[0], null);
 });

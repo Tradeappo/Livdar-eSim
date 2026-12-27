@@ -114,6 +114,22 @@ test('hub: every approved engine tool is in a hub group; a held tool listed ther
   }
 });
 
+// The hub's hero sentence is built from what the hub shows, not typed: the
+// number of cards and the group headings, in their order on the page.
+test('hub: the hero sentence states the number of cards and the groups the hub shows', async () => {
+  const { HUB_GROUPS } = await import('../components/toolkit/catalog.js');
+  const { hubTool, hubSummary } = await import('../lib/tools-engine/hub.js');
+  const env = { VERCEL_ENV: 'production' };
+  const cards = HUB_GROUPS.flatMap((g) => [...g.tools, ...(g.subgroups || []).flatMap((s) => s.tools)]).filter((slug) => hubTool(slug, env));
+  assert.equal(cards.length, TOOL_SLUGS.length + APPROVED_TOOL_COUNT);
+  assert.deepEqual(HUB_GROUPS.map((g) => g.label), ['Travel planning', 'Living & relocation', 'Transport & mobility', 'Remote work', 'Money & finance', 'Home & DIY projects', 'Everyday calculators']);
+  assert.equal(hubSummary(HUB_GROUPS, env), `${new Intl.NumberFormat('en').format(cards.length)} free tools in seven groups: travel planning, living & relocation, transport & mobility, remote work, money & finance, home & DIY projects and everyday calculators.`);
+  // A group without a card shown is left out, as the hub leaves it out; one card, one group.
+  const held = PAGE_TOOLS.find((t) => t.status !== 'APPROVED').slug;
+  assert.equal(hubSummary([{ label: 'Travel planning', tools: [TOOL_SLUGS[0]] }, { label: 'Held', tools: [held], subgroups: [{ tools: [held] }] }], env), '1 free tool in one group: travel planning.');
+  assert.equal(hubSummary([], env), '');
+});
+
 test('format: values the pages print', () => {
   assert.equal(formatValue('km', 5540.4), '5,540 km');
   assert.equal(formatValue('duration', { h: 7, m: 5, minutes: 425 }), '7 h 05 min');
