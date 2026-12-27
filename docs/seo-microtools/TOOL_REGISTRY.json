@@ -25767,13 +25767,38 @@
       "title": "Savings Bond Calculator: I Bond and EE Bond Value | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "series",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "issueMonth",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "issueYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "eeForm",
           "type": "select",
           "advanced": false
         },
         {
           "name": "amount",
           "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "faceValue",
+          "type": "select",
           "advanced": false
         },
         {
@@ -25797,12 +25822,20 @@
           "advanced": false
         },
         {
+          "name": "valueDate",
+          "type": "date",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "treasurySavingsBonds",
+        "cfrSavingsBonds"
+      ],
       "cta": "move",
       "related": [
         "cd-calculator",
