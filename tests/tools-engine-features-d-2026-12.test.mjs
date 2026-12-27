@@ -336,3 +336,64 @@ test('parabola calculator: the parabola with its directrix and the vertex marked
   const flat = run(slug, { form: 'standard', a: 0.000001, b: 0, c: 0 });
   assert.deepEqual([flat.curve[0], flat.curve[50], flat.curve[100]], [{ x: -1e6, y: 1e6, dir: -250000 }, { x: 0, y: 0, dir: -250000 }, { x: 1e6, y: 1e6, dir: -250000 }]);
 });
+
+test('cycloid calculator: the arches rolled, the path of the point so far and the point', () => {
+  const slug = 'cycloid-calculator';
+  const deg = Math.PI / 180;
+  // r = 10 cm, one arch, a quarter turn: 200 steps of 1.8° from 0 to 360°, so 90° is a row, given
+  // twice for the line from the ground up to the point (5.708, 10).
+  const v = run(slug);
+  assert.equal(v.rows.length, 13);
+  assert.equal(v.curve.length, 202);
+  // Row by row: x = r(t - sin t), y = r(1 - cos t) at t = 1.8° x j, with j = 50 given twice.
+  const js = [...Array.from({ length: 51 }, (_, j) => j), ...Array.from({ length: 151 }, (_, j) => j + 50)];
+  v.curve.forEach((p, i) => {
+    const t = 1.8 * js[i] * deg;
+    near(p.x, 10 * (t - Math.sin(t)), 6e-5, `x at row ${i}`);
+    near(p.y, 10 * (1 - Math.cos(t)), 6e-5, `y at row ${i}`);
+  });
+  assert.deepEqual(v.curve[0], { x: 0, y: 0, path: 0, stem: null });
+  assert.deepEqual(v.curve.at(-1), { x: 62.8319, y: 0, path: null, stem: null });
+  const xP = 10 * (Math.PI / 2 - 1);
+  const stem = v.curve.filter((p) => p.stem !== null);
+  assert.equal(stem.length, 2);
+  near(stem[0].x, xP, 1e-4, 'stem x');
+  assert.deepEqual([stem[0].stem, stem[1].stem, stem[1].y, stem[1].path], [0, 10, 10, 10]);
+  assert.equal(v.curve.filter((p) => p.path !== null).length, 52);
+  assert.equal(v.curve.findLastIndex((p) => p.path !== null), v.curve.indexOf(stem[1]));
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 3);
+  assert.equal(m.marks.length, 0);
+  assert.equal(m.aria, 'Cycloid: 0 (Distance along 0), 0 (Distance along 62.83). Path of the point so far: 0 (Distance along 0), 10 (Distance along 5.71). Point at the angle turned: 0 (Distance along 5.71), 10 (Distance along 5.71).');
+  // Bike wheel 0.7 m across (r = 0.35 m), 10 arches, half a turn: 20 steps of 18° an arch, every cusp
+  // (y = 0) at a whole turn, 7π = 21.99 m in all; the valve at (0.35π, 0.7).
+  const bike = run(slug, { unit: 'm', measure: 'd', size: 0.7, arches: 10, angle: 180 });
+  assert.equal(bike.curve.length, 202);
+  for (let k = 0; k <= 10; k += 1) {
+    const cusp = bike.curve.find((p) => Math.abs(p.x - 0.7 * Math.PI * k) < 1e-4);
+    assert.ok(cusp && cusp.y === 0, `cusp ${k}`);
+  }
+  near(bike.curve.at(-1).x, 7 * Math.PI, 1e-4, 'ten arches');
+  const bStem = bike.curve.filter((p) => p.stem !== null);
+  near(bStem[1].x, 0.35 * Math.PI, 1e-4, 'valve x');
+  assert.equal(bStem[1].stem, 0.7);
+  // More than 10 arches draw 10.
+  near(run(slug, { unit: 'm', measure: 'd', size: 0.7, arches: 1000, angle: 180 }).curve.at(-1).x, 7 * Math.PI, 1e-4, 'capped at ten');
+  // Radius 13 in, 120° (not a step of 1.8°, so added): (13(2π/3 - sin 120°), 19.5) = (15.969, 19.5).
+  const inch = run(slug, { unit: 'in', measure: 'r', size: 13, arches: 1, angle: 120 });
+  assert.equal(inch.curve.length, 203);
+  const iStem = inch.curve.filter((p) => p.stem !== null);
+  near(iStem[0].x, 13 * (120 * deg - Math.sin(120 * deg)), 1e-4, 'point x');
+  assert.equal(iStem[1].stem, 19.5);
+  // Three arches: 66 steps an arch (199 rows), 300° is step 55.
+  assert.equal(run(slug, { arches: 3, angle: 300 }).curve.length, 200);
+  // No turn: no path and no point line, only the arch.
+  const zero = run(slug, { angle: 0 });
+  assert.ok(zero.curve.every((p) => p.path === null && p.stem === null));
+  assert.equal(chartOf(slug, zero).lines.length, 1);
+  // A full turn: the point is back on the ground at 2πr, the path is the whole first arch (two
+  // arches 125.66 wide, so to 3 decimals).
+  const full = run(slug, { arches: 2, angle: 360 });
+  assert.ok(full.curve.every((p) => p.stem === null));
+  assert.equal(full.curve.findLast((p) => p.path !== null).x, 62.832);
+});
