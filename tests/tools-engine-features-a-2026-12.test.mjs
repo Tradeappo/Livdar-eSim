@@ -939,20 +939,47 @@ test('auto loan calculator: yearly repayment schedule under the comparison of te
   assert.deepEqual(v.schedule.map((x) => x.year), [1, 2, 3, 4, 5]);
   for (const y of [1, 3]) {
     near(v.schedule[y - 1].principal, left(12 * (y - 1)) - left(12 * y), 0.011, `principal in year ${y}`);
-    near(v.schedule[y - 1].interest, 12 * pay - (left(12 * (y - 1)) - left(12 * y)), 0.011, `interest in year ${y}`);
+    near(v.schedule[y - 1].yearInterest, 12 * pay - (left(12 * (y - 1)) - left(12 * y)), 0.011, `interest in year ${y}`);
     near(v.schedule[y - 1].balance, left(12 * y), 0.006, `balance after year ${y}`);
   }
   // The principal adds up to the amount financed and the interest to the total interest.
   near(sum(v.schedule, 'principal'), 29900, 0.001, 'principal');
-  near(sum(v.schedule, 'interest'), 5201.67, 0.011, 'interest');
+  near(sum(v.schedule, 'yearInterest'), 5201.67, 0.011, 'interest');
   assert.equal(v.schedule[4].balance, 0);
-  // The comparison of terms is still the main table.
+  // The comparison of terms is still the main table; the schedule is a further
+  // table whose column paths stay apart from it (both are named from cols).
   const o = toolOf('auto-loan-calculator').output;
-  assert.deepEqual([o.table.path, o.schedule.path], ['terms', 'schedule']);
+  assert.deepEqual([o.table.path, o.tables.map((x) => x.path)], ['terms', ['schedule']]);
+  assert.ok(o.tables[0].columns.every((c) => !o.table.columns.some((m) => m.path === c.path)));
+  // Localized pages name the caption and the columns from the pack.
+  const de = localizeTool(toolOf('auto-loan-calculator'), 'de').output;
+  assert.equal(de.tables[0].label, 'Tilgungsplan nach Jahren');
+  assert.deepEqual(de.tables[0].columns.map((c) => c.label), ['Jahr', 'Tilgung', 'Zinsen', 'Restschuld am Jahresende']);
+  assert.equal(de.table.columns.find((c) => c.path === 'interest').label, 'Zinsen gesamt');
   // 84 months: seven rows.
   assert.equal(run('auto-loan-calculator', { months: '84' }).schedule.length, 7);
 });
 
+
+// The server render of a tool from its default result (as the page sends it).
+const renderDefault = async (def) => {
+  const { resultFor } = await import('../lib/tools-engine/run-core.js');
+  const { engineFunction } = await import('../lib/tools-engine/engines/index.js');
+  const { staticState } = await import('../lib/tools-engine/form-state.js');
+  const initial = JSON.parse(JSON.stringify(resultFor(engineFunction(def.engineId, def.fn), def, staticState(def), null)));
+  return renderTool({ slug: def.slug, def, initial });
+};
+const SCHEDULE_FIGURE = '<figure class="tk-engine-bars"><figcaption>Repayment schedule by year</figcaption><div class="tk-engine-table-wrap" tabindex="0" role="region" aria-label="Repayment schedule by year">';
+
+test('auto loan calculator: the schedule is shown under the comparison of terms, with its caption', { skip: !renderTool && 'dev dependencies not installed' }, async () => {
+  const html = await renderDefault(toolOf('auto-loan-calculator'));
+  const at = html.indexOf(SCHEDULE_FIGURE);
+  assert.ok(at > html.indexOf('aria-label="Auto Loan Calculator"'), 'after the comparison of terms');
+  const fig = html.slice(at, html.indexOf('</figure>', at));
+  assert.match(fig, /<thead><tr><th scope="col">Year<\/th><th scope="col">Principal repaid<\/th><th scope="col">Interest paid<\/th><th scope="col">Balance at year end<\/th><\/tr><\/thead>/);
+  assert.equal((fig.match(/<tr>/g) || []).length, 6);
+  assert.match(fig, /<tr><td>5<\/td><td>€6,779\.28<\/td><td>€241\.05<\/td><td>€0\.00<\/td><\/tr>/);
+});
 test('home equity loan calculator: yearly repayment schedule under the comparison of terms', () => {
   const v = run('home-equity-loan-calculator');
   assert.deepEqual(shown('home-equity-loan-calculator', v), ['100000', 'null', '100000', '984.74', '77253.12', '177253.12', '180000', '45', '80']);
