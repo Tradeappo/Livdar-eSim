@@ -196,17 +196,25 @@ test('flight-delay-compensation-calculator: a cancellation the passenger was tol
   assert.equal(due({ ...SHORT, notice: 'days7to14', rerouteEarlyHours: 2, rerouteDelayHours: 3 }), 0);
 
   // A delay and a denied boarding do not read the notice or the reroute's departure.
-  const denied = { ...LONG, problem: 'denied', notice: 'over14', rerouteOffered: true, rerouteEarlyHours: 0.5 };
+  const denied = { ...LONG, problem: 'denied', notice: 'over14', rerouteEarlyHours: 0.5 };
   assert.equal(due(denied), 600);
   assert.equal(due({ ...denied, rerouteDelayHours: 1.5 }), 300);
   assert.equal(due({ ...LONG, problem: 'delay', delayHours: 5, notice: 'over14', rerouteOffered: true }), 600);
+  // Denied boarding with a reroute that arrives on time: Article 7(2) allows the 50% cut for an arrival that "does not
+  // exceed the scheduled arrival time" by 2, 3 or 4 hours, so 0 hours late halves it too once the passenger says a
+  // reroute was offered (before, 0 hours read as no reroute and the full amount was given).
+  assert.equal(due({ ...denied, rerouteOffered: true }), 300);
+  assert.equal(due({ ...SHORT, problem: 'denied', rerouteOffered: true }), 125);
+  assert.equal(due({ ...SHORT, problem: 'denied', rerouteOffered: true, rerouteDelayHours: 2.5 }), 250);
 
-  // The notice and the reroute's offer and departure are asked for a cancellation only; the notice choices carry the
-  // boundaries of the text: 14 days or more is (i), 7 days or more but under 14 is (ii), under 7 days is (iii).
+  // The notice and the reroute's departure are asked for a cancellation only, the offer for a cancellation or a denied
+  // boarding; the notice choices carry the boundaries of the text: 14 days or more is (i), 7 days or more but under 14
+  // is (ii), under 7 days is (iii).
   for (const name of ['notice', 'rerouteOffered', 'rerouteEarlyHours']) {
     const f = tool.inputs.find((i) => i.name === name);
     assert.equal(isShown(f, { ...base, problem: 'cancelled' }), true, name);
-    for (const problem of ['delay', 'denied']) assert.equal(isShown(f, { ...base, problem }), false, `${name} ${problem}`);
+    assert.equal(isShown(f, { ...base, problem: 'delay' }), false, `${name} delay`);
+    assert.equal(isShown(f, { ...base, problem: 'denied' }), name === 'rerouteOffered', `${name} denied`);
   }
   const labels = Object.fromEntries(tool.inputs.find((i) => i.name === 'notice').options.map((o) => [o.value, o.label]));
   assert.equal(labels.over14, '2 weeks (14 days) or more');

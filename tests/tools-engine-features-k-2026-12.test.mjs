@@ -139,8 +139,17 @@ test('inheritance: defaults and examples keep every figure; the form asks what t
   assert.equal(field.default, 'both');
   assert.equal(shown('inheritance-share-calculator', 'parentsAlive', { relatives: 'parents' }), true);
   assert.equal(shown('inheritance-share-calculator', 'parentsAlive', { relatives: 'children' }), false);
-  // The number of children counts in every regime where children inherit (the display rule is gone).
+  // The number of children counts in every regime where children inherit (the regime part of the old rule is gone).
   for (const regime of ['zugewinn', 'trennung', 'none']) assert.equal(shown('inheritance-share-calculator', 'children', { regime }), true, regime);
+  // Where the tool stops before it reads them (another law, Gütergemeinschaft), the relatives, the number of children
+  // and the parents stay hidden: the parts of the old rules that package K found valid (Regulation 650/2012, Art. 23).
+  for (const name of ['relatives', 'children', 'parentsAlive']) {
+    const state = { relatives: name === 'parentsAlive' ? 'parents' : 'children' };
+    assert.equal(shown('inheritance-share-calculator', name, { ...state, regime: 'none' }), true, `${name} no spouse`);
+    assert.equal(shown('inheritance-share-calculator', name, { ...state, law: 'other' }), false, `${name} other law`);
+    assert.equal(shown('inheritance-share-calculator', name, { ...state, law: 'unsure' }), false, `${name} law unsure`);
+    assert.equal(shown('inheritance-share-calculator', name, { ...state, regime: 'gemeinschaft' }), false, `${name} Gütergemeinschaft`);
+  }
   assert.ok(t.sourceIds.includes('bgbRelativesShares') && ENGINE_SOURCES.bgbRelativesShares.commercialReuse);
   assert.ok(t.sources.some((s) => /§ 1924 BGB/.test(s.name) && /read on 27 December 2026/.test(s.name)));
   assert.ok(t.sources.some((s) => /§ 1925 BGB/.test(s.name) && /read on 27 December 2026/.test(s.name)));
@@ -154,9 +163,19 @@ test('inheritance: defaults and examples keep every figure; the form asks what t
 // vignettes, so the trip length can matter in Switzerland: the display rule that hid it is gone. Motorcycles need no
 // vignette in Czechia (SFDI) or Slovakia (NDS); the same vignette covers cars and motorcycles in Switzerland, so the
 // vehicle stays hidden there.
-test('vignettes: the trip length is asked in every country again; the vehicle stays hidden for Switzerland', () => {
+test('vignettes: the trip length is asked again in Switzerland, hidden only for a motorcycle in Czechia or Slovakia; the vehicle stays hidden for Switzerland', () => {
+  // Package K found the Swiss part of the days rule wrong and removed the rule whole; its other part was right: a
+  // motorcycle needs no vignette in Czechia or Slovakia (SFDI and NDS price lists), so there the trip length changes
+  // nothing, and that part of the rule is back.
   for (const country of ['at', 'ch', 'cz', 'si', 'hu', 'sk']) {
-    for (const vehicle of ['car', 'moto']) assert.equal(shown('motorway-vignette-checker', 'days', { country, vehicle }), true, `${country} ${vehicle}`);
+    for (const vehicle of ['car', 'moto']) {
+      const exempt = vehicle === 'moto' && (country === 'cz' || country === 'sk');
+      assert.equal(shown('motorway-vignette-checker', 'days', { country, vehicle }), !exempt, `${country} ${vehicle}`);
+    }
+  }
+  for (const country of ['cz', 'sk']) {
+    const moto = (days) => JSON.stringify(run('motorway-vignette-checker', { country, vehicle: 'moto', days }));
+    assert.equal(moto(3), moto(200), country);
   }
   assert.equal(shown('motorway-vignette-checker', 'vehicle', { country: 'ch' }), false);
   assert.equal(shown('motorway-vignette-checker', 'vehicle', { country: 'cz' }), true);
