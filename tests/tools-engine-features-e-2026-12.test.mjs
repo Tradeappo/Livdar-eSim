@@ -13,6 +13,7 @@ import { LOCALIZED_FORMATS } from '../lib/tools-engine/i18n/format.js';
 import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/index.js';
 import { PH_BAND_HEX } from '../lib/tools-engine/families/physics/engines.js';
 import { toneSchedule } from '../lib/tools-engine/tones.js';
+import { placeIndex, searchPlaces } from '../lib/tools-engine/places.js';
 
 const fmtIn = (locale) => (format, v) => formatValue(format, v, { currency: 'EUR', locale });
 const en = fmtIn(undefined);
@@ -285,9 +286,14 @@ test('figure words: localizeTool translates the caption and words from the pack 
 // (so a localized page can translate it), each number has a localized format,
 // and the model draws it inside its box with a text alternative.
 const FIGURE_TOOLS = PAGE_TOOLS.filter((t) => t.output?.figure);
+// A tool with a place input runs with the place index, and its worked examples
+// name places by airport code or city, as the page resolves them (examples.js).
+const PLACES = placeIndex(JSON.parse(fs.readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
+const placeOf = (v) => (typeof v === 'string' ? PLACES.get(v.toUpperCase()) || searchPlaces(PLACES, v, { limit: 1, kinds: ['city'] })[0] || null : v);
 function runs(tool) {
   const d = resolveDefaults(tool, { today: '2026-12-27', localZone: 'UTC' });
-  return [d, ...(tool.examples || []).map((e) => ({ ...d, ...e.input }))].map((raw) => runTool(tool, raw));
+  const input = (e) => Object.fromEntries(Object.entries(e.input).map(([k, v]) => [k, tool.inputs.find((f) => f.name === k)?.type === 'place' ? placeOf(v) : v]));
+  return [d, ...(tool.examples || []).map((e) => ({ ...d, ...input(e) }))].map((raw) => runTool(tool, raw, { places: PLACES }));
 }
 test('every figure: plain data, declared words, localized formats, drawn inside its box', () => {
   for (const tool of FIGURE_TOOLS) {
