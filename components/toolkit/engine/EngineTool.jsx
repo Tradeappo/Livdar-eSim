@@ -75,7 +75,7 @@ function zoneList() {
 }
 
 
-function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
+function PlaceInput({ field, value, onChange, error, places, placesError, t, className }) {
   const [q, setQ] = useState(value ? placeLabel(value) : '');
   const [open, setOpen] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -105,7 +105,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
   };
 
   return (
-    <Field label={field.label} error={error || geoError || (placesError ? t.msg('data_unavailable') : '')}>
+    <Field label={field.label} error={error || geoError || (placesError ? t.msg('data_unavailable') : '')} className={className}>
       {({ id, describedBy, invalid }) => (
         <div className="tk-place">
           <input
@@ -336,7 +336,7 @@ function Input({ field, value, onChange, error, ctx, wide = false, afterLone = f
     case 'zone':
       return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} lang={t.lang} className={rowClass} />;
     case 'place':
-      return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} />;
+      return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} className={rowClass} />;
     default:
       return null;
   }

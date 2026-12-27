@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { PAGE_TOOLS, engineToolBySlug } from '../lib/tools-engine/tools.js';
-import { isLongText, LONG_TEXT, takesWholeRow } from '../lib/tools-engine/form-layout.js';
+import { isLongText, LONG_TEXT, TEXT_HALF_ROOM, takesWholeRow } from '../lib/tools-engine/form-layout.js';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
@@ -59,6 +59,29 @@ test('the text area is styled as the other fields, with its own focus and error 
   assert.match(rules, /\.tk \.tk-dt\.tk-text-long \{ display: block; height: auto; padding: 11px 12px; font-weight: 500; line-height: 1\.45; resize: vertical; outline: none; \}/);
   assert.match(rules, /\.tk \.tk-dt\.tk-text-long:focus \{ background-color: #ffffff; border-color: var\(--brand\); box-shadow: 0 0 0 3px rgba\(8, 121, 83, 0\.14\); \}/);
   assert.match(rules, /\.tk \.has-error \.tk-dt\.tk-text-long \{ border-color: var\(--bad\); background-color: #fef2f2; \}/);
+});
+
+test('an airport field and a text field whose default fills a half field take the whole row', () => {
+  const field = (slug, name) => engineToolBySlug(slug).inputs.find((f) => f.name === name);
+  // "JFK · John F. Kennedy International Airport (US)" needs 367 px; half the form has about 200 px from 1024 px.
+  for (const slug of ['flight-distance-calculator', 'flight-delay-compensation-calculator', 'flight-emissions-calculator']) {
+    for (const name of ['origin', 'destination']) assert.equal(takesWholeRow(field(slug, name)), true, `${slug}.${name}`);
+  }
+  assert.equal(takesWholeRow(field('airport-information-lookup', 'airport')), true);
+  assert.equal(TEXT_HALF_ROOM, 160);
+  // A primer of 24 bases (264 px in Chromium) and a row of keypad digits (292 px) run past a half field.
+  assert.equal(takesWholeRow(field('annealing-temperature-calculator', 'forward')), true);
+  assert.equal(takesWholeRow(field('annealing-temperature-calculator', 'reverse')), true);
+  assert.equal(takesWholeRow(field('t9-text-converter', 'digits')), true);
+  // Short defaults stay at half width: a word, a short list, a 3 x 3 matrix.
+  assert.equal(takesWholeRow(field('t9-text-converter', 'text')), false);
+  assert.equal(takesWholeRow(field('gcf-lcm-calculator', 'numbers')), false);
+  assert.equal(takesWholeRow(field('matrix-calculator', 'a')), false);
+  assert.equal(takesWholeRow({ type: 'text', keypad: true, default: '1234567890 1234567890 1234567890' }), false);
+  // The airport field passes the row classes to its wrapper, as the other fields do.
+  assert.match(src, /function PlaceInput\(\{ field, value, onChange, error, places, placesError, t, className \}\) \{/);
+  assert.match(src, /<Field label=\{field\.label\} error=\{error \|\| geoError \|\| \(placesError \? t\.msg\('data_unavailable'\) : ''\)\} className=\{className\}>/);
+  assert.match(src, /<PlaceInput field=\{field\} value=\{value\} onChange=\{onChange\} error=\{error\} places=\{ctx\.places\} placesError=\{ctx\.placesError\} t=\{t\} className=\{rowClass\} \/>/);
 });
 
 // Server render, as the page sends it. Runs when the dev dependencies are installed.
