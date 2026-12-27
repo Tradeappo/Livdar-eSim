@@ -390,6 +390,7 @@ test('chart view: the server renders the shaded areas, their swatches and the re
   assert.equal(page('deadweight-loss-calculator'), html, 'the same each time');
   const reg = page('linear-regression-calculator', { plot: 'residuals' });
   assert.match(reg, /<figcaption>Residuals y - ŷ against x<\/figcaption>/);
-  assert.match(reg, /<label for="[^"]+">Chart<\/label><select id="[^"]+" name="plot"><option value="fit">Data with the least squares line<\/option><option value="residuals" selected="">Residuals against x<\/option><\/select>/);
+  // The select sits in .tk-select with the option chosen drawn over it (tests/toolkit-select-text.test.mjs).
+  assert.match(reg, /<label for="[^"]+">Chart<\/label><div class="tk-select"><select id="[^"]+" name="plot"><option value="fit">Data with the least squares line<\/option><option value="residuals" selected="">Residuals against x<\/option><\/select><span class="tk-select-text" aria-hidden="true">Residuals against x<\/span><\/div>/);
   assert.match(page('linear-regression-calculator'), /<figcaption>Data with the least squares line<\/figcaption>/);
 });

@@ -75,15 +75,24 @@ export function DateInput({ label, value, onChange, error, hint, name, min, max,
   );
 }
 
+// The option chosen is drawn over the select (tk-select-text) and wraps onto a
+// second line where the select is too narrow for it, as on a phone: a select
+// cannot wrap its own text and cuts it. The select stays the control (focus,
+// keyboard, the phone's own list of options); the drawn text is hidden from
+// screen readers, which read the select.
 export function Select({ label, value, onChange, options, hint, error, name, className }) {
+  const chosen = options.find((o) => String(o.value) === String(value)) || options[0];
   return (
     <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy }) => (
-        <select id={id} name={name} value={value} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)}>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
+        <div className="tk-select">
+          <select id={id} name={name} value={value} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)}>
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+          <span className="tk-select-text" aria-hidden="true">{chosen ? chosen.label : ''}</span>
+        </div>
       )}
     </Field>
   );

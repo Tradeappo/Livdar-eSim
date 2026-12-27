@@ -100,6 +100,13 @@ test('form layout: the field or cell left alone before a whole-row item takes th
   assert.equal(spans('date date'), 'phone,phone');
   assert.equal(spans('text number number'), 'phone,,');
   assert.equal(spans('number number'), ',');
+  // A select cell with an option longer than half a list row at 1024 px (about 143 px) takes the
+  // whole row at every width: de/quadratmeter-rechner "Aussparung (abziehen)" (178 px measured).
+  const cell = (...labels) => ({ type: 'select', options: labels.map((label, k) => ({ value: `v${k}`, label })) });
+  // The name cell before it would be alone in its row from 560 px, so it takes the row too.
+  assert.deepEqual(rowSpans([{ type: 'text' }, cell('Fläche', 'Aussparung (abziehen)'), { type: 'number' }, { type: 'number' }]), ['all', 'all', '', '']);
+  assert.deepEqual(rowSpans([{ type: 'number' }, cell('Fläche', 'Aussparung (abziehen)')]), ['all', 'all']);
+  assert.deepEqual(rowSpans([cell('g', 'kg'), { type: 'number' }]), ['phone', '']);
 });
 
 test('form layout: a select with an option longer than half the form takes the whole row', () => {
@@ -158,7 +165,7 @@ test('form layout: no tool leaves a row half empty before a whole-row item, in a
 
 test('form layout: EngineTool marks the list and the cells, the CSS widens them, nothing moves', () => {
   // Counted on the inputs shown in this state, so a field hidden by showWhen does not count.
-  assert.match(src, /import \{ afterLoneField, rowSpans, takesWholeRow \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
+  assert.match(src, /import \{ afterLoneField, isLongText, rowSpans, takesWholeRow \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
   assert.match(src, /const basic = tool\.inputs\.filter\(\(f\) => !f\.advanced && shown\(f\)\);/);
   assert.match(src, /const afterLone = afterLoneField\(basic\);/);
   // A select with a long option, or a time zone, is marked too: tk-wide, and tk-after-lone after a field alone.
@@ -177,7 +184,7 @@ test('form layout: EngineTool marks the list and the cells, the CSS widens them,
   assert.equal((list.match(/<Field key=\{i\.name\} className=\{cls\}/g) || []).length, 2);
   assert.match(ui, /export function Field\(\{ label, hint, error, children, id: given, className \}\)/);
   assert.match(ui, /<div className=\{'tk-field' \+ \(className \? ' ' \+ className : ''\) \+ \(error \? ' has-error' : ''\)\}>/);
-  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
+  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n(  const chosen = [^\\n]*\\n)?  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > :has\(\+ \.tk-after-lone\) \{ grid-column: 1 \/ -1; \}/);
   assert.match(css, /@media \(max-width: 559px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-sm \{ grid-column: 1 \/ -1; \} \}/);
   assert.match(css, /@media \(min-width: 560px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-lg \{ grid-column: 1 \/ -1; \} \}/);

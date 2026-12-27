@@ -1,0 +1,90 @@
+// Two kinds of field take the whole row of the form (form-layout.js, takesWholeRow):
+// - a date and time field, which needs about 257 px, more than half the form has from 1024 px
+//   (230 px): the time was cut in the parking cost calculator and in five more travel tools;
+// - a text field for long content (more than 300 characters allowed: a list of numbers, a paragraph),
+//   drawn as a text area of several lines instead of one line that scrolls sideways: the character
+//   counter took 5,000 characters on one line, a phone showed a few words of a 58 number list.
+// A text area's value has no line break, as a one-line field's: a line break typed or pasted becomes
+// a space (Chromium pastes "12\n15\n18" into a one-line field as "12 15 18"), so every engine reads
+// the same text as before.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { PAGE_TOOLS, engineToolBySlug } from '../lib/tools-engine/tools.js';
+import { isLongText, LONG_TEXT, takesWholeRow } from '../lib/tools-engine/form-layout.js';
+
+const ROOT = new URL('../', import.meta.url).pathname;
+const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8');
+
+test('long text and date and time fields take the whole row; short text fields do not', () => {
+  assert.equal(LONG_TEXT, 300);
+  assert.equal(isLongText({ type: 'text', maxLength: 5000 }), true);
+  assert.equal(isLongText({ type: 'text', maxLength: 300 }), false);
+  assert.equal(isLongText({ type: 'text' }), false);
+  assert.equal(isLongText({ type: 'text', maxLength: 4000, keypad: true }), false);
+  assert.equal(isLongText({ type: 'number', maxLength: 4000 }), false);
+  assert.equal(takesWholeRow({ type: 'datetime-local' }), true);
+  assert.equal(takesWholeRow({ type: 'time' }), false);
+  assert.equal(takesWholeRow({ type: 'date' }), false);
+  assert.equal(takesWholeRow(engineToolBySlug('character-counter').inputs.find((f) => f.name === 'text')), true);
+  assert.equal(takesWholeRow(engineToolBySlug('parking-cost-calculator').inputs.find((f) => f.name === 'start')), true);
+  // Every long text field of a page tool, counted: lists of numbers and paragraphs.
+  const long = PAGE_TOOLS.flatMap((t) => t.inputs.filter(isLongText).map((f) => `${t.slug}.${f.name}`));
+  assert.ok(long.length >= 40, `${long.length} long text fields`);
+  for (const s of ['character-counter.text', 'sentence-case-converter.text', 'mean-median-mode-calculator.numbers', 't-test-calculator.list1', 'random-name-picker.items']) assert.ok(long.includes(s), s);
+  // A name, an expression or a short code stays on one line.
+  for (const s of ['number-base-converter.value', 'absolute-value-calculator.expr', 'gcf-lcm-calculator.numbers']) assert.ok(!long.includes(s), s);
+});
+
+test('EngineTool draws long text as a text area whose value has no line break', () => {
+  assert.match(src, /import \{ afterLoneField, isLongText, rowSpans, takesWholeRow \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
+  const text = src.slice(src.indexOf("    case 'text':"), src.indexOf("    case 'select':"));
+  assert.match(text, /if \(isLongText\(field\)\) \{/);
+  assert.match(text, /<textarea id=\{id\} className="tk-dt tk-text-long" rows=\{field\.maxLength >= 2000 \? 4 : 3\} autoComplete="off" maxLength=\{field\.maxLength\}/);
+  assert.match(text, /onKeyDown=\{\(e\) => \{ if \(e\.key === 'Enter' && !e\.nativeEvent\.isComposing\) e\.preventDefault\(\); \}\}/);
+  assert.match(text, /onChange=\{\(e\) => onChange\(e\.target\.value\.replace\(\/\\r\\n\|\\r\|\\n\/g, ' '\)\)\}/);
+  // The one-line field, the date and time field and the text area carry the row classes.
+  assert.equal((text.match(/<Field label=\{field\.label\} error=\{error\} className=\{rowClass\}>/g) || []).length, 2);
+  const dt = src.slice(src.indexOf("    case 'datetime-local':"), src.indexOf("    case 'text':"));
+  assert.match(dt, /<Field label=\{field\.label\} error=\{error\} className=\{rowClass\}>/);
+  // The replacement keeps the text an engine reads, as Chromium's paste into a one-line field does.
+  const flat = (v) => v.replace(/\r\n|\r|\n/g, ' ');
+  assert.equal(flat('12\n15\r\n18\r21'), '12 15 18 21');
+});
+
+test('the text area is styled as the other fields, with its own focus and error states', () => {
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(rules, /\.tk \.tk-dt\.tk-text-long \{ display: block; height: auto; padding: 11px 12px; font-weight: 500; line-height: 1\.45; resize: vertical; outline: none; \}/);
+  assert.match(rules, /\.tk \.tk-dt\.tk-text-long:focus \{ background-color: #ffffff; border-color: var\(--brand\); box-shadow: 0 0 0 3px rgba\(8, 121, 83, 0\.14\); \}/);
+  assert.match(rules, /\.tk \.has-error \.tk-dt\.tk-text-long \{ border-color: var\(--bad\); background-color: #fef2f2; \}/);
+});
+
+// Server render, as the page sends it. Runs when the dev dependencies are installed.
+let renderTool = null;
+try {
+  const req = createRequire(ROOT + 'package.json');
+  const esbuild = req('esbuild');
+  const out = esbuild.buildSync({
+    stdin: { contents: "export { default as EngineTool } from './components/toolkit/engine/EngineTool.jsx';", resolveDir: ROOT, loader: 'jsx' },
+    bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', packages: 'external', loader: { '.jsx': 'jsx', '.js': 'jsx' }, write: false, logLevel: 'silent',
+  });
+  const mod = { exports: {} };
+  new Function('module', 'exports', 'require', out.outputFiles[0].text)(mod, mod.exports, req);
+  const { renderToString } = req('react-dom/server');
+  const { createElement } = req('react');
+  renderTool = (props) => renderToString(createElement(mod.exports.EngineTool, props));
+} catch (err) {
+  renderTool = null;
+  console.log('# EngineTool render check skipped (dev dependencies not installed): ' + err.message);
+}
+
+test('the server renders the text area and the date and time field on the whole row', { skip: !renderTool && 'dev dependencies not installed' }, () => {
+  const cc = engineToolBySlug('character-counter');
+  const a = renderTool({ slug: cc.slug, def: JSON.parse(JSON.stringify(cc)), initial: null });
+  assert.match(a, /<div class="tk-field tk-wide"><label for="[^"]+">[^<]+<\/label><textarea [^>]*class="tk-dt tk-text-long" rows="4" autoComplete="off" maxLength="5000"/);
+  const pk = engineToolBySlug('parking-cost-calculator');
+  const b = renderTool({ slug: pk.slug, def: JSON.parse(JSON.stringify(pk)), initial: null });
+  assert.equal((b.match(/<div class="tk-field tk-wide"><label for="[^"]+">[^<]+<\/label><input [^>]*class="tk-dt" type="datetime-local"/g) || []).length, 2);
+});

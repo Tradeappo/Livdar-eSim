@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
-import { afterLoneField, rowSpans, takesWholeRow } from '../../../lib/tools-engine/form-layout.js';
+import { afterLoneField, isLongText, rowSpans, takesWholeRow } from '../../../lib/tools-engine/form-layout.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -282,7 +282,7 @@ function KeypadText({ field, value, onChange, error, t }) {
   );
 }
 
-// `wide`: the select takes the whole row of the form (takesWholeRow in
+// `wide`: the field takes the whole row of the form (takesWholeRow in
 // form-layout.js); `afterLone`: the field before it is alone in its row and is
 // widened too (app/toolkit.css).
 function Input({ field, value, onChange, error, ctx, wide = false, afterLone = false }) {
@@ -298,14 +298,25 @@ function Input({ field, value, onChange, error, ctx, wide = false, afterLone = f
     case 'datetime-local':
     case 'time':
       return (
-        <Field label={field.label} error={error}>
+        <Field label={field.label} error={error} className={rowClass}>
           {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type={field.type} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
         </Field>
       );
     case 'text':
       if (field.keypad) return <KeypadText field={field} value={value} onChange={onChange} error={error} t={t} />;
+      // Long content (isLongText in form-layout.js) wraps in a text area of
+      // several lines. Its value has no line break, as a one-line field's: a
+      // line break typed or pasted becomes a space, so the engine reads the
+      // same text. Enter still confirms a word being composed (IME).
+      if (isLongText(field)) {
+        return (
+          <Field label={field.label} error={error} className={rowClass}>
+            {({ id, describedBy, invalid }) => <textarea id={id} className="tk-dt tk-text-long" rows={field.maxLength >= 2000 ? 4 : 3} autoComplete="off" maxLength={field.maxLength} placeholder={field.placeholder} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.preventDefault(); }} onChange={(e) => onChange(e.target.value.replace(/\r\n|\r|\n/g, ' '))} />}
+          </Field>
+        );
+      }
       return (
-        <Field label={field.label} error={error}>
+        <Field label={field.label} error={error} className={rowClass}>
           {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={field.maxLength || 80} placeholder={field.placeholder} value={value || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />}
         </Field>
       );
