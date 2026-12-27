@@ -527,8 +527,11 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
-  const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : '';
   const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
+  // An error on a whole list (a booking that ends before it starts) has no
+  // cell to show it, so the notice names it, as it does for a cell's error.
+  const wholeListError = errorField && errorField.type === 'list' && shown(errorField) ? t.msg(result.errorCode) || t.checkValues : '';
+  const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : wholeListError;
   const otherError = result && !result.ok && !errorField && !listError ? t.msg(result.errorCode) || t.checkValues : '';
   // An error on an input that this mode hides is named in a notice, and one in
   // the closed "More options" opens it: an error is never out of sight.
