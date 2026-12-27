@@ -179,3 +179,40 @@ test('law-of-cosines-calculator: the solved triangle drawn to scale with its sid
   assert.equal(r.values.kind, 'acute');
   near(r.values.area.n, 0.5 * 5 * 7 * Math.sin(Math.PI / 3), 1e-9);
 });
+
+// ---- bingo-number-generator: the board of called numbers ----------------------------------------------
+
+test('bingo-number-generator: the board marks every number called so far and outlines the latest', () => {
+  const spec = tool('bingo-number-generator').output.figure;
+  const seed = '5f0e3b2a9c1d4e7f8a6b5c4d3e2f1a0b5f0e3b2a9c1d4e7f8a6b5c4d3e2f1a0b';
+  const centre = (s) => [s.at[0] + s.w / 2, s.at[1] + s.h / 2];
+  for (const [kind, drawn, total] of [['75', 20, 75], ['90', 30, 90], ['75', 1, 75], ['90', 90, 90]]) {
+    const v = run('bingo-number-generator', { kind, drawn, seed }).values;
+    const b = v.board;
+    const cells = b.shapes.filter((s) => s.type === 'rect');
+    assert.equal(cells.length, total, `${kind} cells`);
+    const valueAt = (p) => b.labels.find((l) => l.value != null && Math.hypot(l.at[0] - p[0], l.at[1] - p[1]) < 0.01).value;
+    // Every number of the drum once, the called ones (the "Called, sorted" stat) marked.
+    assert.deepEqual(cells.map((s) => valueAt(centre(s))).sort((x, y) => x - y), Array.from({ length: total }, (_, i) => i + 1));
+    const marked = cells.filter((s) => s.style !== 'muted').map((s) => valueAt(centre(s))).sort((x, y) => x - y);
+    assert.deepEqual(marked, v.sorted.split(' ').map(Number), `${kind} marked`);
+    // The latest call (the headline, with its letter in 75 ball) is the one outlined in green.
+    const lit = cells.filter((s) => s.style === 'highlight');
+    assert.equal(lit.length, 1);
+    assert.equal(String(valueAt(centre(lit[0]))), v.last.split(' ').pop());
+    const m = figureModel(spec, b, en);
+    assert.ok(m.aria.startsWith(`The board. Numbers called so far in blue, the latest outlined in green. Called: ${drawn}, Left in the drum: ${total - drawn}, Latest: ${v.last.split(' ').pop()}`), m.aria.slice(0, 160));
+  }
+  // Places, worked out by hand: 75 ball, 35 is in column N (31 to 45), the 5th from the top;
+  // 90 ball, 89 is in the 9th row of ten (81 to 90), 9th from the left.
+  const b75 = run('bingo-number-generator', { kind: '75', drawn: 20, seed }).values.board;
+  const c35 = centre(b75.shapes.find((s) => b75.labels.some((l) => l.value === 35 && Math.hypot(l.at[0] - centre(s)[0], l.at[1] - centre(s)[1]) < 0.01)));
+  const n = b75.labels.find((l) => l.text === 'N');
+  near(c35[0], n.at[0], 0.01);
+  near(n.at[1] - c35[1], 5 * 17, 0.01); // the header row, then 31, 32, 33, 34 above it
+  const b90 = run('bingo-number-generator', { kind: '90', drawn: 30, seed }).values.board;
+  const pos = (k) => b90.labels.find((l) => l.value === k).at;
+  near(pos(89)[0] - pos(81)[0], 8 * 27, 0.01); near(pos(81)[1] - pos(1)[1], -8 * 26, 0.01);
+  // 75 ball: the called numbers in the text alternative carry their letters, in order.
+  assert.match(figureModel(spec, b75, en).aria, /Latest: 35, B 1, B 8, I 16, I 21, .*O 74$/);
+});
