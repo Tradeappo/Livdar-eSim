@@ -13,11 +13,13 @@ import { ENGINE_TOOLKIT_REVIEWED } from '../lib/tools-engine/tools.js';
 import { LOCALIZED_PAGES, localizeTool } from '../lib/tools-engine/i18n/index.js';
 import { readFileSync } from 'node:fs';
 import { placeIndex } from '../lib/tools-engine/places.js';
+import { isShown } from '../lib/tools-engine/form-state.js';
 
 // The place index the page reads, for the tools with a place search.
 const PLACES = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
 
-const appliesIn = (f, state) => !f.hidden && (!f.showWhen || [].concat(f.showWhen).every((w) => w.in.includes(String(state[w.field]))));
+// The form's own rule: whether an input is on the form in that state.
+const appliesIn = (f, state) => isShown(f, state);
 
 function check(tool, lang) {
   const base = resolveDefaults(tool, { today: ENGINE_TOOLKIT_REVIEWED, localZone: 'UTC' });
