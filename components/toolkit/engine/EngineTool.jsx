@@ -80,6 +80,11 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
   const [open, setOpen] = useState(false);
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState('');
+  // While the field has no focus, the place it holds is drawn over it (.tk-place-text) and wraps, as
+  // the option chosen of a select does: "GRU · São Paulo/Guarulhos-Governor André Franco Montoro
+  // International Airport (BR)" does not fit one line. While the reader types, the field shows its text.
+  const [focused, setFocused] = useState(false);
+  const drawn = !focused && q !== '';
   const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q, field.kinds ? { kinds: field.kinds } : undefined) : []), [places, q, open]);
   const listId = 'pl-' + field.name;
 
@@ -108,22 +113,25 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
     <Field label={field.label} error={error || geoError || (placesError ? t.msg('data_unavailable') : '')} className={className}>
       {({ id, describedBy, invalid }) => (
         <div className="tk-place">
-          <input
-            id={id}
-            type="text"
-            role="combobox"
-            aria-expanded={list.length > 0}
-            aria-controls={listId}
-            aria-autocomplete="list"
-            aria-invalid={invalid || undefined}
-            aria-describedby={describedBy}
-            autoComplete="off"
-            placeholder={field.placeholder}
-            value={q}
-            onChange={(e) => { setQ(e.target.value); setOpen(true); }}
-            onFocus={(e) => { e.target.select(); setOpen(true); }}
-            onBlur={() => setTimeout(() => setOpen(false), 150)}
-          />
+          <div className={drawn ? 'tk-place-field is-drawn' : 'tk-place-field'}>
+            <input
+              id={id}
+              type="text"
+              role="combobox"
+              aria-expanded={list.length > 0}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-invalid={invalid || undefined}
+              aria-describedby={describedBy}
+              autoComplete="off"
+              placeholder={field.placeholder}
+              value={q}
+              onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+              onFocus={(e) => { e.target.select(); setOpen(true); setFocused(true); }}
+              onBlur={() => { setFocused(false); setTimeout(() => setOpen(false), 150); }}
+            />
+            {drawn ? <span className="tk-place-text" aria-hidden="true">{q}</span> : null}
+          </div>
           {list.length ? (
             <ul className="tk-place-list" id={listId} role="listbox">
               {list.map((p) => (

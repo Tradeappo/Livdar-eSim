@@ -103,6 +103,21 @@ try {
   console.log('# EngineTool render check skipped (dev dependencies not installed): ' + err.message);
 }
 
+test('the place chosen is drawn over its field and wraps; the field shows its own text while the reader types', () => {
+  const place = src.slice(src.indexOf('function PlaceInput('), src.indexOf('function ', src.indexOf('function PlaceInput(') + 10));
+  assert.match(place, /const \[focused, setFocused\] = useState\(false\);\n  const drawn = !focused && q !== '';/);
+  assert.match(place, /<div className=\{drawn \? 'tk-place-field is-drawn' : 'tk-place-field'\}>/);
+  assert.match(place, /onFocus=\{\(e\) => \{ e\.target\.select\(\); setOpen\(true\); setFocused\(true\); \}\}/);
+  assert.match(place, /onBlur=\{\(\) => \{ setFocused\(false\); setTimeout\(\(\) => setOpen\(false\), 150\); \}\}/);
+  assert.match(place, /\{drawn \? <span className="tk-place-text" aria-hidden="true">\{q\}<\/span> : null\}/);
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(rules, /\.tk-place-field \{ display: grid; min-width: 0; \}/);
+  assert.match(rules, /\.tk-place-field > input, \.tk-place-field > \.tk-place-text \{ grid-area: 1 \/ 1; \}/);
+  assert.match(rules, /\.tk \.tk-place-field\.is-drawn > input \{ height: auto; min-height: 48px; color: transparent; -webkit-text-fill-color: transparent; \}/);
+  assert.match(rules, /^\.tk-place-text \{ align-self: center; min-width: 0; padding: 12px 15px; font-size: 1rem; font-weight: 500; line-height: 1\.3; color: var\(--ink\); overflow-wrap: anywhere; pointer-events: none; \}/m);
+  assert.match(rules, /@media \(forced-colors: active\) \{\s*\.tk \.tk-place-field\.is-drawn > input \{ color: CanvasText; -webkit-text-fill-color: CanvasText; \}\s*\.tk-place-text \{ display: none; \}\s*\}/);
+});
+
 test('the server renders the text area and the date and time field on the whole row', { skip: !renderTool && 'dev dependencies not installed' }, () => {
   const cc = engineToolBySlug('character-counter');
   const a = renderTool({ slug: cc.slug, def: JSON.parse(JSON.stringify(cc)), initial: null });
@@ -110,4 +125,11 @@ test('the server renders the text area and the date and time field on the whole 
   const pk = engineToolBySlug('parking-cost-calculator');
   const b = renderTool({ slug: pk.slug, def: JSON.parse(JSON.stringify(pk)), initial: null });
   assert.equal((b.match(/<div class="tk-field tk-wide"><label for="[^"]+">[^<]+<\/label><input [^>]*class="tk-dt" type="datetime-local"/g) || []).length, 2);
+  // The airports of the flight distance calculator: whole row, the place drawn over the field.
+  const fd = engineToolBySlug('flight-distance-calculator');
+  const c = renderTool({ slug: fd.slug, def: JSON.parse(JSON.stringify(fd)), initial: null });
+  const jfk = 'JFK · John F. Kennedy International Airport (US)';
+  assert.ok(c.includes(`<div class="tk-place-field is-drawn"><input id=`), 'drawn place field');
+  assert.ok(c.includes(`value="${jfk}"/><span class="tk-place-text" aria-hidden="true">${jfk}</span></div>`), 'the label over the field');
+  assert.equal((c.match(/<div class="tk-field tk-wide"><label for="[^"]+">[^<]+<\/label><div class="tk-place">/g) || []).length, 2);
 });
