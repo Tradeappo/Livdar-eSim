@@ -74,8 +74,10 @@ test('notice period: defaults and examples keep their figures; the page says how
 // BGB, read on 27 December 2026 on gesetze-im-internet.de: § 1924 (4) "Kinder erben zu gleichen Teilen."; § 1924 (3)
 // the descendants of a child who died take that child's place; § 1925 (2) "Leben zur Zeit des Erbfalls die Eltern,
 // so erben sie allein und zu gleichen Teilen."; § 1925 (3) the part of a parent who died goes to that parent's
-// descendants, "Sind Abkömmlinge nicht vorhanden, so erbt der überlebende Teil allein." The spouse's own share
-// (§ 1931 (1), (3), (4) and § 1371 (1)) is unchanged; the relatives share what is left.
+// descendants, "Sind Abkömmlinge nicht vorhanden, so erbt der überlebende Teil allein."; § 1931 (2) "Sind weder
+// Verwandte der ersten oder der zweiten Ordnung noch Großeltern vorhanden, so erhält der überlebende Ehegatte die
+// ganze Erbschaft." The spouse's own share (§ 1931 (1), (3), (4) and § 1371 (1)) is unchanged; the relatives share
+// what is left.
 test('inheritance: each child and each parent, from §§ 1924 and 1925 BGB', () => {
   const inh = (o) => run('inheritance-share-calculator', { law: 'de', will: false, regime: 'zugewinn', relatives: 'children', children: 2, ...o });
   // Zugewinngemeinschaft: the spouse takes 1/4 + 1/4 = 1/2; 1/2 is left for the children.
@@ -108,6 +110,18 @@ test('inheritance: each child and each parent, from §§ 1924 and 1925 BGB', () 
     const n = o.children || 2;
     assert.ok(Math.abs((r.spousePct || 0) + n * r.eachChildPct - 100) < 0.001 * n, JSON.stringify(o));
   }
+});
+
+test('inheritance: the spouse alone takes the whole estate (§ 1931 (2) BGB); the stops stay', () => {
+  const inh = (o) => run('inheritance-share-calculator', { law: 'de', will: false, regime: 'zugewinn', relatives: 'none', children: 2, ...o });
+  for (const regime of ['zugewinn', 'trennung']) {
+    const r = inh({ regime });
+    assert.deepEqual([r.verdict, r.spousePct, r.basePct, r.zugewinnPct, r.groupPct, r.spouse, r.rule], ['ok', 100, 100, 0, 0, 'whole', 'whole1931_2'], regime);
+  }
+  // Gütergemeinschaft, another law, a will: still out of scope.
+  assert.equal(inh({ regime: 'gemeinschaft' }).verdict, 'gemeinschaft');
+  assert.equal(inh({ law: 'other' }).verdict, 'otherLaw');
+  assert.equal(inh({ will: true }).verdict, 'will');
 });
 
 test('inheritance: defaults and examples keep every figure; the form asks what the split needs', () => {
