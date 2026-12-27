@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
-import { chmodBits, chmodToggle, tapAdd, tapFields } from '../lib/tools-engine/widget-logic.js';
+import { chmodBits, chmodToggle, tapAdd, tapFields, presetRow } from '../lib/tools-engine/widget-logic.js';
 import { readFileSync } from 'node:fs';
 import { placeIndex } from '../lib/tools-engine/places.js';
 
@@ -493,4 +493,26 @@ test('moving-volume-calculator: smallest listed van or truck that holds the move
   assert.equal(big.vehicles.find((x) => x.vehicle === 'truck29').loads, 2);
   // Existing outputs are unchanged.
   near(v.ft3, 322.1, 1e-9); assert.equal(v.container20, 27);
+});
+
+test('generator-wattage-calculator: typical appliances added from the cited list', () => {
+  const t = engineToolBySlug('generator-wattage-calculator');
+  const w = t.widgets.find((x) => x.kind === 'presetPicker');
+  const p = (v) => w.presets.find((x) => x.value === v);
+  // EWEB figures: refrigerator 700 W running + 2,200 W additional starting,
+  // sump pump 1/2 hp 1,050 + 2,200, window air conditioner 3,250 + 3,950,
+  // a 60 W bulb 60 + 0. Starting watts in a row are the totals.
+  assert.deepEqual([p('fridge').running, p('fridge').starting], [700, 2900]);
+  assert.deepEqual([p('sump12').running, p('sump12').starting], [1050, 3250]);
+  assert.deepEqual([p('windowAc').running, p('windowAc').starting], [3250, 7200]);
+  assert.deepEqual(presetRow(p('bulb60'), w.labels.bulb60), { name: 'Light bulb, 60 W', running: '60', starting: '60', qty: '1' });
+  assert.equal(w.presets.length, 21);
+  // By hand: refrigerator, sump pump 1/2 hp and four 60 W bulbs run at
+  // 700 + 1,050 + 240 = 1,990 W; the largest extra surge is 2,200 W (both
+  // motors), so the peak is 4,190 W and with a 20% reserve 5,028 W.
+  const rows = [presetRow(p('fridge'), 'Refrigerator or freezer'), presetRow(p('sump12'), 'Sump pump, 1/2 hp'), { ...presetRow(p('bulb60'), 'Light bulb, 60 W'), qty: '4' }];
+  const r = run('generator-wattage-calculator', { appliances: rows, margin: 20 }).values;
+  near(r.running.n, 1990); near(r.peak.n, 4190); near(r.recommended.n, 5028);
+  // The default list and its result are unchanged: 4,440 W.
+  near(run('generator-wattage-calculator').values.recommended.n, 4440);
 });

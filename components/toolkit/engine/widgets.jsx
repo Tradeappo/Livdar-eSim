@@ -6,8 +6,8 @@
 // when the reader types. Labels come from the tool entry, so a translated page
 // can give them in its language.
 import { useRef, useState } from 'react';
-import { Check } from '../ui.jsx';
-import { chmodBits, chmodToggle, tapAdd, tapFields } from '../../../lib/tools-engine/widget-logic.js';
+import { Check, Select } from '../ui.jsx';
+import { chmodBits, chmodToggle, tapAdd, tapFields, presetRow } from '../../../lib/tools-engine/widget-logic.js';
 
 // ---- Chmod: the 3 x 3 grid of read, write and execute, and the special bits.
 function ChmodGrid({ widget, state, onFields }) {
@@ -62,4 +62,26 @@ function TapTempo({ widget, state, onFields, lang }) {
   );
 }
 
-export const ENGINE_WIDGETS = { chmodGrid: ChmodGrid, tapTempo: TapTempo };
+// ---- Typical appliance: pick one from the cited list and add it as a row of
+// the list field (widget.field), with its running and starting watts.
+function PresetPicker({ widget, state, onFields }) {
+  const L = widget.labels;
+  const [choice, setChoice] = useState(widget.presets[0].value);
+  const rows = state[widget.field] || [];
+  const full = widget.maxItems !== undefined && rows.length >= widget.maxItems;
+  const add = () => {
+    const p = widget.presets.find((x) => x.value === choice);
+    if (p && !full) onFields({ [widget.field]: [...rows, presetRow(p, L[p.value])] });
+  };
+  return (
+    <fieldset className="tk-list">
+      <legend>{L.title}</legend>
+      <Select name={`${widget.field}-preset`} label={L.choose} value={choice} onChange={setChoice} options={widget.presets.map((p) => ({ value: p.value, label: L[p.value] }))} hint={L.hint} />
+      <div className="tk-actions">
+        <button type="button" className="tk-btn tk-btn-ghost" onClick={add} disabled={full}>{L.add}</button>
+      </div>
+    </fieldset>
+  );
+}
+
+export const ENGINE_WIDGETS = { chmodGrid: ChmodGrid, tapTempo: TapTempo, presetPicker: PresetPicker };
