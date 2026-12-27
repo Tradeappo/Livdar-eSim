@@ -199,7 +199,7 @@ K0033,tesouro-direto-calculator,Tesouro Direto Calculator,EVERYDAY,tesouroDireto
 K0034,poupanca-calculator,Poupanca Calculator,EVERYDAY,poupanca,APPROVED,low,true,,true,poupancaRule
 K0035,late-payment-interest-calculator,Late Payment Interest Calculator,EVERYDAY,latePaymentInterest,APPROVED,regulated,true,,true,euLatePayment deVerzugszins ukLatePayment
 K0036,stamp-duty-calculator,Stamp Duty Calculator (England and Northern Ireland),EVERYDAY,stampDuty,HOLD,regulated,false,risk.reviewed,false,ukSdltResidential
-K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),EVERYDAY,takeHomePay,HOLD,regulated,false,risk.reviewed,false,ukPaye2627
+K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),EVERYDAY,takeHomePay,HOLD,regulated,false,risk.reviewed,false,ukPaye2627 ukStudentLoans2627 ukWorkplacePension2627
 V0001,cups-to-quarts,Cups to Quarts,UNITS,cvCupsToQuarts,APPROVED,low,true,,true,nistUnits
 V0002,celsius-to-kelvin,Celsius to Kelvin,UNITS,cvCelsiusToKelvin,APPROVED,low,true,,true,nistUnits
 V0003,gallons-to-quarts,Gallons to Quarts,UNITS,cvGallonsToQuarts,APPROVED,low,true,,true,nistUnits
