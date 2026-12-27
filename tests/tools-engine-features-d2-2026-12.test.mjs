@@ -354,3 +354,26 @@ test('z-score calculator: shade below z, above z, within ±z or beyond ±z', () 
   const t = toolOf(slug);
   assert.equal(runTool(t, { ...resolveDefaults(t, {}), shade: 'left' }).ok, false);
 });
+
+test('gini coefficient calculator: the area between the line of equality and the Lorenz curve shaded', () => {
+  const slug = 'gini-coefficient-calculator';
+  const xs = [12000, 18000, 25000, 32000, 41000, 55000, 70000, 95000, 140000, 250000];
+  const v = run(slug);
+  // Gini by its definition: the sum of |xi - xj| over all pairs / (2 n² mean).
+  const n = xs.length;
+  const mean = xs.reduce((s, x) => s + x, 0) / n;
+  const g = xs.reduce((s, a) => s + xs.reduce((t, b) => t + Math.abs(a - b), 0), 0) / (2 * n * n * mean);
+  near(mean, 73800, 1e-9, 'mean');
+  near(g, 0.470732, 1e-6, 'Gini by hand (0.471 shown)');
+  // The shaded area, between the two curves in percent of people and of the total:
+  // the Gini is that area over the triangle under the line of equality, 100 x 100 / 2.
+  const rows = v.curve.map((r) => ({ x: r.share, gap: r.equal - r.lorenz }));
+  const area = rows.reduce((s, r, i) => (i ? s + ((r.x - rows[i - 1].x) * (r.gap + rows[i - 1].gap)) / 2 : s), 0);
+  near(area / 5000, g, 2e-6, 'shaded area over the triangle');
+  const m = chartOf(slug, v);
+  assert.equal(m.lines[0].area.split('Z').length - 1, 1, 'one shaded area');
+  assert.ok(m.lines[0].area.startsWith('M0 1000L'), 'from (0, 0) along the Lorenz curve');
+  assert.ok(m.lines[0].area.endsWith('L0 1000Z'), 'back along the line of equality to (0, 0)');
+  assert.equal(m.lines[1].area, '');
+  assert.equal(m.lines[2].area, '');
+});
