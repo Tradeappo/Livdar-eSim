@@ -319,3 +319,23 @@ test('perimeter-calculator: each shape drawn with its fields labelled; the trape
   near(dist(C, [4, cy]), dist(A, [4, cy]));
   assert.equal(quad.note, 'oneShape');
 });
+
+test('bolt-circle-calculator: the holes to scale, numbered as in the table, start angle and direction', () => {
+  const f = run('bolt-circle-calculator').values.figure;
+  const holes = f.shapes.filter((s) => s.type === 'circle' && s.style !== 'dashed');
+  // Six holes on a 100 mm circle, 60° apart from +X: hole 2 at (50 cos 60°, 50 sin 60°) = (25, 43.30127).
+  assert.equal(holes.length, 6);
+  nearPt(holes[0].at, [50, 0]); nearPt(holes[1].at, [25, 43.30127]);
+  assert.equal(holes[0].style, 'highlight');
+  assert.deepEqual(f.labels.filter((l) => /^\d+$/.test(l.text)).map((l) => l.text), ['1', '2', '3', '4', '5', '6']);
+  assert.equal(f.shapes.some((s) => s.type === 'angle'), false, 'a start of 0° needs no angle mark');
+  assert.ok(f.shapes.some((s) => s.type === 'arrow'));
+  // 5 holes on 4.5 in from 90°: hole 1 at (0, 2.25), hole 2 at 162°: (-2.139877, 0.695288).
+  const w = run('bolt-circle-calculator', { unit: 'in', diameter: 4.5, holes: 5, start: 90 }).values.figure;
+  const wh = w.shapes.filter((s) => s.type === 'circle' && s.style !== 'dashed');
+  nearPt(wh[0].at, [0, 2.25]); nearPt(wh[1].at, [-2.139877, 0.695288]);
+  assert.deepEqual(shape(w, 'angle').label.value, { n: 90, u: '°' });
+  // Many holes: about 12 numbers (every third of 36), still starting with 1.
+  const many = run('bolt-circle-calculator', { holes: 36 }).values.figure.labels.filter((l) => /^\d+$/.test(l.text)).map((l) => l.text);
+  assert.equal(many.length, 12); assert.equal(many[0], '1'); assert.equal(many[1], '4');
+});
