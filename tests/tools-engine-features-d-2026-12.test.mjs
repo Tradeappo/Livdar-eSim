@@ -187,3 +187,54 @@ test('slope calculator: the two points, the line through them and the y-intercep
   assert.deepEqual(run(slug, { x1: 2, y1: 0, x2: 3, y2: 1 }).points.find((p) => 'cut' in p), { x: 0, cut: -2 });
   assert.ok(!run(slug, { x1: 2.5, y1: 0, x2: 3.5, y2: 1 }).points.some((p) => 'cut' in p));
 });
+
+test('line intersection calculator: both lines around the crossing, parallel lines and vertical lines', () => {
+  const slug = 'line-intersection-calculator';
+  const v = run(slug);
+  assert.deepEqual([v.point, v.relation, num(v.angle)], ['(1, 3)', 'They cross at one point', 71.565051]);
+  // y = 2x + 1 and y = -x + 4 meet where 3x = 3: (1, 3). The chart runs over 1 ± 2 in 41 steps of 0.1.
+  assert.equal(v.points.length, 41);
+  assert.equal(v.points[20].x, 1);
+  v.points.forEach((p, i) => {
+    near(p.x, -1 + i / 10, 1e-9, `x ${i}`);
+    near(p.y1, 2 * p.x + 1, 1e-9, `line 1 at ${p.x}`);
+    near(p.y2, -p.x + 4, 1e-9, `line 2 at ${p.x}`);
+  });
+  assert.equal(v.points[20].y1, 3);
+  assert.equal(v.points[20].y2, 3);
+  assert.equal(num(v.crossX), 1);
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 2);
+  assert.equal(m.lines[0].dots, '');
+  assert.equal(m.aria, 'Line 1: -1 (x -1), 7 (x 3). Line 2: 5 (x -1), 1 (x 3). Lines cross at x: 1.');
+  // Through (0, 0) and (4, 2), so y = x / 2, against 3x + 2y = 7, y = 3.5 - 1.5x: x / 2 = 3.5 - 1.5x at x = 1.75.
+  const pts = run(slug, { line1: '(0, 0) (4, 2)', line2: '3x + 2y = 7' });
+  assert.equal(num(pts.crossX), 1.75);
+  near(pts.points[0].x, -0.25, 1e-9, 'start');
+  near(pts.points[40].y2, 3.5 - 1.5 * 3.75, 1e-9, 'line 2 at the end');
+  // Parallel: y = 2x + 1 and 4x - 2y = 6 (y = 2x - 3). The gap of 4 at a slope of 2 takes 2 across:
+  // the chart runs over -2 to 2, no crossing mark.
+  const par = run(slug, { line1: 'y = 2x + 1', line2: '4x - 2y = 6' });
+  assert.equal(par.crossX, null);
+  assert.deepEqual([par.points[0], par.points[40]], [{ x: -2, y1: -3, y2: -7 }, { x: 2, y1: 5, y2: 1 }]);
+  assert.equal(chartOf(slug, par).marks.length, 0);
+  // A wide gap at a gentle slope: y = 0.5x + 10 and y = 0.5x - 10 run over -40 to 40 (20 / 0.5).
+  const wide = run(slug, { line1: 'y = 0.5x + 10', line2: 'y = 0.5x - 10' });
+  assert.deepEqual([wide.points[0], wide.points[40]], [{ x: -40, y1: -10, y2: -30 }, { x: 40, y1: 30, y2: 10 }]);
+  // A vertical line, x = 5, against y = 2x - 3: they cross at (5, 7). Line 1 is a mark at x = 5, over 5 ± 2.5.
+  const vert = run(slug, { line1: 'x = 5', line2: 'y = 2x - 3' });
+  assert.equal(vert.point, '(5, 7)');
+  assert.deepEqual([vert.crossX, num(vert.vertical1), vert.vertical2], [null, 5, null]);
+  assert.ok(vert.points.every((p) => p.y1 === null));
+  assert.deepEqual(vert.points[0], { x: 2.5, y1: null, y2: 2 });
+  const mv = chartOf(slug, vert);
+  assert.equal(mv.lines.length, 1);
+  assert.equal(mv.aria, 'Line 2: 2 (x 2.5), 12 (x 7.5). Line 1 (vertical) at x: 5.');
+  // Two vertical lines have no y to draw: no chart.
+  const twoV = run(slug, { line1: 'x = 5', line2: 'x = 2' });
+  assert.deepEqual(twoV.points, []);
+  assert.equal(chartOf(slug, twoV), null);
+  // The same line twice: both series coincide.
+  const same = run(slug, { line1: 'y = 2x + 1', line2: '2y = 4x + 2' });
+  assert.ok(same.points.every((p) => p.y1 === p.y2));
+});
