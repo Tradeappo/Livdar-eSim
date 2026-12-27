@@ -522,3 +522,15 @@ test('generator-wattage-calculator: typical appliances added from the cited list
   // The default list and its result are unchanged: 4,440 W.
   near(run('generator-wattage-calculator').values.recommended.n, 4440);
 });
+
+test('heating-cost-calculator: a comparison where the main system is cheapest shows a saving of 0, not -0', () => {
+  // 10,000 kWh at 60% = 16,666.67 kWh x 0.10 = 1,666.6667, shown as 1,666.67;
+  // the other system at 50% costs 2,000.00. The cheapest is the main system,
+  // so the saving and its own difference are exactly 0 (plus zero), and the
+  // other system's difference is 2,000.00 - 1,666.67 = 333.33.
+  const v = run('heating-cost-calculator', { demandKwh: 10000, efficiencyPct: 60, price: 0.1, standing: 0, compare: [{ system: 'oil', efficiencyPct: 50, price: 0.1, standing: 0 }] }).values;
+  assert.equal(v.cheapest, 'main');
+  assert.ok(Object.is(v.saving, 0));
+  assert.ok(Object.is(v.rows[0].diff, 0));
+  near(v.rows[1].diff, 333.33, 1e-9);
+});
