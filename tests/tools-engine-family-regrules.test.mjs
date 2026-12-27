@@ -151,7 +151,7 @@ test('maternity leave: pack cases 1 to 8 (EWC Sunday, 11 and 15 weeks, 52 weeks,
 });
 
 // ---- 4. UK statutory minimum notice ---------------------------------------------------------------------------
-test('notice period: UK pack cases 1 to 5 (s.86), the end date and the other countries left out', () => {
+test('notice period: UK pack cases 1 to 5 (s.86), the end date from the day after notice and the other countries left out', () => {
   const run = (start, given, by = 'employer') => ruNotice({ start, given, by }).values;
   assert.equal(run('2026-12-01', '2026-12-22').weeks, 0);
   assert.equal(run('2026-12-01', '2026-12-22').rule, 'underMonth');
@@ -168,8 +168,12 @@ test('notice period: UK pack cases 1 to 5 (s.86), the end date and the other cou
   assert.equal(runEx('notice-period-calculator', 'fifteen').weeks, 12);
   const t = tool('notice-period-calculator');
   assert.ok(!t.simulation);
-  assert.ok(!t.output.stats.some((s) => /end/i.test(s.path)), 'no end date while its convention is unconfirmed');
-  assert.ok(t.limits.some((l) => /No end date/.test(l)) && t.limits.some((l) => /Germany, Poland and France/.test(l)));
+  // GOV.UK, read on 27 December 2026: the notice usually runs from the day after it is given; 1 week given on
+  // 21 September 2026 ends on 28 September 2026. The page states the convention and its limits.
+  assert.deepEqual([run('2025-10-07', '2026-09-21').end, c3.end, run('2026-12-01', '2026-12-22').end], ['2026-09-28', '2027-03-01', null]);
+  assert.equal(t.output.stats.find((s) => s.path === 'end').format, 'isoDateOrNone');
+  assert.ok(t.method.some((m) => /day after the notice is given/.test(m) && /28 September 2026/.test(m)));
+  assert.ok(t.limits.some((l) => /day after it is given/.test(l)) && t.limits.some((l) => /Germany, Poland and France/.test(l)));
 });
 
 // ---- 5. UK Statutory Sick Pay ---------------------------------------------------------------------------------
