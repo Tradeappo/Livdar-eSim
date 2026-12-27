@@ -145,6 +145,12 @@ test('mortar-calculator: dry materials from the wet volume and the mix', () => {
   const i = run('mortar-calculator', { unit: 'imperial', length: 7.625, height: 2.25, depth: 3.625, joint: 0.375, area: 100, waste: 10, mix: '1:6', bag: '94lb' });
   near(i.values.sandVol.n, i.values.ft3.n * 0.99, 1e-9);
   near(i.values.cementMass.n, (i.values.ft3.n * 0.99 / 6) * 94, 1e-9);
+  // With no joint there is no mortar: every amount is 0 and the dry volume
+  // factor is still the mix's own (1:4: 0.96 + 0.24), not 0 / 0.
+  const z = run('mortar-calculator', { joint: 0 });
+  assert.ok(z.ok);
+  assert.equal(z.values.m3.n, 0); assert.equal(z.values.cementBags, 0); assert.equal(z.values.sandMass.n, 0);
+  near(z.values.dryFactor.n, 1.2, 1e-12);
 });
 
 test('p-value-calculator: chi-square and F statistics with their degrees of freedom', () => {
