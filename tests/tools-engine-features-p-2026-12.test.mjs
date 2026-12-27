@@ -5,7 +5,7 @@
 // example named in the comment next to it), never read back from the engine.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dfMinimumWage, DF_MIN_WAGE, DF_MIN_WAGE_NEXT } from '../lib/tools-engine/families/datafacts/engines.js';
+import { dfMinimumWage, DF_MIN_WAGE, DF_MIN_WAGE_NEXT, dfCityTax, dfHamburgBand, DF_HAMBURG_2027, DF_CITY_TAX_NEXT } from '../lib/tools-engine/families/datafacts/engines.js';
 import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728, PLUSVALIA_MAX_COEF, PLUSVALIA_TABLE_FROM } from '../lib/tools-engine/families/regrules/engines.js';
 import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
 import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions, rlSeguro, seguroInstalmentCount, PL_INDEX_2026, PL_MIN_PENSION_2026 } from '../lib/tools-engine/families/reglabour/engines.js';
@@ -299,4 +299,39 @@ test('minimum wage: newest published rates with the date they apply from; curren
   const rates = t.inputs.find((i) => i.name === 'rates');
   assert.deepEqual([rates.default, rates.advanced], ['current', true]);
   for (const k of ['milov5', 'smicDec2026', 'rijksoverheid', 'si533', 'duPl2027', 'rd1013', 'mpsvCz2027', 'skOzn2027', 'bgPms2027', 'hrNn2027', 'lvMk2027', 'eeGov2027', 'trCsgb2027', 'nextRead', 'nextNone']) assert.ok(t.terms[k], k);
+});
+
+// ---- City tourist tax: the newest published rates ---------------------------------------------------
+test('city tourist tax: newest published rates with their start dates; current rates stay the default', () => {
+  held('city-tourist-tax-calculator');
+  // Default unchanged: Paris, 4 star, 8.45 x 2 adults x 3 nights = 50.70.
+  assert.deepEqual(pick(run('city-tourist-tax-calculator'), ['total', 'from', 'nextStatus']), [50.7, null, null]);
+  const ct = (o) => dfCityTax({ city: 'paris', stay: 'star4', nights: 3, guests: 2, exemptGuests: 0, price: 150, rates: 'next', ...o }).values;
+  // Paris: the grid from 1 January 2027 is identical to 2026.
+  assert.deepEqual(pick(ct({}), ['total', 'from', 'nextStatus']), [50.7, '2027-01-01', 'nextRead']);
+  // Amsterdam from 1 January 2027: 16% x 140 = 22.40 a night, x 4 nights = 89.60.
+  assert.deepEqual(pick(ct({ city: 'amsterdam', stay: 'star3', price: 140, nights: 4 }), ['perNight', 'total', 'ratePct', 'from']), [22.4, 89.6, 16, '2027-01-01']);
+  // Vienna from 1 July 2027: 8% x 150 = 12.00 a night, x 3 = 36.00.
+  assert.deepEqual(pick(ct({ city: 'vienna' }), ['perNight', 'total', 'from']), [12, 36, '2027-07-01']);
+  // Barcelona from 1 April 2027: surcharge 6 instead of 5; holiday flat 4.50 + 6 = 10.50 x 2 adults x 7 nights (cap) = 147.
+  assert.deepEqual(pick(ct({ city: 'barcelona', stay: 'rental', nights: 10, guests: 4, exemptGuests: 2, price: 180 }), ['perPerson', 'total', 'taxedNights', 'from']), [10.5, 147, 7, '2027-04-01']);
+  assert.deepEqual([ct({ city: 'barcelona', stay: 'luxury' }).perPerson, ct({ city: 'barcelona', stay: 'star4' }).perPerson, ct({ city: 'barcelona', stay: 'hostel' }).perPerson], [13, 9.4, 7]);
+  // Hamburg from 1 January 2027 (new § 3 HmbKTTG): 150 / 2 guests = 75 per guest, band up to 100 = 3; x 2 x 3 nights = 18.
+  assert.deepEqual(pick(ct({ city: 'hamburg' }), ['perPerson', 'total', 'from']), [3, 18, '2027-01-01']);
+  const band = (x) => dfHamburgBand(x, DF_HAMBURG_2027);
+  assert.deepEqual([15, 15.01, 35, 35.01, 50, 100, 150, 200, 200.01, 250, 250.01].map(band), [0, 0.8, 0.8, 1.5, 1.5, 3, 4.5, 6, 7.5, 7.5, 9]);
+  // The 2026 bands stay for the current rates.
+  assert.deepEqual([dfHamburgBand(10), dfHamburgBand(10.01), dfHamburgBand(400), dfHamburgBand(401)], [0, 0.6, 9.6, 10.8]);
+  // A city without a newer official rate keeps its current one: Berlin 7.5% x 150 x 3 = 33.75.
+  assert.deepEqual(pick(ct({ city: 'berlin' }), ['total', 'from', 'nextStatus']), [33.75, null, 'nextNone']);
+  const rows = ct({}).compare;
+  // The same stay in Amsterdam from 1 January 2027: 16% x 150 x 3 nights = 72.
+  assert.deepEqual(pick(rows.find((r) => r.city === 'amsterdam'), ['total', 'from']), [72, '2027-01-01']);
+  assert.deepEqual(pick(rows.find((r) => r.city === 'berlin'), ['total', 'from']), [33.75, null]);
+  assert.deepEqual(Object.keys(DF_CITY_TAX_NEXT).sort(), ['amsterdam', 'barcelona', 'hamburg', 'paris', 'vienna']);
+  const t = engineToolBySlug('city-tourist-tax-calculator');
+  const rates = t.inputs.find((i) => i.name === 'rates');
+  assert.deepEqual([rates.default, rates.advanced], ['current', true]);
+  assert.ok(t.terms.nextRead && t.terms.nextNone);
+  for (const ex of t.examples) assert.equal(ex.input.rates, undefined, ex.id);
 });
