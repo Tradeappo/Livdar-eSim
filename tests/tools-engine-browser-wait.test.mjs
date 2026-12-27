@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
-import { staticState, browserDefaults, waitsForBrowser, isShown, STAND_IN } from '../lib/tools-engine/form-state.js';
+import { staticState, browserDefaults, waitsForBrowser, isShown, toState, STAND_IN } from '../lib/tools-engine/form-state.js';
 import { placeIndex } from '../lib/tools-engine/places.js';
 
 const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
@@ -38,4 +38,36 @@ test('the engine tool box uses waitsForBrowser', () => {
   const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
   assert.match(src, /useState\(\(\) => !waitsForBrowser\(tool, state\)\)/);
   assert.doesNotMatch(src, /!browserDefaults\(tool\)/);
+});
+
+// After mount the browser puts its own values in place of the stand-ins. When
+// only inputs off the form in both states differ (the valuation month of a
+// savings bond projected from today), the reader sees no change, so the box
+// keeps the server's result while a family's chunk loads instead of going blank
+// and coming back (review of 3b549d5b).
+const offFormOnly = (t, a, b) => t.inputs.every((f) => JSON.stringify(a[f.name]) === JSON.stringify(b[f.name]) || (!f.hidden && !isShown(f, a) && !isShown(f, b)));
+const browserState = (t) => {
+  const a = staticState(t, 'en');
+  const other = toState(t, resolveDefaults(t, OTHER));
+  return Object.fromEntries(t.inputs.map((f) => [f.name, fromBrowser(f) || f.default === '@seed' ? other[f.name] : a[f.name]]));
+};
+
+test('a browser value held only off the form leaves the server result as it is', () => {
+  const kept = tools.filter((t) => browserDefaults(t) && offFormOnly(t, staticState(t, 'en'), browserState(t)));
+  assert.ok(kept.some((t) => t.slug === 'savings-bond-calculator'), 'savings bond: the valuation month is off the form in the default mode');
+  for (const t of kept) {
+    const ctx = t.needsPlaces ? { places } : undefined;
+    const a = runTool(t, staticState(t, 'en'), ctx);
+    const b = runTool(t, browserState(t), ctx);
+    assert.equal(a.ok, true, t.slug);
+    assert.deepEqual(b.values, a.values, `${t.slug}: the server result must hold for the browser's own values`);
+  }
+});
+
+test('the engine tool keeps the server result and the inputs when only inputs off the form change after mount', () => {
+  const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
+  const effect = src.slice(src.indexOf('const next = toState(tool, { ...defaults'), src.indexOf('setSettled(true);'));
+  assert.ok(effect.length > 0, 'the mount effect');
+  assert.match(effect, /\(!f\.hidden && !isShown\(f, prev\) && !isShown\(f, next\)\)/);
+  assert.match(effect, /if \(offFormOnly\) rendered\.current = next;\s*else if \(prev\) setFormKey/);
 });

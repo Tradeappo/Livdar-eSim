@@ -722,9 +722,16 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     const next = toState(tool, { ...defaults, ...prefillFromQuery(tool, params).values });
     // Same as the server render (the usual case): keep it. Otherwise (a saved
     // currency, a link that fills the form) replace it and remount the inputs.
-    if (!rendered.current || JSON.stringify(rendered.current) !== JSON.stringify(next)) {
+    // When only inputs off the form in both states differ (the valuation month
+    // of a savings bond projected from today), the reader sees no change and the
+    // server's result still holds: it stays on screen while a family's chunk
+    // loads, and the inputs stay mounted.
+    const prev = rendered.current;
+    if (!prev || JSON.stringify(prev) !== JSON.stringify(next)) {
+      const offFormOnly = prev && tool.inputs.every((f) => JSON.stringify(prev[f.name]) === JSON.stringify(next[f.name]) || (!f.hidden && !isShown(f, prev) && !isShown(f, next)));
       setState(next);
-      if (rendered.current) setFormKey((k) => k + 1);
+      if (offFormOnly) rendered.current = next;
+      else if (prev) setFormKey((k) => k + 1);
     }
     setSettled(true);
     if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
