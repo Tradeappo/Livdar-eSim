@@ -123,3 +123,26 @@ test('hex-color-converter: the colour picker shows the result colour and writes 
   assert.equal(d.contrastWhite, '3.23:1');
   assert.equal(d.contrastBlack, '6.48:1');
 });
+
+// ---- resistor-color-code-calculator: the bands in order, in the text alternative too -----------------
+
+test('resistor-color-code-calculator: every band in order in the drawing and its text alternative', () => {
+  const spec = tool('resistor-color-code-calculator').output.figure;
+  // Five bands brown, black, black, red, brown: 100 x 10² = 10 kΩ ±1% (IEC 60062 digits:
+  // brown 1, black 0; multiplier red x 100; tolerance brown ±1%). Both black bands are named.
+  const five = run('resistor-color-code-calculator', { bands: '5', b1: 'brown', b2: 'black', b3: 'black', mult: 'red', tol: 'brown' });
+  assert.equal(formatValue('qty', five.values.result), '10 kΩ');
+  const m = figureModel(spec, five.values.figure, en);
+  assert.deepEqual(m.labels.map((l) => l.text), ['Brown\n1', 'Black\n0', 'Black\n0', 'Red\n× 100', 'Brown\n±1%']);
+  assert.match(m.aria, /Resistance: 10 kΩ, Brown 1, Black 0, Black 0, Red × 100, Brown ±1%$/);
+  // Each band is drawn in its own colour, left to right in band order.
+  const bands = five.values.figure.shapes.filter((s) => s.style === 'swatch');
+  assert.deepEqual(bands.map((b) => b.fill), ['#a52a2a', '#000000', '#000000', '#ff0000', '#a52a2a']); // CSS brown, black, red
+  assert.ok(bands.every((b, i) => i === 0 || b.at[0] > bands[i - 1].at[0]));
+  // Six bands red, red, black, brown, brown, brown: 220 x 10 = 2.2 kΩ ±1%, 100 ppm/K.
+  const six = figureModel(spec, run('resistor-color-code-calculator', { bands: '6', b1: 'red', b2: 'red', b3: 'black', mult: 'brown', tol: 'brown', tcr: 'brown' }).values.figure, en);
+  assert.match(six.aria, /Resistance: 2\.2 kΩ, Red 2, Red 2, Black 0, Brown × 10, Brown ±1%, Brown 100 ppm\/K$/);
+  // A figure without a list of its own names each label text once, as before.
+  const twice = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }, { type: 'line', from: [0, 5], to: [10, 5] }], labels: [{ at: [5, 0], dir: 's', text: 'a', value: 5, format: 'int' }, { at: [5, 5], dir: 'n', text: 'a', value: 5, format: 'int' }] });
+  assert.equal(figureModel({ label: 'Two', ratio: [4, 3] }, twice, en).aria, 'Two. a = 5');
+});
