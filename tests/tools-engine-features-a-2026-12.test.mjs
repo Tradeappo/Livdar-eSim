@@ -1007,3 +1007,33 @@ test('auto loan calculator: yearly repayment schedule under the comparison of te
   // 84 months: seven rows.
   assert.equal(run('auto-loan-calculator', { months: '84' }).schedule.length, 7);
 });
+
+test('home equity loan calculator: yearly repayment schedule under the comparison of terms', () => {
+  const v = run('home-equity-loan-calculator');
+  assert.deepEqual(shown('home-equity-loan-calculator', v), ['100000', 'null', '100000', '984.74', '77253.12', '177253.12', '180000', '45', '80']);
+  // 100,000 at 8.5% / 12 over 180 months, by the closed form at each year end.
+  const L = 100000; const r = 0.085 / 12; const P = (L * r) / (1 - (1 + r) ** -180);
+  assert.equal(v.schedule.length, 15);
+  for (const y of [1, 8, 15]) {
+    const a = balanceAfter(L, r, P, 12 * (y - 1)); const b = y === 15 ? 0 : balanceAfter(L, r, P, 12 * y);
+    near(v.schedule[y - 1].principal, a - b, 0.011, `principal in year ${y}`);
+    near(v.schedule[y - 1].interest, 12 * P - (a - b), 0.011, `interest in year ${y}`);
+    near(v.schedule[y - 1].balance, b, 0.006, `balance after year ${y}`);
+  }
+  near(sum(v.schedule, 'principal'), 100000, 0.001, 'principal');
+  near(sum(v.schedule, 'interest'), 77253.12, 0.011, 'interest');
+  // 7.5 years: the last row covers the last six payments and ends at 0.
+  const h = run('home-equity-loan-calculator', { years: 7.5 });
+  const P90 = (L * r) / (1 - (1 + r) ** -90);
+  const last = h.schedule[h.schedule.length - 1];
+  assert.deepEqual(h.schedule.map((x) => x.year), [1, 2, 3, 4, 5, 6, 7, 7.5]);
+  near(last.principal, balanceAfter(L, r, P90, 84), 0.006, 'principal in the last half year');
+  near(last.interest, 6 * P90 - balanceAfter(L, r, P90, 84), 0.011, 'interest in the last half year');
+  assert.equal(last.balance, 0);
+  assert.equal(formatValue('num2', last.year, { currency: 'USD', locale: 'en' }), '7.5');
+  // No equity under the limit: no schedule, so none is shown.
+  assert.deepEqual(run('home-equity-loan-calculator', { homeValue: 300000, balance: 250000 }).schedule, []);
+  // The comparison of terms is still the main table.
+  const o = toolOf('home-equity-loan-calculator').output;
+  assert.deepEqual([o.table.path, o.schedule.path], ['rows', 'schedule']);
+});
