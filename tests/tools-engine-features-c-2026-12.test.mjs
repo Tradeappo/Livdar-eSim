@@ -465,3 +465,32 @@ test('antipode-calculator: start from a place, nearest listed city to the antipo
   // A place outside the globe is an error on the place field.
   assert.equal(runTool(t, { ...resolveDefaults(t, { today: '2026-12-26' }), from: 'place', place: { kind: 'point', name: 'X', lat: 95, lon: 0 } }).field, 'place');
 });
+
+test('moving-volume-calculator: smallest listed van or truck that holds the move', () => {
+  // By hand: the default flat is 30 boxes of 0.08 m³ (2.4), a sofa 1.53, a bed
+  // 1.6 and two wardrobes of 1.2: 7.93 m³, plus 15% = 9.1195 m³. The published
+  // load volumes in m³ (x 0.028316846592): cargo van 246 ft³ = 6.966 m³ (too
+  // small: 131%, 2 loads), 10 ft truck 402 ft³ = 11.383 m³: 9.1195 / 11.383 = 80%.
+  const ft3 = 0.028316846592;
+  const v = run('moving-volume-calculator').values;
+  near(v.m3, 9.12, 1e-9);
+  assert.equal(v.vehicle, 'truck10');
+  assert.equal(v.vehicleFill, Math.round((9.1195 / (402 * ft3)) * 100));
+  assert.equal(v.vehicleFill, 80);
+  const van = v.vehicles.find((x) => x.vehicle === 'van');
+  near(van.m3, 6.97, 1e-9); assert.equal(van.fill, 131); assert.equal(van.loads, 2);
+  assert.deepEqual(v.vehicles.map((x) => x.vehicle), ['pickup', 'van', 'truck10', 'truck15', 'truck20', 'truck26', 'truck29']);
+  // The three bedroom house: 80 boxes 6.4, two sofas 3.06, three beds 4.8,
+  // three wardrobes 3.6 and a table 1.215: 19.075 m³ + 15% = 21.936 m³. A 15 ft
+  // truck holds 764 ft³ = 21.634 m³ (just too small), a 20 ft truck 1,016 ft³ =
+  // 28.770 m³: 76% full.
+  const h = run('moving-volume-calculator', engineToolBySlug('moving-volume-calculator').examples.find((e) => e.id === 'house').input).values;
+  assert.equal(h.vehicle, 'truck20'); assert.equal(h.vehicleFill, Math.round((21.93625 / (1016 * ft3)) * 100));
+  assert.equal(h.vehicles.find((x) => x.vehicle === 'truck15').loads, 2);
+  // Over 2,057 ft³ (58.25 m³) no listed truck holds it in one load.
+  const big = run('moving-volume-calculator', { items: [{ label: 'Box', length: 100, width: 100, height: 100, qty: 60 }], packingPct: 0 }).values;
+  assert.equal(big.vehicle, 'none'); assert.equal(big.vehicleFill, null);
+  assert.equal(big.vehicles.find((x) => x.vehicle === 'truck29').loads, 2);
+  // Existing outputs are unchanged.
+  near(v.ft3, 322.1, 1e-9); assert.equal(v.container20, 27);
+});
