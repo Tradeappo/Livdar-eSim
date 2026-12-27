@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
+import { listsAfterLoneField, rowSpans } from '../../../lib/tools-engine/form-layout.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -168,7 +169,12 @@ function ZoneInput({ field, value, onChange, error, zones, lang }) {
   return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
 }
 
-function ListInput({ field, rows, onChange, errorField, t }) {
+// The class of a list cell that takes the whole row of its card (rowSpans in
+// form-layout.js: a date and time cell always, a select, text or date cell on a
+// phone, and a cell left alone before one of them).
+const SPAN_CLASS = { all: 'tk-span', phone: 'tk-span-sm', wide: 'tk-span-lg' };
+
+function ListInput({ field, rows, onChange, errorField, t, afterLone = false }) {
   const blank = () => Object.fromEntries(field.item.map((i) => {
     if (i.type === 'select') {
       const used = new Set(rows.map((r) => r[i.name]));
@@ -179,35 +185,37 @@ function ListInput({ field, rows, onChange, errorField, t }) {
   const set = (idx, name, v) => onChange(rows.map((r, j) => (j === idx ? { ...r, [name]: v } : r)));
   const full = field.maxItems !== undefined && rows.length >= field.maxItems;
   const min = field.minItems || 0;
+  const spans = rowSpans(field.item);
   return (
-    <fieldset className="tk-list">
+    <fieldset className={afterLone ? 'tk-list tk-after-lone' : 'tk-list'}>
       <legend>{field.label}</legend>
       {rows.map((row, idx) => (
         <div className="tk-card tk-engine-row" key={idx}>
           <div className="tk-grid-2 tk-keep-2">
-            {field.item.map((i) => {
+            {field.item.map((i, k) => {
               const err = errorField === `${field.name}.${idx}.${i.name}` ? 'x' : '';
               const label = `${i.label}`;
-              if (i.type === 'select') return <Select key={i.name} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
-              if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
+              const cls = SPAN_CLASS[spans[k]];
+              if (i.type === 'select') return <Select key={i.name} className={cls} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
+              if (i.type === 'date') return <DateInput key={i.name} className={cls} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
               // A text or date-time cell is its own input type, as the same field is
               // outside a list, so a phone opens the keyboard it needs (letters for a
               // name or a note, the date and time picker for a booking).
               if (i.type === 'text') {
                 return (
-                  <Field key={i.name} label={label} error={err && t.checkValue}>
+                  <Field key={i.name} className={cls} label={label} error={err && t.checkValue}>
                     {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={i.maxLength || 80} placeholder={i.placeholder} value={row[i.name] || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => set(idx, i.name, e.target.value)} />}
                   </Field>
                 );
               }
               if (i.type === 'datetime-local' || i.type === 'time') {
                 return (
-                  <Field key={i.name} label={label} error={err && t.msg(i.type === 'time' ? 'invalid_time' : 'invalid_datetime')}>
+                  <Field key={i.name} className={cls} label={label} error={err && t.msg(i.type === 'time' ? 'invalid_time' : 'invalid_datetime')}>
                     {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type={i.type} value={row[i.name] || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => set(idx, i.name, e.target.value)} />}
                   </Field>
                 );
               }
-              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} inputMode={i.type === 'integer' ? 'numeric' : 'decimal'} />;
+              return <NumberInput key={i.name} className={cls} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} inputMode={i.type === 'integer' ? 'numeric' : 'decimal'} />;
             })}
           </div>
           <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={t.removeRow(idx + 1)} disabled={rows.length <= min} />
@@ -727,8 +735,12 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const shown = (f) => isShown(f, state);
   const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
   const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
+  // A list takes both columns of the form; the field left alone in the row
+  // before it takes the whole row too (form-layout.js). Counted on the fields
+  // shown in this state; the list is marked and the CSS widens that field.
+  const afterLone = listsAfterLoneField(basic);
   const render = (f) => (f.type === 'list'
-    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
+    ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} afterLone={afterLone.has(f.name)} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
   const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
   // An error on a whole list (a booking that ends before it starts) has no
