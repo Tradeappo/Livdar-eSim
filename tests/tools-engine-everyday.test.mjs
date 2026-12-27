@@ -107,7 +107,9 @@ test('localized results: keys, spans and years read in the page language', async
   assert.equal(show('moon-phase', 'en', 'phase'), 'First quarter');
   assert.notEqual(show('moon-phase', 'de', 'phase'), 'First quarter');
   assert.equal(show('age-calculator', 'en', 'ymd'), '36 years, 6 months, 2 days');
-  assert.equal(show('age-calculator', 'ko', 'ymd'), '36년 6개월 2일');
+  // An age counts its years with 세 in Korean (36세), a duration with 년.
+  assert.equal(show('age-calculator', 'ko', 'ymd'), '36세 6개월 2일');
+  assert.equal(show('age-calculator', 'ja', 'ymd'), '36歳6か月2日');
   assert.equal(show('japanese-era-converter', 'ja', 'western'), '1990');
   assert.equal(show('percentage-calculator', 'en', 'headline'), '12');
 });

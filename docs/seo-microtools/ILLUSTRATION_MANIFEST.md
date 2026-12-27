@@ -1631,6 +1631,7 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/kalkulator-dana-pensiun/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-tanggal/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-lembur/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
+| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (to be made) |
 | `/id/toolkit/cangkir-as-ke-kuart-as/` | cups-to-quarts | `public/toolkit/art/cups-to-quarts.webp` (to be made) |
 | `/id/toolkit/derajat-celsius-ke-kelvin/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/id/toolkit/galon-as-ke-kuart-as/` | gallons-to-quarts | `public/toolkit/art/gallons-to-quarts.webp` (to be made) |
@@ -1669,7 +1670,6 @@ Existing approved illustrations kept as they are: 13. New illustrations needed: 
 | `/id/toolkit/galon-as-ke-meter-kubik/` | gallons-to-cubic-meters | `public/toolkit/art/gallons-to-cubic-meters.webp` (to be made) |
 | `/id/toolkit/mililiter-ke-pint-as/` | ml-to-pints | `public/toolkit/art/ml-to-pints.webp` (to be made) |
 | `/id/toolkit/kilogram-ke-ons-amerika/` | kg-to-ounces | `public/toolkit/art/kg-to-ounces.webp` (to be made) |
-| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (to be made) |
 | `/id/toolkit/ekar-ke-hektare/` | acres-to-hectares | `public/toolkit/art/acres-to-hectares.webp` (to be made) |
 | `/id/toolkit/sentimeter-ke-milimeter/` | cm-to-mm | `public/toolkit/art/cm-to-mm.webp` (to be made) |
 | `/id/toolkit/gram-ke-kilogram/` | grams-to-kg | `public/toolkit/art/grams-to-kg.webp` (to be made) |

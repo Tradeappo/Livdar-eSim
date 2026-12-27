@@ -64,8 +64,10 @@ test('dew point: Magnus both ways, °C and °F', () => {
 
 test('speed, distance and time', () => {
   assert.equal(speedDistanceTime({ mode: 'time', unit: 'km', distance: 450, speed: 90 }).values.minutes, 300);
-  assert.equal(speedDistanceTime({ mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 }).values.speed, 66.67);
-  assert.equal(speedDistanceTime({ mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 }).values.distance, 270);
+  const mph = speedDistanceTime({ mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 }).values.speed;
+  assert.equal(mph.u, 'mph');
+  assert.ok(Math.abs(mph.n - 300 / 4.5) < 1e-9); // 66.67 mph on the page
+  assert.deepEqual(speedDistanceTime({ mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 }).values.distance, { n: 270, u: 'km' });
   assert.throws(() => speedDistanceTime({ mode: 'time', unit: 'km', distance: 10, speed: 0 }));
 });
 

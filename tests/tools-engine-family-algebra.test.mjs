@@ -309,7 +309,7 @@ test('big numbers: exact product, power, division with remainder', () => {
   assert.equal(v.result, '121,932,631,124,828,532,112,482,853,211,126,352,690');
   assert.equal(v.digits, 39);
   assert.equal(v.plain, '121932631124828532112482853211126352690');
-  assert.equal(v.scientific, '1.21932631124 x 10^38');
+  assert.equal(v.scientific, '1.21932631125 x 10^38'); // 12 significant digits, rounded: ...124|8
   const p = alBigNumber({ a: '2', op: 'power', b: '100' }).values;
   assert.equal(p.result, '1,267,650,600,228,229,401,496,703,205,376');
   assert.equal(p.digits, 31);

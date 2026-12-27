@@ -503,7 +503,7 @@ MP105,pyramid-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication B
 MP106,surface-area-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,19,pass
 MP107,angle-converter,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,19,pass
 MP108,circle-sector-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,20,pass
-MP109,arithmetic-sequence-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,0,work + areas,17,pass
+MP109,arithmetic-sequence-calculator,engine,APPROVED,everyday,low,en,,,,,WebApplication BreadcrumbList,0,work + areas,17,pass
 MP110,p-value-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,18,pass
 MP111,percentile-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,19,pass
 MP112,quartile-calculator,engine,APPROVED,everyday,low,en,,yes,,,WebApplication BreadcrumbList,2,work + areas,17,pass
@@ -738,7 +738,7 @@ QB011,millionaire-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB c
 QB012,lifetime-earnings-calculator,engine,APPROVED,work,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + areas,43,pass
 QB013,opportunity-cost-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + areas,74,pass
 QB014,dscr-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,move + work,25,pass
-QB015,arv-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + work,27,pass
+QB015,arv-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,move + work,27,pass
 QB016,actual-cash-value-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + areas,71,pass
 QB017,price-per-acre-calculator,engine,APPROVED,everyday,low,en,all ISO 4217 + ECB compare,yes,,,WebApplication BreadcrumbList,1,move + areas,39,pass
 QB018,money-change-calculator,engine,APPROVED,everyday,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,0,work + stay,10,pass
