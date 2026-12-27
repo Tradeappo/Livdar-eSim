@@ -704,3 +704,30 @@ test('bond-order-calculator: the molecular orbitals filled, unpaired electrons m
   // From bonding counts there are no orbitals to draw.
   assert.equal(run('bond-order-calculator', { mode: 'counts' }).values.figure, undefined);
 });
+
+test('wheel-offset-calculator: the two wheels in cross-section against the hub face', () => {
+  // 8 in ET45 to 9 in ET35: half widths 8 x 25.4 / 2 = 101.6 and 9 x 25.4 / 2 = 114.3 mm.
+  // Inside edges 101.6 + 45 = 146.6 and 114.3 + 35 = 149.3 mm from the hub face (2.7 mm inwards),
+  // outside edges 101.6 - 45 = 56.6 and 114.3 - 35 = 79.3 mm (22.7 mm outwards).
+  const t = tool('wheel-offset-calculator');
+  const f = run('wheel-offset-calculator').values.figure;
+  const [cur, nu] = f.shapes.filter((s) => s.type === 'rect');
+  near(cur.at[0], -146.6); near(cur.w, 203.2); near(nu.at[0], -149.3); near(nu.w, 228.6);
+  assert.ok(cur.at[1] > nu.at[1]); // the current wheel above the new one
+  const hub = f.shapes.find((s) => s.style === 'accent');
+  assert.equal(hub.from[0], 0); assert.equal(hub.to[0], 0);
+  const centres = f.shapes.filter((s) => s.style === 'dashed').map((s) => s.from[0]);
+  assert.deepEqual(centres, [-45, -35]); // each rim centreline its offset inboard of the hub face
+  const dims = f.shapes.filter((s) => s.type === 'dim').map((s) => s.label.value.n);
+  assert.deepEqual(dims, [146.6, 56.6, 149.3, 79.3]);
+  const m = figureModel(t.output.figure, f, en);
+  const texts = m.labels.map((l) => l.text);
+  for (const x of ['Inwards\n2.7 mm', 'Outwards\n22.7 mm', 'Hub face', 'Current', 'New', 'ET 45', 'ET 35']) assert.ok(texts.includes(x), x);
+  assert.match(m.aria, /Current: inside edge from the hub face: 146\.6 mm.*Inside edge towards the suspension: 2\.7 mm.*Outside edge outwards: 22\.7 mm/);
+  // Same width, ET40 to ET30: both edges move 10 mm outwards, the inside one away from the suspension.
+  const same = figureModel(t.output.figure, run('wheel-offset-calculator', { width1: 7.5, offset1: 40, width2: 7.5, offset2: 30 }).values.figure, en);
+  assert.equal(same.labels.filter((l) => l.text === 'Outwards\n10 mm').length, 2);
+  // No change at all.
+  const eq = figureModel(t.output.figure, run('wheel-offset-calculator', { width1: 8, offset1: 45, width2: 8, offset2: 45 }).values.figure, en);
+  assert.equal(eq.labels.filter((l) => l.text === 'Unchanged').length, 2);
+});
