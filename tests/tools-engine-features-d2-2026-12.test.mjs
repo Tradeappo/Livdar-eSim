@@ -224,3 +224,37 @@ test('chart fill between: the area between the first two series, whole or from o
   assert.equal(chartModel(chart({ kind: 'step', fill: 'between' }), { rows }, fmt, 'en').lines[0].area, '');
   assert.equal(chartModel(chart({ kind: 'scatter', fill: 'between' }), { rows }, fmt, 'en').lines[0].area, '');
 });
+
+// chart.js, a point mark: a dot at (x, y) with its name, also in the text alternative.
+test('chart point mark: a dot with its name and coordinates, placed off the data', () => {
+  const chart = (marks, rows = 'rows') => ({ label: 'Curve', path: rows, kind: 'line', x: { path: 'x', label: 'x', format: 'num2' }, series: [{ path: 'y', label: 'Curve', format: 'num2' }], marks });
+  const sq = [0, 1, 2, 3, 4].map((x) => ({ x, y: x * x }));
+  const fmt = fmtIn('en');
+  const focus = { axis: 'point', path: 'fx', yPath: 'fy', label: 'Focus' };
+  // Without a point mark the model has no points (charts drawn before are unchanged).
+  assert.equal('points' in chartModel(chart([{ path: 'fx', label: 'x mark' }]), { rows: sq, fx: 1 }, fmt, 'en'), false);
+  // The point at (1, 20) widens y to 0 to 20; x 0 to 4 is 250 a unit, y 50 a unit.
+  let m = chartModel(chart([focus]), { rows: sq, fx: 1, fy: 20 }, fmt, 'en');
+  assert.deepEqual(m.yTicks.map((t) => t.v), [0, 5, 10, 15, 20]);
+  assert.deepEqual(m.marks, [], 'a point is not an x or y mark');
+  assert.equal(m.points.length, 1);
+  // At the top of the plot the name cannot go above: below and to the right, clear of the curve.
+  assert.deepEqual(m.points[0], { path: 'fx', axis: 'point', d: 'M250 0h0', left: 25, top: 0, h: 'right', v: 'below', text: 'Focus: (1, 20)' });
+  assert.match(m.aria, /\. Focus: \(1, 20\)\.$/);
+  // One coordinate only, in its own format; a value with a unit keeps it.
+  m = chartModel(chart([{ ...focus, show: 'x' }, { axis: 'point', path: 'gx', yPath: 'gy', label: 'Top', show: 'y', yFormat: 'qty' }]), { rows: sq, fx: 1, fy: 20, gx: 4, gy: { n: 16, u: 'm' } }, fmt, 'en');
+  assert.deepEqual(m.points.map((p) => p.text), ['Focus: 1', 'Top: 16 m']);
+  // A decimal comma: the coordinates are parted by a semicolon.
+  m = chartModel(chart([focus]), { rows: sq, fx: 1.5, fy: 2.5 }, fmtIn('de'), 'de');
+  assert.equal(m.points[0].text, 'Focus: (1,5; 2,5)');
+  // Outside the x range, or without a value: not drawn, not in the text, y not widened.
+  m = chartModel(chart([focus]), { rows: sq, fx: 5, fy: 40 }, fmt, 'en');
+  assert.deepEqual(m.points, []);
+  assert.deepEqual(m.yTicks.map((t) => t.v), [0, 4, 8, 12, 16]);
+  assert.doesNotMatch(m.aria, /Focus/);
+  assert.deepEqual(chartModel(chart([focus]), { rows: sq, fx: 1, fy: null }, fmt, 'en').points, []);
+  // Off the data: on y = x from (0, 0) to (4, 4), the name of the point (2, 3) would
+  // cross the line above and to the right, so it goes above and to the left.
+  m = chartModel(chart([{ ...focus, label: 'P' }]), { rows: [{ x: 0, y: 0 }, { x: 4, y: 4 }], fx: 2, fy: 3 }, fmt, 'en');
+  assert.deepEqual([m.points[0].h, m.points[0].v, m.points[0].text], ['left', 'above', 'P: (2, 3)']);
+});
