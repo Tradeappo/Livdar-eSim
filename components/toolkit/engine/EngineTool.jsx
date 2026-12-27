@@ -30,6 +30,7 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { ENGINE_WIDGETS } from './widgets.jsx';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -392,11 +393,33 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
-// A table of rows the engine computed, in a region that scrolls sideways from
-// the keyboard. output.table is the tool's main table; output.schedule =
-// { path, label, columns } is a second one under it (a loan's yearly schedule
-// beside its comparison of terms), shown with its label as a caption and left
-// out when it has no rows.
+// A result table. A column marked `hideEmpty` is left out when no row has a
+// value in it, and so is a whole table marked `hideEmpty` that has no rows; a
+// column with `labelPath` takes its heading from the values (formatted with
+// `labelFormat`), so a grid can name the rates it shows.
+const tableRows = (table, values) => pick(values, table.path) || [];
+const tableShown = (table, values) => !table.hideEmpty || tableRows(table, values).length > 0;
+function ResultTable({ table, values, fv, label }) {
+  const rows = tableRows(table, values);
+  const columns = table.columns.filter((c) => !c.hideEmpty || rows.some((r) => r?.[c.path] != null));
+  const head = (c) => (c.labelPath && pick(values, c.labelPath) != null ? fv(c.labelFormat || 'text', pick(values, c.labelPath)) : c.label);
+  return (
+    <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
+      <table className="tk-engine-table">
+        <thead><tr>{columns.map((c) => <th key={c.path} scope="col">{head(c)}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i}>{columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// output.schedule = { path, label, columns }: a second table under the main
+// one (a loan's yearly schedule beside its comparison of terms), shown with its
+// label as a caption and left out when it has no rows.
 function EngineTable({ spec, rows, fv, label, caption }) {
   return (
     <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
@@ -435,8 +458,14 @@ function ResultView({ tool, result, t, hidden = false }) {
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.chart ? <ChartView chart={o.chart} values={values} fv={fv} lang={t.lang} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
-      {o.table ? <EngineTable spec={o.table} rows={pick(values, o.table.path) || []} fv={fv} label={o.table.label || tool.name} /> : null}
+      {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
       {o.schedule && (pick(values, o.schedule.path) || []).length ? <EngineTable spec={o.schedule} rows={pick(values, o.schedule.path)} fv={fv} label={o.schedule.label} caption={o.schedule.label} /> : null}
+      {(o.tables || []).filter((tb) => tableShown(tb, values)).map((tb) => (
+        <figure key={tb.path} className="tk-engine-bars">
+          <figcaption>{tb.label}</figcaption>
+          <ResultTable table={tb} values={values} fv={fv} label={tb.label} />
+        </figure>
+      ))}
       {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
       {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
       {result.assumptions.length ? (
@@ -551,6 +580,8 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   }, [result]);
 
   const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
+  // A tool's own control (widgets.jsx) writes several fields at once.
+  const setFields = (kind) => (patch) => { touch(kind); setState((s) => ({ ...s, ...patch })); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
   // `showWhen: { field, in: [...] }` shows an input only while another input
@@ -581,6 +612,10 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     <div className="tk-tool tk-engine" ref={box} aria-busy={settled ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
+        {(tool.widgets || []).map((w) => {
+          const Widget = ENGINE_WIDGETS[w.kind];
+          return Widget ? <Widget key={w.kind} widget={w} state={state} onFields={setFields(w.kind)} lang={t.lang || 'en'} /> : null;
+        })}
         {advanced.length ? (
           <details className="tk-more" ref={more}>
             <summary>{t.moreOptions}</summary>

@@ -2934,7 +2934,7 @@
       "category": "transport",
       "family": "driving",
       "engine": "BUDGET",
-      "function": "presetBudget",
+      "function": "roadTripBudget",
       "riskClass": "low",
       "name": "Road Trip Budget",
       "title": "Road Trip Budget Calculator: Total and per Person | LIVDAR",
@@ -2955,7 +2955,32 @@
           "advanced": false
         },
         {
+          "name": "fuelFrom",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "fuel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "economyUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "economy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuelPrice",
           "type": "number",
           "advanced": false
         },
@@ -3000,7 +3025,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "nistUnits"
+      ],
       "cta": "move",
       "related": [
         "road-trip-fuel-cost-calculator",
@@ -4546,7 +4573,10 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "uhaulFleet",
+        "nistUnits"
+      ],
       "cta": "areas",
       "related": [
         "quote-comparison-calculator",
@@ -4680,6 +4710,11 @@
           "name": "standing",
           "type": "number",
           "advanced": true
+        },
+        {
+          "name": "compare",
+          "type": "list",
+          "advanced": false
         },
         {
           "name": "currency",
@@ -6624,9 +6659,31 @@
           "name": "maxHours",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "economy",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "economyUnit",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "fuelPrice",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "nistUnits"
+      ],
       "cta": "move",
       "related": [
         "emergency-contact-card-generator",
@@ -9060,6 +9117,21 @@
           "name": "extra",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "others",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "strategy",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "targetMonths",
+          "type": "integer",
+          "advanced": true
         },
         {
           "name": "currency",
@@ -27762,6 +27834,11 @@
           "advanced": false
         },
         {
+          "name": "df2",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "tail",
           "type": "select",
           "advanced": false
@@ -40221,6 +40298,16 @@
           "advanced": false
         },
         {
+          "name": "gridRateStep",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "gridGrowthStep",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -44624,6 +44711,11 @@
           "name": "hem",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "fabric",
+          "type": "number",
+          "advanced": false
         }
       ],
       "sourceIds": [],
@@ -46331,9 +46423,22 @@
           "name": "waste",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "mix",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bag",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "bisIs10067",
+        "usArmyFm5428"
+      ],
       "cta": "areas",
       "related": [
         "concrete-block-calculator",
@@ -46793,7 +46898,9 @@
           "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "ewebGenerator"
+      ],
       "cta": "areas",
       "related": [
         "watt-hour-calculator",
@@ -48136,6 +48243,11 @@
         },
         {
           "name": "hammock",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sit",
           "type": "number",
           "advanced": false
         }
@@ -49493,9 +49605,21 @@
           "name": "format",
           "type": "select",
           "advanced": false
+        },
+        {
+          "name": "platform",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "codec",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "youtubeLiveEncoder"
+      ],
       "cta": "work",
       "related": [
         "video-file-size-calculator",
@@ -49860,13 +49984,28 @@
           "advanced": false
         },
         {
+          "name": "floorMat",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "floor",
           "type": "number",
           "advanced": false
         },
         {
+          "name": "ceilingMat",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "ceiling",
           "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wallsMat",
+          "type": "select",
           "advanced": false
         },
         {
@@ -49878,9 +50017,16 @@
           "name": "target",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "band",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "ufc345001"
+      ],
       "cta": "work",
       "related": [
         "speaker-box-calculator",
@@ -50378,6 +50524,11 @@
           "name": "lossAfter",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "points",
+          "type": "list",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -52080,6 +52231,11 @@
       "title": "Antipode Calculator: Opposite Side of the Earth | LIVDAR",
       "inputs": [
         {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "lat",
           "type": "number",
           "advanced": false
@@ -52088,9 +52244,17 @@
           "name": "lon",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "place",
+          "type": "place",
+          "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "geonames",
+        "ourairports"
+      ],
       "cta": "pulse",
       "related": [
         "flight-distance-calculator",
@@ -54082,6 +54246,11 @@
           "advanced": false
         },
         {
+          "name": "pack",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -54527,6 +54696,11 @@
       "title": "Deadweight Loss Calculator: Tax on Supply and Demand | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "a",
           "type": "number",
           "advanced": false
@@ -54548,6 +54722,41 @@
         },
         {
           "name": "tax",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ceiling",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "floor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "subsidy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "priceBefore",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qtyBefore",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "priceAfter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qtyAfter",
           "type": "number",
           "advanced": false
         },

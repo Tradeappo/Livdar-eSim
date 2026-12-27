@@ -9,6 +9,8 @@ import { ENGINES, k2sSaturationPressure, K2S_SIEVES, K2S_ISO273, K2S_LY } from '
 import { TOOLS, ART } from '../lib/tools-engine/families/k2sci/tools.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
+import { readFileSync } from 'node:fs';
+import { placeIndex } from '../lib/tools-engine/places.js';
 
 const RAW = ENGINES.EVERYDAY;
 const E = Object.fromEntries(Object.entries(RAW).map(([k, fn]) => [k, (input) => fn(input).values]));
@@ -27,6 +29,9 @@ const finite = (v) => {
   }
 };
 
+// The antipode calculator searches the place index, as on its page.
+const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
+
 test('k2sci: thirteen HOLD tools, batch 36, ids QS001 to QS013, art for each, gate passes', () => {
   const tools = TOOLS();
   assert.equal(tools.length, 13);
@@ -37,7 +42,7 @@ test('k2sci: thirteen HOLD tools, batch 36, ids QS001 to QS013, art for each, ga
     assert.equal(t.family, 'k2sci');
     assert.ok(RAW[t.fn], `${t.slug} engine`);
     assert.ok(ART[t.slug], `${t.slug} art`);
-    assert.deepEqual(checkTool(engineToolBySlug(t.slug)).failed, [], t.slug);
+    assert.deepEqual(checkTool(engineToolBySlug(t.slug), t.needsPlaces ? { places } : {}).failed, [], t.slug);
   }
 });
 
