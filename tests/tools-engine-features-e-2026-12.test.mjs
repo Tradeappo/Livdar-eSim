@@ -396,3 +396,15 @@ test('roof-truss-calculator: chords, webs, rise and overhang to scale, labelled'
   assert.equal(post.length, 1);
   nearPt(post[0].from, [4, 0]); nearPt(post[0].to, [4, 1.3333]);
 });
+
+test('roof-truss-calculator: a truss too low to hold the rise label gets it above the peak', () => {
+  // 24 ft at 6 in 12: rise 6 ft, a quarter of the span, so the label sits on the centre line.
+  const tall = run('roof-truss-calculator').values.figure;
+  assert.ok(Array.isArray(labelOf(tall, 'rise').on) && !labelOf(tall, 'rise').leader);
+  // 8 m at 4 in 12: rise 1.333 m, a sixth of the span; the king post label is above the peak
+  // (higher than 1.333 m), with a leader from the post.
+  const low = run('roof-truss-calculator', { type: 'kingpost', unit: 'm', span: 8, pitch: 4, overhang: 0.4, buildingLength: 12, spacing: 0.6 }).values.figure;
+  const post = labelOf(low, 'post');
+  assert.ok(post.leader && post.at[1] > 1.3333);
+  nearPt(post.leader, [4, 0.8]);
+});
