@@ -262,6 +262,30 @@ test('chart point mark: a dot with its name and coordinates, placed off the data
   assert.deepEqual([m.points[0].h, m.points[0].v, m.points[0].text], ['left', 'above', 'P: (2, 3)']);
 });
 
+// chart.js, a point shown by its value alone, and names kept off the other dots.
+test('chart point mark: shown by its value alone, the name kept for the text alternative; off the other dots', () => {
+  const chart = (marks) => ({ label: 'Line', path: 'rows', kind: 'line', x: { path: 'x', label: 'x', format: 'num2' }, series: [{ path: 'y', label: 'Line', format: 'num2' }], marks });
+  // A line along the top, y = 20, on x 0 to 10: the y axis runs from 0 to 20.
+  const flat = Array.from({ length: 11 }, (_, x) => ({ x, y: 20 }));
+  const fmt = fmtIn('en');
+  const a = { axis: 'point', path: 'ax', yPath: 'ay', label: 'Price A', show: 'y', valueOnly: true, yFormat: 'money' };
+  const b = { ...a, path: 'bx', yPath: 'by', label: 'Price B' };
+  // A (5, 10) and B (6, 12), in the middle of the plot.
+  const m = chartModel(chart([a, b]), { rows: flat, ax: 5, ay: 10, bx: 6, by: 12 }, (f, v) => formatValue(f, v, { currency: 'EUR' }), 'en');
+  assert.deepEqual(m.yTicks.map((t) => t.v), [0, 5, 10, 15, 20]);
+  assert.deepEqual(m.points.map((p) => [p.text, p.aria]), [['€10.00', 'Price A: €10.00'], ['€12.00', 'Price B: €12.00']]);
+  assert.match(m.aria, /\. Price A: €10\.00\. Price B: €12\.00\.$/);
+  // Above and to the right of A is B's dot, so A's value goes above and to the
+  // left; B's goes above and to the right, its first choice.
+  assert.deepEqual(m.points.map((p) => [p.h, p.v]), [['left', 'above'], ['right', 'above']]);
+  // Alone, A's value goes above and to the right.
+  assert.deepEqual([chartModel(chart([a]), { rows: flat, ax: 5, ay: 10 }, fmt, 'en').points[0]].map((p) => [p.h, p.v]), [['right', 'above']]);
+  // Without valueOnly the name is on the plot and there is no separate text.
+  const n = chartModel(chart([{ ...a, valueOnly: undefined }]), { rows: flat, ax: 5, ay: 10 }, fmt, 'en');
+  assert.equal('aria' in n.points[0], false);
+  assert.equal(n.points[0].text, 'Price A: €10.00');
+});
+
 // chart.js, labelPath: a chart or a series named from the result values.
 test('chart label paths: the caption and a series named by the result, the label when missing', () => {
   const chart = { label: 'Curve with the part below shaded', labelPath: 'cap', labelFormat: 'term', path: 'rows', kind: 'area', x: { path: 'x', label: 'x', format: 'num2' }, series: [{ path: 'a', label: 'Below, shaded', labelPath: 'on', labelFormat: 'term', format: 'num2' }, { path: 'b', label: 'Above', format: 'num2' }] };
