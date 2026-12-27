@@ -48,7 +48,7 @@ T0199,fire-calculator,FIRE Number,APPROVED,low,yes,1,0,yes,,8,8,en,missing,appro
 T0302,date-calculator,Add to a Date,APPROVED,low,yes,2,0,,yes,8,12,en de es fr id it ja pl pt,missing,approved illustration; final preview check
 T0031,power-bank-wh-calculator,Power Bank Wh,APPROVED,low,yes,2,1,,,8,10,en,missing,approved illustration; final preview check
 T0028,baggage-size-calculator,Baggage Size,APPROVED,low,yes,1,0,,yes,8,12,en de es pl pt,missing,approved illustration; final preview check
-T0041,road-trip-budget-calculator,Road Trip Budget,APPROVED,low,yes,1,0,yes,,8,8,en,missing,approved illustration; final preview check
+T0041,road-trip-budget-calculator,Road Trip Budget,APPROVED,low,yes,2,1,yes,,8,8,en,missing,approved illustration; final preview check
 T0335,cruise-budget-calculator,Cruise Budget,APPROVED,low,yes,1,0,yes,,2,2,en,missing,approved illustration; final preview check
 T0114,destination-wedding-budget-calculator,Destination Wedding Budget,APPROVED,low,yes,1,0,yes,,3,3,en,missing,approved illustration; final preview check
 T0126,relocation-budget-calculator,Relocation Budget,APPROVED,low,yes,2,0,yes,,8,11,en,missing,approved illustration; final preview check
@@ -73,9 +73,9 @@ T0093,savings-goal-calculator,Savings Goal,APPROVED,low,yes,1,0,yes,,8,16,en id 
 T0124,travel-budget-pace-calculator,Budget Pace,APPROVED,low,yes,2,0,yes,,8,8,en,missing,approved illustration; final preview check
 T0133,quote-comparison-calculator,Quote Comparison,APPROVED,low,yes,1,0,yes,,8,4,en,missing,approved illustration; final preview check
 T0147,city-comparison-scorecard,City Scorecard,APPROVED,low,yes,1,0,,,8,5,en,missing,approved illustration; final preview check
-T0129,moving-volume-calculator,Moving Volume,APPROVED,low,yes,2,0,,yes,8,16,en de,missing,approved illustration; final preview check
+T0129,moving-volume-calculator,Moving Volume,APPROVED,low,yes,2,2,,yes,8,16,en de,missing,approved illustration; final preview check
 T0138,rent-vs-buy-calculator,Rent vs Buy,APPROVED,low,yes,1,0,yes,,8,13,en,missing,approved illustration; final preview check
-T0144,heating-cost-calculator,Heating Cost,APPROVED,low,yes,2,0,yes,,8,9,en,missing,approved illustration; final preview check
+T0144,heating-cost-calculator,Heating Cost,APPROVED,low,yes,3,0,yes,,8,9,en,missing,approved illustration; final preview check
 T0153,inflation-calculator,Inflation,APPROVED,low,yes,1,0,yes,,8,16,en de es fr id pl pt,missing,approved illustration; final preview check
 T0171,job-offer-comparison,Job Offer Comparison,APPROVED,low,yes,1,0,yes,,8,5,en,missing,approved illustration; final preview check
 T0185,contractor-vs-employee-calculator,Contractor vs Employee,APPROVED,low,yes,1,0,yes,,8,6,en,missing,approved illustration; final preview check
@@ -85,7 +85,7 @@ T0317,pack-weight-calculator,Pack Weight,APPROVED,low,yes,2,0,,,8,11,en,missing,
 T0329,travel-data-usage-calculator,Travel Data Usage,APPROVED,low,yes,1,0,,,8,8,en,missing,approved illustration; final preview check
 T0005,airport-information-lookup,Airport Information,APPROVED,low,yes,2,3,,,8,8,en,missing,approved illustration; final preview check
 T0020,total-travel-time-calculator,Total Travel Time,APPROVED,low,yes,1,0,,,8,8,en,missing,approved illustration; final preview check
-T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,1,0,,yes,8,9,en,missing,approved illustration; final preview check
+T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,2,1,yes,yes,8,9,en,missing,approved illustration; final preview check
 T0078,bike-commute-savings-calculator,Bike Commute Savings,APPROVED,low,yes,2,0,yes,,8,9,en,missing,approved illustration; final preview check
 T0122,vat-refund-calculator,VAT Refund,APPROVED,low,yes,2,0,yes,,8,11,en,missing,approved illustration; final preview check
 T0183,travel-expense-report-calculator,Travel Expense Report,APPROVED,low,yes,1,0,yes,,8,5,en,missing,approved illustration; final preview check
@@ -124,7 +124,7 @@ G0003,prorated-rent-calculator,Prorated Rent Calculator,APPROVED,low,yes,2,0,yes
 G0004,sleep-cycle-calculator,Sleep Cycle Calculator,APPROVED,low,yes,3,0,,,8,4,en de es fr ko pl pt,missing,approved illustration; final preview check
 H0001,bra-size-calculator,Bra Size Calculator,APPROVED,low,yes,2,0,,yes,8,9,en de es fr ja pl,missing,approved illustration; final preview check
 H0002,roi-calculator,ROI Calculator,APPROVED,low,yes,2,0,yes,,8,19,en de fr it pt,missing,approved illustration; final preview check
-H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,2,0,yes,,8,11,en,missing,approved illustration; final preview check
+H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,3,0,yes,,8,11,en,missing,approved illustration; final preview check
 I0001,time-calculator,Time Calculator,APPROVED,low,yes,2,0,,,8,14,en de es fr it pl pt,missing,approved illustration; final preview check
 I0002,military-time-converter,24-Hour Clock Converter,APPROVED,low,yes,2,0,,,8,4,en,missing,approved illustration; final preview check
 I0003,pace-calculator,Pace Calculator,APPROVED,low,yes,2,0,,yes,8,15,en de es fr it ja pl pt,missing,approved illustration; final preview check
@@ -490,7 +490,7 @@ MP106,surface-area-calculator,Surface Area Calculator,APPROVED,low,yes,3,1,,yes,
 MP107,angle-converter,Angle Converter,APPROVED,low,yes,3,0,,yes,8,7,en,missing,approved illustration; final preview check
 MP108,circle-sector-calculator,Circle Sector Calculator,APPROVED,low,yes,3,1,,yes,8,8,en,missing,approved illustration; final preview check
 MP109,arithmetic-sequence-calculator,Arithmetic Sequence Calculator,APPROVED,low,yes,3,0,,,8,5,en,missing,approved illustration; final preview check
-MP110,p-value-calculator,P-Value Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
+MP110,p-value-calculator,P-Value Calculator,APPROVED,low,yes,5,0,,,8,7,en,missing,approved illustration; final preview check
 MP111,percentile-calculator,Percentile Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
 MP112,quartile-calculator,Quartile Calculator,APPROVED,low,yes,3,0,,,8,4,en,missing,approved illustration; final preview check
 MP113,ellipse-calculator,Ellipse Calculator,APPROVED,low,yes,3,1,,yes,8,8,en,missing,approved illustration; final preview check
@@ -807,7 +807,7 @@ QG004,french-drain-calculator,French Drain Calculator,APPROVED,low,yes,3,0,,,8,7
 QG005,glass-weight-calculator,Glass Weight Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
 QG006,hexagon-quilt-calculator,Hexagon Quilt Calculator,APPROVED,low,yes,3,0,,yes,8,6,en,missing,approved illustration; final preview check
 QG007,ice-and-water-shield-calculator,Ice and Water Shield Calculator,APPROVED,low,yes,3,0,,,8,5,en,missing,approved illustration; final preview check
-QG008,mortar-calculator,Mortar Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
+QG008,mortar-calculator,Mortar Calculator,APPROVED,low,yes,3,2,,,8,8,en,missing,approved illustration; final preview check
 QG009,miter-angle-calculator,Miter Angle Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
 QG010,picture-frame-calculator,Picture Frame Calculator,APPROVED,low,yes,3,0,,yes,8,6,en,missing,approved illustration; final preview check
 QG011,log-weight-calculator,Log Weight Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
@@ -815,7 +815,7 @@ QG012,pallet-calculator,Pallet Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,
 QG013,heat-loss-calculator,Heat Loss Calculator,APPROVED,low,yes,2,0,,,8,9,en,missing,approved illustration; final preview check
 QG014,mixed-air-temperature-calculator,Mixed Air Temperature Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
 QG015,lighting-calculator,Lighting Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
-QG016,generator-wattage-calculator,Generator Wattage Calculator,APPROVED,low,yes,2,0,,,8,6,en,missing,approved illustration; final preview check
+QG016,generator-wattage-calculator,Generator Wattage Calculator,APPROVED,low,yes,2,1,,,8,6,en,missing,approved illustration; final preview check
 QH001,led-resistor-calculator,LED Resistor Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
 QH002,pcb-trace-width-calculator,PCB Trace Width Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
 QH003,pi-attenuator-calculator,Pi Attenuator Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
@@ -867,14 +867,14 @@ QK014,shoelace-length-calculator,Shoelace Length Calculator,APPROVED,low,yes,3,0
 QL001,raid-calculator,RAID Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
 QL002,uptime-calculator,Uptime Calculator,APPROVED,low,yes,3,0,,,8,5,en,missing,approved illustration; final preview check
 QL003,video-file-size-calculator,Video File Size Calculator,APPROVED,low,yes,3,0,,,8,10,en,missing,approved illustration; final preview check
-QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
+QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,APPROVED,low,yes,4,1,,,8,7,en,missing,approved illustration; final preview check
 QL005,time-lapse-calculator,Time Lapse Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
 QL006,reverse-text-generator,Reverse Text Generator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
 QL007,sentence-case-converter,Sentence Case Converter,APPROVED,low,yes,3,0,,,8,7,en,missing,approved illustration; final preview check
 QL008,words-per-minute-calculator,Words per Minute Calculator,APPROVED,low,yes,4,0,,,8,5,en,missing,approved illustration; final preview check
 QL009,speaker-box-calculator,Speaker Box Calculator,APPROVED,low,yes,3,0,,yes,8,8,en,missing,approved illustration; final preview check
 QL010,port-length-calculator,Port Length Calculator,APPROVED,low,yes,3,0,,yes,8,6,en,missing,approved illustration; final preview check
-QL011,reverberation-time-calculator,Reverberation Time Calculator,APPROVED,low,yes,3,0,,,8,5,en,missing,approved illustration; final preview check
+QL011,reverberation-time-calculator,Reverberation Time Calculator,APPROVED,low,yes,4,1,,,8,5,en,missing,approved illustration; final preview check
 QL012,streaming-royalties-calculator,Streaming Royalties Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,missing,approved illustration; final preview check
 QM001,spindle-speed-calculator,Spindle Speed Calculator,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
 QM002,thread-pitch-calculator,Thread Pitch Calculator,APPROVED,low,yes,3,0,,,8,10,en,missing,approved illustration; final preview check
@@ -916,7 +916,7 @@ QR013,egg-boiling-time-calculator,Egg Boiling Time Calculator,APPROVED,low,yes,3
 QR014,gallons-per-square-foot-calculator,Gallons per Square Foot Calculator,APPROVED,low,yes,2,0,,,8,5,en,missing,approved illustration; final preview check
 QR015,half-square-triangle-calculator,Half Square Triangle Calculator,APPROVED,low,yes,3,0,,yes,8,8,en,missing,approved illustration; final preview check
 QS001,speed-of-light-calculator,Speed of Light Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
-QS002,antipode-calculator,Antipode Calculator,APPROVED,low,yes,3,0,,,8,6,en,missing,approved illustration; final preview check
+QS002,antipode-calculator,Antipode Calculator,APPROVED,low,yes,4,2,,,8,6,en,missing,approved illustration; final preview check
 QS003,cell-doubling-time-calculator,Cell Doubling Time Calculator,APPROVED,low,yes,2,0,,,8,9,en,missing,approved illustration; final preview check
 QS004,countersink-depth-calculator,Countersink Depth Calculator,APPROVED,low,yes,2,0,,yes,8,8,en,missing,approved illustration; final preview check
 QS005,natural-gas-converter,Natural Gas Converter,APPROVED,low,yes,3,0,,,8,8,en,missing,approved illustration; final preview check
@@ -964,7 +964,7 @@ QO011,sales-commission-calculator,Sales Commission Calculator,APPROVED,low,yes,2
 QO012,hhi-calculator,HHI Calculator,APPROVED,low,yes,2,0,,,8,7,en,missing,approved illustration; final preview check
 QO013,occupancy-rate-calculator,Occupancy Rate Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,missing,approved illustration; final preview check
 QO014,attrition-rate-calculator,Attrition Rate Calculator,APPROVED,low,yes,2,0,,,8,9,en,missing,approved illustration; final preview check
-QO015,deadweight-loss-calculator,Deadweight Loss Calculator,APPROVED,low,yes,2,0,yes,,8,7,en,missing,approved illustration; final preview check
+QO015,deadweight-loss-calculator,Deadweight Loss Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,missing,approved illustration; final preview check
 QO016,economic-profit-calculator,Economic Profit Calculator,APPROVED,low,yes,2,0,yes,,8,8,en,missing,approved illustration; final preview check
 QO017,ending-inventory-calculator,Ending Inventory Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,missing,approved illustration; final preview check
 QO018,gini-coefficient-calculator,Gini Coefficient Calculator,APPROVED,low,yes,2,0,,,8,8,en,missing,approved illustration; final preview check

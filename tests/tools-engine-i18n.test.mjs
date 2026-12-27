@@ -81,7 +81,12 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       for (const m of o.chart.marks || []) assert.ok(t.chart?.marks?.[m.path], `${where} chart mark ${m.path}`);
       if (o.chart.fit) assert.ok(t.chart?.fit, `${where} chart fit`);
     }
+    for (const tb of o.tables || []) {
+      assert.ok(t.tableLabels?.[tb.path], `${where} table ${tb.path}`);
+      for (const c of tb.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    }
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
+    for (const w of base.widgets || []) for (const k of Object.keys(w.labels || {})) assert.ok(t.widgets?.[w.kind]?.[k], `${where} control ${w.kind} ${k}`);
   }
 });
 

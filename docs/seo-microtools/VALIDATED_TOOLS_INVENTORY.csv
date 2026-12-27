@@ -50,7 +50,7 @@ T0199,fire-calculator,FIRE Number,COMPENSATION,fireTarget,APPROVED,low,true,,tru
 T0302,date-calculator,Add to a Date,CALENDAR,dateAdd,APPROVED,low,true,,true,
 T0031,power-bank-wh-calculator,Power Bank Wh,BUDGET,powerBank,APPROVED,low,true,,true,iataLithium
 T0028,baggage-size-calculator,Baggage Size,BUDGET,bagSize,APPROVED,low,true,,true,
-T0041,road-trip-budget-calculator,Road Trip Budget,BUDGET,presetBudget,APPROVED,low,true,,true,
+T0041,road-trip-budget-calculator,Road Trip Budget,BUDGET,roadTripBudget,APPROVED,low,true,,true,nistUnits
 T0335,cruise-budget-calculator,Cruise Budget,BUDGET,presetBudget,APPROVED,low,true,,true,
 T0114,destination-wedding-budget-calculator,Destination Wedding Budget,BUDGET,presetBudget,APPROVED,low,true,,true,
 T0126,relocation-budget-calculator,Relocation Budget,BUDGET,presetBudget,APPROVED,low,true,,true,
@@ -75,7 +75,7 @@ T0093,savings-goal-calculator,Savings Goal,BUDGET,savingsGoal,APPROVED,low,true,
 T0124,travel-budget-pace-calculator,Budget Pace,BUDGET,budgetPace,APPROVED,low,true,,true,
 T0133,quote-comparison-calculator,Quote Comparison,COMPARE,compareQuotes,APPROVED,low,true,,true,
 T0147,city-comparison-scorecard,City Scorecard,COMPARE,decisionMatrix,APPROVED,low,true,,true,
-T0129,moving-volume-calculator,Moving Volume,HOUSING,movingVolume,APPROVED,low,true,,true,
+T0129,moving-volume-calculator,Moving Volume,HOUSING,movingVolume,APPROVED,low,true,,true,uhaulFleet nistUnits
 T0138,rent-vs-buy-calculator,Rent vs Buy,HOUSING,rentVsBuy,APPROVED,low,true,,true,
 T0144,heating-cost-calculator,Heating Cost,BUDGET,heatingCost,APPROVED,low,true,,true,
 T0153,inflation-calculator,Inflation,COMPENSATION,inflation,APPROVED,low,true,,true,
@@ -87,7 +87,7 @@ T0317,pack-weight-calculator,Pack Weight,BUDGET,packWeight,APPROVED,low,true,,tr
 T0329,travel-data-usage-calculator,Travel Data Usage,BUDGET,dataUsage,APPROVED,low,true,,true,
 T0005,airport-information-lookup,Airport Information,GEO,airportInfo,APPROVED,low,true,,true,ourairports geonames iana-tz
 T0020,total-travel-time-calculator,Total Travel Time,TIME,journeyTime,APPROVED,low,true,,true,
-T0065,road-trip-planner,Road Trip Planner,DURATION,roadTripPlan,APPROVED,low,true,,true,
+T0065,road-trip-planner,Road Trip Planner,DURATION,roadTripPlan,APPROVED,low,true,,true,nistUnits
 T0078,bike-commute-savings-calculator,Bike Commute Savings,MOBILITY_COST,bikeSavings,APPROVED,low,true,,true,
 T0122,vat-refund-calculator,VAT Refund,BUDGET,vatRefund,APPROVED,low,true,,true,
 T0183,travel-expense-report-calculator,Travel Expense Report,BUDGET,expenseReport,APPROVED,low,true,,true,
@@ -821,7 +821,7 @@ QG004,french-drain-calculator,French Drain Calculator,EVERYDAY,j3hFrenchDrain,AP
 QG005,glass-weight-calculator,Glass Weight Calculator,EVERYDAY,j3hGlassWeight,APPROVED,low,true,,true,
 QG006,hexagon-quilt-calculator,Hexagon Quilt Calculator,EVERYDAY,j3hHexQuilt,APPROVED,low,true,,true,
 QG007,ice-and-water-shield-calculator,Ice and Water Shield Calculator,EVERYDAY,j3hIceWater,APPROVED,low,true,,true,
-QG008,mortar-calculator,Mortar Calculator,EVERYDAY,j3hMortar,APPROVED,low,true,,true,
+QG008,mortar-calculator,Mortar Calculator,EVERYDAY,j3hMortar,APPROVED,low,true,,true,bisIs10067 usArmyFm5428
 QG009,miter-angle-calculator,Miter Angle Calculator,EVERYDAY,j3hMiter,APPROVED,low,true,,true,
 QG010,picture-frame-calculator,Picture Frame Calculator,EVERYDAY,j3hFrame,APPROVED,low,true,,true,
 QG011,log-weight-calculator,Log Weight Calculator,EVERYDAY,j3hLog,APPROVED,low,true,,true,
@@ -829,7 +829,7 @@ QG012,pallet-calculator,Pallet Calculator,EVERYDAY,j3hPallet,APPROVED,low,true,,
 QG013,heat-loss-calculator,Heat Loss Calculator,EVERYDAY,j3hHeatLoss,APPROVED,low,true,,true,
 QG014,mixed-air-temperature-calculator,Mixed Air Temperature Calculator,EVERYDAY,j3hMixedAir,APPROVED,low,true,,true,
 QG015,lighting-calculator,Lighting Calculator,EVERYDAY,j3hLighting,APPROVED,low,true,,true,
-QG016,generator-wattage-calculator,Generator Wattage Calculator,EVERYDAY,j3hGenerator,APPROVED,low,true,,true,
+QG016,generator-wattage-calculator,Generator Wattage Calculator,EVERYDAY,j3hGenerator,APPROVED,low,true,,true,ewebGenerator
 QH001,led-resistor-calculator,LED Resistor Calculator,EVERYDAY,j3tLedResistor,APPROVED,low,true,,true,
 QH002,pcb-trace-width-calculator,PCB Trace Width Calculator,EVERYDAY,j3tTraceWidth,APPROVED,low,true,,true,
 QH003,pi-attenuator-calculator,Pi Attenuator Calculator,EVERYDAY,j3tPiAttenuator,APPROVED,low,true,,true,
@@ -881,14 +881,14 @@ QK014,shoelace-length-calculator,Shoelace Length Calculator,EVERYDAY,hkShoelace,
 QL001,raid-calculator,RAID Calculator,EVERYDAY,tcRaid,APPROVED,low,true,,true,
 QL002,uptime-calculator,Uptime Calculator,EVERYDAY,tcUptime,APPROVED,low,true,,true,
 QL003,video-file-size-calculator,Video File Size Calculator,EVERYDAY,tcVideoSize,APPROVED,low,true,,true,
-QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,EVERYDAY,tcStreamBitrate,APPROVED,low,true,,true,
+QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,EVERYDAY,tcStreamBitrate,APPROVED,low,true,,true,youtubeLiveEncoder
 QL005,time-lapse-calculator,Time Lapse Calculator,EVERYDAY,tcTimeLapse,APPROVED,low,true,,true,
 QL006,reverse-text-generator,Reverse Text Generator,EVERYDAY,tcReverseText,APPROVED,low,true,,true,
 QL007,sentence-case-converter,Sentence Case Converter,EVERYDAY,tcCase,APPROVED,low,true,,true,
 QL008,words-per-minute-calculator,Words per Minute Calculator,EVERYDAY,tcWpm,APPROVED,low,true,,true,
 QL009,speaker-box-calculator,Speaker Box Calculator,EVERYDAY,tcSpeakerBox,APPROVED,low,true,,true,
 QL010,port-length-calculator,Port Length Calculator,EVERYDAY,tcPortLength,APPROVED,low,true,,true,
-QL011,reverberation-time-calculator,Reverberation Time Calculator,EVERYDAY,tcReverb,APPROVED,low,true,,true,
+QL011,reverberation-time-calculator,Reverberation Time Calculator,EVERYDAY,tcReverb,APPROVED,low,true,,true,ufc345001
 QL012,streaming-royalties-calculator,Streaming Royalties Calculator,EVERYDAY,tcRoyalties,APPROVED,low,true,,true,
 QM001,spindle-speed-calculator,Spindle Speed Calculator,EVERYDAY,ecSpindle,APPROVED,low,true,,true,
 QM002,thread-pitch-calculator,Thread Pitch Calculator,EVERYDAY,ecThread,APPROVED,low,true,,true,
@@ -930,7 +930,7 @@ QR013,egg-boiling-time-calculator,Egg Boiling Time Calculator,EVERYDAY,khEggBoil
 QR014,gallons-per-square-foot-calculator,Gallons per Square Foot Calculator,EVERYDAY,khCoverage,APPROVED,low,true,,true,
 QR015,half-square-triangle-calculator,Half Square Triangle Calculator,EVERYDAY,khHst,APPROVED,low,true,,true,
 QS001,speed-of-light-calculator,Speed of Light Calculator,EVERYDAY,ksLight,APPROVED,low,true,,true,
-QS002,antipode-calculator,Antipode Calculator,EVERYDAY,ksAntipode,APPROVED,low,true,,true,
+QS002,antipode-calculator,Antipode Calculator,EVERYDAY,ksAntipode,APPROVED,low,true,,true,geonames ourairports
 QS003,cell-doubling-time-calculator,Cell Doubling Time Calculator,EVERYDAY,ksDoubling,APPROVED,low,true,,true,
 QS004,countersink-depth-calculator,Countersink Depth Calculator,EVERYDAY,ksCountersink,APPROVED,low,true,,true,
 QS005,natural-gas-converter,Natural Gas Converter,EVERYDAY,ksNatGas,APPROVED,low,true,,true,
