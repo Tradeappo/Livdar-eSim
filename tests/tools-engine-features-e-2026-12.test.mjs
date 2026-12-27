@@ -295,3 +295,27 @@ test('area-calculator: each shape drawn with its fields labelled, to scale where
   // The default quadrilateral's angles do not fit its sides (the page warns): drawn from angle A.
   assert.equal(run('area-calculator', { shape: 'quad' }).values.figure.note, 'fromA');
 });
+
+test('perimeter-calculator: each shape drawn with its fields labelled; the trapezoid legs c and d', () => {
+  assert.deepEqual(shape(run('perimeter-calculator').values.figure, 'polygon').points, [[0, 0], [8, 0], [8, 5], [0, 5]]);
+  // Trapezoid 8 and 5 with legs 6 (c, left) and 5 (d, right): the top starts at u = (5² - 6² - 3²)
+  // / (2 x -3) = 3.333333 and H = √(6² - u²) = 4.988877, the height the page gives from Heron's
+  // formula, 2 x √(7 x 4 x 1 x 2) / 3.
+  const trap = run('perimeter-calculator', { shape: 'trapezoid', a: 8, b: 5, c: 6, d: 5 }).values.figure;
+  const [p0, p1, p2, p3] = shape(trap, 'polygon').points;
+  nearPt(p0, [0, 0]); nearPt(p1, [8, 0]); nearPt(p3, [3.333333, 4.988877]); nearPt(p2, [8.333333, 4.988877]);
+  near(dist(p0, p3), 6); near(dist(p1, p2), 5);
+  assert.equal(trap.note, 'toScale');
+  // Sides alone leave the angle of a parallelogram open: an example at 70°, and the note says so.
+  const para = run('perimeter-calculator', { shape: 'parallelogram' }).values.figure;
+  nearPt(shape(para, 'polygon').points[3], [5 * Math.cos(70 * Math.PI / 180), 5 * Math.sin(70 * Math.PI / 180)]);
+  assert.equal(para.note, 'angle');
+  // Four sides 8, 5, 6 and 5: drawn with its corners on one circle, cos A = (8² + 5² - 5² - 6²)
+  // / (2 x (8 x 5 + 5 x 6)) = 0.2, so D = (1, 4.898979); C lies on the circle through A, B and D.
+  const quad = run('perimeter-calculator', { shape: 'quad' }).values.figure;
+  const [A, B, C, D] = shape(quad, 'polygon').points;
+  nearPt(D, [1, 4.898979]); near(dist(B, C), 5); near(dist(C, D), 6);
+  const cy = (D[0] ** 2 + D[1] ** 2 - 8 * D[0]) / (2 * D[1]);
+  near(dist(C, [4, cy]), dist(A, [4, cy]));
+  assert.equal(quad.note, 'oneShape');
+});
