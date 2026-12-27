@@ -56,3 +56,27 @@ test('international-driving-permit-checker: the length of stay is asked for ever
   assert.equal(verdict({ country: 'germany', stay: 120 }), 'notNeeded');
   assert.equal(verdict({ country: 'the-bahamas', stay: 120 }), 'needed');
 });
+
+test('passport-validity-checker: the issue date is asked under both rules', () => {
+  // FCDO travel advice, entry requirements (GOV.UK Content API, read on 27 December 2026), for destinations outside the
+  // Schengen area, checked with the months rule: Bosnia and Herzegovina, "have a 'date of issue' less than 10 years before
+  // the date you arrive" and "have an 'expiry date' at least 90 days after the date you plan to leave"; Montenegro, "have
+  // been issued less than 10 years before the date you enter Montenegro". The issue date matters under the months rule
+  // too, so the rule that hid it there is removed. The months rule still checks the expiry only (method: "Other rules:
+  // expiry on or after departure + the months you enter").
+  const tool = engineToolBySlug('passport-validity-checker');
+  assert.equal(FIELD_VISIBILITY['passport-validity-checker'].issued, undefined);
+  const issued = tool.inputs.find((f) => f.name === 'issued');
+  const base = defaultsOf(tool);
+  for (const rule of ['schengen', 'custom']) assert.equal(isShown(issued, { ...base, rule }), true, rule);
+  // Worked example, by hand: Schengen Borders Code Article 6(1)(a)(i), valid "at least three months after the intended
+  // date of departure": leaving 20 April 2027 needs an expiry on or after 20 July 2027; 30 June 2027 is too early.
+  const old = runTool(tool, { ...base, rule: 'schengen', issued: '2016-05-01', expiry: '2027-06-30', departure: '2027-04-20' });
+  assert.equal(old.values.needed, '2027-07-20');
+  assert.equal(old.values.ok, false);
+  // Months rule, 6 months after leaving on 20 April 2027: 20 October 2027; the issue date does not change the answer.
+  const months = (iso) => runTool(tool, { ...base, rule: 'custom', extraMonths: 6, issued: iso, expiry: '2027-10-20', departure: '2027-04-20' }).values;
+  assert.equal(months('2019-03-01').ok, true);
+  assert.equal(months('2010-01-01').ok, true);
+  assert.equal(months('2010-01-01').issuedOk, null);
+});
