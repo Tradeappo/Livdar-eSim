@@ -126,9 +126,15 @@ test('debt to income: the French page opens on the HCSF norm, keeps the 36% and 
   const a4 = FAQ_L10N.fr[SLUG][3].a.replace(/\s/g, ' ');
   assert.match(a4, /Pour la norme du HCSF, seules les mensualités de crédit comptent, assurance emprunteur comprise : prêt immobilier/);
   assert.match(a4, /Avec les repères des prêteurs américains, le loyer et les pensions alimentaires versées comptent aussi\./);
+  // Housing: the mortgage payment with borrower insurance; rent counts as housing with the
+  // US thresholds only, not for the HCSF norm.
+  assert.equal(FR.intro, 'Saisissez vos revenus mensuels nets avant impôt et la mensualité de chaque crédit. Le logement est la mensualité de votre prêt immobilier, assurance comprise ; le loyer compte avec les repères américains, pas pour la norme du HCSF.');
+  assert.equal(FR.inputs.find((f) => f.name === 'housing').hint, 'Mensualité du prêt immobilier avec assurance ; le loyer compte avec les repères américains, pas pour la norme du HCSF');
   // The English page keeps its wording.
   assert.equal(EN.inputs.find((f) => f.name === 'other').hint, 'Personal loans, child support, other loans');
   assert.match(ENGINE_FAQ[SLUG][3].a, /other debts such as personal loans or child support/);
+  assert.equal(EN.inputs.find((f) => f.name === 'housing').hint, 'Rent, or mortgage with tax, insurance and HOA');
+  assert.equal(EN.intro, 'Enter your gross monthly income and the minimum monthly payment on each debt. Housing is your rent or the full mortgage payment with property tax and insurance.');
   // Head fields unchanged; the description's "marge avant 36 % et 43 %" stays true on the default.
   assert.deepEqual([FR.slug, FR.title, FR.h1], ['calcul-taux-endettement', 'Calcul du taux d\'endettement : part des revenus en crédits | LIVDAR', 'Calcul du taux d\'endettement']);
   assert.equal(FR.description, 'Calculez votre taux d\'endettement à partir de vos revenus mensuels et de vos mensualités de crédit, avec la part du logement et la marge avant 36 % et 43 %.');
