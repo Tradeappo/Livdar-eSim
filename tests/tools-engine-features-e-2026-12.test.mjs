@@ -347,3 +347,23 @@ test('bolt-circle-calculator: the holes to scale, numbered as in the table, star
   const many = run('bolt-circle-calculator', { holes: 36 }).values.figure.labels.filter((l) => /^\d+$/.test(l.text)).map((l) => l.text);
   assert.equal(many.length, 12); assert.equal(many[0], '1'); assert.equal(many[1], '4');
 });
+
+test('roof-truss-calculator: chords, webs, rise and overhang to scale, labelled', () => {
+  const f = run('roof-truss-calculator').values.figure;
+  // 24 ft at 6 in 12: rise 12 x 6 / 12 = 6, so the peak is at (12, 6); a 1 ft level overhang
+  // drops 0.5 ft, so the top chords run from (-1, -0.5) and (25, -0.5) to the peak.
+  assert.deepEqual(shape(f, 'polyline').points, [[-1, -0.5], [12, 6], [25, -0.5]]);
+  const webs = f.shapes.filter((s) => s.type === 'line' && s.style === 'blue');
+  // Fink webs from the third points (8, 0) and (16, 0) to the middle of each top chord, (6, 3)
+  // and (18, 3), and to the peak: √(2² + 3²) = 3.6056 and √(4² + 6²) = 7.2111.
+  assert.deepEqual(webs.map((w) => [w.from, w.to]), [[[8, 0], [6, 3]], [[8, 0], [12, 6]], [[16, 0], [18, 3]], [[16, 0], [12, 6]]]);
+  near(dist(...[webs[0].from, webs[0].to]), 3.605551); near(dist(webs[1].from, webs[1].to), 7.211103);
+  assert.equal(labelOf(f, 'short').value.n.toFixed(4), '3.6056');
+  near(labelOf(f, 'top').value.n, 13 * Math.sqrt(1.25));
+  assert.ok(labelOf(f, 'short').leader && labelOf(f, 'overhang').leader, 'small parts are labelled through a leader');
+  // King post, 8 m at 4 in 12: the post at mid span, 4 x 4 / 12 = 1.3333 m high.
+  const k = run('roof-truss-calculator', { type: 'kingpost', unit: 'm', span: 8, pitch: 4, overhang: 0.4, buildingLength: 12, spacing: 0.6 }).values.figure;
+  const post = k.shapes.filter((s) => s.type === 'line' && s.style === 'blue');
+  assert.equal(post.length, 1);
+  nearPt(post[0].from, [4, 0]); nearPt(post[0].to, [4, 1.3333]);
+});
