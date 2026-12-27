@@ -151,3 +151,43 @@ test('p-value calculator: the curve of the statistic with the area of the p-valu
   near(firstDrawn.rest, 2 * 0.471136, 0.002, 'the cut');
   assert.ok(rows.every((r) => (r.p ?? r.rest ?? 0) <= 2 * 0.471136 + 1e-6), 'nothing above the cut');
 });
+
+test('power analysis calculator: power curve against the sample size per group', () => {
+  const slug = 'power-analysis-calculator';
+  let v = run(slug);
+  assert.deepEqual(shown(slug, v), ['64', '64', '128', '80 %', '63.75', '1.96', '0.8416']);
+  // Two groups, d = 0.5, two sided α = 0.05: z = 1.959964, Guenther's correction
+  // z² / 4 = 0.960365, power = Φ(0.5 √((n - 0.960365) / 2) - 1.959964), in %.
+  const zA = 1.959964;
+  const two = (n) => 100 * Phi(0.5 * Math.sqrt((n - (zA * zA) / 4) / 2) - zA);
+  near(two(64), 80.1547, 2e-4, 'power at 64 by hand');
+  let rows = v.curve;
+  // From a quarter of 64 to three times it: 16 to 192, 177 sizes, so 121 of them evenly spread.
+  assert.equal(rows.length, 121);
+  assert.deepEqual([rows[0].n, rows[rows.length - 1].n], [16, 192]);
+  assert.ok(rows.every((r, i) => Number.isInteger(r.n) && (!i || r.n > rows[i - 1].n)));
+  for (const r of rows) near(r.power, two(r.n), 1e-4, `power at ${r.n}`);
+  near(rows.find((r) => r.n === 64).power, 80.1547, 1e-4, 'the answer on the curve');
+  // The table is unchanged: its rows are on the curve.
+  assert.deepEqual(v.rows.map((r) => r.n), [16, 32, 48, 64, 80, 96, 128, 192]);
+  for (const r of v.rows) near(r.power.n, two(r.n), 1e-4, `table at ${r.n}`);
+  let m = chartOf(slug, v);
+  assert.equal(m.aria, 'Power: 27.8% (Sample size per group 16), 99.83% (Sample size per group 192). n per group: 64. Power: 80%.');
+  assert.deepEqual(m.marks.map((k) => k.axis), ['x', 'y']);
+
+  // Power for 30 per group: 8 to 90, every whole size, 47.82% at 30.
+  v = run(slug, { mode: 'power', n: 30 });
+  assert.deepEqual(shown(slug, v), ['47.82 %', '30', '60', '47.82 %', '30', '1.96', '-0.0547']);
+  rows = v.curve;
+  assert.equal(rows.length, 83);
+  near(rows.find((r) => r.n === 30).power, two(30), 1e-4, 'power at 30');
+  near(two(30), 47.8181, 2e-4, 'power at 30 by hand');
+  m = chartOf(slug, v);
+  assert.match(m.aria, /n per group: 30\. Power: 47\.82%\.$/);
+
+  // One sample or paired: k = 1 and the correction z² / 2.
+  v = run(slug, { design: 'one' });
+  const one = (n) => 100 * Phi(0.5 * Math.sqrt(n - (zA * zA) / 2) - zA);
+  assert.equal(v.perGroup, 34);
+  for (const r of v.curve) near(r.power, one(r.n), 1e-4, `paired power at ${r.n}`);
+});
