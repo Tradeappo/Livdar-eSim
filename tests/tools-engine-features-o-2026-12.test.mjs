@@ -348,3 +348,39 @@ test('ppk-calculator: the projected balance over what was paid in, with your own
   const one = (await chartOf('ppk-calculator', { annualEligible: true, years: 1, returnPct: 0 })).values.table;
   assert.deepEqual(one, [{ year: 1, paidIn: 3850, balance: 3850, fromYou: 1920 }]);
 });
+
+// ---- maternity-leave-calculator (key dates in order) ------------------------------------------------
+
+test('maternity-leave-calculator: the key dates already worked out, in order, with the two SMP rates after the first day of leave', () => {
+  const t = tool('maternity-leave-calculator');
+  const spec = t.output.tables[0];
+  assert.deepEqual(spec.columns.map((c) => [c.path, c.format]), [['what', 'term'], ['date', 'isoDate'], ['perWeek', 'money']]);
+  for (const r of run('maternity-leave-calculator').values.timeline) assert.ok(t.terms[r.what], r.what);
+  // Due Tuesday 15 June 2027: the expected week starts Sunday 13 June; qualifying week 15 weeks before
+  // (28 February), earliest start 11 weeks before (28 March), automatic start 4 weeks before (16 May).
+  // Leave from 20 June 2027: 26 weeks end on 18 December 2027, 52 weeks on 17 June 2028.
+  // SMP: 90% of 600 = 540 for weeks 1 to 6, then the standard rate 194.32 (lower than 540).
+  const { values } = run('maternity-leave-calculator');
+  assert.deepEqual(values.timeline, [
+    { what: 'tlQualifying', date: '2027-02-28', perWeek: null },
+    { what: 'tlEarliest', date: '2027-03-28', perWeek: null },
+    { what: 'tlAuto', date: '2027-05-16', perWeek: null },
+    { what: 'tlEwc', date: '2027-06-13', perWeek: null },
+    { what: 'tlStart', date: '2027-06-20', perWeek: null },
+    { what: 'tlSmpHigh', date: null, perWeek: 540 },
+    { what: 'tlSmpLow', date: null, perWeek: 194.32 },
+    { what: 'tlOrdinaryEnd', date: '2027-12-18', perWeek: null },
+    { what: 'tlLeaveEnd', date: '2028-06-17', perWeek: null },
+  ]);
+  // Every date and rate in the list is one the result already shows.
+  assert.deepEqual([values.qualifying, values.earliest, values.auto, values.ewc, values.ordinaryEnd, values.leaveEnd, values.high, values.low], ['2027-02-28', '2027-03-28', '2027-05-16', '2027-06-13', '2027-12-18', '2028-06-17', 540, 194.32]);
+  // A start before the earliest usual start sorts in place: 1 March 2027 + 181 days = 29 August 2027,
+  // + 363 days = 27 February 2028 (29 February 2028 falls inside).
+  const early = run('maternity-leave-calculator', { start: '2027-03-01' }).values.timeline;
+  assert.deepEqual(early.map((r) => r.what), ['tlQualifying', 'tlStart', 'tlSmpHigh', 'tlSmpLow', 'tlEarliest', 'tlAuto', 'tlEwc', 'tlOrdinaryEnd', 'tlLeaveEnd']);
+  assert.deepEqual(early.filter((r) => r.date).map((r) => r.date), ['2027-02-28', '2027-03-01', '2027-03-28', '2027-05-16', '2027-06-13', '2027-08-29', '2028-02-27']);
+  // No SMP (earnings below the lower earnings limit): the dates only.
+  const low = run('maternity-leave-calculator', { awe: 100 }).values.timeline;
+  assert.equal(low.length, 7);
+  assert.ok(low.every((r) => r.perWeek === null));
+});
