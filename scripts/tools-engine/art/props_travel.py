@@ -425,7 +425,7 @@ def school():
 
 @prop
 def cabin():
-    log, trim = wood('#B3743F', '#7A4824'), plastic('#FBFAF5', .45)
+    log = wood('#B3743F', '#7A4824')
     for i in range(6):
         z = .16 + i * .2
         for s in (-1, 1):

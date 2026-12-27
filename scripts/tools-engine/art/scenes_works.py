@@ -481,13 +481,6 @@ scene_of('party-drink-calculator', at(bottle, -.95, .35, s=1.0), at(wine_glass, 
 scene_of('microwave-wattage-calculator', at(microwave, -.1, .2, s=1.2), at(bolt, 1.25, -.45, s=.65))
 
 
-@scene('fresh-to-dried-herbs-converter')
-def _():
-    plant(-.75, .2, s=1.0, h=1.5, leaves=9)
-    spice_jar(.45, .2, s=1.0, fill='#6E8B4E')
-    spoons(.45, -.65, s=.8, fill='#6E8B4E')
-
-
 scene_of('cake-pricing-calculator', at(cake, -.35, .2, s=1.1, tiers=2), at(price_tag, .85, -.2, s=.8), coins(.35, -.75, 3))
 scene_of('popcorn-calculator', at(bowl_of, -.3, .2, s=1.2, kind='popcorn', c=RED), at(measuring_cup, 1.0, -.4, s=.7, fill=YELLOW))
 scene_of('bbq-party-calculator', at(grill, -.4, .25, s=1.1), at(burger, .85, -.1, s=.8), at(corn, .55, -.75, s=.55))

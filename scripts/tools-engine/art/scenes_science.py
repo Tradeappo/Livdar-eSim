@@ -2,7 +2,7 @@
 from props_science import *
 from scenes import scene
 from scenes_measure import at, scene_of
-from scenes_travel import on_balance, swap
+from scenes_travel import on_balance
 
 
 def lean(x, y, h=2.0, a=18, f=ladder, **o):

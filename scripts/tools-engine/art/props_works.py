@@ -300,7 +300,6 @@ def miter_saw(c=GREEN):
 
 @prop
 def fire_pit(glass_=True):
-    m = stone('#8E9499')
     for j in range(2):
         for i in range(14):
             a = 360 / 14 * (i + .5 * j)
@@ -881,7 +880,6 @@ def plate_holes():
 
 @prop
 def diamond(r=.75):
-    m = tex('#CFEFFA', '#8FCBE8', .02, .8, coat=1)
     n = 8
     rings = [(r * .55, .42, 0), (r * .86, .22, .5), (r, 0, 0)]
     vs = []

@@ -3,7 +3,7 @@ from props_home import *
 from kit import _shade
 from scenes import scene
 from scenes_measure import at, scene_of
-from scenes_travel import on_balance, swap
+from scenes_travel import on_balance
 
 # ---------- Loans and cars ----------
 scene_of('auto-loan-calculator', at(car, -.35, .35, s=1.0, c=BLUE), at(key, 1.35, -.15, z=.0, s=.75), at(stack, .35, -.85, n=4, r=.36), at(stack, -.45, -.95, n=2, r=.36))

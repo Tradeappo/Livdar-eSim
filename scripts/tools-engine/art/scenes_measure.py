@@ -1,7 +1,7 @@
 """Unit converters, time and dates, and everyday money: one composition per tool."""
 from props_measure import *
 from scenes import scene
-from scenes_travel import on_balance, swap
+from scenes_travel import on_balance
 
 
 def scene_of(slug, *things):

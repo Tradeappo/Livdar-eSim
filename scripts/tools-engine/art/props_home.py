@@ -1,6 +1,6 @@
 """Objects for building, garden, kitchen, study and savings. See kit.py for the conventions."""
 from props_measure import *
-from kit import _mesh, _shade
+from kit import _shade
 
 TIMBER = '#D8A564', '#B9824A'
 
