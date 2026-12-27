@@ -257,7 +257,7 @@ test('stem and leaf: split stems, decimals, negatives, empty stems, truncation',
   assert.equal(o.outliers, '40'); // Q3 15 + 1.5 x 4 = 21
   assert.deepEqual(code(nwStemLeaf, { numbers: '5' }), ['too_few_items', 'numbers']);
   assert.deepEqual(code(nwStemLeaf, { numbers: '1, two' }), ['not_a_number', 'numbers']);
-  assert.deepEqual(code(nwStemLeaf, { numbers: '1, 5000', leafUnit: '0.001' }), ['too_many_items', 'leafUnit']);
+  assert.deepEqual(code(nwStemLeaf, { numbers: '1, 5000', leafUnit: '0.001' }), ['too_many_stems', 'leafUnit']);
   assert.deepEqual(code(nwStemLeaf, { numbers: '1, 2', split: '3' }), ['invalid_option', 'split']);
 });
 

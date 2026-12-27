@@ -10,6 +10,8 @@ import { isShown } from '../lib/tools-engine/form-state.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/client.js';
+import { MESSAGES } from '../lib/tools-engine/format.js';
+import { MESSAGES_L10N } from '../lib/tools-engine/i18n/ui.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
@@ -78,5 +80,26 @@ test('electricity cost: the days field says what it counts for, in every languag
   for (const [lang] of entries(slug)) {
     const local = localizeTool(tool, lang).inputs.find((f) => f.name === 'days').hint;
     assert.ok(local && local !== hint, `${lang}: days hint`);
+  }
+});
+
+test('stem and leaf plot: too many stem lines has its own message, in every language', () => {
+  // 1 to 5,000 with a leaf unit of 0.001: stems run from 0 to 500,000, far over
+  // the 100 lines a plot can show; Automatic picks a unit that fits.
+  const r = run('stem-and-leaf-plot-generator', { numbers: '1, 5000', leafUnit: '0.001' });
+  assert.equal(r.ok, false);
+  assert.deepEqual([r.errorCode, r.field], ['too_many_stems', 'leafUnit']);
+  assert.equal(run('stem-and-leaf-plot-generator', { numbers: '1, 5000', leafUnit: 'auto' }).ok, true);
+  // Split stems multiply the lines: 0 to 49 at leaf unit 1 is 5 stems, 25 lines
+  // in five; 0 to 990 at leaf unit 1 is 100 stems, over 100 lines once split in two.
+  assert.equal(run('stem-and-leaf-plot-generator', { numbers: '0, 49', leafUnit: '1', split: '5' }).ok, true);
+  assert.equal(run('stem-and-leaf-plot-generator', { numbers: '0, 990', leafUnit: '1', split: '1' }).ok, true);
+  assert.equal(run('stem-and-leaf-plot-generator', { numbers: '0, 990', leafUnit: '1', split: '2' }).errorCode, 'too_many_stems');
+  assert.match(MESSAGES.too_many_stems, /leaf unit/);
+  assert.notEqual(MESSAGES.too_many_stems, MESSAGES.too_many_items);
+  assert.ok(Object.keys(MESSAGES_L10N).length >= 9);
+  for (const [lang, m] of Object.entries(MESSAGES_L10N)) {
+    assert.ok(m.too_many_stems && m.too_many_stems !== MESSAGES.too_many_stems && m.too_many_stems !== m.too_many_items, `${lang}: too_many_stems`);
+    assert.match(m.too_many_stems, /100/, `${lang}: the limit`);
   }
 });
