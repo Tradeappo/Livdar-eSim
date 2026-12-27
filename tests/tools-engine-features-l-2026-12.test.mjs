@@ -135,6 +135,40 @@ test('inflation: Poland chains the yearly indices GUS publishes against the year
   assert.equal(past({ index: 'plCpi', fromYear: 1949, toYear: 1950 }).pastResult, 1075);
 });
 
+test('inflation: a Polish amount from before 30 October 1950 also takes the currency reform of that day, 100 złoty = 3 złoty', () => {
+  // Ustawa z dnia 28 października 1950 r. o zmianie systemu pieniężnego (Dz.U. 1950 nr 50 poz. 459),
+  // art. 9 ust. 1: sums in old złoty in legal provisions are converted by law "według stosunku
+  // 100 złotych dotychczasowych równe 3 złotym"; art. 12: in force from 30 October 1950. With the
+  // 10,000 of 1995, an amount from before that day is x 3/100 / 10,000 = x 3 / 1,000,000.
+  const NOTE = 'Prices before 30 October 1950 were in złoty from before the currency reform that took effect that day, which converted prices and wages at 100 złoty to 3 złoty: with the denomination of 1995, enter them multiplied by 3 and divided by 1,000,000; a 1950 amount from 30 October on is only divided by 10,000.';
+  const notes = (over) => ok(EN, { mode: 'past', index: 'plCpi', ...over }).assumptions;
+  // Shown whenever 1949 or 1950 is one of the two years, next to the note of 1995; never from 1951 on.
+  for (const [fromYear, toYear] of [[1949, 2025], [1950, 2025], [2025, 1949], [2025, 1950], [1949, 1950], [1950, 1950]]) {
+    const a = notes({ fromYear, toYear });
+    assert.ok(a.includes(NOTE), `${fromYear} to ${toYear}`);
+    assert.ok(a.some((x) => /divided by 10,000, the rate of the denomination of 1 January 1995/.test(x)), `${fromYear} to ${toYear}: 1995`);
+  }
+  for (const [fromYear, toYear] of [[1951, 2025], [2025, 1951], [1990, 2025], [1995, 2025]]) assert.ok(!notes({ fromYear, toYear }).includes(NOTE), `${fromYear} to ${toYear}`);
+  assert.ok(!ok(EN, { mode: 'past', index: 'usCpiU', fromYear: 1949 }).assumptions.includes(NOTE));
+  // The index has no step at the reform: 1950 against 1949 is the 107.5 of GUS, for the whole year.
+  assert.equal(past({ index: 'plCpi', fromYear: 1949, toYear: 1950 }).pastResult, 1075);
+  assert.match(EN.method[2], /Its 1950 index \(107\.5, 1949 = 100\) measures prices only: the currency reform of 30 October 1950 is not a step in the chain/);
+  assert.match(EN.limits[3], /a Polish amount from before 1995 divided by 10,000, and one from before 30 October 1950 also multiplied by 3\/100/);
+  // Every page of the tool says it in its own language, in the note, the limits and the method.
+  for (const lang of LANGS) {
+    const t = localizeTool(EN, lang);
+    const n = translateAssumption(lang, NOTE);
+    assert.notEqual(n, NOTE, lang);
+    assert.match(n, /30\D+1950\D[^]*\b3\D[^]*1\D?000\D?000\D[^]*10\D?000/, lang);
+    assert.match(t.limits[3], /30\D+1950\D[^]*3\/100/, lang);
+    assert.match(t.method[2], /1950\D{1,12}107,5\D+1949 = 100/, lang);
+    assert.match(t.method[2], /30\D+1950/, lang);
+  }
+  // The act, and the regulation that converts pay at the same rate, are sources like the act of 1994.
+  assert.ok(EN.sources.some((s) => s.url === 'https://api.sejm.gov.pl/eli/acts/DU/1950/459/text.html' && /^Ustawa z dnia 28 października 1950 r\. o zmianie systemu pieniężnego \(Dz\.U\. 1950 nr 50 poz\. 459\)/.test(s.name)));
+  assert.ok(EN.sources.some((s) => s.url === 'https://api.sejm.gov.pl/eli/acts/DU/1950/461/text.pdf' && /\(Dz\.U\. 1950 nr 50 poz\. 461\)/.test(s.name)));
+});
+
 test('inflation: a year outside the index is a clear error, never an extrapolation', () => {
   const err = (over) => { const r = run(EN, { mode: 'past', ...over }); return [r.ok, r.errorCode, r.field]; };
   // BLS CPI-U starts in 1913; 2026 has no yearly average yet.
@@ -260,7 +294,7 @@ test('inflation: sources registered, page text and questions say what Past price
     assert.equal(t.limits.length, EN.limits.length, lang);
     assert.equal(FAQ_L10N[lang][SLUG].length, ENGINE_FAQ[SLUG].length, lang);
     // Every note of Past prices is written in the page's language.
-    for (const over of [{ index: 'plCpi', fromYear: 1990 }, { index: 'deVpi', fromYear: 1995 }]) {
+    for (const over of [{ index: 'plCpi', fromYear: 1990 }, { index: 'plCpi', fromYear: 1949 }, { index: 'deVpi', fromYear: 1995 }]) {
       for (const a of ok(t, { mode: 'past', ...over }).assumptions) assert.notEqual(translateAssumption(lang, a), a, `${lang}: ${a}`);
     }
   }
