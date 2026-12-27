@@ -280,3 +280,25 @@ test('chart label paths: the caption and a series named by the result, the label
   // 'text' by default: the value as it is.
   assert.equal(chartModel({ ...chart, labelFormat: undefined }, { rows, cap: 'Written by the engine' }, fmt, 'en').label, 'Written by the engine');
 });
+
+test('parabola calculator: the focus as a point', () => {
+  const slug = 'parabola-calculator';
+  // y = x² - 4x + 3: vertex (2, -1), p = 1 / (4 x 1) = 1/4, focus (2, -1 + 1/4) = (2, -0.75).
+  let v = run(slug);
+  assert.deepEqual(shown(slug, v).slice(0, 3), ['(2, -1)', '(2, -0.75)', 'y = -1.25']);
+  assert.equal(v.focusY.n, -0.75);
+  let m = chartOf(slug, v);
+  const [y0, y1] = [m.yTicks[0].v, m.yTicks[m.yTicks.length - 1].v];
+  // x from -0.5 to 4.5: x = 2 is at 500 of 1000.
+  assert.equal(m.points[0].d, `M500 ${Math.round((1000 - ((-0.75 - y0) / (y1 - y0)) * 1000) * 10) / 10}h0`);
+  assert.equal(m.points[0].text, 'Focus: (2, -0.75)');
+  assert.match(m.aria, /Vertex at x: 2\. Focus: \(2, -0\.75\)\.$/);
+  // y = -0.5x² + 2x + 4: h = -2 / (2 x -0.5) = 2, k = 4 + 4 / 2 = 6, p = 1 / (4 x -0.5) = -0.5,
+  // so the focus (2, 5.5) is below the vertex of a parabola that opens down.
+  v = run(slug, { a: -0.5, b: 2, c: 4 });
+  m = chartOf(slug, v);
+  assert.equal(m.points[0].text, 'Focus: (2, 5.5)');
+  // Vertex form y = -2(x + 1)² + 8: p = -1/8, focus (-1, 7.875).
+  v = run(slug, { form: 'vertex', a: -2, h: -1, k: 8 });
+  assert.equal(chartOf(slug, v).points[0].text, 'Focus: (-1, 7.88)');
+});

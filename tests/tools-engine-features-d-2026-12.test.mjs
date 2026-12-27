@@ -310,7 +310,8 @@ test('parabola calculator: the parabola with its directrix and the vertex marked
   const m = chartOf(slug, v);
   assert.equal(m.lines.length, 2);
   assert.equal(m.lines[0].dots, '');
-  assert.equal(m.aria, 'Parabola: 5.25 (x -0.5), 5.25 (x 4.5). Directrix: -1.25 (x -0.5), -1.25 (x 4.5). Vertex at x: 2.');
+  // The focus (2, -1 + 1/4), drawn as a point since batch d2.
+  assert.equal(m.aria, 'Parabola: 5.25 (x -0.5), 5.25 (x 4.5). Directrix: -1.25 (x -0.5), -1.25 (x 4.5). Vertex at x: 2. Focus: (2, -0.75).');
   // y = -2(x + 1)² + 8 = -2x² - 4x + 6: intercepts -3 and 1, w = max(0.5, 1.5 x 2) = 3 (x = 0 is near but
   // 1.25 x 1 is less): -4 to 2. p = 1 / (4 x -2) = -0.125, so the directrix is y = 8.125.
   const vx = run(slug, { form: 'vertex', a: -2, h: -1, k: 8 });
@@ -318,7 +319,7 @@ test('parabola calculator: the parabola with its directrix and the vertex marked
   near(vx.curve[100].x, 2, 1e-12, 'end');
   for (const p of vx.curve) near(p.y, -2 * p.x * p.x - 4 * p.x + 6, 1e-9, `y at ${p.x}`);
   assert.equal(vx.curve[0].dir, 8.125);
-  assert.equal(chartOf(slug, vx).aria, 'Parabola: -10 (x -4), -10 (x 2). Directrix: 8.13 (x -4), 8.13 (x 2). Vertex at x: -1.');
+  assert.equal(chartOf(slug, vx).aria, 'Parabola: -10 (x -4), -10 (x 2). Directrix: 8.13 (x -4), 8.13 (x 2). Vertex at x: -1. Focus: (-1, 7.88).');
   // y = 0.5x² - 2x + 1: intercepts 2 ± √2, w = max(2, 1.5√2) = 2.121..., then 1.25 x 2 = 2.5. p = 0.5.
   const irr = run(slug, { form: 'standard', a: 0.5, b: -2, c: 1 });
   assert.deepEqual([irr.curve[0], irr.curve[100]], [{ x: -0.5, y: 2.125, dir: -1.5 }, { x: 4.5, y: 2.125, dir: -1.5 }]);
