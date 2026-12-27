@@ -1036,3 +1036,30 @@ test('further result tables: the figure may be narrower than its table, which th
   assert.match(read('app/toolkit.css'), /\.tk \.tk-result > \.tk-engine-bars \{ min-width: 0; \}/);
   assert.match(read('app/toolkit.css'), /\.tk-engine-table-wrap \{ overflow-x: auto;/);
 });
+
+// The text alternative, ticks and mark names of every chart, on the defaults and
+// every worked example, in English and German: a qty series (exponential growth)
+// once read "Value: NaN (Period 0)" because its plain numbers went to the qty format.
+test('chart texts: never NaN, undefined or Infinity, on any chart tool', () => {
+  const bad = [];
+  let n = 0;
+  for (const t of ENGINE_TOOLS.filter((x) => x.output?.chart)) {
+    const base = resolveDefaults(t, {});
+    for (const input of [base, ...(t.examples || []).map((e) => ({ ...base, ...e.input }))]) {
+      const r = runTool(t, input);
+      if (!r.ok) continue;
+      for (const lang of ['en', 'de']) {
+        const m = chartModel(t.output.chart, r.values, (f, v) => formatValue(f, v, { currency: 'EUR', lang }), lang);
+        if (!m) continue;
+        n += 1;
+        const text = [m.aria, ...m.xTicks.map((x) => x.text), ...m.yTicks.map((x) => x.text), ...m.marks.map((x) => x.text)].join(' | ');
+        if (/NaN|undefined|Infinity|\[object/.test(text)) bad.push(`${t.slug} (${lang}): ${text.slice(0, 120)}`);
+      }
+    }
+  }
+  assert.ok(n > 100, `${n} charts`);
+  assert.deepEqual(bad, []);
+  const t = toolOf('exponential-growth-calculator');
+  const m = chartModel(t.output.chart, runTool(t, resolveDefaults(t, {})).values, (f, v) => formatValue(f, v, { currency: 'EUR', lang: 'en' }), 'en');
+  assert.match(m.aria, /^Value: 1,000 \(Period 0\), 2,000 \(Period 14\.21\)\./);
+});
