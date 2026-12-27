@@ -302,3 +302,55 @@ test('parabola calculator: the focus as a point', () => {
   v = run(slug, { form: 'vertex', a: -2, h: -1, k: 8 });
   assert.equal(chartOf(slug, v).points[0].text, 'Focus: (-1, 7.88)');
 });
+
+// The chart as the page draws it: 'term' values in the tool's own words.
+const pageChart = (slug, values) => {
+  const t = toolOf(slug);
+  return chartModel(t.output.chart, values, (format, v) => formatValue(format, format === 'term' ? (t.terms?.[v] ?? v) : v, { currency: 'EUR' }), 'en');
+};
+
+test('z-score calculator: shade below z, above z, within ±z or beyond ±z', () => {
+  const slug = 'z-score-calculator';
+  const phi = (t) => Math.exp((-t * t) / 2) / Math.sqrt(2 * Math.PI);
+  // The default (below z) is drawn as before: the same rows, names and caption.
+  let v = run(slug);
+  assert.deepEqual(shown(slug, v), ['2', '97.72%', '2.28%', '95.45%', '130', '0.0228', '0.0455']);
+  assert.deepEqual([v.chartName, v.onName, v.offName], [null, null, null]);
+  let m = pageChart(slug, v);
+  assert.equal('label' in m, false);
+  assert.deepEqual(m.legend.map((l) => l.label), ['Curve below z, shaded', 'Curve above z']);
+  assert.deepEqual(runsOf(v.curve.map((r) => ({ x: r.t, p: r.below })), 'p'), [[-4, 2]]);
+  // Above z = 2: the shaded area is the share above, 1 - Φ(2) = 2.275%, less the tail beyond 4.
+  v = run(slug, { shade: 'above' });
+  assert.deepEqual(shown(slug, v), ['2', '97.72%', '2.28%', '95.45%', '130', '0.0228', '0.0455']);
+  let rows = v.curve.map((r) => ({ x: r.t, p: r.below, rest: r.above }));
+  assert.deepEqual(runsOf(rows, 'p'), [[2, 4]]);
+  assert.deepEqual(runsOf(rows, 'rest'), [[-4, 2]]);
+  near(areaOf(rows, 'p'), Phi(-2) - Phi(-4), 2e-4, 'area above 2');
+  m = pageChart(slug, v);
+  assert.equal(m.label, 'Normal curve with the share above z shaded');
+  assert.deepEqual(m.legend.map((l) => l.label), ['Curve above z, shaded', 'Curve below z']);
+  // Within ±2: a row at -2 too; the shaded area is Φ(2) - Φ(-2) = 95.45%.
+  v = run(slug, { shade: 'within' });
+  rows = v.curve.map((r) => ({ x: r.t, p: r.below, rest: r.above }));
+  assert.deepEqual(runsOf(rows, 'p'), [[-2, 2]]);
+  assert.deepEqual(runsOf(rows, 'rest'), [[-4, -2], [2, 4]]);
+  near(rows.find((r) => r.x === -2).p, phi(2), 1e-6, 'φ(-2)');
+  near(areaOf(rows, 'p'), Phi(2) - Phi(-2), 2e-4, 'area within ±2');
+  m = pageChart(slug, v);
+  assert.equal(m.label, 'Normal curve with the share within ±z of the mean shaded');
+  assert.deepEqual(m.legend.map((l) => l.label), ['Curve within ±z, shaded', 'Tails beyond ±z']);
+  assert.equal(m.aria, 'Curve within ±z, shaded: 0.054 (z -2), 0.054 (z 2). Tails beyond ±z: 0.00 (z -4), 0.00 (z 4). z-score: 2.');
+  // Beyond ±1 for x = 85 (z = -1): both tails, 2 Φ(-1) = 31.73%, the two-tailed p-value.
+  v = run(slug, { shade: 'beyond', x: 85 });
+  assert.deepEqual(shown(slug, v).slice(0, 2), ['-1', '15.87%']);
+  rows = v.curve.map((r) => ({ x: r.t, p: r.below, rest: r.above }));
+  assert.deepEqual(runsOf(rows, 'p'), [[-4, -1], [1, 4]]);
+  assert.deepEqual(runsOf(rows, 'rest'), [[-1, 1]]);
+  near(areaOf(rows, 'p'), 2 * (Phi(-1) - Phi(-4)), 2e-4, 'area beyond ±1');
+  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Tails beyond ±z, shaded', 'Curve within ±z']);
+  // Every example is as before, and an unknown area is refused.
+  for (const e of toolOf(slug).examples) assert.equal(run(slug, e.input).chartName, null);
+  const t = toolOf(slug);
+  assert.equal(runTool(t, { ...resolveDefaults(t, {}), shade: 'left' }).ok, false);
+});
