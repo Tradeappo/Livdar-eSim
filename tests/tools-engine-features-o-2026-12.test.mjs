@@ -56,3 +56,44 @@ test('figure model: a wide figure keeps one px per unit and grows its box; other
   const small = figure({ shapes: [{ type: 'rect', at: [0, 0], w: 10, h: 10, style: 'muted' }] });
   assert.deepEqual(figureModel(spec, small, en), figureModel({ label: 'Boxes', ratio: [4, 3] }, small, en));
 });
+
+// ---- pascals-triangle-generator: every row drawn -----------------------------------------------------
+
+test("pascals-triangle-generator: every row asked for is drawn, readable, in a box that scrolls sideways", () => {
+  const spec = tool('pascals-triangle-generator').output.figure;
+  // 30 rows: 1 + 2 + ... + 30 = 30 x 31 / 2 = 465 cells. C(12, 5) = 12! / (5! 7!) = 792 =
+  // C(11, 4) + C(11, 5) = 330 + 462 (11 x 10 x 9 x 8 / 24 = 330, 11 x 10 x 9 x 8 x 7 / 120 = 462).
+  const f = run('pascals-triangle-generator', { rows: 30, n: 12, k: 5 }).values.figure;
+  assert.equal(f.shapes.filter((s) => s.style === 'muted').length, 465);
+  assert.equal(f.labels.length, 465);
+  const centre = (s) => [s.at[0] + s.w / 2, s.at[1] + s.h / 2];
+  const valueAt = (p) => f.labels.find((l) => Math.hypot(l.at[0] - p[0], l.at[1] - p[1]) < 0.01).value;
+  assert.equal(valueAt(centre(f.shapes.find((s) => s.style === 'highlight'))), 792);
+  assert.deepEqual(f.shapes.filter((s) => s.style === 'fill').map((s) => valueAt(centre(s))), [330, 462]);
+  // The last row holds C(29, 14) = 77,558,760, the widest entry; every label keeps the
+  // small size (11.5 px) because the drawing keeps one px per unit.
+  assert.ok(f.labels.some((l) => l.value === 77558760));
+  assert.ok(f.labels.every((l) => l.style === 'small'));
+  const m = figureModel(spec, f, en);
+  assert.equal(m.wide, true);
+  assert.ok(m.w > FIG_W * 5, `width ${m.w}`);
+  const lit = extent(m.shapes.find((s, i) => f.shapes[i].style === 'highlight').d);
+  near(lit.h, 17, 0.11); // a cell is 19 units high less 2 of gap: 17 px
+  assert.equal(m.labels.length, 465);
+  assert.match(m.note, /Scroll sideways to see the whole triangle/);
+  assert.match(m.aria, /Rows drawn: 30.*C\(12, 5\) = 792.*C\(11, 4\) = 330.*C\(11, 5\) = 462/);
+  // The box opens on C(12, 5): its centre, as a share of the width.
+  near(m.focus, (lit.x / m.w) * 100, 0.02);
+  // Row n beyond the rows drawn: nothing marked, the box opens on the middle (the apex).
+  const plain = figureModel(spec, run('pascals-triangle-generator', { rows: 20, n: 52, k: 5 }).values.figure, en);
+  assert.equal(plain.wide, true);
+  assert.equal(plain.focus, 50);
+  // Up to 10 rows the triangle fits the box and is drawn as before.
+  const ten = figureModel(spec, run('pascals-triangle-generator', { rows: 10, n: 9, k: 4 }).values.figure, en);
+  assert.equal(ten.wide, undefined);
+  assert.equal(ten.w, FIG_W);
+  // The default run keeps its headline and stats.
+  const d = run('pascals-triangle-generator').values;
+  assert.equal(d.coefficient, '35');
+  assert.equal(d.rule, 'C(7, 3) = C(6, 2) + C(6, 3) = 15 + 20 = 35');
+});
