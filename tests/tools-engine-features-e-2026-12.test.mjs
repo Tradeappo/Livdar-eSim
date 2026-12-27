@@ -138,6 +138,12 @@ test('figure model: a narrow angle marked beside puts its label next to its arc,
   assert.ok(l.dy > 0, 'below the level side');
 });
 
+test('figure model: a count of a value reads "4 × 300 mm", both numbers in the page format', () => {
+  const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, 0], dir: 'n', count: 1200, value: { n: 1500, u: 'mm' }, format: 'qty' }] });
+  assert.equal(figureModel(SPEC, data, en).labels[0].text, '1,200 × 1,500 mm');
+  assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, '1.200 × 1.500 mm');
+});
+
 test('figure model: a label with a leader gets a thin line from the point it names', () => {
   const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
   const m = figureModel(SPEC, data, en);
