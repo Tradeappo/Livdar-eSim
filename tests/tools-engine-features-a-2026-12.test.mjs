@@ -876,3 +876,19 @@ test('balance transfer calculator: card balance over time on both paths', () => 
   // No promotion: no mark.
   assert.equal(run('balance-transfer-calculator', { introMonths: 0 }).promoEnds, null);
 });
+
+test('bike commute savings calculator: net saving chart crossing zero at the payback', () => {
+  const v = run('bike-commute-savings-calculator');
+  assert.deepEqual(shown('bike-commute-savings-calculator', v), ['16.1', '792', '672']);
+  // 6 a day x 3 days x 44 weeks = 792, less 120 of upkeep = 672 a year against a 900 bike.
+  assert.deepEqual(v.running, [{ month: 0, net: -900 }, { month: 12, net: -228 }, { month: 24, net: 444 }, { month: 36, net: 1116 }]);
+  const m = chartModel(toolOf('bike-commute-savings-calculator').output.chart, v, fmtIn('en'), 'en');
+  assert.equal(m.marks[0].text, 'Pays for itself: 16.1 months');
+  // The line crosses zero at the payback: 900 / 672 x 12 = 16.07 months.
+  const x0 = 12 + (228 / (444 + 228)) * 12;
+  near(x0, (900 / 672) * 12, 1e-9, 'zero crossing');
+  // Upkeep at least the saving: no payback and no chart.
+  const never = run('bike-commute-savings-calculator', { upkeepYear: 800 });
+  assert.equal(never.running, undefined);
+  assert.equal(chartModel(toolOf('bike-commute-savings-calculator').output.chart, never, fmtIn('en'), 'en'), null);
+});
