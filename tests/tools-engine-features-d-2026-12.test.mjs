@@ -58,3 +58,27 @@ test('moving average calculator: chart of the values with the SMA and the EMA ov
   assert.equal(sales.points[1].sma, null);
   near(sales.points[2].sma, (120 + 135 + 128) / 3, 1e-6, 'first SMA of the sales');
 });
+
+test('correlation coefficient calculator: scatter of the pairs, from the smallest x', () => {
+  const slug = 'correlation-coefficient-calculator';
+  const v = run(slug);
+  assert.equal(num(v.r), 0.9846);
+  assert.equal(v.r2, 96.95);
+  assert.equal(v.rows.length, 7);
+  // The seven pairs as entered (already in x order), plain numbers for the chart.
+  assert.deepEqual(v.points, [[2, 55], [3, 60], [5, 62], [6, 70], [8, 75], [9, 80], [10, 86]].map(([x, y]) => ({ x, y })));
+  const m = chartOf(slug, v);
+  assert.equal(m.lines[0].d, '');
+  // One dot per pair: x from 2 to 10 across the box, y on 50 to 90 (no zero for a scatter).
+  assert.equal((m.lines[0].dots.match(/M/g) || []).length, 7);
+  assert.ok(m.lines[0].dots.startsWith('M0 875h0'), m.lines[0].dots);
+  assert.deepEqual(m.yTicks.map((t) => t.v), [50, 60, 70, 80, 90]);
+  assert.equal(m.fit, null);
+  assert.equal(m.aria, 'y: 55 (x 2), 86 (x 10).');
+  // Pairs typed in any order are drawn the same; the table keeps the order typed.
+  const mixed = run(slug, { x: '9, 2, 6, 2', y: '80, 57, 70, 55' });
+  assert.deepEqual(mixed.points, [{ x: 2, y: 55 }, { x: 2, y: 57 }, { x: 6, y: 70 }, { x: 9, y: 80 }]);
+  assert.deepEqual(mixed.rows.map((r) => num(r.x)), [9, 2, 6, 2]);
+  // Decimal commas: 1,5; 2,5; 3,5 against 4; 2; 1.
+  assert.deepEqual(run(slug, { x: '1,5; 2,5; 3,5', y: '4; 2; 1' }).points, [{ x: 1.5, y: 4 }, { x: 2.5, y: 2 }, { x: 3.5, y: 1 }]);
+});
