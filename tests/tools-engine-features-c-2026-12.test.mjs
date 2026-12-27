@@ -412,6 +412,27 @@ test('streaming-bitrate-calculator: YouTube minimum and recommended bitrate for 
   assert.equal(d.platformMin, null); assert.equal(d.platformFit, null); near(d.video.n, 7340);
 });
 
+test('streaming-bitrate-calculator: Twitch recommended bitrate and audio maximum', () => {
+  // By hand from Twitch's Broadcasting Guidelines (kbps): 1080p60 6,000; 1080p30
+  // and 720p60 4,500; 720p30 3,000; no figure above 1080p; audio 160 at most.
+  // Default: 10 Mbps x 75% - 160 = 7,340 kbps, above 6,000 for 1080p60.
+  const d = run('streaming-bitrate-calculator', { platform: 'twitch' }).values;
+  near(d.twitchRec.n, 6000); assert.equal(d.twitchFit, 'twitchOver'); assert.equal(d.twitchAudio, null); assert.equal(d.platformMin, null);
+  // 5 Mbps x 70% - 128 = 3,372 kbps: above 3,000 for 720p30, below 4,500 for 720p60.
+  assert.equal(run('streaming-bitrate-calculator', { upload: 5, share: 70, audio: 128, format: '720p30', platform: 'twitch' }).values.twitchFit, 'twitchOver');
+  const u = run('streaming-bitrate-calculator', { upload: 5, share: 70, audio: 128, format: '720p60', platform: 'twitch' }).values;
+  near(u.twitchRec.n, 4500); assert.equal(u.twitchFit, 'twitchUnder');
+  // 6 Mbps x 77% - 120 = 4,620 - 120 = 4,500 kbps: at the 1080p30 figure.
+  assert.equal(run('streaming-bitrate-calculator', { upload: 6, share: 77, audio: 120, format: '1080p30', platform: 'twitch' }).values.twitchFit, 'twitchAt');
+  // 1440p at 60 fps: the guidelines give no figure.
+  const q = run('streaming-bitrate-calculator', { format: '1440p60', platform: 'twitch' }).values;
+  assert.equal(q.twitchRec, null); assert.equal(q.twitchFit, 'twitchNone');
+  // Audio above 160 kbps is flagged; YouTube and no comparison leave the Twitch fields empty.
+  assert.equal(run('streaming-bitrate-calculator', { audio: 320, platform: 'twitch' }).values.twitchAudio, 'twitchAudioOver');
+  const y = run('streaming-bitrate-calculator', { platform: 'youtube' }).values;
+  assert.equal(y.twitchRec, null); assert.equal(y.twitchFit, null); assert.equal(y.twitchAudio, null);
+});
+
 test('reverberation-time-calculator: material presets from UFC 3-450-01 Table C-4', () => {
   // By hand: a 6 x 5 x 2.5 m room has a 30 m² floor and ceiling, 2 x 11 x 2.5
   // = 55 m² of walls, 115 m² in all and 75 m³. At 500 Hz heavy carpet on felt is
