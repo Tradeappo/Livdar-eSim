@@ -154,7 +154,8 @@ test('chart: plain SVG with no randomness, no window and no chart library', () =
   const code = read('lib/tools-engine/chart.js').replace(/\/\/.*$/gm, '');
   for (const bad of [/Math\.random/, /\bwindow\b/, /\bdocument\b/, /\bDate\b/, /\bimport\(/, /performance\./]) assert.ok(!bad.test(code), `chart.js uses ${bad}`);
   const tool = read('components/toolkit/engine/EngineTool.jsx');
-  assert.match(tool, /<figure className="tk-engine-chart">\s*<figcaption>\{chart\.label\}<\/figcaption>/);
+  // A figure with its caption: the chart's label, or the caption the result names.
+  assert.match(tool, /<figure className="tk-engine-chart">\s*<figcaption>\{m\.label \?\? chart\.label\}<\/figcaption>/);
   assert.match(tool, /role="img" aria-label=\{m\.aria\}/);
   // The colours are the ones app/toolkit.css already uses.
   const css = read('app/toolkit.css');
