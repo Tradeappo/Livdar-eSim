@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { ENGINE_TOOLS, engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { staticState, isShown } from '../lib/tools-engine/form-state.js';
-import { aloneBefore, listsAfterLoneField, rowSpans, WHOLE_ROW_CELLS } from '../lib/tools-engine/form-layout.js';
+import { aloneBefore, afterLoneField, rowSpans, takesWholeRow, labelWidth, SELECT_HALF_TEXT, WHOLE_ROW_CELLS } from '../lib/tools-engine/form-layout.js';
 
 const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
 const list = src.slice(src.indexOf('function ListInput('), src.indexOf('const KEYPAD = ['));
@@ -69,7 +69,7 @@ function halfEmptyRowBeforeWhole(whole) {
 
 test('form layout: the field or cell left alone before a whole-row item takes the row too', () => {
   const f = (s) => s.split(' ').map((x, k) => ({ name: `${x}${k}`, type: x === 'L' ? 'list' : x }));
-  const lists = (s) => [...listsAfterLoneField(f(s))];
+  const lists = (s) => [...afterLoneField(f(s))];
   assert.deepEqual(lists('select L'), ['L1']);
   assert.deepEqual(lists('select number L'), []);
   assert.deepEqual(lists('L number'), []);
@@ -82,8 +82,11 @@ test('form layout: the field or cell left alone before a whole-row item takes th
   // alone before the list only in the modes that hide the plate fields.
   const cap = engineToolBySlug('capacitance-calculator');
   const shownIn = (mode) => cap.inputs.filter((x) => !x.advanced && isShown(x, { ...staticState(cap), mode }));
-  assert.deepEqual([...listsAfterLoneField(shownIn('plate'))], []);
-  assert.deepEqual([...listsAfterLoneField(shownIn('series'))], ['caps']);
+  assert.deepEqual([...afterLoneField(shownIn('plate'))], []);
+  // Its mode select now takes the whole row itself ("Parallel plate capacitor" needs more
+  // than half the form at 1024 px), so nothing is left alone before the list.
+  assert.equal(takesWholeRow(cap.inputs.find((x) => x.name === 'mode')), true);
+  assert.deepEqual([...afterLoneField(shownIn('series'))], []);
   const spans = (s) => rowSpans(s.split(' ').map((type) => ({ type }))).join(',');
   // recipe scaler: the amount between two selects takes the row on a phone, so no row is half empty.
   assert.equal(spans('select number select'), 'phone,phone,phone');
@@ -99,10 +102,33 @@ test('form layout: the field or cell left alone before a whole-row item takes th
   assert.equal(spans('number number'), ',');
 });
 
-test('form layout: no list tool leaves a row half empty before a whole-row item, in any mode', () => {
+test('form layout: a select with an option longer than half the form takes the whole row', () => {
+  // Estimates against widths measured in Chromium at the page font (W's scan, cssfix/afterB.json).
+  assert.ok(Math.abs(labelWidth('Displacement (distance) and time') - 256) < 256 * 0.08);
+  assert.ok(Math.abs(labelWidth('kilowatts (kW)') - 109) < 109 * 0.1);
+  assert.ok(Math.abs(labelWidth('数値（自分の評価基準）') - 176) < 176 * 0.08);
+  const sel = (...labels) => ({ type: 'select', options: labels.map((label, k) => ({ value: `v${k}`, label })) });
+  // average velocity at 1280 px: the default "Displacement (distance) and time" (256 px) was cut at 202 px.
+  assert.equal(takesWholeRow(sel('Displacement (distance) and time', 'Several legs of a trip')), true);
+  assert.equal(takesWholeRow(sel('kilowatts (kW)', 'watts (W)')), false);
+  assert.equal(takesWholeRow(sel('Tempo from counted beats')), true);
+  assert.equal(takesWholeRow({ type: 'select' }), false);
+  assert.equal(takesWholeRow({ type: 'select', picker: 'currency', options: [] }), false);
+  assert.equal(takesWholeRow({ type: 'zone' }), true);
+  assert.equal(takesWholeRow({ type: 'list' }), true);
+  assert.equal(takesWholeRow({ type: 'number' }), false);
+  assert.ok(SELECT_HALF_TEXT < 178);
+  // A field alone before a long select is widened too; two half-width fields stay paired.
+  const f = (...xs) => xs.map((x, k) => (x === 'S' ? { name: `S${k}`, ...sel('Displacement (distance) and time') } : { name: `${x}${k}`, type: x === 'L' ? 'list' : x }));
+  assert.deepEqual([...afterLoneField(f('number', 'S'))], ['S1']);
+  assert.deepEqual([...afterLoneField(f('number', 'number', 'S'))], []);
+  assert.deepEqual([...afterLoneField(f('S', 'number', 'L'))], ['L2']);
+});
+
+test('form layout: no tool leaves a row half empty before a whole-row item, in any mode', () => {
   let tools = 0;
   let states = 0;
-  for (const tool of ENGINE_TOOLS.filter((t) => (t.inputs || []).some((x) => x.type === 'list'))) {
+  for (const tool of ENGINE_TOOLS.filter((t) => (t.inputs || []).some((x) => !x.advanced && takesWholeRow(x)))) {
     tools++;
     // Every state a reader reaches by changing one select that shows or hides fields.
     const base = staticState(tool);
@@ -117,8 +143,8 @@ test('form layout: no list tool leaves a row half empty before a whole-row item,
     for (const state of variants) {
       states++;
       const basic = tool.inputs.filter((x) => !x.advanced && isShown(x, state));
-      const marked = listsAfterLoneField(basic);
-      const whole = basic.map((x, k) => x.type === 'list' || (k + 1 < basic.length && marked.has(basic[k + 1].name)));
+      const marked = afterLoneField(basic);
+      const whole = basic.map((x, k) => takesWholeRow(x) || (k + 1 < basic.length && marked.has(basic[k + 1].name)));
       assert.ok(!halfEmptyRowBeforeWhole(whole), `${tool.slug} ${JSON.stringify(basic.map((x) => x.name))}`);
       for (const l of basic.filter((x) => x.type === 'list')) {
         const s = rowSpans(l.item);
@@ -127,14 +153,20 @@ test('form layout: no list tool leaves a row half empty before a whole-row item,
       }
     }
   }
-  assert.ok(tools >= 50 && states > tools, `${tools} tools, ${states} states`);
+  assert.ok(tools >= 300 && states > tools, `${tools} tools, ${states} states`);
 });
 
 test('form layout: EngineTool marks the list and the cells, the CSS widens them, nothing moves', () => {
   // Counted on the inputs shown in this state, so a field hidden by showWhen does not count.
-  assert.match(src, /import \{ listsAfterLoneField, rowSpans \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
+  assert.match(src, /import \{ afterLoneField, rowSpans, takesWholeRow \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
   assert.match(src, /const basic = tool\.inputs\.filter\(\(f\) => !f\.advanced && shown\(f\)\);/);
-  assert.match(src, /const afterLone = listsAfterLoneField\(basic\);/);
+  assert.match(src, /const afterLone = afterLoneField\(basic\);/);
+  // A select with a long option, or a time zone, is marked too: tk-wide, and tk-after-lone after a field alone.
+  assert.match(src, /<Input key=\{f\.name\} [^>]*wide=\{!f\.advanced && takesWholeRow\(f\)\} afterLone=\{afterLone\.has\(f\.name\)\} \/>/);
+  assert.match(src, /const rowClass = \[wide && 'tk-wide', afterLone && 'tk-after-lone'\]\.filter\(Boolean\)\.join\(' '\) \|\| undefined;/);
+  assert.match(src, /<Select \{\.\.\.common\} value=\{value\} options=\{field\.options\} onChange=\{onChange\} className=\{rowClass\} \/>/);
+  assert.match(src, /<ZoneInput [^>]*className=\{rowClass\} \/>/);
+  assert.match(css, /\.tk-inputs > \.tk-grid-2 > \.tk-wide \{ grid-column: 1 \/ -1; \}/);
   assert.match(src, /<ListInput [^>]*afterLone=\{afterLone\.has\(f\.name\)\} \/>/);
   assert.match(src, /<div className="tk-grid-2" key=\{formKey\}>\{basic\.map\(render\)\}<\/div>/);
   assert.match(list, /<fieldset className=\{afterLone \? 'tk-list tk-after-lone' : 'tk-list'\}>/);

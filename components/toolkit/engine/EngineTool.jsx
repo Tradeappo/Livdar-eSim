@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
-import { listsAfterLoneField, rowSpans } from '../../../lib/tools-engine/form-layout.js';
+import { afterLoneField, rowSpans, takesWholeRow } from '../../../lib/tools-engine/form-layout.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -158,7 +158,7 @@ function zoneName(z, lang) {
   }
 }
 
-function ZoneInput({ field, value, onChange, error, zones, lang }) {
+function ZoneInput({ field, value, onChange, error, zones, lang, className }) {
   const local = lang && lang !== 'en' && zones.length > 0;
   const label = (z) => {
     const id = z.replace(/_/g, ' ');
@@ -166,7 +166,7 @@ function ZoneInput({ field, value, onChange, error, zones, lang }) {
     return name ? `${name} (${id})` : id;
   };
   const options = (zones.includes(value) ? zones : [value, ...zones]).map((z) => ({ value: z, label: label(z) }));
-  return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
+  return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} className={className} />;
 }
 
 // The class of a list cell that takes the whole row of its card (rowSpans in
@@ -282,9 +282,13 @@ function KeypadText({ field, value, onChange, error, t }) {
   );
 }
 
-function Input({ field, value, onChange, error, ctx }) {
+// `wide`: the select takes the whole row of the form (takesWholeRow in
+// form-layout.js); `afterLone`: the field before it is alone in its row and is
+// widened too (app/toolkit.css).
+function Input({ field, value, onChange, error, ctx, wide = false, afterLone = false }) {
   const t = ctx.t;
   const common = { label: field.label, error, name: field.name };
+  const rowClass = [wide && 'tk-wide', afterLone && 'tk-after-lone'].filter(Boolean).join(' ') || undefined;
   switch (field.type) {
     case 'number':
     case 'integer':
@@ -315,11 +319,11 @@ function Input({ field, value, onChange, error, ctx }) {
         );
       }
       if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
-      return <Select {...common} value={value} options={field.options} onChange={onChange} />;
+      return <Select {...common} value={value} options={field.options} onChange={onChange} className={rowClass} />;
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
     case 'zone':
-      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} lang={t.lang} />;
+      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} lang={t.lang} className={rowClass} />;
     case 'place':
       return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} />;
     default:
@@ -735,13 +739,14 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const shown = (f) => isShown(f, state);
   const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
   const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
-  // A list takes both columns of the form; the field left alone in the row
-  // before it takes the whole row too (form-layout.js). Counted on the fields
-  // shown in this state; the list is marked and the CSS widens that field.
-  const afterLone = listsAfterLoneField(basic);
+  // A list, a time zone or a select with a long option takes both columns of
+  // the form; the field left alone in the row before it takes the whole row too
+  // (form-layout.js). Counted on the fields shown in this state; the whole-row
+  // field is marked and the CSS widens the field before it.
+  const afterLone = afterLoneField(basic);
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} afterLone={afterLone.has(f.name)} />
-    : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
+    : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} wide={!f.advanced && takesWholeRow(f)} afterLone={afterLone.has(f.name)} />);
   const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
   // An error on a whole list (a booking that ends before it starts) has no
   // cell to show it, so the notice names it, as it does for a cell's error.

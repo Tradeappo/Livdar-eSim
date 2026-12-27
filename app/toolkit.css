@@ -146,6 +146,9 @@
    fields shown); the field is widened, never moved, so the focus order stays the
    order on screen. */
 .tk-inputs > .tk-grid-2 > :has(+ .tk-after-lone) { grid-column: 1 / -1; }
+/* A time zone, or a select with an option longer than half the form has room
+   for (form-layout.js), takes the whole row, so the option chosen shows whole. */
+.tk-inputs > .tk-grid-2 > .tk-wide { grid-column: 1 / -1; }
 /* A cell of a list row takes the whole row of its card where form-layout.js says
    so: a date and time cell at every width, so the time shows; on a phone a select,
    text or date cell, which half a row cuts; and a cell left alone before one. */
