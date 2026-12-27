@@ -1,9 +1,12 @@
 // Which URLs this may ever submit.
 //
-// Two sources, because the site has two. `enumeratePages` resolves the eSIM
-// era pages out of the entity dataset, and the Atlas cohort manifests carry
-// the 500 data pages. The Atlas was missing from this list entirely, so
-// nothing under a cohort segment could be submitted at all.
+// Three sources, because the site has three. `enumeratePages` resolves the
+// eSIM era pages out of the entity dataset, and the Atlas cohort manifests
+// carry the 500 data pages. The Atlas was missing from this list entirely, so
+// nothing under a cohort segment could be submitted at all. The Toolkit's
+// URLs are the ones its sitemaps list on production (the hubs, the tools, the
+// approved engine tools, the embed gallery and the approved localized pages),
+// taken from the functions that write those sitemaps, so the two cannot drift.
 //
 // The guard used to be `length !== 91`, a tripwire on a number that was true
 // the day it was written. The eSIM site grew to 115 pages and the tripwire
@@ -16,6 +19,7 @@
 import { enumeratePages } from './page-audit.mjs';
 import { absolute, SITE_URL } from '../lib/routes.js';
 import { pages as atlasPages } from '../lib/atlas/serve-pages.js';
+import { toolkitSitemapUrls } from '../lib/toolkit/sitemap.js';
 
 const INDEXNOW_BATCH_LIMIT = 10000;
 
@@ -30,10 +34,13 @@ const esim = enumeratePages()
   .filter((page) => page.type !== 'unresolved')
   .map((page) => absolute(page.path));
 const atlas = atlasPages().map((page) => absolute(page.path));
-const published = [...new Set([...esim, ...atlas])];
+// What production publishes, whatever environment this runs in: approved tools
+// and approved localizations only.
+const toolkit = toolkitSitemapUrls({ VERCEL_ENV: 'production' });
+const published = [...new Set([...esim, ...atlas, ...toolkit])];
 
 if (!published.length) {
-  throw new Error('Refusing IndexNow submission: no published URLs resolved from either surface.');
+  throw new Error('Refusing IndexNow submission: no published URLs resolved from any surface.');
 }
 const offHost = published.filter((url) => new URL(url).host !== host);
 if (offHost.length) {

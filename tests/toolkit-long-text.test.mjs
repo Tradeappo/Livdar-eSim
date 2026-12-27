@@ -118,6 +118,21 @@ test('the place chosen is drawn over its field and wraps; the field shows its ow
   assert.match(rules, /@media \(forced-colors: active\) \{\s*\.tk \.tk-place-field\.is-drawn > input \{ color: CanvasText; -webkit-text-fill-color: CanvasText; \}\s*\.tk-place-text \{ display: none; \}\s*\}/);
 });
 
+test('the drawn place field keeps the keyboard picker of Wave 13c: arrows, Enter, Escape and the active option', () => {
+  const place = src.slice(src.indexOf('function PlaceInput('), src.indexOf('function ', src.indexOf('function PlaceInput(') + 10));
+  const field = place.slice(place.indexOf("<div className={drawn ? 'tk-place-field is-drawn' : 'tk-place-field'}>"), place.indexOf('</div>', place.indexOf("<div className={drawn ? 'tk-place-field is-drawn'")));
+  assert.ok(field.length > 0, 'the field wrapper');
+  // The one input inside the wrapper is the combobox, with the keyboard handler and the active option.
+  assert.equal((field.match(/<input/g) || []).length, 1);
+  assert.match(field, /role="combobox"/);
+  assert.match(field, /aria-activedescendant=\{current >= 0 \? optionId\(current\) : undefined\}/);
+  assert.match(field, /onKeyDown=\{onKey\}/);
+  assert.match(field, /onChange=\{\(e\) => \{ setQ\(e\.target\.value\); setOpen\(true\); setActive\(0\); \}\}/);
+  // The list stays outside the wrapper, placed under the field by .tk-place.
+  assert.ok(place.indexOf('<ul className="tk-place-list"') > place.indexOf("<div className={drawn ? 'tk-place-field is-drawn'"));
+  assert.match(css, /^\.tk-place \{[^}]*position: relative;/m);
+});
+
 test('the server renders the text area and the date and time field on the whole row', { skip: !renderTool && 'dev dependencies not installed' }, () => {
   const cc = engineToolBySlug('character-counter');
   const a = renderTool({ slug: cc.slug, def: JSON.parse(JSON.stringify(cc)), initial: null });

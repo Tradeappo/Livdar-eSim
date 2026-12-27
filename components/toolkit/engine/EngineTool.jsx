@@ -85,13 +85,26 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
   // International Airport (BR)" does not fit one line. While the reader types, the field shows its text.
   const [focused, setFocused] = useState(false);
   const drawn = !focused && q !== '';
+  // The option the keyboard is on: the first match until the reader moves, as in the currency picker.
+  const [active, setActive] = useState(0);
   const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q, field.kinds ? { kinds: field.kinds } : undefined) : []), [places, q, open]);
   const listId = 'pl-' + field.name;
+  const optionId = (i) => listId + '-' + i;
+  const current = list.length ? Math.min(active, list.length - 1) : -1;
 
   const choose = (p) => {
     onChange(p);
     setQ(placeLabel(p));
     setOpen(false);
+  };
+  // Arrow keys move through the matches, Enter takes the highlighted one and Escape closes the list,
+  // so a place can be chosen without a mouse (WAI-ARIA combobox with a listbox popup).
+  const onKey = (e) => {
+    if (e.nativeEvent && e.nativeEvent.isComposing) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, Math.max(list.length - 1, 0))); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+    else if (e.key === 'Enter' && current >= 0) { e.preventDefault(); choose(list[current]); }
+    else if (e.key === 'Escape' && list.length) { e.preventDefault(); setOpen(false); }
   };
   const locate = () => {
     if (!navigator.geolocation) { setGeoError(t.noGeo); return; }
@@ -121,21 +134,31 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
               aria-expanded={list.length > 0}
               aria-controls={listId}
               aria-autocomplete="list"
+              aria-activedescendant={current >= 0 ? optionId(current) : undefined}
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
               autoComplete="off"
               placeholder={field.placeholder}
               value={q}
-              onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+              onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
               onFocus={(e) => { e.target.select(); setOpen(true); setFocused(true); }}
+              onKeyDown={onKey}
               onBlur={() => { setFocused(false); setTimeout(() => setOpen(false), 150); }}
             />
             {drawn ? <span className="tk-place-text" aria-hidden="true">{q}</span> : null}
           </div>
           {list.length ? (
             <ul className="tk-place-list" id={listId} role="listbox">
-              {list.map((p) => (
-                <li key={p.kind + (p.iata || p.id)} role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); choose(p); }}>
+              {list.map((p, i) => (
+                <li
+                  key={p.kind + (p.iata || p.id)}
+                  id={optionId(i)}
+                  role="option"
+                  aria-selected={i === current}
+                  className={i === current ? 'is-active' : undefined}
+                  onMouseDown={(e) => { e.preventDefault(); choose(p); }}
+                  onMouseEnter={() => setActive(i)}
+                >
                   <span className="tk-place-kind">{p.kind === 'airport' ? p.iata : t.city}</span>
                   <span>{p.kind === 'airport' ? `${p.name}${p.municipality ? ', ' + p.municipality : ''}` : p.name} <small>{p.country}</small></span>
                 </li>
@@ -479,6 +502,7 @@ function ResultTable({ table, values, fv, label, show = (text) => text }) {
   return (
     <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
       <table className="tk-engine-table">
+        <caption className="tk-visually-hidden">{label}</caption>
         <thead><tr>{columns.map((c) => <th key={c.path} scope="col">{c.labelPath ? show(head(c)) : head(c)}</th>)}</tr></thead>
         <tbody>
           {rows.map((row, i) => (
