@@ -1,5 +1,6 @@
 """Unit converters, time and dates, and everyday money: one composition per tool."""
 from props_measure import *
+from kit import _shade
 from scenes import scene
 from scenes_travel import on_balance
 
