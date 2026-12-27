@@ -34,3 +34,25 @@ test('etias-eta-checker: the nationality is asked again in airside transit', () 
   // ... you're transiting through a UK airport without passing through border control (airside)").
   for (const n of ['usa', 'europe', 'visa', 'unsure']) assert.equal(runTool(tool, { ...base, route: 'airside', nationality: n }).values.verdict, 'airside', n);
 });
+
+test('international-driving-permit-checker: the length of stay is asked for every country and licence', () => {
+  // GOV.UK Driving abroad, international driving permit table (Content API, read on 27 December 2026, the 144 rows equal
+  // the tool's snapshot). Belgium: "You can use a UK, Gibraltar, Guernsey, Jersey, or Isle of Man photocard driving licence
+  // for up to 6 months without an IDP"; Denmark: the same licences "for periods up to 90 days"; Portugal: "for periods up to
+  // 185 days". FCDO travel advice, Nigeria (updated 17 December 2026): "You can drive in Nigeria with a UK driving licence
+  // for up to 3 months. If you stay longer than 3 months, you will need a 1968 international driving permit (IDP)." The
+  // stay matters with those licences and in those countries, where the rule hid it, so the rule is removed.
+  const tool = engineToolBySlug('international-driving-permit-checker');
+  assert.equal(FIELD_VISIBILITY['international-driving-permit-checker'], undefined);
+  const stay = tool.inputs.find((f) => f.name === 'stay');
+  const base = defaultsOf(tool);
+  for (const [country, licence] of [['belgium', 'crown'], ['denmark', 'iom'], ['portugal', 'crown'], ['nigeria', 'gbni'], ['france', 'gbni'], ['singapore', 'gbni']]) {
+    for (const hire of [false, true]) assert.equal(isShown(stay, { ...base, country, licence, hire }), true, `${country} ${licence} hire ${hire}`);
+  }
+  // The answers are unchanged (worked examples): France needs no IDP with a GB or NI photocard (table: no IDP in the EU);
+  // Germany allows 6 months (181 days at least), so 120 days needs none; the Bahamas need a 1968 IDP over 90 days.
+  const verdict = (o) => runTool(tool, { ...base, ...o }).values.verdict;
+  assert.equal(verdict({ country: 'france', stay: 14 }), 'notNeeded');
+  assert.equal(verdict({ country: 'germany', stay: 120 }), 'notNeeded');
+  assert.equal(verdict({ country: 'the-bahamas', stay: 120 }), 'needed');
+});
