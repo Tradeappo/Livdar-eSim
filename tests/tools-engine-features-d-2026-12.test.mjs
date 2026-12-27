@@ -293,3 +293,46 @@ test('phase shift calculator: the curve with and without the shift over a period
   near(k * step, 45, 1e-9, '45 is a whole number of steps');
   for (let i = 0; i + k < negB.curve.length; i += 1) near(negB.curve[i].shifted, negB.curve[i + k].plain, 1e-5, `moved left at ${negB.curve[i].x}`);
 });
+
+test('parabola calculator: the parabola with its directrix and the vertex marked', () => {
+  const slug = 'parabola-calculator';
+  // y = x² - 4x + 3: vertex (2, -1), p = 1 / 4, directrix y = -1.25, x intercepts 1 and 3. The range is
+  // 2 ± w: w = max(1 / |a| = 1, 1.5 x 1 = 1.5) = 1.5, and x = 0 is within 2w, so w = 1.25 x 2 = 2.5.
+  const v = run(slug);
+  assert.deepEqual([v.vertex, v.directrix, v.roots], ['(2, -1)', 'y = -1.25', 'x = 1 and x = 3']);
+  assert.equal(v.curve.length, 101);
+  v.curve.forEach((p, i) => {
+    near(p.x, -0.5 + i * 0.05, 1e-9, `x ${i}`);
+    near(p.y, p.x * p.x - 4 * p.x + 3, 1e-9, `y at ${p.x}`);
+    assert.equal(p.dir, -1.25);
+  });
+  assert.deepEqual(v.curve[50], { x: 2, y: -1, dir: -1.25 });
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 2);
+  assert.equal(m.lines[0].dots, '');
+  assert.equal(m.aria, 'Parabola: 5.25 (x -0.5), 5.25 (x 4.5). Directrix: -1.25 (x -0.5), -1.25 (x 4.5). Vertex at x: 2.');
+  // y = -2(x + 1)² + 8 = -2x² - 4x + 6: intercepts -3 and 1, w = max(0.5, 1.5 x 2) = 3 (x = 0 is near but
+  // 1.25 x 1 is less): -4 to 2. p = 1 / (4 x -2) = -0.125, so the directrix is y = 8.125.
+  const vx = run(slug, { form: 'vertex', a: -2, h: -1, k: 8 });
+  near(vx.curve[0].x, -4, 1e-12, 'start');
+  near(vx.curve[100].x, 2, 1e-12, 'end');
+  for (const p of vx.curve) near(p.y, -2 * p.x * p.x - 4 * p.x + 6, 1e-9, `y at ${p.x}`);
+  assert.equal(vx.curve[0].dir, 8.125);
+  assert.equal(chartOf(slug, vx).aria, 'Parabola: -10 (x -4), -10 (x 2). Directrix: 8.13 (x -4), 8.13 (x 2). Vertex at x: -1.');
+  // y = 0.5x² - 2x + 1: intercepts 2 ± √2, w = max(2, 1.5√2) = 2.121..., then 1.25 x 2 = 2.5. p = 0.5.
+  const irr = run(slug, { form: 'standard', a: 0.5, b: -2, c: 1 });
+  assert.deepEqual([irr.curve[0], irr.curve[100]], [{ x: -0.5, y: 2.125, dir: -1.5 }, { x: 4.5, y: 2.125, dir: -1.5 }]);
+  // y = (x - 1)²: one intercept at the vertex, w = max(1, 0) = 1, then 1.25 x 1 = 1.25.
+  const one = run(slug, { form: 'standard', a: 1, b: -2, c: 1 });
+  assert.deepEqual([one.curve[0], one.curve[100]], [{ x: -0.25, y: 1.5625, dir: -0.25 }, { x: 2.25, y: 1.5625, dir: -0.25 }]);
+  // y = x² + 1: no intercepts, w = 1 around x = 0.
+  const none = run(slug, { form: 'standard', a: 1, b: 0, c: 1 });
+  assert.deepEqual([none.curve[0], none.curve[50], none.curve[100]], [{ x: -1, y: 2, dir: 0.75 }, { x: 0, y: 1, dir: 0.75 }, { x: 1, y: 2, dir: 0.75 }]);
+  // y = 0.01(x - 300)² + 50: w = 100 and x = 0 is far (300 > 200): 200 to 400, directrix 50 - 25 = 25.
+  const far = run(slug, { form: 'vertex', a: 0.01, h: 300, k: 50 });
+  assert.deepEqual([far.curve[0], far.curve[100]], [{ x: 200, y: 150, dir: 25 }, { x: 400, y: 150, dir: 25 }]);
+  // A very flat parabola, y = 0.000001x²: w = 1,000,000, the curve rises to 1,000,000 at both ends and
+  // the directrix is y = -1 / (4 x 0.000001) = -250,000.
+  const flat = run(slug, { form: 'standard', a: 0.000001, b: 0, c: 0 });
+  assert.deepEqual([flat.curve[0], flat.curve[50], flat.curve[100]], [{ x: -1e6, y: 1e6, dir: -250000 }, { x: 0, y: 0, dir: -250000 }, { x: 1e6, y: 1e6, dir: -250000 }]);
+});
