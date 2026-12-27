@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lohnsteuer2026, tarif2026 } from '../lib/tools-engine/families/regeurope/lohnsteuer2026.js';
 import { reElterngeldNetto, reElterngeldPlan, reParentalBenefit } from '../lib/tools-engine/families/regeurope/engines.js';
+import { ruBikeLeasing, ruBikeSocialSaved } from '../lib/tools-engine/families/regrules/engines.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { formatValue } from '../lib/tools-engine/format.js';
@@ -313,5 +314,82 @@ test('survivor pension: the counted income from gross pay or profit (§ 18b SGB 
   assert.match(ENGINE_SOURCES.sgb4Paragraph18b.refresh, /read 2026-12-27/);
   assert.ok(EN.method.some((m) => /§ 18b \(5\) SGB IV/.test(m)));
   assert.ok(!EN.limits.some((l) => /are not applied\. Remarriage/.test(l) && /^Net income is your input/.test(l)), 'the old limit is gone');
+  assert.deepEqual(checkTool(EN).failed, ['risk.reviewed'], 'only the domain review is missing');
+});
+
+// Bike leasing: the 0.25% benefit as the decrees of the Länder of 9 January 2020 set it (1% of a quarter of the
+// list price rounded down to full 100 EUR), and the net effect of the salary conversion: tax at the marginal rate the
+// reader enters, social contributions with the rates and ceilings in force from 1 January 2027 (pension 18.6%,
+// BGBl. 2026 I Nr. 375; ceilings 8,850 and 6,375 EUR, BGBl. 2026 I Nr. 387; unemployment 2.6%; health 14.6% plus
+// the additional contribution; care share 1.8%, all paid half by the employee).
+test('bike leasing: the benefit rounded as the decrees set it', () => {
+  const b = (o) => ruBikeLeasing({ setup: 'conversion', listPrice: 4000, benefitPct: 0.25, rate: 100, insurance: 10, subsidy: 0, months: 36, buyout: 0, ...o }).values.benefit;
+  // AOK examples: 4,999 / 4 = 1,249.75 -> 1,200 -> 12 EUR; 2,499 / 4 = 624.75 -> 600 -> 6 EUR.
+  assert.deepEqual([b({ listPrice: 4999 }), b({ listPrice: 2499 })], [12, 6]);
+  // 3,999 / 4 = 999.75 -> 900 -> 9; 4,000 -> 10; 4,399 / 4 = 1,099.75 -> 1,000 -> 10; under 400 EUR nothing.
+  assert.deepEqual([b({ listPrice: 3999 }), b({ listPrice: 4000 }), b({ listPrice: 4399 }), b({ listPrice: 399 })], [9, 10, 10, 0]);
+  // 1% of the list price rounded down to full 100 EUR (Rdnr. 1): 3,999 -> 3,900 -> 39; half (2019): 1,999.5 -> 1,900 -> 19.
+  assert.deepEqual([b({ listPrice: 3999, benefitPct: 1 }), b({ listPrice: 3999, benefitPct: 0.5 })], [39, 19]);
+});
+
+test('bike leasing: the net effect of the salary conversion', () => {
+  const EN = engineToolBySlug('bike-leasing-calculator');
+  const v = (o = {}) => run(EN, o).values;
+  // 4,000 - 110 + 10 = 3,900; 100 less pay: tax 30% = 30.00; contributions 9.3 + 1.3 + 7.3 + 1.45 + 1.8 = 21.15%
+  // = 21.15; net 110 - 30 - 21.15 = 58.85; x 36 = 2,118.60; against 4,000: 1,881.40.
+  const d = v();
+  assert.deepEqual([d.svPay, d.taxSaved, d.socialSaved, d.netCost, d.netTotal, d.netWithBuyout, d.buySaving, d.netState], [3900, 30, 21.15, 58.85, 2118.6, 2118.6, 1881.4, null]);
+  // AOK example: list price 4,999, 100 EUR a month all in, 4,000 gross: 4,000 - 100 + 12 = 3,912.
+  const aok = v({ listPrice: 4999, rate: 100, insurance: 0 });
+  assert.deepEqual([aok.benefit, aok.svPay], [12, 3912]);
+  // Ceilings: at 6,400 the health part falls from 6,375 to 6,300 (75), pension from 6,400 to 6,300 (100):
+  // 100 x 10.6% + 75 x 10.55% = 10.60 + 7.9125 = 18.5125 -> 18.51; net 110 - 30 - 18.51 = 61.49.
+  assert.deepEqual([v({ grossPay: 6400 }).socialSaved, v({ grossPay: 6400 }).netCost], [18.51, 61.49]);
+  // At 7,000 only pension and unemployment: 100 x 10.6% = 10.60. At 8,900: 8,850 -> 8,800, 50 x 10.6% = 5.30.
+  // At 9,000 both before and after are above both ceilings: nothing saved, net 110 - 30 = 80.
+  assert.deepEqual([v({ grossPay: 7000 }).socialSaved, v({ grossPay: 8900 }).socialSaved, v({ grossPay: 9000 }).socialSaved, v({ grossPay: 9000 }).netCost], [10.6, 5.3, 0, 80]);
+  // Private health insurance: 10.6% only; no social insurance: nothing.
+  assert.deepEqual([v({ insured: 'private' }).socialSaved, v({ insured: 'none' }).socialSaved, v({ insured: 'none' }).netCost], [10.6, 0, 80]);
+  // An insurer at 3.5%: 7.3 + 1.75 = 9.05; 9.3 + 1.3 + 9.05 + 1.8 = 21.45. Saxony (care 2.3%): 21.65.
+  assert.deepEqual([v({ kvz: 3.5 }).socialSaved, v({ careShare: 2.3 }).socialSaved], [21.45, 21.65]);
+  // Employer pays 60: 50 given up, 40 less pay: tax 12, contributions 40 x 21.15% = 8.46, net 29.54;
+  // x 36 = 1,063.44; with 400 at the end 1,463.44; against 4,000: 2,536.56.
+  const sub = v({ subsidy: 60, buyout: 400 });
+  assert.deepEqual([sub.taxSaved, sub.socialSaved, sub.netCost, sub.netTotal, sub.netWithBuyout, sub.buySaving], [12, 8.46, 29.54, 1063.44, 1463.44, 2536.56]);
+  // Employer pays 106: 4 given up but a 10 EUR benefit, so the pay rises by 6: tax 6 x 30% = 1.80 more,
+  // contributions 6 x 21.15% = 1.269 -> 1.27 more; net 4 + 1.80 + 1.27 = 7.07.
+  const more = v({ subsidy: 106 });
+  assert.deepEqual([more.svPay, more.taxSaved, more.socialSaved, more.netCost], [4006, -1.8, -1.27, 7.07]);
+  // Transition range: 2,050 - 110 + 10 = 1,950 and 2,100 - 100 = 2,000 are not above 2,000: not computed;
+  // 2,100.01 - 100 = 2,000.01 is.
+  assert.deepEqual([v({ grossPay: 2050 }).netState, v({ grossPay: 2050 }).netCost, v({ grossPay: 2050 }).taxSaved], ['transition', null, 30]);
+  assert.equal(v({ grossPay: 2100 }).netState, 'transition');
+  assert.deepEqual([v({ grossPay: 2100.01 }).netState, v({ grossPay: 2100.01 }).socialSaved], [null, 21.15]);
+  // Without social insurance there is no transition range, but the pay given up cannot exceed the pay.
+  assert.deepEqual([v({ insured: 'none', grossPay: 1000 }).netCost, v({ insured: 'none', grossPay: 50 }).netState], [80, 'payTooLow']);
+  // The helper on its own: 3,900 -> 3,800 at the defaults.
+  assert.equal(ruBikeSocialSaved(3900, 3800), 21.15);
+  // Other setups and direct calls without the new inputs show no net effect.
+  assert.equal(v({ setup: 'selfEmployed' }).netCost, null);
+  assert.equal(ruBikeLeasing({ setup: 'conversion', listPrice: 4000, benefitPct: 0.25, rate: 100, insurance: 10, subsidy: 0, months: 36, buyout: 0 }).values.netCost, null);
+});
+
+test('bike leasing: the page keeps every result it showed; the net effect only adds', () => {
+  const EN = engineToolBySlug('bike-leasing-calculator');
+  assert.deepEqual(shown(EN, run(EN)), ['€10.00', '€120.00', '€360.00', '€110.00', '€3,960.00', '€3,960.00', '€3,960.00', '€0.00',
+    'Salary conversion: the list price x the rate you enter, rounded down to whole euros (0.25% is 1% of a quarter of the list price, rounded down to full 100 EUR)',
+    '€3,900.00', '€30.00', '€21.15', '€58.85', '€2,118.60', '€2,118.60', '€1,881.40', null]);
+  assert.deepEqual(EN.examples.map((e) => [e.id, run(EN, e.input).values.benefit, run(EN, e.input).values.conversion]), [['conversion', 10, 110], ['subsidy', 10, 80], ['self', 0, 110]]);
+  assert.ok(exampleResults(EN).every((e) => e.ok), 'examples run');
+  assert.deepEqual(visible(EN, {}), ['setup', 'listPrice', 'benefitPct', 'rate', 'insurance', 'subsidy', 'months', 'grossPay', 'taxRate', 'buyout', 'insured', 'kvz', 'careShare', 'currency']);
+  assert.deepEqual(visible(EN, { insured: 'private' }), ['setup', 'listPrice', 'benefitPct', 'rate', 'insurance', 'subsidy', 'months', 'grossPay', 'taxRate', 'buyout', 'insured', 'currency']);
+  assert.deepEqual(visible(EN, { setup: 'selfEmployed' }), ['setup', 'listPrice', 'rate', 'insurance', 'subsidy', 'months', 'buyout', 'currency']);
+  for (const n of ['insured', 'kvz', 'careShare']) assert.equal(EN.inputs.find((f) => f.name === n).advanced, true, n);
+  assert.match(EN.inputs.find((f) => f.name === 'taxRate').label, /your own figure/);
+  assert.deepEqual([EN.status, EN.riskClass, EN.simulation], ['HOLD', 'regulated', true]);
+  for (const id of EN.sourceIds) assert.equal(ENGINE_SOURCES[id].commercialReuse, true, id);
+  for (const id of ['bikeDecree2020', 'svevParagraph3', 'aokDienstrad', 'rvBeitragssatz2027', 'svRechengroessen2027', 'baArbeitslosenversicherung']) assert.match(ENGINE_SOURCES[id].refresh, /read 2026-12-27/, id);
+  assert.ok(EN.method.some((m) => /Rdnr\. 2/.test(m)) && EN.method.some((m) => /^Net effect/.test(m)));
+  assert.ok(!EN.limits.some((l) => /while the 2027 tariff is pending/.test(l)), 'the old limit is gone');
   assert.deepEqual(checkTool(EN).failed, ['risk.reviewed'], 'only the domain review is missing');
 });
