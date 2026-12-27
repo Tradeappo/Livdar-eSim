@@ -266,3 +266,42 @@ test('cdb-cdi-calculator: the net amount after IR by holding period and IOF with
   assert.ok(t.sourceIds.includes('brCdbNetTax'));
   assert.ok(t.sources.some((s) => s.url.includes('d6306.htm')) && t.sources.some((s) => s.url.includes('l11033.htm')) && t.sources.some((s) => s.url.includes('l8981.htm')));
 });
+
+// ---- 401k, IRA, IKE/IKZE and PPK projections as charts ----------------------------------------------
+
+const chartOf = async (slug, input = {}) => {
+  const { chartModel } = await import('../lib/tools-engine/chart.js');
+  const t = tool(slug);
+  const r = run(slug, input);
+  return { t, values: r.values, model: chartModel(t.output.chart, r.values, en, 'en') };
+};
+// Future value of equal payments at each period end: p x ((1 + r)^n - 1) / r.
+const annuity = (p, r, n) => p * (((1 + r) ** n - 1) / r);
+
+test('401k-calculator: the projection drawn from year 0, with your own deferrals inside what was paid in', async () => {
+  const { t, values, model } = await chartOf('401k-calculator');
+  assert.equal(t.output.chart.kind, 'area');
+  assert.equal(t.output.chart.start, 'first');
+  assert.deepEqual(t.output.chart.series.map((s) => s.path), ['balance', 'contributed', 'deferred']);
+  // Defaults: 10% of 100,000 = 10,000 deferred, match 50% of 6,000 = 3,000: 13,000 a year at 5% for 25 years.
+  assert.deepEqual(values.first, { year: 0, contributed: 0, balance: 0, deferred: 0 });
+  const last = values.table.at(-1);
+  near(last.balance, annuity(13000, 0.05, 25), 0.005);
+  assert.equal(last.balance, 620452.28);
+  assert.equal(last.contributed, 325000);
+  assert.equal(last.deferred, 250000);
+  values.table.forEach((row, i) => {
+    assert.equal(row.deferred, 10000 * (i + 1));
+    assert.ok(row.deferred <= row.contributed && row.contributed <= row.balance);
+  });
+  assert.equal(model.aria, `Projected balance: ${en('money', 0)} (Year 0), ${en('money', 620452.28)} (Year 25). Paid in so far, you and your employer: ${en('money', 0)} (Year 0), ${en('money', 325000)} (Year 25). Your own deferrals so far: ${en('money', 0)} (Year 0), ${en('money', 250000)} (Year 25).`);
+  // The headline and the stats keep their values.
+  assert.deepEqual([values.allowed, values.employer, values.yearly, values.projected, values.growth], [10000, 3000, 13000, 620452.28, 295452.28]);
+  // A balance today starts the chart: 50,000 x 1.05 + 13,000 = 65,500 after a year.
+  const start = (await chartOf('401k-calculator', { startBalance: 50000 })).values;
+  assert.equal(start.first.balance, 50000);
+  assert.equal(start.table[0].balance, 65500);
+  // 30% asked: 24,500 deferred (the 2026 limit), match 50% of 6,000: 27,500 paid in the first year.
+  const capped = (await chartOf('401k-calculator', { deferralPct: 30 })).values.table[0];
+  assert.deepEqual([capped.deferred, capped.contributed], [24500, 27500]);
+});
