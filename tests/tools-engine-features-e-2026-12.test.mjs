@@ -562,3 +562,27 @@ test('figure model: labels that prefer the inside keep the drawing larger', () =
   const gap = (m) => { const a = m.labels.find((l) => l.text === '0'); const b = m.labels.find((l) => l.text === '1,000'); return b.left - a.left; };
   assert.ok(gap(figureModel(spec, f, en)) > gap(figureModel(spec, loose, en)) * 1.1);
 });
+
+test('consumer-surplus-calculator: demand and supply with both surpluses shaded', () => {
+  // Demand from 100 through 40 at 600 sold, supply from 10: consumer surplus ½ x 600 x 60 = 18,000
+  // and producer surplus ½ x 600 x 30 = 9,000. Quantity runs to 750 (a quarter past 600) over 3
+  // units and price to 112 over 3 units, so each shaded triangle, scaled back, has those areas.
+  const f = run('consumer-surplus-calculator').values.figure;
+  const [cs, ps] = f.shapes.filter((s) => s.type === 'polygon');
+  const area = (pts) => Math.abs(pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  const back = (3 / 750) * (3 / 112);
+  assert.deepEqual([cs.style, ps.style], ['tint', 'tint2']);
+  // (the points are kept to four decimals, so the areas come back within a tenth of a per cent)
+  assert.ok(Math.abs(area(cs.points) / back / 18000 - 1) < 1e-3 && Math.abs(area(ps.points) / back / 9000 - 1) < 1e-3);
+  nearPt(cs.points[2], [2.4, 3 * 40 / 112]);
+  // Both lines run on to 750: demand at 100 - 60 x 750 / 600 = 25, supply at 10 + 30 x 1.25 = 47.5.
+  const demand = f.shapes.find((s) => s.type === 'line' && s.style === 'blue');
+  const supply = f.shapes.find((s) => s.type === 'line' && s.style === 'accent');
+  nearPt(demand.to, [3, 3 * 25 / 112]); nearPt(supply.to, [3, 3 * 47.5 / 112]);
+  const m = figureModel(tool('consumer-surplus-calculator').output.figure, f, en);
+  assert.ok(m.labels.some((l) => l.text === 'Consumer surplus: €18,000.00' && l.style === 'blue'));
+  assert.ok(m.labels.some((l) => l.text === 'Producer surplus: €9,000.00' && l.style === 'accent'));
+  assert.match(m.aria, /Consumer surplus: €18,000\.00.*Producer surplus: €9,000\.00/);
+  // One buyer has no market to draw.
+  assert.equal(run('consumer-surplus-calculator', { mode: 'buyer' }).values.figure ?? null, null);
+});
