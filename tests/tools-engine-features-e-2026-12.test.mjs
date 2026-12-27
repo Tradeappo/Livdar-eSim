@@ -256,3 +256,42 @@ test('quadrilateral-calculator: the solved shape to scale, diagonals dashed, the
   const sq = run('quadrilateral-calculator', { a: 4, b: 4, c: 4, d: 4, angle: 90 }).values.figure;
   assert.deepEqual(sq.shapes.filter((s) => s.type === 'angle').map((s) => s.right), [true, true, true, true]);
 });
+
+test('area-calculator: each shape drawn with its fields labelled, to scale where the values fix it', () => {
+  const rect = run('area-calculator').values.figure;
+  assert.deepEqual(shape(rect, 'polygon').points, [[0, 0], [8, 0], [8, 5], [0, 5]]);
+  assert.deepEqual([labelOf(rect, 'a').value, labelOf(rect, 'b').value], [{ n: 8, u: 'cm' }, { n: 5, u: 'cm' }]);
+  assert.equal(rect.note, 'toScale');
+  // Sides 3, 4 and 5 with a along the base: the top corner is 5 from the start of a and 4
+  // from its end, x = (3² + 5² - 4²) / (2 x 3) = 3, y = √(5² - 3²) = 4.
+  assert.deepEqual(shape(run('area-calculator', { shape: 'triangle3', a: 3, b: 4, c: 5 }).values.figure, 'polygon').points, [[0, 0], [3, 0], [3, 4]]);
+  // Base and height fix only the area: the slant is an example, and the note says so.
+  for (const s of ['triangle', 'trapezoid', 'parallelogram']) {
+    const f = run('area-calculator', { shape: s }).values.figure;
+    assert.equal(f.note, 'slant', s);
+    const ht = f.shapes.find((x) => x.type === 'line' && x.style === 'dashed');
+    near(Math.abs(ht.from[1] - ht.to[1]), 4);
+    assert.deepEqual(labelOf(f, 'h').value, { n: 4, u: 'cm' });
+  }
+  // A regular hexagon with 5 cm sides has a circumradius of 5 / (2 sin 30°) = 5; its bottom
+  // side runs from (-2.5, -4.330127) to (2.5, -4.330127).
+  const hex = run('area-calculator', { shape: 'polygon', a: 5, n: 6 }).values.figure;
+  const hp = shape(hex, 'polygon').points;
+  assert.equal(hp.length, 6);
+  nearPt(hp[0], [-2.5, -4.330127]); nearPt(hp[1], [2.5, -4.330127]);
+  for (const p of hp) near(Math.hypot(p[0], p[1]), 5);
+  assert.equal(labelOf(hex, 'n').value, 6);
+  // A quarter circle: the centre, the arc from (8, 0) to (0, 8), a right angle at the centre.
+  const sec = run('area-calculator', { shape: 'sector' }).values.figure;
+  const sp = shape(sec, 'polygon').points;
+  assert.deepEqual([sp[0], sp[1], sp[sp.length - 1]], [[0, 0], [8, 0], [0, 8]]);
+  assert.equal(shape(sec, 'angle').right, true);
+  // The four sided plot: D = (0, 6), B = (8, 0), BD = 10, so cos C = (7² + 5² - 10²) / (2 x 7 x 5)
+  // = -0.371429 and C = 111.8037°, which fits the 111.8° given: drawn to scale.
+  const plot = run('area-calculator', { shape: 'quad', unit: 'm', a: 8, b: 7, c: 5, d: 6, angle: 90, angle2: 111.8 }).values.figure;
+  const [, B, C, D] = shape(plot, 'polygon').points;
+  nearPt(B, [8, 0]); nearPt(D, [0, 6]); near(dist(B, C), 7); near(dist(C, D), 5);
+  assert.equal(plot.note, 'toScale');
+  // The default quadrilateral's angles do not fit its sides (the page warns): drawn from angle A.
+  assert.equal(run('area-calculator', { shape: 'quad' }).values.figure.note, 'fromA');
+});
