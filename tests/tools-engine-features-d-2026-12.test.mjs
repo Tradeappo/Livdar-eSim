@@ -397,3 +397,46 @@ test('cycloid calculator: the arches rolled, the path of the point so far and th
   assert.ok(full.curve.every((p) => p.stem === null));
   assert.equal(full.curve.findLast((p) => p.path !== null).x, 62.832);
 });
+
+test('vertical curve calculator: road profile, grade lines, PVC, PVI, PVT and the high or low point', () => {
+  const slug = 'vertical-curve-calculator';
+  // +3% to -2% over 400 ft around the PVI at 1000, elevation 100: A = -5, PVC 800 at 94, PVT 1200 at
+  // 96, high point at x = 3 x 400 / 5 = 240 (station 1040), 94 + 7.2 - 3.6 = 97.6. The chart runs from
+  // 700 to 1300 in steps of 4, which hit every station named.
+  const v = run(slug);
+  assert.equal(v.rows.length, 9);
+  assert.equal(v.profile.length, 151);
+  const road = (st) => (st <= 800 ? 94 + 0.03 * (st - 800) : st >= 1200 ? 96 - 0.02 * (st - 1200) : 94 + 0.03 * (st - 800) - (5 * (st - 800) ** 2) / 80000);
+  const grade = (st) => (st <= 1000 ? 100 + 0.03 * (st - 1000) : 100 - 0.02 * (st - 1000));
+  v.profile.forEach((p, i) => {
+    near(p.station, 700 + 4 * i, 1e-9, `station ${i}`);
+    near(p.road, road(p.station), 1e-5, `road at ${p.station}`);
+    if (p.station >= 800 && p.station <= 1200) near(p.grades, grade(p.station), 1e-5, `grade line at ${p.station}`);
+    else assert.equal(p.grades, null);
+  });
+  // The same road as the table at every station listed there (800, 850, ... 1200).
+  for (const r of v.rows) near(r.elevation, road(r.station), 1e-9, `table at ${r.station}`);
+  assert.deepEqual(v.profile.find((p) => p.station === 1000), { station: 1000, road: 97.5, grades: 100 });
+  near(v.highAt, 97.6, 1e-9, 'high point');
+  assert.equal(v.lowAt, null);
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 2);
+  assert.equal(m.marks.length, 4);
+  assert.equal(m.aria, 'Road profile: 91 (Station 700), 94 (Station 1,300). Grade lines to the PVI: 94 (Station 800), 96 (Station 1,200). PVC: 800. PVI: 1,000. PVT: 1,200. High point: 97.6.');
+  // Sag, -4% to +2% over 300 m around 2500 at 250: PVC 2350 at 256, PVT 2650 at 253, low point at
+  // x = 4 x 300 / 6 = 200 (station 2550, between two steps of 3, so added) at 256 - 8 + 4 = 252; the
+  // grade line out is there at 250 + 0.02 x 50 = 251, under the road.
+  const sag = run(slug, { unit: 'm', g1: -4, g2: 2, length: 300, pviStation: 2500, pviElevation: 250, interval: 20 });
+  assert.equal(sag.profile.length, 152);
+  assert.deepEqual(sag.profile.find((p) => p.station === 2550), { station: 2550, road: 252, grades: 251 });
+  near(sag.lowAt, 252, 1e-9, 'low point');
+  assert.equal(sag.highAt, null);
+  assert.equal(chartOf(slug, sag).aria, 'Road profile: 259 (Station 2,275), 254.5 (Station 2,725). Grade lines to the PVI: 256 (Station 2,350), 253 (Station 2,650). PVC: 2,350. PVI: 2,500. PVT: 2,650. Low point: 252.');
+  // +1% to +4%: the lowest point is the PVC itself, outside the curve, so neither is marked.
+  const same = run(slug, { unit: 'm', g1: 1, g2: 4, length: 200, pviStation: 500, pviElevation: 80, interval: 25 });
+  assert.deepEqual([same.highAt, same.lowAt, same.profile.length], [null, null, 151]);
+  assert.equal(chartOf(slug, same).marks.length, 3);
+  // Equal grades: one straight line, the grade lines on it.
+  const flat = run(slug, { g1: 2, g2: 2 });
+  assert.ok(flat.profile.every((p) => Math.abs(p.road - (100 + 0.02 * (p.station - 1000))) < 1e-9 && (p.grades === null || p.grades === p.road)));
+});
