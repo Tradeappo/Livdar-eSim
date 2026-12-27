@@ -1,5 +1,5 @@
 id,slug,name,engine,function,status,riskClass,gatePassed,gateFailed,indexable,sources
-T0017,flight-distance-calculator,Flight Distance,GEO,placeDistance,APPROVED,low,true,,true,ourairports geonames
+T0017,flight-distance-calculator,Flight Distance,GEO,ksRouteMap,APPROVED,low,true,,true,ourairports geonames naturalEarthLand
 T0002,nearest-airport-finder,Nearest Airport,GEO,nearestAirports,APPROVED,low,true,,true,ourairports geonames
 T0075,walking-time-calculator,Walking Time,DURATION,walkingDuration,APPROVED,low,true,,true,
 T0300,time-zone-converter,Time Zone Converter,TIME,convertTime,APPROVED,low,true,,true,iana-tz
@@ -930,7 +930,7 @@ QR013,egg-boiling-time-calculator,Egg Boiling Time Calculator,EVERYDAY,khEggBoil
 QR014,gallons-per-square-foot-calculator,Gallons per Square Foot Calculator,EVERYDAY,khCoverage,APPROVED,low,true,,true,
 QR015,half-square-triangle-calculator,Half Square Triangle Calculator,EVERYDAY,khHst,APPROVED,low,true,,true,
 QS001,speed-of-light-calculator,Speed of Light Calculator,EVERYDAY,ksLight,APPROVED,low,true,,true,
-QS002,antipode-calculator,Antipode Calculator,EVERYDAY,ksAntipode,APPROVED,low,true,,true,geonames ourairports
+QS002,antipode-calculator,Antipode Calculator,EVERYDAY,ksAntipode,APPROVED,low,true,,true,geonames ourairports naturalEarthLand
 QS003,cell-doubling-time-calculator,Cell Doubling Time Calculator,EVERYDAY,ksDoubling,APPROVED,low,true,,true,
 QS004,countersink-depth-calculator,Countersink Depth Calculator,EVERYDAY,ksCountersink,APPROVED,low,true,,true,
 QS005,natural-gas-converter,Natural Gas Converter,EVERYDAY,ksNatGas,APPROVED,low,true,,true,
