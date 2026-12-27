@@ -213,7 +213,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={toolPageJsonLd({ path: pagePath, lang: local ? lang : 'en', locale: local ? TOOL_LOCALES[lang].intl : 'en', h1: tool.h1, name: tool.name, title: tool.title, description: tool.description, category: base.category, faq, dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs)} />
+      <JsonLd data={toolPageJsonLd({ path: pagePath, lang: local ? lang : 'en', locale: local ? TOOL_LOCALES[lang].intl : 'en', h1: tool.h1, name: tool.name, title: tool.title, description: tool.description, category: base.category, sources: tool.sources, faq, dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs)} />
     </>
   );
 }

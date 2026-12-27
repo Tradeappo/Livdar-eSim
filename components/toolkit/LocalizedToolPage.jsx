@@ -131,7 +131,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
         <ToolkitFooter slug={enSlug} lang={lang} pagePath={path} />
       </main>
       <AppDock slug={enSlug} lang={lang} pagePath={path} />
-      <JsonLd data={toolPageJsonLd({ path, lang, locale: lang, h1: t.h1, name: t.name, title: t.title, description: t.description, category: base.category, faq: t.faq, dateModified: REVIEWED }, crumbs)} />
+      <JsonLd data={toolPageJsonLd({ path, lang, locale: lang, h1: t.h1, name: t.name, title: t.title, description: t.description, category: base.category, sources: t.sources, faq: t.faq, dateModified: REVIEWED }, crumbs)} />
     </>
   );
 }

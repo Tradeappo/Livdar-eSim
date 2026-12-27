@@ -36,7 +36,7 @@ const crumbsFor = (t) => [{ name: 'LIVDAR', path: '/' }, { name: 'Tools', path: 
 function publishedToolPages() {
   const pages = TOOLS.map((t) => ({ id: t.slug, page: registryToolPage(t), crumbs: crumbsFor(t) }));
   for (const t of PAGE_TOOLS.filter((x) => x.status === 'APPROVED')) {
-    pages.push({ id: t.slug, page: { path: toolPath(t.slug), lang: 'en', locale: 'en', h1: t.h1, name: t.name, title: t.title, description: t.description, category: t.category, faq: faqFor(t.slug, 'en'), dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs: crumbsFor(t) });
+    pages.push({ id: t.slug, page: { path: toolPath(t.slug), lang: 'en', locale: 'en', h1: t.h1, name: t.name, title: t.title, description: t.description, category: t.category, sources: t.sources, faq: faqFor(t.slug, 'en'), dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs: crumbsFor(t) });
   }
   for (const p of routedLocalizedPages(PRODUCTION).filter((x) => x.kind === 'engine')) {
     const base = engineToolBySlug(p.enSlug);
@@ -45,7 +45,7 @@ function publishedToolPages() {
     const path = localizedPath(p.lang, t.slug);
     pages.push({
       id: `${p.lang}:${p.enSlug}`,
-      page: { path, lang: p.lang, locale: TOOL_LOCALES[p.lang].intl, h1: t.h1, name: t.name, title: t.title, description: t.description, category: base.category, faq: own.length ? own : memoryFaq(p.lang, p.enSlug), dateModified: ENGINE_TOOLKIT_REVIEWED },
+      page: { path, enSlug: p.enSlug, lang: p.lang, locale: TOOL_LOCALES[p.lang].intl, h1: t.h1, name: t.name, title: t.title, description: t.description, category: base.category, sources: t.sources, faq: own.length ? own : memoryFaq(p.lang, p.enSlug), dateModified: ENGINE_TOOLKIT_REVIEWED },
       crumbs: [{ name: 'LIVDAR', path: '/' }, { name: UI[p.lang].tools, path: localizedHubPath(p.lang) }, { name: t.name, path }],
     });
   }
@@ -100,6 +100,23 @@ test('the WebApplication is named as the page names it: the H1, the card name as
     assert.equal(app.inLanguage, page.lang, id);
   }
   assert.ok(alternates > 0);
+});
+
+// The sources fold of a page, in the page's language, as citations: the same
+// names and links in the same order, and nothing the page does not show.
+test('the WebPage cites the sources the page lists, as the page lists them', () => {
+  let citing = 0;
+  for (const { id, page, crumbs } of publishedToolPages()) {
+    const webPage = toolPageJsonLd(page, crumbs).find((n) => n && n['@type'] === 'WebPage');
+    if (!page.sources.length) { assert.equal('citation' in webPage, false, id); continue; }
+    citing++;
+    assert.deepEqual(webPage.citation, page.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })), id);
+    for (const c of webPage.citation) assert.deepEqual(Object.keys(c).sort(), ['@type', 'name', 'url'], id);
+  }
+  assert.ok(citing > 0);
+  // A localized page cites the names it shows, in its own language, not the English ones.
+  const translated = publishedToolPages().filter(({ page }) => page.lang !== 'en' && page.sources.some((src, i) => src.name !== engineToolBySlug(page.enSlug).sources[i].name));
+  assert.ok(translated.length > 0, 'a localized page with a source title in its own language');
 });
 
 test('a page in another language does not call the site English', () => {
