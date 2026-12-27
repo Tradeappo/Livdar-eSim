@@ -120,3 +120,33 @@ test('linear regression calculator: scatter with the least squares line and the 
   assert.deepEqual(mp.legend.map((l) => l.label), ['Data', 'Least squares line']);
   assert.equal(mp.aria, 'Data: 55 (x 2), 86 (x 10).');
 });
+
+test('stock beta calculator: scatter of stock against market returns with the least squares line', () => {
+  const slug = 'stock-beta-calculator';
+  const v = run(slug);
+  // Unchanged figures. Volatility by hand: the squared deviations of the stock add up to 32.393 and of
+  // the market to 17.193; √(32.393 / 5) = 2.545% and √(17.193 / 5) = 1.854%.
+  assert.deepEqual(shown(slug, v), ['1.37', '0.998', '0.996', '0.083', '1.13%', '0.77%', '2.55%', '1.85%', '6', 'The stock has moved more than the market']);
+  // Second method: the normal equations of the line of stock (y) on market (x) returns.
+  const xs = [1.5, -0.9, 2.4, 0.5, -1.8, 2.9];
+  const ys = [2.1, -1.4, 3.5, 0.8, -2.2, 4.0];
+  const n = 6;
+  const sx = xs.reduce((s, x) => s + x, 0), sy = ys.reduce((s, y) => s + y, 0);
+  const sxy = xs.reduce((s, x, i) => s + x * ys[i], 0), sxx = xs.reduce((s, x) => s + x * x, 0);
+  const b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  const a = (sy - b * sx) / n;
+  near(v.beta, b, 0.00005, 'beta against the normal equations');
+  // Dots from the lowest market return (-1.8%) to the highest (2.9%), the line between those two.
+  assert.deepEqual(v.points, [[-1.8, -2.2], [-0.9, -1.4], [0.5, 0.8], [1.5, 2.1], [2.4, 3.5], [2.9, 4.0]].map(([market, stock]) => ({ market, stock })));
+  assert.equal(v.fitLine[0][0], -1.8);
+  assert.equal(v.fitLine[1][0], 2.9);
+  near(v.fitLine[0][1], a + b * -1.8, 1e-6, 'line at -1.8%');
+  near(v.fitLine[1][1], a + b * 2.9, 1e-6, 'line at 2.9%');
+  const m = chartOf(slug, v);
+  assert.equal((m.lines[0].dots.match(/M/g) || []).length, 6);
+  assert.ok(m.fit && m.fit.d.startsWith('M0 '), 'the line starts at the left edge');
+  assert.deepEqual(m.yTicks.map((t) => t.text), ['-2.5%', '0%', '2.5%', '5%']);
+  assert.ok(m.yTicks.find((t) => t.v === 0).zero, 'a stronger zero line');
+  assert.equal(m.aria, 'Stock return: -2.2% (Market return -1.8%), 4% (Market return 2.9%).');
+  assert.deepEqual(m.legend.map((l) => l.label), ['Stock return', 'Least squares line, slope = beta']);
+});
