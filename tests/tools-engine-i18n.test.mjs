@@ -72,6 +72,11 @@ test('every translated tool is complete: page text, all inputs, options, outputs
     }
     if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
+    // A figure: its caption and every word its drawing writes (output.figure.words).
+    if (o.figure) {
+      assert.ok(t.figure?.label, `${where} figure label`);
+      for (const k of Object.keys(o.figure.words || {})) assert.ok(t.figure?.words?.[k], `${where} figure word ${k}`);
+    }
   }
 });
 

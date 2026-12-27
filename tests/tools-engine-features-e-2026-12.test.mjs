@@ -1,0 +1,163 @@
+// Labelled figures for engine tools (output.figure, lib/tools-engine/figure.js)
+// and the tools that draw one. Expected values are worked out independently
+// of the engines: by hand from the formulas named in each test, or from the
+// result's own numbers where the figure must agree with them.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { figureModel, figure, figLabel, sideLabels, cornerLabels, FIG_W, STYLES, textWidth } from '../lib/tools-engine/figure.js';
+import { PAGE_TOOLS } from '../lib/tools-engine/tools.js';
+import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { formatValue } from '../lib/tools-engine/format.js';
+import { LOCALIZED_FORMATS } from '../lib/tools-engine/i18n/format.js';
+import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/index.js';
+
+const fmtIn = (locale) => (format, v) => formatValue(format, v, { currency: 'EUR', locale });
+const en = fmtIn(undefined);
+// Every number of an SVG path.
+const nums = (d) => (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+// The x and y coordinates of the absolute points of a path made of M and L commands.
+const points = (d) => [...d.matchAll(/[ML](-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+
+const SPEC = { label: 'A square', ratio: [4, 3], words: { side: 'Side', toScale: 'Drawn to scale' } };
+const square = () => figure({
+  shapes: [{ type: 'polygon', points: [[0, 0], [10, 0], [10, 10], [0, 10]], style: 'outline' }],
+  labels: [figLabel([5, 0], 's', null, { word: 'side', value: { n: 10, u: 'cm' }, format: 'qty' })],
+  note: 'toScale',
+});
+
+test('figure model: null without a spec, data or shapes', () => {
+  assert.equal(figureModel(null, square(), en), null);
+  assert.equal(figureModel(SPEC, null, en), null);
+  assert.equal(figureModel(SPEC, { labels: [] }, en), null);
+  assert.equal(figureModel(SPEC, { shapes: [] }, en), null);
+});
+
+test('figure model: deterministic, finite, inside its box, scaled the same in x and y', () => {
+  const a = figureModel(SPEC, square(), en);
+  const b = figureModel(SPEC, square(), en);
+  assert.deepEqual(a, b);
+  assert.equal(a.w, FIG_W);
+  assert.equal(a.h, FIG_W * 3 / 4);
+  const ps = points(a.shapes[0].d);
+  assert.equal(ps.length, 4);
+  for (const [x, y] of ps) {
+    assert.ok(Number.isFinite(x) && Number.isFinite(y));
+    assert.ok(x >= 0 && x <= a.w && y >= 0 && y <= a.h, `${x} ${y}`);
+  }
+  // A square stays a square: equal sides on screen (to a tenth of a unit).
+  const xs = ps.map((p) => p[0]); const ys = ps.map((p) => p[1]);
+  assert.ok(Math.abs((Math.max(...xs) - Math.min(...xs)) - (Math.max(...ys) - Math.min(...ys))) <= 0.2);
+  // y up in the engine: the point (0, 10) is drawn above (0, 0).
+  assert.ok(ps[3][1] < ps[0][1]);
+  // The label below the bottom side, its text from the words and the value.
+  assert.equal(a.labels.length, 1);
+  assert.equal(a.labels[0].text, 'Side: 10 cm');
+  assert.equal(a.labels[0].dir, 's');
+  assert.equal(a.caption, 'A square');
+  assert.equal(a.note, 'Drawn to scale');
+  assert.equal(a.aria, 'A square. Drawn to scale. Side: 10 cm');
+});
+
+test('figure model: numbers in the page format, words and punctuation of the page language', () => {
+  const data = figure({
+    shapes: [{ type: 'line', from: [0, 0], to: [12.5, 0] }],
+    labels: [
+      figLabel([6.25, 0], 's', 'a', { value: { n: 12.5, u: 'cm' }, format: 'qty' }),
+      figLabel([0, 0], 'n', null, { word: 'side', value: 1234.5, format: 'num1' }),
+    ],
+  });
+  const de = figureModel({ ...SPEC, words: { side: 'Seite' } }, data, fmtIn('de'), 'de');
+  assert.deepEqual(de.labels.map((l) => l.text), ['a = 12,5 cm', 'Seite: 1.234,5']);
+  const fr = figureModel({ ...SPEC, words: { side: 'Côté' } }, data, fmtIn('fr'), 'fr');
+  assert.match(fr.labels[1].text, /^Côté\u202f: 1\u202f234,5$/);
+  const ja = figureModel({ ...SPEC, label: '正方形', words: { side: '辺' } }, data, fmtIn('ja'), 'ja');
+  assert.equal(ja.aria, '正方形。a = 12.5 cm、辺：1,234.5');
+});
+
+test('figure model: colours only from app/toolkit.css; a fill must be six hex digits', () => {
+  const css = fs.readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8').toLowerCase();
+  for (const st of Object.values(STYLES)) for (const c of [st.stroke, st.fill].filter(Boolean)) assert.ok(css.includes(c), c);
+  const data = (fill) => figure({ shapes: [{ type: 'rect', at: [0, 0], w: 4, h: 2, style: 'swatch', fill }] });
+  assert.equal(figureModel(SPEC, data('#1E90FF'), en).shapes[0].fill, '#1E90FF');
+  for (const bad of ['red', '#12345', '#1234567', 'url(#x)', '#12345g', '" onload="x']) assert.equal(figureModel(SPEC, data(bad), en).shapes[0].fill, 'none', bad);
+});
+
+test('figure model: a label that would cover a line or another label takes a free place', () => {
+  // A label asked for at the middle of a horizontal line, to the east: its box
+  // would sit on the line, so it moves above or below it.
+  const data = figure({
+    shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }, { type: 'line', from: [5, -5], to: [5, 5] }],
+    labels: [figLabel([3, 0], 'e', 'x')],
+  });
+  const m = figureModel(SPEC, data, en);
+  assert.notEqual(m.labels[0].dir, 'e');
+  // A fixed label keeps its place.
+  const fixed = figureModel(SPEC, figure({ ...data, labels: [figLabel([3, 0], 'e', 'x', { fixed: true })] }), en);
+  assert.equal(fixed.labels[0].dir, 'e');
+});
+
+test('figure model: helpers push side labels outwards and corner names away from the centre', () => {
+  const tri = [[0, 0], [4, 0], [0, 3]];
+  const sides = sideLabels(tri, [{ text: 'a' }, { text: 'b' }, { text: 'c' }]);
+  // Anticlockwise triangle: the bottom side's label points down, the left side's left.
+  assert.deepEqual(sides[0].dir, [0, -1]);
+  assert.deepEqual(sides[2].dir, [-1, 0]);
+  assert.deepEqual(sides[0].at, [2, 0]);
+  const corners = cornerLabels(tri, ['A', 'B', 'C']);
+  assert.ok(corners[0].dir[0] < 0 && corners[0].dir[1] < 0);
+  assert.ok(textWidth('8888') > textWidth('iiii'));
+});
+
+test('figure words: localizeTool translates the caption and words from the pack key figure', () => {
+  const slug = Object.keys(LOCALE_PACKS.de.tools).find((s) => !LOCALE_PACKS.de.tools[s].auto && PAGE_TOOLS.some((t) => t.slug === s));
+  const base = { ...PAGE_TOOLS.find((t) => t.slug === slug) };
+  base.output = { ...base.output, figure: { label: 'The shape', ratio: [4, 3], words: { side: 'Side', toScale: 'Drawn to scale' } } };
+  const entry = LOCALE_PACKS.de.tools[slug];
+  entry.figure = { label: 'Die Form', words: { side: 'Seite' } };
+  try {
+    const t = localizeTool(base, 'de');
+    assert.equal(t.output.figure.label, 'Die Form');
+    assert.equal(t.output.figure.words.side, 'Seite');
+    // A word the pack does not name stays in English (the completeness test
+    // in tools-engine-i18n.test.mjs requires all of them for a published page).
+    assert.equal(t.output.figure.words.toScale, 'Drawn to scale');
+    assert.deepEqual(t.output.figure.ratio, [4, 3]);
+  } finally {
+    delete entry.figure;
+  }
+});
+
+// Every tool with a figure: on its defaults and on each worked example the
+// figure is plain data, each word it writes is one of output.figure.words
+// (so a localized page can translate it), each number has a localized format,
+// and the model draws it inside its box with a text alternative.
+const FIGURE_TOOLS = PAGE_TOOLS.filter((t) => t.output?.figure);
+function runs(tool) {
+  const d = resolveDefaults(tool, { today: '2026-12-27', localZone: 'UTC' });
+  return [d, ...(tool.examples || []).map((e) => ({ ...d, ...e.input }))].map((raw) => runTool(tool, raw));
+}
+test('every figure: plain data, declared words, localized formats, drawn inside its box', () => {
+  for (const tool of FIGURE_TOOLS) {
+    const words = tool.output.figure.words || {};
+    assert.ok(tool.output.figure.label, `${tool.slug} caption`);
+    for (const r of runs(tool)) {
+      assert.equal(r.ok, true, `${tool.slug} ${r.errorCode}`);
+      const data = r.values[tool.output.figure.path || 'figure'];
+      if (data === null) continue;
+      assert.deepEqual(JSON.parse(JSON.stringify(data)), data, `${tool.slug} plain data`);
+      const items = [...(data.labels || []), ...(data.aria || []), ...data.shapes.map((s) => s.label).filter(Boolean)];
+      for (const l of items) {
+        if (l.word != null) assert.ok(words[l.word], `${tool.slug} word ${l.word}`);
+        if (l.value != null) assert.ok(LOCALIZED_FORMATS.includes(l.format || 'num2'), `${tool.slug} format ${l.format}`);
+        if (l.text != null) assert.ok(!/[a-z]{3,}/i.test(l.text) || /^[A-Za-z]$/.test(l.text), `${tool.slug} text "${l.text}" should be a word key`);
+      }
+      if (data.note) assert.ok(words[data.note], `${tool.slug} note ${data.note}`);
+      const m = figureModel(tool.output.figure, data, (f, v) => formatValue(f, f === 'term' ? (tool.terms?.[v] ?? v) : v, { currency: 'EUR' }), 'en');
+      assert.ok(m, `${tool.slug} model`);
+      for (const s of m.shapes) for (const n of nums(s.d)) assert.ok(Number.isFinite(n), `${tool.slug} path`);
+      for (const p of m.shapes.flatMap((s) => points(s.d))) assert.ok(p[0] >= -1 && p[0] <= m.w + 1 && p[1] >= -1 && p[1] <= m.h + 1, `${tool.slug} point ${p} outside ${m.w}x${m.h}`);
+      assert.ok(m.aria.startsWith(tool.output.figure.label), `${tool.slug} aria`);
+    }
+  }
+});

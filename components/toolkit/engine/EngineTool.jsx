@@ -29,6 +29,7 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { figureModel } from '../../../lib/tools-engine/figure.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -350,6 +351,34 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
+// A labelled drawing that is not a chart (output.figure: a solved triangle, a
+// truss, a hole pattern, a box plot; the model, its spec and its text
+// alternative are in lib/tools-engine/figure.js). Plain SVG in a box of fixed
+// proportions, so the page never moves; the labels are HTML at the page's own
+// size, placed by the model. The SVG has role img and a label with the key
+// numbers; the stats and the table carry every figure.
+function FigureView({ figure, values, fv, lang }) {
+  const m = figureModel(figure, pick(values, figure.path || 'figure'), fv, lang);
+  if (!m) return null;
+  return (
+    <figure className="tk-engine-figure">
+      <figcaption>{m.caption}{m.note ? <span className="tk-engine-figure-note">{m.note}</span> : null}</figcaption>
+      <div className="tk-engine-figure-box" style={{ aspectRatio: `${m.w} / ${m.h}` }}>
+        <svg viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label={m.aria} focusable="false">
+          {m.shapes.map((s, i) => (
+            <path key={i} d={s.d} fill={s.fill} fillOpacity={s.opacity} stroke={s.stroke} strokeWidth={s.width || undefined}
+              strokeDasharray={s.dash} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+        {m.labels.map((l, i) => (
+          <span key={i} aria-hidden="true" className={`tk-engine-figure-label is-${l.dir}${l.style ? ` is-${l.style}` : ''}`}
+            style={{ left: `${l.left}%`, top: `${l.top}%`, ...(l.dir === 'c' ? { '--dx': l.dx, '--dy': l.dy } : { '--gap': l.gap }) }}>{l.text}</span>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
@@ -371,6 +400,7 @@ function ResultView({ tool, result, t, hidden = false }) {
       ) : null}
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
+      {o.figure ? <FigureView figure={o.figure} values={values} fv={fv} lang={t.lang} /> : null}
       {o.table ? (
         <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
           <table className="tk-engine-table">
