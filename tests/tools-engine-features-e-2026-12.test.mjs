@@ -742,3 +742,23 @@ test('wheel-offset-calculator: the two wheels in cross-section against the hub f
   const eq = figureModel(t.output.figure, run('wheel-offset-calculator', { width1: 8, offset1: 45, width2: 8, offset2: 45 }).values.figure, en);
   assert.equal(eq.labels.filter((l) => l.text === 'Unchanged').length, 2);
 });
+
+test('hex-color-converter: a swatch of the colour with white and black text on it', () => {
+  // #1E90FF: channels 30, 144, 255 linearised ((c / 255 + 0.055) / 1.055)^2.4 = 0.012963, 0.27889, 1,
+  // so L = 0.2126 x 0.012963 + 0.7152 x 0.27889 + 0.0722 = 0.27442; with white 1.05 / 0.32442 = 3.2366,
+  // with black 0.32442 / 0.05 = 6.488, both cut to two decimals.
+  const t = tool('hex-color-converter');
+  const f = run('hex-color-converter').values.figure;
+  assert.equal(f.shapes[0].fill, '#1E90FF');
+  const m = figureModel(t.output.figure, f, en);
+  assert.equal(m.shapes[0].fill, '#1E90FF');
+  const by = (text) => m.labels.find((l) => l.text === text);
+  assert.equal(by('White text').style, 'white'); assert.equal(by('Black text').style, 'black');
+  assert.ok(by('3.23:1') && by('6.48:1'));
+  assert.ok(by('White text').top < by('Black text').top); // white above black, each beside its ratio
+  near(by('White text').top, by('3.23:1').top); near(by('Black text').top, by('6.48:1').top);
+  assert.match(m.aria, /Colour: #1E90FF.*White text: 3\.23:1.*Black text: 6\.48:1/);
+  // The fill is built from the parsed channels, never from the text typed: rgb(255, 99, 71) is #FF6347.
+  const tomato = run('hex-color-converter', { color: ' rgb(255, 99, 71) ' }).values.figure;
+  assert.equal(tomato.shapes[0].fill, '#FF6347');
+});
