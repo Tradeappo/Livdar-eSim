@@ -527,6 +527,8 @@
 .tk-engine-table-wrap { overflow-x: auto; border-radius: 14px; background: #ffffff; }
 .tk-engine-bars { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: #ffffff; }
 .tk-engine-bars figcaption { font-weight: 600; margin-bottom: 10px; }
+/* A further result table's figure may be narrower than its table: the table then scrolls inside it instead of widening the result on a phone. */
+.tk .tk-result > .tk-engine-bars { min-width: 0; }
 .tk-engine-bars ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(2em, auto) 1fr auto; align-items: center; gap: 6px 10px; font-size: 0.9rem; }
 .tk-engine-bars li { display: contents; }
 .tk-engine-bars-track { height: 12px; border-radius: 6px; background: #eef1f6; overflow: hidden; }

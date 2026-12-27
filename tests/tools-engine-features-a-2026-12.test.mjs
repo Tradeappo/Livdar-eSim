@@ -927,3 +927,112 @@ test('revenue growth calculator: revenue against the compound growth path', () =
   const m = chartModel(toolOf('revenue-growth-calculator').output.chart, v, fmtIn('en'), 'en');
   assert.deepEqual(m.legend.map((s) => s.label), ['Revenue', 'At the compound growth rate']);
 });
+
+test('auto loan calculator: yearly repayment schedule under the comparison of terms', () => {
+  const v = run('auto-loan-calculator');
+  // Total cost = total paid + the trade-in value (38,101.67 + 5,000).
+  assert.deepEqual(shown('auto-loan-calculator', v), ['585.03', '29900', '2100', '5201.67', '3000', '38101.67', '43101.67']);
+  // 29,900 at 6.5% / 12 over 60 months, by the closed form at each year end.
+  const r = 0.065 / 12;
+  const pay = (29900 * r) / (1 - (1 + r) ** -60);
+  const left = (k) => 29900 * (1 + r) ** k - (pay * ((1 + r) ** k - 1)) / r;
+  assert.deepEqual(v.schedule.map((x) => x.year), [1, 2, 3, 4, 5]);
+  for (const y of [1, 3]) {
+    near(v.schedule[y - 1].principal, left(12 * (y - 1)) - left(12 * y), 0.011, `principal in year ${y}`);
+    near(v.schedule[y - 1].yearInterest, 12 * pay - (left(12 * (y - 1)) - left(12 * y)), 0.011, `interest in year ${y}`);
+    near(v.schedule[y - 1].balance, left(12 * y), 0.006, `balance after year ${y}`);
+  }
+  // The principal adds up to the amount financed and the interest to the total interest.
+  near(sum(v.schedule, 'principal'), 29900, 0.001, 'principal');
+  near(sum(v.schedule, 'yearInterest'), 5201.67, 0.011, 'interest');
+  assert.equal(v.schedule[4].balance, 0);
+  // The comparison of terms is still the main table; the schedule is a further
+  // table whose column paths stay apart from it (both are named from cols).
+  const o = toolOf('auto-loan-calculator').output;
+  assert.deepEqual([o.table.path, o.tables.map((x) => x.path)], ['terms', ['schedule']]);
+  assert.ok(o.tables[0].columns.every((c) => !o.table.columns.some((m) => m.path === c.path)));
+  // Localized pages name the caption and the columns from the pack.
+  const de = localizeTool(toolOf('auto-loan-calculator'), 'de').output;
+  assert.equal(de.tables[0].label, 'Tilgungsplan nach Jahren');
+  assert.deepEqual(de.tables[0].columns.map((c) => c.label), ['Jahr', 'Tilgung', 'Zinsen', 'Restschuld am Jahresende']);
+  assert.equal(de.table.columns.find((c) => c.path === 'interest').label, 'Zinsen gesamt');
+  // 84 months: seven rows.
+  assert.equal(run('auto-loan-calculator', { months: '84' }).schedule.length, 7);
+});
+
+
+// The server render of a tool from its default result (as the page sends it).
+const renderDefault = async (def) => {
+  const { resultFor } = await import('../lib/tools-engine/run-core.js');
+  const { engineFunction } = await import('../lib/tools-engine/engines/index.js');
+  const { staticState } = await import('../lib/tools-engine/form-state.js');
+  const initial = JSON.parse(JSON.stringify(resultFor(engineFunction(def.engineId, def.fn), def, staticState(def), null)));
+  return renderTool({ slug: def.slug, def, initial });
+};
+const SCHEDULE_FIGURE = '<figure class="tk-engine-bars"><figcaption>Repayment schedule by year</figcaption><div class="tk-engine-table-wrap" tabindex="0" role="region" aria-label="Repayment schedule by year">';
+
+test('auto loan calculator: the schedule is shown under the comparison of terms, with its caption', { skip: !renderTool && 'dev dependencies not installed' }, async () => {
+  const html = await renderDefault(toolOf('auto-loan-calculator'));
+  const at = html.indexOf(SCHEDULE_FIGURE);
+  assert.ok(at > html.indexOf('aria-label="Auto Loan Calculator"'), 'after the comparison of terms');
+  const fig = html.slice(at, html.indexOf('</figure>', at));
+  assert.match(fig, /<thead><tr><th scope="col">Year<\/th><th scope="col">Principal repaid<\/th><th scope="col">Interest paid<\/th><th scope="col">Balance at year end<\/th><\/tr><\/thead>/);
+  assert.equal((fig.match(/<tr>/g) || []).length, 6);
+  assert.match(fig, /<tr><td>5<\/td><td>€6,779\.28<\/td><td>€241\.05<\/td><td>€0\.00<\/td><\/tr>/);
+});
+test('home equity loan calculator: yearly repayment schedule under the comparison of terms', () => {
+  const v = run('home-equity-loan-calculator');
+  assert.deepEqual(shown('home-equity-loan-calculator', v), ['100000', 'null', '100000', '984.74', '77253.12', '177253.12', '180000', '45', '80']);
+  // 100,000 at 8.5% / 12 over 180 months, by the closed form at each year end.
+  const L = 100000; const r = 0.085 / 12; const P = (L * r) / (1 - (1 + r) ** -180);
+  assert.equal(v.schedule.length, 15);
+  for (const y of [1, 8, 15]) {
+    const a = balanceAfter(L, r, P, 12 * (y - 1)); const b = y === 15 ? 0 : balanceAfter(L, r, P, 12 * y);
+    near(v.schedule[y - 1].principal, a - b, 0.011, `principal in year ${y}`);
+    near(v.schedule[y - 1].yearInterest, 12 * P - (a - b), 0.011, `interest in year ${y}`);
+    near(v.schedule[y - 1].balance, b, 0.006, `balance after year ${y}`);
+  }
+  near(sum(v.schedule, 'principal'), 100000, 0.001, 'principal');
+  near(sum(v.schedule, 'yearInterest'), 77253.12, 0.011, 'interest');
+  // 7.5 years: the last row covers the last six payments and ends at 0.
+  const h = run('home-equity-loan-calculator', { years: 7.5 });
+  const P90 = (L * r) / (1 - (1 + r) ** -90);
+  const last = h.schedule[h.schedule.length - 1];
+  assert.deepEqual(h.schedule.map((x) => x.year), [1, 2, 3, 4, 5, 6, 7, 7.5]);
+  near(last.principal, balanceAfter(L, r, P90, 84), 0.006, 'principal in the last half year');
+  near(last.yearInterest, 6 * P90 - balanceAfter(L, r, P90, 84), 0.011, 'interest in the last half year');
+  assert.equal(last.balance, 0);
+  assert.equal(formatValue('num2', last.year, { currency: 'USD', locale: 'en' }), '7.5');
+  // No equity under the limit: no schedule, so none is shown.
+  assert.deepEqual(run('home-equity-loan-calculator', { homeValue: 300000, balance: 250000 }).schedule, []);
+  // The payments by term are still the main table; the schedule is a further
+  // table, left out when empty, whose column paths stay apart from it.
+  const o = toolOf('home-equity-loan-calculator').output;
+  assert.deepEqual([o.table.path, o.tables.map((x) => x.path), o.tables[0].hideEmpty], ['rows', ['schedule'], true]);
+  assert.ok(o.tables[0].columns.every((c) => !o.table.columns.some((m) => m.path === c.path)));
+});
+
+test('home equity loan calculator: the schedule is shown under the payments by term, and not without equity', { skip: !renderTool && 'dev dependencies not installed' }, async () => {
+  const def = toolOf('home-equity-loan-calculator');
+  const html = await renderDefault(def);
+  const at = html.indexOf(SCHEDULE_FIGURE);
+  assert.ok(at > html.indexOf('aria-label="Home Equity Loan Calculator"'), 'after the payments by term');
+  const fig = html.slice(at, html.indexOf('</figure>', at));
+  assert.equal((fig.match(/<tr>/g) || []).length, 16);
+  assert.match(fig, /<tr><td>15<\/td><td>€11,290\.32<\/td><td>€526\.55<\/td><td>€0\.00<\/td><\/tr>/);
+  // A term in part years: the last row is at 7.5.
+  const set = (vals) => JSON.parse(JSON.stringify({ ...def, inputs: def.inputs.map((f) => (f.name in vals ? { ...f, default: vals[f.name] } : f)) }));
+  const half = await renderDefault(set({ years: 7.5 }));
+  assert.match(half.slice(half.indexOf(SCHEDULE_FIGURE)), /<tr><td>7\.5<\/td><td>€8,818\.82<\/td><td>€219\.92<\/td><td>€0\.00<\/td><\/tr>/);
+  // No equity to borrow: no schedule.
+  const none = await renderDefault(set({ homeValue: 300000, balance: 250000 }));
+  assert.ok(none.includes('aria-label="Home Equity Loan Calculator"'));
+  assert.ok(!none.includes('Repayment schedule by year'));
+});
+
+test('further result tables: the figure may be narrower than its table, which then scrolls inside it', () => {
+  // A grid item keeps its content's width unless its min-width is 0: without
+  // this rule a wide further table widened the whole result past a phone screen.
+  assert.match(read('app/toolkit.css'), /\.tk \.tk-result > \.tk-engine-bars \{ min-width: 0; \}/);
+  assert.match(read('app/toolkit.css'), /\.tk-engine-table-wrap \{ overflow-x: auto;/);
+});
