@@ -46,7 +46,7 @@ export default function Footer({ locale }) {
             ) : null}
           </div>
           <div>
-            <h4>{t.footerProduct}</h4>
+            <h2>{t.footerProduct}</h2>
             <ul>
               <li><a href={WALKING_TOUR_PATH}>Walking Tour</a></li>
               {atlas ? <li><a href={'/' + locale + '/atlas/'}>Atlas</a></li> : null}
@@ -59,7 +59,7 @@ export default function Footer({ locale }) {
               404 on all eighty five pages. */}
           {legalContent(locale, 'privacy') || legalContent(locale, 'cookies') ? (
             <div>
-              <h4>{t.footerLegal}</h4>
+              <h2>{t.footerLegal}</h2>
               <ul>
                 {legalContent(locale, 'privacy') ? (
                   <li><a href={routes.privacy(locale)}>{t.privacy}</a></li>
