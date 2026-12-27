@@ -9,11 +9,13 @@ import { visibilityConditions } from '../lib/tools-engine/field-visibility.js';
 import { isShown } from '../lib/tools-engine/form-state.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/client.js';
 
 const run = (slug, input = {}) => {
   const t = engineToolBySlug(slug);
   return runTool(t, { ...resolveDefaults(t, { today: '2026-12-27', localZone: 'UTC' }), ...input });
 };
+const entries = (slug) => Object.entries(LOCALE_PACKS).map(([lang, p]) => [lang, p.tools?.[slug]]).filter(([, e]) => e);
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} vs ${b}`);
 
 test('a visibility rule is one condition, a list that must all hold, or alternatives', () => {
@@ -59,4 +61,22 @@ test('potential energy: a quantity is asked for only when it is not the one to f
   // and the spring example, 200 N/m stretched 0.1 m, is 200 x 0.1² / 2 = 1 J.
   near(run('potential-energy-calculator').values.result.n, 490.3325, 1e-4);
   near(run('potential-energy-calculator', { mode: 'elastic', findSpring: 'energy', k: 200, kUnit: 'nm', x: 10, xUnit: 'cm' }).values.result.n, 1);
+});
+
+test('electricity cost: the days field says what it counts for, in every language of the tool', () => {
+  // With the kWh from a bill, the days count only for the standing charge (0 by
+  // default), so the field stays and says so; with an appliance they multiply its use.
+  const slug = 'electricity-cost-calculator';
+  const tool = engineToolBySlug(slug);
+  const hint = tool.inputs.find((f) => f.name === 'days').hint;
+  assert.match(hint, /standing charge/);
+  assert.equal(run(slug).values.total, run(slug, { days: 7 }).values.total);
+  assert.notEqual(run(slug, { fixedFee: 0.4 }).values.total, run(slug, { fixedFee: 0.4, days: 7 }).values.total);
+  // 250 kWh x 0.28 = 70.00, the worked answer, unchanged.
+  near(run(slug).values.total, 70);
+  assert.ok(entries(slug).length >= 3);
+  for (const [lang] of entries(slug)) {
+    const local = localizeTool(tool, lang).inputs.find((f) => f.name === 'days').hint;
+    assert.ok(local && local !== hint, `${lang}: days hint`);
+  }
 });
