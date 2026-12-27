@@ -583,8 +583,8 @@ test('stated inputs: an answer that quotes a worked example states the inputs a 
 const CALCULATIONS = {
   'en|international-school-cost-calculator|2': { people: 1, tuition: 24000, registration: 1500, levy: 2000, books: 600, transport: 0, trips: 400, lunch: 1200 },
   'en|rental-property-cash-flow-calculator|2': { price: 250000, downPct: 20, ratePct: 6.5, rent: 2100, hoa: 350, taxYear: 3000, insYear: 600, maintPct: 5, mgmtPct: 0 },
-  'en|relocation-budget-calculator|1': { people: 1, months: 6, visa: 150, flights: 300, shipping: 0, deposit: 1600, setup: 800, temporary: 600, rent: 800, utilities: 120, food: 250, transport: 50, insurance: 60 },
-  'en|camping-trip-budget-calculator|2': { people: 2, days: 8, nights: 7, pitch: 25, food: 15, fuel: 120, gear: 0 },
+  'en|relocation-budget-calculator|1': { people: 1, months: 6, visa: 150, flights: 300, shipping: 0, deposit: 1600, setup: 800, temporary: 600, rent: 800, utilities: 120, food: 250, transport: 50, insurance: 60, other: 100, reservePct: 10 },
+  'en|camping-trip-budget-calculator|2': { people: 2, days: 8, nights: 7, pitch: 25, food: 15, fuel: 120, gear: 0, activities: 20, firewood: 15, reservePct: 10 },
   'en|retirement-savings-calculator|2': { age: 50, savings: 150000, monthly: 1200, growthPct: 0, returnPct: 5 },
   'pt|retirement-savings-calculator|2': { age: 50, savings: 150000, monthly: 1200, growthPct: 0, returnPct: 5 },
   'en|livret-a-calculator|1': { opening: 10000, monthly: 0, moveType: 'withdrawal', moveAmount: 3000, moveMonth: 5 },
