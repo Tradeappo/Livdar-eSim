@@ -140,7 +140,8 @@ test('CDB: 100% and 110% of the CDI', () => {
   const v = svCdbCdi({ amount: 10000, cdiPct: 10, pctOfCdi: 100, termUnit: 'months', term: 12 }).values;
   assert.deepEqual(pick(v, ['gross', 'gain', 'gainPct', 'annualPct', 'businessDays', 'dailyPct']), [11000.01, 1000.01, 10, 10, 252, 0.037829]);
   assert.deepEqual(v.table.map((r) => r.months), [1, 3, 6, 12, 24, 36, 60]);
-  assert.deepEqual(v.table[3], { months: 12, businessDays: 252, gross: 11000.01, gain: 1000.01 });
+  // Net after 12 months (365 days): IR 17.5% of 1,000.01 = 175.00 (Lei 11.033/2004 art. 1).
+  assert.deepEqual(v.table[3], { months: 12, businessDays: 252, gross: 11000.01, gain: 1000.01, net: 10825.01 });
   // 110%: daily 0.00037829 x 1.1 = 0.000416119; ^504 = 1.2332839 -> 12,332.84; ^252 = 1.11055 -> 11.05%.
   const p = svCdbCdi({ amount: 10000, cdiPct: 10, pctOfCdi: 110, termUnit: 'months', term: 24 }).values;
   assert.deepEqual(pick(p, ['gross', 'gain', 'gainPct', 'annualPct', 'businessDays']), [12332.84, 2332.84, 23.33, 11.05, 504]);

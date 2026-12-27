@@ -216,3 +216,53 @@ test('bingo-number-generator: the board marks every number called so far and out
   // 75 ball: the called numbers in the text alternative carry their letters, in order.
   assert.match(figureModel(spec, b75, en).aria, /Latest: 35, B 1, B 8, I 16, I 21, .*O 74$/);
 });
+
+// ---- cdb-cdi-calculator (net after IR and IOF) ------------------------------------------------------
+
+test('cdb-cdi-calculator: the net amount after IR by holding period and IOF within 30 days', async () => {
+  const { iofPct, cdbCalendarDays, cdbNet } = await import('../lib/tools-engine/families/savings/engines.js');
+  // Decreto 6.306/2007, Anexo: % of the yield by days held, read on planalto.gov.br.
+  const anexo = { 1: 96, 2: 93, 5: 83, 10: 66, 14: 53, 15: 50, 20: 33, 28: 6, 29: 3, 30: 0, 31: 0, 365: 0 };
+  for (const [d, p] of Object.entries(anexo)) assert.equal(iofPct(Number(d)), p, `IOF day ${d}`);
+  // Lei 11.033/2004 art. 1: 22.5% up to 180 days, 20% from 181 to 360, 17.5% from 361 to 720, 15% above.
+  const rate = (d) => cdbNet(10000, 10100, d).irRate;
+  for (const [d, p] of [[31, 22.5], [180, 22.5], [181, 20], [360, 20], [361, 17.5], [720, 17.5], [721, 15], [1825, 15]]) assert.equal(rate(d), p, `IR day ${d}`);
+  // Calendar days: 365 / 12 a month, 365 / 252 a business day, to the nearest day.
+  for (const [unit, term, days] of [['months', 1, 30], ['months', 3, 91], ['months', 6, 183], ['months', 12, 365], ['months', 24, 730], ['businessDays', 1, 1], ['businessDays', 10, 14], ['businessDays', 20, 29], ['businessDays', 21, 30], ['businessDays', 126, 183], ['businessDays', 252, 365]]) {
+    assert.equal(cdbCalendarDays(unit, term), days, `${term} ${unit}`);
+  }
+  // IOF is at most 1% a day of the amount redeemed: 1% of 10,500 is below 96% of a 500 gain.
+  assert.equal(cdbNet(10000, 10500, 1).iof, 105);
+
+  // Worked by hand: TDI = 1.1^(1/252) - 1 = 0.00037829; gross from the existing method, unchanged.
+  const cases = [
+    // 12 months, 365 days, 17.5%: 0.175 x 1,000.01 = 175.00.
+    [{}, { gross: 11000.01, gain: 1000.01, calendarDays: 365, iof: 0, irRate: 17.5, ir: 175, net: 10825.01, netGain: 825.01 }],
+    // 24 months at 110%, 730 days, 15%: 0.15 x 2,332.84 = 349.93.
+    [{ pctOfCdi: 110, term: 24 }, { gross: 12332.84, calendarDays: 730, iof: 0, irRate: 15, ir: 349.93, net: 11982.91 }],
+    // 126 business days of 50,000 at 95%: 182.5 days, so 183, 20%: 0.2 x 2,315.68 = 463.14.
+    [{ amount: 50000, pctOfCdi: 95, termUnit: 'businessDays', term: 126 }, { gross: 52315.68, calendarDays: 183, irRate: 20, ir: 463.14, net: 51852.54 }],
+    // 10 business days, 14 days: IOF 53% of 37.89 = 20.08; IR 22.5% of 17.81 = 4.01.
+    [{ termUnit: 'businessDays', term: 10 }, { gross: 10037.89, gain: 37.89, calendarDays: 14, iof: 20.08, irRate: 22.5, ir: 4.01, net: 10013.8, netGain: 13.8 }],
+    // 20 business days, 29 days: IOF 3% of 75.93 = 2.28; IR 22.5% of 73.65 = 16.57.
+    [{ termUnit: 'businessDays', term: 20 }, { gross: 10075.93, calendarDays: 29, iof: 2.28, ir: 16.57, net: 10057.08 }],
+    // 1 business day: IOF 96% of 3.78 = 3.63; IR 22.5% of 0.15 = 0.03.
+    [{ termUnit: 'businessDays', term: 1 }, { gross: 10003.78, calendarDays: 1, iof: 3.63, ir: 0.03, net: 10000.12 }],
+  ];
+  for (const [input, want] of cases) {
+    const { values } = run('cdb-cdi-calculator', input);
+    for (const [k, v] of Object.entries(want)) assert.equal(values[k], v, `${JSON.stringify(input)} ${k}`);
+  }
+
+  // The table's net column: 1 month is 30 days (no IOF), 6 months 183 days (20%), 60 months 15%.
+  const { values } = run('cdb-cdi-calculator');
+  const net = Object.fromEntries(values.table.map((r) => [r.months, r.net]));
+  assert.deepEqual(net, { 1: 10061.8, 3: 10186.88, 6: 10390.47, 12: 10825.01, 24: 11785.02, 36: 12813.53, 60: 15189.39 });
+  // The gross stays the headline; the stats that were there keep their order, the net ones follow the gross gain.
+  const t = tool('cdb-cdi-calculator');
+  assert.equal(t.output.headline.path, 'gross');
+  assert.deepEqual(t.output.stats.map((s) => s.path), ['gain', 'net', 'netGain', 'ir', 'irRate', 'iof', 'calendarDays', 'gainPct', 'annualPct', 'businessDays', 'dailyPct']);
+  assert.deepEqual(values.table.map((r) => r.gross), [10079.74, 10241.14, 10488.09, 11000.01, 12100.02, 13310.03, 16105.17]);
+  assert.ok(t.sourceIds.includes('brCdbNetTax'));
+  assert.ok(t.sources.some((s) => s.url.includes('d6306.htm')) && t.sources.some((s) => s.url.includes('l11033.htm')) && t.sources.some((s) => s.url.includes('l8981.htm')));
+});
