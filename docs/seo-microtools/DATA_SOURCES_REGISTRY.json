@@ -870,6 +870,21 @@
       "refresh": "utility guide, check yearly; read 2026-12-27",
       "cost": 0,
       "state": "built"
+    },
+    {
+      "id": "w3cCssColor4",
+      "provider": "World Wide Web Consortium (W3C)",
+      "dataset": "CSS Color Module Level 4, named colours: the sRGB values of black, brown, red, orange, yellow, green, blue, violet, grey, white, gold, silver and pink (values cited, nothing copied)",
+      "url": "https://www.w3.org/TR/css-color-4/#named-colors",
+      "licence": "W3C Software and Document License (permissive); the colour values are cited as facts",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Band colours: the named colours of CSS Color Module Level 4 (W3C).",
+      "store": "constants PH_BAND_HEX in lib/tools-engine/families/physics/engines.js",
+      "derived": null,
+      "refresh": "on a new edition of the specification; checked 2026-12-27 against the Candidate Recommendation Draft of 2026-12-17",
+      "cost": 0,
+      "state": "built"
     }
   ],
   "missing": [

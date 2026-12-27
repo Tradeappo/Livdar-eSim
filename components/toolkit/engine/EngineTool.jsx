@@ -31,6 +31,8 @@ import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { ENGINE_WIDGETS } from './widgets.jsx';
+import { figureModel } from '../../../lib/tools-engine/figure.js';
+import { toneSchedule, TONE_HZ, TONE_RAMP } from '../../../lib/tools-engine/tones.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -439,6 +441,76 @@ function ResultTable({ table, values, fv, label }) {
   );
 }
 
+// A labelled drawing that is not a chart (output.figure: a solved triangle, a
+// truss, a hole pattern, a box plot; the model, its spec and its text
+// alternative are in lib/tools-engine/figure.js). Plain SVG in a box of fixed
+// proportions, so the page never moves; the labels are HTML at the page's own
+// size, placed by the model. The SVG has role img and a label with the key
+// numbers; the stats and the table carry every figure.
+function FigureView({ figure, values, fv, lang }) {
+  const m = figureModel(figure, pick(values, figure.path || 'figure'), fv, lang);
+  if (!m) return null;
+  return (
+    <figure className="tk-engine-figure">
+      <figcaption>{m.caption}{m.note ? <span className="tk-engine-figure-note">{m.note}</span> : null}</figcaption>
+      <div className="tk-engine-figure-box" style={{ aspectRatio: `${m.w} / ${m.h}` }}>
+        <svg viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label={m.aria} focusable="false">
+          {m.shapes.map((s, i) => (
+            <path key={i} d={s.d} fill={s.fill} fillOpacity={s.opacity} stroke={s.stroke} strokeWidth={s.width || undefined}
+              strokeDasharray={s.dash} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+        {m.labels.map((l, i) => (
+          <span key={i} aria-hidden="true" className={`tk-engine-figure-label is-${l.dir}${l.style ? ` is-${l.style}` : ''}`}
+            style={{ left: `${l.left}%`, top: `${l.top}%`, ...(l.dir === 'c' ? { '--dx': l.dx, '--dy': l.dy } : { '--gap': l.gap }) }}>{l.text}</span>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+// A sound the result can play (output.tones, lib/tools-engine/tones.js): one
+// button with its words on it, Play and then Stop, made with the Web Audio API
+// when pressed (never by itself, nothing loaded) and stopped on a new result.
+function TonePlayer({ spec, data }) {
+  const [playing, setPlaying] = useState(false);
+  const ctx = useRef(null);
+  const stop = () => {
+    const c = ctx.current;
+    ctx.current = null;
+    if (c && c.close) c.close().catch(() => {});
+    setPlaying(false);
+  };
+  useEffect(() => stop, [data]);
+  const { tones, total } = toneSchedule(data);
+  if (!tones.length) return null;
+  const play = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const c = new AC();
+    ctx.current = c;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.frequency.value = TONE_HZ;
+    gain.gain.value = 0;
+    osc.connect(gain);
+    gain.connect(c.destination);
+    const t0 = c.currentTime + 0.05;
+    for (const [a, b] of tones) {
+      const r = Math.min(TONE_RAMP, (b - a) / 3);
+      gain.gain.setValueAtTime(0, t0 + a);
+      gain.gain.linearRampToValueAtTime(0.25, t0 + a + r);
+      gain.gain.setValueAtTime(0.25, t0 + b - r);
+      gain.gain.linearRampToValueAtTime(0, t0 + b);
+    }
+    osc.onended = () => { if (ctx.current === c) stop(); };
+    osc.start(t0);
+    osc.stop(t0 + total + 0.05);
+    setPlaying(true);
+  };
+  return <button type="button" className="tk-btn tk-btn-ghost" onClick={playing ? stop : play}>{playing ? spec.stop : spec.label}</button>;
+}
+
 function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
@@ -461,6 +533,8 @@ function ResultView({ tool, result, t, hidden = false }) {
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.chart ? <ChartView chart={o.chart} values={values} fv={fv} lang={t.lang} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
+      {o.figure ? <FigureView figure={o.figure} values={values} fv={fv} lang={t.lang} /> : null}
+      {o.tones ? <TonePlayer spec={o.tones} data={pick(values, o.tones.path)} /> : null}
       {o.table && tableShown(o.table, values) ? <ResultTable table={o.table} values={values} fv={fv} label={o.table.label || tool.name} /> : null}
       {(o.tables || []).filter((tb) => tableShown(tb, values)).map((tb) => (
         <figure key={tb.path} className="tk-engine-bars">

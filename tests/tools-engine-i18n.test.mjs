@@ -87,6 +87,13 @@ test('every translated tool is complete: page text, all inputs, options, outputs
     }
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
     for (const w of base.widgets || []) for (const k of Object.keys(w.labels || {})) assert.ok(t.widgets?.[w.kind]?.[k], `${where} control ${w.kind} ${k}`);
+    // A figure: its caption and every word its drawing writes (output.figure.words).
+    if (o.figure) {
+      assert.ok(t.figure?.label, `${where} figure label`);
+      for (const k of Object.keys(o.figure.words || {})) assert.ok(t.figure?.words?.[k], `${where} figure word ${k}`);
+    }
+    // A sound: the words of its button (output.tones).
+    if (o.tones) for (const k of ['label', 'stop']) assert.ok(t.tones?.[k], `${where} tones ${k}`);
   }
 });
 
