@@ -179,8 +179,8 @@ test('vignettes: the trip length is asked again in Switzerland, hidden only for 
   }
   assert.equal(shown('motorway-vignette-checker', 'vehicle', { country: 'ch' }), false);
   assert.equal(shown('motorway-vignette-checker', 'vehicle', { country: 'cz' }), true);
-  // The engine is unchanged: one Swiss vignette at CHF 40 for a car or a motorcycle (the fixed validity period is
-  // reported as a gap for domain review, not modelled here).
+  // Without a first day, one Swiss vignette at CHF 40 for a car or a motorcycle; the fixed validity period
+  // (1 December to 31 January of the year after) counts when a first day is given (package V, 85672aa4).
   const ch = (vehicle, days) => run('motorway-vignette-checker', { country: 'ch', vehicle, days });
   assert.deepEqual([ch('car', 7).total, ch('moto', 7).total, ch('car', 120).total], [40, 40, 40]);
 });

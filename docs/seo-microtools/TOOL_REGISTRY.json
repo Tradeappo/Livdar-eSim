@@ -22962,6 +22962,11 @@
           "name": "days",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "firstDay",
+          "type": "date",
+          "advanced": true
         }
       ],
       "sourceIds": [],

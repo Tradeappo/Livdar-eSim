@@ -410,7 +410,7 @@ HL011,calories-burned-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApp
 HL012,body-surface-area-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebApplication BreadcrumbList,0,walkingTour + areas,13,fail: risk.reviewed
 DF001,gold-value-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,pulse + areas,12,pass
 DF002,passport-photo-size-by-country,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,13,stay + pulse,8,pass
-DF003,motorway-vignette-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,6,stay + pulse,9,pass
+DF003,motorway-vignette-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,7,stay + pulse,9,pass
 DF004,minimum-wage-by-country,engine,HOLD,work,regulated,en,,,,,WebApplication BreadcrumbList,19,work + move,9,fail: risk.reviewed
 DF005,eu-import-vat-calculator,engine,HOLD,finance,regulated,en,,,,,WebApplication BreadcrumbList,4,move + work,9,fail: risk.reviewed
 DF006,city-tourist-tax-calculator,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,17,stay + walkingTour,8,fail: risk.reviewed
