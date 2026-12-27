@@ -404,3 +404,65 @@ test('gini coefficient calculator: the area between the line of equality and the
   assert.equal(m.lines[1].area, '');
   assert.equal(m.lines[2].area, '');
 });
+
+test('deadweight loss calculator: supply and demand with the deadweight loss shaded', () => {
+  const slug = 'deadweight-loss-calculator';
+  // The area between demand and supply over the rows from one quantity to the
+  // other (exact for straight lines, as the rows hold both quantities).
+  const gap = (v) => {
+    const rows = v.curves.filter((r) => r.q >= v.dwlFrom && r.q <= v.dwlTo);
+    return rows.reduce((s, r, i) => (i ? s + ((r.q - rows[i - 1].q) * (Math.abs(r.demand - r.supply) + Math.abs(rows[i - 1].demand - rows[i - 1].supply))) / 2 : s), 0);
+  };
+  // Tax 15 on P = 100 - 2Q and P = 10 + Q: 30 units at 40 before; 25 after,
+  // buyers pay 100 - 50 = 50, sellers keep 35; the loss 0.5 x 15 x 5 = 37.5,
+  // the integral of (100 - 2Q) - (10 + Q) from 25 to 30.
+  let v = run(slug);
+  assert.deepEqual(shown(slug, v).slice(0, 4), ['€37.50', '30', '€40.00', '25']);
+  assert.deepEqual([v.dwlFrom, v.dwlTo, v.markBefore, v.markAfter, v.priceMarket, v.priceDemand, v.priceSupply], [25, 30, 30, 25, 40, 50, 35]);
+  near(gap(v), 37.5, 1e-9, 'tax triangle');
+  for (const r of v.curves) {
+    near(r.demand, 100 - 2 * r.q, 1e-9, 'demand');
+    near(r.supply, 10 + r.q, 1e-9, 'supply');
+    near(r.shifted, 25 + r.q, 1e-9, 'supply with the tax');
+  }
+  assert.equal(v.curves[v.curves.length - 1].q, 45);
+  let m = pageChart(slug, v);
+  assert.deepEqual(m.legend.map((l) => l.label), ['Demand', 'Supply', 'Supply with the tax']);
+  assert.equal(m.lines[0].area.split('Z').length - 1, 1, 'one shaded area');
+  assert.deepEqual(m.marks.map((k) => k.text), ['Before: 30', 'After: 25']);
+  assert.deepEqual(m.points.map((k) => k.text), ['€40.00', '€50.00', '€35.00']);
+  assert.match(m.aria, /Before: 30\. After: 25\. Market price: €40\.00\. Demand price: €50\.00\. Supply price: €35\.00\.$/);
+  // A price ceiling of 30: sellers offer 20; the loss 0.5 x (60 - 30) x 10 = 150. No moved supply.
+  v = run(slug, { mode: 'ceiling', ceiling: 30 });
+  assert.equal(v.dwl.n ?? v.dwl, 150);
+  near(gap(v), 150, 1e-9, 'ceiling triangle');
+  assert.deepEqual([v.markAfter, v.priceDemand, v.priceSupply], [20, 60, 30]);
+  assert.ok(v.curves.every((r) => r.shifted === null));
+  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Demand', 'Supply']);
+  // A price floor of 50: buyers take 25; the loss 0.5 x (50 - 35) x 5 = 37.5.
+  v = run(slug, { mode: 'floor', floor: 50 });
+  near(gap(v), 37.5, 1e-9, 'floor triangle');
+  // A subsidy of 15: 35 units, buyers pay 30, sellers get 45; the loss 0.5 x 15 x 5 = 37.5.
+  // The supply moved down starts where its price is 0, at Q = 5.
+  v = run(slug, { mode: 'subsidy', subsidy: 15 });
+  near(gap(v), 37.5, 1e-9, 'subsidy triangle');
+  assert.deepEqual([v.dwlFrom, v.dwlTo, v.priceDemand, v.priceSupply], [30, 35, 30, 45]);
+  assert.deepEqual(v.curves.filter((r) => r.shifted !== null).map((r) => r.q)[0], 5);
+  assert.deepEqual(pageChart(slug, v).legend.map((l) => l.label), ['Demand', 'Supply', 'Supply with the subsidy']);
+  // A tax of 95 stops trade: the whole surplus 0.5 x 90 x 30 = 1350 is lost and
+  // shaded; no prices after, and the moved supply is above the chart.
+  v = run(slug, { tax: 95 });
+  near(gap(v), 1350, 1e-9, 'no trade');
+  assert.deepEqual([v.dwlFrom, v.markAfter, v.priceDemand, v.priceSupply], [0, 0, null, null]);
+  // A subsidy of 60: buyers pay 0 at 50 units, so demand stops there; supply goes on.
+  v = run(slug, { mode: 'subsidy', subsidy: 60 });
+  assert.deepEqual(v.curves.filter((r) => r.demand !== null).map((r) => r.q).slice(-1), [50]);
+  // A ceiling above the market price does not bind: only the market is marked.
+  v = run(slug, { mode: 'ceiling', ceiling: 45 });
+  assert.deepEqual([v.dwlFrom, v.markAfter, v.priceDemand], [null, null, null]);
+  m = pageChart(slug, v);
+  assert.equal(m.lines[0].area, '');
+  assert.deepEqual(m.points.map((k) => k.text), ['€40.00']);
+  // From prices and quantities before and after there is nothing to draw.
+  assert.equal(run(slug, { mode: 'change' }).curves, undefined);
+});
