@@ -77,6 +77,8 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       assert.ok(t.figure?.label, `${where} figure label`);
       for (const k of Object.keys(o.figure.words || {})) assert.ok(t.figure?.words?.[k], `${where} figure word ${k}`);
     }
+    // A sound: the words of its button (output.tones).
+    if (o.tones) for (const k of ['label', 'stop']) assert.ok(t.tones?.[k], `${where} tones ${k}`);
   }
 });
 

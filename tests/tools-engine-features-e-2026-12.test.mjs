@@ -12,6 +12,7 @@ import { formatValue } from '../lib/tools-engine/format.js';
 import { LOCALIZED_FORMATS } from '../lib/tools-engine/i18n/format.js';
 import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/index.js';
 import { PH_BAND_HEX } from '../lib/tools-engine/families/physics/engines.js';
+import { toneSchedule } from '../lib/tools-engine/tones.js';
 
 const fmtIn = (locale) => (format, v) => formatValue(format, v, { currency: 'EUR', locale });
 const en = fmtIn(undefined);
@@ -183,6 +184,19 @@ test('figure model: a symbol before a value, never a word', () => {
   });
   assert.deepEqual(figureModel(SPEC, data, en).labels.map((l) => l.text), ['Side\n× 1,000', '±0.05%', '3']);
   assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, 'Side\n× 1.000');
+});
+
+test('tones: a sequence of tones and silences as start and end times', () => {
+  // 100 ms units: a tone of 2 units, a silence of 1, a tone of 1: tones at 0 to 0.2 s and
+  // 0.3 to 0.4 s, 0.4 s in all; entries that are not numbers or are 0 are skipped.
+  const s = toneSchedule({ unitMs: 100, seq: [2, -1, 'x', 0, 1] });
+  assert.equal(s.tones.length, 2);
+  near(s.tones[0][0], 0); near(s.tones[0][1], 0.2); near(s.tones[1][0], 0.3); near(s.tones[1][1], 0.4); near(s.total, 0.4);
+  assert.deepEqual(toneSchedule({ unitMs: -5, seq: [1] }), { tones: [], total: 0 });
+  assert.deepEqual(toneSchedule(undefined), { tones: [], total: 0 });
+  // The button's words are translated through the pack key `tones`.
+  const src = fs.readFileSync(new URL('../lib/tools-engine/i18n/client.js', import.meta.url), 'utf8');
+  assert.match(src, /pack key `tones`/);
 });
 
 test('figure model: white and black sample text for a colour swatch', () => {
