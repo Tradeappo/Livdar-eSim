@@ -16,6 +16,7 @@ import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { exampleResults } from '../lib/tools-engine/examples.js';
 import { localizeTool, translateAssumption } from '../lib/tools-engine/i18n/client.js';
+import { ENGINE_FAQ, FAQ_L10N } from '../lib/tools-engine/faq.js';
 
 const SLUG = 'debt-to-income-ratio-calculator';
 const EN = engineToolBySlug(SLUG);
@@ -119,6 +120,15 @@ test('debt to income: the French page opens on the HCSF norm, keeps the 36% and 
   const us = run(FR, { reference: 'lenders' });
   assert.deepEqual(shown(FR, us, 'fr'), ['33,33 %', '25 %', '36 % ou moins : sous un repère courant des prêteurs américains', null, '1 000,00 €', null, '80,00 €', '290,00 €', null, '2 777,78 €']);
   assert.notEqual(translateAssumption('fr', us.assumptions[0]), US_TEXT);
+  // What counts, for both references: the HCSF norm counts loan payments only, borrower
+  // insurance included; the US thresholds also count other debts such as alimony paid.
+  assert.equal(FR.inputs.find((f) => f.name === 'other').hint, 'Prêts personnels et autres crédits, assurance comprise ; avec les repères américains, ajoutez les pensions alimentaires versées');
+  const a4 = FAQ_L10N.fr[SLUG][3].a.replace(/\s/g, ' ');
+  assert.match(a4, /Pour la norme du HCSF, seules les mensualités de crédit comptent, assurance emprunteur comprise : prêt immobilier/);
+  assert.match(a4, /Avec les repères des prêteurs américains, le loyer et les pensions alimentaires versées comptent aussi\./);
+  // The English page keeps its wording.
+  assert.equal(EN.inputs.find((f) => f.name === 'other').hint, 'Personal loans, child support, other loans');
+  assert.match(ENGINE_FAQ[SLUG][3].a, /other debts such as personal loans or child support/);
   // Head fields unchanged; the description's "marge avant 36 % et 43 %" stays true on the default.
   assert.deepEqual([FR.slug, FR.title, FR.h1], ['calcul-taux-endettement', 'Calcul du taux d\'endettement : part des revenus en crédits | LIVDAR', 'Calcul du taux d\'endettement']);
   assert.equal(FR.description, 'Calculez votre taux d\'endettement à partir de vos revenus mensuels et de vos mensualités de crédit, avec la part du logement et la marge avant 36 % et 43 %.');
