@@ -197,3 +197,18 @@ test('triangle-calculator: the solved triangle to scale, sides and angles labell
   const sas = run('triangle-calculator', { given: 'sas', unit: 'm', a: 8, b: 11, C: 40 }).values.figure;
   near(shape(sas, 'polygon').points[1][0], 7.0836, 1e-4);
 });
+
+test('right-triangle-calculator: legs a and b at the right angle, α opposite a', () => {
+  const f = run('right-triangle-calculator').values.figure;
+  const [R, P, Q] = shape(f, 'polygon').points;
+  // Legs 3 and 4: b along x from the right angle, a up y; the hypotenuse is 5.
+  nearPt(R, [0, 0]); nearPt(P, [4, 0]); nearPt(Q, [0, 3]); near(dist(P, Q), 5);
+  const angles = f.shapes.filter((s) => s.type === 'angle');
+  assert.equal(angles[0].right, true);
+  // α sits at P, where b meets the hypotenuse: atan(3 / 4) = 36.8699°.
+  nearPt(angles[1].at, P); near(angles[1].label.value.n, 36.8699, 1e-4); assert.equal(angles[1].label.text, 'α');
+  nearPt(angles[2].at, Q); near(angles[2].label.value.n, 53.1301, 1e-4);
+  // Hypotenuse 10 cm at 30°: a = 10 sin 30° = 5, b = 10 cos 30° = 8.6603.
+  const h = shape(run('right-triangle-calculator', { given: 'cA', c: 10, angle: 30 }).values.figure, 'polygon').points;
+  nearPt(h[1], [8.6603, 0], 1e-4); nearPt(h[2], [0, 5], 1e-4);
+});
