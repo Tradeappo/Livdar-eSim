@@ -199,7 +199,7 @@ K0033,tesouro-direto-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + EC
 K0034,poupanca-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,73,pass
 K0035,late-payment-interest-calculator,engine,APPROVED,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,8,work + stay,48,pass
 K0036,stamp-duty-calculator,engine,HOLD,relocation,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,fail: risk.reviewed
-K0037,take-home-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,work + move,45,fail: risk.reviewed
+K0037,take-home-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,8,work + move,45,fail: risk.reviewed
 V0001,cups-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,1,stay + move,109,pass
 V0002,celsius-to-kelvin,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,en de it,WebApplication BreadcrumbList FAQPage,1,pulse + stay,113,pass
 V0003,gallons-to-quarts,engine,APPROVED,everyday,low,en de es pl pt ja id ko fr it,,yes,,en,WebApplication BreadcrumbList FAQPage,1,stay + move,109,pass
@@ -411,9 +411,9 @@ HL012,body-surface-area-calculator,engine,BLOCKED,everyday,health,en,,yes,,,WebA
 DF001,gold-value-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,1,pulse + areas,12,pass
 DF002,passport-photo-size-by-country,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,13,stay + pulse,8,pass
 DF003,motorway-vignette-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,6,stay + pulse,9,pass
-DF004,minimum-wage-by-country,engine,HOLD,work,regulated,en,,,,,WebApplication BreadcrumbList,6,work + move,9,fail: risk.reviewed
+DF004,minimum-wage-by-country,engine,HOLD,work,regulated,en,,,,,WebApplication BreadcrumbList,19,work + move,9,fail: risk.reviewed
 DF005,eu-import-vat-calculator,engine,HOLD,finance,regulated,en,,,,,WebApplication BreadcrumbList,4,move + work,9,fail: risk.reviewed
-DF006,city-tourist-tax-calculator,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,13,stay + walkingTour,8,fail: risk.reviewed
+DF006,city-tourist-tax-calculator,engine,HOLD,travel,regulated,en,,,,,WebApplication BreadcrumbList,17,stay + walkingTour,8,fail: risk.reviewed
 AL001,scientific-calculator,engine,APPROVED,everyday,low,en de,,,,en de,WebApplication BreadcrumbList FAQPage,0,work + areas,18,pass
 AL002,log-calculator,engine,APPROVED,everyday,low,en,,,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,16,pass
 AL003,trig-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,27,pass
@@ -674,23 +674,23 @@ NU007,sum-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication Breadcrum
 NU008,number-comparison-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,12,pass
 NU009,zero-to-sixty-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,work + areas,13,pass
 NU010,adding-machine,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,work + areas,13,pass
-RL001,13th-month-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,42,fail: risk.reviewed
+RL001,13th-month-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,10,work + move,42,fail: risk.reviewed
 RL002,social-security-contributions-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,42,fail: risk.reviewed
-RL003,unemployment-benefit-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,42,fail: risk.reviewed
+RL003,unemployment-benefit-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,42,fail: risk.reviewed
 RL004,vacation-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,42,fail: risk.reviewed
 RL005,severance-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + move,42,fail: risk.reviewed
 RL006,dsr-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,42,fail: risk.reviewed
-RL007,poland-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + areas,70,fail: risk.reviewed
+RL007,poland-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,work + areas,70,fail: risk.reviewed
 RL008,ppk-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,2,work + areas,70,fail: risk.reviewed
 RU001,capital-gains-tax-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
-RU002,car-tax-calculator,engine,HOLD,transport,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + work,6,fail: risk.reviewed
+RU002,car-tax-calculator,engine,HOLD,transport,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,move + work,6,fail: risk.reviewed
 RU003,maternity-leave-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,4,fail: risk.reviewed
 RU004,notice-period-calculator,engine,APPROVED,work,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,1,work + move,5,pass
 RU005,sick-pay-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,work + move,5,fail: risk.reviewed
 RU006,etias-eta-checker,engine,APPROVED,travel,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,6,pass
 RU007,inheritance-share-calculator,engine,APPROVED,finance,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,4,move + work,4,pass
 RU008,bike-leasing-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,work + move,6,fail: risk.reviewed
-RU009,plusvalia-municipal-calculator,engine,HOLD,relocation,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + areas,28,fail: risk.reviewed
+RU009,plusvalia-municipal-calculator,engine,HOLD,relocation,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,move + areas,28,fail: risk.reviewed
 HE001,solar-panel-calculator,engine,APPROVED,relocation,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,35,pass
 HE002,insulation-calculator,engine,APPROVED,relocation,low,en,all ISO 4217 + ECB compare,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,35,pass
 HE003,grout-calculator,engine,APPROVED,relocation,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + areas,34,pass

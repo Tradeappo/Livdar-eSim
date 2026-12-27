@@ -12540,13 +12540,45 @@
           "advanced": false
         },
         {
+          "name": "pension",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "pensionPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "employerPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "pensionBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "studentPlan",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "postgrad",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
       "sourceIds": [
-        "ukPaye2627"
+        "ukPaye2627",
+        "ukStudentLoans2627",
+        "ukWorkplacePension2627"
       ],
       "cta": "work",
       "related": [
@@ -22920,6 +22952,11 @@
           "name": "hours",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "rates",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -23037,6 +23074,11 @@
           "name": "price",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "rates",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -37725,6 +37767,26 @@
           "advanced": true
         },
         {
+          "name": "view",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "firstInstalment",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "firstAmount",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "dependants",
+          "type": "integer",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -37822,7 +37884,22 @@
           "advanced": false
         },
         {
+          "name": "count",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "instalments",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "claim",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "monthsWorked",
           "type": "integer",
           "advanced": false
         },
@@ -38324,6 +38401,11 @@
           "name": "method",
           "type": "select",
           "advanced": false
+        },
+        {
+          "name": "rateYear",
+          "type": "select",
+          "advanced": true
         },
         {
           "name": "altThreshold",
