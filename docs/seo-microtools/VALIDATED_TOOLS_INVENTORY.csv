@@ -465,7 +465,7 @@ EX007,zodiac-sign-calculator,Zodiac Sign Calculator,EVERYDAY,exZodiac,HOLD,low,t
 EX008,todays-date,Today's Date,EVERYDAY,exTodaysDate,APPROVED,low,true,,true,
 EX009,plywood-calculator,Plywood Calculator,EVERYDAY,exPlywood,APPROVED,low,true,,true,
 EX010,board-and-batten-calculator,Board and Batten Calculator,EVERYDAY,exBoardBatten,APPROVED,low,true,,true,
-NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,APPROVED,low,true,,true,
+NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),EVERYDAY,nfSavingsBond,APPROVED,low,true,,true,treasurySavingsBonds cfrSavingsBonds
 NF002,ppf-calculator,PPF Calculator,EVERYDAY,nfPpf,APPROVED,low,true,,true,
 NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),EVERYDAY,nfE8Points,HOLD,low,true,,false,
 RD001,coin-flipper,Coin Flipper,EVERYDAY,rdCoin,APPROVED,low,true,,true,

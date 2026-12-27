@@ -915,6 +915,36 @@
       "refresh": "on a new Natural Earth release; read 2026-12-27 (terms of use and the file of tag v5.1.2 of github.com/nvkelso/natural-earth-vector)",
       "cost": 0,
       "state": "built"
+    },
+    {
+      "id": "treasurySavingsBonds",
+      "provider": "US Department of the Treasury (TreasuryDirect; Fiscal Data, Bureau of the Fiscal Service)",
+      "dataset": "Series I fixed rates and semiannual inflation rates announced since September 1998 and Series EE fixed rates since May 2005 (TreasuryDirect rate pages); checked against the Fiscal Data datasets I Bonds Interest Rates (10,034 rows) and Savings Bonds Value Files (redemption values of a 25 dollar I bond and of an EE bond of 12.50 dollar principal)",
+      "url": "https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/",
+      "licence": "works of the US government, public domain (17 U.S.C. 105)",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Savings bond rates and redemption values: US Department of the Treasury (TreasuryDirect, Fiscal Data).",
+      "store": "lib/tools-engine/data/savings-bond-rates.js, written by scripts/tools-engine/savings-bond-rates.mjs",
+      "derived": "redemption values of a bond someone holds, worked out with the rules of 31 CFR parts 359 and 351 (cfrSavingsBonds); on 2026-12-27 they equal to the cent all 94,907 values of the Savings Bonds Value Files for I bonds issued since September 1998 and EE bonds issued since May 2005, redemption months up to May 2027",
+      "refresh": "after each announcement on 1 May and 1 November: node scripts/tools-engine/savings-bond-rates.mjs, then --check (the rates, and the values of the last 12 months against the Savings Bonds Value Files; --all-months for every month); read 2026-12-27: TreasuryDirect I bond and EE bond (May 2005 and later) rate pages, last announcement 1 November 2026, and the Fiscal Data API (api.fiscaldata.treasury.gov, sb_value last updated 2 November 2026)",
+      "cost": 0,
+      "state": "built"
+    },
+    {
+      "id": "cfrSavingsBonds",
+      "provider": "Electronic Code of Federal Regulations (eCFR), Office of the Federal Register",
+      "dataset": "31 CFR part 359 (Series I: 359.5 maturity, 359.6 redemption, 359.7 penalty, 359.13 to 359.16 composite rate and its periods, 359.19 the 25 dollar unit, 359.39 and 359.55 redemption values, appendix A) and part 351 (Series EE: 351.6, 351.16 the 12.50 dollar unit, 351.34 maturity, 351.35 fixed rate, penalty and value at 20 years, 351.40 paper bonds at half their face value, 351.70 book-entry values)",
+      "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-II/subchapter-A/part-359",
+      "licence": "federal regulations, works of the US government, public domain (17 U.S.C. 105)",
+      "commercialReuse": true,
+      "storageRights": true,
+      "attribution": "Savings bond rules: 31 CFR parts 351 and 359 (eCFR).",
+      "store": "rules in lib/tools-engine/families/natfin/engines.js (savingsBondModel, savingsBondUnitValue)",
+      "derived": null,
+      "refresh": "check before each rate refresh and on any amendment of the parts; read 2026-12-27 through the eCFR API (title 31 up to date as of 2026-12-22)",
+      "cost": 0,
+      "state": "built"
     }
   ],
   "missing": [
