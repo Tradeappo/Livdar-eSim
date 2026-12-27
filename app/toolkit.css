@@ -146,8 +146,12 @@
    fields shown); the field is widened, never moved, so the focus order stays the
    order on screen. */
 .tk-inputs > .tk-grid-2 > :has(+ .tk-after-lone) { grid-column: 1 / -1; }
-/* A date and time cell takes the whole row of its card, so the time shows too. */
-.tk-engine-row .tk-keep-2 > .tk-field:has(> input[type="datetime-local"]) { grid-column: 1 / -1; }
+/* A cell of a list row takes the whole row of its card where form-layout.js says
+   so: a date and time cell at every width, so the time shows; on a phone a select,
+   text or date cell, which half a row cuts; and a cell left alone before one. */
+.tk-engine-row .tk-keep-2 > .tk-span { grid-column: 1 / -1; }
+@media (max-width: 559px) { .tk-engine-row .tk-keep-2 > .tk-span-sm { grid-column: 1 / -1; } }
+@media (min-width: 560px) { .tk-engine-row .tk-keep-2 > .tk-span-lg { grid-column: 1 / -1; } }
 .tk-hint { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
 .tk .tk-hint { margin: 0; }
 .tk-result-pending { min-height: 21rem; }

@@ -12,14 +12,15 @@ import { useEffect, useId, useRef } from 'react';
 import { pushEvent, EVENTS } from '../../lib/analytics.js';
 import { wideValue } from '../../lib/toolkit/stat-width.js';
 
-export function Field({ label, hint, error, children, id: given }) {
+// `className` adds to the cell's own class (a list row's whole-row cells, EngineTool).
+export function Field({ label, hint, error, children, id: given, className }) {
   const auto = useId();
   const id = given || auto;
   const hintId = hint ? id + '-hint' : undefined;
   const errId = error ? id + '-err' : undefined;
   const describedBy = [hintId, errId].filter(Boolean).join(' ') || undefined;
   return (
-    <div className={'tk-field' + (error ? ' has-error' : '')}>
+    <div className={'tk-field' + (className ? ' ' + className : '') + (error ? ' has-error' : '')}>
       <label htmlFor={id}>{label}</label>
       {typeof children === 'function' ? children({ id, describedBy, invalid: Boolean(error) }) : children}
       {hint ? <small id={hintId} className="tk-hint">{hint}</small> : null}
@@ -28,9 +29,9 @@ export function Field({ label, hint, error, children, id: given }) {
   );
 }
 
-export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal' }) {
+export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal', className }) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy, invalid }) => (
         <div className="tk-input-wrap">
           <input
@@ -64,9 +65,9 @@ export function TextInput({ label, value, onChange, error, hint, name, type = 't
   );
 }
 
-export function DateInput({ label, value, onChange, error, hint, name, min, max }) {
+export function DateInput({ label, value, onChange, error, hint, name, min, max, className }) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy, invalid }) => (
         <input id={id} name={name} type="date" value={value} min={min} max={max} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />
       )}
@@ -74,9 +75,9 @@ export function DateInput({ label, value, onChange, error, hint, name, min, max 
   );
 }
 
-export function Select({ label, value, onChange, options, hint, error, name }) {
+export function Select({ label, value, onChange, options, hint, error, name, className }) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy }) => (
         <select id={id} name={name} value={value} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)}>
           {options.map((o) => (

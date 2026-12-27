@@ -3,20 +3,24 @@
 // start and end are date and time fields, a count opens the numeric keypad. Before,
 // every cell that was not a select or a date was drawn as a decimal number field, so
 // a phone opened a number pad for a name or an ISO date and time.
-// The list also takes the whole width of a two-column form, and the row before it
-// is not left half empty: the field alone in that row takes the whole row too
-// (lib/tools-engine/form-layout.js).
+// The list also takes the whole width of a two-column form, and no row of the form
+// or of a list card is left half empty before a whole-row item: the field or cell
+// alone in that row takes the whole row too (lib/tools-engine/form-layout.js). On a
+// phone a select, text or date cell takes the whole row of its card, because half
+// a row (about 138 px at 390 px) cut "pieces (eggs, onions)", "Windows and doors"
+// or a date.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ENGINE_TOOLS, engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { staticState, isShown } from '../lib/tools-engine/form-state.js';
-import { aloneBefore, listsAfterLoneField } from '../lib/tools-engine/form-layout.js';
+import { aloneBefore, listsAfterLoneField, rowSpans, WHOLE_ROW_CELLS } from '../lib/tools-engine/form-layout.js';
 
 const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
 const list = src.slice(src.indexOf('function ListInput('), src.indexOf('const KEYPAD = ['));
 const css = readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8');
+const ui = readFileSync(new URL('../components/toolkit/ui.jsx', import.meta.url), 'utf8');
 
 test('every item type used in a list has its own branch in ListInput', () => {
   const types = new Set();
@@ -44,7 +48,10 @@ test('the six approved tools whose lists hold a text or date-time cell', () => {
 
 test('a list takes the whole width of the form, a date-time cell the whole row of its card', () => {
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > \.tk-list \{ grid-column: 1 \/ -1; \}/);
-  assert.match(css, /\.tk-engine-row \.tk-keep-2 > \.tk-field:has\(> input\[type="datetime-local"\]\) \{ grid-column: 1 \/ -1; \}/);
+  // The cells that take the whole row are named by form-layout.js, a date and time
+  // cell at every width, so the time shows (before, a :has() rule did this alone).
+  assert.equal(WHOLE_ROW_CELLS['datetime-local'], 'all');
+  assert.match(css, /\.tk-engine-row \.tk-keep-2 > \.tk-span \{ grid-column: 1 \/ -1; \}/);
 });
 
 // Two-column placement in order, as the grid does it: a whole-row item starts a
@@ -60,7 +67,7 @@ function halfEmptyRowBeforeWhole(whole) {
   return rows.some((r, i) => r.length === 1 && !whole[r[0]] && rows[i + 1] && whole[rows[i + 1][0]]);
 }
 
-test('form layout: the field left alone before a list takes the row too', () => {
+test('form layout: the field or cell left alone before a whole-row item takes the row too', () => {
   const f = (s) => s.split(' ').map((x, k) => ({ name: `${x}${k}`, type: x === 'L' ? 'list' : x }));
   const lists = (s) => [...listsAfterLoneField(f(s))];
   assert.deepEqual(lists('select L'), ['L1']);
@@ -77,9 +84,22 @@ test('form layout: the field left alone before a list takes the row too', () => 
   const shownIn = (mode) => cap.inputs.filter((x) => !x.advanced && isShown(x, { ...staticState(cap), mode }));
   assert.deepEqual([...listsAfterLoneField(shownIn('plate'))], []);
   assert.deepEqual([...listsAfterLoneField(shownIn('series'))], ['caps']);
+  const spans = (s) => rowSpans(s.split(' ').map((type) => ({ type }))).join(',');
+  // recipe scaler: the amount between two selects takes the row on a phone, so no row is half empty.
+  assert.equal(spans('select number select'), 'phone,phone,phone');
+  assert.equal(spans('select number text'), 'phone,phone,phone');
+  assert.equal(spans('number number select'), ',,phone');
+  assert.equal(spans('number number number select number number select'), ',,phone,phone,,,phone');
+  // itinerary overlap checker: the booking select before its start takes the row at every width.
+  assert.equal(spans('select datetime-local datetime-local'), 'all,all,all');
+  // Alone before a date and time cell only where the selects are half width.
+  assert.equal(spans('select number number datetime-local'), 'phone,,wide,all');
+  assert.equal(spans('date date'), 'phone,phone');
+  assert.equal(spans('text number number'), 'phone,,');
+  assert.equal(spans('number number'), ',');
 });
 
-test('form layout: no list tool leaves a row half empty before a list, in any mode', () => {
+test('form layout: no list tool leaves a row half empty before a whole-row item, in any mode', () => {
   let tools = 0;
   let states = 0;
   for (const tool of ENGINE_TOOLS.filter((t) => (t.inputs || []).some((x) => x.type === 'list'))) {
@@ -100,20 +120,35 @@ test('form layout: no list tool leaves a row half empty before a list, in any mo
       const marked = listsAfterLoneField(basic);
       const whole = basic.map((x, k) => x.type === 'list' || (k + 1 < basic.length && marked.has(basic[k + 1].name)));
       assert.ok(!halfEmptyRowBeforeWhole(whole), `${tool.slug} ${JSON.stringify(basic.map((x) => x.name))}`);
+      for (const l of basic.filter((x) => x.type === 'list')) {
+        const s = rowSpans(l.item);
+        assert.ok(!halfEmptyRowBeforeWhole(s.map((v) => v === 'all' || v === 'phone')), `${tool.slug} ${l.name} on a phone`);
+        assert.ok(!halfEmptyRowBeforeWhole(s.map((v) => v === 'all' || v === 'wide')), `${tool.slug} ${l.name} from 560 px`);
+      }
     }
   }
   assert.ok(tools >= 50 && states > tools, `${tools} tools, ${states} states`);
 });
 
-test('form layout: EngineTool marks the list, the CSS widens the field before it, nothing moves', () => {
+test('form layout: EngineTool marks the list and the cells, the CSS widens them, nothing moves', () => {
   // Counted on the inputs shown in this state, so a field hidden by showWhen does not count.
-  assert.match(src, /import \{ listsAfterLoneField \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
+  assert.match(src, /import \{ listsAfterLoneField, rowSpans \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
   assert.match(src, /const basic = tool\.inputs\.filter\(\(f\) => !f\.advanced && shown\(f\)\);/);
   assert.match(src, /const afterLone = listsAfterLoneField\(basic\);/);
   assert.match(src, /<ListInput [^>]*afterLone=\{afterLone\.has\(f\.name\)\} \/>/);
   assert.match(src, /<div className="tk-grid-2" key=\{formKey\}>\{basic\.map\(render\)\}<\/div>/);
   assert.match(list, /<fieldset className=\{afterLone \? 'tk-list tk-after-lone' : 'tk-list'\}>/);
+  assert.match(src, /const SPAN_CLASS = \{ all: 'tk-span', phone: 'tk-span-sm', wide: 'tk-span-lg' \};/);
+  assert.match(list, /const spans = rowSpans\(field\.item\);/);
+  // Every kind of cell carries its class: select, date, text, date-time, number.
+  for (const cell of ['<Select key=\{i\.name\} className=\{cls\}', '<DateInput key=\{i\.name\} className=\{cls\}', '<NumberInput key=\{i\.name\} className=\{cls\}']) assert.match(list, new RegExp(cell));
+  assert.equal((list.match(/<Field key=\{i\.name\} className=\{cls\}/g) || []).length, 2);
+  assert.match(ui, /export function Field\(\{ label, hint, error, children, id: given, className \}\)/);
+  assert.match(ui, /<div className=\{'tk-field' \+ \(className \? ' ' \+ className : ''\) \+ \(error \? ' has-error' : ''\)\}>/);
+  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > :has\(\+ \.tk-after-lone\) \{ grid-column: 1 \/ -1; \}/);
+  assert.match(css, /@media \(max-width: 559px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-sm \{ grid-column: 1 \/ -1; \} \}/);
+  assert.match(css, /@media \(min-width: 560px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-lg \{ grid-column: 1 \/ -1; \} \}/);
   // Widened, never moved: the order on screen stays the focus order (WCAG 2.4.3).
   const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(rules, /(^|[\s;{])order\s*:/m);
