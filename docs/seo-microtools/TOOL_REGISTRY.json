@@ -20580,6 +20580,11 @@
           "name": "pct",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "shade",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
