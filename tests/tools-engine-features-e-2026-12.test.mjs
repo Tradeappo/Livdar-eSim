@@ -11,6 +11,7 @@ import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { formatValue } from '../lib/tools-engine/format.js';
 import { LOCALIZED_FORMATS } from '../lib/tools-engine/i18n/format.js';
 import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/index.js';
+import { PH_BAND_HEX } from '../lib/tools-engine/families/physics/engines.js';
 
 const fmtIn = (locale) => (format, v) => formatValue(format, v, { currency: 'EUR', locale });
 const en = fmtIn(undefined);
@@ -598,4 +599,28 @@ test('consumer-surplus-calculator: demand and supply with both surpluses shaded'
   assert.match(m.aria, /Consumer surplus: €18,000\.00.*Producer surplus: €9,000\.00/);
   // One buyer has no market to draw.
   assert.equal(run('consumer-surplus-calculator', { mode: 'buyer' }).values.figure ?? null, null);
+});
+
+test('resistor-color-code-calculator: the resistor with its bands in their colours', () => {
+  // Yellow, violet, red, gold: 47 x 100 = 4.7 kΩ ±5%. Four bands in reading order, each in the
+  // CSS named colour of its name (CSS Color 4: yellow #ffff00, violet #ee82ee, red #ff0000,
+  // gold #ffd700), the tolerance band 1.5 times as wide as the others (IEC 60062, 3.1), the first
+  // band nearer its end than the last band to the other end.
+  const f = run('resistor-color-code-calculator').values.figure;
+  const [body, ...bands] = f.shapes.filter((s) => s.type === 'rect');
+  assert.deepEqual(bands.map((b) => b.fill), ['#ffff00', '#ee82ee', '#ff0000', '#ffd700']);
+  assert.deepEqual(bands.map((b) => b.w), [7, 7, 7, 10.5]);
+  const last = bands[3];
+  assert.ok(bands[0].at[0] - body.at[0] < body.at[0] + body.w - (last.at[0] + last.w));
+  // A wider gap before the tolerance band than between the others.
+  assert.ok(last.at[0] - (bands[2].at[0] + 7) > bands[1].at[0] - (bands[0].at[0] + 7));
+  const m = figureModel(tool('resistor-color-code-calculator').output.figure, f, en);
+  assert.deepEqual(m.labels.map((l) => l.text), ['Yellow\n4', 'Violet\n7', 'Red\n× 100', 'Gold\n±5%']);
+  assert.match(m.aria, /Resistance: 4\.7 kΩ.*Yellow 4.*Violet 7.*Red × 100.*Gold ±5%/);
+  // Six bands: red, red, black, brown, brown, brown is 220 x 10 = 2.2 kΩ ±1%, 100 ppm/K.
+  const six = run('resistor-color-code-calculator', { bands: '6', b1: 'red', b2: 'red', b3: 'black', mult: 'brown', tol: 'brown', tcr: 'brown' }).values.figure;
+  assert.deepEqual(figureModel(tool('resistor-color-code-calculator').output.figure, six, en).labels.map((l) => l.text),
+    ['Red\n2', 'Red\n2', 'Black\n0', 'Brown\n× 10', 'Brown\n±1%', 'Brown\n100 ppm/K']);
+  // Every colour the code uses has a fill of six hex digits.
+  for (const c of ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey', 'white', 'gold', 'silver', 'pink']) assert.match(PH_BAND_HEX[c], /^#[0-9a-f]{6}$/);
 });
