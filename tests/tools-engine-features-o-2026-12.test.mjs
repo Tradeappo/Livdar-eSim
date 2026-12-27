@@ -317,3 +317,16 @@ test('ira-calculator: the projected balance over what was paid in, from year 0',
   assert.equal(ira.values.projected, 357953.24);
   assert.equal(ira.t.output.chart.label, 'Projected balance and what was paid in, by year');
 });
+
+test('ike-ikze-calculator: the projected value over what was paid in, from year 0', async () => {
+  const ikze = await chartOf('ike-ikze-calculator');
+  assert.equal(ikze.t.output.chart.label, 'Projected value and what was paid in, by year');
+  assert.deepEqual(ikze.values.first, { year: 0, contributed: 0, balance: 0 });
+  // IKZE limit 1.2 x 10,033 = 12,039.60 a year at 5% for 20 years.
+  near(ikze.values.table.at(-1).balance, annuity(12039.6, 0.05, 20), 0.005);
+  assert.equal(ikze.values.table.at(-1).contributed, 240792);
+  assert.equal(ikze.model.aria, `Projected value: ${en('money', 0)} (Year 0), ${en('money', 398100.86)} (Year 20). Paid in so far: ${en('money', 0)} (Year 0), ${en('money', 240792)} (Year 20).`);
+  assert.deepEqual([ikze.values.allowed, ikze.values.projected, ikze.values.growth], [12039.6, 398100.86, 157308.86]);
+  // No years: nothing to draw.
+  assert.equal((await chartOf('ike-ikze-calculator', { years: 0 })).model, null);
+});
