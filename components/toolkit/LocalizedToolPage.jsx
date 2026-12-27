@@ -66,7 +66,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
             </div>
           </header>
 
-          <section className="tk-app" aria-label={t.name}>
+          <section className="tk-app" data-clarity-mask="true" aria-label={t.name}>
             <ToolIsland slug={enSlug} lang={lang} l10n={enSlug === FUEL_EN_SLUG ? fuelClientL10n(lang) : null} />
           </section>
 
