@@ -346,7 +346,7 @@ LF005,roast-cooking-time-calculator,Roast Cooking Time Calculator,EVERYDAY,lfRoa
 LF006,clothing-size-converter,Clothing Size Converter,EVERYDAY,lfClothingSize,APPROVED,low,true,,true,
 SV001,livret-a-calculator,Livret A Interest Calculator,EVERYDAY,svLivretA,APPROVED,low,true,,true,
 SV002,cetes-calculator,CETES Calculator,EVERYDAY,svCetes,APPROVED,low,true,,true,
-SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),EVERYDAY,svCdbCdi,HOLD,low,true,,false,brCdbNetTax
+SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),EVERYDAY,svCdbCdi,HOLD,regulated,false,risk.reviewed,false,brCdbNetTax
 MA001,fraction-calculator,Fraction Calculator,EVERYDAY,maFraction,APPROVED,low,true,,true,
 MA002,quadratic-equation-solver,Quadratic Equation Solver,EVERYDAY,maQuadratic,APPROVED,low,true,,true,
 MA003,pythagorean-theorem-calculator,Pythagorean Theorem Calculator,EVERYDAY,maPythagoras,HOLD,low,true,,false,

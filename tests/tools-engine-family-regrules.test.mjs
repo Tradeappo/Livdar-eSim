@@ -158,14 +158,38 @@ test('notice period: UK pack cases 1 to 5 (s.86), the end date from the day afte
   assert.equal(run('2026-12-01', '2026-12-22').rule, 'underMonth');
   assert.equal(run('2025-06-10', '2026-12-10').weeks, 1);
   const c3 = run('2019-02-01', '2027-01-11');
-  assert.deepEqual([c3.weeks, c3.years, c3.service, c3.days], [7, 7, [7, 11, 10], 49]);
+  assert.deepEqual([c3.weeks, c3.years, c3.service, c3.days], [7, 7, [7, 11, 11], 49]);
   assert.equal(run('2012-01-02', '2027-01-11').weeks, 12);
   assert.equal(run('2017-01-02', '2027-01-11', 'employee').weeks, 1);
   assert.deepEqual([ruNoticeWeeks(24, 'employer').weeks, ruNoticeWeeks(143, 'employer').weeks, ruNoticeWeeks(144, 'employer').weeks], [2, 11, 12]);
+  // ERA 1996 s.211(1): the first day of work and the day notice is given both count, so a month that
+  // begins with 11 January is complete on 10 February.
   assert.equal(run('2027-01-11', '2027-02-11').weeks, 1, 'one full month');
-  assert.equal(run('2027-01-11', '2027-02-10').weeks, 0);
+  assert.equal(run('2027-01-11', '2027-02-10').weeks, 1, 'one full month, both days counted');
+  assert.equal(run('2027-01-11', '2027-02-09').weeks, 0);
   assert.throws(() => ruNotice({ start: '2027-01-11', given: '2027-01-10', by: 'employer' }));
   assert.deepEqual([ruFullMonths('2027-01-31', '2027-02-28'), ruYmd('2027-01-31', '2027-03-01')], [1, [0, 1, 1]]);
+  // Each threshold is reached on the day before the anniversary (s.211(1)): one month from 1 January on
+  // 31 January, 2 years from 12 January 2025 on 11 January 2027, 2 years from 1 March 2026 on 29 February 2028.
+  const at = (start, given) => { const v = run(start, given); return [v.weeks, v.end]; };
+  assert.deepEqual(at('2027-01-01', '2027-01-31'), [1, '2027-02-07']);
+  assert.deepEqual(at('2027-01-01', '2027-01-30'), [0, null]);
+  assert.deepEqual(at('2025-01-12', '2027-01-11'), [2, '2027-01-25']);
+  assert.deepEqual(at('2025-01-12', '2027-01-10'), [1, '2027-01-17']);
+  assert.deepEqual(at('2026-03-01', '2028-02-29'), [2, '2028-03-14']);
+  assert.deepEqual(at('2026-03-01', '2028-02-28'), [1, '2028-03-06']);
+  assert.deepEqual(at('2015-01-12', '2027-01-11'), [12, '2027-04-05']);
+  assert.deepEqual(at('2015-01-12', '2027-01-10'), [11, '2027-03-28']);
+  // With no such date in the month, the month ends on its last day: beginning with 31 January, one month
+  // ends on 28 February 2027; beginning with 29 February 2024, 2 years end on 28 February 2026.
+  assert.deepEqual(at('2027-01-31', '2027-02-27'), [0, null]);
+  assert.deepEqual(at('2027-01-31', '2027-02-28'), [1, '2027-03-07']);
+  assert.deepEqual(at('2024-02-29', '2026-02-27'), [1, '2026-03-06']);
+  assert.deepEqual(at('2024-02-29', '2026-02-28'), [2, '2026-03-14']);
+  // Service in years, months and days counts both days: the first day alone is one day.
+  assert.deepEqual([run('2027-01-11', '2027-01-11').service, run('2027-01-01', '2027-01-31').service, run('2027-01-31', '2027-03-01').service], [[0, 0, 1], [0, 1, 0], [0, 1, 1]]);
+  assert.ok(tool('notice-period-calculator').method.some((m) => /both days included/.test(m) && /s\.211\(1\)/.test(m)));
+  assert.ok(tool('notice-period-calculator').sources.some((x) => /section 211/.test(x.name)));
   assert.equal(runEx('notice-period-calculator', 'fifteen').weeks, 12);
   const t = tool('notice-period-calculator');
   assert.ok(!t.simulation);

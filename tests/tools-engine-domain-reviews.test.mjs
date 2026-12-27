@@ -17,6 +17,8 @@ const OWNER_HOLD = [
   'dsr-calculator', 'poland-pension-calculator', 'ppk-calculator', 'capital-gains-tax-calculator', 'car-tax-calculator',
   'maternity-leave-calculator', 'sick-pay-calculator', 'bike-leasing-calculator', 'plusvalia-municipal-calculator',
   'minimum-wage-by-country', 'eu-import-vat-calculator', 'city-tourist-tax-calculator', 'holiday-entitlement-calculator', 'odds-calculator',
+  // Its net result applies the Brazilian income tax and IOF tables (package O), so it is a tax tool.
+  'cdb-cdi-calculator',
 ];
 
 // Reviewed tools released under the owner's standing approval (2026-12-20) after
@@ -68,5 +70,10 @@ test('domain reviews: tools without a record keep the review gate closed', () =>
     assert.ok(checkTool(t).failed.includes('risk.reviewed'), t.slug);
   }
   for (const slug of OWNER_HOLD) assert.notEqual(engineToolBySlug(slug)?.domainReview, true, slug);
+  // A tax tool cannot pass the gate as a low risk tool: the CDB net result applies tax tables.
+  const cdb = engineToolBySlug('cdb-cdi-calculator');
+  assert.equal(cdb.riskClass, 'regulated');
+  assert.equal(cdb.status, 'HOLD');
+  assert.ok(checkTool(cdb).failed.includes('risk.reviewed'));
   for (const t of PAGE_TOOLS.filter((x) => x.riskClass === 'health')) assert.notEqual(t.domainReview, true, t.slug);
 });
