@@ -122,11 +122,14 @@ test('vignettes: a long trip in Austria where the cheapest mix changes', () => {
   // Motorcycle: 43.50 + 13.00 = 56.50.
   assert.equal(run({ country: 'at', vehicle: 'moto', days: 365, firstDay: '2027-03-01' }).values.total, 56.5);
   // 200 days from 1 November 2027 end on 18 May 2028 (30 + 31 + 31 + 29 + 31 + 30 + 18). The 2027 vignette ends on
-  // 31 January and the 2028 one leaves November 2027 uncovered (108.90 + 32.60 = 141.50), so four 2 month
-  // vignettes (4 x 59 = 236 days) are cheapest: 130.40, where the 365 day count gave one annual vignette at 108.90.
+  // 31 January and the 2028 one leaves November 2027 uncovered (108.90 + 32.60 = 141.50). A 2 month vignette runs
+  // to the same date two months later (ASFINAG: "Gültigkeitsbeginn 10.11.2026 -> letzter Gültigkeitstag
+  // 10.01.2027"): 1 November 2027 to 1 January 2028 (62 days), 2 January to 2 March 2028 (61), 3 March to 3 May
+  // 2028 (62), then 4 to 18 May (15 days) with two 10 day vignettes: 3 x 32.60 + 2 x 13.00 = 123.80, where the 365
+  // day count gave one annual vignette at 108.90.
   const late = run({ country: 'at', days: 200, firstDay: '2027-11-01' });
-  assert.equal(late.values.total, 130.4);
-  assert.deepEqual(plan(late), ['m2x4']);
+  assert.equal(late.values.total, 123.8);
+  assert.deepEqual(plan(late), ['m2x3', 'd10x2']);
   assert.equal(run({ country: 'at', days: 200 }).values.total, 108.9);
   // Hungary: 365 days from 31 December 2027 (to 29 December 2028) take a day vignette for 31 December and the 2028
   // vignette (1 January 2028 to 31 January 2029): 5,630 + 62,560 = 68,190.
@@ -136,6 +139,43 @@ test('vignettes: a long trip in Austria where the cheapest mix changes', () => {
   // 365 days from 1 March 2027 in Hungary: the 2027 vignette and one month for February 2028 (28 days):
   // 62,560 + 11,320 = 73,880.
   assert.equal(run({ country: 'hu', days: 365, firstDay: '2027-03-01' }).values.total, 73880);
+});
+
+// Days a pass of calendar months lasts from a day (counted from 1 January 1970), worked out here from the date
+// itself: to the same day number `months` months later, or to the last day of that month, both days included.
+const monthsLength = (day, months) => {
+  const [y, m, d] = new Date(day * 86400000).toISOString().slice(0, 10).split('-').map(Number);
+  const k = m - 1 + months, yy = y + Math.floor(k / 12), mo = k % 12;
+  const leap = yy % 4 === 0 && (yy % 100 !== 0 || yy % 400 === 0);
+  const length = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo];
+  return Date.UTC(yy, mo, Math.min(d, length)) / 86400000 - day + 1;
+};
+
+test('vignettes: a 2 month pass in Austria and a monthly pass in Hungary run to the same date', () => {
+  // ASFINAG, read on 27 December 2026: "Gilt zwei Monate ab dem gewählten Gültigkeitsbeginn. Beispiel:
+  // Gültigkeitsbeginn 10.11.2026 -> letzter Gültigkeitstag 10.01.2027". The shortest such window is 60 days
+  // (1 January to 1 March, or 31 December to the end of February).
+  const at = (days, firstDay) => { const r = run({ country: 'at', days, firstDay }); return [r.values.total, plan(r)]; };
+  assert.deepEqual(at(60), [32.6, ['m2x1']]);
+  assert.deepEqual(at(62, '2027-11-10'), [32.6, ['m2x1']]);
+  assert.deepEqual(at(63, '2027-11-10'), [42.4, ['m2x1', 'd1x1']]);
+  assert.equal(run({ country: 'at', days: 62, firstDay: '2027-11-10' }).values.singlePass, 'm2');
+  // nemzetiutdij.hu, read on 27 December 2026: "monthly : valid from the starting day until the 24th hour of the
+  // same day (by number) in the following month/until midnight on the last day of the month". The shortest such
+  // window is 29 days (31 January to 28 February, or 1 February to 1 March).
+  const hu = (days, firstDay) => { const r = run({ country: 'hu', days, firstDay }); return [r.values.total, plan(r)]; };
+  assert.deepEqual(hu(29), [11320, ['m1x1']]);
+  assert.deepEqual(hu(32, '2027-03-15'), [11320, ['m1x1']]);
+  assert.deepEqual(hu(33, '2027-03-15'), [16950, ['m1x1', 'd1x1']]);
+  assert.deepEqual(hu(29, '2027-01-31'), [11320, ['m1x1']]);
+  assert.deepEqual(hu(30, '2027-01-31'), [16950, ['m1x1', 'd1x1']]);
+  assert.deepEqual(hu(30, '2028-01-31'), [11320, ['m1x1']], '2028 is a leap year: to 29 February');
+  // 365 days from 1 December 2027: one month to 1 January 2028, then the 2028 vignette from 1 January 2028 to
+  // 31 January 2029: 11,320 + 62,560 = 73,880.
+  assert.deepEqual(hu(365, '2027-12-01'), [73880, ['yx1 2028-01-01 to 2029-01-31', 'm1x1']]);
+  const dated = run({ country: 'hu', days: 32, firstDay: '2027-03-15' });
+  assert.ok(dated.assumptions.some((a) => /same date one or two months later/.test(a)));
+  assert.ok(tool.method.some((m) => /Hungarian month 29 days/.test(m) && /Austrian two months 60 days/.test(m)));
 });
 
 test('vignettes: with a first day the cheapest cover equals a forward search, for 400 trips', () => {
@@ -151,7 +191,7 @@ test('vignettes: with a first day the cheapest cover equals a forward search, fo
       if (i >= days) return 0;
       if (!memo.has(i)) {
         let b = Infinity;
-        for (const p of list) if (p !== yearly) b = Math.min(b, Math.round(p.price * 100) + best(i + p.days));
+        for (const p of list) if (p !== yearly) b = Math.min(b, Math.round(p.price * 100) + best(i + (p.months ? monthsLength(start + i, p.months) : p.days)));
         const y = new Date((start + i) * 86400000).getUTCFullYear();
         for (const year of [y - 1, y, y + 1].filter((x) => x >= 2027)) {
           const w = dfVignettePeriod(country, year);
@@ -178,13 +218,15 @@ test('vignettes: with a first day the cheapest cover equals a forward search, fo
 });
 
 // Recorded with the tool before the change (no first day input then): total, passes, cheapest single pass and its
-// price, annual price, saving, waiting period and plan; a hyphen stands for an empty value.
+// price, annual price, saving, waiting period and plan; a hyphen stands for an empty value. Five rows were updated
+// on 28 December 2026, when the Austrian 2 month pass became at least 60 days (was 59) and the Hungarian monthly
+// pass at least 29 (was 28): at car 60, at moto 60, hu car 59, hu moto 59 and hu moto 200.
 const BEFORE = {
   'at car 1': '9.8 1 d1 9.8 108.9 - - d1x1',
   'at car 7': '13 1 d10 13 108.9 - - d10x1',
   'at car 25': '32.6 1 m2 32.6 108.9 - atWait m2x1',
   'at car 59': '32.6 1 m2 32.6 108.9 - atWait m2x1',
-  'at car 60': '42.4 2 y 108.9 108.9 66.5 atWait m2x1+d1x1',
+  'at car 60': '32.6 1 m2 32.6 108.9 - atWait m2x1',
   'at car 64': '45.6 2 y 108.9 108.9 63.3 atWait m2x1+d10x1',
   'at car 100': '65.2 2 y 108.9 108.9 43.7 atWait m2x2',
   'at car 200': '108.9 1 y 108.9 108.9 - atWait yx1',
@@ -193,7 +235,7 @@ const BEFORE = {
   'at moto 7': '5.2 1 d10 5.2 43.5 - - d10x1',
   'at moto 25': '13 1 m2 13 43.5 - atWait m2x1',
   'at moto 59': '13 1 m2 13 43.5 - atWait m2x1',
-  'at moto 60': '16.9 2 y 43.5 43.5 26.6 atWait m2x1+d1x1',
+  'at moto 60': '13 1 m2 13 43.5 - atWait m2x1',
   'at moto 64': '18.2 2 y 43.5 43.5 25.3 atWait m2x1+d10x1',
   'at moto 100': '26 2 y 43.5 43.5 17.5 atWait m2x2',
   'at moto 200': '43.5 1 y 43.5 43.5 - atWait yx1',
@@ -255,7 +297,7 @@ const BEFORE = {
   'hu car 1': '5630 1 d1 5630 62560 - - d1x1',
   'hu car 7': '6990 1 d10 6990 62560 - - d10x1',
   'hu car 25': '11320 1 m1 11320 62560 - - m1x1',
-  'hu car 59': '29630 3 y 62560 62560 32930 - m1x2+d10x1',
+  'hu car 59': '28270 3 y 62560 62560 34290 - m1x2+d1x1',
   'hu car 60': '29630 3 y 62560 62560 32930 - m1x2+d10x1',
   'hu car 64': '29630 3 y 62560 62560 32930 - m1x2+d10x1',
   'hu car 100': '45280 4 y 62560 62560 17280 - m1x4',
@@ -264,11 +306,11 @@ const BEFORE = {
   'hu moto 1': '2810 1 d1 2810 62560 - - d1x1',
   'hu moto 7': '3490 1 d10 3490 62560 - - d10x1',
   'hu moto 25': '5660 1 m1 5660 62560 - - m1x1',
-  'hu moto 59': '14810 3 y 62560 62560 47750 - m1x2+d10x1',
+  'hu moto 59': '14130 3 y 62560 62560 48430 - m1x2+d1x1',
   'hu moto 60': '14810 3 y 62560 62560 47750 - m1x2+d10x1',
   'hu moto 64': '14810 3 y 62560 62560 47750 - m1x2+d10x1',
   'hu moto 100': '22640 4 y 62560 62560 39920 - m1x4',
-  'hu moto 200': '43110 8 y 62560 62560 19450 - m1x7+d10x1',
+  'hu moto 200': '39620 7 y 62560 62560 22940 - m1x7',
   'hu moto 365': '62560 1 y 62560 62560 - - yx1',
   'sk car 1': '8.1 1 d1 8.1 90 - - d1x1',
   'sk car 7': '10.8 1 d10 10.8 90 - - d10x1',
@@ -306,12 +348,16 @@ test('vignettes: without a first day every result stays as before, for every cou
     for (const firstDay of ['', null, undefined]) assert.deepEqual(run({ country, vehicle, days: Number(days), firstDay }), plain, `${key} ${firstDay}`);
   }
   // Every value and assumption of the 156 results recorded before the change (13 trip lengths), as one digest.
+  // Updated on 28 December 2026 for the calendar month passes (2 months at least 60 days in Austria, a month at
+  // least 29 days in Hungary); exactly eight results changed, each to a cheaper or equal cover: at car 60 and at
+  // moto 60 (one 2 month pass), hu car 30 and hu moto 30 (a month and a day), hu car 59 and hu moto 59 (two months
+  // and a day), hu moto 200 (seven months) and hu moto 300 (ten months and a 10 day pass).
   const all = [];
   for (const country of COUNTRIES) for (const vehicle of VEHICLES) for (const days of [1, 7, 10, 25, 30, 45, 59, 60, 64, 100, 200, 300, 365]) {
     const r = run({ country, vehicle, days });
     all.push([`${country} ${vehicle} ${days}`, r.values, r.assumptions]);
   }
-  assert.equal(createHash('sha256').update(JSON.stringify(all)).digest('hex'), '18728d9a2d89b209048264f6a76bfd9c724da7c1e633b049d503c3c5ceddb6dd');
+  assert.equal(createHash('sha256').update(JSON.stringify(all)).digest('hex'), '2fdd25975ca5a1dfc4f1a8772893399c05f86d1a5f2d7b40bc24489076a9c7b5');
 });
 
 test('vignettes: without a first day, a warning names the period once one annual vignette may not cover the trip', () => {

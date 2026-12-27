@@ -58,7 +58,7 @@ test('notice period: the last day of employment, from the day after notice is gi
 
 test('notice period: defaults and examples keep their figures; the page says how the end date is counted', () => {
   const d = run('notice-period-calculator');
-  assert.deepEqual([d.weeks, d.days, d.years, d.service, d.rule, d.end], [7, 49, 7, [7, 11, 10], 'perYear', '2027-03-01']);
+  assert.deepEqual([d.weeks, d.days, d.years, d.service, d.rule, d.end], [7, 49, 7, [7, 11, 11], 'perYear', '2027-03-01']);
   const t = engineToolBySlug('notice-period-calculator');
   const ex = Object.fromEntries(t.examples.map((e) => [e.id, run('notice-period-calculator', e.input)]));
   assert.deepEqual([ex.fifteen.weeks, ex.fifteen.end], [12, '2027-04-05']); // 11 January + 84 days: 20 + 28 + 31 + 5

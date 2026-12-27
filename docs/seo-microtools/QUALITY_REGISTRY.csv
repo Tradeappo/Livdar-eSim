@@ -344,7 +344,7 @@ LF005,roast-cooking-time-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,
 LF006,clothing-size-converter,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en de fr it,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 SV001,livret-a-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en fr),en fr,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 SV002,cetes-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en es),en es,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
-SV003,cdb-cdi-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en pt,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+SV003,cdb-cdi-calculator,HOLD,regulated,pass,pass,pass,pass,pass,pass,pass,none yet,en pt,"REQUIRED, not recorded",automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 MA001,fraction-calculator,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 MA002,quadratic-equation-solver,APPROVED,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 MA003,pythagorean-theorem-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
