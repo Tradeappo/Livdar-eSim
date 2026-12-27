@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728 } from '../lib/tools-engine/families/regrules/engines.js';
 import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
+import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions } from '../lib/tools-engine/families/reglabour/engines.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
@@ -155,4 +156,58 @@ test('take-home pay: workplace pension by net pay arrangement, relief at source 
   assert.deepEqual(pick(ss, ['studentLoan', 'tax', 'ni', 'netYear']), [372, 4198.4, 1679.36, 27312.24]);
   assert.throws(() => takeHomePay({ gross: 30000, pension: 'other' }), (e) => e.code === 'invalid_option' && e.field === 'pension');
   assert.throws(() => takeHomePay({ gross: 30000, studentPlan: 'plan3' }), (e) => e.code === 'invalid_option' && e.field === 'studentPlan');
+});
+
+// ---- Brazil 13th month pay: two instalments, INSS and IRRF -------------------------------------------
+test('13th month: the 2026 IRRF table and the Lei 15.270/2025 reduction match the Receita Federal worked examples', () => {
+  // Receita Federal, Exemplos de aplicação da Lei 15.270/2025 (the INSS figures of those examples use the 2025
+  // table, so only their IRRF steps are checked): base 2,428.00 -> 0; 3,392.80 x 15% - 394.16 = 114.76, all of it
+  // reduced on 4,000; 4,392.80 x 22.5% - 675.49 = 312.89, all reduced on 5,000; 5,350.40 x 27.5% - 908.73 = 562.63,
+  // reduction 978.62 - 0.133145 x 6,000 = 179.75 (382.88 left); 7,000 x 27.5% - 908.73 = 1,016.27, no reduction on 7,607.20.
+  assert.deepEqual([2428, 3392.8, 4392.8, 5350.4, 7000].map(irrfByTable), [0, 114.76, 312.89, 562.63, 1016.27]);
+  assert.deepEqual([[4000, 114.76], [5000, 312.89], [6000, 562.63], [7607.2, 1016.27]].map(([i, t]) => irrfReduction2026(i, t)), [114.76, 312.89, 179.75, 0]);
+  // Band edges: 2,428.80 is exempt, 2,428.81 is in the 7.5% band (2,428.81 x 7.5% - 182.16 = 0.0008 -> 0.00).
+  assert.deepEqual([irrfByTable(2428.8), irrfByTable(2826.65), irrfByTable(2826.66)], [0, 29.84, 29.84]);
+  // Reduction at 7,350.00: 978.62 - 0.133145 x 7,350 = 978.62 - 978.61575 = 0.00425, 0.00 to the cent.
+  assert.equal(irrfReduction2026(7350, 500), 0);
+});
+
+test('13th month: two instalments net of INSS and IRRF (Lei 4.749/1965, Decreto 10.854/2021, 2026 tables); gross view unchanged', () => {
+  held('13th-month-pay-calculator');
+  const T = { country: 'br', salary: 3000, start: '2026-01-01', end: '2026-12-31', monthsLost: 0, dailySalary: 400, aguinaldoDays: 15, daysWorked: 365, yearDays: 365 };
+  const net = (o) => rl13thMonth({ ...T, view: 'net', ...o }).values;
+  const K = ['amount', 'first', 'inss', 'irrf', 'second', 'net', 'deduction', 'payment'];
+  // Defaults and examples: the gross 13th as before, no instalment figures.
+  assert.deepEqual(pick(run('13th-month-pay-calculator'), ['amount', 'months', 'first', 'second', 'net']), [3000, 12, null, null, null]);
+  assert.deepEqual(['hired10', 'left14', 'mx182'].map((id) => example('13th-month-pay-calculator', id).amount), [2500, 2400, 2991.78]);
+  // 3,000, a full year: first = 3,000 / 2 = 1,500. INSS: 1,621 x 7.5% + 1,281.84 x 9% + 97.16 x 12% = 121.575 +
+  // 115.3656 + 11.6592 = 248.60. IRRF: 607.20 > 248.60, base 2,392.80, exempt. Second 3,000 - 1,500 - 248.60 = 1,251.40.
+  assert.deepEqual(pick(net({}), K), [3000, 1500, 248.6, 0, 1251.4, 2751.4, 'simplified', 'twoInstalments']);
+  // 6,000: INSS 121.575 + 115.3656 + 1,451.43 x 12% (174.1716) + 1,645.73 x 14% (230.4022) = 641.51; base 6,000 -
+  // 641.51 = 5,358.49; 5,358.49 x 27.5% - 908.73 = 564.85; reduction 978.62 - 798.87 = 179.75; IRRF 385.10.
+  // Second 6,000 - 3,000 - 641.51 - 385.10 = 1,973.39.
+  assert.deepEqual(pick(net({ salary: 6000 }), K), [6000, 3000, 641.51, 385.1, 1973.39, 4973.39, 'legal', 'twoInstalments']);
+  // Two dependants: base 6,000 - 641.51 - 2 x 189.59 = 4,979.31; x 27.5% - 908.73 = 460.58; - 179.75 = 280.83.
+  assert.equal(net({ salary: 6000, dependants: 2 }).irrf, 280.83);
+  // 8,000, above 7,350: INSS 121.575 + 115.3656 + 174.1716 + 3,645.73 x 14% = 921.51; base 7,078.49;
+  // 7,078.49 x 27.5% - 908.73 = 1,037.85, no reduction.
+  assert.deepEqual(pick(net({ salary: 8000 }), ['inss', 'irrf']), [921.51, 1037.85]);
+  // Above the ceiling of 8,475.55 the INSS stops: 121.575 + 115.3656 + 174.1716 + 4,121.28 x 14% = 988.09.
+  assert.equal(br13Deductions(10000, 0).inss, 988.09);
+  // Hired on 10 March: 13th = 10/12 of 3,000 = 2,500; advance = half of 1/12 per month of service above 15 days up
+  // to 30 November (March 22 days, April to November: 9) = 3,000 / 12 x 9 / 2 = 1,125. INSS 121.575 + 879 x 9%
+  // = 200.685 -> 200.69. Second 2,500 - 1,125 - 200.69 = 1,174.31.
+  assert.deepEqual(pick(net({ start: '2026-03-10' }), ['amount', 'first', 'inss', 'second']), [2500, 1125, 200.69, 1174.31]);
+  // Hired on 17 March: March has 15 days, a month for the 13th (15 or more) but not for the advance (above 15).
+  assert.deepEqual(pick(net({ start: '2026-03-17' }), ['amount', 'first']), [2500, 1000]);
+  // Contract ended on 14 July: no advance by the rule, the whole 13th at the end of the contract:
+  // 2,400 - INSS (121.575 + 779 x 9% = 191.685 -> 191.69) = 2,208.31.
+  assert.deepEqual(pick(net({ salary: 4800, end: '2026-07-14' }), K), [2400, 0, 191.69, 0, 2208.31, 2208.31, 'simplified', 'onExit']);
+  // The amount received instead of the rule: 3,000 - 1,400 - 248.60 = 1,351.40.
+  assert.equal(net({ firstInstalment: 'amount', firstAmount: 1400 }).second, 1351.4);
+  // Mexico: the aguinaldo only, whatever the view.
+  assert.equal(rl13thMonth({ ...T, country: 'mx', view: 'net' }).values.first, undefined);
+  const t = engineToolBySlug('13th-month-pay-calculator');
+  for (const n of ['firstInstalment', 'firstAmount', 'dependants']) assert.equal(t.inputs.find((i) => i.name === n).advanced, true, n);
+  assert.equal(t.inputs.find((i) => i.name === 'view').default, 'gross');
 });
