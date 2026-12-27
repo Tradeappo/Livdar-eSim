@@ -517,3 +517,38 @@ test('pallet-calculator: one layer from above, the boxes along each side and the
   const gap = shape(run('pallet-calculator', { boxL: 350, boxW: 270 }).values.figure, 'grid');
   assert.deepEqual([gap.at, gap.nx, gap.ny, gap.w, gap.h], [[60, 50], 4, 2, 270, 350]);
 });
+
+test('quartile-calculator: a box plot with the fences and outliers, to scale', () => {
+  // Inclusive quartiles of the 11 default numbers sit at positions 1 + 10p = 3.5, 6 and 8.5:
+  // (15 + 36) / 2 = 25.5, 40 and (42 + 43) / 2 = 42.5; IQR 17, fences 25.5 - 25.5 = 0 and
+  // 42.5 + 25.5 = 68, so every number is inside and the whiskers run to 6 and 49.
+  const f = run('quartile-calculator').values.figure;
+  const box = shape(f, 'rect');
+  near(box.at[0], 25.5); near(box.w, 17);
+  const ym = box.at[1] + box.h / 2;
+  const lines = f.shapes.filter((s) => s.type === 'line');
+  const has = (from, to, style) => lines.some((l) => near2(l.from, from) && near2(l.to, to) && (!style || l.style === style));
+  assert.ok(has([6, ym], [25.5, ym], 'outline') && has([42.5, ym], [49, ym], 'outline'));
+  assert.deepEqual(lines.filter((l) => l.style === 'dashed').map((l) => l.from[0]), [0, 68]);
+  assert.ok(!f.shapes.some((s) => s.type === 'dots'));
+  const m = figureModel(tool('quartile-calculator').output.figure, f, en);
+  for (const t of ['Q1 25.5', 'Q2 40', 'Q3 42.5', 'Lower fence 0', 'Upper fence 68']) assert.ok(m.labels.some((l) => l.text === t), t);
+  assert.match(m.aria, /Q1 = 25\.5.*Q2 = 40.*Q3 = 42\.5.*Lower fence: 0.*Upper fence: 68.*Lower whisker end: 6.*Upper whisker end: 49.*No outliers/);
+  // 1 to 6 and 50: positions 2.5, 4 and 5.5 give 2.5, 4 and 5.5, IQR 3, fences -2 and 10,
+  // outer fences -6.5 and 14.5, so 50 is far out (a larger dot) and the whiskers stop at 1 and 6.
+  const o = run('quartile-calculator', { numbers: '1, 2, 3, 4, 5, 6, 50' }).values.figure;
+  const dots = o.shapes.filter((s) => s.type === 'dots');
+  assert.equal(dots.length, 1); assert.equal(dots[0].size, 4.5); near(dots[0].points[0][0], 50);
+  assert.deepEqual(o.shapes.filter((l) => l.style === 'dashed').map((l) => l.from[0]), [-2, 10]);
+  assert.match(figureModel(tool('quartile-calculator').output.figure, o, en).aria, /Outliers: 1/);
+});
+
+test('figure model: labels that prefer the inside keep the drawing larger', () => {
+  // A tight box far from a large outlier: with the labels kept inside the box, the axis
+  // ticks stand further apart than when the same labels may take places outside it.
+  const spec = tool('quartile-calculator').output.figure;
+  const f = run('quartile-calculator', { numbers: '-1200, -1150, -1100, -1000, -990, -980, 2500', method: 'exc' }).values.figure;
+  const loose = { ...f, labels: f.labels.map(({ inside, ...l }) => l) };
+  const gap = (m) => { const a = m.labels.find((l) => l.text === '0'); const b = m.labels.find((l) => l.text === '1,000'); return b.left - a.left; };
+  assert.ok(gap(figureModel(spec, f, en)) > gap(figureModel(spec, loose, en)) * 1.1);
+});
