@@ -194,6 +194,19 @@ test('form layout: EngineTool marks the list and the cells, the CSS widens them,
   assert.doesNotMatch(rules, /grid-auto-flow:[^;}]*dense/);
 });
 
+// Review of b7ff0c44: the lumber weight units were shortened to "US (inches,
+// length in feet)" on the word that the cells name the units, but its cells said
+// only "Thickness", "Width" and "Length". A row mixes two units (inches or mm
+// across, feet or metres along), so each dimension cell names them, with the
+// words of the board foot calculator's cells.
+test('the lumber weight cells name their units, as the board foot cells do', () => {
+  const cells = (slug) => Object.fromEntries(engineToolBySlug(slug).inputs.find((f) => f.name === 'pieces').item.map((i) => [i.name, i.label]));
+  const lumber = cells('lumber-weight-calculator');
+  const board = cells('board-foot-calculator');
+  assert.deepEqual([lumber.thick, lumber.width, lumber.length], [board.thickness, board.width, board.length]);
+  assert.deepEqual([lumber.thick, lumber.width, lumber.length], ['Thickness (in or mm)', 'Width (in or mm)', 'Length (ft or m)']);
+});
+
 test('an error on a whole list is named in a notice, as a cell error is', () => {
   // The engine names the list itself when two rows or a row as a whole are wrong
   // (a booking that ends before it starts), so no cell can show the message.
