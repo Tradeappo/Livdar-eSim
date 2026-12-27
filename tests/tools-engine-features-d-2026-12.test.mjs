@@ -496,3 +496,55 @@ test('gini coefficient calculator: Lorenz curve, line of equality and the share 
   assert.equal(many.curve.length, 102);
   near(many.curve.filter((r) => r.stem !== null)[1].stem, (5050 / 31375) * 100, 1e-4, 'bottom 40% of 250');
 });
+
+test('z-score calculator: normal curve with the share below z shaded and z marked', () => {
+  const slug = 'z-score-calculator';
+  const phi = (t) => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI);
+  // The area of the shaded rows (trapezoids) against the percentile shown.
+  const shaded = (c) => {
+    const rows = c.filter((r) => r.below !== null);
+    let a = 0;
+    for (let i = 1; i < rows.length; i += 1) a += (rows[i].t - rows[i - 1].t) * (rows[i].below + rows[i - 1].below) / 2;
+    return a * 100;
+  };
+  // 130 with mean 100 and SD 15: z = 2. The curve from -4 to 4 in steps of 0.05 (z = 2 is step 120),
+  // shaded up to 2: an area of 97.72%, the percentile.
+  const v = run(slug);
+  assert.equal(v.curve.length, 161);
+  v.curve.forEach((r, i) => {
+    near(r.t, -4 + i * 0.05, 1e-9, `t ${i}`);
+    const h = r.below ?? r.above;
+    near(h, phi(r.t), 5e-7, `height at ${r.t}`);
+    assert.equal(r.below === null, r.t > 2);
+    assert.equal(r.above === null, r.t < 2);
+  });
+  assert.deepEqual(v.curve[120], { t: 2, below: 0.053991, above: 0.053991 });
+  assert.deepEqual(v.curve[80], { t: 0, below: 0.398942, above: null });
+  near(shaded(v.curve), v.below, 0.01, 'shaded area');
+  assert.equal(v.below, 97.72);
+  const m = chartOf(slug, v);
+  assert.equal(m.lines.length, 2);
+  assert.ok(m.lines[0].area.startsWith('M0 '), 'the first series is filled');
+  assert.equal(m.lines[1].area, '');
+  assert.equal(m.aria, 'Curve below z, shaded: 0.00 (z -4), 0.054 (z 2). Curve above z: 0.054 (z 2), 0.00 (z 4). z-score: 2.');
+  // 85: z = -1, shaded up to -1, 15.87% (less the 0.003% below -4, not drawn).
+  const neg = run(slug, { mode: 'value', x: 85, mean: 100, sd: 15 });
+  near(shaded(neg.curve), neg.below, 0.02, 'shaded area below -1');
+  assert.equal(chartOf(slug, neg).aria, 'Curve below z, shaded: 0.00 (z -4), 0.242 (z -1). Curve above z: 0.242 (z -1), 0.00 (z 4). z-score: -1.');
+  // The 90th percentile: z = 1.2816, between two steps, so added; the shaded area is 90%.
+  const top = run(slug, { mode: 'percentile', mean: 500, sd: 100, pct: 90 });
+  assert.equal(top.curve.length, 162);
+  // φ(1.2816) = e^(-0.821249...) / √(2π) = 0.175487.
+  assert.deepEqual(top.curve.find((r) => r.t === 1.2816), { t: 1.2816, below: 0.175487, above: 0.175487 });
+  near(shaded(top.curve), 90, 0.01, 'shaded area at the 90th percentile');
+  // z = 6: the curve runs over ±6.5 so that z shows.
+  const far = run(slug, { x: 190 });
+  assert.deepEqual([far.curve[0].t, far.curve.at(-1).t], [-6.5, 6.5]);
+  assert.equal(chartOf(slug, far).marks.length, 1);
+  // z far beyond: at most ±10, all of it shaded and z itself off the chart.
+  const huge = run(slug, { x: 1000 });
+  assert.equal(huge.curve.length, 161);
+  assert.deepEqual([huge.curve[0].t, huge.curve.at(-1).t], [-10, 10]);
+  assert.ok(huge.curve.every((r) => r.below !== null && r.above === null));
+  assert.equal(chartOf(slug, huge).marks.length, 0);
+});
