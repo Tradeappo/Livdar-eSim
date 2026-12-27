@@ -97,7 +97,7 @@ export default function ToolPage({ slug }) {
               <div className="tk-faq">
                 {tool.faq.map((f, i) => (
                   <details key={i}>
-                    <summary>{f.q}</summary>
+                    <summary><h3>{f.q}</h3></summary>
                     <p>{f.a}</p>
                   </details>
                 ))}

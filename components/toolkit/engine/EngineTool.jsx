@@ -392,6 +392,7 @@ function ResultView({ tool, result, t, hidden = false, blank = false }) {
       {o.table ? (
         <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
           <table className="tk-engine-table">
+            <caption className="tk-visually-hidden">{o.table.label || tool.name}</caption>
             <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
             <tbody>
               {(pick(values, o.table.path) || []).map((row, i) => (
