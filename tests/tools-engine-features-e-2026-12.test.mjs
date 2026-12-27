@@ -657,3 +657,33 @@ test("pascals-triangle-generator: the rows drawn as a triangle, C(n, k) and the 
   const edge = run('pascals-triangle-generator', { rows: 5, n: 4, k: 0 }).values.figure;
   assert.equal(edge.shapes.filter((s) => s.style === 'fill').length, 0);
 });
+
+test('bond-order-calculator: the molecular orbitals filled, unpaired electrons marked', () => {
+  // O₂, 16 electrons, filled from 15 electrons on in the order σ1s, σ*1s, σ2s, σ*2s, σ2p, π2p,
+  // π*2p, σ*2p: 2 + 2 + 2 + 2 + 2 + 4 = 14, and the last 2 go one to each π*2p orbital (Hund's
+  // rule), both up and unpaired. So 16 arrows, 2 of them red, in the π*2p level (the 7th).
+  const t = tool('bond-order-calculator');
+  const f = run('bond-order-calculator').values.figure;
+  const arrows = f.shapes.filter((s) => s.type === 'arrow');
+  assert.equal(arrows.length, 16);
+  const red = arrows.filter((s) => s.style === 'alert');
+  assert.equal(red.length, 2);
+  const names = f.labels.filter((l) => l.text).sort((p, q) => p.at[1] - q.at[1]).map((l) => l.text);
+  assert.deepEqual(names, ['σ1s', 'σ*1s', 'σ2s', 'σ*2s', 'σ2p', 'π2p', 'π*2p', 'σ*2p']);
+  const piStar = f.labels.find((l) => l.text === 'π*2p').at[1];
+  for (const r of red) { assert.ok(r.to[1] > r.from[1]); near((r.from[1] + r.to[1]) / 2, piStar); }
+  assert.equal(f.shapes.filter((s) => s.type === 'line').length, 10); // 6 σ levels and 2 π pairs
+  const m = figureModel(t.output.figure, f, en);
+  assert.ok(m.labels.some((l) => l.text === 'Unpaired: 2'));
+  assert.match(m.aria, /Bond order: 2.*Bonding electrons: 10.*Antibonding electrons: 6.*Unpaired electrons: 2/);
+  // N₂, 14 electrons, in the order with π2p below σ2p: every electron paired, nothing red.
+  const n2 = run('bond-order-calculator', { electrons: 14 }).values.figure;
+  const lowNames = n2.labels.filter((l) => l.text).sort((p, q) => p.at[1] - q.at[1]).map((l) => l.text);
+  assert.deepEqual(lowNames.slice(4, 6), ['π2p', 'σ2p']);
+  assert.equal(n2.shapes.filter((s) => s.type === 'arrow' && s.style === 'alert').length, 0);
+  // O₂⁻, 17 electrons: three in π*2p, one pair and one unpaired.
+  const o2m = run('bond-order-calculator', { electrons: 17 }).values.figure;
+  assert.equal(o2m.shapes.filter((s) => s.type === 'arrow' && s.style === 'alert').length, 1);
+  // From bonding counts there are no orbitals to draw.
+  assert.equal(run('bond-order-calculator', { mode: 'counts' }).values.figure, undefined);
+});
