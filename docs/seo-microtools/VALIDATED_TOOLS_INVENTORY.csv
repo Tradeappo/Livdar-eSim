@@ -656,9 +656,9 @@ RA004,ptu-calculator,PTU Calculator (Mexico),EVERYDAY,raPtu,HOLD,regulated,false
 RA005,ike-ikze-calculator,IKE and IKZE Calculator (Poland),EVERYDAY,raIkeIkze,HOLD,regulated,false,risk.reviewed,false,
 RE001,commuter-allowance-calculator,"Commuter Allowance Calculator (Germany, Pendlerpauschale)",EVERYDAY,reCommuterAllowance,HOLD,regulated,false,risk.reviewed,false,
 RE002,company-car-tax-calculator,"Company Car Tax Calculator (Germany, 1% rule)",EVERYDAY,reCompanyCar,HOLD,regulated,false,risk.reviewed,false,
-RE003,parental-benefit-calculator,"Parental Benefit Calculator (Germany, Elterngeld)",EVERYDAY,reParentalBenefit,HOLD,regulated,false,risk.reviewed,false,
-RE004,statutory-pension-calculator,"Statutory Pension Calculator (Germany, Altersrente)",EVERYDAY,reStatutoryPension,HOLD,regulated,false,risk.reviewed,false,
-RE005,survivor-pension-calculator,"Survivor Pension Calculator (Germany, Witwenrente)",EVERYDAY,reSurvivorPension,HOLD,regulated,false,risk.reviewed,false,
+RE003,parental-benefit-calculator,"Parental Benefit Calculator (Germany, Elterngeld)",EVERYDAY,reParentalBenefit,HOLD,regulated,false,risk.reviewed,false,beegElterngeld bmfPap2026 bmgZusatzbeitrag bmasUebergangsbereich familienportalElterngeld
+RE004,statutory-pension-calculator,"Statutory Pension Calculator (Germany, Altersrente)",EVERYDAY,reStatutoryPension,HOLD,regulated,false,risk.reviewed,false,drvRegelaltersgrenze bmasRentenberechnung bmgBeitraege bmgPflegeFinanzierung bmgZusatzbeitrag
+RE005,survivor-pension-calculator,"Survivor Pension Calculator (Germany, Witwenrente)",EVERYDAY,reSurvivorPension,HOLD,regulated,false,risk.reviewed,false,sgb4Paragraph18b
 RE006,trade-tax-calculator,"Trade Tax Calculator (Germany, Gewerbesteuer)",EVERYDAY,reTradeTax,HOLD,regulated,false,risk.reviewed,false,
 RE007,train-delay-compensation-calculator,Train Delay Compensation Calculator (EU rail),EVERYDAY,reTrainDelay,APPROVED,regulated,true,,true,
 RE008,deposit-return-deadline-calculator,"Deposit Return Deadline Calculator (France, Spain, England and Wales)",EVERYDAY,reDepositReturn,APPROVED,regulated,true,,true,
@@ -689,7 +689,7 @@ RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),E
 RU005,sick-pay-calculator,Sick Pay Calculator (UK Statutory Sick Pay),EVERYDAY,ruSickPay,HOLD,regulated,false,risk.reviewed,false,
 RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),EVERYDAY,ruEta,APPROVED,regulated,true,,true,
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",EVERYDAY,ruInheritance,APPROVED,regulated,true,,true,
-RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",EVERYDAY,ruBikeLeasing,HOLD,regulated,false,risk.reviewed,false,
+RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",EVERYDAY,ruBikeLeasing,HOLD,regulated,false,risk.reviewed,false,bikeDecree2020 svevParagraph3 aokDienstrad rvBeitragssatz2027 svRechengroessen2027 baArbeitslosenversicherung bmgBeitraege bmgPflegeFinanzierung bmgZusatzbeitrag bmasUebergangsbereich
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",EVERYDAY,ruPlusvalia,HOLD,regulated,false,risk.reviewed,false,
 HE001,solar-panel-calculator,Solar Panel Calculator,EVERYDAY,heSolarPanels,APPROVED,low,true,,true,nistUnits
 HE002,insulation-calculator,Insulation Calculator,EVERYDAY,heInsulation,APPROVED,low,true,,true,nistUnits

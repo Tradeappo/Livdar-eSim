@@ -36885,12 +36885,92 @@
       "title": "Parental Benefit Calculator Germany: Basiselterngeld | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "netto",
           "type": "number",
           "advanced": false
         },
         {
+          "name": "gross",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxClass",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "factor",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "kids",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "church",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "health",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pension",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "work",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "kvz",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "steps",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "single",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "basisMonths",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "plusMonths",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "otherBasis",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "otherPlus",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "bonus",
           "type": "select",
           "advanced": true
         },
@@ -36900,7 +36980,13 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "beegElterngeld",
+        "bmfPap2026",
+        "bmgZusatzbeitrag",
+        "bmasUebergangsbereich",
+        "familienportalElterngeld"
+      ],
       "cta": "work",
       "related": [
         "survivor-pension-calculator",
@@ -36935,6 +37021,21 @@
           "advanced": false
         },
         {
+          "name": "ageFrom",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "birth",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
           "name": "timing",
           "type": "select",
           "advanced": false
@@ -36955,12 +37056,38 @@
           "advanced": false
         },
         {
+          "name": "health",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "kvz",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "care",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "under25",
+          "type": "integer",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "drvRegelaltersgrenze",
+        "bmasRentenberechnung",
+        "bmgBeitraege",
+        "bmgPflegeFinanzierung",
+        "bmgZusatzbeitrag"
+      ],
       "cta": "work",
       "related": [
         "survivor-pension-calculator",
@@ -37006,7 +37133,17 @@
           "advanced": false
         },
         {
+          "name": "incomeType",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "grossIncome",
           "type": "number",
           "advanced": false
         },
@@ -37021,7 +37158,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "sgb4Paragraph18b"
+      ],
       "cta": "work",
       "related": [
         "statutory-pension-calculator",
@@ -38833,7 +38972,32 @@
           "advanced": false
         },
         {
+          "name": "grossPay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "buyout",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "insured",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "kvz",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "careShare",
           "type": "number",
           "advanced": true
         },
@@ -38843,7 +39007,18 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "bikeDecree2020",
+        "svevParagraph3",
+        "aokDienstrad",
+        "rvBeitragssatz2027",
+        "svRechengroessen2027",
+        "baArbeitslosenversicherung",
+        "bmgBeitraege",
+        "bmgPflegeFinanzierung",
+        "bmgZusatzbeitrag",
+        "bmasUebergangsbereich"
+      ],
       "cta": "work",
       "related": [
         "company-car-tax-calculator",

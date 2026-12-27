@@ -264,7 +264,7 @@ test('bike leasing: pack cases 1 to 5 (0.25% as a reader input, self-employed ve
   assert.equal(run({ setup: 'additional' }).benefit, null, '§ 3 Nr. 37 not read: no benefit claimed');
   assert.equal(run({ setup: 'spedelec', listPrice: 6000 }).benefit, null);
   assert.equal(run({ setup: 'selfEmployed' }).benefit, 0);
-  assert.equal(run({ listPrice: 3999 }).benefit, 10, 'no rounding of the list price is applied while it is unconfirmed');
+  assert.equal(run({ listPrice: 3999 }).benefit, 9, 'a quarter of the list price is rounded down to full 100 EUR (decrees of 9 January 2020, Rdnr. 2, read on 27 December 2026)');
   assert.equal(run({ benefitPct: 0.5 }).benefit, 20, 'the rate is the reader input');
   const sub = run({ subsidy: 30, buyout: 400 });
   assert.deepEqual([sub.conversion, sub.employeeTotal, sub.withBuyout, sub.employerTotal], [80, 2880, 3280, 1080]);
