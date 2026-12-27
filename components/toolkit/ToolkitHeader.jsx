@@ -39,7 +39,8 @@ export function Brand({ href = TOOLKIT_BASE }) {
 export default function ToolkitHeader({ slug = 'hub', lang = 'en', pagePath }) {
   const menu = useRef(null);
   const c = chrome(lang);
-  // A localized page keeps the reader in its language: the menu and search lead to its hub.
+  // A localized page keeps the reader in its language: the LIVDAR mark, the menu and
+  // search lead to its hub.
   const hub = lang === 'en' ? TOOLKIT_BASE : `/${lang}/toolkit/`;
   const onSearch = (e) => {
     const box = document.getElementById(SEARCH_ID);
@@ -54,7 +55,7 @@ export default function ToolkitHeader({ slug = 'hub', lang = 'en', pagePath }) {
         <button type="button" className="tk-iconbtn" aria-label={c.openMenu} aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
           <Icon d="M4 6h16M4 12h16M4 18h16" />
         </button>
-        <Brand />
+        <Brand href={hub} />
         <span className="tk-push" />
         <a className="tk-iconbtn" href={lang === 'en' ? TOOLKIT_BASE + '#find' : hub} aria-label={c.searchTools} onClick={onSearch}>
           <Icon><circle cx="11" cy="11" r="7" /><path d="m16 16 5 5" /></Icon>
