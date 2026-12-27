@@ -131,7 +131,7 @@ test('eligible: market defaults and language neutral results', () => {
     assert.ok(writesEnglishText(tool, []), `${slug} needs no entry`);
     assert.ok(!writesEnglishText(tool), slug);
     const o = tool.output;
-    const known = [...[o.headline, ...(o.stats || [])].filter(Boolean).map((x) => x.path), ...(o.table?.columns || []).map((c) => `table.${c.path}`)];
+    const known = [...[o.headline, ...(o.stats || [])].filter(Boolean).map((x) => x.path), ...(o.table?.columns || []).map((c) => `table.${c.path}`), ...(o.schedule?.columns || []).map((c) => `schedule.${c.path}`)];
     for (const p of paths) assert.ok(known.includes(p), `${slug} ${p}`);
   }
   assert.ok(neutralText('US 8 = UK 12 = EU 38') && neutralText('UTC+09:00') && neutralText('XXL') && neutralText('22:30'));

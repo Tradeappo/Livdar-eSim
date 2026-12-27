@@ -162,6 +162,7 @@ function probe() {
     app.querySelectorAll('.tk-stat-label, .tk-total-card span').forEach((l) => add('resultLabel', txt(l)));
     app.querySelectorAll('th').forEach((l) => add('column', txt(l)));
     app.querySelectorAll('figcaption').forEach((l) => add('chart', txt(l)));
+    app.querySelectorAll('caption').forEach((l) => add('caption', txt(l)));
     app.querySelectorAll('summary').forEach((l) => add('summary', txt(l)));
     app.querySelectorAll('button').forEach((l) => add('button', txt(l) || l.getAttribute('aria-label')));
     app.querySelectorAll('select').forEach((s) => { if (s.options.length <= 30) [...s.options].forEach((o) => add('option', o.textContent)); });

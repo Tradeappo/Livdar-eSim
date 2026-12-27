@@ -392,6 +392,27 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
+// A table of rows the engine computed, in a region that scrolls sideways from
+// the keyboard. output.table is the tool's main table; output.schedule =
+// { path, label, columns } is a second one under it (a loan's yearly schedule
+// beside its comparison of terms), shown with its label as a caption and left
+// out when it has no rows.
+function EngineTable({ spec, rows, fv, label, caption }) {
+  return (
+    <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={label}>
+      <table className="tk-engine-table">
+        {caption ? <caption>{caption}</caption> : null}
+        <thead><tr>{spec.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i}>{spec.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
@@ -414,18 +435,8 @@ function ResultView({ tool, result, t, hidden = false }) {
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.chart ? <ChartView chart={o.chart} values={values} fv={fv} lang={t.lang} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
-      {o.table ? (
-        <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
-          <table className="tk-engine-table">
-            <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
-            <tbody>
-              {(pick(values, o.table.path) || []).map((row, i) => (
-                <tr key={i}>{o.table.columns.map((c) => <td key={c.path}>{c.format ? fv(c.format, row[c.path]) : row[c.path]}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
+      {o.table ? <EngineTable spec={o.table} rows={pick(values, o.table.path) || []} fv={fv} label={o.table.label || tool.name} /> : null}
+      {o.schedule && (pick(values, o.schedule.path) || []).length ? <EngineTable spec={o.schedule} rows={pick(values, o.schedule.path)} fv={fv} label={o.schedule.label} caption={o.schedule.label} /> : null}
       {result.warnings.map((w) => <Notice key={w} tone="warn">{t.msg(w) || w}</Notice>)}
       {tool.simulation ? <p className="tk-engine-simulation" role="note">{t.simulation}</p> : null}
       {result.assumptions.length ? (
