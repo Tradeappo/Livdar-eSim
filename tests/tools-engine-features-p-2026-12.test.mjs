@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ruCarTax, ruVedFirstYear, vedDieselOneBandUp, VED_FIRST_YEAR, VED_FIRST_YEAR_2728 } from '../lib/tools-engine/families/regrules/engines.js';
 import { takeHomePay, ukLoanPeriodThreshold, ukLoanDeduction } from '../lib/tools-engine/engines/batch18.js';
-import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions } from '../lib/tools-engine/families/reglabour/engines.js';
+import { rl13thMonth, irrfByTable, irrfReduction2026, br13Deductions, rlSeguro, seguroInstalmentCount } from '../lib/tools-engine/families/reglabour/engines.js';
 import { ENGINE_SOURCES } from '../lib/tools-engine/sources.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
@@ -210,4 +210,29 @@ test('13th month: two instalments net of INSS and IRRF (Lei 4.749/1965, Decreto 
   const t = engineToolBySlug('13th-month-pay-calculator');
   for (const n of ['firstInstalment', 'firstAmount', 'dependants']) assert.equal(t.inputs.find((i) => i.name === n).advanced, true, n);
   assert.equal(t.inputs.find((i) => i.name === 'view').default, 'gross');
+});
+
+// ---- Brazil seguro-desemprego: the number of instalments -----------------------------------------------
+test('seguro-desemprego: instalments by claim and months worked (Lei 7.998/1990, art. 4 § 2); the entered number stays the default', () => {
+  held('unemployment-benefit-calculator');
+  // Default: average 3,000, (3,000 - 2,222.17) x 0.5 + 1,777.74 = 2,166.655 -> 2,166.66, 3 instalments entered.
+  assert.deepEqual(pick(run('unemployment-benefit-calculator'), ['instalment', 'instalments', 'total', 'rule']), [2166.66, 3, 6499.98, null]);
+  assert.equal(example('unemployment-benefit-calculator', 'floor').instalment, 1621);
+  assert.equal(example('unemployment-benefit-calculator', 'top').total, 12593.25);
+  // Art. 4 § 2: first claim 4 (12 to 23 months), 5 (24 or more); second 3 (9 to 11), 4 (12 to 23), 5 (24 or more);
+  // third or later 3 (6 to 11), 4 (12 to 23), 5 (24 or more); fewer months: none.
+  const count = (claim, months) => seguroInstalmentCount(claim, months);
+  assert.deepEqual([0, 11, 12, 23, 24, 36].map((m) => count('first', m)), [0, 0, 4, 4, 5, 5]);
+  assert.deepEqual([8, 9, 11, 12, 23, 24].map((m) => count('second', m)), [0, 3, 3, 4, 4, 5]);
+  assert.deepEqual([5, 6, 11, 12, 23, 24].map((m) => count('third', m)), [0, 3, 3, 4, 4, 5]);
+  const sd = (o) => rlSeguro({ salary1: 3000, salary2: 3000, salary3: 3000, count: 'byLaw', ...o }).values;
+  // First claim with 24 months: 5 x 2,166.66 = 10,833.30.
+  assert.deepEqual(pick(sd({ claim: 'first', monthsWorked: 24 }), ['instalments', 'total', 'rule']), [5, 10833.3, 'first5']);
+  assert.deepEqual(pick(sd({ claim: 'second', monthsWorked: 10 }), ['instalments', 'total', 'rule']), [3, 6499.98, 'second3']);
+  // First claim with 11 months: no instalment; the headline gives the reason.
+  assert.deepEqual(pick(sd({ claim: 'first', monthsWorked: 11 }), ['instalment', 'instalments', 'total', 'rule']), [null, 0, 0, 'firstNone']);
+  const t = engineToolBySlug('unemployment-benefit-calculator');
+  assert.equal(t.output.headline.ifNull, 'rule');
+  for (const k of ['first4', 'first5', 'firstNone', 'second3', 'second4', 'second5', 'secondNone', 'third3', 'third4', 'third5', 'thirdNone']) assert.ok(t.terms[k], k);
+  assert.equal(t.inputs.find((i) => i.name === 'count').default, 'manual');
 });
