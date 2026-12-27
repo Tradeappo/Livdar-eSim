@@ -776,3 +776,29 @@ test('hex-color-converter: a swatch of the colour with white and black text on i
   const tomato = run('hex-color-converter', { color: ' rgb(255, 99, 71) ' }).values.figure;
   assert.equal(tomato.shapes[0].fill, '#FF6347');
 });
+
+test('morse-code-translator: the code as tones to play at the chosen speed', () => {
+  // SOS at 20 wpm: a dot lasts 1,200 / 20 = 60 ms. S = dot, gap, dot, gap, dot (1 -1 1 -1 1), a
+  // letter gap of 3, O = three dashes of 3 with gaps of 1, a letter gap, S again: 27 units, the
+  // length the page gives, 27 x 60 ms = 1.62 s.
+  const r = run('morse-code-translator');
+  const tones = r.values.tones;
+  assert.equal(tones.unitMs, 60);
+  assert.deepEqual(tones.seq, [1, -1, 1, -1, 1, -3, 3, -1, 3, -1, 3, -3, 1, -1, 1, -1, 1]);
+  assert.equal(tones.seq.reduce((a, n) => a + Math.abs(n), 0), r.values.units);
+  const sch = toneSchedule(tones);
+  assert.equal(sch.tones.length, 9);
+  near(sch.total, 1.62);
+  // The first dash starts after S (5 units) and a letter gap (3): at 8 x 60 ms = 0.48 s, for 0.18 s.
+  near(sch.tones[0][1], 0.06); near(sch.tones[1][0], 0.12); near(sch.tones[3][0], 0.48); near(sch.tones[3][1], 0.66);
+  // Words are 7 units apart: "Hello world" at 15 wpm (80 ms a dot) holds one silence of 7.
+  const hw = run('morse-code-translator', { text: 'Hello world', wpm: 15 });
+  assert.equal(hw.values.tones.unitMs, 80);
+  assert.equal(hw.values.tones.seq.filter((n) => n === -7).length, 1);
+  assert.equal(hw.values.tones.seq.reduce((a, n) => a + Math.abs(n), 0), hw.values.units);
+  // Decoding plays the code that was read: ".... .. / - .... . .-. ." (HI THERE).
+  const de = run('morse-code-translator', { mode: 'decode', text: '.... .. / - .... . .-. .' });
+  assert.equal(de.values.tones.seq.reduce((a, n) => a + Math.abs(n), 0), de.values.units);
+  // The button's words are in the tool definition, to be translated with the tool.
+  assert.deepEqual(tool('morse-code-translator').output.tones, { path: 'tones', label: 'Play the code', stop: 'Stop' });
+});
