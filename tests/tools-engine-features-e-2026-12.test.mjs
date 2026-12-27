@@ -12,7 +12,7 @@ import { formatValue } from '../lib/tools-engine/format.js';
 import { LOCALIZED_FORMATS } from '../lib/tools-engine/i18n/format.js';
 import { LOCALE_PACKS, localizeTool } from '../lib/tools-engine/i18n/index.js';
 import { PH_BAND_HEX } from '../lib/tools-engine/families/physics/engines.js';
-import { toneSchedule } from '../lib/tools-engine/tones.js';
+import { toneSchedule, TONE_DELAY_MS } from '../lib/tools-engine/tones.js';
 import { placeIndex, searchPlaces } from '../lib/tools-engine/places.js';
 
 const fmtIn = (locale) => (format, v) => formatValue(format, v, { currency: 'EUR', locale });
@@ -198,6 +198,21 @@ test('tones: a sequence of tones and silences as start and end times', () => {
   // The button's words are translated through the pack key `tones`.
   const src = fs.readFileSync(new URL('../lib/tools-engine/i18n/client.js', import.meta.url), 'utf8');
   assert.match(src, /pack key `tones`/);
+});
+
+test('tones: the press paints first and the audio is set up after it, within the gesture', () => {
+  // Opening the audio device can hold the page; the press must paint before it (INP).
+  // Safari and Firefox keep a press as the reader's gesture for timers under one second.
+  assert.ok(TONE_DELAY_MS > 0 && TONE_DELAY_MS < 1000);
+  const jsx = fs.readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
+  const player = jsx.slice(jsx.indexOf('function TonePlayer'), jsx.indexOf('function ResultView'));
+  const play = player.slice(player.indexOf('const play = '));
+  assert.match(play, /setPlaying\(true\);\s*timer\.current = setTimeout\(start, TONE_DELAY_MS\)/);
+  assert.doesNotMatch(play.slice(0, play.indexOf('};')), /new AC\(/);
+  // Stop, a new result and leaving the page cancel a sound that has not started yet.
+  assert.match(player.slice(player.indexOf('const stop = '), player.indexOf('useEffect(')), /clearTimeout\(timer\.current\)/);
+  // No Web Audio API, no button (never a button that does nothing).
+  assert.match(player, /if \(!tones\.length \|\| !canPlay\) return null;/);
 });
 
 test('figure model: white and black sample text for a colour swatch', () => {

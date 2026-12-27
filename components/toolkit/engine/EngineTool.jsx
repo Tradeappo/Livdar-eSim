@@ -32,7 +32,7 @@ import { NumberInput, DateInput, Select, Check, Field, Result, Stat, Notice, Rem
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { ENGINE_WIDGETS } from './widgets.jsx';
 import { figureModel } from '../../../lib/tools-engine/figure.js';
-import { toneSchedule, TONE_HZ, TONE_RAMP } from '../../../lib/tools-engine/tones.js';
+import { toneSchedule, TONE_HZ, TONE_RAMP, TONE_DELAY_MS } from '../../../lib/tools-engine/tones.js';
 import { toolkitPublic } from '../../../lib/toolkit/public-base.js';
 
 const TOOL_ERROR = 'tool_error';
@@ -490,21 +490,28 @@ function FigureView({ figure, values, fv, lang }) {
 // A sound the result can play (output.tones, lib/tools-engine/tones.js): one
 // button with its words on it, Play and then Stop, made with the Web Audio API
 // when pressed (never by itself, nothing loaded) and stopped on a new result.
+// The press shows Stop at once; the audio is set up TONE_DELAY_MS later, after
+// that paint. A browser without the Web Audio API gets no button.
 function TonePlayer({ spec, data }) {
   const [playing, setPlaying] = useState(false);
+  const [canPlay, setCanPlay] = useState(true);
   const ctx = useRef(null);
+  const timer = useRef(0);
   const stop = () => {
+    clearTimeout(timer.current);
+    timer.current = 0;
     const c = ctx.current;
     ctx.current = null;
     if (c && c.close) c.close().catch(() => {});
     setPlaying(false);
   };
   useEffect(() => stop, [data]);
+  useEffect(() => { setCanPlay(Boolean(window.AudioContext || window.webkitAudioContext)); }, []);
   const { tones, total } = toneSchedule(data);
-  if (!tones.length) return null;
-  const play = () => {
+  if (!tones.length || !canPlay) return null;
+  const start = () => {
+    timer.current = 0;
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
     const c = new AC();
     ctx.current = c;
     const osc = c.createOscillator();
@@ -524,7 +531,10 @@ function TonePlayer({ spec, data }) {
     osc.onended = () => { if (ctx.current === c) stop(); };
     osc.start(t0);
     osc.stop(t0 + total + 0.05);
+  };
+  const play = () => {
     setPlaying(true);
+    timer.current = setTimeout(start, TONE_DELAY_MS);
   };
   return <button type="button" className="tk-btn tk-btn-ghost" onClick={playing ? stop : play}>{playing ? spec.stop : spec.label}</button>;
 }
