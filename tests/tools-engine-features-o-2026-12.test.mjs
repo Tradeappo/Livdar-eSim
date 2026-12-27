@@ -146,3 +146,36 @@ test('resistor-color-code-calculator: every band in order in the drawing and its
   const twice = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }, { type: 'line', from: [0, 5], to: [10, 5] }], labels: [{ at: [5, 0], dir: 's', text: 'a', value: 5, format: 'int' }, { at: [5, 5], dir: 'n', text: 'a', value: 5, format: 'int' }] });
   assert.equal(figureModel({ label: 'Two', ratio: [4, 3] }, twice, en).aria, 'Two. a = 5');
 });
+
+// ---- law-of-cosines-calculator: the solved triangle ---------------------------------------------------
+
+test('law-of-cosines-calculator: the solved triangle drawn to scale with its sides and angles', () => {
+  const spec = tool('law-of-cosines-calculator').output.figure;
+  const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  const angleAt = (p, q, r) => { // the angle at p between q and r, in degrees
+    const u = [q[0] - p[0], q[1] - p[1]]; const v = [r[0] - p[0], r[1] - p[1]];
+    return Math.acos((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v))) * 180 / Math.PI;
+  };
+  // SAS a = 5, b = 7, C = 60°: c² = 25 + 49 - 2 x 5 x 7 x 0.5 = 39, so c = √39 = 6.2450.
+  const r = run('law-of-cosines-calculator');
+  const [A, B, C] = r.values.figure.shapes.find((s) => s.type === 'polygon').points;
+  near(dist(A, B), Math.sqrt(39), 1e-3); // side c, opposite C
+  near(dist(B, C), 5, 1e-3); // side a, opposite A
+  near(dist(C, A), 7, 1e-3); // side b, opposite B
+  near(angleAt(C, A, B), 60, 1e-2);
+  // A from the law of sines, a second method: sin A = 5 sin 60° / √39 = 0.69338, A = 43.898°.
+  near(angleAt(A, B, C), Math.asin(5 * Math.sin(Math.PI / 3) / Math.sqrt(39)) * 180 / Math.PI, 1e-2);
+  const m = figureModel(spec, r.values.figure, en);
+  assert.deepEqual(m.labels.map((l) => l.text).sort(), ['A = 43.9 °', 'B = 76.1 °', 'C = 60 °', 'a = 5', 'b = 7', 'c = 6.24']);
+  assert.equal(m.aria, 'The solved triangle. Drawn to scale. a = 5, b = 7, c = 6.24, A = 43.9 °, B = 76.1 °, C = 60 °');
+  // 3, 4, 5: 3² + 4² = 5², so C is a right angle, drawn as a square; A = atan(3 / 4) = 36.87°.
+  const right = run('law-of-cosines-calculator', { given: 'sss', a: 3, b: 4, c: 5 }).values.figure;
+  const corners = right.shapes.filter((s) => s.type === 'angle');
+  assert.deepEqual(corners.map((s) => [s.label.text, s.right]), [['A', false], ['B', false], ['C', true]]);
+  near(corners[0].label.value.n, Math.atan(3 / 4) * 180 / Math.PI, 1e-6);
+  // The default run keeps its headline and stats.
+  near(r.values.headline.n, Math.sqrt(39), 1e-9);
+  near(r.values.A.n + r.values.B.n + r.values.C.n, 180, 1e-9);
+  assert.equal(r.values.kind, 'acute');
+  near(r.values.area.n, 0.5 * 5 * 7 * Math.sin(Math.PI / 3), 1e-9);
+});
