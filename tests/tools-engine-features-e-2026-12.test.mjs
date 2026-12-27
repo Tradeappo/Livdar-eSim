@@ -171,6 +171,19 @@ test('figure model: soft areas have no outline and a label can be blue', () => {
   assert.equal(m.labels[0].style, 'blue');
 });
 
+test('figure model: a symbol before a value, never a word', () => {
+  const data = figure({
+    shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }],
+    labels: [
+      { at: [0, 0], dir: 'n', word: 'side', join: 'line', prefix: '× ', value: { n: 1000 }, format: 'qty' },
+      { at: [10, 0], dir: 'n', prefix: '±', value: 0.05, format: 'pctSig' },
+      { at: [5, 0], dir: 's', prefix: 'about ', value: 3, format: 'int' },
+    ],
+  });
+  assert.deepEqual(figureModel(SPEC, data, en).labels.map((l) => l.text), ['Side\n× 1,000', '±0.05%', '3']);
+  assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, 'Side\n× 1.000');
+});
+
 test('figure model: a label with a leader gets a thin line from the point it names', () => {
   const data = figure({ shapes: [{ type: 'line', from: [0, 0], to: [10, 0] }], labels: [{ at: [5, -3], dir: 's', text: 'x', value: 1, format: 'num0', leader: [5, 0], fixed: true }] });
   const m = figureModel(SPEC, data, en);
