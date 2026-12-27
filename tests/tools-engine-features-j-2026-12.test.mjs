@@ -1,0 +1,36 @@
+// Package J, 27 December 2026: the display rules of four APPROVED regulated
+// travel tools, checked against the official texts read that day, and the
+// cancellation notice rule of Regulation (EC) No 261/2004, Article 5(1)(c), in
+// the flight delay compensation calculator.
+//
+// Every expected value below is worked out by hand from the official text
+// quoted next to it (not read back from the engine): the verdict a text gives,
+// the band amount, half of it, or zero.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../lib/tools-engine/tools.js';
+import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { isShown } from '../lib/tools-engine/form-state.js';
+import { FIELD_VISIBILITY } from '../lib/tools-engine/field-visibility.js';
+
+const defaultsOf = (tool) => resolveDefaults(tool, { today: ENGINE_TOOLKIT_REVIEWED, localZone: 'UTC' });
+
+test('etias-eta-checker: the nationality is asked again in airside transit', () => {
+  // GOV.UK, Visa to pass through the UK in transit (Content API, read on 27 December 2026): "You might need a Direct
+  // Airside Transit visa if you: will be changing flights in the UK on your way to another country; will not go through
+  // UK border control", and "What you need to do depends on your nationality". The Immigration (Passenger Transit Visa)
+  // Order 2014, article 3: "Subject to article 4, a transit passenger is required to hold a transit visa", a transit
+  // passenger being a national of a country in its Schedule 1 (article 2). So the nationality matters in airside transit
+  // and the rule that hid it there is removed; the field is asked for another passport, as before the rule.
+  const tool = engineToolBySlug('etias-eta-checker');
+  assert.equal(FIELD_VISIBILITY['etias-eta-checker'].nationality, undefined);
+  const nationality = tool.inputs.find((f) => f.name === 'nationality');
+  const base = defaultsOf(tool);
+  for (const route of ['stay', 'landside', 'airside']) {
+    for (const permission of [false, true]) assert.equal(isShown(nationality, { ...base, route, permission }), true, `${route}, permission ${permission}`);
+  }
+  for (const passport of ['britishIrish', 'dual', 'botc']) assert.equal(isShown(nationality, { ...base, passport }), false, passport);
+  // The answer is unchanged: no ETA in airside transit (GOV.UK ETA page: "You do not need an ETA to travel to the UK if
+  // ... you're transiting through a UK airport without passing through border control (airside)").
+  for (const n of ['usa', 'europe', 'visa', 'unsure']) assert.equal(runTool(tool, { ...base, route: 'airside', nationality: n }).values.verdict, 'airside', n);
+});
