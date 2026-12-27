@@ -185,6 +185,23 @@ test('figure model: a symbol before a value, never a word', () => {
   assert.equal(figureModel(SPEC, data, fmtIn('de'), 'de').labels[0].text, 'Side\n× 1.000');
 });
 
+test("figure model: a short dimension's label moves past its end when its middle is taken", () => {
+  // A 4 mm dimension right after a 40 mm one in a drawing 300 wide: their labels, "40 mm" and
+  // "4 mm", would overlap over the middles, so the short one sits in line past its far end.
+  const mm = (n) => ({ value: { n, u: 'mm' }, format: 'qty' });
+  const d = figure({ shapes: [{ type: 'rect', at: [0, -60], w: 300, h: 60, style: 'outline' },
+    { type: 'dim', from: [0, 0], to: [40, 0], offset: 12, label: mm(40) },
+    { type: 'dim', from: [40, 0], to: [44, 0], offset: 12, label: mm(4) }] });
+  const m = figureModel(SPEC, d, en);
+  const long = m.labels.find((l) => l.text === '40 mm'); const short = m.labels.find((l) => l.text === '4 mm');
+  assert.equal(long.dir, 'n'); assert.equal(short.dir, 'c');
+  const end = Math.max(...points(m.shapes[2].d).map((p) => p[0]));
+  assert.ok((short.left * m.w) / 100 + short.dx > end + 10);
+  // On its own, a dimension keeps its label over its middle.
+  const alone = figureModel(SPEC, figure({ shapes: [{ type: 'dim', from: [0, 0], to: [44, 0], offset: 12, label: mm(44) }] }), en);
+  assert.equal(alone.labels[0].dir, 'n');
+});
+
 test('figure model: a small drawing keeps its size when it has a largest scale', () => {
   const cell = (maxScale) => figure({ shapes: [{ type: 'rect', at: [0, 0], w: 20, h: 18, style: 'muted' }], maxScale });
   const width = (m) => { const xs = points(m.shapes[0].d).map((p) => p[0]); return Math.max(...xs) - Math.min(...xs); };
