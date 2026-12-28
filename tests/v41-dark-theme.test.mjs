@@ -41,6 +41,8 @@ test('the dark sheet is linked for dark systems only, with its own cache key', (
   assert.match(V41_DARK_VERSION, /^[0-9a-f]{12}$/);
 });
 
-test('the artifact\'s malformed "< /body>" is not printed on the page', () => {
-  assert.doesNotMatch(V41_MARKETPLACE_MARKUP + V41_FOOTER, /<\s+\/body>/);
+test('the halves of a cut "</body>" tag are not printed on the page', () => {
+  const text = (V41_MARKETPLACE_MARKUP + V41_FOOTER).replace(/<style[\s\S]*?<\/style>/g, '');
+  assert.doesNotMatch(text, /<(?![a-z!/])/i);
+  assert.doesNotMatch(text, /^\/body>/m);
 });
