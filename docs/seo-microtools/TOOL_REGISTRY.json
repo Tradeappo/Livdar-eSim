@@ -11360,6 +11360,11 @@
           "name": "months",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "advanced": false
         }
       ],
       "sourceIds": [],

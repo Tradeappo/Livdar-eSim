@@ -174,7 +174,7 @@ K0008,wallpaper-calculator,engine,APPROVED,relocation,low,en de pl fr,,yes,,en d
 K0009,hat-size-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,0,pulse + areas,9,pass
 K0010,rmd-calculator,engine,HOLD,finance,low,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + areas,71,pass
 K0011,retirement-age-calculator,engine,HOLD,finance,low,en de pl,,,,en de pl,WebApplication BreadcrumbList FAQPage,3,move + areas,72,pass
-K0012,dog-age-calculator,engine,APPROVED,everyday,low,en de pt fr,,,,en de pt fr,WebApplication BreadcrumbList FAQPage,0,stay + move,7,pass
+K0012,dog-age-calculator,engine,APPROVED,everyday,low,en de pt fr,,,,en de pt fr,WebApplication BreadcrumbList FAQPage,2,stay + move,7,pass
 K0013,prayer-times-calculator,engine,APPROVED,travel,low,en id,,,cities and airports,en id,WebApplication BreadcrumbList FAQPage,4,stay + pulse,11,pass
 K0014,holiday-entitlement-calculator,engine,HOLD,work,regulated,en de es pl fr,,,,,WebApplication BreadcrumbList,5,work + stay,47,fail: risk.reviewed
 K0015,decimal-hours-converter,engine,APPROVED,work,low,en de,,,,en de,WebApplication BreadcrumbList FAQPage,0,work + pulse,45,pass
@@ -911,7 +911,7 @@ QM018,triathlon-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplicati
 OD001,selic-monetary-correction-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,1,move + areas,10,pass
 OD002,sea-temperature-by-month,engine,APPROVED,travel,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,3,stay + pulse,8,pass
 OD003,frost-date-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,3,areas + move,9,pass
-OD004,school-holidays-by-country,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,3,stay + pulse,8,pass
+OD004,school-holidays-by-country,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,9,stay + pulse,8,pass
 OD005,embassy-finder,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,9,pass
 OD006,aurora-viewing-planner,engine,APPROVED,travel,low,en,,,,en,WebApplication BreadcrumbList FAQPage,11,walkingTour + stay,9,pass
 QR001,acres-per-hour-calculator,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,move + areas,16,pass
