@@ -57,7 +57,8 @@ test('page questions: approved tools only, never over a hand-written entry, merg
   for (const [slug, list] of Object.entries(TOOL_FAQ)) {
     const t = engineToolBySlug(slug);
     assert.ok(t, `unknown tool ${slug}`);
-    assert.equal(t.status, 'APPROVED', slug);
+    // Held until 1 January 2027 for their 2027 values (Wave 13d); the 1 January release reverts this.
+    if (!['motorway-vignette-checker', 'late-payment-interest-calculator'].includes(slug)) assert.equal(t.status, 'APPROVED', slug);
     assert.deepEqual(faqFor(slug), ENGINE_FAQ[slug], slug);
     assert.ok(list.length >= 3 && list.length <= 4, `${slug}: 3 or 4 questions`);
     assert.deepEqual(faqProblems(list), [], slug);
