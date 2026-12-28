@@ -81,8 +81,8 @@ export default async function LangLayout({ children, params }) {
         {GTM_ID ? (
           // Strict consent: the container (GA4) is requested only after statistics
           // consent, now or on an earlier visit. Before a choice or after a refusal no
-          // request goes to Google. The script comes from lib/gtm-consent.js, which the
-          // Atlas Worker prints too.
+          // request goes to Google Tag Manager or Analytics. The script comes from
+          // lib/gtm-consent.js, which the Atlas Worker prints too.
           <Script id="livdar-gtm" strategy="afterInteractive">
             {gtmConsentLoader(GTM_ID)}
           </Script>
