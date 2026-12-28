@@ -195,7 +195,7 @@ K0029,gallons-to-pounds,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication 
 K0030,mg-to-mcg,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,pulse + move,109,pass
 K0031,international-grade-converter,engine,APPROVED,relocation,low,en,,,,en,WebApplication BreadcrumbList FAQPage,2,move + areas,9,pass
 K0032,school-year-by-birthday-calculator,engine,APPROVED,relocation,low,en,,,,en,WebApplication BreadcrumbList FAQPage,6,move + areas,15,pass
-K0033,tesouro-direto-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,4,move + areas,72,pass
+K0033,tesouro-direto-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,move + areas,72,pass
 K0034,poupanca-calculator,engine,APPROVED,finance,low,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,73,pass
 K0035,late-payment-interest-calculator,engine,APPROVED,work,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,8,work + stay,48,pass
 K0036,stamp-duty-calculator,engine,HOLD,relocation,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,fail: risk.reviewed
@@ -662,7 +662,7 @@ RE005,survivor-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 
 RE006,trade-tax-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,work + move,6,fail: risk.reviewed
 RE007,train-delay-compensation-calculator,engine,APPROVED,travel,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,6,pass
 RE008,deposit-return-deadline-calculator,engine,APPROVED,relocation,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,pass
-RE009,international-driving-permit-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,6,pass
+RE009,international-driving-permit-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,3,move + stay,6,pass
 RE010,pet-travel-document-checklist,engine,APPROVED,travel,regulated,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + stay,7,pass
 NU001,pixels-to-inches,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,work + areas,12,pass
 NU002,law-of-cosines-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,12,pass
