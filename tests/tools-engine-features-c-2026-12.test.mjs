@@ -320,7 +320,8 @@ test('debt-payoff-calculator: several debts, avalanche or snowball, and the paym
   assert.ok(r.ok);
   assert.deepEqual(r.values.payoff, [0, 10, 0]); // without the extra: 10 months each
   assert.deepEqual(r.values.extraPayoff, [0, 5, 0]);
-  assert.deepEqual(r.values.rows.map((x) => [x.debt, x.paidOff[1]]), [['B', 3], ['A', 5]]);
+  // The table follows the headline (without the extra): 10 months each.
+  assert.deepEqual(r.values.rows.map((x) => [x.debt, x.paidOff[1]]).sort(), [['A', 10], ['B', 10]]);
   // Debt free within 5 months: 1,500 / 5 = 300 a month in total, by hand.
   assert.equal(run('debt-payoff-calculator', { ...z, targetMonths: 5 }).values.payNeeded, 300);
   // Avalanche pays less interest than snowball when the costlier debt is larger:
@@ -331,7 +332,12 @@ test('debt-payoff-calculator: several debts, avalanche or snowball, and the paym
   assert.ok(av.values.extraPayoff && sn.values.extraPayoff);
   const interestWithExtra = (x) => x.values.interest - x.values.extraInterestSaved;
   assert.ok(interestWithExtra(av) < interestWithExtra(sn));
-  near(av.values.otherOrderInterest, interestWithExtra(sn), 0.011);
+  // Like for like: each "other order" figure is run on the same payments as
+  // the figure it sits beside.
+  near(av.values.extraInterest, interestWithExtra(av), 0.011);
+  near(av.values.otherOrderExtraInterest, interestWithExtra(sn), 0.011);
+  near(av.values.otherOrderInterest, sn.values.interest, 0.011);
+  near(av.values.rows.reduce((x, d) => x + d.interest, 0), av.values.interest, 0.02);
   // One debt, debt free within 24 months: the annuity payment, checked by
   // running the balance down month by month with that payment.
   const one = run('debt-payoff-calculator', { targetMonths: 24 });
