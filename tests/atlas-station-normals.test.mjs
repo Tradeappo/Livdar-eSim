@@ -100,3 +100,26 @@ test('a city page with a station shows its figures and names both sources, in ev
   }
   setStations();
 });
+
+test('rebuilding a published page is faithful: without a station it reproduces it, with one it keeps the address and links', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { setStations } = await import('../lib/atlas/climate-stations.js');
+  const { build } = await import('../lib/atlas/atlas-model.js');
+  const { rebuilt, FIELDS } = await import('../scripts/atlas/apply-station-weather.mjs');
+  const rows = JSON.parse(readFileSync(new URL('../data/atlas/cohorts/cohort-004-pages.json', import.meta.url), 'utf8')).pages.filter((p) => p.family === 'weather.city-month');
+  setStations({ cities: {} });
+  for (const row of rows.filter((_, i) => i % 97 === 0)) {
+    const m = JSON.parse(JSON.stringify(build({ ...row, language: row.locale })));
+    for (const f of FIELDS) assert.deepEqual(m[f], row[f], row.path + ' ' + f);
+    assert.equal(rebuilt(row), null);
+  }
+  setStations();
+  const next = rows.map(rebuilt).filter(Boolean);
+  assert.ok(next.length > 1000);
+  for (const n of next) {
+    const row = rows.find((r) => r.path === n.path);
+    for (const k of Object.keys(row)) if (!FIELDS.includes(k)) assert.deepEqual(n[k], row[k], n.path + ' ' + k);
+    assert.ok(n.title.length <= 75 && n.description.length <= 175, n.path + ' ' + n.title.length + ' ' + n.description.length);
+    assert.doesNotMatch(JSON.stringify(n.paragraphs), /undefined|NaN/);
+  }
+});
