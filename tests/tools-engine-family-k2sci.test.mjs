@@ -107,7 +107,7 @@ test('PSI to GPM (NFPA 291): 2.5 in, c 0.9, 20 psi = 750.4 gpm; 1/2 in at 50 psi
   near(E.ksPsiGpm({ mode: 'flow', pUnit: 'bar', pressure: 1, dUnit: 'mm', diameter: 25.4, cd: 1 }).gpm, 29.83 * Math.sqrt(100 / 6.894757293168));
 });
 
-test('the answer leads: pressure for a flow, and gas volume from kWh (audit of 28 December 2026)', () => {
+test('the answer leads: pressure for a flow, gas volume from kWh, diameter from carats (audit of 28 December 2026)', () => {
   // Asked for the pressure, the page used to lead with the flow typed in.
   const need = exampleResults(engineToolBySlug('psi-to-gpm-calculator')).find((e) => e.id === 'need');
   assert.equal(need.resultText, 'Pressure in psi: 35.52 psi');
@@ -117,6 +117,10 @@ test('the answer leads: pressure for a flow, and gas volume from kWh (audit of 2
   // Other modes keep their headline.
   assert.match(exampleResults(engineToolBySlug('psi-to-gpm-calculator')).find((e) => e.id === 'hydrant').resultText, /^Flow: 750.4 gpm$/);
   assert.match(exampleResults(engineToolBySlug('natural-gas-converter')).find((e) => e.id === 'ccf').resultText, /^Energy in kWh: 30.39 kWh$/);
+  // Diameter from a carat weight: the diameter leads (8.23 mm for 2 ct), not the 2 ct typed in.
+  const ex = exampleResults(engineToolBySlug('diamond-carat-calculator'));
+  assert.equal(ex.find((e) => e.id === 'size').resultText, 'Diameter: 8.23 mm');
+  assert.equal(ex.find((e) => e.id === 'one').resultText, 'Carat weight: 1.03 ct');
 });
 
 test('vapour pressure (IAPWS-IF97 verification): 300 K 3.536589 kPa, 500 K 2.638898 MPa, 600 K 12.34431 MPa', () => {
