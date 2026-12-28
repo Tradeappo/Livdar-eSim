@@ -80,6 +80,10 @@ test('area: Bretschneider example and the consistency note', () => {
   const bad = shArea({ shape: 'quad', unit: 'm', a: 8, b: 5, c: 6, d: 5, angle: 90, angle2: 90 });
   assert.equal(bad.assumptions.length, 3);
   assert.match(bad.assumptions[1], /do not quite fit/);
+  // Two right angles: cos² 90° is 0, and the working shows 0, not the rounding noise of cos 90°.
+  assert.equal(bad.values.rows[1].value.n, 0);
+  assert.equal(bad.values.rows[2].working, '√(4 x 7 x 6 x 7 - 8 x 5 x 6 x 5 x 0)');
+  assert.doesNotMatch(bad.values.rows[2].working, /10\^/);
 });
 
 test('area: bad input', () => {
