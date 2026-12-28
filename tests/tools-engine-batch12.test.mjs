@@ -125,6 +125,35 @@ test('pet ages: AVMA rule, epigenetic clock and cats', () => {
   assert.throws(() => petAge({ species: 'dog', years: 0, months: 0 }), /below_min/);
 });
 
+test('pet ages: dog size sets the AAHA life stage from the McMillan 2024 median lifespans', async () => {
+  const { DOG_MEDIAN_LIFESPAN } = await import('../lib/tools-engine/engines/batch12.js');
+  // McMillan et al., Scientific Reports 2024: median survival of UK purebreds by size.
+  assert.deepEqual(DOG_MEDIAN_LIFESPAN, { small: 12.7, medium: 12.5, large: 11.9 });
+  const at = (years, months, size) => petAge({ species: 'dog', years, months, size }).values;
+  // AAHA 2019: senior in the last 25% of the estimated lifespan: 9.525, 9.375 and 8.925 years.
+  assert.deepEqual(['small', 'medium', 'large'].map((s) => at(5, 0, s).seniorFrom), [9.5, 9.4, 8.9]);
+  assert.equal(at(9, 0, 'large').stage, 'senior');
+  assert.equal(at(9, 0, 'medium').stage, 'mature');
+  assert.equal(at(9, 4, 'medium').stage, 'mature');
+  assert.equal(at(9, 5, 'medium').stage, 'senior');
+  assert.equal(at(9, 6, 'small').stage, 'mature');
+  assert.equal(at(9, 7, 'small').stage, 'senior');
+  // Puppy until 9 months, young adult until 4 years (the ends of the AAHA ranges).
+  assert.equal(at(0, 8, 'medium').stage, 'young');
+  assert.equal(at(0, 9, 'medium').stage, 'adult');
+  assert.equal(at(3, 11, 'medium').stage, 'adult');
+  assert.equal(at(4, 0, 'medium').stage, 'mature');
+  // The human years do not depend on the size: no veterinary conversion by size exists.
+  assert.deepEqual(['small', 'medium', 'large'].map((s) => at(5, 0, s).human), [39, 39, 39]);
+  assert.equal(petAge({ species: 'cat', years: 3 }).values.seniorFrom, null);
+  assert.throws(() => petAge({ species: 'dog', years: 3, size: 'giant' }), /invalid_option/);
+  const { PAGE_TOOLS } = await import('../lib/tools-engine/tools.js');
+  const t = PAGE_TOOLS.find((x) => x.slug === 'dog-age-calculator');
+  assert.deepEqual(t.inputs.find((f) => f.name === 'size').options.map((o) => o.value), ['small', 'medium', 'large']);
+  assert.match(t.answer, /9\.5 years for a small breed, 9\.4 for a medium and 8\.9 for a large one/);
+  assert.deepEqual(t.sources.map((s) => new URL(s.url).hostname), ['www.aaha.org', 'researchonline.ljmu.ac.uk']);
+});
+
 test('retirement age: Poland has no early pension date, and the page formats every value', async () => {
   const { formatValue } = await import('../lib/tools-engine/format.js');
   const v = retirementAge({ country: 'pl', birth: '1970-09-01', sex: 'female', at: '2026-12-18' }).values;

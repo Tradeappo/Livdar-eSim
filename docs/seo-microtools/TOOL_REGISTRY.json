@@ -11371,6 +11371,11 @@
           "name": "months",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "advanced": false
         }
       ],
       "sourceIds": [],
@@ -53038,7 +53043,22 @@
           "advanced": false
         },
         {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
           "type": "number",
           "advanced": false
         },
