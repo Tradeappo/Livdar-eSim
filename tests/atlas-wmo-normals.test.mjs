@@ -45,3 +45,37 @@ test('the report quotes names with commas', () => {
   const diff = difference({ t: Array(12).fill(16), p: Array(12).fill(70) }, stations[0]);
   assert.match(report([{ city: { name: 'Cali', iso2: 'CO' }, station: { ...stations[0], name: 'A, B' }, km: 20, diff }]), /Cali,CO,"A, B",20,1,-8,840,840,yes,no/);
 });
+
+test('a city page with a station shows its figures and names both sources, in every language', async () => {
+  const { setStations } = await import('../lib/atlas/climate-stations.js');
+  const { build: buildPage } = await import('../lib/atlas/atlas-model.js');
+  const build = (p) => buildPage({ ...p, language: p.locale });
+  const { pages: cohort } = await import('../lib/atlas/serve-pages.js');
+  const all = cohort().filter((p) => p.family === 'weather.city-month');
+  const picks = [...new Set(all.map((p) => p.locale))].map((l) => all.find((p) => p.locale === l));
+  assert.equal(picks.length, 9);
+  const temps = Array.from({ length: 12 }, (_, i) => 10 + i);
+  const st = { name: 'FIXTURE FIELD', km: 0.4, tmean: temps, precipMm: Array(12).fill(33) };
+  const text = (m) => JSON.stringify([m.paragraphs, m.facts, m.table, m.faq, m.description]);
+  for (const p of picks) {
+    setStations({ cities: {} });
+    const before = build(p);
+    assert.ok(!before.refused, p.locale + ' ' + before.refused);
+    setStations({ source: 'WMO fixture', url: 'https://example.org', licence: 'CC0', maxKm: 25, cities: { [p.entity]: st } });
+    const after = build(p);
+    setStations({ cities: {} });
+    assert.match(text(after), /FIXTURE FIELD/, p.locale);
+    assert.match(text(after), /NASA.POWER/, p.locale);
+    assert.match(text(after), /1991-2020/, p.locale);
+    assert.doesNotMatch(text(before), /FIXTURE|1991-2020/, p.locale);
+    assert.equal(after.sources.length, before.sources.length + 1, p.locale);
+    assert.equal(after.h1, before.h1);
+    // Nothing on the page may still claim a model cell or a twenty year average, apart from
+    // the one sentence that names where humidity and wind come from.
+    const claims = JSON.stringify([after.title, after.description, after.faq, after.paragraphs.filter((x) => !x.includes('FIXTURE FIELD'))]);
+    assert.doesNotMatch(claims, /twenty|zwanzig|veinte|vingt|vent.anni|venti anni|ventennale|twintig|dwudziest|20 lat|vinte|20年|二十年|\bcell\b|zelle|celda|maille|\bcella\b|\bcel\b|modelcel|komórk|célula|格子|2001/i, p.locale);
+    assert.match(after.table.rows[0].cells[2], /^33/);
+    assert.equal(after.table.rows[0].cells[3], before.table.rows[0].cells[3], 'humidity stays');
+  }
+  setStations();
+});

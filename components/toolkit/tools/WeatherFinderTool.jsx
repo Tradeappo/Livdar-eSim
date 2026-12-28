@@ -95,7 +95,8 @@ export default function WeatherFinderTool() {
                 </ol>
               </details>
             ) : null}
-            <p className="tk-explain">Monthly means for 2001 to 2020. A mean is not a daytime high. The data was obtained from the National Aeronautics and Space Administration (NASA) Langley Research Center&apos;s Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division; climatology 2001 to 2020, accessed 25 Sep 2026.</p>
+            {climate.stations ? <p className="tk-explain">For {climate.stations.count} of the {climate.cities.length} cities, temperature and rain were measured at a weather station within 25 km: WMO Climatological Standard Normals 1991 to 2020, published by NOAA NCEI. The other cities use the model data described next.</p> : null}
+            <p className="tk-explain">{climate.stations ? 'Model data: monthly' : 'Monthly'} means for 2001 to 2020. A mean is not a daytime high. The data was obtained from the National Aeronautics and Space Administration (NASA) Langley Research Center&apos;s Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division; climatology 2001 to 2020, accessed 25 Sep 2026.</p>
             <p className="tk-explain">Left out: {SAFE.excludedCities} cities in {SAFE.excludedCountries} countries where the US Department of State advises Level 3 (Reconsider travel) or Level 4 (Do not travel), or the UK FCDO advises against all or all but essential travel to the whole country. Advice as of {formatDate(advice.asOf)}; it changes, so check the current advice of your own government before you book.</p>
           </>
         )}
