@@ -56,3 +56,20 @@ test('pipe volume: the table says its rows are for a single pipe when there are 
   assert.match(t.output.table.label, /single pipe/);
   assert.match(t.method[0], /table is for a single pipe/);
 });
+
+test('scaled SI units go on past peta: exa, zetta and yotta', async () => {
+  const { snScaled } = await import('../lib/tools-engine/families/science/engines.js');
+  assert.deepEqual(snScaled(7.48981e19, 'eV'), { n: 74.8981, u: 'EeV' });
+  assert.deepEqual(snScaled(2.24694e23, 'eV'), { n: 224.694, u: 'ZeV' });
+  assert.deepEqual(snScaled(1.34817e24, 'eV'), { n: 1.34817, u: 'YeV' });
+  assert.deepEqual(snScaled(999e15, 'J'), { n: 999, u: 'PJ' });
+  // Rounding to 1,000 P moves up a prefix, as it does below.
+  assert.deepEqual(snScaled(9.999999e17, 'J'), { n: 1, u: 'EJ' });
+  // Joules to volts default: 12 J is 74.9 EeV, no longer 74,898.1 PeV.
+  assert.deepEqual(run('joules-to-volts-calculator', {}).values.ev, { n: 74.8981, u: 'EeV' });
+  // A magnitude 9 earthquake: about 2 EJ, no longer 1,995.3 PJ.
+  const q = run('earthquake-energy-calculator', { magnitude: 9, compareTo: 6 }).values;
+  assert.equal(q.result.u, 'EJ');
+  assert.ok(Math.abs(q.result.n - 1.99526) < 1e-5);
+  assert.equal(q.rows.at(-1).energy.u, 'EJ');
+});
