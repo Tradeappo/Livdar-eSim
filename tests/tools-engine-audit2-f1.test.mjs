@@ -73,3 +73,13 @@ test('scaled SI units go on past peta: exa, zetta and yotta', async () => {
   assert.ok(Math.abs(q.result.n - 1.99526) < 1e-5);
   assert.equal(q.rows.at(-1).energy.u, 'EJ');
 });
+
+test('arithmetic sequence: a repeating mean is not shown to 12 digits', () => {
+  const mean = (input) => run('arithmetic-sequence-calculator', input).values.mean.n;
+  // 2, 6, 18, 54, 162, 486 add up to 728: the mean 728 / 6 repeats.
+  assert.equal(mean({ kind: 'geometric', a1: 2, r: 3, n: 6 }), 121.333);
+  // A mean that ends is kept whole, like the terms and sums.
+  assert.equal(mean({ kind: 'geometric', a1: 1, r: 0.5, n: 10 }), 0.1998046875);
+  assert.equal(mean({ kind: 'geometric', a1: 2, r: 3, n: 20 }), 174339220);
+  assert.equal(mean({ kind: 'arithmetic', a1: 3, d: 4, n: 10 }), 21);
+});
