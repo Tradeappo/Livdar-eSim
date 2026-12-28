@@ -25,3 +25,20 @@ test('bond yield: years that are not whole coupon periods get an error that says
     assert.ok(m.whole_coupon_periods && m.whole_coupon_periods !== MESSAGES.whole_coupon_periods, lang);
   }
 });
+
+test('bond price: the term must be whole coupon periods, as the field and the method say', () => {
+  const base = { face: 1000, couponPct: 5, ytmPct: 6 };
+  // 2.6 years semiannual used to be priced silently as 5 payments (2.5 years).
+  for (const [years, freq] of [[2.6, '2'], [0.25, '1'], [2.25, '2'], [0.5, '1']]) {
+    const r = run('bond-price-calculator', { ...base, years, freq });
+    assert.equal(r.ok, false, `${years} ${freq}`);
+    assert.equal(r.errorCode, 'whole_coupon_periods', `${years} ${freq}`);
+  }
+  assert.equal(run('bond-price-calculator', { ...base, years: 0.25, freq: '4' }).values.payments, 1);
+  assert.equal(run('bond-price-calculator', { ...base, years: 0.25, freq: '12' }).values.payments, 3);
+  assert.equal(run('bond-price-calculator', { ...base, years: 2.5, freq: '2' }).values.payments, 5);
+  const t = engineToolBySlug('bond-price-calculator');
+  assert.equal(field('bond-price-calculator', 'years').min, 0.25);
+  assert.match(field('bond-price-calculator', 'years').hint, /Whole coupon periods/);
+  assert.match(t.method[0], /must be a whole number/);
+});
