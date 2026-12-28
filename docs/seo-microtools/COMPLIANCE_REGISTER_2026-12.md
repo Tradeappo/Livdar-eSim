@@ -51,5 +51,9 @@ Eligible tools are the 914 APPROVED tools and the 10 original tools.
 | Feature branch (3cd03ce0) | 849 of 924 | 839 | 10 | 0 |
 | Consolidated branch (edb42533) | 914 of 924 | 904 | 10 | 0 |
 
+## After edb42533
+
+- The release owner's engine audit found that the currency picker of dividend-payout-ratio-calculator changed nothing: every result is a ratio, the tool has no money output, chart or localized page, and the results are identical in every currency. The register had passed it on C17; the picker is removed in the commit that adds this note, and the C17 PASS holds from that commit. Of the 272 page tools with a currency picker, it was the only one without a money output: the retirement runway calculator's picker stays, because its chart of the savings left is drawn in the chosen currency.
+
 HOLD and BLOCKED tools are not published and stay so until their domain review; for them the register checks that they are kept out of production and that nothing about them is broken, not that they are ready.
 
