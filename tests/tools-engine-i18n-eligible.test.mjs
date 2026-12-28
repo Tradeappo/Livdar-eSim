@@ -138,3 +138,13 @@ test('eligible: market defaults and language neutral results', () => {
   assert.ok(neutralText('US 8 = UK 12 = EU 38') && neutralText('UTC+09:00') && neutralText('XXL') && neutralText('22:30'));
   assert.ok(!neutralText('Go to bed') && !neutralText('Size 8'));
 });
+
+test('a label shared by two tools keeps the meaning of its own tool', () => {
+  const page = (lang, slug) => LOCALE_PACKS[lang].tools[slug];
+  // "Base b" is a side of a trapezoid and the base of a logarithm.
+  for (const lang of ['es', 'pt', 'pl', 'ja']) {
+    assert.doesNotMatch(page(lang, 'log-calculator').labels.base, /\(|（/, lang);
+    assert.match(Object.values(page(lang, 'trapezoid-area-calculator').out).join('|'), /\(|（/, lang);
+  }
+  assert.doesNotMatch(JSON.stringify(page('fr', 'sphere-volume-calculator').out), /boîte/);
+});
