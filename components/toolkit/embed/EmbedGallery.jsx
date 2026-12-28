@@ -6,7 +6,7 @@ import AppDock from '../AppDock.jsx';
 import EmbedSnippet from './EmbedSnippet.jsx';
 import { engineToolBySlug } from '../../../lib/tools-engine/tools.js';
 import { TOOLKIT_BASE, toolPath } from '../../../lib/toolkit/registry.js';
-import { EMBED_SLUGS, embedPath, embedSnippet } from '../../../lib/toolkit/embeds.js';
+import { EMBED_SLUGS, EMBED_FIT, embedPath, embedSnippet } from '../../../lib/toolkit/embeds.js';
 
 export default function EmbedGallery() {
   const tools = EMBED_SLUGS.map(engineToolBySlug);
@@ -25,7 +25,7 @@ export default function EmbedGallery() {
           <ol>
             <li>Choose a tool below and press Copy.</li>
             <li>Paste the code where your page accepts HTML, for example an HTML or Custom HTML block in WordPress, an Embed HTML element in Wix, a Code block in Squarespace, or the HTML of any page.</li>
-            <li>Check the page. If the tool is cut off or leaves empty space, change the number after height= in the code.</li>
+            <li>Check the page. If the tool is cut off or leaves empty space, change the number after height= in the code. Each tool below lists the height for a wide column and for a sidebar.</li>
           </ol>
           <p className="tk-embed-privacy">Privacy: the embedded tools set no cookies and load no analytics or advertising. Results are worked out in the visitor's browser; nothing they enter is sent to LIVDAR.</p>
         </section>
@@ -35,6 +35,7 @@ export default function EmbedGallery() {
               <h2><a href={toolPath(t.slug)}>{t.h1}</a></h2>
               <p>{t.line}</p>
               <EmbedSnippet id={'embed-' + t.slug} code={embedSnippet(t.slug, t.h1)} />
+              <p className="tk-embed-fit">Height: {EMBED_FIT[t.slug].wide} in a column of 640 px or more, {EMBED_FIT[t.slug].narrow} in a sidebar under 340 px.</p>
               <a className="tk-embed-preview" href={embedPath(t.slug)}>Preview</a>
             </li>
           ))}
