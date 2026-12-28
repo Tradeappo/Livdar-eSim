@@ -131,3 +131,11 @@ test('water viscosity: the intro and the question say what the tool computes for
   assert.match(faq, /80 °C it is just over a quarter of its value at 10 °C/);
   assert.doesNotMatch(`${t.intro} ${faq}`, /about a third/);
 });
+
+test('weeks in a year: the table stops at 9999, the last year accepted', () => {
+  const years = (y) => run('weeks-in-a-year', { year: y }).values.table.map((r) => r.year);
+  assert.deepEqual(years(9999), [9999]);
+  assert.deepEqual(years(9996), [9996, 9997, 9998, 9999]);
+  assert.deepEqual(years(2027), [2027, 2028, 2029, 2030, 2031, 2032]);
+  assert.equal(field('weeks-in-a-year', 'year').max, 9999);
+});
