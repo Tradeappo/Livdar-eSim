@@ -11,12 +11,14 @@ import QuickLinks from './QuickLinks.jsx';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import ToolCard from './ToolCard.jsx';
+import LanguageLinks from './LanguageLinks.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
 import { TOOL_UI, ART } from './catalog.js';
 import { TOOLKIT_BASE, toolPath, getTool, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
 import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
+import { toolVersionLinks } from '../../lib/tools-engine/i18n/index.js';
 import { formatDate } from '../../lib/toolkit/dates.js';
 
 function Fold({ id, title, children }) {
@@ -113,6 +115,8 @@ export default function ToolPage({ slug }) {
               <p className="tk-reviewed">Rules and sources checked on <time dateTime={REVIEWED}>{formatDate(REVIEWED)}</time>.</p>
             </Fold>
           </div>
+
+          <LanguageLinks label="Languages" links={toolVersionLinks(slug, path)} />
 
           {related.length ? (
             <section className="tk-related" aria-labelledby="tk-related">

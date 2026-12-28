@@ -5,6 +5,7 @@
 // hides cards in the browser.
 import JsonLd from '../JsonLd.jsx';
 import ToolCard from './ToolCard.jsx';
+import LanguageLinks from './LanguageLinks.jsx';
 import ToolkitSearch from './ToolkitSearch.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
@@ -13,6 +14,7 @@ import AppDock from './AppDock.jsx';
 import { HUB_GROUPS, ART } from './catalog.js';
 import { TOOLKIT_BASE } from '../../lib/toolkit/registry.js';
 import { hubTool } from '../../lib/tools-engine/hub.js';
+import { hubVersionLinks } from '../../lib/tools-engine/i18n/index.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
 export const HUB = {
@@ -91,6 +93,7 @@ export default function ToolkitHub() {
           {lower.map((g) => <PairSubs key={g.key} g={g} />)}
           {HUB_GROUPS.filter((g) => g.tail).map((g) => <Group key={g.key} g={g} />)}
         </div>
+        <LanguageLinks label="Languages" links={hubVersionLinks(TOOLKIT_BASE)} />
         <ToolkitFooter slug="hub" />
       </main>
       <AppDock slug="hub" />
