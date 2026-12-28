@@ -59,7 +59,7 @@ test('helpers: time steps, AWG areas, E series, nearest values, segment area', (
 test('potential energy: mgh solved four ways, other bodies, springs', () => {
   const v = phPotentialEnergy({ mass: 10, height: 5 }).values; // 10 x 9.80665 x 5 = 490.3325 J
   assert.deepEqual(v.result, { n: 490.332, u: 'J' });
-  assert.deepEqual(v.speed, { n: 9.90285, u: 'm/s' }); // √(2 x 9.80665 x 5)
+  assert.deepEqual(v.speed, { n: 9.90285312423, u: 'm/s' }); // √(2 x 9.80665 x 5)
   assert.deepEqual(v.rows.find((r) => r.label === 'Moon').energy, { n: 80, u: 'J' }); // 10 x 1.6 x 5
   assert.deepEqual(v.rows.find((r) => r.label === 'Jupiter').energy, { n: 1.155, u: 'kJ' });
   assert.equal(v.springForce, null);
@@ -97,8 +97,8 @@ test('free fall: from a height, from a time, US units, the Moon', () => {
   const v = phFreeFall({ height: 20 }).values; // t = √(40 / 9.80665) = 2.01962 s
   assert.deepEqual(v.result, { n: 2.01962, u: 's' });
   assert.deepEqual(v.speed, { n: 19.8057, u: 'm/s' });
-  assert.deepEqual(v.speedRoad, { n: 71.3005, u: 'km/h' });
-  assert.deepEqual(v.average, { n: 9.90285, u: 'm/s' });
+  assert.deepEqual(v.speedRoad, { n: 71.3005424944, u: 'km/h' });
+  assert.deepEqual(v.average, { n: 9.90285312423, u: 'm/s' });
   assert.equal(v.rows.length, 9);
   assert.deepEqual(v.rows[3], { t: { n: 1, u: 's' }, fallen: { n: 4.90332, u: 'm' }, speed: { n: 9.80665, u: 'm/s' }, speedRoad: { n: 35.3039, u: 'km/h' } });
   assert.deepEqual(v.rows[8].fallen, { n: 20, u: 'm' });
@@ -156,7 +156,7 @@ test('average velocity: displacement, constant acceleration, legs weighted by ti
 test('acceleration: speeds, distance, 0 to 100 km/h and 0 to 60 mph', () => {
   // 27.7778 / 6.5 = 4.2735 m/s² = 0.435776 g; 60 mph (26.8224 m/s) at that rate takes 6.27644 s
   const s = phAcceleration({ mode: 'sprint', time: 6.5 }).values;
-  assert.deepEqual(s.result, { n: 4.2735, u: 'm/s²' });
+  assert.deepEqual(s.result, { n: 4.2735042735, u: 'm/s²' });
   assert.deepEqual(s.g, { n: 0.435776, u: 'g' });
   assert.deepEqual(s.distance, { n: 90.2778, u: 'm' });
   assert.equal(s.otherLabel, '0 to 60 mph');
@@ -196,7 +196,7 @@ test('voltage drop: single phase copper, AWG, three phase aluminium, temperature
   assert.deepEqual(v.drop, { n: 6.62069, u: 'V' });
   assert.deepEqual(v.end, { n: 223.379, u: 'V' });
   assert.deepEqual(v.loss, { n: 105.931, u: 'W' }); // 16 A x 6.62069 V
-  assert.deepEqual(v.ohmKm, { n: 6.89655, u: 'Ω/km' }); // 1000 / 58 / 2.5
+  assert.deepEqual(v.ohmKm, { n: 6.89655172414, u: 'Ω/km' }); // 1000 / 58 / 2.5
   assert.equal(v.rows.length, 15);
   assert.equal(v.rows[2].size, '4 mm²');
   assert.equal(v.rows[2].pct, 1.8); // 4.13793 V
@@ -291,7 +291,7 @@ test('mixing ratio: 50:1 fuel, gallons, parts in total, percent, from one part',
   assert.deepEqual(v.rows[1], { total: { n: 1, u: 'L' }, a: { n: 19.6078, u: 'ml' }, b: { n: 0.980392, u: 'L' } });
   // 1 US gallon at 40:1: 128 / 41 = 3.12195 fl oz of oil
   const g = phMixingRatio({ amount: 1, unit: 'gal', a: 1, b: 40 }).values;
-  assert.deepEqual(g.result, { n: 3.12195, u: 'US fl oz' });
+  assert.deepEqual(g.result, { n: 3.12195121951, u: 'US fl oz' });
   assert.deepEqual(g.partB, { n: 0.97561, u: 'US gal' });
   assert.deepEqual(g.aMl, { n: 92.3271, u: 'ml' }); // 3.785411784 / 41 L
   assert.equal(g.rows[0].total.u, 'US gal');
@@ -398,7 +398,7 @@ test('tools: ids, slugs, examples reproduce the answers, art', () => {
     assert.ok(ART[t.slug], t.slug);
   }
   assert.deepEqual(runEx('potential-energy-calculator', 'lift-10kg').values.result, { n: 490.332, u: 'J' });
-  assert.deepEqual(runEx('free-fall-calculator', 'twenty-metres').values.speedRoad, { n: 71.3005, u: 'km/h' });
+  assert.deepEqual(runEx('free-fall-calculator', 'twenty-metres').values.speedRoad, { n: 71.3005424944, u: 'km/h' });
   assert.deepEqual(runEx('average-velocity-calculator', 'two-legs').values.mean, { n: 70, u: 'km/h' });
   assert.deepEqual(runEx('acceleration-calculator', 'car-0-100').values.otherTime, { n: 6.27644, u: 's' });
   assert.equal(runEx('voltage-drop-calculator').values.result, 2.88);

@@ -1017,7 +1017,7 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 
 ## Localized pages (no new image)
 
-1175 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
+1172 localized pages (preview only) reuse the image of their English tool: no image per language. Where the English tool has no image yet, the localized page shows none until it is made.
 
 | Localized page | English tool | Image |
 |---|---|---|
@@ -1195,7 +1195,6 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 | `/de/toolkit/zufallszahlen-generator/` | random-number-generator | `public/toolkit/art/random-number-generator.webp` (existing) |
 | `/de/toolkit/buchstaben-generator/` | random-letter-generator | `public/toolkit/art/random-letter-generator.webp` (existing) |
 | `/de/toolkit/spannungsteiler-rechner/` | voltage-divider-calculator | `public/toolkit/art/voltage-divider-calculator.webp` (existing) |
-| `/de/toolkit/drehstrom-rechner/` | three-phase-current-calculator | `public/toolkit/art/three-phase-current-calculator.webp` (existing) |
 | `/de/toolkit/dm-in-euro-umrechner/` | old-currency-to-euro-converter | `public/toolkit/art/old-currency-to-euro-converter.webp` (existing) |
 | `/de/toolkit/skonto-rechner/` | early-payment-discount-calculator | `public/toolkit/art/early-payment-discount-calculator.webp` (existing) |
 | `/es/toolkit/calcular-pintura/` | paint-calculator | `public/toolkit/art/paint-calculator.webp` (existing) |
@@ -1437,7 +1436,7 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 | `/pl/toolkit/galony-amerykanskie-na-metry-szescienne/` | gallons-to-cubic-meters | `public/toolkit/art/gallons-to-cubic-meters.webp` (existing) |
 | `/pl/toolkit/mililitry-na-pinty-amerykanskie/` | ml-to-pints | `public/toolkit/art/ml-to-pints.webp` (existing) |
 | `/pl/toolkit/kilogramy-na-uncje/` | kg-to-ounces | `public/toolkit/art/kg-to-ounces.webp` (existing) |
-| `/pl/toolkit/tysieczne-cala-na-milimetry/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (existing) |
+| `/pl/toolkit/mile-na-milimetry/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (existing) |
 | `/pl/toolkit/gramy-na-kilogramy/` | grams-to-kg | `public/toolkit/art/grams-to-kg.webp` (existing) |
 | `/pl/toolkit/funty-na-stony/` | pounds-to-stone | `public/toolkit/art/pounds-to-stone.webp` (existing) |
 | `/pl/toolkit/funty-na-gramy/` | pounds-to-grams | `public/toolkit/art/pounds-to-grams.webp` (existing) |
@@ -1478,7 +1477,6 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 | `/pl/toolkit/kalkulator-nww-i-nwd/` | gcf-lcm-calculator | `public/toolkit/art/gcf-lcm-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-pierwiastkow/` | square-root-calculator | `public/toolkit/art/square-root-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-proporcji/` | ratio-calculator | `public/toolkit/art/ratio-calculator.webp` (existing) |
-| `/pl/toolkit/kalkulator-poteg/` | exponent-calculator | `public/toolkit/art/exponent-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-mediany-i-sredniej/` | mean-median-mode-calculator | `public/toolkit/art/mean-median-mode-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-odchylenia-standardowego/` | standard-deviation-calculator | `public/toolkit/art/standard-deviation-calculator.webp` (existing) |
 | `/pl/toolkit/kalkulator-trojkata-prostokatnego/` | right-triangle-calculator | `public/toolkit/art/right-triangle-calculator.webp` (existing) |
@@ -1740,7 +1738,6 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 | `/ja/toolkit/jisaboke-taisaku/` | jet-lag-calculator | `public/toolkit/art/jet-lag-calculator.webp` (existing) |
 | `/ja/toolkit/saisho-kobaisu-saidai-koyakusu/` | gcf-lcm-calculator | `public/toolkit/art/gcf-lcm-calculator.webp` (existing) |
 | `/ja/toolkit/ruto-keisan/` | square-root-calculator | `public/toolkit/art/square-root-calculator.webp` (existing) |
-| `/ja/toolkit/bekijo-keisan/` | exponent-calculator | `public/toolkit/art/exponent-calculator.webp` (existing) |
 | `/ja/toolkit/heikin-chuoti-saihinchi/` | mean-median-mode-calculator | `public/toolkit/art/mean-median-mode-calculator.webp` (existing) |
 | `/ja/toolkit/chokkaku-sankakukei-keisan/` | right-triangle-calculator | `public/toolkit/art/right-triangle-calculator.webp` (existing) |
 | `/ja/toolkit/sankakukei-keisan/` | triangle-calculator | `public/toolkit/art/triangle-calculator.webp` (existing) |
@@ -1773,6 +1770,7 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 | `/id/toolkit/kalkulator-dana-pensiun/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (existing) |
 | `/id/toolkit/kalkulator-tanggal/` | date-calculator | `public/toolkit/art/date-calculator.webp` (existing) |
 | `/id/toolkit/kalkulator-lembur/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (existing) |
+| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (existing) |
 | `/id/toolkit/cangkir-as-ke-kuart-as/` | cups-to-quarts | `public/toolkit/art/cups-to-quarts.webp` (existing) |
 | `/id/toolkit/derajat-celsius-ke-kelvin/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (existing) |
 | `/id/toolkit/galon-as-ke-kuart-as/` | gallons-to-quarts | `public/toolkit/art/gallons-to-quarts.webp` (existing) |
@@ -1811,7 +1809,6 @@ Existing approved illustrations kept as they are: 1011. New illustrations needed
 | `/id/toolkit/galon-as-ke-meter-kubik/` | gallons-to-cubic-meters | `public/toolkit/art/gallons-to-cubic-meters.webp` (existing) |
 | `/id/toolkit/mililiter-ke-pint-as/` | ml-to-pints | `public/toolkit/art/ml-to-pints.webp` (existing) |
 | `/id/toolkit/kilogram-ke-ons-amerika/` | kg-to-ounces | `public/toolkit/art/kg-to-ounces.webp` (existing) |
-| `/id/toolkit/seperseribu-inci-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (existing) |
 | `/id/toolkit/ekar-ke-hektare/` | acres-to-hectares | `public/toolkit/art/acres-to-hectares.webp` (existing) |
 | `/id/toolkit/sentimeter-ke-milimeter/` | cm-to-mm | `public/toolkit/art/cm-to-mm.webp` (existing) |
 | `/id/toolkit/gram-ke-kilogram/` | grams-to-kg | `public/toolkit/art/grams-to-kg.webp` (existing) |

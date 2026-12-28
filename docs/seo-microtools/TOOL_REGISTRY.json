@@ -51459,6 +51459,11 @@
           "advanced": false
         },
         {
+          "name": "maxDepth",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "turnover",
           "type": "number",
           "advanced": false

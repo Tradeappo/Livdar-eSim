@@ -91,11 +91,12 @@ test('percent yield: direct and from the limiting reactant', () => {
   // aspirin: 10 / 138.12 = 0.0724008 mol, x 180.16 = 13.04373 g; 11.2 / 13.04373 = 85.865%
   const a = cgPercentYield({ mode: 'stoich', actual: 11.2, reactantMass: 10, reactantMolar: 138.12, reactantCoef: 1, productCoef: 1, productMolar: 180.16 }).values;
   assert.deepEqual(a.theoretical, { n: 13.04373, u: 'g' });
-  assert.equal(a.pct, 85.865);
+  assert.equal(a.pct, 85.865009);
+  assert.equal(a.lossPct, 14.134991); // shown as 14.13%, rounded once
   // 2 H2 + O2 -> 2 H2O: 4 / 2.016 = 1.984127 mol water, x 18.015 = 35.744048 g
   const h = cgPercentYield({ mode: 'stoich', actual: 30, reactantMass: 4, reactantMolar: 2.016, reactantCoef: 2, productCoef: 2, productMolar: 18.015 }).values;
   assert.deepEqual(h.theoretical, { n: 35.744048, u: 'g' });
-  assert.equal(h.pct, 83.9301);
+  assert.equal(h.pct, 83.930058);
   // 1 to 2 ratio in kilograms: 1 kg of A (100 g/mol) gives 20 mol of B (50 g/mol) = 1 kg
   const k = cgPercentYield({ mode: 'stoich', massUnit: 'kg', actual: 0.9, reactantMass: 1, reactantMolar: 100, reactantCoef: 1, productCoef: 2, productMolar: 50 }).values;
   assert.deepEqual(k.theoretical, { n: 1, u: 'kg' });
@@ -374,7 +375,7 @@ test('tools: twelve tools, defaults and every example run', () => {
     for (const e of t.examples) assert.equal(runEx(t.slug, e.id).ok, true, `${t.slug} ${e.id}`);
   }
   assert.deepEqual(runEx('concentration-calculator').values.molL, { n: 0.342231, u: 'mol/L' });
-  assert.equal(runEx('percent-yield-calculator', 'aspirin').values.pct, 85.865);
+  assert.equal(runEx('percent-yield-calculator', 'aspirin').values.pct, 85.865009);
   assert.deepEqual(runEx('molality-calculator', 'from-molarity').values.molality, { n: 1.018786, u: 'mol/kg' });
   assert.deepEqual(runEx('boiling-point-calculator').values.bp, { n: 101.024, u: '°C' });
   assert.deepEqual(runEx('stadium-shape-calculator').values.perimeter, { n: 398.116264, u: 'm' });

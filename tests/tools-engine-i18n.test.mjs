@@ -25,12 +25,12 @@ const PROD = { VERCEL_ENV: 'production' };
 // is filled, so it is counted from the packs (tests/tools-engine-i18n-tm.test.mjs
 // checks those pages).
 const MEMORY = Object.values(LOCALE_PACKS).reduce((n, p) => n + Object.values(p.tools).filter((t) => t.auto === 'tm').length, 0);
-const GENERATED = 574 + MEMORY;
-test('localized pages: 402 hand-written, 574 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 402);
-  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 574);
+const GENERATED = 573 + MEMORY;
+test('localized pages: 403 hand-written, 573 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 403);
+  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 573);
   assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'tm').length, MEMORY);
-  assert.equal(LOCALIZED_PAGES.length, 409 + GENERATED);
+  assert.equal(LOCALIZED_PAGES.length, 410 + GENERATED);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -116,9 +116,10 @@ test('example text is in the language of the page', () => {
   assert.equal(de.inputText, 'Bruttolohn: 25; Pro: Stunde; Stunden pro Woche: 40; Bezahlte Wochen pro Jahr: 52; Arbeitstage pro Woche: 5');
   assert.equal(de.resultText, 'Pro Jahr: 52.000,00\u00a0€');
   const pl = exampleResults(localizeTool(engineToolBySlug('salary-converter'), 'pl'), null)[0];
-  assert.match(pl.resultText, /^Rocznie: 52\u00a0000,00\u00a0zł$/);
+  assert.match(pl.resultText, /^Rocznie: 72\u00a0800,00\u00a0zł$/);
   const es = exampleResults(localizeTool(engineToolBySlug('days-between-dates-calculator'), 'es'), null)[0];
-  assert.equal(es.inputText, 'Fecha de inicio: 2027-01-01; Fecha de fin: 2027-12-31; Contar también la fecha de fin: sí');
+  // Dates in the page's language, not ISO.
+  assert.equal(es.inputText, 'Fecha de inicio: vie, 1 de enero de 2027; Fecha de fin: vie, 31 de diciembre de 2027; Contar también la fecha de fin: sí');
   assert.equal(es.resultText, 'Días: 365 días');
 });
 
@@ -149,7 +150,7 @@ test('publication: production routes, indexes and links in hreflang exactly the 
     if (!langs.length) assert.equal(alt, null, key(p));
     else assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...langs].sort(), key(p));
   }
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 409 + GENERATED);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 410 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   // In preview every localized page is linked: English first, then each language with a page.

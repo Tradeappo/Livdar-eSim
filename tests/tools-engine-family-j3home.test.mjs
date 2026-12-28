@@ -158,7 +158,7 @@ test('picture frame sizes', () => {
   assert.equal(v.window, '7.5 x 9.5 in');
   near(v.moulding, 66);
   const p = runEx('picture-frame-calculator', 'poster');
-  near(p.outW, 49 + 2 * 2.4);
+  near(p.outW, 50 + 2 * 2.4); // no mat: the glass holds the whole 50 x 70 cm poster
   assert.deepEqual(code(RAW.j3hFrame, { moulding: 1, rabbet: 1 }), ['above_max', 'rabbet']);
 });
 
@@ -181,7 +181,7 @@ test('pallet: best orientation, layers and weight limit', () => {
   const h = runEx('pallet-calculator', 'heavy');
   assert.equal(h.boxes, 40); // 1,000 kg / 25 kg
   assert.equal(h.limit, 'weight');
-  assert.equal(runEx('pallet-calculator', 'na').perLayer, 12); // 4 x 3 on 48 x 40 in
+  assert.equal(runEx('pallet-calculator', 'na').perLayer, 16); // 4 x 4 on 48 x 40 in (exact inches)
   assert.deepEqual(code(RAW.j3hPallet, { boxL: 1300, boxW: 900 }), ['above_max', 'boxL']);
 });
 

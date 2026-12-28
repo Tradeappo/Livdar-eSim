@@ -11,11 +11,11 @@
 // event carries a value the reader typed, a place or a location.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { resolveDefaults, resultFor } from '../../../lib/tools-engine/run-core.js';
+import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine/run-core.js';
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
-import { toState, staticState, browserDefaults } from '../../../lib/tools-engine/form-state.js';
+import { toState, staticState, browserDefaults, isShown } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
-import { formatValue, pick, MESSAGES } from '../../../lib/tools-engine/format.js';
+import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor, appDestinationForOption } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
@@ -141,8 +141,27 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t }) {
   );
 }
 
-function ZoneInput({ field, value, onChange, error, zones }) {
-  const options = (zones.includes(value) ? zones : [value, ...zones]).map((z) => ({ value: z, label: z.replace(/_/g, ' ') }));
+// On a page in another language, a zone also carries its name in that
+// language from the browser (Intl longGeneric: "Nordamerikanische
+// Ostküstenzeit", "アメリカ東部時間"). Only once the browser list is loaded, so the
+// server render and the first client render stay the same.
+function zoneName(z, lang) {
+  try {
+    const part = new Intl.DateTimeFormat(lang, { timeZone: z, timeZoneName: 'longGeneric' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName');
+    return part && !/^(GMT|UTC)/.test(part.value) ? part.value : '';
+  } catch {
+    return '';
+  }
+}
+
+function ZoneInput({ field, value, onChange, error, zones, lang }) {
+  const local = lang && lang !== 'en' && zones.length > 0;
+  const label = (z) => {
+    const id = z.replace(/_/g, ' ');
+    const name = local ? zoneName(z, lang) : '';
+    return name ? `${name} (${id})` : id;
+  };
+  const options = (zones.includes(value) ? zones : [value, ...zones]).map((z) => ({ value: z, label: label(z) }));
   return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} />;
 }
 
@@ -168,8 +187,24 @@ function ListInput({ field, rows, onChange, errorField, t }) {
               const label = `${i.label}`;
               if (i.type === 'select') return <Select key={i.name} label={label} value={row[i.name]} options={i.options} onChange={(v) => set(idx, i.name, v)} />;
               if (i.type === 'date') return <DateInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && t.msg('invalid_date')} />;
-              if (i.type === 'time') return <DateInput key={i.name} type="time" label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} error={err && (t.msg('invalid_time') || t.checkValue)} />;
-              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} />;
+              // A text or date-time cell is its own input type, as the same field is
+              // outside a list, so a phone opens the keyboard it needs (letters for a
+              // name or a note, the date and time picker for a booking).
+              if (i.type === 'text') {
+                return (
+                  <Field key={i.name} label={label} error={err && t.checkValue}>
+                    {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type="text" autoComplete="off" maxLength={i.maxLength || 80} placeholder={i.placeholder} value={row[i.name] || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => set(idx, i.name, e.target.value)} />}
+                  </Field>
+                );
+              }
+              if (i.type === 'datetime-local' || i.type === 'time') {
+                return (
+                  <Field key={i.name} label={label} error={err && t.msg(i.type === 'time' ? 'invalid_time' : 'invalid_datetime')}>
+                    {({ id, describedBy, invalid }) => <input id={id} className="tk-dt" type={i.type} value={row[i.name] || ''} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => set(idx, i.name, e.target.value)} />}
+                  </Field>
+                );
+              }
+              return <NumberInput key={i.name} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} inputMode={i.type === 'integer' ? 'numeric' : 'decimal'} />;
             })}
           </div>
           <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={t.removeRow(idx + 1)} disabled={rows.length <= min} />
@@ -295,7 +330,7 @@ function Input({ field, value, onChange, error, ctx }) {
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
     case 'zone':
-      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} />;
+      return <ZoneInput field={field} value={value} onChange={onChange} error={error} zones={ctx.zones} lang={t.lang} />;
     case 'place':
       return <PlaceInput field={field} value={value} onChange={onChange} error={error} places={ctx.places} placesError={ctx.placesError} t={t} />;
     default:
@@ -355,17 +390,17 @@ function CodeVisual({ value, label, file }) {
   );
 }
 
-function ResultView({ tool, result, t }) {
+function ResultView({ tool, result, t, hidden = false }) {
   const values = result.values;
   const opts = { currency: result.input.currency || 'EUR', locale: t.lang };
-  const o = tool.output;
+  const o = outputFor(tool.output, result.input);
   // 'term' values are keys the tool names in its own words (tool.terms).
   // A 'text' result of a memory page is translated by its template (i18n/result-text.js).
   const fv = (format, v) => (format === 'text' && tool.resultText && t.txt && v != null) ? t.txt(v) : formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (
-    <Result title={t.resultOf(tool.name)}>
+    <Result title={t.resultOf(tool.name)} hidden={hidden}>
       <div className="tk-stats">
-        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? t.notMeaningful : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {o.headline ? <Stat big tone="brand" label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
         {o.headline?.format === 'pct' && typeof pick(values, o.headline.path) === 'number' && pick(values, o.headline.path) >= 0 && pick(values, o.headline.path) <= 100
           ? <div className="tk-stat-meter"><Meter value={pick(values, o.headline.path)} max={100} /></div> : null}
         {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
@@ -380,7 +415,7 @@ function ResultView({ tool, result, t }) {
       {o.visual ? <CodeVisual value={pick(values, o.visual.path)} label={o.visual.label} file={o.visual.file} /> : null}
       {o.bars ? <BarChart rows={pick(values, o.bars.path) || []} label={o.bars.label} format={o.bars.format} opts={opts} /> : null}
       {o.table ? (
-        <div className="tk-engine-table-wrap">
+        <div className="tk-engine-table-wrap" tabIndex={0} role="region" aria-label={o.table.label || tool.name}>
           <table className="tk-engine-table">
             <thead><tr>{o.table.columns.map((c) => <th key={c.path} scope="col">{c.label}</th>)}</tr></thead>
             <tbody>
@@ -421,6 +456,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const [placesError, setPlacesError] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const lastError = useRef('');
+  const more = useRef(null);
 
   // Dynamic defaults (today, now, the reader's zone) are the browser's own,
   // so they are set after mount and the server never renders a stale date.
@@ -474,11 +510,12 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // own chunk. Until then the result is the one the server rendered, as long
   // as the form still holds the state that result was computed for.
   const [fn, setFn] = useState(() => engineNow(tool));
-  const [engineFailed, setEngineFailed] = useState(false);
+  const [engineError, setEngineError] = useState(false);
   useEffect(() => {
     if (fn) return undefined;
     let live = true;
-    loadEngine(tool).then((f) => { if (live) setFn(() => f); }, () => { if (live) setEngineFailed(true); });
+    // A chunk that cannot load (offline, a stale deploy) says so instead of leaving the tool blank.
+    loadEngine(tool).then((f) => { if (live) setFn(() => f); }, () => { if (live) setEngineError(true); });
     return () => { live = false; };
   }, [tool, fn]);
 
@@ -495,7 +532,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // to load, the stale result goes away instead of staying.
   const lastShown = useRef(initial);
   if (computed) lastShown.current = computed;
-  const calculating = !computed && !fn && !engineFailed && !tool.random;
+  const calculating = !computed && !fn && !engineError && !tool.random;
   const result = computed || (calculating ? lastShown.current : null);
 
   useEffect(() => {
@@ -518,22 +555,36 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
   const ctx = { zones, places, placesError, t };
   // `showWhen: { field, in: [...] }` shows an input only while another input
-  // holds one of the listed values (the Wi-Fi fields of the QR code tool).
-  const shown = (f) => !f.hidden && (!f.showWhen || f.showWhen.in.includes(String(state[f.showWhen.field])));
+  // holds one of the listed values (the Wi-Fi fields of the QR code tool); a
+  // list of them must all hold, and `{ any: [...] }` holds when one of its
+  // alternatives does (see isShown in form-state.js).
+  const shown = (f) => isShown(f, state);
   const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
   const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
   const render = (f) => (f.type === 'list'
     ? <ListInput key={f.name} field={f} rows={state[f.name] || []} onChange={set(f.name)} errorField={result && !result.ok ? result.field : ''} t={t} />
     : <Input key={f.name} field={f} value={state[f.name]} onChange={set(f.name)} error={errorFor(f.name)} ctx={ctx} />);
   const listError = result && !result.ok && String(result.field).includes('.') ? t.msg(result.errorCode) : '';
-  const otherError = result && !result.ok && !tool.inputs.some((f) => f.name === result.field) && !listError ? t.msg(result.errorCode) || t.checkValues : '';
+  const errorField = result && !result.ok ? tool.inputs.find((f) => f.name === result.field) : null;
+  const otherError = result && !result.ok && !errorField && !listError ? t.msg(result.errorCode) || t.checkValues : '';
+  // An error on an input that this mode hides is named in a notice, and one in
+  // the closed "More options" opens it: an error is never out of sight.
+  const hiddenError = errorField && !shown(errorField) ? errorField : null;
+  const advancedError = Boolean(errorField && errorField.advanced && shown(errorField));
+  // The result for the browser's own form is not known yet (today's date or a
+  // saved currency before the engine chunk arrived, a random tool before its
+  // seed is set): the server's result keeps its place, hidden, so the page
+  // below the tool does not jump.
+  const holding = (tool.random && !settled) || (!result && !fn && !engineError);
+  const shownResult = holding ? (result || initial) : result;
+  useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
     <div className={calculating ? 'tk-tool tk-engine tk-calculating' : 'tk-tool tk-engine'} ref={box} aria-busy={settled && !calculating ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (
-          <details className="tk-more">
+          <details className="tk-more" ref={more}>
             <summary>{t.moreOptions}</summary>
             <div className="tk-inputs tk-more-body">{advanced.map(render)}</div>
           </details>
@@ -544,11 +595,13 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
           <button type="button" className="tk-btn" onClick={() => { touch('seed'); setState((s) => ({ ...s, seed: newSeed() })); }}>{t.again}</button>
         </div>
       ) : null}
-      {result && result.ok && (settled || !tool.random) ? <ResultView tool={tool} result={result} t={t} /> : null}
-      {result && result.ok && tool.output.headline?.format === 'money' && result.input.currency ? (
-        <CurrencyCompare amount={pick(result.values, tool.output.headline.path)} from={result.input.currency} lang={t.lang || 'en'} />
+      {shownResult && shownResult.ok ? <ResultView tool={tool} result={shownResult} t={t} hidden={holding} /> : null}
+      {shownResult && shownResult.ok && tool.output.headline?.format === 'money' && shownResult.input.currency ? (
+        <CurrencyCompare amount={pick(shownResult.values, tool.output.headline.path)} from={shownResult.input.currency} lang={t.lang || 'en'} hidden={holding} />
       ) : null}
+      {engineError && !result ? <Notice tone="bad">{t.msg('engine_unavailable')}</Notice> : null}
       {listError || otherError ? <Notice tone="bad">{listError || otherError}</Notice> : null}
+      {hiddenError ? <Notice tone="bad"><strong>{hiddenError.label}</strong> {t.msg(result.errorCode) || t.checkValue}</Notice> : null}
       {tool.needsPlaces && !places && !placesError ? (
         // The result waits for the place index: its room is kept so the page does not move.
         <div className={result ? undefined : 'tk-result-pending'}><p className="tk-hint" aria-live="polite">{t.loadingPlaces}</p></div>

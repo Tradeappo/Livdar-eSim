@@ -179,7 +179,8 @@ export default function EngineToolPage({ slug, lang }) {
               ) : (
                 <p>{L.noSources}</p>
               )}
-              <p className="tk-reviewed">{L.reviewed} <time dateTime={reviewedOn}>{reviewedText}</time>.</p>
+              {/* Japanese writes a label and its date as 方法の確認日：2026年12月16日, without a Latin full stop. */}
+              <p className="tk-reviewed">{L.reviewed}{lang === 'ja' ? '：' : ' '}<time dateTime={reviewedOn}>{reviewedText}</time>{lang === 'ja' ? '' : '.'}</p>
             </Fold>
           </div>
 

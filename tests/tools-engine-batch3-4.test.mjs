@@ -45,7 +45,8 @@ test('every new worked example runs', () => {
 test('hand-checked worked examples (batch 3)', () => {
   assert.equal(ex('team-retreat-budget-calculator')['12 people, 2 nights'], 'Total budget: €13,090.00');
   assert.equal(ex('days-abroad-calculator')['Two trips in 2026'], 'Most in any window: 57 days');
-  assert.equal(ex('sightseeing-day-planner')['Three stops from 09:30'], 'You finish at: 15:10');
+  // 09:30 + 340.5 min = 15:10:30, rounded to the minute like the day length (5 h 41 min).
+  assert.equal(ex('sightseeing-day-planner')['Three stops from 09:30'], 'You finish at: 15:11');
   assert.equal(ex('moving-volume-calculator')['A one-bedroom flat'], 'Volume: 9.12 m³');
   assert.equal(ex('inflation-calculator')['1,000 over 10 years at 3%'], 'Result: €1,343.92');
   assert.equal(ex('travel-data-usage-calculator')['10 days of light use'], 'Data to plan for: 7.5 GB');

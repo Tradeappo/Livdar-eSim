@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CONVERT_SPECS } from '../lib/tools-engine/families/convert-specs/index.js';
 import { UNIT_TABLES } from '../lib/tools-engine/engines/units.js';
-import { autoConvertEntry, unitName, ro, AUTO_LANGS } from '../lib/tools-engine/i18n/auto/convert.js';
+import { autoConvertEntry, unitName, koTo, AUTO_LANGS } from '../lib/tools-engine/i18n/auto/convert.js';
 import { formatLocalized } from '../lib/tools-engine/i18n/format.js';
 import { LOCALE_PACKS, AUTO_SKIPPED } from '../lib/tools-engine/i18n/client.js';
 import { LOCALIZED_PAGES, APPROVED_LOCALIZATIONS } from '../lib/tools-engine/i18n/index.js';
@@ -74,7 +74,7 @@ test('a mil is a thousandth of an inch, never a mile', () => {
 });
 
 test('Korean particles follow the last syllable', () => {
-  assert.deepEqual(['미터', '킬로그램', '파스칼', '톤'].map(ro), ['미터로', '킬로그램으로', '파스칼로', '톤으로']);
+  assert.deepEqual(['미터', '킬로그램', '파스칼', '톤'].map(koTo), ['미터로', '킬로그램으로', '파스칼로', '톤 단위로']);
   for (const s of PAIRS) { const e = autoConvertEntry(s, 'ko'); if (e) assert.doesNotMatch(JSON.stringify(e), /\((으|은|을|이)\)/, s.slug); }
 });
 

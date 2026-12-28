@@ -205,9 +205,11 @@ export function AddButton({ onClick, disabled, children }) {
   );
 }
 
-export function Result({ children, title = 'Result' }) {
+// `hidden` keeps a result's place without showing it (EngineTool, while the
+// result for the browser's own defaults is being computed).
+export function Result({ children, title = 'Result', hidden = false }) {
   return (
-    <section className="tk-result" aria-live="polite" aria-label={title}>
+    <section className="tk-result" aria-live="polite" aria-label={title} aria-hidden={hidden ? 'true' : undefined} style={hidden ? { visibility: 'hidden' } : undefined}>
       {children}
     </section>
   );
