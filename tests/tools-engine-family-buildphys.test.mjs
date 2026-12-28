@@ -484,3 +484,20 @@ test('answers quote figures the engine reproduces', () => {
   assert.equal(r2(v('projector-throw-calculator', 'from-3m').result), 112.93);
   assert.equal(r2(v('ppi-calculator', 'monitor').result), 91.79);
 });
+
+// The AWG gauge is read only for a wire with its size given as a gauge. Its own
+// rule names the size unit, which is itself shown only for a wire, so the gauge
+// must carry the wire mode too: otherwise a size unit of AWG left over from the
+// wire mode kept it on screen in the Ohm's law and series or parallel modes.
+test('resistance calculator: the AWG gauge is shown only for a wire sized by gauge', async () => {
+  const { engineToolBySlug } = await import('../lib/tools-engine/tools.js');
+  const { isShown } = await import('../lib/tools-engine/form-state.js');
+  const t = engineToolBySlug('resistance-calculator');
+  const awg = t.inputs.find((f) => f.name === 'awg');
+  const base = resolveDefaults(t, { today: '2027-01-15', localZone: 'Europe/Berlin' });
+  assert.equal(isShown(awg, { ...base, mode: 'wire', sizeUnit: 'awg' }), true);
+  assert.equal(isShown(awg, { ...base, mode: 'wire', sizeUnit: 'mm2' }), false);
+  for (const mode of t.inputs.find((f) => f.name === 'mode').options.map((o) => o.value).filter((m) => m !== 'wire')) {
+    assert.equal(isShown(awg, { ...base, mode, sizeUnit: 'awg' }), false, mode);
+  }
+});
