@@ -97,3 +97,25 @@ test('resistor colour code: the tolerance range shows the digits the answer stat
   assert.equal(shown(p, 'min'), '248.9751 kΩ');
   assert.equal(shown(p, 'max'), '249.0249 kΩ');
 });
+
+test('moon phase: the illuminated share is the real lit fraction, not the mean for the age', async () => {
+  const { moonIlluminated } = await import('../lib/tools-engine/engines/everyday.js');
+  // US Naval Observatory, Fraction of the Moon Illuminated at 0h UT
+  // (aa.usno.navy.mil/calculated/moon/fraction, read on 28 December 2026).
+  const usno = {
+    '2026-12-16': 0.38, '2026-12-17': 0.48, '2026-12-24': 1.0, '2027-01-01': 0.38, '2026-06-15': 0.0,
+    '2027-03-10': 0.03, '2024-01-11': 0.01, '2024-01-18': 0.48, '2026-09-05': 0.42, '2027-07-22': 0.9,
+  };
+  for (const [day, k] of Object.entries(usno)) {
+    const got = moonIlluminated(Date.parse(`${day}T00:00:00Z`));
+    assert.ok(Math.abs(got - k) <= 0.01, `${day}: ${got} vs ${k}`);
+  }
+  // 16 December 2026, a waxing crescent before the first quarter of 17
+  // December: 43% lit at 12:00 UTC, no longer the 51% of the mean.
+  const v = run('moon-phase', { date: '2026-12-16' }).values;
+  assert.equal(v.phase, 'waxingCrescent');
+  assert.equal(v.illumination, 43);
+  const t = engineToolBySlug('moon-phase');
+  assert.match(t.method[2], /12:00 UTC: k = \(1 \+ cos i\) \/ 2/);
+  assert.doesNotMatch(t.method.join(' '), /mean for the Moon/);
+});
