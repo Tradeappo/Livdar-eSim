@@ -997,3 +997,7 @@ LA002,early-payment-discount-calculator,Early Payment Discount Calculator,EVERYD
 LA003,freight-class-calculator,Freight Class Calculator,EVERYDAY,l1FreightClass,HOLD,low,true,,false,
 LA004,time-until-calculator,Time Until Calculator,EVERYDAY,l1TimeUntil,HOLD,low,true,,false,
 LA005,time-card-calculator,Time Card Calculator,EVERYDAY,l1TimeCard,HOLD,low,true,,false,
+MD001,iban-checker,IBAN Checker,EVERYDAY,m1Iban,HOLD,low,true,,false,
+MD002,international-phone-number-converter,International Phone Number Converter,EVERYDAY,m1Phone,HOLD,low,true,,false,
+MD003,eu-roaming-data-calculator,EU Roaming Data Calculator,EVERYDAY,m1Roaming,HOLD,low,true,,false,
+MD004,purchasing-power-parity-calculator,Purchasing Power Parity Calculator,EVERYDAY,m1Ppp,HOLD,low,true,,false,

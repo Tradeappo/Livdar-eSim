@@ -55586,6 +55586,176 @@
       ],
       "blocked": null,
       "note": null
+    },
+    {
+      "id": "MD001",
+      "slug": "iban-checker",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "finance",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Iban",
+      "riskClass": "low",
+      "name": "IBAN Checker",
+      "title": "IBAN Checker: Validate an IBAN Before You Pay | LIVDAR",
+      "inputs": [
+        {
+          "name": "iban",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "money-transfer-comparison",
+        "currency-exchange-cost-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD002",
+      "slug": "international-phone-number-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "travel",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Phone",
+      "riskClass": "low",
+      "name": "International Phone Number Converter",
+      "title": "International Phone Number Converter: How to Dial | LIVDAR",
+      "inputs": [
+        {
+          "name": "number",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "world-clock",
+        "emergency-contact-card-generator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD003",
+      "slug": "eu-roaming-data-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "travel",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Roaming",
+      "riskClass": "low",
+      "name": "EU Roaming Data Calculator",
+      "title": "EU Roaming Data Calculator: Your Fair Use Limit | LIVDAR",
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gb",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "credit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pricePerGb",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vatPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "need",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "travel-data-usage-calculator",
+        "power-bank-wh-calculator",
+        "etias-eta-checker"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD004",
+      "slug": "purchasing-power-parity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "finance",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Ppp",
+      "riskClass": "low",
+      "name": "Purchasing Power Parity Calculator",
+      "title": "Purchasing Power Parity (PPP) Calculator for Salaries | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "job-offer-comparison",
+        "relocation-budget-calculator",
+        "city-comparison-scorecard"
+      ],
+      "blocked": null,
+      "note": null
     }
   ],
   "reusedOrHeld": [

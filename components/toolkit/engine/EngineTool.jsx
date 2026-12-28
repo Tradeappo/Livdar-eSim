@@ -580,7 +580,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   useEffect(() => { if (advancedError && more.current) more.current.open = true; }, [advancedError]);
 
   return (
-    <div className={calculating ? 'tk-tool tk-engine tk-calculating' : 'tk-tool tk-engine'} ref={box} aria-busy={settled && !calculating ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
+    <div className={calculating ? 'tk-tool tk-engine tk-calculating' : 'tk-tool tk-engine'} ref={box} data-clarity-mask={tool.privateInput ? 'true' : undefined} aria-busy={settled && !calculating ? undefined : 'true'} style={settled ? undefined : { visibility: 'hidden' }}>
       <div className="tk-inputs">
         <div className="tk-grid-2" key={formKey}>{basic.map(render)}</div>
         {advanced.length ? (

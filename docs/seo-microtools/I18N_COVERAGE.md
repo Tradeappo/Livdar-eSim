@@ -6,7 +6,7 @@ Sources: hand-written packs (i18n/*.js, i18n/families), the converter generator 
 Since 2026-12-20 the memory builds a page only for a pair listed in `lib/tools-engine/i18n/auto/eligible.js`
 (rule: docs/seo-microtools/LOCALIZATION_PIPELINE.md); its strings stay in the memory for every other tool.
 
-Engine tools that can be localized (not BLOCKED): 984; APPROVED: 914.
+Engine tools that can be localized (not BLOCKED): 988; APPROVED: 914.
 
 | Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | eligible pairs | eligible, page pending | memory holds every page string, not eligible (no page) |
 |---|---|---|---|---|---|---|---|---|

@@ -2,11 +2,11 @@ id,slug,name,status,risk,code_ready,examples,sources,currency,units,links_out,li
 T0017,flight-distance-calculator,Flight Distance,APPROVED,low,yes,2,2,,,8,18,en de pl pt,yes,final preview check
 T0002,nearest-airport-finder,Nearest Airport,APPROVED,low,yes,1,2,,,8,7,en de es id ja pl pt,yes,final preview check
 T0075,walking-time-calculator,Walking Time,APPROVED,low,yes,1,0,,yes,8,17,en,yes,final preview check
-T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,19,en de ja ko,yes,final preview check
+T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,20,en de ja ko,yes,final preview check
 T0019,flight-arrival-time-calculator,Arrival Time,APPROVED,low,yes,1,1,,,8,13,en,yes,final preview check
 T0301,days-between-dates-calculator,Days Between Dates,APPROVED,low,yes,1,0,,,8,26,en de es fr id it ja pl pt,yes,final preview check
 T0178,business-days-calculator,Business Days,APPROVED,low,yes,1,0,,,8,11,en de es id ja pl pt,yes,final preview check
-T0177,work-hours-calculator,Work Hours,APPROVED,low,yes,1,0,,,8,12,en de es fr it ja pl pt,yes,final preview check
+T0177,work-hours-calculator,Work Hours,APPROVED,low,yes,1,0,,,8,11,en de es fr it ja pl pt,yes,final preview check
 T0166,salary-converter,Salary Converter,APPROVED,low,yes,1,0,yes,,8,26,en de es fr ja pl pt,yes,final preview check
 T0170,pay-raise-calculator,Pay Raise,APPROVED,low,yes,1,0,yes,,8,14,en,yes,final preview check
 T0169,overtime-calculator,Overtime Pay,APPROVED,low,yes,1,0,yes,,8,11,en de es fr id ja pl pt,yes,final preview check
@@ -33,25 +33,25 @@ T0052,parking-cost-calculator,Parking Cost,APPROVED,low,yes,1,0,yes,,8,2,en,yes,
 T0057,ev-charging-time-calculator,EV Charging Time,APPROVED,low,yes,1,0,yes,,8,7,en,yes,final preview check
 T0058,ev-range-calculator,EV Range,APPROVED,low,yes,1,0,,,8,5,en de,yes,final preview check
 T0080,taxi-fare-calculator,Taxi Fare,APPROVED,low,yes,1,0,yes,,8,5,en de es fr it pl,yes,final preview check
-T0095,hotel-cost-calculator,Hotel Cost,APPROVED,low,yes,2,0,yes,,8,14,en,yes,final preview check
+T0095,hotel-cost-calculator,Hotel Cost,APPROVED,low,yes,2,0,yes,,8,13,en,yes,final preview check
 T0066,pass-break-even-calculator,Pass Break-even,APPROVED,low,yes,1,0,yes,,8,7,en,yes,final preview check
-T0119,currency-exchange-cost-calculator,Exchange Cost,APPROVED,low,yes,1,0,,,8,13,en pl,yes,final preview check
-T0186,money-transfer-comparison,Money Transfer Comparison,APPROVED,low,yes,1,0,,,8,7,en,yes,final preview check
+T0119,currency-exchange-cost-calculator,Exchange Cost,APPROVED,low,yes,1,0,,,8,14,en pl,yes,final preview check
+T0186,money-transfer-comparison,Money Transfer Comparison,APPROVED,low,yes,1,0,,,8,8,en,yes,final preview check
 T0141,mortgage-calculator,Mortgage,APPROVED,low,yes,1,0,yes,,8,25,en de es fr id it ja pl pt,yes,final preview check
 T0139,rental-yield-calculator,Rental Yield,APPROVED,low,yes,1,0,yes,,8,12,en de es fr,yes,final preview check
 T0168,freelance-rate-calculator,Freelance Rate,APPROVED,low,yes,1,0,yes,,8,7,en,yes,final preview check
 T0173,equity-vesting-calculator,Equity Vesting,APPROVED,low,yes,2,0,,,8,5,en,yes,final preview check
 T0174,bonus-proration-calculator,Bonus Proration,APPROVED,low,yes,1,0,yes,,8,6,en,yes,final preview check
 T0180,leave-accrual-calculator,Leave Accrual,APPROVED,low,yes,1,0,,,8,8,en pl pt,yes,final preview check
-T0196,retirement-runway-calculator,Savings Runway,APPROVED,low,yes,1,0,yes,,8,13,en,yes,final preview check
+T0196,retirement-runway-calculator,Savings Runway,APPROVED,low,yes,1,0,yes,,8,12,en,yes,final preview check
 T0199,fire-calculator,FIRE Number,APPROVED,low,yes,1,0,yes,,8,7,en,yes,final preview check
 T0302,date-calculator,Add to a Date,APPROVED,low,yes,2,0,,yes,8,13,en de es fr id it ja pl pt,yes,final preview check
-T0031,power-bank-wh-calculator,Power Bank Wh,APPROVED,low,yes,2,1,,,8,10,en,yes,final preview check
+T0031,power-bank-wh-calculator,Power Bank Wh,APPROVED,low,yes,2,1,,,8,11,en,yes,final preview check
 T0028,baggage-size-calculator,Baggage Size,APPROVED,low,yes,1,0,,yes,8,12,en de es pl pt,yes,final preview check
 T0041,road-trip-budget-calculator,Road Trip Budget,APPROVED,low,yes,1,0,yes,,8,8,en,yes,final preview check
 T0335,cruise-budget-calculator,Cruise Budget,APPROVED,low,yes,1,0,yes,,2,2,en,yes,final preview check
 T0114,destination-wedding-budget-calculator,Destination Wedding Budget,APPROVED,low,yes,1,0,yes,,3,3,en,yes,final preview check
-T0126,relocation-budget-calculator,Relocation Budget,APPROVED,low,yes,2,0,yes,,8,11,en,yes,final preview check
+T0126,relocation-budget-calculator,Relocation Budget,APPROVED,low,yes,2,0,yes,,8,13,en,yes,final preview check
 T0261,international-school-cost-calculator,International School Cost,APPROVED,low,yes,2,0,yes,,7,7,en,yes,final preview check
 T0279,pet-travel-cost-calculator,Pet Travel Cost,APPROVED,low,yes,1,0,yes,,7,7,en,yes,final preview check
 T0318,camping-trip-budget-calculator,Camping Budget,APPROVED,low,yes,2,0,yes,,8,5,en,yes,final preview check
@@ -60,7 +60,7 @@ T0321,theme-park-budget-calculator,Theme Park Budget,APPROVED,low,yes,1,0,yes,,8
 T0354,conference-trip-budget-calculator,Conference Trip Budget,APPROVED,low,yes,2,0,yes,,8,7,en,yes,final preview check
 T0357,team-retreat-budget-calculator,Team Retreat Budget,APPROVED,low,yes,2,0,yes,,8,5,en,yes,final preview check
 T0021,flight-cost-calculator,Flight Total Cost,APPROVED,low,yes,2,0,yes,,8,5,en,yes,final preview check
-T0013,when-to-leave-for-the-airport-calculator,When to Leave for the Airport,APPROVED,low,yes,1,0,,,8,6,en,yes,final preview check
+T0013,when-to-leave-for-the-airport-calculator,When to Leave for the Airport,APPROVED,low,yes,1,0,,,8,5,en,yes,final preview check
 T0014,layover-calculator,Layover Time,APPROVED,low,yes,2,0,,,8,6,en,yes,final preview check
 T0325,sightseeing-day-planner,Sightseeing Day Planner,APPROVED,low,yes,1,0,,,8,4,en,yes,final preview check
 T0216,days-abroad-calculator,Days Abroad,APPROVED,low,yes,2,0,,,8,2,en,yes,final preview check
@@ -72,17 +72,17 @@ T0104,refundable-vs-non-refundable-calculator,Refundable or Not,APPROVED,low,yes
 T0093,savings-goal-calculator,Savings Goal,APPROVED,low,yes,1,0,yes,,8,16,en de id ja pl,yes,final preview check
 T0124,travel-budget-pace-calculator,Budget Pace,APPROVED,low,yes,2,0,yes,,8,9,en,yes,final preview check
 T0133,quote-comparison-calculator,Quote Comparison,APPROVED,low,yes,1,0,yes,,8,4,en,yes,final preview check
-T0147,city-comparison-scorecard,City Scorecard,APPROVED,low,yes,1,0,,,8,5,en,yes,final preview check
+T0147,city-comparison-scorecard,City Scorecard,APPROVED,low,yes,1,0,,,8,6,en,yes,final preview check
 T0129,moving-volume-calculator,Moving Volume,APPROVED,low,yes,2,0,,yes,8,16,en de,yes,final preview check
 T0138,rent-vs-buy-calculator,Rent vs Buy,APPROVED,low,yes,1,0,yes,,8,13,en,yes,final preview check
 T0144,heating-cost-calculator,Heating Cost,APPROVED,low,yes,2,0,yes,,8,9,en de pl,yes,final preview check
 T0153,inflation-calculator,Inflation,APPROVED,low,yes,1,0,yes,,8,17,en de es fr id pl pt,yes,final preview check
-T0171,job-offer-comparison,Job Offer Comparison,APPROVED,low,yes,1,0,yes,,8,5,en,yes,final preview check
+T0171,job-offer-comparison,Job Offer Comparison,APPROVED,low,yes,1,0,yes,,8,6,en,yes,final preview check
 T0185,contractor-vs-employee-calculator,Contractor vs Employee,APPROVED,low,yes,1,0,yes,,8,6,en,yes,final preview check
 T0024,flight-emissions-calculator,Flight Emissions,APPROVED,low,yes,2,3,,,8,6,en,yes,final preview check
 T0280,pet-crate-size-calculator,Pet Crate Size,APPROVED,low,yes,1,1,,yes,8,8,en,yes,final preview check
 T0317,pack-weight-calculator,Pack Weight,APPROVED,low,yes,2,0,,,8,11,en,yes,final preview check
-T0329,travel-data-usage-calculator,Travel Data Usage,APPROVED,low,yes,1,0,,,8,8,en,yes,final preview check
+T0329,travel-data-usage-calculator,Travel Data Usage,APPROVED,low,yes,1,0,,,8,9,en,yes,final preview check
 T0005,airport-information-lookup,Airport Information,APPROVED,low,yes,2,3,,,8,8,en,yes,final preview check
 T0020,total-travel-time-calculator,Total Travel Time,APPROVED,low,yes,1,0,,,8,8,en,yes,final preview check
 T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,1,0,,yes,8,9,en,yes,final preview check
@@ -91,8 +91,8 @@ T0122,vat-refund-calculator,VAT Refund,APPROVED,low,yes,2,0,yes,,8,12,en,yes,fin
 T0183,travel-expense-report-calculator,Travel Expense Report,APPROVED,low,yes,1,0,yes,,8,5,en,yes,final preview check
 T0136,bill-split-by-income-calculator,Split by Income,APPROVED,low,yes,2,0,yes,,8,5,en,yes,final preview check
 T0333,itinerary-overlap-checker,Itinerary Overlap Checker,APPROVED,low,yes,1,0,,,8,5,en,yes,final preview check
-T0227,emergency-contact-card-generator,Emergency Card,APPROVED,low,yes,1,0,,,8,7,en,yes,final preview check
-T0289,accessible-travel-checklist,Accessible Travel Checklist,APPROVED,low,yes,1,0,,,8,5,en,yes,final preview check
+T0227,emergency-contact-card-generator,Emergency Card,APPROVED,low,yes,1,0,,,8,8,en,yes,final preview check
+T0289,accessible-travel-checklist,Accessible Travel Checklist,APPROVED,low,yes,1,0,,,8,4,en,yes,final preview check
 T0276,baby-travel-checklist,Baby Travel Checklist,APPROVED,low,yes,1,0,,,8,5,en,yes,final preview check
 T0025,flight-delay-compensation-calculator,Flight Delay Compensation,APPROVED,regulated,yes,2,2,,,8,7,en,yes,recorded domain review; final preview check
 T0203,passport-validity-checker,Passport Validity Checker,APPROVED,regulated,yes,1,1,,,8,12,en,yes,recorded domain review; final preview check
@@ -123,7 +123,7 @@ G0002,shoe-size-converter,Shoe Size Converter,APPROVED,low,yes,3,0,,,8,14,en de 
 G0003,prorated-rent-calculator,Prorated Rent Calculator,APPROVED,low,yes,2,0,yes,,8,6,en,yes,final preview check
 G0004,sleep-cycle-calculator,Sleep Cycle Calculator,APPROVED,low,yes,3,0,,,8,4,en de es fr ko pl pt,yes,final preview check
 H0001,bra-size-calculator,Bra Size Calculator,APPROVED,low,yes,2,0,,yes,8,9,en de es fr ja pl,yes,final preview check
-H0002,roi-calculator,ROI Calculator,APPROVED,low,yes,2,0,yes,,8,19,en de es fr it pl pt,yes,final preview check
+H0002,roi-calculator,ROI Calculator,APPROVED,low,yes,2,0,yes,,8,18,en de es fr it pl pt,yes,final preview check
 H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,2,0,yes,,8,11,en,yes,final preview check
 I0001,time-calculator,Time Calculator,APPROVED,low,yes,2,0,,,8,15,en de es fr id it ja pl pt,yes,final preview check
 I0002,military-time-converter,24-Hour Clock Converter,APPROVED,low,yes,2,0,,,8,4,en,yes,final preview check
@@ -296,7 +296,7 @@ MP009,sip-calculator,SIP Calculator,APPROVED,low,yes,3,0,yes,,8,10,en de,yes,fin
 MP010,recurring-deposit-calculator,Recurring Deposit Calculator,APPROVED,low,yes,3,0,yes,,8,5,en,yes,final preview check
 MP011,swp-calculator,SWP Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,yes,final preview check
 MP012,rent-to-income-ratio-calculator,Rent to Income Ratio Calculator,APPROVED,low,yes,3,0,yes,,8,5,en,yes,final preview check
-HM001,concrete-calculator,Concrete Calculator,APPROVED,low,yes,3,1,yes,,8,14,en,yes,final preview check
+HM001,concrete-calculator,Concrete Calculator,APPROVED,low,yes,3,1,yes,,8,13,en,yes,final preview check
 HM002,gravel-calculator,Gravel Calculator,APPROVED,low,yes,3,1,yes,,8,12,en,yes,final preview check
 HM003,mulch-calculator,Mulch Calculator,APPROVED,low,yes,3,1,yes,,8,8,en,yes,final preview check
 HM004,roofing-calculator,Roofing Calculator,APPROVED,low,yes,3,1,yes,,8,11,en,yes,final preview check
@@ -325,7 +325,7 @@ MM007,dividend-yield-calculator,Dividend Yield Calculator,APPROVED,low,yes,3,0,y
 MM008,savings-rate-calculator,Savings Rate Calculator,APPROVED,low,yes,3,0,yes,,8,4,en,yes,final preview check
 MM009,break-even-calculator,Break Even Calculator,APPROVED,low,yes,3,0,yes,,8,16,en,yes,final preview check
 TT001,jet-lag-calculator,Jet Lag Calculator,APPROVED,low,yes,3,1,,,8,8,en ja,yes,final preview check
-TT002,world-clock,World Clock,APPROVED,low,yes,3,1,,,8,4,en,yes,final preview check
+TT002,world-clock,World Clock,APPROVED,low,yes,3,1,,,8,5,en,yes,final preview check
 HO001,asphalt-calculator,Asphalt Calculator,APPROVED,low,yes,3,1,yes,,8,3,en,yes,final preview check
 HO002,pool-volume-calculator,Pool Volume Calculator,APPROVED,low,yes,3,1,,,8,8,en,yes,final preview check
 HO003,deck-calculator,Deck Calculator,APPROVED,low,yes,3,1,yes,,8,8,en fr,yes,final preview check
@@ -675,7 +675,7 @@ RU002,car-tax-calculator,"Car Tax Calculator (UK vehicle tax, VED)",HOLD,regulat
 RU003,maternity-leave-calculator,Maternity Leave Calculator (UK),HOLD,regulated,yes,3,0,yes,,4,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),APPROVED,regulated,yes,3,0,,,5,4,en,yes,recorded domain review; final preview check
 RU005,sick-pay-calculator,Sick Pay Calculator (UK Statutory Sick Pay),HOLD,regulated,yes,3,0,yes,,5,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
-RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),APPROVED,regulated,yes,3,0,yes,,6,5,en,yes,recorded domain review; final preview check
+RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),APPROVED,regulated,yes,3,0,yes,,7,6,en,yes,recorded domain review; final preview check
 RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",APPROVED,regulated,yes,3,0,,,4,4,en,yes,recorded domain review; final preview check
 RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",HOLD,regulated,yes,3,0,yes,,6,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",HOLD,regulated,yes,3,0,yes,,8,8,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
@@ -983,3 +983,7 @@ LA002,early-payment-discount-calculator,Early Payment Discount Calculator,HOLD,l
 LA003,freight-class-calculator,Freight Class Calculator,HOLD,low,yes,3,0,,,7,7,en,yes,owner approval (status to APPROVED); final preview check
 LA004,time-until-calculator,Time Until Calculator,HOLD,low,yes,3,0,,,7,4,en,yes,owner approval (status to APPROVED); final preview check
 LA005,time-card-calculator,Time Card Calculator,HOLD,low,yes,3,0,yes,,7,6,en,yes,owner approval (status to APPROVED); final preview check
+MD001,iban-checker,IBAN Checker,HOLD,low,yes,3,0,,,6,4,en,yes,owner approval (status to APPROVED); final preview check
+MD002,international-phone-number-converter,International Phone Number Converter,HOLD,low,yes,3,0,,yes,6,5,en,yes,owner approval (status to APPROVED); final preview check
+MD003,eu-roaming-data-calculator,EU Roaming Data Calculator,HOLD,low,yes,3,0,,,6,6,en,yes,owner approval (status to APPROVED); final preview check
+MD004,purchasing-power-parity-calculator,Purchasing Power Parity Calculator,HOLD,low,yes,3,0,,yes,6,5,en,yes,owner approval (status to APPROVED); final preview check

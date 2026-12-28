@@ -577,3 +577,37 @@ def _():
     suitcase(-.55, -.15, z=.36, s=.8)
     suitcase(.65, -.1, z=.36, s=.62, c=ORANGE, handle=False)
     calendar(.35, 1.05, ring=(1, 2), marks=((1, 2),), s=1.15)
+
+
+# ---------- Across borders ----------
+@scene('iban-checker')
+def _():
+    with group(-.4, .35, .75, rot=(-14, 0, -4), s=1.3):
+        card(0, 0, c=GREEN)
+    magnifier(.75, -.5, s=1.05, c=ORANGE)
+
+
+@scene('international-phone-number-converter')
+def _():
+    globe(-.45, .4, r=1.0)
+    red, dark = tex('#D9553F', '#B8432F', .35, 3, .1, 60, coat=.5), rubber()
+    with group(.8, -.65, .32, rot=(0, 0, 18)):
+        tube(smooth([(-.72, 0, .3), (-.5, 0, .46), (0, 0, .5), (.5, 0, .46), (.72, 0, .3)], 8, False), .14, red)
+        for s in (-1, 1):
+            cyl(s * .74, 0, .12, .3, .3, red, .08)
+            cyl(s * .74, 0, -.05, .25, .1, dark, .03)
+    tube([(.02 - .85 * i / 240, -.95 - .12 * i / 240 + .1 * math.cos(i * .26), .13 + .1 * math.sin(i * .26)) for i in range(241)], .024, dark)
+
+
+@scene('eu-roaming-data-calculator')
+def _():
+    suitcase(-.6, .45, c='#3E7CB1', s=1.05)
+    phone(.7, -.35, s=1.0)
+    with group(.7, -.44, .3):
+        for i in range(4):
+            box(-.24 + i * .16, 0, .2 + i * .1, .1, .03, .2 + i * .2, tex(GREEN if i < 3 else '#C9D0D5'), .015)
+
+
+@scene('purchasing-power-parity-calculator')
+def _():
+    on_balance(lambda: (stack(-.16, 0, z=.02, n=6, r=.2), stack(.24, -.08, z=.02, n=4, r=.2)), lambda: shopping_bag(0, 0, z=.02, s=.52, c=ORANGE, mark=False), 0, 0)

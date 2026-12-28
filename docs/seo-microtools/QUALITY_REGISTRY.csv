@@ -983,3 +983,7 @@ LA002,early-payment-discount-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,p
 LA003,freight-class-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 LA004,time-until-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
 LA005,time-card-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,none yet,en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+MD001,iban-checker,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+MD002,international-phone-number-converter,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+MD003,eu-roaming-data-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
+MD004,purchasing-power-parity-calculator,HOLD,low,pass,pass,pass,pass,pass,pass,pass,4 questions (en),en,not needed,automated ui-audit on preview by the validation session (TEST_RESULTS.md); owner review pending,pass
