@@ -7,6 +7,7 @@ import {
 } from '../lib/tools-engine/families/mathseq/engines.js';
 import { TOOLS } from '../lib/tools-engine/families/mathseq/tools.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
+import { exampleResults } from '../lib/tools-engine/examples.js';
 
 const code = (fn, input) => {
   try { fn(input); } catch (e) { return [e.code, e.field]; }
@@ -138,6 +139,10 @@ test('clock angle: angle at a time and times for an angle', () => {
   const t = xbClockAngle({ mode: 'times', hour: 3, angle: 90 }).values;
   assert.equal(t.times, '3:00:00 and 3:32:43.6'); // m = 0 and 360/11
   assert.equal(t.exact, '0 min and 32 8/11 min');
+  // The times asked for lead the page, not the 90° typed in (audit of 28 December 2026).
+  const ex = exampleResults(TOOLS().find((x) => x.slug === 'clock-angle-calculator'));
+  assert.equal(ex.find((e) => e.id === 'right-angles').resultText, 'Times with this angle: 3:00:00 and 3:32:43.6');
+  assert.equal(ex.find((e) => e.id === 'quarter-past-three').resultText, 'Angle between the hands: 7.5 °');
   assert.equal(xbClockAngle({ mode: 'times', hour: 3, angle: 0 }).values.times, '3:16:21.8'); // 180/11 min
   assert.equal(xbClockAngle({ mode: 'times', hour: 11, angle: 0 }).values.times, 'none');
   assert.deepEqual(code(xbClockAngle, { mode: 'angle', hour: 24, minute: 0, second: 0 }), ['above_max', 'hour']);
