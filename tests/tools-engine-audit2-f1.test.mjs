@@ -157,3 +157,22 @@ test('gravitational force: an absurd solved distance is also given in a readable
   assert.ok(t.output.stats.some((s) => s.path === 'readableDistance'));
   assert.ok(t.method.some((m) => /light-year = 9,460,730,472,580,800 m/.test(m)));
 });
+
+test('lumber weight: board feet from nominal sizes beside the dressed figure', async () => {
+  const { bpNominalIn } = await import('../lib/tools-engine/families/buildphys/engines.js');
+  // PS 20-20, Table 3: minimum dressed dry size to nominal size, in inches.
+  for (const [dressed, nominal] of [[0.75, 1], [1.5, 2], [3.5, 4], [5.5, 6], [7.25, 8], [9.25, 10], [11.25, 12], [15.25, 16]]) assert.equal(bpNominalIn(dressed), nominal);
+  assert.equal(bpNominalIn(1.6), 1.6); // not a dressed size: counted as entered
+  const t = engineToolBySlug('lumber-weight-calculator');
+  const ten = run('lumber-weight-calculator', { unit: 'us', species: 'douglasFir', moisture: 'dry', pieces: [{ label: 'p1', thick: 1.5, width: 3.5, length: 8, qty: 10 }] }).values;
+  assert.equal(ten.boardFeet.n, 35); // unchanged
+  assert.ok(Math.abs(ten.boardFeetNominal.n - 160 / 3) < 1e-4); // 2 x 4 x 8 / 12 x 10 = 53.33
+  const deck = run('lumber-weight-calculator', { unit: 'us', species: 'loblolly', moisture: 'dry', pieces: [{ label: 'p1', thick: 1.5, width: 7.25, length: 12, qty: 8 }, { label: 'p2', thick: 1.5, width: 5.5, length: 10, qty: 12 }] }).values;
+  assert.equal(deck.boardFeetNominal.n, 248); // 2 x 8 x 12 / 12 x 8 + 2 x 6 x 10 / 12 x 12
+  const metric = run('lumber-weight-calculator', { unit: 'metric', species: 'whiteOak', moisture: 'green', mc: 70, pieces: [{ label: 'p1', thick: 50, width: 200, length: 3, qty: 4 }] }).values;
+  assert.equal(metric.boardFeetNominal, null);
+  const stat = t.output.stats.find((s) => s.path === 'boardFeetNominal');
+  assert.equal(stat.label, 'Board feet (nominal sizes)');
+  assert.ok(t.method.some((m) => /Board feet \(nominal sizes\).*PS 20-20, Table 3/.test(m)));
+  assert.ok(t.sources.some((s) => /PS 20-20/.test(s.name)));
+});
