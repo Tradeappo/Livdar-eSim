@@ -6,8 +6,11 @@
 // written exactly as published: one value per year, from the first year the
 // office publishes to the last full year it has published.
 //
-// Usage: node scripts/tools-engine/cpi-annual.mjs [--check]
+// Usage: node scripts/tools-engine/cpi-annual.mjs [--check] [--only id,id]
 //   --check  downloads everything and lists what would change, writes nothing.
+//   --only   downloads only the series named (ids of SERIES below) and keeps
+//            every other series as stored, for a source that is down or over
+//            its daily limit (the BLS API without a key has one).
 // Behind an HTTPS proxy, Node needs NODE_USE_ENV_PROXY=1 (Node 22.21 or later).
 //
 // Yearly update: from March, when every office has published the yearly
@@ -19,7 +22,7 @@
 // every index has). An office that moves its index to a new base year changes
 // every value of that series: the script stops and says so; the base is then
 // updated in SERIES below and in the index names of the page (`terms`) by hand.
-// About 22 requests a run (BLS answers 10 years per request).
+// About 24 requests a run (BLS answers 10 years per request).
 
 import { writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -216,19 +219,64 @@ async function estat() {
   return out;
 }
 
+// World Bank API v2 (no key), World Development Indicators, indicator
+// FP.CPI.TOTL: the national consumer price index of each country as the
+// International Monetary Fund collects it (International Financial
+// Statistics), yearly, rebased by the World Bank to 2010 = 100; one request
+// for the four countries. Used where the national office cannot be read
+// without a key or a bot check (December 2026: IBGE and BPS behind bot
+// checks, KOSIS and the Bank of Korea with a key, MOSPI with derived values
+// only), and where the OECD prices API answers but its terms page refused
+// reading and the IMF asks for permission for commercial reuse. The script
+// stops when the indicator's own metadata no longer labels it CC BY 4.0 or
+// its base changes.
+const WB_SERIES = 'https://api.worldbank.org/v2/sources/2/series/FP.CPI.TOTL/metadata?format=json';
+const WB_DATA = 'https://api.worldbank.org/v2/country/BRA;IND;IDN;KOR/indicator/FP.CPI.TOTL?format=json&per_page=1000&source=2';
+async function worldBank(cache) {
+  const meta = JSON.parse(await text(WB_SERIES));
+  const field = (id) => (meta.source?.[0]?.concept?.[0]?.variable?.[0]?.metatype || []).find((m) => m.id === id)?.value;
+  if (field('License_Type') !== 'CC BY-4.0') throw new Error(`World Bank FP.CPI.TOTL licence is now ${field('License_Type')}`);
+  if (!/\(2010 = 100\)/.test(field('IndicatorName') || '')) throw new Error(`World Bank FP.CPI.TOTL is now ${field('IndicatorName')}`);
+  const [page, rows] = JSON.parse(await text(WB_DATA));
+  if (page.pages !== 1) throw new Error('World Bank FP.CPI.TOTL answered more than one page');
+  cache.wbUpdated = page.lastupdated;
+  const out = {};
+  for (const r of rows) if (r.value !== null) (out[r.countryiso3code] ||= {})[Number(r.date)] = r.value;
+  return out;
+}
+const WB = {
+  office: 'World Bank, from the International Monetary Fund (IMF)',
+  base: '2010=100', kind: 'level', digits: 6,
+  url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL',
+  licence: 'World Bank Terms of Use for Datasets: Creative Commons Attribution 4.0 (CC BY 4.0); the indicator metadata labels FP.CPI.TOTL License_Type CC BY-4.0',
+  updated: (c) => c.wbUpdated,
+};
+const wbSeries = (id, iso3, country, currency, from) => ({
+  id, ...WB, from, currency, code: `FP.CPI.TOTL ${iso3}`,
+  dataset: `World Development Indicators, Consumer price index (2010 = 100), FP.CPI.TOTL, annual: the national consumer price index from the IMF International Financial Statistics, ${country}`,
+  read: async (c) => (c.wb ||= await worldBank(c))[iso3],
+});
+
 // The series of the calculator, in the order of its index list. `base` of a
 // series with a base year: the script checks that year is 100.
 export const SERIES = [
   { id: 'usCpiU', office: 'U.S. Bureau of Labor Statistics (BLS)', dataset: 'CPI for All Urban Consumers (CPI-U), U.S. city average, all items, not seasonally adjusted, annual average', code: 'CUUR0000SA0', base: '1982-84=100', currency: 'USD', kind: 'level', url: 'https://www.bls.gov/cpi/', licence: 'work of the US Government, not protected by copyright (17 U.S.C. 105)', read: async () => bls() },
+  // Brazil from 1995, the first full year of the real (Lei 9.069/1995, art. 1: the unit since 1 July 1994).
+  wbSeries('brCpi', 'BRA', 'Brazil', 'BRL', 1995),
   { id: 'eaHicp', office: 'Eurostat', dataset: 'HICP annual data (prc_hicp_aind), all-items HICP, annual average index, euro area (changing composition)', code: 'prc_hicp_aind CP00 EA', base: '2015=100', currency: 'EUR', kind: 'level', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en', licence: 'Eurostat copyright notice: reuse for commercial or non-commercial purposes authorised, source acknowledged', read: async (c) => (c.eurostat ||= await eurostat()).EA },
   { id: 'frIpc', office: 'INSEE', dataset: 'Indice annuel des prix à la consommation, base 2025, ensemble des ménages, France, ensemble', code: 'IDBANK 011814639', base: '2025=100', currency: 'EUR', kind: 'level', url: 'https://www.insee.fr/fr/statistiques/serie/011814639', licence: 'Licence Ouverte / Open Licence 2.0 (Etalab): free reuse, commercial included, with the source "Insee" and the update date', read: async () => insee() },
   { id: 'frHicp', office: 'Eurostat', dataset: 'HICP annual data (prc_hicp_aind), all-items HICP, annual average index, France', code: 'prc_hicp_aind CP00 FR', base: '2015=100', currency: 'EUR', kind: 'level', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en', licence: 'Eurostat copyright notice: reuse for commercial or non-commercial purposes authorised, source acknowledged', read: async (c) => (c.eurostat ||= await eurostat()).FR },
   { id: 'deVpi', office: 'Statistisches Bundesamt (Destatis)', dataset: 'Verbraucherpreisindex für Deutschland, Jahresdurchschnitt (Statistischer Bericht Verbraucherpreisindex, Lange Reihen ab 1948; latest years from the table Verbraucherpreisindex und Inflationsrate)', code: 'Statistischer Bericht 5611103, sheet csv-611xx-01', base: '2020=100', currency: 'EUR', kind: 'level', url: 'https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html', licence: 'Destatis copyright notice: reproduction and distribution, also in part, permitted with the source named', read: async (c, stored) => destatis(stored) },
   { id: 'deHicp', office: 'Eurostat', dataset: 'HICP annual data (prc_hicp_aind), all-items HICP, annual average index, Germany', code: 'prc_hicp_aind CP00 DE', base: '2015=100', currency: 'EUR', kind: 'level', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en', licence: 'Eurostat copyright notice: reuse for commercial or non-commercial purposes authorised, source acknowledged', read: async (c) => (c.eurostat ||= await eurostat()).DE },
+  wbSeries('inCpi', 'IND', 'India', 'INR'),
+  // Indonesia from 1966, the first full year of the present rupiah (Penetapan Presiden 27/1965 of 13 December 1965: 1 new rupiah = 1,000 old).
+  wbSeries('idCpi', 'IDN', 'Indonesia', 'IDR', 1966),
   { id: 'itHicp', office: 'Eurostat', dataset: 'HICP annual data (prc_hicp_aind), all-items HICP, annual average index, Italy', code: 'prc_hicp_aind CP00 IT', base: '2015=100', currency: 'EUR', kind: 'level', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en', licence: 'Eurostat copyright notice: reuse for commercial or non-commercial purposes authorised, source acknowledged', read: async (c) => (c.eurostat ||= await eurostat()).IT },
   { id: 'jpCpi', office: 'Statistics Bureau of Japan (e-Stat)', dataset: '2025-base Consumer Price Index, long-term series, annual average, Japan, All items', code: 'item code 0001', base: '2025=100', currency: 'JPY', kind: 'level', url: 'https://www.stat.go.jp/data/cpi/1.html', licence: 'e-Stat terms of use (Government of Japan Standard Terms of Use 2.0, compatible with CC BY 4.0): commercial use permitted; numerical data not subject to copyright', read: async () => estat() },
   { id: 'plCpi', office: 'Statistics Poland (GUS)', dataset: 'Annual price indices of consumer goods and services since 1950, previous year = 100', code: 'Wskaźnik cen towarów i usług konsumpcyjnych, Polska', base: 'previous year=100', currency: 'PLN', kind: 'yoy', url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/', licence: 'stat.gov.pl content under Creative Commons Attribution 4.0 International (CC BY 4.0)', read: async () => gus() },
   { id: 'ptHicp', office: 'Eurostat', dataset: 'HICP annual data (prc_hicp_aind), all-items HICP, annual average index, Portugal', code: 'prc_hicp_aind CP00 PT', base: '2015=100', currency: 'EUR', kind: 'level', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en', licence: 'Eurostat copyright notice: reuse for commercial or non-commercial purposes authorised, source acknowledged', read: async (c) => (c.eurostat ||= await eurostat()).PT },
+  // South Korea from 1963, the first full year of the won (currency reform of 10 June 1962: 1 won = 10 hwan).
+  wbSeries('krCpi', 'KOR', 'South Korea', 'KRW', 1963),
   { id: 'esIpc', office: 'Instituto Nacional de Estadística (INE)', dataset: 'Índice de Precios de Consumo, base 2025, índice general nacional, media anual', code: 'IPC318623 (table 76144)', base: '2025=100', currency: 'EUR', kind: 'level', url: 'https://www.ine.es/jaxiT3/Tabla.htm?t=76144', licence: 'INE legal notice: reuse of INE information, commercial or not, authorised with the source cited', read: async () => ine() },
   { id: 'esHicp', office: 'Eurostat', dataset: 'HICP annual data (prc_hicp_aind), all-items HICP, annual average index, Spain', code: 'prc_hicp_aind CP00 ES', base: '2015=100', currency: 'EUR', kind: 'level', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en', licence: 'Eurostat copyright notice: reuse for commercial or non-commercial purposes authorised, source acknowledged', read: async (c) => (c.eurostat ||= await eurostat()).ES },
   { id: 'ukCpi', office: 'Office for National Statistics (ONS)', dataset: 'CPI index 00: all items, annual average (MM23)', code: 'D7BT', base: '2015=100', currency: 'GBP', kind: 'level', url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23', licence: 'Open Government Licence v3.0', read: async () => ons('d7bt') },
@@ -238,14 +286,15 @@ export const SERIES = [
 // One series as stored: the years it covers and one value per year. A 'yoy'
 // series covers the year before its first value (the start of the chain).
 export function toSeries(meta, byYear, lastFull = LAST_FULL_YEAR) {
-  const years = Object.keys(byYear).map(Number).filter((y) => y <= lastFull).sort((a, b) => a - b);
+  const years = Object.keys(byYear).map(Number).filter((y) => y <= lastFull && !(y < meta.from)).sort((a, b) => a - b);
   if (!years.length) throw new Error(`${meta.id}: no values`);
   for (let i = 1; i < years.length; i++) if (years[i] !== years[i - 1] + 1) throw new Error(`${meta.id}: ${years[i - 1] + 1} missing`);
   const values = years.map((y) => byYear[y]);
   if (values.some((v) => !Number.isFinite(v) || v <= 0)) throw new Error(`${meta.id}: a value is not a positive number`);
   const baseYear = (meta.base.match(/^(\d{4})=100$/) || [])[1];
-  if (baseYear && byYear[baseYear] !== 100) throw new Error(`${meta.id}: ${baseYear} is ${byYear[baseYear]}, not 100: the office changed the base`);
-  const { read, ...rest } = meta;
+  // A series the World Bank rebased can read 99.9999999999999 in its base year.
+  if (baseYear && !(Math.abs(byYear[baseYear] - 100) < 1e-9)) throw new Error(`${meta.id}: ${baseYear} is ${byYear[baseYear]}, not 100: the office changed the base`);
+  const { read, from, updated, ...rest } = meta;
   return { ...rest, first: meta.kind === 'yoy' ? years[0] - 1 : years[0], last: years[years.length - 1], values };
 }
 
@@ -258,6 +307,9 @@ export function render(series, date) {
     `      code: ${q(s.code)}, base: ${q(s.base)}, currency: ${q(s.currency)}, kind: ${q(s.kind)},`,
     `      url: ${q(s.url)},`,
     `      licence: ${q(s.licence)},`,
+    ...(s.retrieved ? [`      retrieved: ${q(s.retrieved)},`] : []),
+    ...(s.updated ? [`      updated: ${q(s.updated)},`] : []),
+    ...(s.digits ? [`      digits: ${s.digits},`] : []),
     `      first: ${s.first}, last: ${s.last},`,
     `      values: [${s.values.join(', ')}],`,
     '    },',
@@ -275,6 +327,10 @@ export function render(series, date) {
 // - kind 'yoy': the yearly average against the year before (previous year =
 //   100), as Statistics Poland publishes it; values[0] is for the year after
 //   first, and the engine chains the values from first.
+// A series downloaded on its own (--only) names its date (retrieved). A
+// series from the World Bank also gives the date the World Bank last updated
+// the indicator (updated) and the significant digits the page shows of its
+// index (digits); the ratio uses the values as published.
 // Yearly update: see the header of the script.
 export const CPI_ANNUAL = {
   downloaded: '${date}',
@@ -293,13 +349,24 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const start = s.kind === 'yoy' ? s.first + 1 : s.first;
     return Object.fromEntries(s.values.map((v, i) => [start + i, v]));
   };
+  const date = new Date().toISOString().slice(0, 10);
+  // --only id,id: download those series and keep every other one as stored;
+  // a series downloaded this way names its own date (retrieved), and the
+  // module keeps the date of the last full run (downloaded).
+  const onlyAt = process.argv.indexOf('--only');
+  const only = onlyAt > 0 ? process.argv[onlyAt + 1].split(',') : null;
+  if (only) for (const id of only) if (!SERIES.some((m) => m.id === id)) throw new Error(`--only: no series ${id}`);
   const cache = {};
   const series = [];
   for (const meta of SERIES) {
-    series.push(toSeries(meta, await meta.read(cache, storedByYear(meta.id))));
-    console.log(`${meta.id}: ${series.at(-1).first} to ${series.at(-1).last}`);
+    const keep = only && !only.includes(meta.id);
+    if (keep && !stored?.series?.[meta.id]) throw new Error(`${meta.id} is not stored yet: include it in --only`);
+    const s = keep
+      ? { ...toSeries(meta, storedByYear(meta.id)), ...Object.fromEntries(['updated', 'retrieved'].filter((k) => stored.series[meta.id][k]).map((k) => [k, stored.series[meta.id][k]])) }
+      : { ...toSeries(meta, await meta.read(cache, storedByYear(meta.id))), ...(meta.updated ? { updated: meta.updated(cache) } : {}), ...(only ? { retrieved: date } : {}) };
+    series.push(s);
+    console.log(`${meta.id}: ${s.first} to ${s.last}${keep ? ' (kept as stored)' : ''}`);
   }
-  const date = new Date().toISOString().slice(0, 10);
   if (process.argv.includes('--check')) {
     let changes = 0;
     for (const s of series) {
@@ -312,6 +379,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(changes ? `${changes} values would change` : 'cpi-annual.js is current');
     process.exit(0);
   }
-  writeFileSync(OUT, render(series, date));
+  writeFileSync(OUT, render(series, only ? stored.downloaded : date));
   console.log(`written ${OUT}`);
 }

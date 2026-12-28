@@ -204,7 +204,8 @@ test('inflation: the result is in the currency of the index, the euro and złoty
   const want = {
     de: 'Gleiche Kaufkraft im Zieljahr: 1.560,82 €', es: 'Mismo poder adquisitivo en el año final: 1665,67 €',
     pl: 'Ta sama siła nabywcza w roku końcowym: 4043,52 zł', fr: 'Même pouvoir d\'achat l\'année d\'arrivée : 1 460,71 €',
-    pt: 'Mesmo poder de compra no ano final: US$ 2.463,22', id: 'Daya beli yang sama pada tahun akhir: US$2.463,22',
+    // Brazil and Indonesia by their own index (World Bank series, worked out by hand in the test below).
+    pt: 'Mesmo poder de compra no ano final: R$ 2.946,99', id: 'Daya beli yang sama pada tahun akhir: Rp 3.999.601',
   };
   for (const lang of LANGS) {
     const e = exampleResults(localizeTool(EN, lang), null).find((x) => x.id === 'past');
@@ -214,8 +215,8 @@ test('inflation: the result is in the currency of the index, the euro and złoty
 
 test('inflation: each page opens Past prices on the index its readers know', () => {
   const idx = (lang) => (lang === 'en' ? EN : localizeTool(EN, lang)).inputs.find((f) => f.name === 'index').default;
-  // Brazil (IPCA) and Indonesia are not in the list: their pages fall back to the first index.
-  assert.deepEqual(['en', ...LANGS].map(idx), ['usCpiU', 'deVpi', 'esIpc', 'plCpi', 'usCpiU', 'frIpc', 'usCpiU']);
+  // The Portuguese page (Brazil) and the Indonesian page open on their own country's index.
+  assert.deepEqual(['en', ...LANGS].map(idx), ['usCpiU', 'deVpi', 'esIpc', 'plCpi', 'brCpi', 'frIpc', 'idCpi']);
   assert.equal(EN.inputs.find((f) => f.name === 'index').options[0].value, 'usCpiU');
   // The default To year is the last year every index has (2025 when the data were read).
   assert.equal(EN.inputs.find((f) => f.name === 'toYear').default, 2025);
@@ -238,14 +239,15 @@ test('inflation: each mode shows only its own inputs, and a hidden input changes
 
 test('inflation: the data module is small, dated, as published and loaded only through the tool', () => {
   const series = Object.entries(CPI_ANNUAL.series);
-  assert.equal(series.length, 14);
+  assert.equal(series.length, 18);
   assert.match(CPI_ANNUAL.downloaded, /^\d{4}-\d{2}-\d{2}$/);
   for (const [id, s] of series) {
     assert.equal(s.values.length, s.kind === 'yoy' ? s.last - s.first : s.last - s.first + 1, id);
     assert.equal(s.last, 2025, id);
     for (const k of ['office', 'dataset', 'code', 'base', 'currency', 'url', 'licence']) assert.ok(s[k], `${id} ${k}`);
     const base = (s.base.match(/^(\d{4})=100$/) || [])[1];
-    if (base) assert.equal(s.values[base - s.first], 100, `${id} base`);
+    // A World Bank series reads 99.9999999999999 in its base year (Indonesia, 2010).
+    if (base) assert.ok(Math.abs(s.values[base - s.first] - 100) < 1e-9, `${id} base`);
   }
   // Spot values against the publications: BLS 1913 9.9 and 2025 321.943; Destatis 1991 61.9 and
   // 2025 121.9; e-Stat 1970 27.6; ONS CPI 1988 49.6; GUS 1950 107.5 and 2025 103.6.
@@ -280,9 +282,9 @@ test('inflation: sources registered, page text and questions say what Past price
     const s = ENGINE_SOURCES[id];
     assert.ok(s, id);
     assert.deepEqual([s.commercialReuse, s.cost, s.state], [true, 0, 'built'], id);
-    assert.match(s.refresh, /2026-12-27/, id);
+    assert.match(s.refresh, id === 'worldBankCpi' ? /2026-12-28/ : /2026-12-27/, id);
   }
-  assert.deepEqual(EN.sourceIds, ['blsCpiU', 'eurostatHicpAind', 'inseeIpc', 'destatisVpi', 'estatCpiJapan', 'gusCpi', 'ineIpc', 'onsCpi']);
+  assert.deepEqual(EN.sourceIds, ['blsCpiU', 'eurostatHicpAind', 'inseeIpc', 'destatisVpi', 'estatCpiJapan', 'gusCpi', 'ineIpc', 'onsCpi', 'worldBankCpi']);
   assert.match(EN.answer, /yearly average index of a statistics office/);
   assert.match(EN.limits.join(' '), /household's own inflation differs/);
   assert.match(EN.limits.join(' '), /no year is extrapolated/);
@@ -304,4 +306,58 @@ test('inflation: sources registered, page text and questions say what Past price
   assert.match(localizeTool(EN, 'es').answer, /IPC del INE/);
   assert.match(localizeTool(EN, 'pl').answer, /GUS/);
   assert.doesNotMatch(localizeTool(EN, 'fr').answer, /n'intègre aucune série/);
+});
+
+test('inflation: Brazil, India, Indonesia and South Korea by the World Bank series of the national CPI, worked out by hand', () => {
+  // World Bank API v2, FP.CPI.TOTL (2010 = 100), read 2026-12-28 (indicator last updated 2026-12-16):
+  // Brazil 2005 79.5436673306745, 2025 234.414252669967. 234.414252669967 / 79.5436673306745
+  // = 2.946988246034384 -> 1,000 reais of 2005 = 2,946.99 reais of 2025; prices up 194.7%;
+  // 2.946988246^(1/20) = e^(1.080784 / 20) = 1.055526 -> 5.55% a year. The index is shown to 6
+  // significant digits: 79.5437 and 234.414. (The OECD prices API, 2015 = 100, gives the same
+  // ratio to 7 digits: 169.3884 / 57.47848 = 2.946988.)
+  let v = past({ index: 'brCpi', fromYear: 2005, toYear: 2025 });
+  assert.deepEqual([v.pastResult, v.pastChangePct, v.pastAvgPct, v.fromIndex.n, v.toIndex.n, v.currency], [2946.99, 194.7, 5.55, 79.5437, 234.414, 'BRL']);
+  assert.equal(v.rows.length, 21);
+  // India 1990 22.9490075793462, 2025 233.063138328863: ratio 10.155695732 -> 10,155.70 rupees;
+  // 915.6%; 10.155695732^(1/35) = e^(2.318035 / 35) = 1.068472 -> 6.85%.
+  v = past({ index: 'inCpi', fromYear: 1990, toYear: 2025 });
+  assert.deepEqual([v.pastResult, v.pastChangePct, v.pastAvgPct, v.fromIndex.n, v.toIndex.n, v.currency], [10155.7, 915.6, 6.85, 22.949, 233.063, 'INR']);
+  // South Korea 1990 44.5510346637439, 2025 135.002199769989: ratio 3.030282030 -> 3,030.28 won;
+  // 203.0%; e^(1.108656 / 35) = 1.032183 -> 3.22%.
+  v = past({ index: 'krCpi', fromYear: 1990, toYear: 2025 });
+  assert.deepEqual([v.pastResult, v.pastChangePct, v.pastAvgPct, v.currency], [3030.28, 203, 3.22, 'KRW']);
+  // Indonesia 2000 44.0160374374209, 2025 176.046565851866: ratio 3.999600512 -> 1,000,000 rupiah
+  // of 2000 = 3,999,600.51 rupiah of 2025; 300.0%; e^(1.386194 / 25) = 1.057014 -> 5.70%.
+  v = past({ index: 'idCpi', fromYear: 2000, toYear: 2025, amount: 1000000 });
+  assert.deepEqual([v.pastResult, v.pastChangePct, v.pastAvgPct, v.currency], [3999600.51, 300, 5.7, 'IDR']);
+  // Each series starts in the first full year of the present currency: the real from 1 July 1994,
+  // the won from 10 June 1962, the rupiah of 13 December 1965; India from the first World Bank year.
+  const err = (over) => { const r = run(EN, { mode: 'past', ...over }); return [r.ok, r.errorCode, r.field]; };
+  assert.deepEqual(['brCpi', 'krCpi', 'idCpi', 'inCpi'].map((index) => CPI_ANNUAL.series[index].first), [1995, 1963, 1966, 1960]);
+  for (const [index, y] of [['brCpi', 1994], ['krCpi', 1962], ['idCpi', 1965], ['inCpi', 1959]]) assert.deepEqual(err({ index, fromYear: y }), [false, 'index_year_before_start', 'fromYear'], index);
+  // The source, licence and dates are in the data module, the source registry and the page.
+  for (const id of ['brCpi', 'inCpi', 'idCpi', 'krCpi']) {
+    const s = CPI_ANNUAL.series[id];
+    assert.deepEqual([s.base, s.kind, s.digits, s.last, s.retrieved, s.updated, s.url], ['2010=100', 'level', 6, 2025, '2026-12-28', '2026-12-16', 'https://data.worldbank.org/indicator/FP.CPI.TOTL'], id);
+    assert.match(s.licence, /CC BY 4\.0/, id);
+    assert.ok(EN.terms[id] && EN.inputs.find((f) => f.name === 'index').options.some((o) => o.value === id), id);
+  }
+  assert.match(ENGINE_SOURCES.worldBankCpi.licence, /License_Type CC BY-4\.0/);
+  assert.match(EN.method[3], /India CPI 1960; South Korea CPI 1963, the first full year of the won; Indonesia CPI 1966/);
+  assert.match(EN.method[4], /FP\.CPI\.TOTL/);
+  assert.ok(EN.sources.some((s) => s.url === 'https://data.worldbank.org/indicator/FP.CPI.TOTL'));
+  // The Brazilian and Indonesian pages say it in their language, and no page says the index is missing.
+  for (const lang of LANGS) {
+    const t = localizeTool(EN, lang);
+    for (const id of ['brCpi', 'inCpi', 'idCpi', 'krCpi']) {
+      assert.notEqual(t.inputs.find((f) => f.name === 'index').options.find((o) => o.value === id).label, EN.inputs.find((f) => f.name === 'index').options.find((o) => o.value === id).label, `${lang} ${id}`);
+      assert.ok(t.terms[id] && t.terms[id] !== EN.terms[id], `${lang} ${id}`);
+    }
+    assert.match(t.method[3], /1960\D[^]*1963\D[^]*1966\D[^]*1995/, lang);
+    assert.match(t.method[4], /FP\.CPI\.TOTL/, lang);
+    const all = [t.answer, ...t.limits, ...FAQ_L10N[lang][SLUG].map((x) => x.a)].join(' ');
+    assert.ok(!/IPCA do IBGE ainda|BPS belum ada/.test(all), lang);
+  }
+  assert.match(FAQ_L10N.pt[SLUG][3].a, /R\$ 1\.000 em 2005 custava R\$ 2\.946,99 em 2025/);
+  assert.match(FAQ_L10N.id[SLUG][3].a, /Rp1\.000\.000 pada 2000 berharga Rp3\.999\.601 pada 2025/);
 });

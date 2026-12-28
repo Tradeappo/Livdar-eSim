@@ -234,7 +234,7 @@ const OPTION_WORDS = {
   // Going to bed at 23:00 states the bedtime mode.
   'sleep-cycle-calculator': { sleepAt: ['bed', 'Bett', 'acuest', 'spać', 'deita', 'coucher', '잠자리'] },
   // An official consumer price index is named by its statistics office.
-  'inflation-calculator': { deVpi: ['Destatis'], esIpc: ['INE'], plCpi: ['GUS'], frIpc: ['Insee'] },
+  'inflation-calculator': { deVpi: ['Destatis'], esIpc: ['INE'], plCpi: ['GUS'], frIpc: ['Insee'], brCpi: ['IPC do Brasil'], idCpi: ['IHK Indonesia'] },
 };
 const escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -329,6 +329,8 @@ const STATED = [
   ['es', 'inflation-calculator', 3, [{ mode: 'past', index: 'esIpc', fromYear: 2002, toYear: 2025 }]],
   ['pl', 'inflation-calculator', 3, [{ mode: 'past', index: 'plCpi', fromYear: 1995, toYear: 2025 }]],
   ['fr', 'inflation-calculator', 3, [{ mode: 'past', index: 'frIpc', fromYear: 2002, toYear: 2025 }]],
+  ['pt', 'inflation-calculator', 3, [{ mode: 'past', index: 'brCpi', fromYear: 2005, toYear: 2025 }]],
+  ['id', 'inflation-calculator', 3, [{ mode: 'past', index: 'idCpi', fromYear: 2000, toYear: 2025, amount: 1000000 }]],
   // Loans: an extra monthly payment, a 0 % loan, and the page's car loan example
   // where the market's defaults differ.
   [['en', 'de', 'es', 'pl', 'pt', 'fr', 'it'], 'loan-calculator', 1, [{ extraMonthly: 100 }]],
