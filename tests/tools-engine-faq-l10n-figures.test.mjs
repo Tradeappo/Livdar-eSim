@@ -343,7 +343,7 @@ const STATED = [
   ['id', 'loan-calculator', 1, [{ amount: 200000000, ratePct: 7, years: 5, extraMonthly: 1000000 }]],
   ['id', 'loan-calculator', 3, [{ amount: 200000000, ratePct: 0, years: 5 }]],
   // Rents, bills, shared trips and pay: the other amounts the answers state.
-  [['en', 'de'], 'rent-increase-calculator', 1, [{ mode: 'amount', change: 1260 }]],
+  [['en', 'de'], 'rent-increase-calculator', 1, [{ mode: 'amount', newRent: 1260 }]],
   [['en', 'de', 'pt'], 'electricity-cost-calculator', 0, [{ kwh: 250, fixedFee: 0.4 }]],
   [['en', 'de', 'pt'], 'electricity-cost-calculator', 1, [{ kwh: 250, fixedFee: 0.4 }]],
   ['pl', 'electricity-cost-calculator', 0, [{ kwh: 250, fixedFee: 1 }]],

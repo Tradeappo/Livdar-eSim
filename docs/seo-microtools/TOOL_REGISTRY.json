@@ -484,6 +484,11 @@
           "advanced": false
         },
         {
+          "name": "newPay",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -573,6 +578,11 @@
         },
         {
           "name": "change",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newRent",
           "type": "number",
           "advanced": false
         },

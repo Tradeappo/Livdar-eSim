@@ -13,7 +13,7 @@ import { absolute } from '../../../lib/routes.js';
 
 export default function EmbedToolPage({ slug }) {
   const tool = engineToolBySlug(slug);
-  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool), null);
+  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool), null, 'en');
   const href = absolute(toolPath(slug));
   return (
     <main className="tk tk-embed" id="main">
