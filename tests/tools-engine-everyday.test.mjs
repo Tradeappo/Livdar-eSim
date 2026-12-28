@@ -201,6 +201,11 @@ test('batch 10: 24 hour clock, pace and Riegel, home affordability', () => {
   const h = v(e.homeAffordability({ income: 90000, debts: 400, down: 40000, ratePct: 6.5, years: 30 }));
   close(h.payment, 2100); close(h.principalInterest + h.taxIns, 2100, 0.02); close(h.price, 310781.48, 0.05);
   assert.throws(() => e.homeAffordability({ income: 10000, debts: 2000, down: 0, ratePct: 6, years: 30 }), /below_min/);
+  // A down payment whose tax and insurance alone exceed the budget: no loan,
+  // and the price stops where tax and insurance equal the 2,100 budget.
+  const big = v(e.homeAffordability({ income: 90000, debts: 400, down: 2000000, ratePct: 6.5, years: 30 }));
+  close(big.loan, 0); close(big.price, 1680000); close(big.taxIns, 2100); close(big.payment, 2100);
+  assert.ok(big.table.every((row) => Math.abs(row.price - 1680000) < 0.01));
 });
 
 test('batch 10 tools pass the gate and run their examples', () => {
