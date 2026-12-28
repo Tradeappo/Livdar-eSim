@@ -31,6 +31,7 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, StandIn, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { labelInState } from '../../../lib/tools-engine/mode-labels.js';
 import { ENGINE_WIDGETS } from './widgets.jsx';
 import { figureModel } from '../../../lib/tools-engine/figure.js';
 import { toneSchedule, TONE_HZ, TONE_RAMP, TONE_DELAY_MS } from '../../../lib/tools-engine/tones.js';
@@ -787,8 +788,9 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // list of them must all hold, and `{ any: [...] }` holds when one of its
   // alternatives does (see isShown in form-state.js).
   const shown = (f) => isShown(f, state);
-  const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
-  const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
+  // A label that follows a mode (`modeLabels`, lib/tools-engine/mode-labels.js) takes the words of the mode chosen.
+  const basic = tool.inputs.filter((f) => !f.advanced && shown(f)).map((f) => labelInState(f, state));
+  const advanced = tool.inputs.filter((f) => f.advanced && shown(f)).map((f) => labelInState(f, state));
   // A list, a time zone or a select with a long option takes both columns of
   // the form; the field left alone in the row before it takes the whole row too
   // (form-layout.js). Counted on the fields shown in this state; the whole-row

@@ -166,7 +166,8 @@ test('form layout: no tool leaves a row half empty before a whole-row item, in a
 test('form layout: EngineTool marks the list and the cells, the CSS widens them, nothing moves', () => {
   // Counted on the inputs shown in this state, so a field hidden by showWhen does not count.
   assert.match(src, /import \{ afterLoneField, isLongText, rowSpans, takesWholeRow \} from '\.\.\/\.\.\/\.\.\/lib\/tools-engine\/form-layout\.js';/);
-  assert.match(src, /const basic = tool\.inputs\.filter\(\(f\) => !f\.advanced && shown\(f\)\);/);
+  // Each shown input takes the label of the mode chosen (modeLabels, lib/tools-engine/mode-labels.js).
+  assert.match(src, /const basic = tool\.inputs\.filter\(\(f\) => !f\.advanced && shown\(f\)\)\.map\(\(f\) => labelInState\(f, state\)\);/);
   assert.match(src, /const afterLone = afterLoneField\(basic\);/);
   // A select with a long option, or a time zone, is marked too: tk-wide, and tk-after-lone after a field alone.
   assert.match(src, /<Input key=\{f\.name\} [^>]*wide=\{!f\.advanced && takesWholeRow\(f\)\} afterLone=\{afterLone\.has\(f\.name\)\} \/>/);
