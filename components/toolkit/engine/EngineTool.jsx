@@ -16,6 +16,7 @@ import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.j
 import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
 import { afterLoneField, isLongText, rowSpans, takesWholeRow } from '../../../lib/tools-engine/form-layout.js';
 import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
+import { withAirportNames } from '../../../lib/tools-engine/airport-names.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
 import { pushEvent } from '../../../lib/analytics.js';
@@ -54,16 +55,19 @@ function strings(l10n) {
   return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
 }
 
-// The place file is fetched once per page, only by tools that need it.
-let placesPromise = null;
-function loadPlaces() {
-  if (!placesPromise) {
-    placesPromise = fetch(toolkitPublic('data/places.json'))
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(placeIndex)
-      .catch((e) => { placesPromise = null; throw e; });
+// The place file is fetched once per page, only by tools that need it; a
+// tool that lists the page's language in `placeNames` also fetches the
+// airport names in that language (public/toolkit/data/airport-names-<lang>.json).
+const placesPromises = {};
+const getJson = (file) => fetch(toolkitPublic(file)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+function loadPlaces(namesLang = null) {
+  const key = namesLang || '';
+  if (!placesPromises[key]) {
+    placesPromises[key] = Promise.all([getJson('data/places.json'), namesLang ? getJson(`data/airport-names-${namesLang}.json`) : null])
+      .then(([compact, names]) => withAirportNames(placeIndex(compact), names?.names))
+      .catch((e) => { delete placesPromises[key]; throw e; });
   }
-  return placesPromise;
+  return placesPromises[key];
 }
 
 function zoneList() {
@@ -736,7 +740,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     setSettled(true);
     if (tool.inputs.some((f) => f.type === 'zone')) setZones(zoneList());
     if (tool.needsPlaces) {
-      loadPlaces().then((idx) => {
+      loadPlaces(lang && tool.placeNames?.includes(lang) ? lang : null).then((idx) => {
         setPlaces(idx);
         const fromLink = prefillFromQuery(tool, params, { places: idx }).values;
         if (Object.keys(fromLink).length) { setState((s) => ({ ...s, ...toState(tool, { ...defaults, ...fromLink }) })); setFormKey((k) => k + 1); }

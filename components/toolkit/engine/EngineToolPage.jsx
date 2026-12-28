@@ -24,6 +24,7 @@ import { resultFor } from '../../../lib/tools-engine/run.js';
 import { engineFunction } from '../../../lib/tools-engine/engines/index.js';
 import { staticState } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
+import { withAirportNames } from '../../../lib/tools-engine/airport-names.js';
 import LanguageLinks from '../LanguageLinks.jsx';
 import { toolPageJsonLd } from '../../../lib/toolkit/schema.js';
 import { faqFor } from '../../../lib/tools-engine/faq.js';
@@ -42,10 +43,14 @@ const CTA = {
   walkingTour: { path: '/walking-tour', label: 'Watch walking tours', line: 'Street-level video of the cities in LIVDAR.' },
 };
 
-let placesCache = null;
-function places() {
-  if (!placesCache) placesCache = placeIndex(JSON.parse(readFileSync(path.join(process.cwd(), 'public/toolkit/data/places.json'), 'utf8')));
-  return placesCache;
+// The place index, with the airport names of the page's language for a tool
+// that lists it in `placeNames` (as the browser loads it, EngineTool.jsx).
+const placesCache = {};
+const readData = (file) => JSON.parse(readFileSync(path.join(process.cwd(), 'public/toolkit/data', file), 'utf8'));
+function places(namesLang = null) {
+  const key = namesLang || '';
+  if (!placesCache[key]) placesCache[key] = withAirportNames(placeIndex(readData('places.json')), namesLang ? readData(`airport-names-${namesLang}.json`).names : null);
+  return placesCache[key];
 }
 
 function Fold({ id, title, children }) {
@@ -86,7 +91,7 @@ export default function EngineToolPage({ slug, lang }) {
   // The first result, rendered by the server: the browser shows it until the
   // engines of the tool's family have loaded (lib/tools-engine/engine-client.js).
   const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null);
-  const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
+  const examples = exampleResults(tool, tool.needsPlaces ? places(local && tool.placeNames?.includes(lang) ? lang : null) : null).filter((e) => e.ok);
   const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
   const related = local ? [] : relatedSlugs(base).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean).slice(0, RELATED_SHOWN);
