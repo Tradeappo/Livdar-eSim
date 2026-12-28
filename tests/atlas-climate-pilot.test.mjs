@@ -37,7 +37,7 @@ test('titles and descriptions fit and are unique', () => {
 });
 
 test('no leftover of the old source or a broken value', () => {
-  for (const { slug, after } of rows) assert.doesNotMatch(modelText(after.model), /NASA POWER|undefined|NaN|null|—/, slug);
+  for (const { slug, after } of rows) assert.doesNotMatch(modelText(after.model), /NASA POWER|undefined|NaN|null|\u2014/, slug);
 });
 
 test('two pages in one language share less than a quarter of their text', () => {

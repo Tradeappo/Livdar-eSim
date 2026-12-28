@@ -36,8 +36,8 @@ const UI = {
   en: {
     facts: ['Warmest month', 'Coolest month', 'Wettest month', 'Rain in a year'],
     head: ['Month', 'Average °C', 'Rain', 'Daylight'], temp: 'Average temperature (°C)', rain: 'Rainfall (mm)',
-    caption: (c) => `${c} in numbers`, note: 'Measured at a weather station, 1991–2020.',
-    method: (s, d, h) => `Temperature and rain are 1991–2020 averages from ${s} weather station (${h} m above sea level, ${d} km from the city centre). Daylight is calculated from latitude.`,
+    caption: (c) => `${c} in numbers`, note: 'Measured at a weather station, 1991 to 2020.',
+    method: (s, d, h) => `Temperature and rain are 1991 to 2020 averages from ${s} weather station (${h} m above sea level, ${d} km from the city centre). Daylight is calculated from latitude.`,
     credit: 'Based on station normals from the Japan Meteorological Agency (Tokyo Climate Center), compiled from NOAA GHCN-Monthly and national weather services.',
     methodH: 'Where the figures come from', alt: (c, x) => `${x}, ${c}, by month. Values are in the table below.`,
   },

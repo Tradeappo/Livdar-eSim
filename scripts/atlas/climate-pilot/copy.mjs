@@ -20,7 +20,7 @@ export const COPY = {
     faq: [
       { q: 'Which is the coldest month in Hyderabad?', a: `December, at ${T(12)} °C on average. January is ${T(1)} °C, so the two feel much the same.` },
       { q: 'What is the temperature in Hyderabad in January?', a: `${T(1)} °C on average across day and night, with ${R(1)} mm of rain in the whole month.` },
-      { q: 'Does this page show the temperature right now?', a: 'No. These are 1991–2020 averages, useful for choosing dates. For today, check a live forecast from the India Meteorological Department.' },
+      { q: 'Does this page show the temperature right now?', a: 'No. These are 1991 to 2020 averages, useful for choosing dates. For today, check a live forecast from the India Meteorological Department.' },
     ],
   }),
   pune: ({ T, R, SUM, SHARE, YEAR }) => ({
