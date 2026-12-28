@@ -139,3 +139,21 @@ test('weeks in a year: the table stops at 9999, the last year accepted', () => {
   assert.deepEqual(years(2027), [2027, 2028, 2029, 2030, 2031, 2032]);
   assert.equal(field('weeks-in-a-year', 'year').max, 9999);
 });
+
+test('gravitational force: an absurd solved distance is also given in a readable unit', () => {
+  const t = engineToolBySlug('gravitational-force-calculator');
+  const solve = (dUnit, m1, m1Unit) => run('gravitational-force-calculator', { pair: 'custom', find: 'distance', m1, m1Unit, m2: m1, m2Unit: m1Unit, force: 0.000001, fUnit: 'n', dUnit }).values;
+  // Two suns pulling with 1 µN: 1.6245 x 10^28 m.
+  const far = solve('au', 1, 'sun');
+  assert.equal(far.result.u, 'au'); // the chosen unit stays
+  assert.ok(far.result.n > 1e17);
+  assert.equal(far.readableDistance.u, 'light-years');
+  assert.ok(Math.abs(far.readableDistance.n * 9460730472580800 - far.result.n * 149597870700) / (far.result.n * 149597870700) < 1e-5);
+  // Two 1,000 kg masses with 1 µN, asked in au: 8.17 m.
+  const near = solve('au', 1000, 'kg');
+  assert.deepEqual([near.readableDistance.u, Math.round(near.readableDistance.n * 100) / 100], ['m', 8.17]);
+  // A sensible value in the chosen unit gets no second line.
+  assert.equal(solve('m', 1000, 'kg').readableDistance, null);
+  assert.ok(t.output.stats.some((s) => s.path === 'readableDistance'));
+  assert.ok(t.method.some((m) => /light-year = 9,460,730,472,580,800 m/.test(m)));
+});
