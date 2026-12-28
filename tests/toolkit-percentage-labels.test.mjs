@@ -58,5 +58,5 @@ test('percentage: every localized page has its own word for each field in each q
 
 test('percentage: the form draws the labels of the mode it is in', () => {
   const src = readFileSync(new URL('../components/toolkit/engine/EngineTool.jsx', import.meta.url), 'utf8');
-  assert.match(src, /filter\(\(f\) => !f\.advanced && shown\(f\)\)\.map\(\(f\) => labelInState\(f, state\)\)/);
+  assert.match(src, /filter\(\(f\) => !f\.advanced && shown\(f\)\)\.map\(\(f\) => labelInState\(f, state, t\.lang\)\)/);
 });

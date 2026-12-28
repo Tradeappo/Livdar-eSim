@@ -7,8 +7,8 @@ import assert from 'node:assert/strict';
 
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { runTool } from '../lib/tools-engine/run.js';
-import { formatValue, pick } from '../lib/tools-engine/format.js';
-import { labelInState, moneySymbol } from '../lib/tools-engine/mode-labels.js';
+import { formatValue, pick, currencySymbol } from '../lib/tools-engine/format.js';
+import { labelInState } from '../lib/tools-engine/mode-labels.js';
 import { localizeTool, LOCALIZED_PAGES } from '../lib/tools-engine/i18n/index.js';
 import { TM } from '../lib/tools-engine/i18n/tm/index.js';
 
@@ -64,11 +64,36 @@ test('electricity cost: the price per kWh names the currency chosen', () => {
   assert.equal(labelInState(tariff, { currency: 'USD' }).suffix, 'US$/kWh');
   assert.equal(labelInState(tariff, { currency: 'EUR' }).suffix, '€/kWh');
   assert.equal(labelInState(tariff, { currency: 'GBP' }).suffix, '£/kWh');
-  assert.equal(moneySymbol('JPY'), 'JP¥');
-  // Localized pages keep the unit (the symbol is the same in every language).
+  assert.equal(currencySymbol('JPY'), 'JP¥');
+  // Localized pages keep the unit (the euro sign is the same in every language).
   for (const p of LOCALIZED_PAGES.filter((x) => x.enSlug === 'electricity-cost-calculator')) {
-    assert.equal(labelInState(localizeTool(tool, p.lang).inputs.find((f) => f.name === 'tariff'), { currency: 'EUR' }).suffix, '€/kWh', p.lang);
+    assert.equal(labelInState(localizeTool(tool, p.lang).inputs.find((f) => f.name === 'tariff'), { currency: 'EUR' }, p.lang).suffix, '€/kWh', p.lang);
   }
+});
+
+test('electricity cost: the unit writes the currency as the result does, in the page language', () => {
+  const tool = engineToolBySlug('electricity-cost-calculator');
+  const input = { mode: 'kwh', kwh: 250, tariff: 0.28, days: 30, fixedFee: 0 };
+  // The symbol in the unit is the one in the result's amount, for every currency and language.
+  const langs = [undefined, ...new Set(LOCALIZED_PAGES.filter((x) => x.enSlug === 'electricity-cost-calculator').map((x) => x.lang))];
+  assert.ok(langs.length >= 2);
+  for (const lang of langs) {
+    for (const currency of ['USD', 'EUR', 'GBP', 'JPY', 'IDR', 'PLN', 'KRW', 'BRL', 'CAD', 'CHF', 'INR']) {
+      const t = lang ? localizeTool(tool, lang) : tool;
+      const suffix = labelInState(t.inputs.find((f) => f.name === 'tariff'), { ...input, currency }, lang).suffix;
+      const sym = suffix.replace(/\/kWh$/, '');
+      assert.ok(sym && sym !== suffix, `${lang} ${currency}: ${suffix}`);
+      const amount = formatValue('money', 70, { currency, ...(lang ? { locale: lang } : {}) });
+      assert.ok(amount.includes(sym), `${lang || 'en'} ${currency}: unit ${suffix}, result ${amount}`);
+    }
+  }
+  // The three the review found: the result writes ￥, Rp and zł, and so does the unit.
+  assert.equal(currencySymbol('JPY', 'ja'), '￥');
+  assert.equal(currencySymbol('IDR', 'id'), 'Rp');
+  assert.equal(currencySymbol('PLN', 'pl'), 'zł');
+  assert.equal(currencySymbol('USD'), 'US$');
+  assert.equal(currencySymbol('XQQ'), 'XQQ', 'a code Intl does not know is written as the code');
+  assert.equal(currencySymbol(''), '');
   // The answer does not change.
   assert.equal(runTool(tool, { mode: 'kwh', kwh: 250, tariff: 0.28, days: 30, fixedFee: 0, currency: 'USD' }, {}).values.total, 70);
 });
