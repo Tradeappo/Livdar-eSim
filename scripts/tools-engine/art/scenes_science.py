@@ -33,11 +33,11 @@ def _():
     a, b = 1.2, .9
     c = math.hypot(a, b)
     with group(-.25, 0, .95):
-        shape([(0, 0), (a, 0), (0, b)], .3, plastic(YELLOW), .02)
-        shape([(0, -a - .04), (a, -a - .04), (a, -.04), (0, -.04)], .3, plastic(BLUE), .02)
-        shape([(-b - .04, 0), (-.04, 0), (-.04, b), (-b - .04, b)], .3, plastic(GREEN), .02)
+        shape([(0, 0), (a, 0), (0, b)], .3, painted(YELLOW), .02)
+        shape([(0, -a - .04), (a, -a - .04), (a, -.04), (0, -.04)], .3, painted(BLUE), .02)
+        shape([(-b - .04, 0), (-.04, 0), (-.04, b), (-b - .04, b)], .3, painted(GREEN), .02)
         n = (b / c * .04, a / c * .04)
-        shape([(a + n[0], n[1]), (a + b + n[0], a + n[1]), (b + n[0], b + a + n[1]), (n[0], b + n[1])], .3, plastic(ORANGE), .02)
+        shape([(a + n[0], n[1]), (a + b + n[0], a + n[1]), (b + n[0], b + a + n[1]), (n[0], b + n[1])], .3, painted(ORANGE), .02)
 
 
 scene_of('scientific-notation-converter', at(planet, .55, .3, s=1.25), at(atom, -1.2, -.4, s=.62), at(magnifier, -.6, -.7, s=.9))
@@ -66,8 +66,8 @@ def _():
 def _():
     for x, k, n, c in ((-.7, .6, 3, BLUE), (.35, .45, 4, ORANGE)):
         for i in range(n):
-            box(x, 0, k / 2 + i * k, .75, .75, k - .02, plastic(c), .04)
-    box(-.15, -.45, 1.8, 2.3, .06, .07, plastic(GREEN), .02)
+            block(x, 0, k / 2 + i * k, .75, .75, k - .02, c, .04)
+    box(-.15, -.45, 1.8, 2.3, .06, .07, painted(GREEN), .02)
     flag(1.2, -.2, h=1.95, s=1.0)
 
 
@@ -125,10 +125,10 @@ def _():
 
 @scene('completing-the-square-calculator')
 def _():
-    m = plastic(GREEN)
+    m = painted(GREEN)
     shape([(-1.0, 0), (.45, 0), (.45, .55), (1.0, .55), (1.0, 2.0), (-1.0, 2.0)][::1], .35, m, .04)
     with group(1.05, -.35, .02, (0, 14, 0)):
-        box(0, 0, .26, .5, .35, .5, plastic(ORANGE), .04)
+        block(0, 0, .26, .5, .35, .5, ORANGE, .04)
 
 
 @scene('decimal-to-fraction-converter')
@@ -148,7 +148,7 @@ def _():
     k = .3
     for i, n in enumerate((1, 2, 4, 8)):
         for j in range(n):
-            box(-1.0 + i * .62, 0, k / 2 + j * k, .5, .5, k - .015, plastic(COLOURS[i]), .035)
+            block(-1.0 + i * .62, 0, k / 2 + j * k, .5, .5, k - .015, COLOURS[i], .035)
 
 
 # ---------- Statistics ----------
@@ -661,9 +661,9 @@ def _():
 def _():
     bell_curve(0, .15, s=1.1, bands=(GREEN, '#D5D9D6'))
     for s in (-1, 1):
-        box(s * .62, -.35, .55, .07, .07, 1.0, plastic(ORANGE), .02)
-        box(s * .53, -.35, 1.03, .24, .07, .07, plastic(ORANGE), .02)
-        box(s * .53, -.35, .08, .24, .07, .07, plastic(ORANGE), .02)
+        box(s * .62, -.35, .55, .07, .07, 1.0, painted(ORANGE), .02)
+        box(s * .53, -.35, 1.03, .24, .07, .07, painted(ORANGE), .02)
+        box(s * .53, -.35, .08, .24, .07, .07, painted(ORANGE), .02)
 
 
 @scene('deviation-score-calculator')
@@ -721,7 +721,7 @@ def _():
         box(0, -.9 + j * .3, .127, 2.85, .012, .004, tex(MINT), 0)
     slab(-.75, .45, z=.12, c=BLUE, outline=[(-.6, -.3), (.6, -.3), (.6, .3), (-.6, .3)])
     slab(.75, .45, z=.12, c=ORANGE, outline=[(-.55, -.4), (.55, -.4), (-.2, .45)])
-    cyl(-.75, -.45, .2, .42, .16, plastic(RED), .03)
+    cyl(-.75, -.45, .2, .42, .16, painted(RED), .03)
     poly_tile(.65, -.45, z=.12, c=GREEN, r=.45)
 
 
@@ -789,10 +789,10 @@ def _():
 @scene('rhombus-calculator')
 def _():
     with group(-.3, 0, 1.2):
-        shape([(0, -1.15), (.85, 0), (0, 1.15), (-.85, 0)], .16, plastic(ORANGE), .04)
+        shape([(0, -1.15), (.85, 0), (0, 1.15), (-.85, 0)], .16, painted(ORANGE), .04)
         tube([(0, -.1, -1.1), (0, -.1, 1.1)], .03, plastic(WHITE))
         tube([(-.8, -.1, 0), (.8, -.1, 0)], .03, plastic(WHITE))
-        ball(0, -.12, 0, .08, plastic(RED))
+        ball(0, -.12, 0, .08, painted(RED))
     protractor(.85, -.45, s=.75)
 
 

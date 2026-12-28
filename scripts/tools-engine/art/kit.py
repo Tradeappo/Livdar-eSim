@@ -95,6 +95,9 @@ def has_glass():
 
 def wood(c='#A5683B', d='#74421F'): return tex(c, d, .5, 3, .4, stretch=(6, 6, .7))
 def planks(c='#A5683B', d='#74421F'): return tex(c, d, .5, 3, .4, stretch=(.7, 6, 6))
+def painted(c):
+    """Painted wood: the grain shows through the colour. For learning blocks, charts and flat shapes."""
+    return tex(c, _shade(c, .73), .5, 3.2, .7, 9, coat=.12, stretch=(.8, 7, 7))
 def leather(c='#8A4B28', d=None): return tex(c, d or _shade(c, .6), .42, 3, .5, 70, coat=.15, leather=True)
 def cardboard(): return tex('#D9A86C', '#BF8A4E', .8, 4, .3, 50)
 def paper(c='#FFFCF4'): return tex(c, _shade(c, .95), .75, 2, .06, 90)
@@ -115,6 +118,16 @@ def mat(colour, rough=.42, metal=0, glow=0):
 
 def M(c):
     return mat(c) if isinstance(c, str) else c
+
+
+def block(x, y, z, sx, sy, sz, c, bevel=.04):
+    """A wooden block with a painted plate on each face, so that its edges stay bare wood."""
+    m = painted(c)
+    e, t = min(sx, sy, sz) * .07 + .012, .012
+    box(x, y, z, sx - t, sy - t, sz - t, wood('#E2BB84', '#B98549'), min(bevel, min(sx, sy, sz) * .12))
+    box(x, y, z, sx + t, sy - 2 * e, sz - 2 * e, m, t * .5)
+    box(x, y, z, sx - 2 * e, sy + t, sz - 2 * e, m, t * .5)
+    box(x, y, z, sx - 2 * e, sy - 2 * e, sz + t, m, t * .5)
 
 
 def coin_gold(): return tex('#F2B632', '#D98F14', .24, 3, .08, metal=.75)

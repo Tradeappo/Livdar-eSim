@@ -40,6 +40,8 @@ python -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
   `paper`, `plastic`, `stone`, `rubber` in `kit.py`. A plain colour name gets the
   matching texture by itself. Avoid many small thin objects in a row and flat,
   frontal shapes: that look was rejected.
+  A tool about a bare shape (a block, a bell curve, a pie) still gets a real material:
+  `block` and `painted` (painted wood with bare edges), `stone`, `cardboard`, never one flat colour.
 - No detail that reads as a brand (two overlapping circles on a bank card, a swoosh or
   three stripes on a shoe).
 - `earth.jpg`: the globe's surface, painted from Natural Earth land data (public domain).
@@ -51,7 +53,8 @@ python -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
   For a quick look use `--width 320 --samples 4`. Scenes with clear glass (jar, beaker)
   get four times the samples by themselves, or the glass would come out grainy.
 
-`scripts/tools-engine/render-art.py` holds the eight earlier scenes.
+`scripts/tools-engine/render-art.py` holds the eight earlier scenes in the first look; they were
+redrawn in `scenes_money.py` on 28 December 2026. Do not render from it.
 
 ## Import
 

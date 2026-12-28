@@ -348,7 +348,7 @@ scene_of('unit-price-calculator', at(flour_bag, -.65, .15, s=.95), at(flour_bag,
 @scene('apr-apy-calculator')
 def _():
     for x, h, y, c in ((-.65, 1.25, .1, BLUE), (.55, 1.65, -.1, GREEN)):
-        shape(rounded(1.02, h, .1, 0, h / 2), .1, plastic(c, .3), .03, x=x, y=y)
+        shape(rounded(1.02, h, .1, 0, h / 2), .1, painted(c), .03, x=x, y=y)
         percent(x, y - .1, z=h / 2 - .36, s=.44, c=WHITE)
     up_arrow(1.45, -.25, h=1.9, w=.75)
 

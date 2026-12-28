@@ -47,7 +47,9 @@ def bell_curve(c=GREEN, w=1.5, h=1.5, d=.5, tail=None, tail_c=RED, bands=None):
     def part(x0, x1, col, dd=d):
         n = max(4, int(24 * (x1 - x0) / w))
         pts = [(x0 + (x1 - x0) * i / n, z_at(x0 + (x1 - x0) * i / n)) for i in range(n + 1)]
-        shape([(x0, 0)] + pts + [(x1, 0)], dd, plastic(col, .3), .02)
+        outline = [(x0, 0)] + pts + [(x1, 0)]
+        shape(outline, dd, wood('#E2BB84', '#B98549'), .02)
+        shape(outline, .05, painted(col), .012, y=-dd / 2 - .012)
     if bands:
         k = w * .36
         for i, col in enumerate(bands):
@@ -75,7 +77,7 @@ def wave(c=BLUE, l=3.0, a=.4, n=2, w=.35, z0=.55, phase=0):
         if i:
             j = 2 * i
             fs.append((j - 2, j, j + 1, j - 1))
-    o = _mesh(vs, fs, plastic(c, .25), 0, 0, 0, 0, (0, 0, 0))
+    o = _mesh(vs, fs, painted(c), 0, 0, 0, 0, (0, 0, 0))
     o.modifiers.new('t', 'SOLIDIFY').thickness = .06
 
 
@@ -84,7 +86,7 @@ def cubes(x, y, z, n, k=.4, c=None, m=1, gap=.02):
     """A column of n cubes, m deep."""
     for i in range(n):
         for j in range(m):
-            box(x, y + j * (k + gap), z + k / 2 + i * (k + gap), k, k, k, plastic(c or COLOURS[i % 6], .3), k * .09)
+            block(x, y + j * (k + gap), z + k / 2 + i * (k + gap), k, k, k, c or COLOURS[i % 6])
 
 
 @prop
@@ -136,7 +138,7 @@ def poly_die(kind='ico', c=BLUE, r=.6):
 
 @prop
 def cone(c=ORANGE, r=.6, h=1.4):
-    cyl(0, 0, h / 2, r, h, plastic(c, .3), .03, r2=.02)
+    cyl(0, 0, h / 2, r, h, painted(c), .03, r2=.02)
 
 
 @prop
@@ -167,13 +169,13 @@ def donut(c='#E58BA0', base='#D9A05B', r=.62, t=.3):
 @prop
 def poly_tile(n=6, c=GREEN, r=.6, t=.16, turn_=0):
     """A flat regular tile, lying."""
-    shape([(r * math.cos(math.tau * i / n + math.radians(turn_)), r * math.sin(math.tau * i / n + math.radians(turn_))) for i in range(n)], t, plastic(c, .3), .03, z=t / 2, rot=(-90, 0, 0))
+    shape([(r * math.cos(math.tau * i / n + math.radians(turn_)), r * math.sin(math.tau * i / n + math.radians(turn_))) for i in range(n)], t, painted(c), .03, z=t / 2, rot=(-90, 0, 0))
 
 
 @prop
 def slab(c=GREEN, outline=((-.6, -.4), (.6, -.4), (.6, .4), (-.6, .4)), t=.16):
     """Any flat outline, lying."""
-    shape(list(outline), t, plastic(c, .3), .03, z=t / 2, rot=(-90, 0, 0))
+    shape(list(outline), t, painted(c), .03, z=t / 2, rot=(-90, 0, 0))
 
 
 @prop

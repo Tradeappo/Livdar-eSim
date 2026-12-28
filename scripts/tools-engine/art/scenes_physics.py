@@ -84,10 +84,10 @@ def _():
 
 @scene('gravitational-force-calculator')
 def _():
-    ball(-.7, .1, .85, .85, tex('#5E9BD0', '#4F9A5B', .7, 2.5, .15, 40))
-    ball(1.15, .1, 1.05, .38, stone('#B8BABD'))
-    push(.2, .72, 0, 1.18, .045, ORANGE)
-    push(.72, .22, 0, .86, .045, ORANGE)
+    globe(-.7, .1, r=.95, stand=False)
+    lunar(1.3, .1, z=.6, s=.95)
+    push(.32, .84, -.1, 1.22, .05, ORANGE)
+    push(.84, .32, -.1, .84, .05, ORANGE)
 
 
 scene_of('pendulum-calculator', at(pendulum, -.25, .1, s=1.0), at(stopwatch, 1.05, -.5, s=.75))
@@ -454,7 +454,7 @@ def _():
     box(0, .1, .06, 3.0, 1.0, .12, wood(), .03)
     for i, (h, c) in enumerate(((.8, BLUE), (1.25, GREEN), (1.0, ORANGE))):
         x = -.95 + i * .95
-        box(x, .1, .12 + h / 2, .6, .6, h, plastic(c), .04)
+        block(x, .1, .12 + h / 2, .6, .6, h, c, .04)
         m = plastic(DARK)
         tube([(x, -.22, h - .1), (x, -.22, h + .35)], .025, m)
         for z in (h - .1, h + .35):
@@ -465,7 +465,7 @@ def _():
 def _():
     x = -1.35
     for k, c in ((.55, YELLOW), (.8, ORANGE), (1.15, BLUE)):
-        box(x + k / 2, .1, k / 2, k, .3, k, plastic(c), .03)
+        block(x + k / 2, .1, k / 2, k, .3, k, c, .03)
         x += k + .12
     plus(-.7, -.65, s=.38)
     plus(.35, -.65, s=.38)
@@ -474,16 +474,16 @@ def _():
 @scene('outlier-calculator')
 def _():
     for i, (x, y) in enumerate(((-1.2, .3), (-.8, .5), (-.75, .05), (-.4, .3), (-1.0, -.2), (-.45, -.2), (-.1, .1))):
-        ball(x, y, .22, .22, plastic(BLUE))
-    ball(1.15, -.1, .32, .32, plastic(RED))
-    tube([(1.15 + .55 * math.cos(a), -.1 + .55 * math.sin(a), .04) for a in [math.tau * i / 40 for i in range(41)]], .035, plastic(GREEN))
+        ball(x, y, .22, .22, painted(BLUE))
+    ball(1.15, -.1, .32, .32, painted(RED))
+    tube([(1.15 + .55 * math.cos(a), -.1 + .55 * math.sin(a), .04) for a in [math.tau * i / 40 for i in range(41)]], .035, painted(GREEN))
 
 
 @scene('poisson-distribution-calculator')
 def _():
     bus(-.45, .5, s=.75)
     for i, h in enumerate((.35, .8, .95, .7, .45, .25, .12)):
-        box(-1.2 + i * .4, -.6, h / 2, .32, .32, h, plastic(GREEN if i != 2 else ORANGE), .03)
+        block(-1.2 + i * .4, -.6, h / 2, .32, .32, h, GREEN if i != 2 else ORANGE, .03)
 
 
 @scene('effect-size-calculator')
@@ -519,16 +519,23 @@ def _():
 # ---------- Geometry ----------
 @scene('pyramid-calculator')
 def _():
-    pyramid(-.25, .15, s=1.25, c='#E4C07A', face='#CFA459')
-    ruler(.9, -.75, l=1.7, w=.35)
+    m = [stone(c) for c in ('#E4C07A', '#D9B26A', '#EBCB8C', '#D2A95F')]
+    rnd = random.Random(4)
+    n, k = 9, .24
+    for j in range(n):
+        for a in range(n - j):
+            for b in range(n - j):
+                if a == n - j - 1 or b == 0 or a == 0:
+                    box(-.25 + (a - (n - j - 1) / 2) * k, .15 + (b - (n - j - 1) / 2) * k, .09 + j * .18, k - .012, k - .012, .172, rnd.choice(m), .018)
+    ruler(.9, -1.1, l=1.7, w=.35)
 
 
 @scene('surface-area-calculator')
 def _():
     carton(-.65, .35, s=1.15)
     k = .5
-    for x, y, c in ((0, 0, GREEN), (1, 0, BLUE), (2, 0, ORANGE), (1, 1, YELLOW), (1, -1, PURPLE), (3, 0, RED)):
-        box(.0 + x * k, -.6 + y * k, .03, k * .96, k * .96, .06, paper(c), .01)
+    for x, y in ((0, 0), (1, 0), (2, 0), (1, 1), (1, -1), (3, 0)):
+        box(.0 + x * k, -.6 + y * k, .03, k * .96, k * .96, .06, cardboard(), .01)
 
 
 scene_of('angle-converter', at(protractor, -.15, .25, s=1.35), at(compasses, .85, -.35, s=.75))
@@ -553,7 +560,7 @@ def _():
 def _():
     x = -1.6
     for i, k in enumerate((.22, .36, .58, .92, 1.4)):
-        box(x + k / 2, .1, k / 2, k, k, k, plastic(COLOURS[i]), .04)
+        block(x + k / 2, .1, k / 2, k, k, k, COLOURS[i], .04)
         x += k + .1
 
 
@@ -580,7 +587,7 @@ def _():
 @scene('annulus-calculator')
 def _():
     n = 64
-    shape([circle(1.2, 0, 0, n), circle(.62, 0, 0, n)[::-1]], .3, plastic(GREEN), .04, z=.15, rot=(-90, 0, 0))
+    shape([circle(1.2, 0, 0, n), circle(.62, 0, 0, n)[::-1]], .3, painted(GREEN), .04, z=.15, rot=(-90, 0, 0))
     ruler(.2, -1.15, l=2.0, w=.35)
 
 
@@ -619,8 +626,8 @@ def _():
 
 @scene('frustum-calculator')
 def _():
-    lathe([(0, 0), (.95, 0), (.95, .02), (.55, 1.3), (0, 1.3)], plastic(BLUE), -.25, .15)
-    lathe([(0, 0), (.36, 0), (0, .8)], plastic(ORANGE), .95, -.4)
+    lathe([(0, 0), (.95, 0), (.95, .02), (.55, 1.3), (0, 1.3)], painted(BLUE), -.25, .15)
+    lathe([(0, 0), (.36, 0), (0, .8)], painted(ORANGE), .95, -.4)
 
 
 @scene('quadrilateral-calculator')
@@ -706,10 +713,10 @@ def _():
 
 @scene('quaternion-calculator')
 def _():
-    box(0, 0, 1.05, .8, .8, .8, plastic(BLUE), .06)
+    block(0, 0, 1.05, .8, .8, .8, BLUE, .06)
     for a, b, c in (((0, 0, 1.05), (1.45, 0, 1.05), RED), ((0, 0, 1.05), (0, 0, 2.3), GREEN), ((0, 0, 1.05), (0, -1.45, 1.05), ORANGE)):
-        arrow([a, b], .05, plastic(c))
-    tube([(1.05 * math.cos(t), 1.05 * math.sin(t), .35) for t in [math.radians(d) for d in range(0, 361, 10)]], .035, plastic(PURPLE))
+        arrow([a, b], .05, painted(c))
+    tube([(1.05 * math.cos(t), 1.05 * math.sin(t), .35) for t in [math.radians(d) for d in range(0, 361, 10)]], .035, painted(PURPLE))
 
 
 @scene('rotation-calculator')
@@ -740,7 +747,7 @@ def _():
 def _():
     a, b = 1.25, .6
     for x, y, w, d, c in ((-.35, .3, a, a, GREEN), (.64, .3, b, a, BLUE), (-.35, -.69, a, b, ORANGE), (.64, -.69, b, b, YELLOW)):
-        box(x, y, .14, w, d, .28, plastic(c), .04)
+        block(x, y, .14, w, d, .28, c, .04)
 
 
 @scene('clock-angle-calculator')
@@ -791,7 +798,7 @@ scene_of('earthquake-energy-calculator', at(seismograph, 0, .1, s=1.2))
 def _():
     z = 0
     for i, k in enumerate((1.5, 1.2, .92, .66, .42)):
-        box(0, .1, z + .19, k, k, .36, plastic(COLOURS[i]), .05)
+        block(0, .1, z + .19, k, k, .36, COLOURS[i], .05)
         z += .38
 
 
@@ -800,8 +807,8 @@ scene_of('day-of-the-week-calculator', at(tear_calendar, -.45, .25, s=1.25), at(
 
 @scene('percent-difference-calculator')
 def _():
-    box(-.8, .1, .45, .75, .75, .9, plastic(BLUE), .05)
-    box(.15, .1, .75, .75, .75, 1.5, plastic(ORANGE), .05)
+    block(-.8, .1, .45, .75, .75, .9, BLUE, .05)
+    block(.15, .1, .75, .75, .75, 1.5, ORANGE, .05)
     percent(1.2, -.35, s=.8)
 
 
@@ -822,16 +829,16 @@ def _():
 def _():
     k = .13
     for x, y, n, c in ((0, 0, 8, GREEN), (8, 0, 5, BLUE), (10, 5, 3, ORANGE), (8, 6, 2, YELLOW), (8, 5, 1, RED), (9, 5, 1, PURPLE)):
-        box((x + n / 2 - 6.5) * k * 1.7, (n / 2 + y - 4) * k * 1.7, .06, n * k * 1.7 - .03, n * k * 1.7 - .03, .12, plastic(c), .02)
+        block((x + n / 2 - 6.5) * k * 1.7, (n / 2 + y - 4) * k * 1.7, .06, n * k * 1.7 - .03, n * k * 1.7 - .03, .12, c, .02)
     fossil(-.75, -.05, z=.12, s=.75)
 
 
 @scene('reciprocal-calculator')
 def _():
     for x, a, b in ((-.75, ORANGE, BLUE), (.75, BLUE, ORANGE)):
-        box(x, .1, .4, .95, .7, .72, plastic(b), .06)
+        block(x, .1, .4, .95, .7, .72, b, .06)
         box(x, .1, .84, 1.15, .3, .08, plastic(DARK), .03)
-        box(x, .1, 1.28, .95, .7, .72, plastic(a), .06)
+        block(x, .1, 1.28, .95, .7, .72, a, .06)
     arrow(arc(0, 1.7, .7, .45, 155, 25, y=0), .055)
 
 
@@ -840,14 +847,14 @@ def _():
     for r in range(5):
         for i in range(r + 1):
             with group((i - r / 2) * .64, .1, 2.2 - r * .48):
-                cyl(0, 0, 0, .3, .3, plastic(COLOURS[r] if 0 < i < r else YELLOW), .05, (90, 0, 0))
+                cyl(0, 0, 0, .3, .3, painted(COLOURS[r] if 0 < i < r else YELLOW), .05, (90, 0, 0))
 
 
 @scene('convolution-calculator')
 def _():
     wave(-.1, .5, c=BLUE, n=2)
     box(-.35, -.25, .5, .8, .12, 1.0, pane('#F5B78A'), .03)
-    arrow([(.25, -.25, .55), (1.05, -.25, .55)], .055, plastic(ORANGE))
+    arrow([(.25, -.25, .55), (1.05, -.25, .55)], .055, painted(ORANGE))
 
 
 @scene('place-value-calculator')
@@ -874,14 +881,14 @@ def _():
     plus(-.15, -.3, s=.6)
     for i in range(3):
         for j in range(4):
-            box(.55 + j * .3, .3, .16 + i * .3, .27, .27, .27, plastic(BLUE), .03)
+            block(.55 + j * .3, .3, .16 + i * .3, .27, .27, .27, BLUE, .03)
 
 
 @scene('triangular-number-calculator')
 def _():
     for r in range(5):
         for i in range(r + 1):
-            ball((i - r / 2) * .56, .85 - r * .48, .27, .27, plastic(COLOURS[r]))
+            ball((i - r / 2) * .56, .85 - r * .48, .27, .27, painted(COLOURS[r]))
 
 
 @scene('batting-average-calculator')
@@ -1021,17 +1028,17 @@ def _():
             for b in range(k):
                 for d in range(k):
                     if a == k - 1 or b == 0 or d == k - 1 or a == 0:
-                        box((-1.45, -.75, .75)[i] + (a - (k - 1) / 2) * .2, .1 + (b - (k - 1) / 2) * .2, .1 + d * .2, .19, .19, .19, plastic(c), .015)
+                        block((-1.45, -.75, .75)[i] + (a - (k - 1) / 2) * .2, .1 + (b - (k - 1) / 2) * .2, .1 + d * .2, .19, .19, .19, c, .015)
 
 
 @scene('distributive-property-calculator')
 def _():
-    ball(-1.45, .1, .32, .32, plastic(ORANGE))
+    ball(-1.45, .1, .32, .32, painted(ORANGE))
     for x, c in ((-.1, GREEN), (1.1, BLUE)):
-        box(x, .1, .35, .7, .7, .7, plastic(c), .06)
+        block(x, .1, .35, .7, .7, .7, c, .06)
     plus(.5, .05, z=.05, s=.42)
     for x, h in ((-.1, .45), (1.1, .85)):
-        arrow([(-1.45 + (x + 1.45) * t, 0, .75 + 4 * h * t * (1 - t) + .1 * t) for t in [i / 16 for i in range(17)]], .05, plastic(ORANGE))
+        arrow([(-1.45 + (x + 1.45) * t, 0, .75 + 4 * h * t * (1 - t) + .1 * t) for t in [i / 16 for i in range(17)]], .05, painted(ORANGE))
 
 
 # ---------- Measuring, light, sound and images ----------
@@ -1087,12 +1094,12 @@ scene_of('lighting-calculator', at(room, -.1, .2, s=1.0), at(lamp, -.45, .35, s=
 
 @scene('antipode-calculator')
 def _():
-    ball(0, 0, 1.1, .85, tex('#4C93D1', '#58B368', .7, 2.2, .1, 40))
-    tube([(-1.15, 0, 1.55), (1.15, 0, .65)], .03, plastic(ORANGE))
-    with group(-1.12, 0, 1.52, (0, -68, 0)):
-        pin(0, 0, s=.45)
-    with group(1.12, 0, .68, (0, 112, 0)):
-        pin(0, 0, s=.45, c=GREEN)
+    globe(0, 0, z=.25, s=1.05, r=.85, stand=False)
+    tube([(-1.25, 0, 1.65), (1.25, 0, .65)], .035, steel())
+    with group(-1.2, 0, 1.62, (0, -68, 0)):
+        pin(0, 0, s=.5)
+    with group(1.2, 0, .68, (0, 112, 0)):
+        pin(0, 0, s=.5, c=GREEN)
 
 
 @scene('age-difference-calculator')

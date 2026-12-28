@@ -194,7 +194,7 @@ def _():
 @scene('data-size-converter')
 def _():
     for i, (k, c) in enumerate(((.3, BLUE), (.48, GREEN), (.72, ORANGE), (1.0, PURPLE))):
-        box((-1.6, -1.15, -.48, .48)[i], .1, k / 2, k, k, k, plastic(c), .05)
+        block((-1.6, -1.15, -.48, .48)[i], .1, k / 2, k, k, k, c, .05)
     phone(1.5, -.1, s=.9)
     sim(-.95, -.8, s=.7)
 

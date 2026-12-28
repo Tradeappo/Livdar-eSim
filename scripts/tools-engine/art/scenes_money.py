@@ -92,7 +92,7 @@ scene_of('pvifa-calculator', at(hourglass, -1.1, .25, s=1.2), coins(-.15, -.1, 2
 @scene('ebit-calculator')
 def _():
     for i, (c, w) in enumerate(((GREEN, 2.3), (BLUE, 1.8), (ORANGE, 1.3))):
-        box(-.35, .1, .2 + i * .4, w, 1.0, .37, plastic(c), .04)
+        block(-.35, .1, .2 + i * .4, w, 1.0, .37, c, .04)
     stack(-.35, .1, z=1.2, n=4, r=.33)
     calculator(1.2, -.45, s=.85)
 
@@ -202,8 +202,8 @@ def _():
 
 @scene('debt-to-capital-ratio-calculator')
 def _():
-    box(-.35, .1, .65, 1.1, 1.1, 1.3, plastic(GREEN), .06)
-    box(-.35, .1, 1.75, 1.1, 1.1, .85, plastic(RED), .06)
+    block(-.35, .1, .65, 1.1, 1.1, 1.3, GREEN, .06)
+    block(-.35, .1, 1.75, 1.1, 1.1, .85, RED, .06)
     pie(.95, -.35, s=1.0, share=.38, c=GREEN, on=RED)
 
 
@@ -685,7 +685,16 @@ scene_of('eoq-calculator', at(pallet_boxes, -.55, .35, s=.9), cal(1.15, -.35, (0
 scene_of('grp-calculator', at(tv, -.6, .45, s=.85), at(billboard, 1.05, .35, s=.75, c=GREEN), at(person, -.35, -.75, s=.6, c=ORANGE), at(person, .15, -.75, s=.6, c=BLUE), at(person, .65, -.75, s=.6, c=GREEN))
 scene_of('mpc-calculator', at(wallet, -.15, .45, s=1.0), at(shopping_bag, -1.0, -.45, s=.85, mark=False, c=ORANGE), at(piggy, .95, -.45, s=.7), coins(-.1, -.75, 2, .3))
 scene_of('receivables-turnover-calculator', at(receipt, -.95, .4, s=1.0), at(receipt, -.55, .2, s=1.0), at(clock, .65, .35, r=.8, h=60, m=0), coins(.25, -.7, 4, .34), coins(.95, -.7, 2, .34))
-scene_of('revenue-growth-calculator', at(bars, -.25, .1, s=1.35), at(up_arrow, 1.35, -.15, s=.9))
+
+
+@scene('revenue-growth-calculator')
+def _():
+    for i, (h, c) in enumerate(((.7, YELLOW), (1.05, ORANGE), (1.5, BLUE), (2.05, GREEN))):
+        block(-1.2 + i * .6, .1, h / 2, .5, .5, h, c)
+    shopping_bag(1.35, -.35, s=.75)
+    stack(.6, -.75, n=3, r=.3)
+
+
 
 
 @scene('sales-commission-calculator')
@@ -703,7 +712,7 @@ def _():
     for deg, c in ((150, GREEN), (85, BLUE), (55, ORANGE), (35, PURPLE), (20, RED), (15, YELLOW)):
         m = math.radians(a - deg / 2)
         d = .08
-        shape([(0, 0)] + circle(1.25, 0, 0, max(5, deg // 5), a - deg + .6, a - .6), .3, plastic(c), .03, x=d * math.cos(m), y=d * math.sin(m), z=.16, rot=(-90, 0, 0))
+        shape([(0, 0)] + circle(1.25, 0, 0, max(5, deg // 5), a - deg + .6, a - .6), .3, painted(c), .03, x=d * math.cos(m), y=d * math.sin(m), z=.16, rot=(-90, 0, 0))
         a -= deg
 
 
@@ -824,3 +833,96 @@ scene_of('bike-leasing-calculator', at(bike, -.15, .45, s=1.05), at(padlock, 1.0
 scene_of('plusvalia-municipal-calculator', at(house, -.75, .3, s=.75), at(bank, .85, .45, s=.65), coins(.25, -.8, 4, .34), at(percent, 1.1, -.75, s=.5))
 scene_of('selic-monetary-correction-calculator', cal(-.55, .5, (0, 0), (1, 1), (2, 2), s=1.15), coins(.15, -.35, 3, .36), coins(.95, -.3, 6, .36), at(up_arrow, 1.6, -.1, s=.75))
 scene_of('embassy-finder', at(bank, -.55, .4, s=.95), at(pin, .85, .0, s=1.05), at(passport, .25, -.8, s=.62), at(flag, 1.45, .75, h=2.0, c=BLUE))
+
+
+# ---------- Redrawn from the first look ----------
+@scene('currency-converter')
+def _():
+    banknote(-.75, .75, z=.05, s=.95, c='#5DB07E')
+    banknote(.85, .75, z=.05, s=.95, c='#6C9BD8')
+    big_coin(-.7, -.1, r=.72)
+    coin(.85, .02, z=.66, r=.66, tilt=90, m=steel(), core=tex('#B4BCC3', '#8E979F', .3, 3, .08, metal=.75))
+    arrow(arc(.05, 1.35, .8, .5, 150, 30, y=-.2), .06)
+    arrow([(x, -.95, z) for x, _, z in arc(.05, .32, .8, .22, 330, 210)], .06, plastic(ORANGE))
+
+
+@scene('early-payment-discount-calculator')
+def _():
+    calendar(.55, .75, s=1.05, marks=((0, 1),), ring=(0, 1))
+    receipt(-.85, .25, s=1.05)
+    price_tag(1.05, -.55, s=.75, c=ORANGE, mark='percent')
+    stack(-.3, -.75, n=5, r=.36)
+    stack(.35, -.95, n=2, r=.36)
+
+
+@scene('emi-calculator')
+def _():
+    calendar(-.75, .85, s=1.15, marks=((0, 0), (1, 0), (2, 0)))
+    car(.6, .15, s=.72)
+    for i in range(4):
+        stack(-1.3 + i * .72, -.95 - i * .04, n=3, r=.32, seed=i + 1)
+
+
+@scene('fd-calculator')
+def _():
+    jar(-.55, .25, layers=7, s=1.0)
+    calendar(1.05, .7, s=.85, marks=((2, 3),), ring=(2, 3))
+    padlock(.75, -.55, s=.75)
+    stack(-.15, -1.05, n=3, r=.36)
+
+
+@scene('freight-class-calculator')
+def _():
+    barrel_scale(0, .1, s=1.05)
+    pallet_boxes(-.15, .1, z=.25, s=.95)
+    tape(.75, -1.05, s=.85)
+
+
+@scene('old-currency-to-euro-converter')
+def _():
+    dark, band = wood('#8A5228', '#5C3316'), tex('#B58A3C', '#7C5A20', .35, 4, .3, 30, metal=.8)
+    x0 = -.65
+    box(x0, .2, .42, 1.6, 1.0, .8, dark, .04)
+    for i in range(3):
+        box(x0, -.305, .15 + i * .27, 1.58, .02, .012, rubber('#3A2112'), 0)
+    with group(x0, .7, .82, (-62, 0, 0)):
+        shape([(-.5 + .5 - .5 * math.cos(math.radians(a)) - .5, .42 * math.sin(math.radians(a))) for a in range(0, 181, 10)], 1.6, dark, .03, y=0, x=0, z=0, rot=(0, 0, 90))
+    for x in (x0 - .58, x0 + .58):
+        box(x, .2, .42, .16, 1.04, .84, band, .02)
+        for z in (.14, .42, .7):
+            ball(x, -.33, z, .035, steel())
+    box(x0, -.33, .66, .3, .06, .34, band, .03)
+    cyl(x0, -.37, .66, .045, .04, rubber(), .005, (90, 0, 0))
+    silver, copper = (steel(), tex('#B4BCC3', '#8E979F', .3, 3, .08, metal=.75)), (tex('#C9793F', '#8E4C22', .3, 3, .1, metal=.75), tex('#B5682F', '#7E421C', .35, 3, .1, metal=.75))
+    rnd = random.Random(6)
+    for i in range(34):
+        m, k = rnd.choice((silver, copper))
+        coin(x0 + rnd.uniform(-.55, .55), .2 + rnd.uniform(-.3, .3), z=.82 + rnd.uniform(0, .16), r=.2, tilt=rnd.uniform(-35, 35), lean=rnd.uniform(-35, 35), m=m, core=k)
+    for i, (m, k) in enumerate((silver, copper, copper)):
+        coin(-1.25 + i * .42, -.75 + .1 * (i % 2), z=0, r=.24, m=m, core=k)
+    arrow([(.3, -.35, .55), (.8, -.5, .55)], .07)
+    stack(1.35, -.1, n=8, r=.4)
+    stack(1.0, -.85, n=4, r=.4)
+
+
+@scene('time-card-calculator')
+def _():
+    m, d = tex('#3F9A6B', '#2F7B54', .45, 3, .15, 60, coat=.3), plastic(DARK)
+    box(-.5, .3, 1.0, 1.6, .9, 2.0, m, .1)
+    box(-.5, .3, .06, 1.75, 1.05, .12, d, .04)
+    clock(-.5, -.18, z=.78, s=.62, h=-90, m=0)
+    box(-.5, -.17, .52, 1.2, .06, .1, d, .02)
+    with group(-.5, -.3, .02):
+        box(0, -.02, .36, .9, .03, .66, paper('#FBF3DF'), .01)
+        for i in range(3):
+            for q in range(3):
+                box(-.27 + q * .27, -.04, .5 - i * .16, .19, .012, .08, tex((GREEN, ORANGE, '#C9D0D5')[(i + q) % 3]), .003)
+    punch_card(1.05, -.1, s=.85)
+    pen(.55, -.95, s=.85)
+
+
+@scene('time-until-calculator')
+def _():
+    calendar(-.55, .65, s=1.2, marks=((1, 2),), ring=(1, 2))
+    hourglass(1.05, .1, s=.95)
+    clock(.2, -.65, s=.5, h=-52, m=60, bells=True, c=ORANGE)
