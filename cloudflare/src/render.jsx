@@ -29,6 +29,7 @@ import { ui } from '../../lib/content/index.js';
 import { consentStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
 import { CONSENT_DEFAULT } from '../../lib/analytics.js';
+import { gtmConsentLoader } from '../../lib/gtm-consent.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { island, beginIslands, islandsReferencedModel } from './islands/server.jsx';
@@ -60,7 +61,8 @@ export const ISLANDS_SCRIPT = ASSETS.islands.path;
 // layout uses as well: no clarity.ms request until statistics consent at the current
 // version, and stop + cookie purge on withdrawal. The ConsentBanner island drives it
 // through applyConsent() -> window.__livdarClarity, exactly as on the Next.js pages.
-const gtmSnippet = (id) => `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(id)});`;
+// GTM is gated the same way by lib/gtm-consent.js.
+const gtmSnippet = (id) => gtmConsentLoader(id);
 
 function headHtml(record, { noindex }) {
   const h = record.head;
@@ -113,7 +115,6 @@ function headHtml(record, { noindex }) {
     'function gtag(){dataLayer.push(arguments);}',
     'gtag("consent","default",' + jsonForScript(CONSENT_DEFAULT) + ');',
     'gtag("set","ads_data_redaction",true);',
-    'gtag("set","url_passthrough",true);',
   ].join('');
   out.push('<script>' + consentBoot + '</script>');
   void locale;
