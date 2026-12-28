@@ -571,6 +571,9 @@
 .tk-engine-row { grid-template-columns: minmax(0, 1fr) 36px; align-items: end; }
 .tk-engine-lines, .tk-engine-assumptions { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .tk-engine-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #ffffff; font-size: 0.9rem; }
+.tk-fx-value { display: inline-flex; align-items: center; gap: 4px; }
+.tk-fx-remove { min-width: 24px; min-height: 24px; padding: 0 4px; border: 0; border-radius: 6px; background: transparent; color: inherit; opacity: 0.55; font-size: 1rem; line-height: 1; cursor: pointer; }
+.tk-fx-remove:hover, .tk-fx-remove:focus-visible { opacity: 1; }
 .tk-engine-assumptions li { font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
 .tk-engine-simulation { margin: 0; padding: 8px 10px; border-left: 3px solid var(--brand, #4f46e5); border-radius: 6px; background: var(--surface-2, rgba(79, 70, 229, 0.06)); font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
 .tk-engine-table-wrap { overflow-x: auto; border-radius: 14px; background: #ffffff; }
