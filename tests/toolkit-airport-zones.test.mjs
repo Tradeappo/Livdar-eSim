@@ -47,6 +47,8 @@ const EXPECTED = {
   MEX: 'America/Mexico_City', CUN: 'America/Cancun', HMO: 'America/Hermosillo', TIJ: 'America/Tijuana', SJD: 'America/Mazatlan', CJS: 'America/Denver', CUU: 'America/Mexico_City',
   // China: every Xinjiang airport on the region's IANA zone, so neighbours agree
   URC: 'Asia/Urumqi', KRL: 'Asia/Urumqi', IQM: 'Asia/Urumqi', BPL: 'Asia/Urumqi', RQA: 'Asia/Urumqi', PEK: 'Asia/Shanghai',
+  // Mongolia: tzdata 2024b puts Govi-Altai (Altai LTI) on Ulaanbaatar time; Hovd and Bayan-Ölgii keep UTC+7
+  LTI: 'Asia/Ulaanbaatar', UBN: 'Asia/Ulaanbaatar', HVD: 'Asia/Hovd', ULG: 'Asia/Hovd', ULO: 'Asia/Hovd',
   // Chile: Aysén keeps UTC-3 all year
   BBA: 'America/Punta_Arenas', SCL: 'America/Santiago',
 };
