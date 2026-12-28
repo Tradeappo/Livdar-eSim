@@ -62,7 +62,7 @@ test('only the 12 English tool pages link to the gallery, at the tool\'s own ent
 
 test('the snippet is one lazy iframe and one visible link to the tool page, with the brand as its text', () => {
   const s = embedSnippet('tip-calculator', 'Tip <Calculator> & "more"');
-  assert.match(s, /^<iframe src="https:\/\/livdar\.com\/en\/toolkit\/embed\/tip-calculator\/" title="Tip &lt;Calculator&gt; &amp; &quot;more&quot;" width="100%" height="760" style="border:0;max-width:720px" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"><\/iframe>\n/);
+  assert.match(s, /^<iframe src="https:\/\/livdar\.com\/en\/toolkit\/embed\/tip-calculator\/" title="Tip &lt;Calculator&gt; &amp; &quot;more&quot;" width="100%" height="840" style="border:0;max-width:720px" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"><\/iframe>\n/);
   assert.match(s, /<p>Tip &lt;Calculator&gt; &amp; &quot;more&quot; by <a href="https:\/\/livdar\.com\/en\/toolkit\/tip-calculator\/">LIVDAR<\/a><\/p>$/);
   assert.ok(!/rel=|display:\s*none|font-size:\s*0/.test(s), 'no hidden or marked link');
   assert.equal((s.match(/<a /g) || []).length, 1);

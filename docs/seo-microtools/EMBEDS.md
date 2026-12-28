@@ -68,8 +68,16 @@ frame, which is what a phone shows, and stays in the snippet. On 26.12.2026 the 
 framed from another origin at 260 to 720 px (local export of 4cce0964): all work, none
 overflows sideways, none makes a request to another host. The fixed height leaves up to about 580 px
 of blank space in a 640 to 720 px column (jet lag) and scrolls inside a sidebar under
-340 px. The gallery therefore lists both heights per tool (`EMBED_FIT`), measured with
-"More options" closed; an opened panel can scroll in the frame.
+340 px. The gallery therefore lists both heights per tool (`EMBED_FIT`).
+
+What all three heights cover: the opening state, every select option, sizes between two chart
+sizes, and amounts up to 25,000,000 in one field or in all of them, in visitor time zones that
+change their clocks. What they leave out, so it can scroll inside the frame: an opened "More
+options" panel, and amounts above 25,000,000. Frames under 260 px were not measured.
+
+On 28.12.2026 long amounts (they wrap onto more lines) raised three snippet heights: tip 760 to
+840, currency exchange cost 760 to 900, rent increase 840 to 900. Suggested heights went up for
+jet lag, clothing size, tip, currency exchange cost and rent increase.
 
 Measure with a visitor time zone that changes its clocks, not UTC. The daylight saving tool opens on
 the visitor's zone: 652 px of content in UTC, 1711 px in London, at a 340 px frame. Its height was
