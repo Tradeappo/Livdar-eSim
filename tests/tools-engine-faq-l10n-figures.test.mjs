@@ -377,7 +377,9 @@ const STATED = [
   ['pl', 'retirement-age-calculator', 0, [{ country: 'us', birth: '1962-05-10' }, { country: 'us', birth: '1955-05-10' }, { country: 'us', birth: '1959-05-10' }]],
   ['pl', 'retirement-age-calculator', 1, [{ country: 'de', birth: '1962-05-10' }]],
   ['id', 'prayer-times-calculator', 0, [{ place: 'London', date: '2027-03-01', method: 'mwl' }, { place: 'London', date: '2027-03-01', method: 'isna' }]],
-  [['en', 'id'], 'prayer-times-calculator', 3, [{ place: 'Istanbul', date: '2027-03-01' }, { place: 'Istanbul', date: '2027-03-01', asr: 'hanafi' }]],
+  ['en', 'prayer-times-calculator', 3, [{ place: 'Istanbul', date: '2027-03-01' }, { place: 'Istanbul', date: '2027-03-01', asr: 'hanafi' }]],
+  // The Indonesian page defaults to Kemenag; the answer names the Muslim World League method, as the page's Istanbul example uses.
+  ['id', 'prayer-times-calculator', 3, [{ place: 'Istanbul', date: '2027-03-01', method: 'mwl' }, { place: 'Istanbul', date: '2027-03-01', method: 'mwl', asr: 'hanafi' }]],
   // Sizes, grades and conversions.
   [['en', 'de', 'it'], 'shoe-size-converter', 2, [{ system: 'footCm', size: 24.5 }]],
   ['*', 'ring-size-converter', 0, [{ system: 'us', size: '7' }]],
