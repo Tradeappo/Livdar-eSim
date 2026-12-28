@@ -100,6 +100,9 @@ test('future salary: S (1 + g)^n and its value in today’s money', () => {
   near(v.headline, 50000 * 1.03 ** 10, 1e-6); near(v.real, (50000 * 1.03 ** 10) / 1.025 ** 10, 1e-6);
   near(v.total, (50000 * (1.03 ** 10 - 1)) / 0.03, 1e-6);
   near(E.qdFutureSalary({ salary: 1000, raisePct: 0, years: 3, inflationPct: 0 }).total, 3000, 1e-9);
+  // The answer quotes the real change the result shows, 4.99%, not a rounded 5%.
+  assert.equal(v.realChangePct.toFixed(2), '4.99');
+  assert.ok(engineToolBySlug('future-salary-calculator').answer.includes('a real rise of only 4.99%'));
 });
 
 test('commercial lease: rate x area / 12, escalations and free months', () => {
