@@ -53038,7 +53038,22 @@
           "advanced": false
         },
         {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
           "type": "number",
           "advanced": false
         },

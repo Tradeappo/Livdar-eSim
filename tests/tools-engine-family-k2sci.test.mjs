@@ -137,6 +137,30 @@ test('diamond: 6.5² x 4.0 x 0.0061 = 1.0309 ct; GIA reference 6.5³ x 0.003592 
   near(E.ksDiamond({ mode: 'carat', carat: 2 }).diameter, (2 / 0.003592) ** (1 / 3));
 });
 
+test('diamond fancy shapes: International Gem Society factors x the SG of diamond, 3.515', () => {
+  // Hand values from the IGS formulas: length x width x depth x SG x factor (mm).
+  const sg = 3.515;
+  const cases = { pear: 0.0018, heart: 0.0021, marquise: 0.0017, triangle: 0.0018, rectStep: 0.0025, rectCutCorners: 0.0026 };
+  for (const [shape, k] of Object.entries(cases)) {
+    const v = E.ksDiamond({ mode: 'size', shape, length: 9, width: 6, depth: 3.6 });
+    near(v.carat, 9 * 6 * 3.6 * sg * k, 1e-9); near(v.grams, 9 * 6 * 3.6 * sg * k * 0.2, 1e-9);
+    assert.equal(v.points, Math.round(9 * 6 * 3.6 * sg * k * 100)); near(v.lw, 1.5);
+    assert.equal(v.diameter, null); assert.equal(v.reference, null);
+  }
+  // The rectangular cushion squares the average of length and width.
+  near(E.ksDiamond({ mode: 'size', shape: 'rectCushion', length: 7, width: 6, depth: 4.3 }).carat, 6.5 ** 2 * 4.3 * sg * 0.0022, 1e-9);
+  // The worked answer: a pear 9 x 6 x 3.6 mm is 1.23 ct.
+  near(E.ksDiamond({ mode: 'size', shape: 'pear', length: 9, width: 6, depth: 3.6 }).carat, 1.23, 0.005);
+  // The round brilliant keeps its own formula; ovals and square shapes are not offered.
+  near(E.ksDiamond({ mode: 'size', shape: 'round', diameter: 6.5, depth: 4 }).carat, 1.0309);
+  assert.deepEqual(code(RAW.ksDiamond, { mode: 'size', shape: 'oval', length: 8, width: 6, depth: 3.7 }), ['invalid_option', 'shape']);
+  assert.deepEqual(code(RAW.ksDiamond, { mode: 'size', shape: 'pear', length: 0.1, width: 6, depth: 3.6 }), ['below_min', 'length']);
+  const t = TOOLS().find((x) => x.slug === 'diamond-carat-calculator');
+  assert.deepEqual(t.inputs.find((f) => f.name === 'shape').options.map((o) => o.value), ['round', 'pear', 'heart', 'marquise', 'triangle', 'rectStep', 'rectCutCorners', 'rectCushion']);
+  assert.ok(t.sources.some((x) => x.url === 'https://www.gemsociety.org/article/estimating-gem-weight/'));
+  assert.match(t.answer, /9 x 6 x 3\.6 x 3\.515 x 0\.0018 = 1\.23 ct/);
+});
+
 test('mesh to micron: No. 200 = 75 µm, No. 4 = 4,750 µm; 100 µm is nearest No. 140 and held by No. 170', () => {
   assert.equal(K2S_SIEVES.length, 32);
   const v = E.ksMesh({ mode: 'mesh', mesh: '200' });
