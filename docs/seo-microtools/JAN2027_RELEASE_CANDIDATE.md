@@ -124,6 +124,14 @@ The semantic digest was not recomputed. The export must be run again on the fina
   320, 640 and 720 for a size between two chart sizes such as 7 (suggested 1760 and 1200); tip 816 and currency
   exchange cost 808 at 340 for an amount of 99999 (snippet 760); rent increase 882 at 340 for 25,000,000 (snippet
   840). Waiting for a third version or an explicit statement of which inputs the heights leave out.
+- PR #158, third version (7ec8642f): taken, merged as c0384f8e on 28 December 2026 by the coordinator session
+  (non-author). Snippet heights raised to tip 840, currency exchange cost 900 and rent increase 900; suggested
+  heights jet lag 1020 / 2080 and clothing size 1260 / 1840, covering the states listed above. embeds.js and
+  EMBEDS.md now state what is left out: an opened "More options" panel and amounts above 25,000,000, which scroll
+  inside the frame. Checked on Wave 13d (66f39c83) plus this PR: it merges without conflicts; 153 toolkit tests
+  pass; dash check 0; production export 1312 pages. Measured at 260, 300, 340 and 680 px with 25,000,000 in every
+  number field: currency exchange cost 883 px at most (snippet 900, sidebar 980, wide 526 of 700), rent increase 838
+  (snippet 900, sidebar 960, wide 719 of 740), tip 473 (snippet 840). Every measured state fits.
 
 ## Compliance audit candidate (27 December 2026): Wave 13, not this release
 
