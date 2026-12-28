@@ -42,3 +42,17 @@ test('bond price: the term must be whole coupon periods, as the field and the me
   assert.match(field('bond-price-calculator', 'years').hint, /Whole coupon periods/);
   assert.match(t.method[0], /must be a whole number/);
 });
+
+test('pipe volume: the table says its rows are for a single pipe when there are several runs', () => {
+  const t = engineToolBySlug('pipe-volume-calculator');
+  const r = run('pipe-volume-calculator', { measure: 'id', diameter: 15, dUnit: 'mm', length: 12, lUnit: 'm', count: 4 });
+  const one = r.values.rows.find((x) => x.length.n === 12);
+  // The headline counts the four runs; the row of 12 m is one pipe.
+  assert.ok(Math.abs(r.values.result.n - 4 * one.litres.n) < 1e-3);
+  const [len, litres, gal] = t.output.table.columns.map((c) => c.label);
+  assert.match(len, /single pipe/);
+  assert.match(litres, /in it/);
+  assert.match(gal, /in it/);
+  assert.match(t.output.table.label, /single pipe/);
+  assert.match(t.method[0], /table is for a single pipe/);
+});
