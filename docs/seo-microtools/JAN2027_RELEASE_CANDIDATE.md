@@ -107,6 +107,59 @@ The semantic digest was not recomputed. The export must be run again on the fina
 - Known from the same measurement: the snippet heights fit every default state at 340 px, but some states are
   taller and scroll inside the frame: daylight saving 1710 px (snippet 680), jet lag 1608 (1540), tip and currency
   exchange cost with an amount of 99999: 816 and 808 (760). Nothing overflows sideways.
+- Taken: 0371a60a, white text on the green LIVDAR buttons that are links. `.tk a { color: inherit }` beat `.tk-btn`,
+  so these buttons showed rgb(16,24,39) on rgb(8,121,83), contrast 3.27:1, below WCAG AA; seen live on 26 December on
+  English, localized and original tool pages. Now 5.43:1; ghost buttons unchanged (17.77:1). Only this CSS rule was
+  taken from dad30b1b (PR #152). Export: 0 head and 0 body differences on all 1314 pages (the CSS file only).
+- Not taken: the rest of PR #152 (dad30b1b and cc257e7d), new button targets (trip planner, Atlas, stays) for about
+  45 engine tools and the same two buttons on the ten original tools. It changes what about 55 live tools offer, adds
+  strings in 9 languages and changes the registry and the quality gate: a product change for its own wave after
+  1 January, not a small fix. That wave should also check what the trip planner calls upstream, so that more
+  traffic to /plan costs nothing.
+- PR #158, second version (d228a44b, merged locally on top of 0371a60a, not on the branch): the daylight saving
+  snippet goes from 680 to 1740 and jet lag from 1540 to 1620, because the daylight saving tool opens on the
+  visitor's own zone. Measured from 8 visitor time zones, every default state now fits every suggested height.
+  Over every select option and amounts up to 25,000,000, these are still taller than suggested: jet lag 2024 px at
+  260 and 987 at 720 (America/Anchorage; suggested 2020 and 980); clothing size 1805, 1761, 1221 and 1234 at 260,
+  320, 640 and 720 for a size between two chart sizes such as 7 (suggested 1760 and 1200); tip 816 and currency
+  exchange cost 808 at 340 for an amount of 99999 (snippet 760); rent increase 882 at 340 for 25,000,000 (snippet
+  840). Waiting for a third version or an explicit statement of which inputs the heights leave out.
+
+## Compliance audit candidate (27 December 2026): Wave 13, not this release
+
+claude/toolkit-jan1-2026-12-27 at ba5dceda (compliance audit session): 47 commits, 164 files over a1217f36. Production
+export against a1217f36: 0 pages added or removed, 0 head differences, JSON-LD changed on 19 pages (the corrected
+question lists), body markup changed on 1298 pages. That is far more than the small fixes this release takes, and
+its corrected questions depend on fixes elsewhere in the branch, so they cannot ship alone. A release that carries
+dated values should not depend on it: it becomes Wave 13, deployed after this release is verified live, with a
+non-author review that includes a domain review of the five approved regulated tools its diff touches
+(late-payment-interest-calculator, pet-travel-document-checklist, and through field-visibility.js
+flight-delay-compensation-calculator, passport-validity-checker and inheritance-share-calculator) and of the
+Brazilian hourly divisor note in 10e1cbb4. This release stays a1217f36, plus PR #158 if its third version passes,
+plus one exception: the late-payment band fix of e0083499 (the s. 5A band tested on the debt in pounds, converted at
+the dated ECB rates already on a1217f36; GBP as the default currency). It is a known wrong legal output in a
+regulated tool that this release re-publishes, it applies alone to a1217f36, and the tool has no localized pages.
+It joins only as its own commit, handed over by 30 December 12:00 UTC, after a non-author domain review recorded in
+domain-reviews.js. Otherwise it ships with Wave 13.
+
+## Late-payment band fix (27 December 2026): taken
+
+- dca9300a (compliance audit session, parent a1217f36), merged in ecb1cf83: the s. 5A fixed sum is tested on the
+  debt in pounds. The engine hunks are byte for byte the late-payment hunks of e0083499. 3 files: the engine, this
+  tool's spec (GBP default, the ukGbpOnly term, the method sentence, two limits sentences, EUR in the eu and deB2b
+  examples) and tests/tools-engine-late-payment-bands.test.mjs (5 tests).
+- Non-author domain review, recorded in b29feb2c: section 5A (2) read again on legislation.gov.uk (less than 1,000
+  pounds: 40; 1,000 or more but less than 10,000: 70; 10,000 or more: 100; nothing on other currencies); the ECB data
+  portal gives 0.83848 GBP per EUR on 17 December 2026, the value in data/fx-rates.js. Engine runs: 10,000 GBP gives
+  100; 10,000 EUR = 8,384.80 GBP gives 70; 1,000 EUR = 838.48 GBP gives 40; 1,000 GBP gives 70; 999.99 GBP gives 40;
+  11,926.40 EUR = 10,000.05 GBP gives 100; 5,000 USD = 3,914.11 GBP gives 70; AED gives no band (ukGbpOnly); EU and
+  DE still EUR 40. The limits sentence on the conversion day was asked for in this review. The domain review test
+  pinned source read dates to 20, 21 or 24 December; it now accepts any written date.
+- Checks on b29feb2c: `npm test` 3,723 tests, 3,709 pass, 0 fail, 14 skipped; every generator `--check` up to date
+  (only QUALITY_REGISTRY.csv changed, the record date); dash check 0; strategic data gate 0 (2 baselined Atlas).
+  Production export: 1314 pages, verify-toolkit-artifact 0 findings; against the a1217f36 export 0 pages added or
+  removed, 0 head and 0 JSON-LD differences, visible body text changed on one page (late-payment: the default
+  amounts in £ instead of €).
 
 ## Steps for the deploy on or after 1 January 2027
 
@@ -134,6 +187,8 @@ The semantic digest was not recomputed. The export must be run again on the fina
    through the migration session (the only deployer).
 8. After the deploy: live check of the two pages, of the 13 embed URLs (EMBEDS.md, "Live check after the deploy")
    and of a HOLD sample, consent check, one sitemap resubmission,
+   on the late-payment page also the band fix: the default (10,000 GBP, UK) shows £295.89 and GBP 100, and 10,000
+   EUR under the UK rule names 8,384.80 GBP and gives GBP 70,
    a release note, and the same commits on the integration branch.
 
 ## Rollback
