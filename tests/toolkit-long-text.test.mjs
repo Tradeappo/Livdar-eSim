@@ -80,7 +80,7 @@ test('an airport field and a text field whose default fills a half field take th
   assert.equal(takesWholeRow({ type: 'text', keypad: true, default: '1234567890 1234567890 1234567890' }), false);
   // The airport field passes the row classes to its wrapper, as the other fields do.
   assert.match(src, /function PlaceInput\(\{ field, value, onChange, error, places, placesError, t, className \}\) \{/);
-  assert.match(src, /<Field label=\{field\.label\} error=\{error \|\| geoError \|\| \(placesError \? t\.msg\('data_unavailable'\) : ''\)\} className=\{className\}>/);
+  assert.match(src, /<Field label=\{field\.label\} error=\{\(noMatch \? t\.msg\('no_place_found'\) : ''\) \|\| error \|\| geoError \|\| \(placesError \? t\.msg\('data_unavailable'\) : ''\)\} className=\{className\}>/);
   assert.match(src, /<PlaceInput field=\{field\} value=\{value\} onChange=\{onChange\} error=\{error\} places=\{ctx\.places\} placesError=\{ctx\.placesError\} t=\{t\} className=\{rowClass\} \/>/);
 });
 
@@ -127,7 +127,8 @@ test('the drawn place field keeps the keyboard picker of Wave 13c: arrows, Enter
   assert.match(field, /role="combobox"/);
   assert.match(field, /aria-activedescendant=\{current >= 0 \? optionId\(current\) : undefined\}/);
   assert.match(field, /onKeyDown=\{onKey\}/);
-  assert.match(field, /onChange=\{\(e\) => \{ setQ\(e\.target\.value\); setOpen\(true\); setActive\(0\); \}\}/);
+  // Text that finds nothing also lets the chosen place go (placeQuery in lib/tools-engine/places.js).
+  assert.match(field, /onChange=\{\(e\) => \{ setQ\(e\.target\.value\); setOpen\(true\); setActive\(0\); release\(e\.target\.value\); \}\}/);
   // The list stays outside the wrapper, placed under the field by .tk-place.
   assert.ok(place.indexOf('<ul className="tk-place-list"') > place.indexOf("<div className={drawn ? 'tk-place-field is-drawn'"));
   assert.match(css, /^\.tk-place \{[^}]*position: relative;/m);

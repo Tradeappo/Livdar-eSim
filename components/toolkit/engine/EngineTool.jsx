@@ -15,7 +15,7 @@ import { resolveDefaults, resultFor, outputFor } from '../../../lib/tools-engine
 import { engineNow, loadEngine } from '../../../lib/tools-engine/engine-client.js';
 import { toState, staticState, browserDefaults, waitsForBrowser, isShown } from '../../../lib/tools-engine/form-state.js';
 import { afterLoneField, isLongText, rowSpans, takesWholeRow } from '../../../lib/tools-engine/form-layout.js';
-import { placeIndex, searchPlaces, placeLabel } from '../../../lib/tools-engine/places.js';
+import { placeIndex, searchPlaces, placeLabel, placeQuery } from '../../../lib/tools-engine/places.js';
 import { withAirportNames } from '../../../lib/tools-engine/airport-names.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
@@ -33,6 +33,7 @@ import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
 import { NumberInput, DateInput, Select, Check, Field, Result, Stat, StandIn, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
+import { labelInState } from '../../../lib/tools-engine/mode-labels.js';
 import { ENGINE_WIDGETS } from './widgets.jsx';
 import { figureModel } from '../../../lib/tools-engine/figure.js';
 import { toneSchedule, TONE_HZ, TONE_RAMP, TONE_DELAY_MS } from '../../../lib/tools-engine/tones.js';
@@ -92,7 +93,12 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
   const drawn = !focused && q !== '';
   // The option the keyboard is on: the first match until the reader moves, as in the currency picker.
   const [active, setActive] = useState(0);
-  const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q, field.kinds ? { kinds: field.kinds } : undefined) : []), [places, q, open]);
+  const kinds = field.kinds ? { kinds: field.kinds } : undefined;
+  const list = useMemo(() => (places && open && q.trim().length >= 2 ? searchPlaces(places, q, kinds) : []), [places, q, open]);
+  // Text that is not the place chosen and that finds nothing: the field says so, and the place it
+  // held is let go, so the result of the old place does not stay on screen as if it were the answer.
+  const noMatch = useMemo(() => placeQuery(places, q, value, { kinds: field.kinds, keep: t.yourLocation }).noMatch, [places, q, value]);
+  const release = (text) => { if (placeQuery(places, text, value, { kinds: field.kinds, keep: t.yourLocation }).release) onChange(null); };
   const listId = 'pl-' + field.name;
   const optionId = (i) => listId + '-' + i;
   const current = list.length ? Math.min(active, list.length - 1) : -1;
@@ -128,7 +134,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
   };
 
   return (
-    <Field label={field.label} error={error || geoError || (placesError ? t.msg('data_unavailable') : '')} className={className}>
+    <Field label={field.label} error={(noMatch ? t.msg('no_place_found') : '') || error || geoError || (placesError ? t.msg('data_unavailable') : '')} className={className}>
       {({ id, describedBy, invalid }) => (
         <div className="tk-place">
           <div className={drawn ? 'tk-place-field is-drawn' : 'tk-place-field'}>
@@ -145,7 +151,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
               autoComplete="off"
               placeholder={field.placeholder}
               value={q}
-              onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
+              onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); release(e.target.value); }}
               onFocus={(e) => { e.target.select(); setOpen(true); setFocused(true); }}
               onKeyDown={onKey}
               onBlur={() => { setFocused(false); setTimeout(() => setOpen(false), 150); }}
@@ -165,7 +171,7 @@ function PlaceInput({ field, value, onChange, error, places, placesError, t, cla
                   onMouseEnter={() => setActive(i)}
                 >
                   <span className="tk-place-kind">{p.kind === 'airport' ? p.iata : t.city}</span>
-                  <span>{p.kind === 'airport' ? `${p.name}${p.municipality ? ', ' + p.municipality : ''}` : p.name} <small>{p.country}</small></span>
+                  <span>{p.kind === 'airport' ? `${p.name}${p.municipality ? ', ' + p.municipality : ''}` : `${p.name}${p.region ? ', ' + p.region : ''}`} <small>{p.country}</small></span>
                 </li>
               ))}
             </ul>
@@ -806,8 +812,9 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
   // list of them must all hold, and `{ any: [...] }` holds when one of its
   // alternatives does (see isShown in form-state.js).
   const shown = (f) => isShown(f, state);
-  const basic = tool.inputs.filter((f) => !f.advanced && shown(f));
-  const advanced = tool.inputs.filter((f) => f.advanced && shown(f));
+  // A label that follows a mode (`modeLabels`, lib/tools-engine/mode-labels.js) takes the words of the mode chosen.
+  const basic = tool.inputs.filter((f) => !f.advanced && shown(f)).map((f) => labelInState(f, state));
+  const advanced = tool.inputs.filter((f) => f.advanced && shown(f)).map((f) => labelInState(f, state));
   // A list, a time zone or a select with a long option takes both columns of
   // the form; the field left alone in the row before it takes the whole row too
   // (form-layout.js). Counted on the fields shown in this state; the whole-row

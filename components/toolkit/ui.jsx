@@ -10,7 +10,7 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { pushEvent, EVENTS } from '../../lib/analytics.js';
-import { wideValue } from '../../lib/toolkit/stat-width.js';
+import { wideValue, longestRun } from '../../lib/toolkit/stat-width.js';
 
 // `className` adds to the cell's own class (a list row's whole-row cells, EngineTool).
 export function Field({ label, hint, error, children, id: given, className }) {
@@ -130,7 +130,7 @@ export function Stat({ label, value, sub, tone, big, blank = false }) {
   return (
     <div className={'tk-stat' + (tone ? ' tk-' + tone : '') + (wideValue(value) ? (big ? ' tk-stat-big tk-stat-long' : ' tk-stat-wide') : big ? ' tk-stat-big' : '')}>
       <span className="tk-stat-label">{label}</span>
-      <strong className="tk-stat-value">{blank ? <StandIn text={value} /> : value}</strong>
+      <strong className="tk-stat-value" style={longestRun(value) > 8 ? { '--tk-run': longestRun(value) } : undefined}>{blank ? <StandIn text={value} /> : value}</strong>
       {sub ? <span className="tk-stat-sub">{sub}</span> : null}
     </div>
   );
