@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import { routes } from '../lib/routes.js';
 import {
+  V41_DARK_VERSION,
   V41_FOOTER,
   V41_FOOTER_LEGACY_KEY,
   V41_MARKETPLACE_MARKUP,
@@ -72,6 +73,7 @@ export default function V41Marketplace({ locale, h1, hub = false, children }) {
   return (
     <>
       <link rel="stylesheet" href={`/v41.css?v=${V41_VERSION}`} />
+      <link rel="stylesheet" href={`/v41-dark.css?v=${V41_DARK_VERSION}`} media="(prefers-color-scheme: dark)" />
       <link rel="preload" as="image" href={V41_PRIMARY_IMAGE} fetchPriority="high" />
       <main id="main">
         <h1 className="sr-only">{h1}</h1>
