@@ -120,6 +120,11 @@
 .tk-tool-hero { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
 .tk .tk-tool-hero .tk-art { width: 96px; height: 80px; flex: none; }
 .tk-tool-hero h1 { font-size: clamp(25px, 4vw, 40px); line-height: 1.08; letter-spacing: -0.035em; }
+/* A long German compound beside the illustration ("Baufinanzierungsrechner")
+   breaks instead of widening the page on a phone. */
+.tk-tool-hero > div { min-width: 0; }
+.tk-tool-hero h1 { overflow-wrap: break-word; }
+:lang(de) .tk-tool-hero h1 { hyphens: auto; hyphenate-limit-chars: 16 8 6; }
 .tk .tk-intro { margin: 6px 0 0; font-size: clamp(14px, 1.8vw, 17px); line-height: 1.4; color: var(--muted); }
 .tk-app { margin: 0 0 28px; }
 .tk-continue { margin: 0 0 24px; }
