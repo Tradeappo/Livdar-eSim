@@ -21,8 +21,8 @@ test('missing months and missing-value codes drop the station', () => {
 test('a file without the documented columns is refused', () => assert.throws(() => parseComposite('a,b\n1,2', 'TAVG')));
 
 const stations = joinStations({
-  TAVG: parseComposite(csv(row('1', 3.55, -76.38, 961, 'NEAR', T), row('2', 3.6, -76.3, 1900, 'HIGH', T), row('3', 10, 10, 5, 'NO RAIN', T)), 'TAVG'),
-  PRCP: parseComposite(csv(row('1', 3.55, -76.38, 961, 'NEAR', P), row('2', 3.6, -76.3, 1900, 'HIGH', P)), 'PRCP'),
+  TAVG: parseComposite(csv(row('1', 3.45, -76.5, 961, 'NEAR', T), row('2', 3.5, -76.65, 1900, 'HIGH', T), row('3', 10, 10, 5, 'NO RAIN', T)), 'TAVG'),
+  PRCP: parseComposite(csv(row('1', 3.45, -76.5, 961, 'NEAR', P), row('2', 3.5, -76.65, 1900, 'HIGH', P)), 'PRCP'),
 });
 
 test('a station needs both temperature and rain', () => assert.deepEqual(stations.map((s) => s.id), ['1', '2']));
