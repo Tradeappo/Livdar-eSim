@@ -14,3 +14,23 @@ test('long unbroken values get the whole row, short and spaced ones do not', () 
   assert.equal(wideValue(1234567890123), true);
   assert.equal(wideValue(null), false);
 });
+
+// An amount in a half-width tile wrapped inside the number ("US$90,000.0" and
+// "0" on the next line, SIP and recurring deposit, 390 and 1280 px). The tile
+// now sizes its value to the longest run without a space.
+test('a tile sizes its value to the longest run without a space', async () => {
+  const { longestRun } = await import('../lib/toolkit/stat-width.js');
+  assert.equal(longestRun('US$90,000.00'), 12);
+  assert.equal(longestRun('US$30,000.00'), 12);
+  assert.equal(longestRun('10:00 Sun 20 Dec 2026'), 5);
+  assert.equal(longestRun('€1,234.56'), 9);
+  assert.equal(longestRun(1234567), 7);
+  assert.equal(longestRun(null), 0);
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../app/toolkit.css', import.meta.url), 'utf8');
+  const rule = css.match(/\n\.tk-stat-value \{[^}]*\}/)[0];
+  // About 0.62 em a bold character: 155 / run characters of the tile width keeps the run on one line.
+  assert.match(rule, /font-size: min\(1\.3rem, 14cqi, calc\(155cqi \/ var\(--tk-run, 1\)\)\)/);
+  const ui = readFileSync(new URL('../components/toolkit/ui.jsx', import.meta.url), 'utf8');
+  assert.match(ui, /'--tk-run': longestRun\(value\)/);
+});
