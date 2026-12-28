@@ -662,7 +662,7 @@ RE005,survivor-pension-calculator,engine,HOLD,finance,regulated,en,all ISO 4217 
 RE006,trade-tax-calculator,engine,HOLD,work,regulated,en,all ISO 4217 + ECB compare,,,,WebApplication BreadcrumbList,3,work + move,6,fail: risk.reviewed
 RE007,train-delay-compensation-calculator,engine,APPROVED,travel,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,6,pass
 RE008,deposit-return-deadline-calculator,engine,APPROVED,relocation,regulated,en,all ISO 4217 + ECB compare,,,en,WebApplication BreadcrumbList FAQPage,3,move + areas,28,pass
-RE009,international-driving-permit-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,2,move + stay,6,pass
+RE009,international-driving-permit-checker,engine,APPROVED,travel,regulated,en,,,,en,WebApplication BreadcrumbList FAQPage,3,move + stay,6,pass
 RE010,pet-travel-document-checklist,engine,APPROVED,travel,regulated,en,,yes,,en,WebApplication BreadcrumbList FAQPage,1,move + stay,7,pass
 NU001,pixels-to-inches,engine,APPROVED,everyday,low,en,,yes,,en,WebApplication BreadcrumbList FAQPage,2,work + areas,12,pass
 NU002,law-of-cosines-calculator,engine,HOLD,everyday,low,en,,yes,,,WebApplication BreadcrumbList,1,work + areas,12,pass
