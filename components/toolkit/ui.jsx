@@ -28,10 +28,23 @@ export function Field({ label, hint, error, children, id: given }) {
   );
 }
 
-export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal' }) {
+// `range` ({ min, max, step }) adds a slider under the box for a field with a
+// sensible span: the box stays the input of record (typed values outside the
+// span are kept), the slider is a quicker way to the same value. `decimal` is
+// the page's decimal mark, used for the values the slider writes.
+const rangeText = (n, step, decimal) => {
+  const places = String(step).includes('.') ? String(step).split('.')[1].length : 0;
+  const t = String(Number(n.toFixed(places)));
+  return decimal === ',' ? t.replace('.', ',') : t;
+};
+
+export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal', range, decimal = '.' }) {
+  const n = typeof value === 'number' ? value : Number(String(value ?? '').trim().replace(/\s/g, '').replace(/^(-?\d+),(\d+)$/, '$1.$2'));
+  const at = range ? Math.min(range.max, Math.max(range.min, Number.isFinite(n) ? n : range.min)) : 0;
   return (
     <Field label={label} hint={hint} error={error}>
       {({ id, describedBy, invalid }) => (
+        <>
         <div className="tk-input-wrap">
           <input
             id={id}
@@ -49,6 +62,21 @@ export function NumberInput({ label, value, onChange, error, hint, suffix, min, 
           />
           {suffix ? <span className="tk-suffix" aria-hidden="true">{suffix}</span> : null}
         </div>
+        {range ? (
+          <input
+            className="tk-range"
+            type="range"
+            min={range.min}
+            max={range.max}
+            step={range.step}
+            value={at}
+            aria-label={label}
+            aria-valuetext={suffix ? `${value} ${suffix}` : String(value)}
+            style={{ '--tk-range-pct': `${((at - range.min) / (range.max - range.min)) * 100}%` }}
+            onChange={(e) => onChange(rangeText(Number(e.target.value), range.step, decimal))}
+          />
+        ) : null}
+        </>
       )}
     </Field>
   );
