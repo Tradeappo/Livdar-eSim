@@ -125,7 +125,7 @@ export default function EngineToolPage({ slug, lang }) {
             </div>
           </header>
 
-          <section className="tk-app" aria-label={tool.name}>
+          <section className="tk-app" data-clarity-mask="true" aria-label={tool.name}>
             <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang) : null} initial={initial} />
           </section>
           {!local && !preview && isEmbedSlug(slug) ? (

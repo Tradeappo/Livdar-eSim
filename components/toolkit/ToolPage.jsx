@@ -60,7 +60,7 @@ export default function ToolPage({ slug }) {
             </div>
           </header>
 
-          <section className="tk-app" aria-label={tool.name}>
+          <section className="tk-app" data-clarity-mask="true" aria-label={tool.name}>
             <ToolIsland slug={slug} />
           </section>
 

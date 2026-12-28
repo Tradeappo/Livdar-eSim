@@ -19,7 +19,7 @@ export default function EmbedToolPage({ slug }) {
     <main className="tk tk-embed" id="main">
       <script dangerouslySetInnerHTML={{ __html: EMBED_BOOT }} />
       <h1 className="tk-embed-title">{tool.h1}</h1>
-      <section className="tk-app" aria-label={tool.name}>
+      <section className="tk-app" data-clarity-mask="true" aria-label={tool.name}>
         <EngineIsland slug={slug} def={tool} initial={initial} />
       </section>
       <p className="tk-embed-credit">

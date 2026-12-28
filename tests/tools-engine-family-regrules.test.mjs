@@ -346,3 +346,15 @@ test('plusvalía municipal: pack cases 1 to 9 (coefficient and rate as inputs, r
   assert.ok(t.limits.some((l) => /RDL 29\/2026/.test(l)));
   for (const n of ['rate', 'coefSource']) assert.ok(t.inputs.find((i) => i.name === n).hint, n);
 });
+
+test('notice period: the calendar month rule is cited to s.210(2), the start and end days to s.211(1)', () => {
+  // Read on legislation.gov.uk on 27 December 2026: s.210(2) "a month means a calendar month, and a
+  // year means a year of twelve calendar months"; s.211(1) the period "begins with the day on which the
+  // employee starts work" and "ends with the day by reference to which the length ... is to be ascertained".
+  const t = tool('notice-period-calculator');
+  const urls = t.sources.map((s) => s.url);
+  for (const n of [86, 210, 211]) assert.ok(urls.includes(`https://www.legislation.gov.uk/ukpga/1996/18/section/${n}`), `section ${n}`);
+  const line = t.method.find((m) => /calendar month/.test(m));
+  assert.match(line, /a month is a calendar month, s\.210\(2\)/);
+  assert.match(line, /begins with the first day of work, s\.211\(1\)/);
+});
