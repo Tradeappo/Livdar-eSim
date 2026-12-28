@@ -124,11 +124,20 @@ test('only retired eSIM destination heads differ from the recorded baseline, and
   changed.splice(0, changed.length, ...changed.filter((c) => !ortho.paths.includes(c.split(' ')[0])));
   // The strict consent rewrite of the privacy and cookie policies has its own
   // declaration and may change only the body word count of exactly those six pages.
+  // The correction of 28 December 2026 also changes the description of the three
+  // cookie policies ("Three are necessary"), declared in an entry of its own.
   const LEGAL_PATHS = ['/en/privacy/', '/en/cookies/', '/de/datenschutz/', '/de/cookies/', '/ro/confidentialitate/', '/ro/cookie-uri/'];
+  const COOKIE_PATHS = ['/en/cookies/', '/de/cookies/', '/ro/cookie-uri/'];
   const legalEntries = ALLOWED_DRIFT.filter((d) => JSON.stringify([...d.paths].sort()) === JSON.stringify([...LEGAL_PATHS].sort()));
   assert.equal(legalEntries.length, 1, 'expected exactly one ALLOWED_DRIFT entry for the strict consent policy rewrite');
   assert.deepEqual(legalEntries[0].fields, ['editorialWords']);
-  changed.filter((c) => LEGAL_PATHS.includes(c.split(' ')[0])).forEach((c) => assert.match(c, / editorialWords$/, 'unexpected change: ' + c));
+  const cookieEntries = ALLOWED_DRIFT.filter((d) => JSON.stringify([...d.paths].sort()) === JSON.stringify([...COOKIE_PATHS].sort()));
+  assert.equal(cookieEntries.length, 1, 'expected exactly one ALLOWED_DRIFT entry for the cookie policy descriptions');
+  assert.deepEqual(cookieEntries[0].fields, ['description']);
+  changed.filter((c) => LEGAL_PATHS.includes(c.split(' ')[0])).forEach((c) => {
+    const cookiePage = COOKIE_PATHS.includes(c.split(' ')[0]);
+    assert.match(c, cookiePage ? / (editorialWords|description|descriptionLength)$/ : / editorialWords$/, 'unexpected change: ' + c);
+  });
   changed.splice(0, changed.length, ...changed.filter((c) => !LEGAL_PATHS.includes(c.split(' ')[0])));
   const changedPaths = [...new Set(changed.map((c) => c.split(' ')[0]))].sort();
   assert.deepEqual(changedPaths, expectedPaths, 'changed pages are not exactly the retired destination pages');
