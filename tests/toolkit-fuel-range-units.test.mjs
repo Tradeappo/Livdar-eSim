@@ -154,3 +154,21 @@ test('fuel range: the usable fuel and the field units are named in the page lang
   const r = runTool(tool, { usGallons: 2, economy: 30, unit: 'mpg_us', reserveUsGallons: 1 }, {});
   assert.equal(formatValue(stat.format, r.values.usableGallons, { locale: 'de' }), '1 US-Gallone');
 });
+
+test('fuel range: the reserve notice says the reserve is larger than the fuel, so the range uses all of it', async () => {
+  const { UI } = await import('../lib/tools-engine/i18n/index.js');
+  const msg = (lang) => messageFor(lang, 'reserve_above_tank', null);
+  // The wording the review found awkward is gone.
+  assert.doesNotMatch(msg('de'), /nutzt diese Reichweite alles/);
+  assert.doesNotMatch(msg('pt'), /usa todo ele/);
+  assert.equal(msg('de'), 'Die Reserve unter Weitere Optionen ist größer als der Kraftstoff im Tank, daher rechnet diese Reichweite mit dem gesamten Kraftstoff.');
+  assert.equal(msg('pt'), 'A reserva definida em Mais opções é maior que o combustível no tanque, então esta autonomia considera todo o combustível.');
+  // Every language names the panel as the page does and says the fuel is used in full.
+  const ALL = { de: /gesamten Kraftstoff/, pt: /todo o combustível/, es: /todo el combustible/, fr: /tout le carburant/, it: /tutto il carburante/, pl: /całego paliwa/, id: /seluruh bahan bakar/, ja: /すべて/, ko: /모두/ };
+  for (const [lang, all] of Object.entries(ALL)) {
+    assert.match(msg(lang), all, lang);
+    assert.ok(msg(lang).includes(UI[lang].moreOptions), `${lang}: names ${UI[lang].moreOptions}`);
+    // No pronoun left standing for the fuel ("lo usa todo", "usa todo ele", "memakai semuanya").
+    assert.doesNotMatch(msg(lang), /lo usa tutto|lo usa todo|usa todo ele|memakai semuanya|zużywa całe/, lang);
+  }
+});
