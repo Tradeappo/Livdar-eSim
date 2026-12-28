@@ -12336,7 +12336,7 @@
       "function": "tesouroDireto",
       "riskClass": "low",
       "name": "Tesouro Direto Calculator",
-      "title": "Tesouro Direto Calculator: Net Return After IR and Custody | LIVDAR",
+      "title": "Tesouro Direto Calculator: Gross Value and Yield | LIVDAR",
       "inputs": [
         {
           "name": "amount",
@@ -12364,19 +12364,13 @@
           "advanced": false
         },
         {
-          "name": "custodyPct",
-          "type": "number",
-          "advanced": true
-        },
-        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
       "sourceIds": [
-        "b3TesouroCustody",
-        "brFixedIncomeTax"
+        "b3TesouroCustody"
       ],
       "cta": "move",
       "related": [

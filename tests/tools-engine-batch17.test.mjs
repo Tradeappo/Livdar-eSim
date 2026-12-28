@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mgMcg, internationalGrade, schoolYear, tesouroDireto, poupanca, bavarian, truncate1, irRate } from '../lib/tools-engine/engines/batch17.js';
+import { mgMcg, internationalGrade, schoolYear, tesouroDireto, poupanca, bavarian, truncate1, irRate, TD_GROSS_ONLY } from '../lib/tools-engine/engines/batch17.js';
 import { PAIR_ONLY_UNITS } from '../lib/tools-engine/engines/units.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
@@ -74,21 +74,46 @@ test('school year: Japan 2 April to 1 April cohorts, England 1 September to 31 A
   assert.throws(() => schoolYear({ country: 'fr', birth: '2019-01-01', at: '2026-12-19' }), /invalid_option/);
 });
 
-test('Tesouro Direto: gross value, custody, IR by holding period, net return', () => {
+test('Tesouro Direto: gross value and gross yield only (owner decision, 28 December 2026)', () => {
+  // irRate stays exported for the CDB calculator (families/savings), not for this tool.
   assert.deepEqual([irRate(30), irRate(180), irRate(181), irRate(360), irRate(361), irRate(720), irRate(721)], [22.5, 22.5, 20, 20, 17.5, 17.5, 15], 'Lei 11.033/2004 art. 1');
-  const p = v(tesouroDireto({ amount: 10000, title: 'prefixado', ratePct: 12, days: 730, custodyPct: 0.2 }));
-  assert.deepEqual([p.gross, p.gain, p.custody, p.irRate, p.ir, p.net, p.netGain, p.netAnnualPct, p.grossAnnualPct], [12544, 2544, 44.9, 15, 381.6, 12117.5, 2117.5, 10.08, 12]);
-  assert.deepEqual(p.table.map((r) => r.applies), ['no', 'no', 'no', 'yes']);
-  const s = v(tesouroDireto({ amount: 20000, title: 'selic', ratePct: 10, days: 365, custodyPct: 0.2 }));
-  assert.deepEqual([s.gross, s.custody, s.irRate, s.ir, s.net, s.netAnnualPct], [22000, 21.97, 17.5, 350, 21628.03, 8.14], 'custody only above R$ 10,000');
-  const full = v(tesouroDireto({ amount: 20000, title: 'prefixado', ratePct: 10, days: 365, custodyPct: 0.2 }));
-  assert.equal(full.custody, 41.97, 'no exemption outside Tesouro Selic: 20.00 more on the first R$ 10,000');
-  const i = v(tesouroDireto({ amount: 5000, title: 'ipca', ratePct: 6, ipcaPct: 4, days: 1825, custodyPct: 0.2 }));
-  assert.deepEqual([i.grossAnnualPct, i.gross, i.custody, i.ir, i.net, i.netAnnualPct], [10.24, 8140.78, 64.44, 471.12, 7605.22, 8.75], '(1.06 x 1.04) - 1 = 10.24%');
-  const short = v(tesouroDireto({ amount: 1000, title: 'prefixado', ratePct: 12, days: 90, custodyPct: 0 }));
-  assert.deepEqual([short.gross, short.irRate, short.ir, short.net, short.custody], [1028.34, 22.5, 6.38, 1021.96, 0]);
-  assert.throws(() => tesouroDireto({ amount: 1000, ratePct: 12, days: 29 }), (e) => e.code === 'below_min' && e.field === 'days', 'IOF period not simulated');
+  const p = tesouroDireto({ amount: 10000, title: 'prefixado', ratePct: 12, days: 730 });
+  assert.deepEqual([p.values.gross, p.values.gain, p.values.gainPct, p.values.grossAnnualPct], [12544, 2544, 25.44, 12]);
+  assert.deepEqual(Object.keys(p.values).sort(), ['gain', 'gainPct', 'gross', 'grossAnnualPct', 'years'], 'no net, IR, IOF or custody value');
+  assert.equal(p.assumptions[0], TD_GROSS_ONLY, 'the taxes-not-included line comes first');
+  assert.match(TD_GROSS_ONLY, /income tax \(IR\), IOF, the B3 custody fee and any broker fee are not included/);
+  assert.match(TD_GROSS_ONLY, /Receita Federal or your broker/);
+  const s = v(tesouroDireto({ amount: 20000, title: 'selic', ratePct: 10, days: 365 }));
+  assert.deepEqual([s.gross, s.gain, s.gainPct], [22000, 2000, 10]);
+  const i = v(tesouroDireto({ amount: 5000, title: 'ipca', ratePct: 6, ipcaPct: 4, days: 1825 }));
+  assert.deepEqual([i.grossAnnualPct, i.gross, i.gain], [10.24, 8140.78, 3140.78], '(1.06 x 1.04) - 1 = 10.24%');
+  // Without IOF there is no 30 day floor: a short term is a plain gross figure.
+  assert.equal(v(tesouroDireto({ amount: 1000, title: 'prefixado', ratePct: 12, days: 10 })).gross, 1003.11);
+  assert.throws(() => tesouroDireto({ amount: 1000, ratePct: 12, days: 0 }), (e) => e.code === 'below_min' && e.field === 'days');
   assert.throws(() => tesouroDireto({ amount: 1000, title: 'lft', ratePct: 12, days: 100 }), /invalid_option/);
+});
+
+test('Tesouro Direto page: no tax output, gross headline, the taxes-not-included line, same slug and H1', () => {
+  const t = engineToolBySlug('tesouro-direto-calculator');
+  assert.equal(t.slug, 'tesouro-direto-calculator');
+  assert.equal(t.h1, 'Tesouro Direto calculator');
+  assert.equal(t.simulation, true);
+  assert.equal(t.output.headline.path, 'gross');
+  const paths = [t.output.headline, ...t.output.stats].map((s) => s.path);
+  assert.deepEqual(paths, ['gross', 'gain', 'gainPct', 'grossAnnualPct']);
+  assert.equal(t.output.table, undefined, 'no IR bracket table');
+  assert.equal(t.inputs.find((f) => f.name === 'custodyPct'), undefined, 'no input that fed a fee or tax');
+  const shown = JSON.stringify([t.title, t.description, t.line, t.intro, t.answer, t.output, t.inputs]);
+  assert.doesNotMatch(shown, /net value|net return|net gain|after tax|after IR|Income tax rate/i);
+  assert.doesNotMatch(t.method.join(' '), /22\.5%|17\.5%|Lei 11\.033|Decreto 6\.306/, 'no IR table or IOF annex in the method');
+  assert.match(t.intro, /taxes \(IR, IOF\) and B3 custody or broker fees are not included/);
+  assert.match(t.limits.join(' '), /Receita Federal or your broker/);
+  assert.deepEqual(t.sourceIds, ['b3TesouroCustody']);
+  assert.ok(!t.sources.some((s) => /11\.033|6\.306/.test(s.name)), 'tax sources dropped');
+  const r = runTool(t, resolveDefaults(t, { today: '2026-12-28' }));
+  assert.equal(r.ok, true);
+  assert.equal(r.values.gross, 12544);
+  assert.ok(r.assumptions.includes(TD_GROSS_ONLY));
 });
 
 test('poupanca: 0.5% a month above a Selic of 8.5%, else 70% of the Selic, plus TR', () => {
@@ -127,6 +152,5 @@ test('batch 17 tools: HOLD, quality gate, sources, BRL product currency, simulat
   const sy = engineToolBySlug('school-year-by-birthday-calculator');
   assert.equal(sy.inputs.find((f) => f.name === 'at').default, '@today');
   assert.equal(runTool(sy, { country: 'jp', birth: '2019-04-02', at: '2026-12-19' }).values.stage, 'es1');
-  assert.equal(engineToolBySlug('tesouro-direto-calculator').inputs.find((f) => f.name === 'custodyPct').default, 0.2);
   assert.doesNotMatch(JSON.stringify(engineToolBySlug('mg-to-mcg')), /dose|dosage|medic/i, 'no dosing wording');
 });
