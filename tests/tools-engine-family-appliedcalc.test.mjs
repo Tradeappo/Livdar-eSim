@@ -182,7 +182,7 @@ test('bond yield: current yield, YTM by bisection, par bonds', () => {
   assert.equal(v.rows.find((r) => r.ytmPct === 5.66).price, 950);
   // A zero coupon bond: 1,000 in 10 years for 1,000 / 1.05^10 = 613.9133 yields 5% a year.
   assert.equal(acBondYield({ price: 1000 / 1.05 ** 10, face: 1000, couponPct: 0, years: 10, freq: 'annual' }).values.ytm, 5);
-  code(() => acBondYield({ price: 950, face: 1000, couponPct: 5, years: 2.5, freq: 'annual' }), 'not_an_integer', 'years');
+  code(() => acBondYield({ price: 950, face: 1000, couponPct: 5, years: 2.5, freq: 'annual' }), 'whole_coupon_periods', 'years');
   code(() => acBondYield({ price: 5, face: 1000, couponPct: 5, years: 2, freq: 'annual' }), 'below_min', 'price');
 });
 
