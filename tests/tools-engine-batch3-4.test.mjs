@@ -223,6 +223,12 @@ test('country facts: driving side and travel adapter from the Wikidata snapshot'
   assert.equal(b.verdict, 'No adapter needed');
   assert.equal(b.voltage, 'Similar');
   assert.equal(c.travelAdapter({ home: 'US', destination: 'JP' }).values.verdict, 'No adapter needed');
+  // A home country without plug data (Åland) still names the sockets abroad as plug types.
+  const n = c.travelAdapter({ home: 'AX', destination: 'GB' });
+  assert.equal(n.values.verdict, 'No plug data for this country');
+  assert.ok(n.warnings.includes('country_no_data'));
+  assert.equal(n.values.plugsDest, c.travelAdapter({ home: 'US', destination: 'GB' }).values.plugsDest);
+  assert.match(n.values.plugsDest, /^Type G/);
 });
 
 test('country data review: Poland corrected to 230 V from IEC 60038, 12 countries left to check', async () => {
