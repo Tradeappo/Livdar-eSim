@@ -545,6 +545,7 @@ const describe = (problems) => problems.map((p) => `${p.figure} from ${p.example
 // Answers the stated-inputs check flags although a reader does get the figure.
 const EXCEPTIONS = {
   'en|bowl-segment-calculator|0': 'the 30° a segment covers at the centre reads as a 30 board width; 8 segments alone give 22.5°',
+  'en|day-of-the-year-calculator|0': 'the 13 days left after 18 December 2026 read as the 13 of 13 September 2027, the date the day 256 example leads with',
   'en|binary-to-text-converter|1': 'E2 82 AC are the bytes of the euro sign the answer names; the worked example encodes the longer text Price: 5 €',
   'en|flight-delay-compensation-calculator|0': '400 is the EU261 amount for middle distances, quoted as the rule, not as the Madrid to Berlin result',
   'pl|us-to-uk-gallons|0': '0,8327 is the factor the answer gives as the rule; the tool shows it for 1 US gallon',
