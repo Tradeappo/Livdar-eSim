@@ -130,9 +130,11 @@ test('debt to income: the French page opens on the HCSF norm, keeps the 36% and 
   // US thresholds only, not for the HCSF norm.
   assert.equal(FR.intro, 'Saisissez vos revenus mensuels nets avant impôt et la mensualité de chaque crédit. Le logement est la mensualité de votre prêt immobilier, assurance comprise ; le loyer compte avec les repères américains, pas pour la norme du HCSF.');
   assert.equal(FR.inputs.find((f) => f.name === 'housing').hint, 'Mensualité du prêt immobilier avec assurance ; le loyer compte avec les repères américains, pas pour la norme du HCSF');
-  // The worked example with housing only, and the rent case of answer 2, say the same.
+  // The worked example with housing only, and the housing-only case of answer 2, say the same: with housing as the
+  // only payment the two ratios are equal under either reference (December 2026 FAQ pass: the case now names its
+  // inputs as housing, which the page defines; rent and the US thresholds stay in the intro, the hint and answer 4).
   assert.deepEqual(exampleResults(FR).map((e) => e.title), ['6 000 de revenus, 2 300 de mensualités', 'Logement seul avec 8 500 de revenus par mois']);
-  assert.match(FAQ_L10N.fr[SLUG][1].a.replace(/\s/g, ' '), /Avec les repères américains, si le loyer est votre seule charge, sans crédit auto ni autre crédit, comme 2 100 € pour 8 500 € de revenus, les deux valent 24,71 %\./);
+  assert.match(FAQ_L10N.fr[SLUG][1].a.replace(/\s/g, ' '), /Si le logement est votre seule mensualité, sans crédit auto ni autre crédit, les deux sont égaux : 2 100 € de logement pour 8 500 € de revenus donnent 24,71 % pour l'un comme pour l'autre\./);
   // The English page keeps its wording.
   assert.equal(EN.inputs.find((f) => f.name === 'other').hint, 'Personal loans, child support, other loans');
   assert.match(ENGINE_FAQ[SLUG][3].a, /other debts such as personal loans or child support/);
