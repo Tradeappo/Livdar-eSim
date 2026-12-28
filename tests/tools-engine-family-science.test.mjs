@@ -305,6 +305,14 @@ test('force: F = m a, mass, acceleration, weight and g-force', () => {
   assert.equal(g.rows[0].newtons, null);
 });
 
+test('force: Pluto uses the NASA Planetary Fact Sheet gravity, 0.6 m/s2', () => {
+  // The fact sheet lists Pluto at 0.6 m/s2 (0.62 on the Pluto sheet), after the
+  // New Horizons mass and diameter; 0.7 was the older value.
+  const p = snForce({ mode: 'weight', mass: 70, body: 'pluto' }).values;
+  assert.deepEqual(p.result, { n: 42, u: 'N' });
+  assert.deepEqual(p.rows.find((r) => r.body === 'pluto').gravity, { n: 0.6, u: 'm/s²' });
+});
+
 test('force: bad input codes', () => {
   assert.deepEqual(code(snForce, { mode: 'torque', mass: 1, accel: 1 }), ['invalid_option', 'mode']);
   assert.deepEqual(code(snForce, { mode: 'weight', mass: 1, body: 'sun' }), ['invalid_option', 'body']);
