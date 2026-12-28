@@ -582,7 +582,10 @@ test('stated inputs: an answer that quotes a worked example states the inputs a 
 // quotes is one of the inputs, in that result or among the page's own figures.
 const CALCULATIONS = {
   'en|international-school-cost-calculator|2': { people: 1, tuition: 24000, registration: 1500, levy: 2000, books: 600, transport: 0, trips: 400, lunch: 1200 },
+  'en|rental-property-cash-flow-calculator|0': { price: 300000, downPct: 25, ratePct: 7, years: 30, rent: 2600, vacancyPct: 5, taxYear: 3600, insYear: 1500, maintPct: 8, mgmtPct: 8, hoa: 0 },
   'en|rental-property-cash-flow-calculator|2': { price: 250000, downPct: 20, ratePct: 6.5, rent: 2100, hoa: 350, taxYear: 3000, insYear: 600, maintPct: 5, mgmtPct: 0 },
+  'en|angular-acceleration-calculator|3': { w1: 0, w2: 3000, wUnit: 'rpm', time: 5, radius: 0.1, rUnit: 'm' },
+  'en|bayes-theorem-calculator|0': { prior: 20, pBA: 40, pBnotA: 5 },
   'en|relocation-budget-calculator|1': { people: 1, months: 6, visa: 150, flights: 300, shipping: 0, deposit: 1600, setup: 800, temporary: 600, rent: 800, utilities: 120, food: 250, transport: 50, insurance: 60, other: 100, reservePct: 10 },
   'en|camping-trip-budget-calculator|2': { people: 2, days: 8, nights: 7, pitch: 25, food: 15, fuel: 120, gear: 0, activities: 20, firewood: 15, reservePct: 10 },
   'en|retirement-savings-calculator|2': { age: 50, savings: 150000, monthly: 1200, growthPct: 0, returnPct: 5 },
