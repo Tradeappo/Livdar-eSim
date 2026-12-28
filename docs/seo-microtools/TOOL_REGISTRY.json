@@ -760,6 +760,16 @@
           "advanced": false
         },
         {
+          "name": "usGallons",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ukGallons",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "economy",
           "type": "number",
           "advanced": false
@@ -771,6 +781,16 @@
         },
         {
           "name": "reserveLitres",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reserveUsGallons",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reserveUkGallons",
           "type": "number",
           "advanced": true
         }
