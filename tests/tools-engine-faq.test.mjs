@@ -72,7 +72,7 @@ test('worked figures in the FAQ answers match the engine', async () => {
   has('salary-converter', 2, n(run('salary-converter', { amount: 25, period: 'hour', hoursPerWeek: 40, paidWeeks: 48 }).annual));
   v = run('pay-raise-calculator', { current: 45000, mode: 'percent', change: 5 });
   has('pay-raise-calculator', 0, n(v.next), n(v.difference));
-  v = run('pay-raise-calculator', { current: 45000, mode: 'amount', change: 49500 });
+  v = run('pay-raise-calculator', { current: 45000, mode: 'amount', newPay: 49500 });
   has('pay-raise-calculator', 1, n(v.difference), `${v.percent}%`);
   v = run('overtime-calculator', { rate: 20, regularHours: 40, overtimeHours: 5, multiplier: 1.5 });
   has('overtime-calculator', 0, `pay ${v.overtime}`, `total is ${v.total}`);

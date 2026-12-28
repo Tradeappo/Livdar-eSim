@@ -85,7 +85,7 @@ export default function EngineToolPage({ slug, lang }) {
   const faq = !own.length && local ? memoryFaq(lang, slug) : own;
   // The first result, rendered by the server: the browser shows it until the
   // engines of the tool's family have loaded (lib/tools-engine/engine-client.js).
-  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null);
+  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null, local ? lang : 'en');
   const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
   const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];

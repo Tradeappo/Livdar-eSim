@@ -22,6 +22,7 @@ import { pushEvent } from '../../../lib/analytics.js';
 import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
 import { assumptionIn, messageIn, fill } from '../../../lib/tools-engine/i18n/browser.js';
+import { numberFormatOf, readAsText } from '../../../lib/tools-engine/core.js';
 
 // Tells the page's LIVDAR button which app destination this result is about.
 export const TOOL_DESTINATION_EVENT = 'livdar:tool-destination';
@@ -45,13 +46,13 @@ const EN = {
   locating: 'Finding you…', useLocation: 'Use my location', checkValue: 'Check this value.', checkValues: 'Check the values above.', addRow: 'Add a row',
   removeRow: (n) => `Remove row ${n}`, moreOptions: 'More options', again: 'Generate again', loading: 'Loading the calculator…', loadingPlaces: 'Loading airports and cities…', resultOf: (n) => `${n} result`,
   keypad: 'Calculator keypad', keyClear: 'Clear all', keyBack: 'Delete the last character',
-  notMeaningful: 'Not meaningful',
+  notMeaningful: 'Not meaningful', readAs: (n) => `Read as ${n}`,
   simulation: 'A mathematical simulation from your inputs, not financial, tax or legal advice. Binding figures come from your bank, lender or tax authority.',
 };
 function strings(l10n) {
   if (!l10n) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
   const u = l10n.ui;
-  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
+  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), readAs: u.readAs ? (n) => fill(u.readAs, n) : EN.readAs, lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
 }
 
 // The place file is fetched once per page, only by tools that need it.
@@ -200,6 +201,15 @@ function ZoneInput({ field, value, onChange, error, zones, lang, className }) {
   return <Select label={field.label} value={value} onChange={onChange} options={options} error={error} name={field.name} className={className} />;
 }
 
+// A typed number whose reading a person could get wrong (a thousands
+// separator was taken out: "55,000" on an English page) says under its field
+// what was understood, "Read as 55000", in the field's own hint line.
+function numberHint(t, raw, hint) {
+  const read = readAsText(raw, t.numberFormat);
+  const said = read ? t.readAs(read) : '';
+  return [hint, said].filter(Boolean).join(' ') || undefined;
+}
+
 // The class of a list cell that takes the whole row of its card (rowSpans in
 // form-layout.js: a date and time cell always, a select, text or date cell on a
 // phone, and a cell left alone before one of them).
@@ -246,7 +256,7 @@ function ListInput({ field, rows, onChange, errorField, t, afterLone = false }) 
                   </Field>
                 );
               }
-              return <NumberInput key={i.name} className={cls} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} error={err && t.checkValue} inputMode={i.type === 'integer' ? 'numeric' : 'decimal'} />;
+              return <NumberInput key={i.name} className={cls} label={label} value={row[i.name]} onChange={(v) => set(idx, i.name, v)} suffix={i.suffix} hint={numberHint(t, row[i.name], i.hint)} error={err && t.checkValue} inputMode={i.type === 'integer' ? 'numeric' : 'decimal'} />;
             })}
           </div>
           <RemoveButton onClick={() => onChange(rows.filter((_, j) => j !== idx))} label={t.removeRow(idx + 1)} disabled={rows.length <= min} />
@@ -323,7 +333,7 @@ function Input({ field, value, onChange, error, ctx, wide = false, afterLone = f
   switch (field.type) {
     case 'number':
     case 'integer':
-      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={field.hint} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} />;
+      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={numberHint(t, value, field.hint)} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} />;
     case 'date':
       return <DateInput {...common} value={value || ''} onChange={onChange} />;
     case 'datetime-local':
@@ -676,7 +686,12 @@ const newSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b)
 // the server page: the browser never loads the registry or the language packs.
 export default function EngineTool({ slug, lang, def, l10n = null, initial = null }) {
   const tool = def;
-  const t = useMemo(() => strings(lang && lang !== 'en' ? l10n : null), [lang, l10n]);
+  // Typed numbers are read in the page's language: an English page (no
+  // `lang`: the published English pages and the embeds, both in English) reads
+  // "55,000" as 55000, a German one "1,5" as 1.5. The browser's own language
+  // does not decide (runWith in lib/tools-engine/run-core.js).
+  const numberLang = lang || 'en';
+  const t = useMemo(() => ({ ...strings(lang && lang !== 'en' ? l10n : null), numberFormat: numberFormatOf(numberLang) }), [lang, l10n, numberLang]);
   const pagePath = lang && lang !== 'en' ? `/${lang}/toolkit/${tool.slug}/` : '/en/toolkit/' + slug + '/';
   const { box, touch, complete } = useToolAnalytics(slug, { lang: t.lang || 'en', path: pagePath });
   const [state, setState] = useState(() => staticState(tool, lang));
@@ -759,8 +774,8 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
 
   const result = useMemo(() => {
     if (!fn) return state === rendered.current ? initial : null;
-    return resultFor(fn, tool, state, places);
-  }, [fn, tool, state, places, initial]);
+    return resultFor(fn, tool, state, places, numberLang);
+  }, [fn, tool, state, places, initial, numberLang]);
 
   useEffect(() => {
     if (!result) return;
@@ -777,7 +792,7 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
-  const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v)); };
+  const set = (name) => (v) => { touch(name); setState((s) => applyPresets(tool, s, name, v, { numberFormat: t.numberFormat })); };
   // A tool's own control (widgets.jsx) writes several fields at once.
   const setFields = (kind) => (patch) => { touch(kind); setState((s) => ({ ...s, ...patch })); };
   const errorFor = (name) => (result && !result.ok && result.field === name ? t.msg(result.errorCode) || t.checkValue : undefined);
