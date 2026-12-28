@@ -94,3 +94,63 @@ test('fuel range: localized pages label the new fields and the note', () => {
     assert.ok(msg && msg !== MESSAGES.reserve_above_tank, lang);
   }
 });
+
+test('fuel range: the usable fuel and the field units are named in the page language', async () => {
+  const { formatValue } = await import('../lib/tools-engine/format.js');
+  const { labelInState } = await import('../lib/tools-engine/mode-labels.js');
+  const { UNIT_NAMES, unitNameIn } = await import('../lib/tools-engine/i18n/symbols.js');
+  const { TM } = await import('../lib/tools-engine/i18n/tm/index.js');
+  const { LOCALE_PACKS } = await import('../lib/tools-engine/i18n/index.js');
+  const LANGS = ['de', 'es', 'fr', 'it', 'pl', 'pt', 'ja', 'ko', 'id'];
+  const stat = [tool.output.headline, ...tool.output.stats].find((s) => s.path === 'usableGallons');
+  // English is unchanged.
+  assert.equal(formatValue(stat.format, { n: 11, u: 'US gal' }), '11 US gal');
+  assert.equal(formatValue(stat.format, { n: 1, u: 'UK gal' }), '1 UK gal');
+  for (const lang of LANGS) {
+    for (const u of ['US gal', 'UK gal']) {
+      const names = UNIT_NAMES[lang][u];
+      assert.ok(names, `${lang} ${u}`);
+      // The same name as the translation memory gives the field (in the plural).
+      const plural = Array.isArray(names) ? names[1] : names;
+      assert.equal(plural, TM[lang].strings[u], `${lang} ${u}`);
+      // The stat no longer prints the English symbol.
+      const shown = formatValue(stat.format, { n: 11, u }, { locale: lang });
+      assert.ok(!shown.includes(u), `${lang}: ${shown}`);
+      assert.ok(shown.endsWith(unitNameIn(lang, u, 11)), `${lang}: ${shown}`);
+    }
+    // The litre stat keeps the language's litre symbol.
+    assert.match(formatValue('litres', 35, { locale: lang }), lang === 'de' ? / l$/ : / L$/);
+  }
+  // Singular and plural follow Intl.PluralRules.
+  const de = (n) => formatValue(stat.format, { n, u: 'US gal' }, { locale: 'de' });
+  assert.equal(de(1), '1 US-Gallone');
+  assert.equal(de(11), '11 US-Gallonen');
+  assert.equal(de(1.5), '1,5 US-Gallonen');
+  assert.equal(formatValue(stat.format, { n: 1, u: 'UK gal' }, { locale: 'de' }), '1 brit. Gallone');
+  const pt = (n) => formatValue(stat.format, { n, u: 'US gal' }, { locale: 'pt' });
+  assert.equal(pt(1), '1 galão (EUA)');
+  assert.equal(pt(11), '11 galões (EUA)');
+  assert.equal(pt(0), '0 galões (EUA)');
+  // The field unit agrees with the number typed: "1 US-Gallone", "10 US-Gallonen".
+  for (const lang of ['de', 'pt']) {
+    const t = localizeTool(tool, lang);
+    const unit = (name, v) => labelInState(t.inputs.find((f) => f.name === name), { unit: 'mpg_us', [name]: v }, lang).suffix;
+    const [one, many] = UNIT_NAMES[lang]['US gal'];
+    assert.equal(unit('reserveUsGallons', '1'), one, lang);
+    assert.equal(unit('usGallons', '10'), many, lang);
+    assert.equal(unit('usGallons', ''), many, `${lang}: an empty field names the unit in the plural`);
+    assert.equal(unit('usGallons', '2,5'), many, lang);
+    const [ukOne] = UNIT_NAMES[lang]['UK gal'];
+    assert.equal(labelInState(t.inputs.find((f) => f.name === 'reserveUkGallons'), { reserveUkGallons: '1' }, lang).suffix, ukOne, lang);
+    // The pack's own suffix is one of the names.
+    assert.ok(UNIT_NAMES[lang]['US gal'].includes(LOCALE_PACKS[lang].tools['fuel-range-calculator'].suffixes.usGallons), lang);
+    // The litre field keeps its symbol.
+    assert.equal(unit('litres', '1'), t.inputs.find((f) => f.name === 'litres').suffix, lang);
+  }
+  // English fields keep the symbol whatever the number.
+  assert.equal(labelInState(field('reserveUsGallons'), { reserveUsGallons: '1' }).suffix, 'US gal');
+  assert.equal(labelInState(field('reserveUsGallons'), { reserveUsGallons: '1' }, 'en').suffix, 'US gal');
+  // The default run of a localized page: 1 gallon of reserve reads in the singular.
+  const r = runTool(tool, { usGallons: 2, economy: 30, unit: 'mpg_us', reserveUsGallons: 1 }, {});
+  assert.equal(formatValue(stat.format, r.values.usableGallons, { locale: 'de' }), '1 US-Gallone');
+});
