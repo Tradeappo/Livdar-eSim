@@ -83,3 +83,17 @@ test('arithmetic sequence: a repeating mean is not shown to 12 digits', () => {
   assert.equal(mean({ kind: 'geometric', a1: 2, r: 3, n: 20 }), 174339220);
   assert.equal(mean({ kind: 'arithmetic', a1: 3, d: 4, n: 10 }), 21);
 });
+
+test('resistor colour code: the tolerance range shows the digits the answer states', async () => {
+  const { formatValue } = await import('../lib/tools-engine/format.js');
+  const t = engineToolBySlug('resistor-color-code-calculator');
+  const shown = (r, path) => formatValue(t.output.stats.find((s) => s.path === path).format, r.values[path]);
+  const r = run('resistor-color-code-calculator', { mode: 'decode', bands: '4', b1: 'yellow', b2: 'violet', mult: 'red', tol: 'gold' });
+  assert.equal(shown(r, 'min'), '4.465 kΩ');
+  assert.equal(shown(r, 'max'), '4.935 kΩ');
+  assert.match(t.answer, /from 4\.465 to 4\.935 kΩ/);
+  // ±0.01% on 249 kΩ needs seven digits.
+  const p = run('resistor-color-code-calculator', { mode: 'decode', bands: '5', b1: 'red', b2: 'yellow', b3: 'white', mult: 'orange', tol: 'grey' });
+  assert.equal(shown(p, 'min'), '248.9751 kΩ');
+  assert.equal(shown(p, 'max'), '249.0249 kΩ');
+});
