@@ -119,3 +119,15 @@ test('moon phase: the illuminated share is the real lit fraction, not the mean f
   assert.match(t.method[2], /12:00 UTC: k = \(1 \+ cos i\) \/ 2/);
   assert.doesNotMatch(t.method.join(' '), /mean for the Moon/);
 });
+
+test('water viscosity: the intro and the question say what the tool computes for 80 °C against 10 °C', async () => {
+  const { TOOL_FAQ } = await import('../lib/tools-engine/faq-tools.js');
+  const mu = (c) => run('water-viscosity-calculator', { tempUnit: 'C', tempC: c }).values.dynamic.n;
+  const ratio = mu(80) / mu(10);
+  assert.ok(ratio > 0.25 && ratio < 0.3, String(ratio)); // 0.355 / 1.307 = 27%
+  const t = engineToolBySlug('water-viscosity-calculator');
+  assert.match(t.intro, /80 °C is just over a quarter of that at 10 °C/);
+  const faq = TOOL_FAQ['water-viscosity-calculator'].map((x) => x.a).join(' ');
+  assert.match(faq, /80 °C it is just over a quarter of its value at 10 °C/);
+  assert.doesNotMatch(`${t.intro} ${faq}`, /about a third/);
+});
