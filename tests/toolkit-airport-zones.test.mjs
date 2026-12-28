@@ -45,6 +45,10 @@ const EXPECTED = {
   CGK: 'Asia/Jakarta', KNO: 'Asia/Jakarta', PNK: 'Asia/Pontianak', DPS: 'Asia/Makassar', UPG: 'Asia/Makassar', BPN: 'Asia/Makassar', DJJ: 'Asia/Jayapura',
   // Mexico
   MEX: 'America/Mexico_City', CUN: 'America/Cancun', HMO: 'America/Hermosillo', TIJ: 'America/Tijuana', SJD: 'America/Mazatlan', CJS: 'America/Denver', CUU: 'America/Mexico_City',
+  // China: every Xinjiang airport on the region's IANA zone, so neighbours agree
+  URC: 'Asia/Urumqi', KRL: 'Asia/Urumqi', IQM: 'Asia/Urumqi', BPL: 'Asia/Urumqi', RQA: 'Asia/Urumqi', PEK: 'Asia/Shanghai',
+  // Chile: Aysén keeps UTC-3 all year
+  BBA: 'America/Punta_Arenas', SCL: 'America/Santiago',
 };
 
 // The UTC offset of a zone at noon UTC on the 15th of every month of 2027.

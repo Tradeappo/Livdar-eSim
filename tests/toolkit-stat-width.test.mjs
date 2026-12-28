@@ -2,7 +2,7 @@
 // (lib/toolkit/stat-width.js, found by the visual sweep at 390 px).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wideValue } from '../lib/toolkit/stat-width.js';
+import { wideValue, longestRun } from '../lib/toolkit/stat-width.js';
 
 test('long unbroken values get the whole row, short and spaced ones do not', () => {
   assert.equal(wideValue('US$120,000,000.00'), true);
@@ -33,4 +33,13 @@ test('a tile sizes its value to the longest run without a space', async () => {
   assert.match(rule, /font-size: min\(1\.3rem, 14cqi, calc\(155cqi \/ var\(--tk-run, 1\)\)\)/);
   const ui = readFileSync(new URL('../components/toolkit/ui.jsx', import.meta.url), 'utf8');
   assert.match(ui, /'--tk-run': longestRun\(value\)/);
+});
+
+test('no-break spaces inside localized amounts do not count as breaks', () => {
+  // fr and pl group digits with U+202F and put U+00A0 before the currency; de puts U+00A0 before it.
+  assert.equal(longestRun('90\u202f000,00\u00a0$US'), 13);
+  assert.equal(longestRun('90.000,00\u00a0$'), 11);
+  assert.equal(longestRun('1\u00a0234,5 kWh'), 7);
+  assert.equal(wideValue('90\u202f000,00\u00a0$US'), true);
+  assert.equal(wideValue('US$90,000.00'), false);
 });
