@@ -166,3 +166,14 @@
   .atlas .atlas-score-orb { width: 106px; height: 106px; }
   .atlas .atlas-score-kpi span { font-size: 10px; }
 }
+
+.atlas .atlas-climate { margin: 0 0 22px; }
+.atlas .atlas-climate figcaption { font-weight: 600; font-size: 14px; margin: 10px 0 2px; }
+.atlas .atlas-climate svg { display: block; width: 100%; height: auto; }
+.atlas .atlas-climate text { font-family: var(--ui); font-size: 12px; fill: var(--muted); }
+.atlas .atlas-climate .mark { fill: var(--ink); font-weight: 600; }
+.atlas .atlas-climate .grid { stroke: var(--line); stroke-width: 1; }
+.atlas .atlas-climate .temp { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.atlas .atlas-climate .dot { fill: var(--accent); stroke: var(--ground); stroke-width: 2; }
+.atlas .atlas-climate .rain { fill: #2a78d6; }
+@media (max-width: 520px) { .atlas .atlas-climate text { font-size: 19px; } }
