@@ -138,6 +138,20 @@ const record = (model, before) => {
   };
 };
 
+/** When the rewritten pages replaced the grid-cell ones: their real lastmod. */
+export const REWRITTEN_AT = '2026-12-29T10:30:00.000Z';
+
+/** Published path -> rewritten model. The export uses it instead of the cohort model. */
+export function rewrittenModels() {
+  const pages = cohortPages();
+  const { cities } = loadNormals();
+  return new Map(Object.entries(data.stations).map(([slug, st]) => {
+    const before = pages.find((p) => p.family === 'weather.city-month' && String(p.entity) === st.entity && p.locale === st.locale);
+    if (!before) throw new Error('no published page for ' + slug + ' in ' + st.locale);
+    return [before.path, pilotModel(before, slug, { pages, cities })];
+  }));
+}
+
 export function buildPilot() {
   const pages = cohortPages();
   const { cities } = loadNormals();

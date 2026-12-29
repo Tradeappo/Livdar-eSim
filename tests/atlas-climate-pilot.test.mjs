@@ -2,7 +2,7 @@
 // other, and nothing about the published URL changes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPilot, daylight } from '../scripts/atlas/climate-pilot/build.mjs';
+import { buildPilot, daylight, rewrittenModels, REWRITTEN_AT } from '../scripts/atlas/climate-pilot/build.mjs';
 import { modelText } from '../lib/atlas/schema.js';
 
 const rows = buildPilot();
@@ -59,4 +59,11 @@ test('links are the nearest published pages in the same language', () => {
 test('daylight matches known values', () => {
   assert.ok(Math.abs(daylight(51.5, 6) - 16.6) < 0.2); // London, mid June
   assert.ok(Math.abs(daylight(0, 3) - 12.1) < 0.1); // the equator
+});
+
+test('the export serves the rewritten model for exactly these pages, with a real lastmod', () => {
+  const map = rewrittenModels();
+  assert.deepEqual([...map.keys()].sort(), rows.map((r) => r.after.path).sort());
+  for (const { after } of rows) assert.deepEqual(map.get(after.path), after.model);
+  assert.equal(new Date(REWRITTEN_AT).toISOString(), REWRITTEN_AT);
 });
