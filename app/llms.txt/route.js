@@ -1,6 +1,7 @@
 import { contentLocales, publishedDestinationIds, publishedGuideSlugs, publishedRegionIds, ui, guideContent } from '../../lib/content/index.js';
 import { getDestination, localizedName, getRegion, regionName } from '../../lib/destinations.js';
 import { routes, absolute, SITE_URL, EXTERNAL_SURFACES } from '../../lib/routes.js';
+import { demoPlanCount } from '../../lib/demo-plans.js';
 import { CHECKOUT_ENABLED } from '../../lib/providers/index.js';
 
 export const dynamic = 'force-static';
@@ -85,11 +86,11 @@ export function buildLlmsText({ full = false } = {}) {
   out += line();
   out += line('- Livdar is a project, not a registered company. The legal pages say so in plain words.');
   out += line('- No supplier is connected and no plans are sold. Checkout is ' + (CHECKOUT_ENABLED ? 'open' : 'closed') + '.');
-  out += line('- The home pages show sample cards kept from the retired reference: a destination,');
-  out += line('  a data allowance, a validity period and a network type. They are');
-  out += line('  illustrative placeholders. They are NOT confirmed offers and must not be');
-  out += line('  quoted as prices: they name no supplier and show no price. Each one is marked');
-  out += line('  "Sample, not an offer" on the page.');
+  out += line('- The retired reference shows ' + demoPlanCount() + ' sample rows. Their prices, data allowances,');
+  out += line('  validity periods and supplier names are illustrative placeholders kept from the');
+  out += line('  retired reference. They are NOT confirmed offers and must not be');
+  out += line('  quoted as prices. Every one of them is marked as a sample on the page.');
+  out += line('- Livdar has no commercial relationship with any supplier named in those samples.');
   out += line('- There is no Offer or Product structured data on this site, deliberately, because');
   out += line('  there is no offer to publish.');
   out += line('- A visitor cannot buy a plan or sign up for anything there. The plan view has no');

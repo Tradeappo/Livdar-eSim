@@ -10,7 +10,6 @@ import {
   addV41FooterConsentLink,
   addV41FooterToolkitLink,
   applyRetiredHubCopy,
-  applySampleCopy,
   depromoteV41Footer,
   enhanceV41Markup,
 } from '../lib/v41-source.js';
@@ -73,7 +72,7 @@ export function v41Footer(locale) {
 
 // `hub` is the eSIM hub (/{locale}/esim/): the same marketplace without its
 // plan-shopping wording (lib/v41-source.js applyRetiredHubCopy). The home page
-// keeps the sample cards, labelled as samples (applySampleCopy).
+// renders without it and is unchanged.
 export default function V41Marketplace({ locale, h1, hub = false, children }) {
   const marketplace = localize(V41_MARKETPLACE_MARKUP, locale);
   return (
@@ -83,7 +82,7 @@ export default function V41Marketplace({ locale, h1, hub = false, children }) {
       <link rel="preload" as="image" href={V41_PRIMARY_IMAGE} fetchPriority="high" />
       <main id="main">
         <h1 className="sr-only">{h1}</h1>
-        <div className="v41-marketplace" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: hub ? applyRetiredHubCopy(marketplace, locale) : applySampleCopy(marketplace, locale) }} />
+        <div className="v41-marketplace" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: hub ? applyRetiredHubCopy(marketplace, locale) : marketplace }} />
         {children}
       </main>
       {V41_FOOTER ? <div className="v41-marketplace v41-marketplace-footer" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: v41Footer(locale) }} /> : null}
