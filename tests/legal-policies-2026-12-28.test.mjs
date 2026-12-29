@@ -27,3 +27,7 @@ test('the cookie pages name the three necessary cookies', () => {
 test('all six pages pass the legal gate', () => {
   for (const locale of LOCALES) for (const kind of ['privacy', 'cookies']) assert.deepEqual(legalProblems(locale, kind), [], `${locale} ${kind}`);
 });
+
+test('the privacy pages name Panoramax, whose street photos the app page /local loads directly', () => {
+  for (const locale of LOCALES) assert.ok(JSON.stringify(legalContent(locale, 'privacy')).includes('Panoramax'), locale);
+});
