@@ -44,7 +44,7 @@ export const COPY = {
       links: ['/en/cost-of-living/sweden/', '/en/salaries/denmark/', '/en/salaries/finland/', '/en/salaries/germany/', '/en/tools/salary-calculator/', '/en/tools/how-much-rent-can-i-afford/'],
       sources: [
         ['Statistics Sweden', 'https://www.scb.se/en/finding-statistics/statistics-by-subject-area/labour-market/wages-salaries-and-labour-costs/salary-structures-whole-economy/pong/tables-and-graphs/salary-dispersion-by-sector-and-sex-2025/', '2025', 'Statistics Sweden (SCB), Salary dispersion by sector and sex 2025, and average salaries by occupation 2025. scb.se'],
-        ['Eurofound', 'https://www.eurofound.europa.eu/countries/sweden/collective-bargaining', '2021', 'Eurofound, collective bargaining coverage in Sweden. eurofound.europa.eu'],
+        ['Medlingsinstitutet', 'https://www.mi.se/app/uploads/collective-agreement-coverage-and-the-labour-market-organisations-2025.pdf', '2025', 'Swedish National Mediation Office (Medlingsinstitutet), collective agreement coverage 2025. mi.se'],
         ['Eurostat', EUROSTAT_PAY, '2025', 'Eurostat, earn_nt_net (net earnings, single person without children, average wage) and prc_ppp_ind_1 (price levels), 2025'],
         ['European Central Bank', ECB, '2025', 'European Central Bank, average euro reference rate for 2025'],
       ],
@@ -75,7 +75,7 @@ export const COPY = {
       table: { caption: 'What share of employees earns less? Net pay in France, 2025', head: ['Earn less', 'Per month', 'Per year'],
         rows: ['10', '20', '30', '40', '50', '60', '70', '80', '90', '95', '99'].map((k) => ({ cells: [k + '%' + (k === '50' ? ' (median)' : ''), '€' + n(d[k]), '€' + n(d[k] * 12)] })) },
       faq: [
-        ['What is the average salary in France per month?', `€${n(f.meanGross)} gross, or €${n(f.meanNet)} net before income tax, for full-time private-sector work in 2025.`],
+        ['What is the average salary in France per month?', `€${n(f.meanGross)} gross, or €${n(f.meanNet)} net before income tax, for private-sector work in 2025, part-time pay scaled up to full time.`],
         ['What is the average salary in Paris?', `€${n(dep.paris)} net a month in 2024 for jobs located in the city, against €${n(dep.france)} for France as a whole that year.`],
         ['Do these figures include civil servants?', 'No. They cover the private sector, with part-time work converted to its full-time equivalent.'],
         ['How big is the gender gap?', `The median is €${n(f.womenMedian)} for women and €${n(f.menMedian)} for men, both full-time equivalent.`],
@@ -140,16 +140,16 @@ export const COPY = {
       lead: `Połowa pracowników w Polsce zarabiała w czerwcu 2026 mniej niż ${n(p.medianJune2026)} zł brutto. Średnia z tego samego miesiąca to ${n(p.meanJune2026)} zł, czyli o ${n(p.meanJune2026 - p.medianJune2026)} zł więcej. Jeśli zarabiasz „poniżej średniej krajowej”, możesz więc nadal należeć do lepiej opłacanej połowy.`,
       sections: [
         ['Jak wypadasz na tle innych',
-          `Co dziesiąty pracownik dostaje najwyżej ${n(p.d1June2026)} zł brutto, czyli tyle, ile wynosi płaca minimalna w 2026 roku. Żeby znaleźć się w najlepiej zarabiających dziesięciu procentach, trzeba przekroczyć ${n(p.d9June2026)} zł.`,
+          `Co dziesiąty pracownik dostaje najwyżej ${n(p.d1June2026)} zł brutto, czyli tyle, ile wynosi płaca minimalna w 2026 roku. Żeby znaleźć się wśród 10% najlepiej zarabiających, trzeba przekroczyć ${n(p.d9June2026)} zł.`,
           `Duże znaczenie ma wielkość firmy. W zakładach zatrudniających co najmniej tysiąc osób mediana wynosi ${n(p.medianLarge)} zł, a w najmniejszych, do dziewięciu osób, jest równa płacy minimalnej.`],
         ['Mazowieckie daleko przed resztą',
-          `Tylko trzy województwa przekraczają średnią krajową: mazowieckie (${n(v.mazowieckie)} zł), dolnośląskie (${n(v['dolnośląskie'])} zł) i małopolskie (${n(v['małopolskie'])} zł). Najniżej jest warmińsko-mazurskie z kwotą ${n(v['warmińsko-mazurskie'])} zł. Zaskakiwać może Wielkopolska: mimo silnego Poznania średnia dla całego województwa to ${n(v.wielkopolskie)} zł.`],
+          `W 2025 roku tylko trzy województwa przekroczyły średnią krajową (${n(p.mean2025)} zł): mazowieckie (${n(v.mazowieckie)} zł), dolnośląskie (${n(v['dolnośląskie'])} zł) i małopolskie (${n(v['małopolskie'])} zł). Najmniej zarabia się w warmińsko-mazurskim: ${n(v['warmińsko-mazurskie'])} zł. Zaskakiwać może Wielkopolska: mimo silnego Poznania średnia dla całego województwa to ${n(v.wielkopolskie)} zł.`],
         ['Płaca minimalna w 2026 i 2027 roku',
           `W 2026 roku najniższa krajowa to ${n(p.minimum2026)} zł brutto. Od 1 stycznia 2027 rośnie do ${n(p.minimum2027)} zł, a minimalna stawka godzinowa na zleceniu do ${n(p.minimumHour2027, 2)} zł. Minimum lub mniej otrzymuje ${n(p.shareAtMinimum, 1)}% zatrudnionych.`],
         ['Ile zostaje na rękę',
           `Według Eurostatu z pensji brutto osoby samotnej bez dzieci ubywa na podatek i składki około ${n(100 * (1 - e.net / e.gross))}%. Wynik zależy od wieku, kosztów uzyskania przychodu i udziału w PPK, dlatego własną kwotę lepiej policzyć w kalkulatorze. Kwoty Eurostatu (${n(e.gross)} euro brutto) dotyczą pełnych etatów w przemyśle, budownictwie i usługach rynkowych, więc nie pokrywają się dokładnie z danymi GUS.`],
       ],
-      table: { caption: 'Średnie miesięczne wynagrodzenie brutto według województw, 2025', head: ['Region', 'Zł', 'Euro', 'PL = 100'],
+      table: { caption: 'Średnie miesięczne wynagrodzenie brutto według województw, 2025', head: ['Region', 'zł', 'euro', 'PL = 100'],
         rows: Object.entries(v).sort((a, b) => b[1] - a[1]).map(([k, x]) => ({ cells: [k, n(x), euro(x), n((100 * x) / p.mean2025)] })) },
       faq: [
         ['Ile wynosi mediana zarobków w Polsce?', `${n(p.medianJune2026)} zł brutto według danych GUS za czerwiec 2026.`],
@@ -168,24 +168,24 @@ export const COPY = {
 
   '/pl/wynagrodzenia/czechy/': ({ data, n, pay, price }) => {
     const c = data.CZ; const r = data.ratesPerEuro2025; const zl = (k) => n((k / r.CZK) * r.PLN, 0); const cz = pay('CZ'); const pl = pay('PL'); const q = c.q3;
-    const names = { managers: 'Kadra kierownicza', specialists: 'Specjaliści', technicians: 'Technicy', craft: 'Rzemieślnicy', operators: 'Operatorzy, kierowcy', clerks: 'Pracownicy biurowi', services: 'Usługi i sprzedaż', elementary: 'Prace proste' };
+    const names = { managers: 'Kadra kierownicza', specialists: 'Specjaliści', technicians: 'Technicy', craft: 'Robotnicy, rzemieślnicy', operators: 'Operatorzy, kierowcy', clerks: 'Pracownicy biurowi', services: 'Usługi i sprzedaż', elementary: 'Prace proste' };
     const more = 100 * (cz.net / pl.net - 1); const real = 100 * ((cz.net / pl.net) / (price('CZ') / price('PL')) - 1);
     return {
       facts: [
         ['Mediana zarobków, 2025', `${n(c.median2025)} Kč brutto (ok. ${zl(c.median2025)} zł)`],
-        ['Średnia zarobków, 2025', `${n(c.mean2025)} Kč brutto (ok. ${zl(c.mean2025)} zł)`],
+        ['Średnie zarobki, 2025', `${n(c.mean2025)} Kč brutto (ok. ${zl(c.mean2025)} zł)`],
         ['Średnio na rękę, osoba samotna, 2025', `${n(cz.net)} euro miesięcznie`],
         ['Płaca minimalna od 1 stycznia 2027', `${n(c.minimum2027)} Kč (ok. ${zl(c.minimum2027)} zł)`],
       ],
-      lead: `W Czechach połowa zatrudnionych zarabia mniej niż ${n(c.median2025)} koron brutto, czyli około ${zl(c.median2025)} zł. Najszybciej rośnie dolna granica: minimalne wynagrodzenie idzie w górę z ${n(c.minimum2026)} do ${n(c.minimum2027)} koron od stycznia 2027.`,
+      lead: `W Czechach połowa zatrudnionych zarabia mniej niż ${n(c.median2025)} koron brutto, czyli około ${zl(c.median2025)} zł. Najszybciej rośnie dolna granica: minimalne wynagrodzenie rośnie z ${n(c.minimum2026)} do ${n(c.minimum2027)} koron od stycznia 2027.`,
       sections: [
         ['Czy opłaca się pracować w Czechach?',
           `Przeciętna pensja netto osoby samotnej jest o ${n(more)}% wyższa niż w Polsce: ${n(cz.net)} wobec ${n(pl.net)} euro miesięcznie. Tyle że ceny w Czechach są wyższe o ${n(100 * (price('CZ') / price('PL') - 1))}%. Po uwzględnieniu cen czeska pensja kupuje na miejscu o ${n(abs(real))}% ${real < 0 ? 'mniej' : 'więcej'} niż polska w Polsce.`,
           'Rachunek zmienia się, jeśli mieszkasz po polskiej stronie granicy i tam wydajesz pieniądze. Wtedy liczy się głównie kwota netto i kurs korony, a nie czeskie ceny.'],
         ['Minimalne wynagrodzenie (minimální mzda)',
-          `Od 1 stycznia 2027 to ${n(c.minimum2027)} koron miesięcznie, a przy stawce godzinowej ${n(c.minimumHour2027, 2)} korony, około ${n((c.minimumHour2027 / r.CZK) * r.PLN, 2)} zł. Kwoty są brutto i dotyczą czterdziestogodzinnego tygodnia pracy. Dodatki, na przykład za noce, nadgodziny czy weekendy, pracodawca wypłaca ponad minimum.`],
+          `Od 1 stycznia 2027 to ${n(c.minimum2027)} koron miesięcznie, a przy rozliczeniu godzinowym ${n(c.minimumHour2027, 2)} korony za godzinę, czyli około ${n((c.minimumHour2027 / r.CZK) * r.PLN, 2)} zł. Kwoty są brutto i dotyczą czterdziestogodzinnego tygodnia pracy. Dodatki, na przykład za noce, nadgodziny czy weekendy, pracodawca wypłaca ponad minimum.`],
         ['Praga i regiony',
-          `W trzecim kwartale 2026 średnia w Pradze wyniosła ${n(q.praha)} koron. Kraj południowomorawski z Brnem miał ${n(q.jihomoravsky)}, a przygraniczny morawsko-śląski z Ostrawą ${n(q.moravskoslezsky)}. Najmniej płacono w karlowarskim: ${n(q.karlovarsky)}. W całym kraju płace były realnie o ${n(q.real, 1)}% wyższe niż rok wcześniej.`],
+          `W trzecim kwartale 2026 średnia w Pradze wyniosła ${n(q.praha)} koron. W kraju południowomorawskim z Brnem było to ${n(q.jihomoravsky)}, a w przygranicznym morawsko-śląskim z Ostrawą ${n(q.moravskoslezsky)}. Najmniej płacono w karlowarskim: ${n(q.karlovarsky)}. W całych Czechach płace były realnie o ${n(q.real, 1)}% wyższe niż rok wcześniej.`],
       ],
       table: { caption: 'Mediana zarobków w Czechach według grup zawodów, 2025 (brutto miesięcznie)', head: ['Zawody', 'Korony', 'Złote'],
         rows: Object.entries(c.occupations).sort((a, b) => b[1][1] - a[1][1]).map(([k, [, med]]) => ({ cells: [names[k], n(med), zl(med)] })) },
@@ -212,25 +212,25 @@ export const COPY = {
       facts: [
         ['Salaire brut moyen (Eurostat)', `${n(dk.gross)} euros par mois`],
         ['Salaire net moyen, personne seule', `${n(dk.net)} euros par mois`],
-        ['Médiane danoise, pension comprise', `${n(d.median)} DKK (environ ${e(d.median)} euros)`],
+        ['Médiane danoise, cotisations de retraite comprises', `${n(d.median)} DKK (environ ${e(d.median)} euros)`],
         ['Salaire minimum légal', 'Aucun'],
       ],
-      lead: `Deux chiffres circulent pour le salaire moyen au Danemark, et ils ne mesurent pas la même chose. Eurostat donne ${n(dk.gross)} euros bruts par mois. L'institut danois annonce ${n(d.mean)} couronnes, soit environ ${e(d.mean)} euros, surtout parce qu'il ajoute au salaire les cotisations de retraite, y compris la part de l'employeur, ainsi que les congés payés et les primes.`,
+      lead: `Deux chiffres circulent pour le salaire moyen au Danemark, et ils ne mesurent pas la même chose. Eurostat donne ${n(dk.gross)} euros bruts par mois. L'institut statistique danois annonce ${n(d.mean)} couronnes, soit environ ${e(d.mean)} euros, surtout parce qu'il ajoute au salaire les cotisations de retraite, y compris la part de l'employeur.`,
       sections: [
         ['Comparer une offre danoise à un salaire français',
-          `Une offre au Danemark est exprimée en couronnes par mois, avant impôt, et la pension est souvent indiquée à part (« plus pension »). Pour la rapprocher de la statistique danoise, additionnez les deux : ce sera encore un peu moins, car celle-ci compte aussi primes et avantages. Pour la comparer à un brut français, gardez le salaire seul.`,
-          `En net, une personne seule sans enfant garde ${n(dk.net)} euros au Danemark contre ${n(fr.net)} en France, soit ${n(100 * (dk.net / fr.net - 1))} % de plus. Mais les prix y sont ${n(100 * (price('DK') / price('FR') - 1))} % plus élevés. Une fois ce point corrigé, l'avantage de pouvoir d'achat tombe à environ ${n(real)} %.`],
+          `Une offre au Danemark est exprimée en couronnes par mois, avant impôt, et la retraite est souvent indiquée à part (« plus pension » dans les annonces). Pour la rapprocher de la statistique danoise, additionnez les deux ; le total restera un peu inférieur, car la statistique compte aussi les primes et les avantages en nature. Pour la comparer à un brut français, gardez le salaire seul.`,
+          `En net, une personne seule sans enfant garde ${n(dk.net)} euros au Danemark contre ${n(fr.net)} en France, soit ${n(100 * (dk.net / fr.net - 1))} % de plus. Mais les prix y sont ${n(100 * (price('DK') / price('FR') - 1))} % plus élevés. Une fois cet écart de prix pris en compte, l'avantage de pouvoir d'achat tombe à environ ${n(real)} %.`],
         ["Pourquoi l'écart entre brut et net est si grand",
-          `Impôt et prélèvements retiennent ${n(100 * (1 - dk.net / dk.gross))} % du salaire brut moyen, contre ${n(100 * (1 - fr.net / fr.gross))} % en France. La différence de logique compte : au Danemark, la protection sociale est financée surtout par l'impôt sur le revenu, prélevé directement sur la paie, alors qu'en France elle passe davantage par les cotisations, dont une grande partie est payée par l'employeur et n'apparaît pas dans le brut.`],
+          `Impôts et cotisations absorbent ${n(100 * (1 - dk.net / dk.gross))} % du salaire brut moyen, contre ${n(100 * (1 - fr.net / fr.gross))} % en France. La différence de logique compte : au Danemark, la protection sociale est financée surtout par l'impôt sur le revenu, prélevé directement sur la paie, alors qu'en France elle passe davantage par les cotisations, dont une grande partie est payée par l'employeur et n'apparaît pas dans le brut.`],
         ['Pas de Smic, mais des conventions collectives',
-          'Aucune loi danoise ne fixe de salaire minimum. Les planchers sont négociés par branche entre syndicats et employeurs. Avant de signer, demandez quelle convention (overenskomst) couvre le poste : elle détermine le salaire plancher, la pension et souvent la majoration des heures supplémentaires.'],
+          'Aucune loi danoise ne fixe de salaire minimum. Les planchers sont négociés par branche entre syndicats et employeurs. Avant de signer, demandez quelle convention (overenskomst) couvre le poste : elle détermine le salaire plancher, les cotisations de retraite et souvent la majoration des heures supplémentaires.'],
         ['Public ou privé',
           `Le privé paie en moyenne ${n(d.private)} couronnes, l'État ${n(d.state)}. Les communes, qui emploient une grande partie du personnel des crèches, des écoles et de l'aide aux personnes âgées, sont à ${n(d.municipalities)}.`],
       ],
-      table: { caption: 'Rémunération mensuelle moyenne au Danemark en 2025, avant impôt, pension comprise, et écart à la moyenne', head: ['Groupe', 'DKK', 'Euros', 'Écart'],
+      table: { caption: 'Rémunération mensuelle moyenne au Danemark en 2025, avant impôt, cotisations de retraite comprises, et écart à la moyenne', head: ['Groupe', 'DKK', 'Euros', 'Écart'],
         rows: [row('Ensemble', 'mean'), row('Secteur privé', 'private'), row('État', 'state'), row('Régions', 'regions'), row('Communes', 'municipalities'), row('Hommes', 'men'), row('Femmes', 'women')] },
       faq: [
-        ['Quel est le salaire médian au Danemark ?', `${n(d.median)} couronnes par mois en 2025, pension comprise et avant impôt. La moitié des salariés gagne moins.`],
+        ['Quel est le salaire médian au Danemark ?', `${n(d.median)} couronnes par mois en 2025, cotisations de retraite comprises et avant impôt. La moitié des salariés gagne moins.`],
         ['Quel est le salaire minimum au Danemark ?', "Il n'y en a pas au niveau national. Tout dépend de la convention collective de la branche, quand il y en a une."],
         ['Comment convertir des couronnes danoises en euros ?', `La couronne est arrimée à l'euro et ne varie presque pas : comptez ${n(data.ratesPerEuro2025.DKK, 2)} couronnes pour un euro.`],
       ],
@@ -274,7 +274,8 @@ export const COPY = {
       links: ['/en/salaries/netherlands/', '/en/where-to-stay/amsterdam/', '/en/cost-of-living/germany/', '/en/cost-of-living/ireland/', '/en/tools/how-much-rent-can-i-afford/', '/en/tools/cost-of-moving-abroad/'],
       sources: [
         ['Eurostat', EUROSTAT_PRICES, '2025', 'Eurostat, prc_ppp_ind_1, price level indices for actual individual consumption, 2025'],
-        ['CBS', 'https://www.cbs.nl/en-gb/news/2026/36/housing-rents-up-by-an-average-of-4-4-percent', '2026', 'Statistics Netherlands (CBS), rent increases July 2026 and housing cost ratios 2024. cbs.nl'],
+        ['CBS', 'https://www.cbs.nl/en-gb/news/2026/36/housing-rents-up-by-an-average-of-4-4-percent', '2026', 'Statistics Netherlands (CBS), rent increases July 2026. cbs.nl'],
+        ['CBS', 'https://www.cbs.nl/en-gb/news/2026/25/share-of-income-spent-on-housing-costs-is-highest-among-first-time-renters', '2024', 'Statistics Netherlands (CBS), share of income spent on housing, 2024. cbs.nl'],
         ['Rijksoverheid', 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering', '2027', 'Government of the Netherlands, health insurance premium and excess 2026 and 2027, minimum wage from 1 January 2027. rijksoverheid.nl'],
       ],
     };
@@ -325,7 +326,7 @@ export const COPY = {
         ['Alquiler medio', `${n(d.rent)} euros al mes`],
         ['Nivel de precios, media de la UE = 100', `${ix('IT')} (España: ${ix('ES')})`],
       ],
-      lead: `Una persona que vive sola en Italia gasta de media ${n(d.single)} euros al mes, y una pareja con dos hijos ${n(d.coupleTwoChildren)}. Son datos oficiales de 2025, y esconden un detalle: incluyen un alquiler teórico para quien vive en casa propia. Lo que más hace variar la cuenta es la región: entre el norte y el sur hay cientos de euros de distancia.`,
+      lead: `Una persona que vive sola en Italia gasta de media ${n(d.single)} euros al mes, y una pareja con dos hijos ${n(d.coupleTwoChildren)}. Son datos oficiales de 2025, y esconden un detalle: incluyen un alquiler teórico para quien vive en casa propia. La cuenta también cambia mucho según la región: entre el norte y el sur hay cientos de euros de diferencia.`,
       sections: [
         ['Norte y sur: dos presupuestos distintos',
           `En el nordeste los hogares gastan ${n(d.northEast)} euros al mes, en el centro ${n(d.centre)} y en el noroeste ${n(d.northWest)}. En las islas la cifra baja a ${n(d.islands)} y en el sur a ${n(d.south)}. Los extremos son Trentino-Alto Adigio, con ${n(d.trentino)}, y Apulia, con ${n(d.puglia)}.`,
@@ -339,7 +340,7 @@ export const COPY = {
       table: { caption: 'Italia y España por categorías, 2025 (media de la UE = 100)', head: ['Categoría', 'Italia', 'España', 'Dif.'],
         rows: basket((c) => { const p = diff(price('IT', c), price('ES', c)); return [ix('IT', c), ix('ES', c), (p > 0 ? '+' : '') + n(p) + ' %']; }) },
       faq: [
-        ['¿Es más caro vivir en Italia o en España?', `En Italia, un ${n(diff(price('IT'), price('ES')))} % en el conjunto del consumo de los hogares, según los niveles de precios de Eurostat para 2025.`],
+        ['¿Es más caro vivir en Italia o en España?', `En Italia: es un ${n(diff(price('IT'), price('ES')))} % más caro en el conjunto del consumo de los hogares, según los niveles de precios de Eurostat para 2025.`],
         ['¿Cuánto gasta al mes una familia en Italia?', `Una pareja con un hijo gasta ${n(d.coupleOneChild)} euros de media y con dos hijos ${n(d.coupleTwoChildren)}. La mitad de los hogares italianos gasta menos de ${n(d.median)}.`],
         ['¿Dónde es más barato vivir en Italia?', `Apulia y Calabria son las regiones con menor gasto por hogar: ${n(d.puglia)} y ${n(d.calabria)} euros al mes.`],
       ],
@@ -366,22 +367,23 @@ export const COPY = {
           `Si te mudas a vivir o a trabajar, por regla general tienes cuatro meses para contratar una póliza básica (basisverzekering). Cuesta de media ${n(d.premium2026)} euros al año en 2026 y ${n(d.premium2027)} en 2027. Además hay una franquicia: los primeros ${n(d.excess2027)} euros de gasto médico anual en 2027 los pagas tú, aunque la visita al médico de cabecera queda fuera. Los menores de 18 años no pagan prima.`,
           'Con ingresos bajos puedes pedir una ayuda mensual del Estado, la zorgtoeslag.'],
         ['Encontrar piso es lo difícil',
-          `Los inquilinos del mercado privado dedican a la vivienda de media el ${n(h.private)} % de sus ingresos disponibles, y quienes alquilan por primera vez en ese mercado el ${n(h.starters)} %. En la vivienda social es el ${n(h.social)} %, pero las listas de espera duran años.`,
-          `Desconfía de quien pida dinero antes de enseñar la casa, y pregunta siempre si podrás empadronarte en la dirección. Si vas a quedarte más de cuatro meses, necesitas inscribirte en el municipio donde vives. Para estancias más cortas el número BSN se obtiene como no residente, sin dirección holandesa.`],
+          `Los inquilinos del mercado privado dedican a la vivienda de media el ${n(h.private)} % de sus ingresos disponibles, y quienes alquilan por primera vez suelen dedicar el ${n(h.starters)} %. En la vivienda social es el ${n(h.social)} %, pero las listas de espera duran años.`,
+          `Desconfía de quien pida dinero antes de enseñar la casa, y pregunta siempre si podrás empadronarte en esa dirección. Si vas a quedarte más de cuatro meses, necesitas inscribirte en el municipio donde vives. Para estancias más cortas el número BSN se obtiene como no residente, sin dirección holandesa.`],
         ['¿Compensa con el sueldo mínimo?',
-          `Con ${n(d.minimumHour2027, 2)} euros por hora, una jornada de 40 horas da unos ${n(full)} euros brutos al mes a partir de los 21 años. Si trabajas a través de una agencia que también te aloja, mira cuánto descuenta por la habitación y qué pasa con ella si termina el contrato.`],
+          `Con ${n(d.minimumHour2027, 2)} euros por hora, una semana laboral de 40 horas da unos ${n(full)} euros brutos al mes a partir de los 21 años. Si trabajas a través de una agencia que también te aloja, mira cuánto descuenta por la habitación y qué pasa con ella si termina el contrato.`],
       ],
-      table: { caption: 'Países Bajos y España por categorías, 2025 (media de la UE = 100)', head: ['Categoría', 'Holanda', 'España', 'Dif.'],
+      table: { caption: 'Holanda y España por categorías, 2025 (media de la UE = 100)', head: ['Categoría', 'Holanda', 'España', 'Dif.'],
         rows: basket((c) => { const p = diff(price('NL', c), price('ES', c)); return [ix('NL', c), ix('ES', c), (p > 0 ? '+' : '') + n(p) + ' %']; }) },
       faq: [
         ['¿Es lo mismo Holanda que Países Bajos?', 'En el habla común sí. Oficialmente el país se llama Países Bajos, y Holanda es solo la parte occidental, donde están Ámsterdam, Róterdam y La Haya.'],
         ['¿Cuánto sube el alquiler cada año?', `En julio de 2026 subió un ${n(d.rentRise2026, 1)} % de media, y un ${n(d.rentRiseSameTenant, 1)} % si se cuentan solo las casas que no cambiaron de inquilino.`],
-        ['¿Qué es más barato que en España?', (() => 'Ninguna de las doce categorías de gasto que compara Eurostat. Las más parecidas son la ropa y la comida.')()],
+        ['¿Qué es más barato que en España?', (() => 'Nada: ninguna de las doce categorías de gasto que compara Eurostat. Las más parecidas son la ropa y la comida.')()],
       ],
       links: ['/es/coste-de-vida/espana/', '/es/coste-de-vida/alemania/', '/es/coste-de-vida/irlanda/', '/es/coste-de-vida/dinamarca/', '/es/herramientas/calcular-precio-mudanza/', '/es/herramientas/donde-emigrar/'],
       sources: [
         ['Eurostat', EUROSTAT_PRICES, '2025', 'Eurostat, prc_ppp_ind_1, niveles de precios del consumo individual efectivo, 2025'],
-        ['CBS', 'https://www.cbs.nl/en-gb/news/2026/36/housing-rents-up-by-an-average-of-4-4-percent', '2026', 'Oficina de estadística de los Países Bajos (CBS), alquileres de julio de 2026 y peso de la vivienda en 2024. cbs.nl'],
+        ['CBS', 'https://www.cbs.nl/en-gb/news/2026/36/housing-rents-up-by-an-average-of-4-4-percent', '2026', 'Oficina de estadística de los Países Bajos (CBS), alquileres de julio de 2026. cbs.nl'],
+        ['CBS', 'https://www.cbs.nl/en-gb/news/2026/25/share-of-income-spent-on-housing-costs-is-highest-among-first-time-renters', '2024', 'Oficina de estadística de los Países Bajos (CBS), peso de la vivienda en los ingresos, 2024. cbs.nl'],
         ['Rijksoverheid', 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering', '2027', 'Gobierno de los Países Bajos, prima y franquicia del seguro médico y salario mínimo. rijksoverheid.nl'],
       ],
     };
@@ -399,11 +401,11 @@ export const COPY = {
       lead: `Zypern ist günstiger als Deutschland, aber kein Billigland. Über alles gerechnet liegen die Preise ${n(abs(diff(price('CY'), price('DE'))))} % unter dem deutschen Niveau. Im Supermarkt schrumpft der Abstand auf ${n(abs(diff(price('CY', 'A0101'), price('DE', 'A0101'))))} %.`,
       sections: [
         ['Was ein Haushalt im Schnitt ausgibt',
-          `Die letzte Haushaltserhebung des zyprischen Statistikamts kommt für 2023 auf ${n(d.household2023)} Euro im Jahr. In den Städten sind es ${n(d.urban)}, auf dem Land ${n(d.rural)} Euro. Davon entfallen ${n(d.housingShare, 1)} % auf Wohnen, ${n(d.foodShare, 1)} % auf Lebensmittel und ${n(d.transportShare, 1)} % auf Verkehr.`,
-          'Die Summe wirkt höher, als sie sich anfühlt: Für Eigentümer rechnet die Statistik eine Miete ein, die niemand überweist. Wer mietet, ersetzt diesen Teil am besten durch die Kaltmiete aus aktuellen Anzeigen am Wunschort.'],
+          `Die letzte Haushaltserhebung des zyprischen Statistikamts kommt für 2023 auf ${n(d.household2023)} Euro im Jahr. In den Städten sind es ${n(d.urban)}, auf dem Land ${n(d.rural)} Euro. Vom Landesdurchschnitt entfallen ${n(d.housingShare, 1)} % auf Wohnen, ${n(d.foodShare, 1)} % auf Lebensmittel und ${n(d.transportShare, 1)} % auf Verkehr.`,
+          'Die Summe ist höher als das, was tatsächlich vom Konto abgeht: Für Eigentümer rechnet die Statistik eine Miete ein, die niemand überweist. Wer mietet, ersetzt diesen Teil am besten durch die Kaltmiete aus aktuellen Anzeigen am Wunschort.'],
         ['Strom, Sprit und die jüngste Teuerung',
           `Strom kostete im ersten Halbjahr 2026 rund ${n(d.electricity, 2)} Euro je Kilowattstunde, etwas weniger als im EU-Schnitt (${n(d.electricityEU, 2)} Euro). Zuletzt zog die Teuerung aber gerade hier an: Wohnen und Energie waren im November 2026 um ${n(d.hicpEnergy, 1)} % teurer als ein Jahr zuvor, Verkehr um ${n(d.hicpTransport, 1)} %, Lebensmittel um ${n(d.hicpFood, 1)} %.`,
-          'Im heißen Sommer bestimmt die Klimaanlage die Rechnung, im Winter die Art der Heizung. Fragen Sie vor dem Mietvertrag nach den Stromrechnungen für August und Januar.'],
+          'Im heißen Sommer bestimmt die Klimaanlage die Rechnung, im Winter die Art der Heizung. Fragen Sie vor Abschluss des Mietvertrags nach den Stromrechnungen für August und Januar.'],
         ['Rente aus Deutschland oder Gehalt vor Ort?',
           `Mit deutschen Einkünften ist der Preisabstand ein echter Vorteil. Mit einem zyprischen Gehalt sieht es anders aus: Im zweiten Quartal 2026 lag der Durchschnitt bei ${n(d.payQ2)} Euro brutto, und ${n(d.under1500, 1)} % der Beschäftigten verdienten weniger als ${n(1500)} Euro. Der Mindestlohn beträgt nach sechs Monaten im Betrieb ${n(d.minimum)} Euro im Monat.`],
       ],
@@ -447,9 +449,9 @@ export const COPY = {
       table: { caption: 'Bulgarien und Deutschland nach Warengruppen, 2025 (EU-Durchschnitt = 100)', head: ['Gruppe', 'Bulgarien', 'D', 'Diff.'],
         rows: basket((c) => { const p = diff(price('BG', c), price('DE', c)); return [ix('BG', c), ix('DE', c), (p > 0 ? '+' : '') + n(p) + ' %']; }) },
       faq: [
-        ['Kann man in Bulgarien von einer deutschen Rente leben?', `Im Landesdurchschnitt entsprechen ${n(1000)} Euro in Bulgarien rechnerisch der Kaufkraft von etwa ${n(Math.round((100 * price('DE')) / price('BG')) * 10)} Euro in Deutschland. Miete, Versicherung und Heimreisen gehören extra kalkuliert.`],
-        ['Gilt in Bulgarien noch der Lew?', `Nein. Bargeld in Lew wurde zum festen Kurs von ${n(d.bgnPerEuro, 5)} Lew je Euro umgestellt.`],
-        ['Ist Bulgarien das günstigste Land der EU?', `Es liegt fast gleichauf mit Rumänien: ${ix('BG')} gegenüber ${ix('RO')} beim Preisniveau, wobei der EU-Durchschnitt 100 ist.`],
+        ['Kann man in Bulgarien von einer deutschen Rente leben?', `Im Landesdurchschnitt entsprechen ${n(1000)} Euro in Bulgarien rechnerisch der Kaufkraft von etwa ${n(Math.round((100 * price('DE')) / price('BG')) * 10)} Euro in Deutschland. Miete, Versicherung und Heimreisen sollten Sie gesondert einplanen.`],
+        ['Gilt in Bulgarien noch der Lew?', `Nein. Umgerechnet wurde zum festen Kurs von ${n(d.bgnPerEuro, 5)} Lew je Euro.`],
+        ['Ist Bulgarien das günstigste Land der EU?', `Nicht ganz. Es liegt fast gleichauf mit Rumänien: ${ix('BG')} gegenüber ${ix('RO')} beim Preisniveau, wobei der EU-Durchschnitt 100 ist.`],
       ],
       links: ['/de/lebenshaltungskosten/deutschland/', '/de/lebenshaltungskosten/griechenland/', '/de/lebenshaltungskosten/kroatien/', '/de/lebenshaltungskosten/ungarn/', '/de/rangliste/guenstigste-laender-in-europa/', '/de/rechner/auswandern-kosten/'],
       sources: [

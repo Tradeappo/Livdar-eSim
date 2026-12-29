@@ -187,6 +187,7 @@ async function servePage(request, env, ctx, url, manifest, cfg) {
       'x-atlas-locale': record.locale,
       vary: 'Accept-Encoding',
     });
+    if (cfg.indexable && record.head.noindex === true) headers['x-robots-tag'] = 'noindex, follow';
     if (record.lastmod) headers['last-modified'] = new Date(record.lastmod + 'T00:00:00Z').toUTCString();
     response = new Response(html, { status: 200, headers });
     // The copy kept at the edge carries its own TTL; the browser-facing header stays

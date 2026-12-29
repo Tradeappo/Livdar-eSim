@@ -23,7 +23,9 @@ test('twelve published pages, six on pay and six on cost of living', () => {
 test('head, canonical, language cluster, H1 and breadcrumb stay as published', () => {
   for (const { path, before, after } of rows) {
     assert.equal(after.path, path);
-    assert.deepEqual(after.head, before.head, path);
+    const { noindex, ...head } = after.head;
+    assert.equal(noindex, true, path + ' is on trial, so it is not indexed');
+    assert.deepEqual(head, before.head, path);
     assert.deepEqual(after.alternatePaths, before.alternatePaths, path);
     assert.equal(after.model.h1, before.model.h1, path);
     assert.deepEqual(after.model.breadcrumbs, before.model.breadcrumbs, path);
@@ -38,6 +40,14 @@ test('the figure a published description promises is still on the page', () => {
       assert.ok(text.includes(v), path + ' lost ' + v);
     }
   }
+});
+
+test('the trial flag comes off without any other change', () => {
+  const open = buildPilot({ noindex: false });
+  rows.forEach((r, i) => {
+    assert.deepEqual(open[i].after.head, r.before.head);
+    assert.deepEqual(open[i].after.model, r.after.model);
+  });
 });
 
 test('source data is complete and ordered as a distribution must be', () => {

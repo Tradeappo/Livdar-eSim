@@ -3,7 +3,9 @@
 //
 // Usage: node scripts/atlas/pay-pilot/build.mjs --out <dir>
 // Writes <dir>/{before,after}/pages/<path>/model.json. It publishes nothing: no R2
-// write, no manifest change. Title, description, H1 and URL stay as published.
+// write, no manifest change. URL, H1, title and description are the ones this repository
+// generates for the page; R2 may still hold an older year of them.
+// The pages are marked noindex while on trial; pass --index to build them indexable again.
 // (Run scripts/atlas/shard-manifests.mjs first on a fresh clone.)
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -20,7 +22,7 @@ const CATEGORIES = ['A0101', 'A0102', 'A0103', 'A0104', 'A0105', 'A0106', 'A0107
 // Short names, so that a phone shows the figures without scrolling the table sideways.
 const CATEGORY_LABELS = {
   en: ['Food, soft drinks', 'Alcohol, tobacco', 'Clothing, shoes', 'Housing, energy', 'Furniture, home', 'Health', 'Transport', 'Phone, internet', 'Leisure, culture', 'Education', 'Eating out, hotels', 'Other'],
-  de: ['Lebensmittel', 'Alkohol, Tabak', 'Kleidung, Schuhe', 'Wohnen, Energie', 'Möbel, Hausrat', 'Gesundheit', 'Verkehr', 'Telefon, Internet', 'Freizeit, Kultur', 'Bildung', 'Lokale, Hotels', 'Sonstiges'],
+  de: ['Lebensmittel', 'Alkohol, Tabak', 'Kleidung, Schuhe', 'Wohnen, Energie', 'Möbel, Hausrat', 'Gesundheit', 'Verkehr', 'Telefon, Internet', 'Freizeit, Kultur', 'Bildung', 'Gaststätten, Hotels', 'Sonstiges'],
   es: ['Alimentación', 'Alcohol, tabaco', 'Ropa, calzado', 'Vivienda, energía', 'Muebles, hogar', 'Salud', 'Transporte', 'Internet, móvil', 'Ocio, cultura', 'Educación', 'Bares, hoteles', 'Otros'],
 };
 
@@ -71,22 +73,32 @@ export function pilotModel(before, byPath) {
   };
 }
 
+// The date the rewrite goes live and the share image, in the shape export-cloudflare.mjs gives a record.
+const LASTMOD = '2026-12-29';
+const OG_IMAGE = {
+  url: 'https://livdar.com/img/og-default.png', width: 1200, height: 630,
+  alt: 'Livdar: cost of living, salaries, holidays and rent, measured across 9 languages and 11 markets',
+};
+
 const record = (model, before) => {
   const h = { title: model.title, description: model.description };
   const hreflang = Object.fromEntries(Object.entries(hreflangMapFor(before)).map(([k, v]) => [k, v.startsWith('http') ? v : 'https://livdar.com' + v]));
   return {
-    kind: 'data', path: model.path, locale: model.locale, family: model.family, surface: model.surface, cohort: String(model.cohort),
-    head: { ...h, canonical: model.canonical, locale: model.locale, hreflang, og: { ...h, url: model.url, siteName: 'Livdar', locale: model.locale, type: 'article' }, twitter: { card: 'summary_large_image', ...h } },
+    kind: 'data', path: model.path, locale: model.locale, family: model.family, surface: model.surface, cohort: String(model.cohort), lastmod: LASTMOD,
+    head: { ...h, canonical: model.canonical, locale: model.locale, hreflang, og: { ...h, url: model.url, siteName: 'Livdar', locale: model.locale, type: 'article', image: OG_IMAGE }, twitter: { card: 'summary_large_image', ...h, image: OG_IMAGE.url } },
     alternatePaths: alternatePathsFor(before), jsonld: atlasSchema(model), model,
   };
 };
 
-export function buildPilot() {
+/** Published on trial: the Worker prints noindex for a record that carries head.noindex. */
+const trial = (r, noindex) => (noindex ? { ...r, head: { ...r.head, noindex: true } } : r);
+
+export function buildPilot({ noindex = true } = {}) {
   const byPath = new Map(cohortPages().map((p) => [p.path, p]));
   return Object.keys(COPY).map((path) => {
     const before = byPath.get(path);
     if (!before) throw new Error('not a published page: ' + path);
-    return { path, before: record(before, before), after: record(pilotModel(before, byPath), before) };
+    return { path, before: record(before, before), after: trial(record(pilotModel(before, byPath), before), noindex) };
   });
 }
 
@@ -94,7 +106,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const at = process.argv.indexOf('--out');
   if (at < 0 || !process.argv[at + 1]) throw new Error('usage: build.mjs --out <dir>');
   const out = process.argv[at + 1];
-  const rows = buildPilot();
+  const rows = buildPilot({ noindex: !process.argv.includes('--index') });
   for (const r of rows) for (const side of ['before', 'after']) {
     const dir = out + '/' + side + '/pages' + r[side].path;
     mkdirSync(dir, { recursive: true });
