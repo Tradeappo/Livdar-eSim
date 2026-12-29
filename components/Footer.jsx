@@ -1,3 +1,4 @@
+import { englishNotices } from '../lib/content/ui.js';
 import { ui, legalContent } from '../lib/content/index.js';
 import { routes, WALKING_TOUR_PATH } from '../lib/routes.js';
 import { isPublished } from '../lib/markets.js';
@@ -20,6 +21,7 @@ import { toolkitHubLabel, toolkitHubPath } from '../lib/toolkit/registry.js';
 // delete, noindex or redirect) and are reached from ONE quiet legacy link to the eSIM hub,
 // shown only where the eSIM site exists in this language, so they are not orphaned.
 export default function Footer({ locale }) {
+  const notices = englishNotices(locale);
   const t = ui(locale);
   const esim = isPublished(locale);
   const atlas = languagesServed().includes(locale);
@@ -59,6 +61,16 @@ export default function Footer({ locale }) {
               <li><a href={toolkitHubPath(locale)}>{toolkitHubLabel(locale)}</a></li>
             </ul>
           </div>
+          {/* A language with Atlas pages and no notices of its own links the English ones. */}
+          {notices ? (
+            <div>
+              <h2>{notices.title}</h2>
+              <ul>
+                <li><a href={routes.privacy('en')} hrefLang="en">{notices.privacy}</a></li>
+                <li><a href={routes.cookies('en')} hrefLang="en">{notices.cookies}</a></li>
+              </ul>
+            </div>
+          ) : null}
           {/* Linked only where the page exists. The footer used to point at
               /privacy/ and /cookies/ unconditionally, which put two links to a
               404 on all eighty five pages. The cookie choice link is on every page
