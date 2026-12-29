@@ -24,7 +24,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
 // The dates this change derives from git history (merge commits on main).
 const EXPECTED_ROUTES = {
-  home: '2026-12-10T00:00:00.000Z', // #104 69aabc4
+  home: '2026-12-29T00:00:00.000Z', // sample cards labelled as samples
   esimHub: '2026-12-17T00:00:00.000Z', // #139 05d6fe2
   regionsHub: '2026-11-30T00:00:00.000Z', // #58 f6afc57
   guidesHub: '2026-11-30T00:00:00.000Z', // #58 f6afc57
@@ -60,7 +60,7 @@ test('lastModifiedForRoute: override wins, family otherwise, never earlier than 
   assert.equal(lastModifiedForRoute(null, 'regions').toISOString(), CONTENT_LAST_MODIFIED.regions);
   assert.equal(lastModifiedForRoute(null, 'guides').toISOString(), CONTENT_LAST_MODIFIED.guides);
   // An override older than its family does not pull the page back.
-  assert.equal(lastModifiedForRoute('home', 'destinations').toISOString(), CONTENT_LAST_MODIFIED.destinations);
+  assert.equal(lastModifiedForRoute('regionsHub', 'destinations').toISOString(), CONTENT_LAST_MODIFIED.destinations);
   // Prototype keys are not overrides.
   assert.equal(lastModifiedForRoute('constructor').toISOString(), CONTENT_LAST_MODIFIED.core);
 });

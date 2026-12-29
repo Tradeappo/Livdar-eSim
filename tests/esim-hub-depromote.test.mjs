@@ -98,18 +98,18 @@ test('eSIM hub keeps every link of the marketplace except the tile section\'s "A
   assert.match(component, /'<a data-i18n="allDestinations" href="#">', `<a data-i18n="allDestinations" href="\$\{routes\.esimHub\(locale\)\}">`/);
 });
 
-test('the served runtime leaves a hidden plan counter empty; the home page counter is unchanged', () => {
+test('the served runtime leaves a hidden plan counter empty; the home page counter is hidden too', () => {
   const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
   const writes = runtime.match(/[^;{}]*gridSub\.textContent=/g) || [];
   assert.equal(writes.length, 2, 'expected two plan counter writes in the runtime');
   for (const w of writes) assert.match(w, /if\(!gridSub\.hidden\)gridSub\.textContent=$/, 'unguarded plan counter write: ' + w);
-  // Home renders the marketplace without the hub copy.
-  assert.match(v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, 'en'), /<p id="gridSub" style="margin:0">23 plans shown<\/p>/);
+  // The home page's sample cards (tests/home-sample-cards.test.mjs) have no counter either.
+  assert.match(v41.applySampleCopy(v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, 'en'), 'en'), /<p id="gridSub" style="margin:0" hidden=""><\/p>/);
 });
 
 test('only the eSIM hub renders the marketplace with the hub copy', () => {
   const component = read('../components/V41Marketplace.jsx');
-  assert.match(component, /hub \? applyRetiredHubCopy\(marketplace, locale\) : marketplace/);
+  assert.match(component, /hub \? applyRetiredHubCopy\(marketplace, locale\) : applySampleCopy\(marketplace, locale\)/);
   const catchAll = read('../app/[lang]/[...slug]/page.jsx');
   const hub = catchAll.match(/function renderEsimHub[\s\S]*?<V41Marketplace([^>]*)>/);
   assert.ok(hub && /\bhub\b/.test(hub[1]), 'renderEsimHub does not pass hub to V41Marketplace');
@@ -174,8 +174,8 @@ test('the served runtime draws no plan cards on the hub, survives the missing so
   assert.match(runtime, /querySelectorAll\("\.seo-directory-group"\)/);
   // No unguarded write to a sort select the hub does not render.
   assert.ok(!/document\.getElementById\('sortSelect'\)\.value=/.test(runtime), 'runtime writes to #sortSelect without a null check');
-  // The inline advisor's sample price cell is dropped on the hub.
-  assert.match(runtime, /\$\{document\.querySelector\('\[data-v41-hub-plans\]'\)\?'':`<div><small>\$\{t\('detailPrice'\)/);
+  // The inline advisor has no price cell, on the hub or on the home page.
+  assert.doesNotMatch(runtime, /t\('detailPrice'\)/);
   // Every runtime script still parses.
   for (const s of v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource)) assert.doesNotThrow(() => new Function(s));
 });
@@ -186,13 +186,13 @@ test('the hub directory filter only shows or hides the server links (never chang
   assert.ok(!/\.href\s*=|innerHTML|setAttribute\(['"]href|\.remove\(\)/.test(fn), 'hub filter mutates directory links');
 });
 
-test('eSIM hub renders no category chip row (its chips would have nothing to filter); home keeps all 9 chips', () => {
+test('eSIM hub renders no category chip row (its chips would have nothing to filter); the artifact still has all 9', () => {
   for (const l of LOCALES) {
     const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
     assert.ok(!/id="cats"|class="category-shell"|<button[^>]*class="cat[ "]|id="filterFab"/.test(html), l + ' hub still renders the #cats chip row');
     const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
     const chips = [...home.matchAll(/<button class="cat[^"]*" data-cat="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(chips, ['all', 'under10', '10gb', '30days', 'unlimited', '5g', 'europe', 'asia', 'americas'], l + ' home chips changed');
+    assert.deepEqual(chips, ['all', 'under10', '10gb', '30days', 'unlimited', '5g', 'europe', 'asia', 'americas'], l + ' artifact chips changed');
     assert.ok(home.includes('id="filterFab"'), l + ' home lost the filter button');
   }
   // Runtime code that reaches the removed row only does so through null-safe lookups.
@@ -201,15 +201,15 @@ test('eSIM hub renders no category chip row (its chips would have nothing to fil
   assert.ok(!/getElementById\(['"]filterFab['"]\)\.(?!\?)/.test(runtime.replace(/getElementById\(['"]filterFab['"]\)\?\./g, '')), 'unguarded #filterFab access');
 });
 
-test('eSIM hub renders no provider carousel; home keeps it; runtime .story access is null-safe; hub drops "View sample plans"', () => {
+test('eSIM hub renders no provider carousel; the artifact still has it; runtime .story access is null-safe; hub drops "View sample plans"', () => {
   const providers = ['all', 'holafly', 'maya', 'airalo', 'saily', 'nomad'];
   for (const l of LOCALES) {
     const html = hubMarkup(l).replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '');
     assert.ok(!/id="stories"|class="story[ "]|data-provider=|provider-carousel/.test(html), l + ' hub still renders the provider carousel');
     assert.ok(!/class="story-(ring|core)"/.test(html), l + ' hub still renders carousel provider tiles');
     const home = v41.enhanceV41Markup(v41.V41_MARKETPLACE_MARKUP, l);
-    assert.ok(home.includes('<div class="stories provider-carousel" id="stories">'), l + ' home lost the carousel');
-    assert.deepEqual([...home.matchAll(/<div class="story[^"]*" data-provider="([a-z]+)"/g)].map((m) => m[1]), providers, l + ' home carousel changed');
+    assert.ok(home.includes('<div class="stories provider-carousel" id="stories">'), l + ' artifact lost the carousel');
+    assert.deepEqual([...home.matchAll(/<div class="story[^"]*" data-provider="([a-z]+)"/g)].map((m) => m[1]), providers, l + ' artifact carousel changed');
   }
   const runtime = v41.V41_INLINE_SCRIPTS.map(v41.enhanceV41RuntimeSource).join('\n');
   assert.ok(!/getElementById\(["']stories["']\)\.|querySelector\(["'][^"']*\.story\b[^"']*["']\)\./.test(runtime), 'unguarded #stories/.story access');
@@ -304,13 +304,13 @@ test('the served runtime titles the hub advisor result neutrally, shows no sampl
   const runtime = runtimeSource();
   const HUB = "document.querySelector('[data-v41-hub-plans]')";
   const title = '(' + JSON.stringify(Object.fromEntries(LOCALES.map((l) => [l, V41_RETIRED_HUB_COPY[l].estimateTitle]))) + '[currentLang]||' + JSON.stringify(V41_RETIRED_HUB_COPY.en.estimateTitle) + ')';
-  assert.ok(runtime.includes("box.innerHTML=`<h4>${" + HUB + '?' + title + ":t('recommendationTitle')}</h4>"), 'inline advisor title not neutral on the hub');
-  assert.ok(runtime.includes("el.innerHTML=`${" + HUB + '?' + title + ":t('recommendationTitle')}<strong>"), 'dock advisor title not neutral on the hub');
-  assert.equal((runtime.match(/t\('recommendationTitle'\)/g) || []).length, 2, 'unexpected recommendationTitle use');
-  assert.ok(runtime.includes('${' + HUB + "?'':`<div><small>${t('esimLabel')}</small><strong>${esc(best?.provider||'\u2014')}</strong></div>`}"), 'provider cell not dropped on the hub');
-  assert.equal((runtime.match(/best\?\.provider/g) || []).length, 1);
-  assert.ok(runtime.includes("<strong>${esc((" + HUB + "?'':best?.name)||dest||'\u2014')}</strong>"));
-  assert.ok(runtime.includes("<strong>${esc((" + HUB + "?'':best?.network)||(want5g?'5G':'4G/5G'))}</strong>"));
+  // The same estimate on the home page and the hub: no sample plan is read.
+  assert.ok(runtime.includes("box.innerHTML=`<h4>${" + title + '}</h4>'), 'inline advisor title not neutral');
+  assert.ok(runtime.includes("el.innerHTML=`${" + title + '}<strong>'), 'dock advisor title not neutral');
+  assert.equal((runtime.match(/t\('recommendationTitle'\)/g) || []).length, 0, 'unexpected recommendationTitle use');
+  assert.equal((runtime.match(/best\?\./g) || []).length, 0, 'the advisor reads a sample plan');
+  assert.ok(runtime.includes("<strong>${esc(dest||'\u2014')}</strong>"));
+  assert.ok(runtime.includes("<strong>${esc(want5g?'5G':'4G/5G')}</strong>"));
   assert.ok(runtime.includes('\u00b7  ${data}${' + HUB + "?'':' eSIM'}`,70,640);"), 'dock card canvas still draws eSIM on the hub');
   // Load-time handlers of the drawer and modal skip them when absent; nothing else touches them at load.
   assert.ok(runtime.includes('if(document.getElementById("overlay"))overlay.onclick=e=>{if(e.target===overlay)closePlan()};if(document.getElementById("modal"))modal.onclick=e=>{if(e.target===modal)closeModal()};'));
