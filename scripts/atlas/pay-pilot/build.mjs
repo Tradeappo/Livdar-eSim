@@ -5,7 +5,8 @@
 // Writes <dir>/{before,after}/pages/<path>/model.json. It publishes nothing: no R2
 // write, no manifest change. URL, H1, title and description are the ones this repository
 // generates for the page; R2 may still hold an older year of them.
-// The pages are marked noindex while on trial; pass --index to build them indexable again.
+// The pages are marked noindex while on trial; pass --index to build them indexable again,
+// and change the default of buildPilot() so that export-cloudflare.mjs follows.
 // (Run scripts/atlas/shard-manifests.mjs first on a fresh clone.)
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';

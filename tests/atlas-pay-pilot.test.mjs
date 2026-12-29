@@ -106,3 +106,13 @@ test('tables are rectangular, links unique and every page names its sources', ()
     assert.ok(m.cta.primary?.href, path);
   }
 });
+
+test('the export serves these records and keeps held-out URLs out of the sitemap', () => {
+  const src = readFileSync(new URL('../scripts/atlas/export-cloudflare.mjs', import.meta.url), 'utf8');
+  assert.match(src, /if \(payPilot\.has\(source\.path\)\) \{ add\(payPilot\.get\(source\.path\)\); continue; \}/);
+  assert.match(src, /\.filter\(\(e\) => !heldOut\.has\(e\.url\)\)/);
+  for (const { after } of rows) {
+    assert.match(after.lastmod, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(after.head.og.image.url, after.head.twitter.image);
+  }
+});
