@@ -102,12 +102,10 @@ function headHtml(record, { noindex }) {
   out.push('<meta name="twitter:title" content="' + esc(tw.title) + '"/>');
   out.push('<meta name="twitter:description" content="' + esc(tw.description) + '"/>');
   if (tw.image) out.push('<meta name="twitter:image" content="' + esc(tw.image) + '"/>');
-  // The preconnects and the web font, from app/[lang]/layout.jsx.
-  out.push('<link rel="preconnect" href="https://fonts.googleapis.com"/>');
-  out.push('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>');
+  // The preconnects, from app/[lang]/layout.jsx. The web fonts are self-hosted: the
+  // stylesheet's @font-face rules point at /_atlas/assets/fonts/ (cloudflare/build.mjs).
   out.push('<link rel="preconnect" href="https://images.unsplash.com" crossorigin="anonymous"/>');
   out.push('<link rel="dns-prefetch" href="https://images.unsplash.com"/>');
-  out.push('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"/>');
   for (const href of STYLESHEETS) out.push('<link rel="stylesheet" href="' + esc(href) + '"/>');
   // Consent defaults are written before anything else can run, exactly as the layout does.
   const consentBoot = [

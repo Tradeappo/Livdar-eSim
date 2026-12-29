@@ -227,6 +227,7 @@ test('production on livdar.com is indexable, carries HSTS and the tag container,
   // in the page, and it is requested only after statistics consent.
   assert.ok(page.body.includes('<script id="livdar-gtm">(function(){var id="GTM-WKGXHXWC"'), 'the tag container is missing in production');
   assert.ok(page.body.includes('window.__livdarGtm='), 'the production tag container is not consent-gated');
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(page.body), 'a production page still loads fonts from Google');
   assert.ok(page.body.includes('<script type="module" src="/_atlas/assets/islands.'), 'the islands script is missing');
   assert.equal(r['/de/wetter/muenchen'].status, 308);
   assert.equal(r['/de/wetter/muenchen'].headers.location, '/de/wetter/muenchen/');

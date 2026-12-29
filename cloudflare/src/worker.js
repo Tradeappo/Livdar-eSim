@@ -28,7 +28,7 @@
 // staging Worker can never become indexable whatever host reaches it.
 
 import { renderDocument } from './render.jsx';
-import { ASSETS, ASSET_BODIES, BUILD_ID } from './assets.generated.js';
+import { ASSETS, ASSET_BODIES, FONT_ASSETS, BUILD_ID } from './assets.generated.js';
 
 const DATASET_PREFIX = 'atlas/';
 const MANIFEST_KEY = DATASET_PREFIX + 'manifest.json';
@@ -240,7 +240,26 @@ async function serveSitemap(request, env, id, manifest, cfg) {
 // Static assets: the stylesheet and the islands script, embedded in the bundle and
 // content-addressed, so they need no R2 read and can be cached for a year.
 // ---------------------------------------------------------------------------
+const FONT_BYTES = new Map();
+function fontBytes(font) {
+  let bytes = FONT_BYTES.get(font.path);
+  if (!bytes) {
+    const bin = atob(font.base64);
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    FONT_BYTES.set(font.path, bytes);
+  }
+  return bytes;
+}
+
 function serveAsset(request, pathname, cfg) {
+  // The self-hosted web fonts (cloudflare/build.mjs), content-addressed like the rest.
+  const font = FONT_ASSETS && FONT_ASSETS[pathname];
+  if (font) {
+    const headers = baseHeaders(cfg, { 'content-type': font.type, 'cache-control': 'public, max-age=31536000, immutable', etag: font.etag });
+    if (request.headers.get('if-none-match') === font.etag) return new Response(null, { status: 304, headers });
+    return new Response(request.method === 'HEAD' ? null : fontBytes(font), { headers });
+  }
   const body = ASSET_BODIES[pathname];
   if (body == null) return notFound(cfg, null);
   const asset = pathname === ASSETS.css.path ? ASSETS.css : ASSETS.islands;
