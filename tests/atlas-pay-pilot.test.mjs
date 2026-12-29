@@ -83,7 +83,7 @@ test('claims that rank or compare hold in the data', () => {
 });
 
 test('no broken value, no dash used as punctuation, no minus zero', () => {
-  for (const { path, after } of rows) assert.doesNotMatch(modelText(after.model), /\$\{|undefined|NaN|null|Infinity|—|-0\s?%/, path);
+  for (const { path, after } of rows) assert.doesNotMatch(modelText(after.model), /\$\{|undefined|NaN|null|Infinity|\u2014|-0\s?%/, path);
   assert.equal(helpers('en').n(-0.4), '0');
   assert.throws(() => helpers('en').n(undefined));
 });
