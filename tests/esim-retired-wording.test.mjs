@@ -91,8 +91,9 @@ test('privacy policy in every locale describes no notify-me or waitlist offer', 
 
 // EL-F1 / EL-F2, revised for strict consent: GTM (and through it GA4) is loaded only
 // after statistics consent (lib/gtm-consent.js), so no cookieless ping is sent before a
-// choice. The policies must say exactly that and must no longer describe cookieless
-// pings. The eSIM shop is retired, so neither policy may describe a future supplier, checkout or basket.
+// choice. The policies must say exactly that, must no longer describe cookieless pings,
+// and must offer the in-page withdrawal link rather than "delete the cookie". The eSIM
+// shop is retired, so neither policy may describe a future supplier, checkout or basket.
 test('privacy and cookie policies describe strict consent loading and no future eSIM shop', async () => {
   const legalOf = async (l) => (await import('../lib/content/' + l + '/legal.js')).legal;
   const FALSE_CLAIMS = {
@@ -109,23 +110,23 @@ test('privacy and cookie policies describe strict consent loading and no future 
   };
   const REQUIRED = {
     en: [/the tag manager is not requested at all/, /The click is sent to analytics only if you allowed statistics cookies/,
-      /No analytics or advertising cookies are set before you consent/,
+      /No analytics or advertising cookies are set before you consent/, /Your choice on cookies/,
       /Google Analytics cookies on this site are deleted/, /Livdar sells nothing\. The eSIM offer is retired/,
       /If a paid feature is ever added, this policy will be updated before it goes live/, /There is no shop and no basket/,
       /Urban Life OS/, /notification service or a waitlist/],
     de: [/wird der Tag Manager gar nicht angefordert/, /nur dann an die Analyse übermittelt, wenn Sie Statistik erlaubt haben/,
-      /Vor Ihrer Einwilligung werden keine Analyse- oder Werbe-Cookies gesetzt/,
+      /Vor Ihrer Einwilligung werden keine Analyse- oder Werbe-Cookies gesetzt/, /Deine Cookie Entscheidung/,
       /Livdar verkauft nichts\. Das eSIM-Angebot ist eingestellt/,
       /Sollte jemals eine kostenpflichtige Funktion hinzukommen, wird diese Erklärung aktualisiert, bevor sie live geht/,
       /keinen Shop und keinen Warenkorb/, /Urban Life OS/],
     ro: [/managerul de etichete nu este cerut deloc/, /Clicul este transmis către analiză doar dacă ai permis cookie-urile de statistică/,
-      /Înainte de acordul tău nu se setează niciun cookie de analiză sau de publicitate/,
+      /Înainte de acordul tău nu se setează niciun cookie de analiză sau de publicitate/, /Alegerea ta despre cookie-uri/,
       /Livdar nu vinde nimic\. Oferta eSIM a fost retrasă/,
       /Dacă se va adăuga vreodată o funcție plătită, politica va fi actualizată înainte de lansarea ei/,
       /Nu există magazin și nici coș/, /Urban Life OS/],
   };
   // The old advanced-mode wording must be gone: it would now overstate what is sent.
-  const STALE = [/cookieless/i, /cookielose/i, /ping-uri de măsurare fără cookie-uri/];
+  const STALE = [/cookieless/i, /cookielose/i, /ping-uri de măsurare fără cookie-uri/, /delete the livdar_consent cookie in your browser settings\. The banner will ask/i];
   for (const l of ['en', 'de', 'ro']) {
     const legal = await legalOf(l);
     const text = JSON.stringify({ privacy: legal.privacy, cookies: legal.cookies });

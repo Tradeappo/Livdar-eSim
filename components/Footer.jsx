@@ -2,6 +2,8 @@ import { ui, legalContent } from '../lib/content/index.js';
 import { routes, WALKING_TOUR_PATH } from '../lib/routes.js';
 import { isPublished } from '../lib/markets.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
+import { consentStrings } from '../lib/content/ui.js';
+import { CONSENT_OPEN_HASH } from '../lib/analytics.js';
 import { toolkitHubLabel, toolkitHubPath } from '../lib/toolkit/registry.js';
 
 // Every link here is conditional on the surface existing in this locale, and that rule was
@@ -22,6 +24,8 @@ export default function Footer({ locale }) {
   const esim = isPublished(locale);
   const atlas = languagesServed().includes(locale);
   const root = esim ? routes.home(locale) : atlas ? '/' + locale + '/atlas/' : null;
+  const hasLegal = !!(legalContent(locale, 'privacy') || legalContent(locale, 'cookies'));
+  const cookieChoice = <a href={CONSENT_OPEN_HASH} data-consent-open="">{consentStrings(locale).consentTitle}</a>;
 
   return (
     <footer className="site-footer">
@@ -44,6 +48,7 @@ export default function Footer({ locale }) {
                 <a href={routes.esimHub(locale)} data-legacy="esim">{t.legacyEsim}</a>
               </p>
             ) : null}
+            {!hasLegal ? <p className="footer-note" style={{ marginTop: 12 }}>{cookieChoice}</p> : null}
           </div>
           <div>
             <h2>{t.footerProduct}</h2>
@@ -56,8 +61,11 @@ export default function Footer({ locale }) {
           </div>
           {/* Linked only where the page exists. The footer used to point at
               /privacy/ and /cookies/ unconditionally, which put two links to a
-              404 on all eighty five pages. */}
-          {legalContent(locale, 'privacy') || legalContent(locale, 'cookies') ? (
+              404 on all eighty five pages. The cookie choice link is on every page
+              (ConsentBanner listens for #cookie-settings), so withdrawing consent is
+              as easy as giving it; without a legal column it sits under the brand,
+              so a language without legal pages gets no English column heading. */}
+          {hasLegal ? (
             <div>
               <h2>{t.footerLegal}</h2>
               <ul>
@@ -67,6 +75,7 @@ export default function Footer({ locale }) {
                 {legalContent(locale, 'cookies') ? (
                   <li><a href={routes.cookies(locale)}>{t.cookies}</a></li>
                 ) : null}
+                <li>{cookieChoice}</li>
               </ul>
             </div>
           ) : null}
