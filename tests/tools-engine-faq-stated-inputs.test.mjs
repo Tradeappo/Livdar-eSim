@@ -545,6 +545,7 @@ const describe = (problems) => problems.map((p) => `${p.figure} from ${p.example
 // Answers the stated-inputs check flags although a reader does get the figure.
 const EXCEPTIONS = {
   'en|bowl-segment-calculator|0': 'the 30° a segment covers at the centre reads as a 30 board width; 8 segments alone give 22.5°',
+  'en|day-of-the-year-calculator|0': 'the 13 days left after 18 December 2026 read as the 13 of 13 September 2027, the date the day 256 example leads with',
   'en|binary-to-text-converter|1': 'E2 82 AC are the bytes of the euro sign the answer names; the worked example encodes the longer text Price: 5 €',
   'en|flight-delay-compensation-calculator|0': '400 is the EU261 amount for middle distances, quoted as the rule, not as the Madrid to Berlin result',
   'pl|us-to-uk-gallons|0': '0,8327 is the factor the answer gives as the rule; the tool shows it for 1 US gallon',
@@ -582,9 +583,12 @@ test('stated inputs: an answer that quotes a worked example states the inputs a 
 // quotes is one of the inputs, in that result or among the page's own figures.
 const CALCULATIONS = {
   'en|international-school-cost-calculator|2': { people: 1, tuition: 24000, registration: 1500, levy: 2000, books: 600, transport: 0, trips: 400, lunch: 1200 },
+  'en|rental-property-cash-flow-calculator|0': { price: 300000, downPct: 25, ratePct: 7, years: 30, rent: 2600, vacancyPct: 5, taxYear: 3600, insYear: 1500, maintPct: 8, mgmtPct: 8, hoa: 0 },
   'en|rental-property-cash-flow-calculator|2': { price: 250000, downPct: 20, ratePct: 6.5, rent: 2100, hoa: 350, taxYear: 3000, insYear: 600, maintPct: 5, mgmtPct: 0 },
-  'en|relocation-budget-calculator|1': { people: 1, months: 6, visa: 150, flights: 300, shipping: 0, deposit: 1600, setup: 800, temporary: 600, rent: 800, utilities: 120, food: 250, transport: 50, insurance: 60 },
-  'en|camping-trip-budget-calculator|2': { people: 2, days: 8, nights: 7, pitch: 25, food: 15, fuel: 120, gear: 0 },
+  'en|angular-acceleration-calculator|3': { w1: 0, w2: 3000, wUnit: 'rpm', time: 5, radius: 0.1, rUnit: 'm' },
+  'en|bayes-theorem-calculator|0': { prior: 20, pBA: 40, pBnotA: 5 },
+  'en|relocation-budget-calculator|1': { people: 1, months: 6, visa: 150, flights: 300, shipping: 0, deposit: 1600, setup: 800, temporary: 600, rent: 800, utilities: 120, food: 250, transport: 50, insurance: 60, other: 100, reservePct: 10 },
+  'en|camping-trip-budget-calculator|2': { people: 2, days: 8, nights: 7, pitch: 25, food: 15, fuel: 120, gear: 0, activities: 20, firewood: 15, reservePct: 10 },
   'en|retirement-savings-calculator|2': { age: 50, savings: 150000, monthly: 1200, growthPct: 0, returnPct: 5 },
   'pt|retirement-savings-calculator|2': { age: 50, savings: 150000, monthly: 1200, growthPct: 0, returnPct: 5 },
   'en|livret-a-calculator|1': { opening: 10000, monthly: 0, moveType: 'withdrawal', moveAmount: 3000, moveMonth: 5 },

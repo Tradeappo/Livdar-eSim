@@ -191,6 +191,11 @@ test('bowling: average and handicap at basis 220 and 90%', () => {
   const v = runEx('bowling-average-calculator', 'three');
   assert.equal(v.headline, 182); assert.equal(v.handicap, 34);
   assert.equal(runEx('bowling-average-calculator', 'league').handicap, 28);
+  assert.equal(v.high, 201); assert.equal(v.low, 165);
+  // From totals the single games are unknown: no high or low game is shown
+  // (it used to repeat the average as both, audit of 28 December 2026).
+  const t = runEx('bowling-average-calculator', 'league');
+  assert.equal(t.high, null); assert.equal(t.low, null);
 });
 
 test('ERA = 9 x earned runs / innings; WHIP = (walks + hits) / innings', () => {

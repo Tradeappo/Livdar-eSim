@@ -77,6 +77,10 @@ export default function checks({ run, has, n, engineToolBySlug }) {
   const ten = run(dog, { species: 'dog', years: 10, months: 0 });
   has(dog, 0, `about ${v.human} in human years`, `10 year old dog about ${ten.human}`);
   has(dog, 1, `dog ${v.times7}`, `rule of thumb ${v.human}`, `about ${v.epigenetic}`);
+  const small9 = run(dog, { species: 'dog', years: 9, months: 0, size: 'small' });
+  const large9 = run(dog, { species: 'dog', years: 9, months: 0, size: 'large' });
+  has(dog, 2, `from ${small9.seniorFrom} years for a small breed`, `${v.seniorFrom} for a medium`, `${large9.seniorFrom} for a large one`);
+  assert.ok(large9.stage === 'senior' && small9.stage !== 'senior', 'dog-age-calculator FAQ 3: a 9 year old large dog is a senior, a small one is not');
   const cat = run(dog, { species: 'cat', years: 3, months: 0 });
   const kitten = run(dog, { species: 'cat', years: 0, months: 6 });
   const cat1 = run(dog, { species: 'cat', years: 1, months: 0 });

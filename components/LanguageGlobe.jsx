@@ -35,7 +35,7 @@ export default function LanguageGlobe({ current, options, label }) {
         className="globe-button"
         aria-haspopup="true"
         aria-expanded={open ? 'true' : 'false'}
-        aria-label={label}
+        aria-label={`${label}: ${current}`}
         onClick={() => setOpen((v) => !v)}
       >
         <GlobeIcon />

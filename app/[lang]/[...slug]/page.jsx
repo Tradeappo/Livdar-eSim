@@ -549,7 +549,7 @@ function renderRegion(locale, node) {
                 </a>
               ))}
               {rest.map((d) => (
-                <div className="tile dest-tile" key={d.id} style={{ opacity: 0.62 }}>
+                <div className="tile dest-tile" key={d.id} style={{ color: 'var(--muted)' }}>
                   <strong>{localizedName(d, locale)}</strong>
                   <span className="code">{d.callingCode}</span>
                 </div>

@@ -8,6 +8,10 @@ produced a GA4 request with analytics consent granted (`gcs=G101`). On Toolkit p
 nothing is requested without the grant, by design, so their tool events count
 consenting visitors only. The rest of this file is the record of 2026-09-25.
 
+Note, 2026-12-25: the container is requested only after statistics consent
+(`lib/gtm-consent.js`), no longer by every visitor. The text below is the record of
+2026-09-25.
+
 Read from the published container on 2026-09-25, at
 `https://www.googletagmanager.com/gtm.js?id=GTM-WKGXHXWC`, which is the file
 every visitor receives. Nothing here is inferred from the repository.

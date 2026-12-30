@@ -299,7 +299,29 @@ test('school holidays: overlapping periods counted once, regions, no data, error
   assert.equal(SCHOOL.countries.DE.atlas, '/en/public-holidays/germany/');
   assert.equal(SCHOOL.countries.ZA.atlas, '/en/public-holidays/south-africa/');
   assert.deepEqual(Object.keys(SCHOOL.countries).filter((k) => SCHOOL.countries[k].atlas).sort(), ['DE', 'ZA']);
-  assert.deepEqual(tool('school-holidays-by-country').sources.slice(1).map((s) => s.url), ['https://livdar.com/en/public-holidays/germany/', 'https://livdar.com/en/public-holidays/south-africa/']);
+  assert.deepEqual(tool('school-holidays-by-country').sources.slice(1, 3).map((s) => s.url), ['https://livdar.com/en/public-holidays/germany/', 'https://livdar.com/en/public-holidays/south-africa/']);
+});
+
+test('school holidays: the United Kingdom is set locally, so no dates and the official lookups', () => {
+  const t = tool('school-holidays-by-country');
+  assert.ok(t.inputs[0].options.some((o) => o.value === 'GB' && o.label === 'United Kingdom'));
+  assert.ok(!('GB' in SCHOOL.countries), 'no UK dates in the data set copy');
+  const r = runTool(t, { ...resolveDefaults(t, { today: '2027-01-15' }), country: 'GB' });
+  assert.equal(r.ok, true);
+  // No invented national dates: no period, no day count, no date anywhere.
+  assert.deepEqual(r.values.rows, []);
+  for (const k of ['periods', 'calendarDays', 'firstStart', 'lastEnd', 'longestName', 'longestDays']) assert.equal(r.values[k], null, k);
+  assert.doesNotMatch(JSON.stringify(r.values), /\d{4}-\d{2}-\d{2}/);
+  assert.equal(t.terms[r.values[t.output.headline.ifNull]], 'Set locally: no national dates');
+  assert.deepEqual(r.values.setLocally.map((n) => n.nation), ['England', 'Wales', 'Scotland', 'Northern Ireland']);
+  const lookups = r.values.setLocally.map((n) => n.lookup).join(' ');
+  for (const host of ['gov.uk/school-term-holiday-dates', 'gov.wales/approved-school-term-dates', 'mygov.scot/school-term-and-holiday-dates', 'education-ni.gov.uk/articles/school-holidays']) assert.ok(lookups.includes(host), host);
+  for (const host of ['www.gov.uk/school-term-holiday-dates', 'www.gov.wales/approved-school-term-dates-2027-2028', 'www.mygov.scot/school-term-and-holiday-dates/', 'www.education-ni.gov.uk/articles/school-holidays']) assert.ok(t.sources.some((s) => s.url === `https://${host}`), host);
+  // The school year does not apply to the UK, so it is off the form there.
+  assert.ok(!t.inputs.find((f) => f.name === 'window').showWhen.in.includes('GB'));
+  // Every other country keeps its dates and no lookup table.
+  assert.deepEqual(runEx('school-holidays-by-country').values.setLocally, []);
+  assert.match(t.answer, /United Kingdom has no national dates/);
 });
 
 // ---- 5. Embassy finder --------------------------------------------------------------------------

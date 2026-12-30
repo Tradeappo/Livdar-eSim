@@ -71,7 +71,31 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       assert.ok(LOCALIZED_FORMATS.includes(s.format), `${where} format ${s.format}`);
     }
     if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    // A chart: its caption, axis, series and marks. The x axis or a series that
+    // is also a column of the table it draws may take that column's name.
+    if (o.chart) {
+      const col = (path) => (o.table && o.chart.path === o.table.path ? t.cols?.[path] : undefined);
+      assert.ok(t.chart?.label, `${where} chart label`);
+      assert.ok(t.chart?.x || col(o.chart.x.path), `${where} chart x`);
+      for (const s of o.chart.series) assert.ok(t.chart?.series?.[s.path] || col(s.path), `${where} chart series ${s.path}`);
+      for (const m of o.chart.marks || []) assert.ok(t.chart?.marks?.[m.path], `${where} chart mark ${m.path}`);
+      if (o.chart.fit) assert.ok(t.chart?.fit, `${where} chart fit`);
+    }
+    for (const tb of o.tables || []) {
+      assert.ok(t.tableLabels?.[tb.path], `${where} table ${tb.path}`);
+      for (const c of tb.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    }
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
+    for (const w of base.widgets || []) for (const k of Object.keys(w.labels || {})) assert.ok(t.widgets?.[w.kind]?.[k], `${where} control ${w.kind} ${k}`);
+    // A figure: its caption and every word its drawing writes (output.figure.words).
+    if (o.figure) {
+      assert.ok(t.figure?.label, `${where} figure label`);
+      for (const k of Object.keys(o.figure.words || {})) assert.ok(t.figure?.words?.[k], `${where} figure word ${k}`);
+    }
+    // A sound: the words of its button (output.tones).
+    if (o.tones) for (const k of ['label', 'stop']) assert.ok(t.tones?.[k], `${where} tones ${k}`);
+    // A colour picker: its label (output.picker).
+    if (o.picker) assert.ok(t.picker?.label, `${where} picker label`);
   }
 });
 

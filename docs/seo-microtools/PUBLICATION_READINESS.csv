@@ -1,5 +1,5 @@
 id,slug,name,status,risk,code_ready,examples,sources,currency,units,links_out,links_in,languages,illustration,waits_on
-T0017,flight-distance-calculator,Flight Distance,APPROVED,low,yes,2,2,,,8,18,en de pl pt,yes,final preview check
+T0017,flight-distance-calculator,Flight Distance,APPROVED,low,yes,2,3,,,8,18,en de pl pt,yes,final preview check
 T0002,nearest-airport-finder,Nearest Airport,APPROVED,low,yes,1,2,,,8,7,en de es id ja pl pt,yes,final preview check
 T0075,walking-time-calculator,Walking Time,APPROVED,low,yes,1,0,,yes,8,17,en,yes,final preview check
 T0300,time-zone-converter,Time Zone Converter,APPROVED,low,yes,1,1,,,8,20,en de ja ko,yes,final preview check
@@ -22,12 +22,12 @@ T0182,per-diem-calculator,Per Diem,APPROVED,regulated,yes,1,0,yes,,4,3,en,yes,re
 T0264,study-abroad-budget-calculator,Study Abroad Budget,APPROVED,low,yes,1,0,yes,,8,9,en,yes,final preview check
 T0022,points-value-calculator,Points Value,APPROVED,low,yes,1,0,yes,,8,5,en pt,yes,final preview check
 T0337,cruise-drink-package-calculator,Drink Package,APPROVED,low,yes,1,0,yes,,3,3,en,yes,final preview check
-T0270,gpa-calculator,Weighted Grade,APPROVED,low,yes,1,0,,,8,11,en de ja,yes,final preview check
+T0270,gpa-calculator,Weighted Grade,APPROVED,low,yes,1,1,,,8,11,en de ja,yes,final preview check
 T0297,sunrise-sunset-calculator,Sunrise & Sunset,APPROVED,low,yes,2,3,,,8,16,en de ja pl,yes,final preview check
 T0315,hiking-time-calculator,Hiking Time,APPROVED,low,yes,1,0,,yes,8,10,en,yes,final preview check
 T0077,cycling-time-calculator,Cycling Time,APPROVED,low,yes,1,0,,yes,8,8,en,yes,final preview check
 T0043,driving-time-calculator,Driving Time,APPROVED,low,yes,1,0,,yes,8,11,en de fr it pt,yes,final preview check
-T0040,car-cost-per-km-calculator,Car Cost per km,APPROVED,low,yes,1,0,yes,,8,17,en es,yes,final preview check
+T0040,car-cost-per-km-calculator,Car Cost per km,APPROVED,low,yes,1,1,yes,yes,8,17,en es,yes,final preview check
 T0046,car-rental-cost-calculator,Car Rental Cost,APPROVED,low,yes,2,0,yes,,8,8,en,yes,final preview check
 T0052,parking-cost-calculator,Parking Cost,APPROVED,low,yes,1,0,yes,,8,2,en,yes,final preview check
 T0057,ev-charging-time-calculator,EV Charging Time,APPROVED,low,yes,1,0,yes,,8,7,en,yes,final preview check
@@ -48,7 +48,7 @@ T0199,fire-calculator,FIRE Number,APPROVED,low,yes,1,0,yes,,8,7,en,yes,final pre
 T0302,date-calculator,Add to a Date,APPROVED,low,yes,2,0,,yes,8,13,en de es fr id it ja pl pt,yes,final preview check
 T0031,power-bank-wh-calculator,Power Bank Wh,APPROVED,low,yes,2,1,,,8,11,en,yes,final preview check
 T0028,baggage-size-calculator,Baggage Size,APPROVED,low,yes,1,0,,yes,8,12,en de es pl pt,yes,final preview check
-T0041,road-trip-budget-calculator,Road Trip Budget,APPROVED,low,yes,1,0,yes,,8,8,en,yes,final preview check
+T0041,road-trip-budget-calculator,Road Trip Budget,APPROVED,low,yes,2,1,yes,,8,8,en,yes,final preview check
 T0335,cruise-budget-calculator,Cruise Budget,APPROVED,low,yes,1,0,yes,,2,2,en,yes,final preview check
 T0114,destination-wedding-budget-calculator,Destination Wedding Budget,APPROVED,low,yes,1,0,yes,,3,3,en,yes,final preview check
 T0126,relocation-budget-calculator,Relocation Budget,APPROVED,low,yes,2,0,yes,,8,13,en,yes,final preview check
@@ -73,10 +73,10 @@ T0093,savings-goal-calculator,Savings Goal,APPROVED,low,yes,1,0,yes,,8,16,en de 
 T0124,travel-budget-pace-calculator,Budget Pace,APPROVED,low,yes,2,0,yes,,8,9,en,yes,final preview check
 T0133,quote-comparison-calculator,Quote Comparison,APPROVED,low,yes,1,0,yes,,8,4,en,yes,final preview check
 T0147,city-comparison-scorecard,City Scorecard,APPROVED,low,yes,1,0,,,8,6,en,yes,final preview check
-T0129,moving-volume-calculator,Moving Volume,APPROVED,low,yes,2,0,,yes,8,16,en de,yes,final preview check
+T0129,moving-volume-calculator,Moving Volume,APPROVED,low,yes,2,2,,yes,8,16,en de,yes,final preview check
 T0138,rent-vs-buy-calculator,Rent vs Buy,APPROVED,low,yes,1,0,yes,,8,13,en,yes,final preview check
-T0144,heating-cost-calculator,Heating Cost,APPROVED,low,yes,2,0,yes,,8,9,en de pl,yes,final preview check
-T0153,inflation-calculator,Inflation,APPROVED,low,yes,1,0,yes,,8,17,en de es fr id pl pt,yes,final preview check
+T0144,heating-cost-calculator,Heating Cost,APPROVED,low,yes,3,0,yes,,8,9,en de pl,yes,final preview check
+T0153,inflation-calculator,Inflation,APPROVED,low,yes,2,9,yes,,8,17,en de es fr id pl pt,yes,final preview check
 T0171,job-offer-comparison,Job Offer Comparison,APPROVED,low,yes,1,0,yes,,8,6,en,yes,final preview check
 T0185,contractor-vs-employee-calculator,Contractor vs Employee,APPROVED,low,yes,1,0,yes,,8,6,en,yes,final preview check
 T0024,flight-emissions-calculator,Flight Emissions,APPROVED,low,yes,2,3,,,8,6,en,yes,final preview check
@@ -85,7 +85,7 @@ T0317,pack-weight-calculator,Pack Weight,APPROVED,low,yes,2,0,,,8,11,en,yes,fina
 T0329,travel-data-usage-calculator,Travel Data Usage,APPROVED,low,yes,1,0,,,8,9,en,yes,final preview check
 T0005,airport-information-lookup,Airport Information,APPROVED,low,yes,2,3,,,8,8,en,yes,final preview check
 T0020,total-travel-time-calculator,Total Travel Time,APPROVED,low,yes,1,0,,,8,8,en,yes,final preview check
-T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,1,0,,yes,8,9,en,yes,final preview check
+T0065,road-trip-planner,Road Trip Planner,APPROVED,low,yes,2,1,yes,yes,8,9,en,yes,final preview check
 T0078,bike-commute-savings-calculator,Bike Commute Savings,APPROVED,low,yes,2,0,yes,,8,9,en,yes,final preview check
 T0122,vat-refund-calculator,VAT Refund,APPROVED,low,yes,2,0,yes,,8,12,en,yes,final preview check
 T0183,travel-expense-report-calculator,Travel Expense Report,APPROVED,low,yes,1,0,yes,,8,5,en,yes,final preview check
@@ -124,7 +124,7 @@ G0003,prorated-rent-calculator,Prorated Rent Calculator,APPROVED,low,yes,2,0,yes
 G0004,sleep-cycle-calculator,Sleep Cycle Calculator,APPROVED,low,yes,3,0,,,8,4,en de es fr ko pl pt,yes,final preview check
 H0001,bra-size-calculator,Bra Size Calculator,APPROVED,low,yes,2,0,,yes,8,9,en de es fr ja pl,yes,final preview check
 H0002,roi-calculator,ROI Calculator,APPROVED,low,yes,2,0,yes,,8,18,en de es fr it pl pt,yes,final preview check
-H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,2,0,yes,,8,11,en,yes,final preview check
+H0003,debt-payoff-calculator,Debt Payoff Calculator,APPROVED,low,yes,3,0,yes,,8,11,en,yes,final preview check
 I0001,time-calculator,Time Calculator,APPROVED,low,yes,2,0,,,8,15,en de es fr id it ja pl pt,yes,final preview check
 I0002,military-time-converter,24-Hour Clock Converter,APPROVED,low,yes,2,0,,,8,4,en,yes,final preview check
 I0003,pace-calculator,Pace Calculator,APPROVED,low,yes,2,0,,yes,8,15,en de es fr it ja pl pt,yes,final preview check
@@ -172,7 +172,7 @@ K0008,wallpaper-calculator,Wallpaper Calculator,APPROVED,low,yes,2,0,,,8,6,en de
 K0009,hat-size-calculator,Hat Size Calculator,APPROVED,low,yes,2,0,,yes,8,7,en,yes,final preview check
 K0010,rmd-calculator,RMD Calculator,HOLD,low,yes,2,1,yes,,8,7,en,yes,owner approval (status to APPROVED); final preview check
 K0011,retirement-age-calculator,Retirement Age Calculator,HOLD,low,yes,3,3,,,8,6,en de pl,yes,owner approval (status to APPROVED); final preview check
-K0012,dog-age-calculator,Dog Age Calculator,APPROVED,low,yes,2,0,,,7,7,en de fr pt,yes,final preview check
+K0012,dog-age-calculator,Dog Age Calculator,APPROVED,low,yes,3,0,,,7,7,en de fr pt,yes,final preview check
 K0013,prayer-times-calculator,Prayer Times,APPROVED,low,yes,3,4,,,8,4,en id,yes,final preview check
 K0014,holiday-entitlement-calculator,Holiday Entitlement Calculator,HOLD,regulated,yes,3,5,,,8,10,en de es fr pl,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 K0015,decimal-hours-converter,Decimal Hours Converter,APPROVED,low,yes,3,0,,,8,5,en de,yes,final preview check
@@ -193,11 +193,11 @@ K0029,gallons-to-pounds,Gallons to Pounds,APPROVED,low,yes,3,3,,yes,8,8,en,yes,f
 K0030,mg-to-mcg,Milligrams to Micrograms,APPROVED,low,yes,4,1,,yes,8,9,en,yes,final preview check
 K0031,international-grade-converter,International Grade Converter (German Scale),APPROVED,low,yes,4,1,,,8,6,en,yes,final preview check
 K0032,school-year-by-birthday-calculator,School Year by Birthday,APPROVED,low,yes,4,2,,,8,9,en,yes,final preview check
-K0033,tesouro-direto-calculator,Tesouro Direto Calculator,APPROVED,low,yes,3,2,yes,,8,6,en pt,yes,final preview check
+K0033,tesouro-direto-calculator,Tesouro Direto Calculator,APPROVED,low,yes,3,1,yes,,8,6,en pt,yes,final preview check
 K0034,poupanca-calculator,Poupanca Calculator,APPROVED,low,yes,3,1,yes,,8,7,en pt,yes,final preview check
 K0035,late-payment-interest-calculator,Late Payment Interest Calculator,APPROVED,regulated,yes,4,3,yes,,8,10,en,yes,recorded domain review; final preview check
 K0036,stamp-duty-calculator,Stamp Duty Calculator (England and Northern Ireland),HOLD,regulated,yes,4,1,yes,,8,7,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
-K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),HOLD,regulated,yes,4,1,yes,,8,7,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
+K0037,take-home-pay-calculator,Take-Home Pay Calculator (UK),HOLD,regulated,yes,4,3,yes,,8,7,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 V0001,cups-to-quarts,Cups to Quarts,APPROVED,low,yes,3,1,,,8,11,en de es fr id it ja ko pl pt,yes,final preview check
 V0002,celsius-to-kelvin,Celsius to Kelvin,APPROVED,low,yes,3,1,,,8,7,en de es fr id it ja ko pl pt,yes,final preview check
 V0003,gallons-to-quarts,Gallons to Quarts,APPROVED,low,yes,3,1,,,8,5,en de es fr id it ja ko pl pt,yes,final preview check
@@ -257,7 +257,7 @@ V0053,cubic-centimeters-to-liters,Cubic Centimeters to Liters,APPROVED,low,yes,3
 V0054,tons-to-metric-tons,Tons to Metric Tons,APPROVED,low,yes,3,1,,yes,8,6,en de es fr id it ja ko pl pt,yes,final preview check
 V0055,cubic-inches-to-gallons,Cubic Inches to Gallons,APPROVED,low,yes,3,1,,yes,8,7,en de es fr id it ja ko pl pt,yes,final preview check
 V0056,length-converter,Length converter,APPROVED,low,yes,3,1,,yes,8,14,en de es fr,yes,final preview check
-V0057,volume-converter,Volume converter,APPROVED,low,yes,3,1,,yes,8,12,en de fr,yes,final preview check
+V0057,volume-converter,Volume converter,APPROVED,low,yes,3,2,,yes,8,12,en de fr,yes,final preview check
 V0058,unit-converter,Unit converter,APPROVED,low,yes,3,1,,yes,8,18,en de es it ja pt,yes,final preview check
 V0231,rpm-converter,Rotational speed converter,APPROVED,low,yes,3,1,,yes,8,8,en,yes,final preview check
 V0232,frequency-converter,Frequency converter,APPROVED,low,yes,3,1,,yes,8,5,en,yes,final preview check
@@ -285,7 +285,7 @@ MB005,debt-consolidation-calculator,Debt Consolidation Calculator,APPROVED,low,y
 MB006,car-lease-calculator,Car Lease Calculator,APPROVED,low,yes,2,0,yes,,8,9,en pl,yes,final preview check
 MB007,lease-vs-buy-car-calculator,Car Lease vs Buy Calculator,APPROVED,low,yes,4,0,yes,,8,7,en,yes,final preview check
 MP001,rent-affordability-calculator,Rent Affordability Calculator,APPROVED,low,yes,3,0,yes,,8,8,en,yes,final preview check
-MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,APPROVED,low,yes,2,0,yes,,8,6,en fr,yes,final preview check
+MP002,debt-to-income-ratio-calculator,Debt to Income Ratio Calculator,APPROVED,low,yes,2,1,yes,,8,6,en fr,yes,final preview check
 MP003,rental-property-cash-flow-calculator,Rental Property Calculator,APPROVED,low,yes,3,0,yes,,8,8,en,yes,final preview check
 MP004,home-equity-loan-calculator,Home Equity Loan Calculator,APPROVED,low,yes,3,0,yes,,8,5,en,yes,final preview check
 MP005,heloc-calculator,HELOC Calculator,APPROVED,low,yes,3,0,yes,,8,2,en,yes,final preview check
@@ -344,7 +344,7 @@ LF005,roast-cooking-time-calculator,Roast Cooking Time Calculator,HOLD,low,yes,3
 LF006,clothing-size-converter,Clothing Size Converter,APPROVED,low,yes,4,0,,,8,8,en de fr it,yes,final preview check
 SV001,livret-a-calculator,Livret A Interest Calculator,APPROVED,low,yes,4,0,yes,,8,3,en fr,yes,final preview check
 SV002,cetes-calculator,CETES Calculator,APPROVED,low,yes,3,0,yes,,8,6,en es,yes,final preview check
-SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),HOLD,low,yes,3,0,yes,,8,7,en pt,yes,owner approval (status to APPROVED); final preview check
+SV003,cdb-cdi-calculator,CDB Calculator (Percentage of the CDI),HOLD,regulated,yes,3,1,yes,,8,7,en pt,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 MA001,fraction-calculator,Fraction Calculator,APPROVED,low,yes,3,0,,,8,18,en de pt,yes,final preview check
 MA002,quadratic-equation-solver,Quadratic Equation Solver,APPROVED,low,yes,3,0,,,8,10,en,yes,final preview check
 MA003,pythagorean-theorem-calculator,Pythagorean Theorem Calculator,HOLD,low,yes,3,0,,yes,8,9,en,yes,owner approval (status to APPROVED); final preview check
@@ -396,7 +396,7 @@ NB008,hex-color-converter,HEX Color Converter,APPROVED,low,yes,3,0,,,8,3,en,yes,
 NB009,aspect-ratio-calculator,Aspect Ratio Calculator,APPROVED,low,yes,3,0,,,8,10,en,yes,final preview check
 DF001,gold-value-calculator,Gold Value Calculator,APPROVED,low,yes,3,1,yes,,8,10,en,yes,final preview check
 DF002,passport-photo-size-by-country,Passport Photo Size by Country,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
-DF003,motorway-vignette-checker,Motorway Vignette Checker,APPROVED,regulated,yes,3,0,,,8,7,en,yes,recorded domain review; final preview check
+DF003,motorway-vignette-checker,Motorway Vignette Checker,APPROVED,regulated,yes,4,0,,,8,7,en,yes,recorded domain review; final preview check
 DF004,minimum-wage-by-country,Minimum Wage by Country,HOLD,regulated,yes,3,0,,,8,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 DF005,eu-import-vat-calculator,EU Import VAT Calculator,HOLD,regulated,yes,3,0,,,8,7,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 DF006,city-tourist-tax-calculator,City Tourist Tax Calculator,HOLD,regulated,yes,3,0,,,8,7,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
@@ -437,7 +437,7 @@ PH002,free-fall-calculator,Free Fall Calculator,APPROVED,low,yes,3,1,,,8,10,en d
 PH003,average-velocity-calculator,Average Velocity Calculator,APPROVED,low,yes,3,1,,,8,4,en es it pt,yes,final preview check
 PH004,acceleration-calculator,Acceleration Calculator,APPROVED,low,yes,3,1,,,8,13,en,yes,final preview check
 PH005,voltage-drop-calculator,Voltage Drop Calculator,HOLD,low,yes,3,1,,,8,12,en,yes,owner approval (status to APPROVED); final preview check
-PH006,resistor-color-code-calculator,Resistor Color Code Calculator,APPROVED,low,yes,3,0,,,8,9,en,yes,final preview check
+PH006,resistor-color-code-calculator,Resistor Color Code Calculator,APPROVED,low,yes,3,1,,,8,9,en,yes,final preview check
 PH007,mixing-ratio-calculator,Mixing Ratio Calculator,APPROVED,low,yes,3,1,,,8,6,en,yes,final preview check
 PH008,pool-salt-calculator,Pool Salt Calculator,APPROVED,low,yes,3,1,,,8,5,en,yes,final preview check
 PH009,aquarium-volume-calculator,Aquarium Volume Calculator,APPROVED,low,yes,3,1,,yes,8,5,en,yes,final preview check
@@ -451,7 +451,7 @@ EX007,zodiac-sign-calculator,Zodiac Sign Calculator,HOLD,low,yes,3,0,,,8,6,en,ye
 EX008,todays-date,Today's Date,APPROVED,low,yes,2,0,,,8,7,en,yes,final preview check
 EX009,plywood-calculator,Plywood Calculator,APPROVED,low,yes,3,0,yes,,8,10,en,yes,final preview check
 EX010,board-and-batten-calculator,Board and Batten Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
-NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),APPROVED,low,yes,3,0,yes,,8,4,en,yes,final preview check
+NF001,savings-bond-calculator,Savings Bond Calculator (Series I and EE),APPROVED,low,yes,5,2,yes,,8,4,en,yes,final preview check
 NF002,ppf-calculator,PPF Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,yes,final preview check
 NF003,poland-e8-points-calculator,Polish Secondary School Admission Points Calculator (E8),HOLD,low,yes,3,0,,,8,4,en,yes,owner approval (status to APPROVED); final preview check
 NF004,emi-calculator,EMI Calculator,HOLD,low,yes,3,0,yes,,8,5,en,yes,owner approval (status to APPROVED); final preview check
@@ -492,7 +492,7 @@ MP106,surface-area-calculator,Surface Area Calculator,APPROVED,low,yes,3,1,,yes,
 MP107,angle-converter,Angle Converter,APPROVED,low,yes,3,0,,yes,8,7,en,yes,final preview check
 MP108,circle-sector-calculator,Circle Sector Calculator,APPROVED,low,yes,3,1,,yes,8,8,en,yes,final preview check
 MP109,arithmetic-sequence-calculator,Arithmetic Sequence Calculator,APPROVED,low,yes,3,0,,,8,5,en,yes,final preview check
-MP110,p-value-calculator,P-Value Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
+MP110,p-value-calculator,P-Value Calculator,APPROVED,low,yes,5,0,,,8,7,en,yes,final preview check
 MP111,percentile-calculator,Percentile Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
 MP112,quartile-calculator,Quartile Calculator,APPROVED,low,yes,3,0,,,8,4,en,yes,final preview check
 MP113,ellipse-calculator,Ellipse Calculator,APPROVED,low,yes,3,1,,yes,8,8,en,yes,final preview check
@@ -644,9 +644,9 @@ RA004,ptu-calculator,PTU Calculator (Mexico),HOLD,regulated,yes,3,0,yes,,8,6,en,
 RA005,ike-ikze-calculator,IKE and IKZE Calculator (Poland),HOLD,regulated,yes,3,0,yes,,8,5,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RE001,commuter-allowance-calculator,"Commuter Allowance Calculator (Germany, Pendlerpauschale)",HOLD,regulated,yes,3,0,yes,,6,5,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RE002,company-car-tax-calculator,"Company Car Tax Calculator (Germany, 1% rule)",HOLD,regulated,yes,3,0,yes,,7,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
-RE003,parental-benefit-calculator,"Parental Benefit Calculator (Germany, Elterngeld)",HOLD,regulated,yes,3,0,yes,,4,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
-RE004,statutory-pension-calculator,"Statutory Pension Calculator (Germany, Altersrente)",HOLD,regulated,yes,3,0,yes,,6,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
-RE005,survivor-pension-calculator,"Survivor Pension Calculator (Germany, Witwenrente)",HOLD,regulated,yes,3,0,yes,,4,3,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
+RE003,parental-benefit-calculator,"Parental Benefit Calculator (Germany, Elterngeld)",HOLD,regulated,yes,3,5,yes,,4,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
+RE004,statutory-pension-calculator,"Statutory Pension Calculator (Germany, Altersrente)",HOLD,regulated,yes,3,5,yes,,6,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
+RE005,survivor-pension-calculator,"Survivor Pension Calculator (Germany, Witwenrente)",HOLD,regulated,yes,3,1,yes,,4,3,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RE006,trade-tax-calculator,"Trade Tax Calculator (Germany, Gewerbesteuer)",HOLD,regulated,yes,3,0,yes,,6,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RE007,train-delay-compensation-calculator,Train Delay Compensation Calculator (EU rail),APPROVED,regulated,yes,3,0,yes,,6,5,en,yes,recorded domain review; final preview check
 RE008,deposit-return-deadline-calculator,"Deposit Return Deadline Calculator (France, Spain, England and Wales)",APPROVED,regulated,yes,3,0,yes,,8,7,en,yes,recorded domain review; final preview check
@@ -673,11 +673,11 @@ RL008,ppk-calculator,PPK Calculator (Poland),HOLD,regulated,yes,3,0,yes,,8,4,en,
 RU001,capital-gains-tax-calculator,"Capital Gains Tax Calculator (UK, 2026 to 2027)",HOLD,regulated,yes,3,0,yes,,5,5,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RU002,car-tax-calculator,"Car Tax Calculator (UK vehicle tax, VED)",HOLD,regulated,yes,3,0,yes,,6,5,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RU003,maternity-leave-calculator,Maternity Leave Calculator (UK),HOLD,regulated,yes,3,0,yes,,4,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
-RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),APPROVED,regulated,yes,3,0,,,5,4,en,yes,recorded domain review; final preview check
+RU004,notice-period-calculator,Notice Period Calculator (UK statutory minimum),APPROVED,regulated,yes,3,1,,,5,4,en,yes,recorded domain review; final preview check
 RU005,sick-pay-calculator,Sick Pay Calculator (UK Statutory Sick Pay),HOLD,regulated,yes,3,0,yes,,5,4,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RU006,etias-eta-checker,UK ETA Checker (Electronic Travel Authorisation),APPROVED,regulated,yes,3,0,yes,,7,6,en,yes,recorded domain review; final preview check
-RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",APPROVED,regulated,yes,3,0,,,4,4,en,yes,recorded domain review; final preview check
-RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",HOLD,regulated,yes,3,0,yes,,6,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
+RU007,inheritance-share-calculator,"Inheritance Share Calculator (Germany, no will)",APPROVED,regulated,yes,3,1,,,4,4,en,yes,recorded domain review; final preview check
+RU008,bike-leasing-calculator,"Bike Leasing Calculator (Germany, Dienstrad)",HOLD,regulated,yes,3,10,yes,,6,6,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 RU009,plusvalia-municipal-calculator,"Plusvalía Municipal Calculator (Spain, IIVTNU)",HOLD,regulated,yes,3,0,yes,,8,8,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 HE001,solar-panel-calculator,Solar Panel Calculator,APPROVED,low,yes,3,1,yes,,8,4,en,yes,final preview check
 HE002,insulation-calculator,Insulation Calculator,APPROVED,low,yes,3,1,yes,,8,5,en,yes,final preview check
@@ -698,7 +698,7 @@ QA003,price-to-cash-flow-calculator,Price to Cash Flow Calculator,APPROVED,low,y
 QA004,eps-calculator,EPS Calculator,APPROVED,low,yes,3,0,yes,,8,8,en,yes,final preview check
 QA005,enterprise-value-calculator,Enterprise Value Calculator,APPROVED,low,yes,2,0,yes,,8,10,en,yes,final preview check
 QA006,net-debt-calculator,Net Debt Calculator,APPROVED,low,yes,2,0,yes,,8,7,en,yes,final preview check
-QA007,dividend-payout-ratio-calculator,Dividend Payout Ratio Calculator,APPROVED,low,yes,3,0,yes,,8,6,en,yes,final preview check
+QA007,dividend-payout-ratio-calculator,Dividend Payout Ratio Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
 QA008,roic-calculator,ROIC Calculator,APPROVED,low,yes,2,0,yes,,8,12,en,yes,final preview check
 QA009,debt-to-capital-ratio-calculator,Debt to Capital Ratio Calculator,APPROVED,low,yes,2,0,yes,,8,6,en,yes,final preview check
 QA010,retained-earnings-calculator,Retained Earnings Calculator,APPROVED,low,yes,2,0,yes,,8,5,en,yes,final preview check
@@ -809,7 +809,7 @@ QG004,french-drain-calculator,French Drain Calculator,APPROVED,low,yes,3,0,,,8,7
 QG005,glass-weight-calculator,Glass Weight Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
 QG006,hexagon-quilt-calculator,Hexagon Quilt Calculator,APPROVED,low,yes,3,0,,yes,8,6,en,yes,final preview check
 QG007,ice-and-water-shield-calculator,Ice and Water Shield Calculator,APPROVED,low,yes,3,0,,,8,5,en,yes,final preview check
-QG008,mortar-calculator,Mortar Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
+QG008,mortar-calculator,Mortar Calculator,APPROVED,low,yes,3,2,,,8,8,en,yes,final preview check
 QG009,miter-angle-calculator,Miter Angle Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
 QG010,picture-frame-calculator,Picture Frame Calculator,APPROVED,low,yes,3,0,,yes,8,6,en,yes,final preview check
 QG011,log-weight-calculator,Log Weight Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
@@ -817,7 +817,7 @@ QG012,pallet-calculator,Pallet Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,fina
 QG013,heat-loss-calculator,Heat Loss Calculator,APPROVED,low,yes,2,0,,,8,9,en,yes,final preview check
 QG014,mixed-air-temperature-calculator,Mixed Air Temperature Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
 QG015,lighting-calculator,Lighting Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
-QG016,generator-wattage-calculator,Generator Wattage Calculator,APPROVED,low,yes,2,0,,,8,6,en,yes,final preview check
+QG016,generator-wattage-calculator,Generator Wattage Calculator,APPROVED,low,yes,2,1,,,8,6,en,yes,final preview check
 QH001,led-resistor-calculator,LED Resistor Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
 QH002,pcb-trace-width-calculator,PCB Trace Width Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
 QH003,pi-attenuator-calculator,Pi Attenuator Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
@@ -869,14 +869,14 @@ QK014,shoelace-length-calculator,Shoelace Length Calculator,APPROVED,low,yes,3,0
 QL001,raid-calculator,RAID Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
 QL002,uptime-calculator,Uptime Calculator,APPROVED,low,yes,3,0,,,8,5,en,yes,final preview check
 QL003,video-file-size-calculator,Video File Size Calculator,APPROVED,low,yes,3,0,,,8,10,en,yes,final preview check
-QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
+QL004,streaming-bitrate-calculator,Streaming Bitrate Calculator,APPROVED,low,yes,5,2,,,8,7,en,yes,final preview check
 QL005,time-lapse-calculator,Time Lapse Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
 QL006,reverse-text-generator,Reverse Text Generator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
 QL007,sentence-case-converter,Sentence Case Converter,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
 QL008,words-per-minute-calculator,Words per Minute Calculator,APPROVED,low,yes,4,0,,,8,5,en,yes,final preview check
 QL009,speaker-box-calculator,Speaker Box Calculator,APPROVED,low,yes,3,0,,yes,8,8,en,yes,final preview check
 QL010,port-length-calculator,Port Length Calculator,APPROVED,low,yes,3,0,,yes,8,6,en,yes,final preview check
-QL011,reverberation-time-calculator,Reverberation Time Calculator,APPROVED,low,yes,3,0,,,8,5,en,yes,final preview check
+QL011,reverberation-time-calculator,Reverberation Time Calculator,APPROVED,low,yes,4,1,,,8,5,en,yes,final preview check
 QL012,streaming-royalties-calculator,Streaming Royalties Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,yes,final preview check
 QM001,spindle-speed-calculator,Spindle Speed Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
 QM002,thread-pitch-calculator,Thread Pitch Calculator,APPROVED,low,yes,3,0,,,8,10,en,yes,final preview check
@@ -898,7 +898,7 @@ QM017,whip-calculator,WHIP Calculator,APPROVED,low,yes,3,0,,,8,7,en,yes,final pr
 QM018,triathlon-calculator,Triathlon Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
 OD001,selic-monetary-correction-calculator,Selic Monetary Correction Calculator,HOLD,regulated,yes,3,1,yes,,8,7,en,yes,owner approval (status to APPROVED); recorded domain review; final preview check
 OD002,sea-temperature-by-month,Sea Temperature by Month,APPROVED,low,yes,3,2,,,8,6,en,yes,final preview check
-OD003,frost-date-calculator,Frost Date Calculator (US),APPROVED,low,yes,3,1,,,8,6,en,yes,final preview check
+OD003,frost-date-calculator,Frost Date Calculator (US),APPROVED,low,yes,3,3,,,8,6,en,yes,final preview check
 OD004,school-holidays-by-country,School Holidays by Country,APPROVED,low,yes,3,1,,,8,5,en,yes,final preview check
 OD005,embassy-finder,British Embassy Finder,APPROVED,low,yes,3,1,,,8,9,en,yes,final preview check
 OD006,aurora-viewing-planner,Aurora Viewing Planner,APPROVED,low,yes,3,3,,,8,7,en,yes,final preview check
@@ -919,14 +919,14 @@ QR013,egg-boiling-time-calculator,Egg Boiling Time Calculator,APPROVED,low,yes,3
 QR014,gallons-per-square-foot-calculator,Gallons per Square Foot Calculator,APPROVED,low,yes,2,0,,,8,5,en,yes,final preview check
 QR015,half-square-triangle-calculator,Half Square Triangle Calculator,APPROVED,low,yes,3,0,,yes,8,8,en,yes,final preview check
 QS001,speed-of-light-calculator,Speed of Light Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
-QS002,antipode-calculator,Antipode Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
+QS002,antipode-calculator,Antipode Calculator,APPROVED,low,yes,4,3,,,8,6,en,yes,final preview check
 QS003,cell-doubling-time-calculator,Cell Doubling Time Calculator,APPROVED,low,yes,2,0,,,8,9,en,yes,final preview check
 QS004,countersink-depth-calculator,Countersink Depth Calculator,APPROVED,low,yes,2,0,,yes,8,8,en,yes,final preview check
 QS005,natural-gas-converter,Natural Gas Converter,APPROVED,low,yes,3,0,,,8,7,en,yes,final preview check
 QS006,psi-to-gpm-calculator,PSI to GPM Calculator,APPROVED,low,yes,3,0,,,8,9,en,yes,final preview check
 QS007,vapor-pressure-of-water-calculator,Vapour Pressure of Water Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
 QS008,capacitor-energy-calculator,Capacitor Energy Calculator,APPROVED,low,yes,2,0,,,8,6,en,yes,final preview check
-QS009,diamond-carat-calculator,Diamond Carat Calculator,APPROVED,low,yes,3,0,,,8,8,en,yes,final preview check
+QS009,diamond-carat-calculator,Diamond Carat Calculator,APPROVED,low,yes,4,0,,,8,8,en,yes,final preview check
 QS010,mesh-to-micron-converter,Mesh to Micron Converter,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
 QS011,carbon-equivalent-calculator,Carbon Equivalent Calculator,APPROVED,low,yes,2,0,,,8,6,en,yes,final preview check
 QS012,clearance-hole-calculator,Clearance Hole Calculator,APPROVED,low,yes,3,0,,,8,6,en,yes,final preview check
@@ -967,7 +967,7 @@ QO011,sales-commission-calculator,Sales Commission Calculator,APPROVED,low,yes,2
 QO012,hhi-calculator,HHI Calculator,APPROVED,low,yes,2,0,,,8,7,en,yes,final preview check
 QO013,occupancy-rate-calculator,Occupancy Rate Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,yes,final preview check
 QO014,attrition-rate-calculator,Attrition Rate Calculator,APPROVED,low,yes,2,0,,,8,9,en,yes,final preview check
-QO015,deadweight-loss-calculator,Deadweight Loss Calculator,APPROVED,low,yes,2,0,yes,,8,7,en,yes,final preview check
+QO015,deadweight-loss-calculator,Deadweight Loss Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,yes,final preview check
 QO016,economic-profit-calculator,Economic Profit Calculator,APPROVED,low,yes,2,0,yes,,8,8,en,yes,final preview check
 QO017,ending-inventory-calculator,Ending Inventory Calculator,APPROVED,low,yes,3,0,yes,,8,7,en,yes,final preview check
 QO018,gini-coefficient-calculator,Gini Coefficient Calculator,APPROVED,low,yes,2,0,,,8,8,en,yes,final preview check

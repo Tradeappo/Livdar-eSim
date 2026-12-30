@@ -2,8 +2,9 @@
 // 19 December 2026) and every worked answer on the pages, reproduced by the
 // engines. Cases that rest on a value the official page did not confirm are
 // run with that value as the reader's input, as the page does; cases whose
-// rule was not read at all (the split among children or parents, the
-// German and Polish modules) are checked to stay out of the result.
+// rule was not read at all (the German and Polish modules) are checked to
+// stay out of the result. The split among children or parents (§§ 1924 and
+// 1925 BGB) was read on 27 December 2026 and is computed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -114,11 +115,11 @@ test('car tax: pack cases 1 to 8 (first year by CO2 and fuel, 200 standard, 640 
   // Band edges of the first year table.
   assert.deepEqual([ruVedFirstYear(50, false).rate, ruVedFirstYear(51, false).rate, ruVedFirstYear(255, true).rate, ruVedFirstYear(256, false).rate], [115, 135, 5690, 5690]);
   assert.deepEqual([ruVedFirstYear(150, false).rate, ruVedFirstYear(150, true).rate], [560, 1410]);
-  // Electric threshold 50,000; seventh year: no supplement; supplement with 6 months: not given by GOV.UK.
+  // Electric threshold 50,000; seventh year: no supplement; supplement with 6 months: 352 (V149, from 1 April 2026).
   assert.equal(run({ payment: 'supplement', fuel: 'electric', listPrice: 45000 }).amount, 200);
   assert.equal(run({ payment: 'later', listPrice: 45000 }).amount, 200);
   const six = run({ payment: 'supplement', listPrice: 45000, method: 'six' });
-  assert.deepEqual([six.amount, six.status], [null, 'supplementYearOnly']);
+  assert.deepEqual([six.amount, six.status], [352, 'ok']);
   assert.equal(run({ registered: '2017-03-31' }).status, 'before2017');
   assert.equal(run({ payment: 'supplement', fuel: 'alternative', listPrice: 45000, altThreshold: 50000 }).amount, 200, 'the alternative fuel threshold is the reader input');
   assert.equal(runEx('car-tax-calculator', 'expensive').amount, 640);
@@ -151,25 +152,53 @@ test('maternity leave: pack cases 1 to 8 (EWC Sunday, 11 and 15 weeks, 52 weeks,
 });
 
 // ---- 4. UK statutory minimum notice ---------------------------------------------------------------------------
-test('notice period: UK pack cases 1 to 5 (s.86), the end date and the other countries left out', () => {
+test('notice period: UK pack cases 1 to 5 (s.86), the end date from the day after notice and the other countries left out', () => {
   const run = (start, given, by = 'employer') => ruNotice({ start, given, by }).values;
   assert.equal(run('2026-12-01', '2026-12-22').weeks, 0);
   assert.equal(run('2026-12-01', '2026-12-22').rule, 'underMonth');
   assert.equal(run('2025-06-10', '2026-12-10').weeks, 1);
   const c3 = run('2019-02-01', '2027-01-11');
-  assert.deepEqual([c3.weeks, c3.years, c3.service, c3.days], [7, 7, [7, 11, 10], 49]);
+  assert.deepEqual([c3.weeks, c3.years, c3.service, c3.days], [7, 7, [7, 11, 11], 49]);
   assert.equal(run('2012-01-02', '2027-01-11').weeks, 12);
   assert.equal(run('2017-01-02', '2027-01-11', 'employee').weeks, 1);
   assert.deepEqual([ruNoticeWeeks(24, 'employer').weeks, ruNoticeWeeks(143, 'employer').weeks, ruNoticeWeeks(144, 'employer').weeks], [2, 11, 12]);
+  // ERA 1996 s.211(1): the first day of work and the day notice is given both count, so a month that
+  // begins with 11 January is complete on 10 February.
   assert.equal(run('2027-01-11', '2027-02-11').weeks, 1, 'one full month');
-  assert.equal(run('2027-01-11', '2027-02-10').weeks, 0);
+  assert.equal(run('2027-01-11', '2027-02-10').weeks, 1, 'one full month, both days counted');
+  assert.equal(run('2027-01-11', '2027-02-09').weeks, 0);
   assert.throws(() => ruNotice({ start: '2027-01-11', given: '2027-01-10', by: 'employer' }));
   assert.deepEqual([ruFullMonths('2027-01-31', '2027-02-28'), ruYmd('2027-01-31', '2027-03-01')], [1, [0, 1, 1]]);
+  // Each threshold is reached on the day before the anniversary (s.211(1)): one month from 1 January on
+  // 31 January, 2 years from 12 January 2025 on 11 January 2027, 2 years from 1 March 2026 on 29 February 2028.
+  const at = (start, given) => { const v = run(start, given); return [v.weeks, v.end]; };
+  assert.deepEqual(at('2027-01-01', '2027-01-31'), [1, '2027-02-07']);
+  assert.deepEqual(at('2027-01-01', '2027-01-30'), [0, null]);
+  assert.deepEqual(at('2025-01-12', '2027-01-11'), [2, '2027-01-25']);
+  assert.deepEqual(at('2025-01-12', '2027-01-10'), [1, '2027-01-17']);
+  assert.deepEqual(at('2026-03-01', '2028-02-29'), [2, '2028-03-14']);
+  assert.deepEqual(at('2026-03-01', '2028-02-28'), [1, '2028-03-06']);
+  assert.deepEqual(at('2015-01-12', '2027-01-11'), [12, '2027-04-05']);
+  assert.deepEqual(at('2015-01-12', '2027-01-10'), [11, '2027-03-28']);
+  // With no such date in the month, the month ends on its last day: beginning with 31 January, one month
+  // ends on 28 February 2027; beginning with 29 February 2024, 2 years end on 28 February 2026.
+  assert.deepEqual(at('2027-01-31', '2027-02-27'), [0, null]);
+  assert.deepEqual(at('2027-01-31', '2027-02-28'), [1, '2027-03-07']);
+  assert.deepEqual(at('2024-02-29', '2026-02-27'), [1, '2026-03-06']);
+  assert.deepEqual(at('2024-02-29', '2026-02-28'), [2, '2026-03-14']);
+  // Service in years, months and days counts both days: the first day alone is one day.
+  assert.deepEqual([run('2027-01-11', '2027-01-11').service, run('2027-01-01', '2027-01-31').service, run('2027-01-31', '2027-03-01').service], [[0, 0, 1], [0, 1, 0], [0, 1, 1]]);
+  assert.ok(tool('notice-period-calculator').method.some((m) => /both days included/.test(m) && /s\.211\(1\)/.test(m)));
+  assert.ok(tool('notice-period-calculator').sources.some((x) => /section 211/.test(x.name)));
   assert.equal(runEx('notice-period-calculator', 'fifteen').weeks, 12);
   const t = tool('notice-period-calculator');
   assert.ok(!t.simulation);
-  assert.ok(!t.output.stats.some((s) => /end/i.test(s.path)), 'no end date while its convention is unconfirmed');
-  assert.ok(t.limits.some((l) => /No end date/.test(l)) && t.limits.some((l) => /Germany, Poland and France/.test(l)));
+  // GOV.UK, read on 27 December 2026: the notice usually runs from the day after it is given; 1 week given on
+  // 21 September 2026 ends on 28 September 2026. The page states the convention and its limits.
+  assert.deepEqual([run('2025-10-07', '2026-09-21').end, c3.end, run('2026-12-01', '2026-12-22').end], ['2026-09-28', '2027-03-01', null]);
+  assert.equal(t.output.stats.find((s) => s.path === 'end').format, 'isoDateOrNone');
+  assert.ok(t.method.some((m) => /day after the notice is given/.test(m) && /28 September 2026/.test(m)));
+  assert.ok(t.limits.some((l) => /day after it is given/.test(l)) && t.limits.some((l) => /Germany, Poland and France/.test(l)));
 });
 
 // ---- 5. UK Statutory Sick Pay ---------------------------------------------------------------------------------
@@ -205,6 +234,15 @@ test('UK ETA: pack cases 1 to 9 (named groups, exemptions, transit, 6 months, va
   assert.equal(run({ passport: 'britishIrish' }).verdict, 'britishIrish');
   assert.equal(run({ passport: 'dual', nationality: 'canada' }).verdict, 'dual');
   assert.equal(run({ nationality: 'australia', route: 'airside' }).verdict, 'airside');
+  // Airside: no ETA, but GOV.UK says a Direct Airside Transit visa may be needed depending on the nationality, so a
+  // visa national, or someone unsure of their group, is told to check it (review of 27 December 2026).
+  for (const nationality of ['visa', 'unsure']) {
+    const a = run({ nationality, route: 'airside' });
+    assert.deepEqual([a.verdict, a.cost, a.validUntil, a.decision], ['airsideCheck', null, null, null], nationality);
+  }
+  for (const nationality of ['usa', 'canada', 'australia', 'europe']) assert.equal(run({ nationality, route: 'airside' }).verdict, 'airside', nationality);
+  assert.match(tool('etias-eta-checker').terms.airsideCheck, /^No ETA airside, but you might need a Direct Airside Transit visa: check your nationality on GOV\.UK$/);
+  assert.ok(tool('etias-eta-checker').sources.some((x) => x.url === 'https://www.gov.uk/transit-visa' && /read on 27 December 2026/.test(x.name)));
   assert.equal(run({ nationality: 'australia', route: 'landside' }).verdict, 'etaTransit');
   assert.equal(run({ months: 8 }).verdict, 'tooLong');
   const exp = run({ expiry: '2027-11-11' });
@@ -227,7 +265,7 @@ test('UK ETA: pack cases 1 to 9 (named groups, exemptions, transit, 6 months, va
 });
 
 // ---- 7. German statutory spouse shares -----------------------------------------------------------------------------
-test('inheritance shares: pack cases 1 to 7 (spouse share verified; split among relatives not computed)', () => {
+test('inheritance shares: pack cases 1 to 7 (spouse share verified; each child and parent from §§ 1924 and 1925)', () => {
   const run = (o) => ruInheritance({ law: 'de', will: false, regime: 'zugewinn', relatives: 'children', children: 2, ...o }).values;
   const c1 = run({});
   assert.deepEqual([c1.spousePct, c1.basePct, c1.zugewinnPct, c1.groupPct, c1.childPct, c1.spouse], [50, 25, 25, 50, null, 'f1_2']);
@@ -240,8 +278,10 @@ test('inheritance shares: pack cases 1 to 7 (spouse share verified; split among 
   const c5 = run({ relatives: 'parents' });
   assert.deepEqual([c5.spousePct, c5.spouse, c5.groupPct], [75, 'f3_4', 25]);
   assert.equal(run({ regime: 'trennung', relatives: 'parents' }).spousePct, 50);
-  // Case 7 (no spouse, 3 children) rests on § 1924, not read: out of scope.
-  assert.deepEqual([run({ regime: 'none', children: 3 }).verdict, run({ regime: 'none' }).spousePct], ['noSpouse', null]);
+  // Case 7 (no spouse, 3 children): § 1924 (4), read on 27 December 2026, children in equal parts, 1/3 each.
+  const c7 = run({ regime: 'none', children: 3 });
+  assert.deepEqual([c7.verdict, c7.spousePct, c7.eachChildPct, c7.split], ['noSpouse', null, 33.3333, 'c1924']);
+  assert.equal(run({ regime: 'none' }).spousePct, null);
   // The applicable law gate comes first.
   assert.equal(run({ law: 'other' }).verdict, 'otherLaw');
   assert.equal(run({ law: 'unsure' }).spousePct, null);
@@ -264,7 +304,7 @@ test('bike leasing: pack cases 1 to 5 (0.25% as a reader input, self-employed ve
   assert.equal(run({ setup: 'additional' }).benefit, null, '§ 3 Nr. 37 not read: no benefit claimed');
   assert.equal(run({ setup: 'spedelec', listPrice: 6000 }).benefit, null);
   assert.equal(run({ setup: 'selfEmployed' }).benefit, 0);
-  assert.equal(run({ listPrice: 3999 }).benefit, 10, 'no rounding of the list price is applied while it is unconfirmed');
+  assert.equal(run({ listPrice: 3999 }).benefit, 9, 'a quarter of the list price is rounded down to full 100 EUR (decrees of 9 January 2020, Rdnr. 2, read on 27 December 2026)');
   assert.equal(run({ benefitPct: 0.5 }).benefit, 20, 'the rate is the reader input');
   const sub = run({ subsidy: 30, buyout: 400 });
   assert.deepEqual([sub.conversion, sub.employeeTotal, sub.withBuyout, sub.employerTotal], [80, 2880, 3280, 1080]);
@@ -305,4 +345,16 @@ test('plusvalía municipal: pack cases 1 to 9 (coefficient and rate as inputs, r
   for (const s of ['3,300', '1,275', '2,400', '0.085']) assert.ok(t.answer.includes(s), s);
   assert.ok(t.limits.some((l) => /RDL 29\/2026/.test(l)));
   for (const n of ['rate', 'coefSource']) assert.ok(t.inputs.find((i) => i.name === n).hint, n);
+});
+
+test('notice period: the calendar month rule is cited to s.210(2), the start and end days to s.211(1)', () => {
+  // Read on legislation.gov.uk on 27 December 2026: s.210(2) "a month means a calendar month, and a
+  // year means a year of twelve calendar months"; s.211(1) the period "begins with the day on which the
+  // employee starts work" and "ends with the day by reference to which the length ... is to be ascertained".
+  const t = tool('notice-period-calculator');
+  const urls = t.sources.map((s) => s.url);
+  for (const n of [86, 210, 211]) assert.ok(urls.includes(`https://www.legislation.gov.uk/ukpga/1996/18/section/${n}`), `section ${n}`);
+  const line = t.method.find((m) => /calendar month/.test(m));
+  assert.match(line, /a month is a calendar month, s\.210\(2\)/);
+  assert.match(line, /begins with the first day of work, s\.211\(1\)/);
 });

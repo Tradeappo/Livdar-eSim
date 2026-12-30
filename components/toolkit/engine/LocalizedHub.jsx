@@ -11,7 +11,7 @@ import JsonLd from '../../JsonLd.jsx';
 import { ToolArt } from '../ToolCard.jsx';
 import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi, hubVersionLinks, publishedLocalizedLangs } from '../../../lib/tools-engine/i18n/index.js';
 import { TOOLKIT_BASE } from '../../../lib/toolkit/registry.js';
-import { breadcrumbSchema } from '../../../lib/seo.js';
+import { localizedHubJsonLd } from '../../../lib/toolkit/schema.js';
 
 export default function LocalizedHub({ lang }) {
   const L = hubUi(lang);
@@ -48,7 +48,7 @@ export default function LocalizedHub({ lang }) {
         <ToolkitFooter lang={lang} pagePath={localizedHubPath(lang)} />
       </main>
       <AppDock lang={lang} pagePath={localizedHubPath(lang)} />
-      <JsonLd data={[breadcrumbSchema(crumbs)]} />
+      <JsonLd data={localizedHubJsonLd(lang, crumbs)} />
     </>
   );
 }

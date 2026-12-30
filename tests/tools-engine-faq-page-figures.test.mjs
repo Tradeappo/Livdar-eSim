@@ -45,6 +45,8 @@ function pageFigures(tool) {
     for (const s of o.stats || []) texts.push(s.label, fv(s, pick(r.values, s.path)));
     if (o.lines) texts.push((pick(r.values, o.lines.path) || []).map((x) => (typeof x === 'string' ? x : JSON.stringify(x))));
     if (o.table) texts.push((pick(r.values, o.table.path) || []).map((row) => o.table.columns.map((c) => (c.format ? fv(c, row[c.path]) : String(row[c.path] ?? '')))));
+    // Further tables (output.tables) are on the page too, under the first one.
+    for (const tb of o.tables || []) texts.push((pick(r.values, tb.path) || []).map((row) => tb.columns.map((c) => (c.format ? fv(c, row[c.path]) : String(row[c.path] ?? '')))));
     texts.push(r.assumptions || []);
   }
   for (const e of exampleResults(tool, tool.needsPlaces ? places : null).filter((x) => x.ok)) texts.push(e.title, e.inputText, e.resultText);
@@ -115,6 +117,8 @@ function localPageFigures(base, lang) {
     if (o.headline) texts.push(o.headline.label, fv(o.headline, pick(r.values, o.headline.path)));
     for (const s of o.stats || []) texts.push(s.label, fv(s, pick(r.values, s.path)));
     if (o.table) texts.push((pick(r.values, o.table.path) || []).map((row) => o.table.columns.map((c) => (c.format ? fv(c, row[c.path]) : String(row[c.path] ?? '')))));
+    // Further tables (output.tables) are on the page too, under the first one.
+    for (const tb of o.tables || []) texts.push((pick(r.values, tb.path) || []).map((row) => tb.columns.map((c) => (c.format ? fv(c, row[c.path]) : String(row[c.path] ?? '')))));
     texts.push((r.assumptions || []).map((a) => translateAssumption(lang, a)));
   }
   for (const e of exampleResults(tool, tool.needsPlaces ? places : null).filter((x) => x.ok)) texts.push(e.title, e.inputText, e.resultText);

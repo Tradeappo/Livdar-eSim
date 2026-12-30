@@ -152,8 +152,16 @@ test('localized pages: era readings in Hangul, unit words in the plural, the Bra
   assert.equal(rn(era, { mode: 'fromYear', year: 1990 }).values.headline, '平成2年 (Heisei 2)');
   assert.equal(rn(localizeTool(era, 'ja'), { mode: 'fromYear', year: 1990 }).values.headline, '平成2年 (Heisei 2)');
   // A unit that is a word takes the plural of the number (Intl plural rules).
-  assert.equal(formatValue('qty', { n: 1, u: 'US cup' }, { locale: 'es' }), '1 taza EE. UU.');
-  assert.equal(formatValue('qty', { n: 1.5, u: 'US cup' }, { locale: 'es' }), '1,5 tazas EE. UU.');
+  // One name for the cup on the whole Spanish page (taza estadounidense), as its title and options say.
+  assert.equal(formatValue('qty', { n: 1, u: 'US cup' }, { locale: 'es' }), '1 taza estadounidense');
+  assert.equal(formatValue('qty', { n: 1.5, u: 'US cup' }, { locale: 'es' }), '1,5 tazas estadounidenses');
+  // Portuguese writes zero in the plural (0 xícaras), as format.js writes "0 dias".
+  assert.equal(formatValue('qty', { n: 0, u: 'US cup' }, { locale: 'pt' }), '0 xícaras americanas');
+  // German writes the litre l, in a fuel range as in a quantity; the other languages keep L.
+  assert.equal(formatValue('litres', 35, { locale: 'de' }), '35 l');
+  assert.equal(formatValue('l100', 6.5, { locale: 'de' }), '6,5 l/100 km');
+  assert.equal(formatValue('litres', 35, { locale: 'es' }), '35 L');
+  assert.equal(formatValue('litres', 35), '35 L');
   assert.equal(formatValue('qty', { n: 1.5, u: 'US cup' }, { locale: 'fr' }).replace(/\s/g, ' '), '1,5 tasse US');
   assert.equal(formatValue('qty', { n: 2, u: 'US cup' }, { locale: 'fr' }).replace(/\s/g, ' '), '2 tasses US');
   assert.equal(formatValue('qty', { n: 2, u: 'US cup' }, { locale: 'de' }), '2 US-Cups');

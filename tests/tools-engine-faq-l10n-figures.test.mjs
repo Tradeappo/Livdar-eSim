@@ -233,6 +233,8 @@ const OPTION_WORDS = {
   'ring-size-converter': { us: ['US', 'EE. UU.', 'amerykańsk', 'american', 'améric'] },
   // Going to bed at 23:00 states the bedtime mode.
   'sleep-cycle-calculator': { sleepAt: ['bed', 'Bett', 'acuest', 'spać', 'deita', 'coucher', '잠자리'] },
+  // An official consumer price index is named by its statistics office.
+  'inflation-calculator': { deVpi: ['Destatis'], esIpc: ['INE'], plCpi: ['GUS'], frIpc: ['Insee'], brCpi: ['IPC do Brasil'], idCpi: ['IHK Indonesia'] },
 };
 const escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -322,6 +324,13 @@ const STATED = [
   ['fr', 'inflation-calculator', 0, [{ ratePct: 3 }]],
   [['en', 'de', 'es', 'pl', 'pt'], 'inflation-calculator', 1, [{ direction: 'today' }]],
   ['*', 'inflation-calculator', 2, [{ ratePct: -2 }]],
+  // Past prices by an official index (consolidated branch): the answer names the index and the two years.
+  ['de', 'inflation-calculator', 3, [{ mode: 'past', index: 'deVpi', fromYear: 2002, toYear: 2025 }]],
+  ['es', 'inflation-calculator', 3, [{ mode: 'past', index: 'esIpc', fromYear: 2002, toYear: 2025 }]],
+  ['pl', 'inflation-calculator', 3, [{ mode: 'past', index: 'plCpi', fromYear: 1995, toYear: 2025 }]],
+  ['fr', 'inflation-calculator', 3, [{ mode: 'past', index: 'frIpc', fromYear: 2002, toYear: 2025 }]],
+  ['pt', 'inflation-calculator', 3, [{ mode: 'past', index: 'brCpi', fromYear: 2005, toYear: 2025 }]],
+  ['id', 'inflation-calculator', 3, [{ mode: 'past', index: 'idCpi', fromYear: 2000, toYear: 2025, amount: 1000000 }]],
   // Loans: an extra monthly payment, a 0 % loan, and the page's car loan example
   // where the market's defaults differ.
   [['en', 'de', 'es', 'pl', 'pt', 'fr', 'it'], 'loan-calculator', 1, [{ extraMonthly: 100 }]],
@@ -336,7 +345,7 @@ const STATED = [
   ['id', 'loan-calculator', 1, [{ amount: 200000000, ratePct: 7, years: 5, extraMonthly: 1000000 }]],
   ['id', 'loan-calculator', 3, [{ amount: 200000000, ratePct: 0, years: 5 }]],
   // Rents, bills, shared trips and pay: the other amounts the answers state.
-  [['en', 'de'], 'rent-increase-calculator', 1, [{ mode: 'amount', change: 1260 }]],
+  [['en', 'de'], 'rent-increase-calculator', 1, [{ mode: 'amount', newRent: 1260 }]],
   [['en', 'de', 'pt'], 'electricity-cost-calculator', 0, [{ kwh: 250, fixedFee: 0.4 }]],
   [['en', 'de', 'pt'], 'electricity-cost-calculator', 1, [{ kwh: 250, fixedFee: 0.4 }]],
   ['pl', 'electricity-cost-calculator', 0, [{ kwh: 250, fixedFee: 1 }]],
@@ -370,7 +379,9 @@ const STATED = [
   ['pl', 'retirement-age-calculator', 0, [{ country: 'us', birth: '1962-05-10' }, { country: 'us', birth: '1955-05-10' }, { country: 'us', birth: '1959-05-10' }]],
   ['pl', 'retirement-age-calculator', 1, [{ country: 'de', birth: '1962-05-10' }]],
   ['id', 'prayer-times-calculator', 0, [{ place: 'London', date: '2027-03-01', method: 'mwl' }, { place: 'London', date: '2027-03-01', method: 'isna' }]],
-  [['en', 'id'], 'prayer-times-calculator', 3, [{ place: 'Istanbul', date: '2027-03-01' }, { place: 'Istanbul', date: '2027-03-01', asr: 'hanafi' }]],
+  ['en', 'prayer-times-calculator', 3, [{ place: 'Istanbul', date: '2027-03-01' }, { place: 'Istanbul', date: '2027-03-01', asr: 'hanafi' }]],
+  // The Indonesian page defaults to Kemenag; the answer names the Muslim World League method, as the page's Istanbul example uses.
+  ['id', 'prayer-times-calculator', 3, [{ place: 'Istanbul', date: '2027-03-01', method: 'mwl' }, { place: 'Istanbul', date: '2027-03-01', method: 'mwl', asr: 'hanafi' }]],
   // Sizes, grades and conversions.
   [['en', 'de', 'it'], 'shoe-size-converter', 2, [{ system: 'footCm', size: 24.5 }]],
   ['*', 'ring-size-converter', 0, [{ system: 'us', size: '7' }]],
@@ -408,7 +419,6 @@ const STATED = [
   ['pl', 'salary-converter', 1, [{ amount: 35 }]],
   ['pl', 'salary-converter', 2, [{ amount: 35, paidWeeks: 48 }]],
   // Grade averages with equal credits.
-  ['de', 'gpa-calculator', 3, [{ items: [{ grade: 1.7, weight: 5 }, { grade: 2.3, weight: 5 }, { grade: 1.3, weight: 5 }] }]],
   ['ja', 'gpa-calculator', 3, [{ items: [{ grade: 3.7, weight: 5 }, { grade: 3.3, weight: 5 }, { grade: 4, weight: 5 }] }]],
   // Mortgages: the other repayment schedule on the same loan.
   [['en', 'de', 'es', 'pl', 'ja', 'id', 'fr', 'it'], 'mortgage-calculator', 1, [{ schedule: 'decreasing' }]],

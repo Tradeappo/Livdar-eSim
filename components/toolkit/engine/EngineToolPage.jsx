@@ -24,21 +24,24 @@ import { resultFor } from '../../../lib/tools-engine/run.js';
 import { engineFunction } from '../../../lib/tools-engine/engines/index.js';
 import { staticState } from '../../../lib/tools-engine/form-state.js';
 import { placeIndex } from '../../../lib/tools-engine/places.js';
+import { withAirportNames } from '../../../lib/tools-engine/airport-names.js';
 import LanguageLinks from '../LanguageLinks.jsx';
-import { toolSchema, siteNodes } from '../../../lib/toolkit/schema.js';
-import { breadcrumbSchema, webPageSchema, faqSchema } from '../../../lib/seo.js';
+import { toolPageJsonLd } from '../../../lib/toolkit/schema.js';
 import { faqFor } from '../../../lib/tools-engine/faq.js';
-import { SITE_URL } from '../../../lib/routes.js';
 import { ctaView, primaryCta, secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { after, relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, toolVersionLinks, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 import { isEmbedSlug, EMBED_BASE } from '../../../lib/toolkit/embeds.js';
 
-let placesCache = null;
-function places() {
-  if (!placesCache) placesCache = placeIndex(JSON.parse(readFileSync(path.join(process.cwd(), 'public/toolkit/data/places.json'), 'utf8')));
-  return placesCache;
+// The place index, with the airport names of the page's language for a tool
+// that lists it in `placeNames` (as the browser loads it, EngineTool.jsx).
+const placesCache = {};
+const readData = (file) => JSON.parse(readFileSync(path.join(process.cwd(), 'public/toolkit/data', file), 'utf8'));
+function places(namesLang = null) {
+  const key = namesLang || '';
+  if (!placesCache[key]) placesCache[key] = withAirportNames(placeIndex(readData('places.json')), namesLang ? readData(`airport-names-${namesLang}.json`).names : null);
+  return placesCache[key];
 }
 
 function Fold({ id, title, children }) {
@@ -78,8 +81,8 @@ export default function EngineToolPage({ slug, lang }) {
   const faq = !own.length && local ? memoryFaq(lang, slug) : own;
   // The first result, rendered by the server: the browser shows it until the
   // engines of the tool's family have loaded (lib/tools-engine/engine-client.js).
-  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null);
-  const examples = exampleResults(tool, tool.needsPlaces ? places() : null).filter((e) => e.ok);
+  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool, local ? lang : undefined), null, local ? lang : 'en');
+  const examples = exampleResults(tool, tool.needsPlaces ? places(local && tool.placeNames?.includes(lang) ? lang : null) : null).filter((e) => e.ok);
   const pagePath = local ? localizedPath(lang, tool.slug) : toolPath(slug);
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: L.tools, path: local ? localizedHubPath(lang) : TOOLKIT_BASE }, { name: tool.name, path: pagePath }];
   const related = local ? [] : relatedSlugs(base).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean).slice(0, RELATED_SHOWN);
@@ -121,7 +124,7 @@ export default function EngineToolPage({ slug, lang }) {
             </div>
           </header>
 
-          <section className="tk-app" aria-label={tool.name}>
+          <section className="tk-app" data-clarity-mask="true" aria-label={tool.name}>
             <EngineIsland slug={slug} def={tool} lang={local ? lang : undefined} l10n={local ? clientL10n(lang, slug) : null} initial={initial} />
           </section>
           {!local && !preview && isEmbedSlug(slug) ? (
@@ -164,7 +167,7 @@ export default function EngineToolPage({ slug, lang }) {
                 <div className="tk-faq">
                   {faq.map((f, i) => (
                     <details key={i}>
-                      <summary>{f.q}</summary>
+                      <summary><h3>{f.q}</h3></summary>
                       <p>{f.a}</p>
                     </details>
                   ))}
@@ -209,7 +212,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={[local ? { ...toolSchema(base), name: tool.name, description: tool.description, url: SITE_URL + pagePath, inLanguage: lang } : toolSchema(tool), webPageSchema({ name: tool.title, description: tool.description, path: pagePath, locale: local ? TOOL_LOCALES[lang].intl : 'en', dateModified: reviewedOn }), breadcrumbSchema(crumbs), ...(faq.length ? [faqSchema(faq)] : []), ...siteNodes()]} />
+      <JsonLd data={toolPageJsonLd({ path: pagePath, lang: local ? lang : 'en', locale: local ? TOOL_LOCALES[lang].intl : 'en', h1: tool.h1, name: tool.name, title: tool.title, description: tool.description, category: base.category, sources: tool.sources, faq, dateModified: reviewedOn }, crumbs)} />
     </>
   );
 }

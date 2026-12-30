@@ -15,6 +15,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { pages as atlasPages } from '../lib/atlas/serve-pages.js';
+import { toolkitSitemapUrls } from '../lib/toolkit/sitemap.js';
+import { TOOLS, toolPath } from '../lib/toolkit/registry.js';
+import { PAGE_TOOLS } from '../lib/tools-engine/tools.js';
+import { LOCALIZED_PAGES, isLocalizationApproved, localizedPath, localizedHubPath, publishedLocalizedLangs } from '../lib/tools-engine/i18n/index.js';
+import { EMBED_SLUGS, embedPath } from '../lib/toolkit/embeds.js';
 
 const SCRIPT = new URL('../scripts/indexnow-submit.mjs', import.meta.url).pathname;
 const KEY = 'testkeytestkeytestkey';
@@ -22,7 +27,8 @@ const KEY = 'testkeytestkeytestkey';
 function run(args = [], env = {}) {
   try {
     return { ok: true, out: execFileSync(process.execPath, [SCRIPT, ...args], {
-      encoding: 'utf8', env: { ...process.env, INDEXNOW_KEY: KEY, ...env },
+      // INDEXNOW_CONFIRM_LIVE is cleared so that no test can ever submit, whatever the shell has.
+      encoding: 'utf8', env: { ...process.env, INDEXNOW_KEY: KEY, INDEXNOW_CONFIRM_LIVE: '', ...env },
     }) };
   } catch (error) {
     return { ok: false, out: String(error.stdout || ''), err: String(error.stderr || '') };
@@ -84,4 +90,50 @@ test('live submission still needs an explicit confirmation', () => {
   const { ok, err } = run(['--submit', '--paths', atlasPages()[0].path]);
   assert.equal(ok, false);
   assert.match(err, /INDEXNOW_CONFIRM_LIVE/);
+});
+
+// The Toolkit: what IndexNow may name is what the Toolkit sitemaps list on
+// production, taken from the same functions, so a tool that is approved, or a
+// localization that is, becomes submittable with its sitemap entry, and
+// nothing the sitemaps leave out (a held tool, an embed page, a localization
+// not approved) ever is.
+const PRODUCTION = { VERCEL_ENV: 'production' };
+const TOOLKIT_URL = /^https:\/\/livdar\.com\/[a-z]{2}\/toolkit\//;
+
+test('the Toolkit URLs submittable are exactly the ones its production sitemaps list', () => {
+  const body = JSON.parse(run().out);
+  const listed = body.urlList.filter((u) => TOOLKIT_URL.test(u));
+  const sitemaps = toolkitSitemapUrls(PRODUCTION);
+  assert.ok(sitemaps.length > TOOLS.length + 900, sitemaps.length + ' Toolkit sitemap URLs');
+  assert.deepEqual([...listed].sort(), [...new Set(sitemaps)].sort());
+  const urls = new Set(body.urlList);
+  const at = (path) => 'https://livdar.com' + path;
+  assert.ok(urls.has(at('/en/toolkit/')), 'the English hub');
+  assert.ok(urls.has(at('/en/toolkit/embed/')), 'the embed gallery');
+  for (const t of TOOLS) assert.ok(urls.has(at(toolPath(t.slug))), t.slug);
+  for (const t of PAGE_TOOLS) assert.equal(urls.has(at(toolPath(t.slug))), t.status === 'APPROVED', t.slug);
+  const langs = publishedLocalizedLangs(PRODUCTION);
+  assert.ok(langs.length > 0);
+  for (const lang of langs) assert.ok(urls.has(at(localizedHubPath(lang))), lang + ' hub');
+  for (const p of LOCALIZED_PAGES) assert.equal(urls.has(at(localizedPath(p.lang, p.slug))), isLocalizationApproved(p), `${p.lang}/${p.slug}`);
+  for (const slug of EMBED_SLUGS) assert.equal(urls.has(at(embedPath(slug))), false, 'embed page ' + slug);
+});
+
+test('published Toolkit paths are accepted through --paths', () => {
+  const approved = PAGE_TOOLS.find((t) => t.status === 'APPROVED');
+  const localized = LOCALIZED_PAGES.find(isLocalizationApproved);
+  const paths = ['/en/toolkit/', toolPath(TOOLS[0].slug), toolPath(approved.slug), localizedHubPath(localized.lang), localizedPath(localized.lang, localized.slug)];
+  const { ok, out } = run(['--paths', paths.join(',')]);
+  assert.equal(ok, true, 'Toolkit paths pass the provenance check');
+  assert.deepEqual(JSON.parse(out).urlList, paths.map((p) => 'https://livdar.com' + p));
+});
+
+test('a Toolkit page the sitemaps leave out is refused', () => {
+  const held = PAGE_TOOLS.find((t) => t.status !== 'APPROVED');
+  assert.ok(held, 'a held engine tool to try');
+  for (const path of [toolPath(held.slug), embedPath(EMBED_SLUGS[0])]) {
+    const { ok, err } = run(['--paths', path]);
+    assert.equal(ok, false, path);
+    assert.match(err, /only accepts canonical URLs/, path);
+  }
 });

@@ -25,7 +25,6 @@ test('m1abroad: four HOLD tools, art for each, gate passes', () => {
     assert.ok(RAW[t.fn] && ART[t.slug], t.slug);
     assert.deepEqual(checkTool(engineToolBySlug(t.slug)).failed, [], t.slug);
   }
-  assert.deepEqual(tools.filter((t) => t.privateInput).map((t) => t.slug), ['iban-checker', 'international-phone-number-converter']);
 });
 
 // The electronic format examples of the registry, release 103.

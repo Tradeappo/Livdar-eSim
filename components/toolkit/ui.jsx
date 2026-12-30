@@ -10,16 +10,17 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { pushEvent, EVENTS } from '../../lib/analytics.js';
-import { wideValue } from '../../lib/toolkit/stat-width.js';
+import { wideValue, longestRun } from '../../lib/toolkit/stat-width.js';
 
-export function Field({ label, hint, error, children, id: given }) {
+// `className` adds to the cell's own class (a list row's whole-row cells, EngineTool).
+export function Field({ label, hint, error, children, id: given, className }) {
   const auto = useId();
   const id = given || auto;
   const hintId = hint ? id + '-hint' : undefined;
   const errId = error ? id + '-err' : undefined;
   const describedBy = [hintId, errId].filter(Boolean).join(' ') || undefined;
   return (
-    <div className={'tk-field' + (error ? ' has-error' : '')}>
+    <div className={'tk-field' + (className ? ' ' + className : '') + (error ? ' has-error' : '')}>
       <label htmlFor={id}>{label}</label>
       {typeof children === 'function' ? children({ id, describedBy, invalid: Boolean(error) }) : children}
       {hint ? <small id={hintId} className="tk-hint">{hint}</small> : null}
@@ -38,11 +39,11 @@ const rangeText = (n, step, decimal) => {
   return decimal === ',' ? t.replace('.', ',') : t;
 };
 
-export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal', range, decimal = '.' }) {
+export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal', range, decimal = '.', className }) {
   const n = typeof value === 'number' ? value : Number(String(value ?? '').trim().replace(/\s/g, '').replace(/^(-?\d+),(\d+)$/, '$1.$2'));
   const at = range ? Math.min(range.max, Math.max(range.min, Number.isFinite(n) ? n : range.min)) : 0;
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy, invalid }) => (
         <>
         <div className="tk-input-wrap">
@@ -92,9 +93,9 @@ export function TextInput({ label, value, onChange, error, hint, name, type = 't
   );
 }
 
-export function DateInput({ label, value, onChange, error, hint, name, min, max, type = 'date' }) {
+export function DateInput({ label, value, onChange, error, hint, name, min, max, type = 'date', className }) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy, invalid }) => (
         <input id={id} name={name} type={type} value={value} min={min} max={max} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />
       )}
@@ -102,25 +103,34 @@ export function DateInput({ label, value, onChange, error, hint, name, min, max,
   );
 }
 
-export function Select({ label, value, onChange, options, hint, error, name }) {
+// The option chosen is drawn over the select (tk-select-text) and wraps onto a
+// second line where the select is too narrow for it, as on a phone: a select
+// cannot wrap its own text and cuts it. The select stays the control (focus,
+// keyboard, the phone's own list of options); the drawn text is hidden from
+// screen readers, which read the select.
+export function Select({ label, value, onChange, options, hint, error, name, className }) {
+  const chosen = options.find((o) => String(o.value) === String(value)) || options[0];
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy }) => (
-        <select id={id} name={name} value={value} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)}>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
+        <div className="tk-select">
+          <select id={id} name={name} value={value} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)}>
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+          <span className="tk-select-text" aria-hidden="true">{chosen ? chosen.label : ''}</span>
+        </div>
       )}
     </Field>
   );
 }
 
 // A row of mutually exclusive choices, as radio buttons styled as a segmented control.
-export function Segmented({ label, value, onChange, options, name }) {
+export function Segmented({ label, value, onChange, options, name, className }) {
   const auto = useId();
   return (
-    <fieldset className="tk-segmented">
+    <fieldset className={className ? `tk-segmented ${className}` : 'tk-segmented'}>
       <legend>{label}</legend>
       <div className="tk-segments">
         {options.map((o) => (
@@ -143,11 +153,12 @@ export function Check({ label, checked, onChange, name }) {
   );
 }
 
-export function Stat({ label, value, sub, tone, big }) {
+// `blank`: the value was computed for a stand-in, not for the reader (StandIn).
+export function Stat({ label, value, sub, tone, big, blank = false }) {
   return (
     <div className={'tk-stat' + (tone ? ' tk-' + tone : '') + (wideValue(value) ? (big ? ' tk-stat-big tk-stat-long' : ' tk-stat-wide') : big ? ' tk-stat-big' : '')}>
       <span className="tk-stat-label">{label}</span>
-      <strong className="tk-stat-value">{value}</strong>
+      <strong className="tk-stat-value" style={longestRun(value) > 8 ? { '--tk-run': longestRun(value) } : undefined}>{blank ? <StandIn text={value} /> : value}</strong>
       {sub ? <span className="tk-stat-sub">{sub}</span> : null}
     </div>
   );
@@ -207,6 +218,15 @@ export function AddButton({ onClick, disabled, children }) {
 
 // `hidden` keeps a result's place without showing it (EngineTool, while the
 // result for the browser's own defaults is being computed).
+// A value computed for a stand-in date, time or zone (STAND_IN in
+// lib/tools-engine/form-state.js) while the tool box waits, hidden, for the
+// browser's own: CSS draws it from the attribute (app/toolkit.css), so it keeps
+// its exact room and nothing moves when the real value replaces it, but it is
+// not page text that a crawler without JavaScript would read as the answer.
+export function StandIn({ text }) {
+  return <span className="tk-standin" data-v={text} />;
+}
+
 export function Result({ children, title = 'Result', hidden = false }) {
   return (
     <section className="tk-result" aria-live="polite" aria-label={title} aria-hidden={hidden ? 'true' : undefined} style={hidden ? { visibility: 'hidden' } : undefined}>
