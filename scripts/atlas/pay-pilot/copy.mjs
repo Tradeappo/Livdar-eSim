@@ -8,6 +8,7 @@
 
 const abs = Math.abs;
 const EUROSTAT_PAY = 'https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table';
+const WORLD_BANK_PRICES = 'https://data.worldbank.org/indicator/PA.NUS.PPP';
 const EUROSTAT_PRICES = 'https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table';
 const ECB = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html';
 
@@ -244,12 +245,12 @@ export const COPY = {
     };
   },
 
-  '/en/cost-of-living/netherlands/': ({ data, n, ix, price, diff, basket }) => {
+  '/en/cost-of-living/netherlands/': ({ data, n, ix, price, worldPrice, diff, basket }) => {
     const d = data.NL; const h = d.housingShare2024;
     return {
       facts: [
         ['Overall prices, EU average = 100', ix('NL')],
-        ['Compared with the United Kingdom', `${n(abs(diff(price('NL'), price('GB'))))}% lower`],
+        ['Compared with the United Kingdom', `${n(abs(diff(worldPrice('NL'), worldPrice('GB'))))}% lower`],
         ['Basic health insurance, 2027', `about €${n(d.premium2027 / 12)} a month per adult`],
         ['Private tenants spend on housing', `${n(h.private)}% of income`],
       ],
@@ -267,13 +268,14 @@ export const COPY = {
       ],
       table: { caption: 'Price levels by category, 2025 (EU average = 100)', head: ['Category', 'NL', 'Germany', 'Ireland'], rows: basket((c) => [ix('NL', c), ix('DE', c), ix('IE', c)]) },
       faq: [
-        ['Is the Netherlands more expensive than the UK?', `Slightly cheaper overall. The price level is ${ix('NL')} in the Netherlands and ${ix('GB')} in the United Kingdom, with the EU average at 100.`],
-        ['Is it cheaper than the United States?', `Yes, by about ${n(abs(diff(price('NL'), price('US'))))}% across everything households consume, on 2025 figures.`],
+        ['Is the Netherlands more expensive than the UK?', `Slightly cheaper overall. The World Bank puts prices in the Netherlands at ${n(worldPrice('NL'), 2)} and in the United Kingdom at ${n(worldPrice('GB'), 2)}, with the United States at 1, for 2025.`],
+        ['Is it cheaper than the United States?', `Yes, by about ${n(abs(diff(worldPrice('NL'), worldPrice('US'))))}% on the World Bank price level for 2025, which covers the whole economy.`],
         ['Why does the education figure look so high?', 'The comparison counts what the state pays for schools as well as what families pay, so it mostly reflects teachers’ salaries, not school fees.'],
       ],
       links: ['/en/salaries/netherlands/', '/en/where-to-stay/amsterdam/', '/en/cost-of-living/germany/', '/en/cost-of-living/ireland/', '/en/tools/how-much-rent-can-i-afford/', '/en/tools/cost-of-moving-abroad/'],
       sources: [
         ['Eurostat', EUROSTAT_PRICES, '2025', 'Eurostat, prc_ppp_ind_1, price level indices for actual individual consumption, 2025'],
+        ['World Bank', WORLD_BANK_PRICES, '2025', 'World Bank, price level ratio of the PPP conversion factor to the market exchange rate, 2025, CC BY 4.0'],
         ['CBS', 'https://www.cbs.nl/en-gb/news/2026/36/housing-rents-up-by-an-average-of-4-4-percent', '2026', 'Statistics Netherlands (CBS), rent increases July 2026. cbs.nl'],
         ['CBS', 'https://www.cbs.nl/en-gb/news/2026/25/share-of-income-spent-on-housing-costs-is-highest-among-first-time-renters', '2024', 'Statistics Netherlands (CBS), share of income spent on housing, 2024. cbs.nl'],
         ['Rijksoverheid', 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering', '2027', 'Government of the Netherlands, health insurance premium and excess 2026 and 2027, minimum wage from 1 January 2027. rijksoverheid.nl'],
@@ -281,12 +283,12 @@ export const COPY = {
     };
   },
 
-  '/en/cost-of-living/iceland/': ({ data, n, ix, price, diff, basket }) => {
+  '/en/cost-of-living/iceland/': ({ data, n, ix, price, worldPrice, diff, basket }) => {
     const d = data.IS; const e = (v) => n(Math.round(v / d.krPerEuro / 10) * 10);
     return {
       facts: [
         ['Overall prices, EU average = 100', ix('IS')],
-        ['Compared with the United States', `${n(diff(price('IS'), price('US')))}% higher`],
+        ['Compared with the United States', `${n(diff(worldPrice('IS'), worldPrice('US')))}% higher`],
         ['Typical market rent, Reykjavík area, 2024', `about ${n(d.rentTypical)} ISK a month`],
         ['Median full-time salary, before tax, 2025', `${n(d.payMedian)} ISK a month`],
       ],
@@ -303,13 +305,14 @@ export const COPY = {
       ],
       table: { caption: 'Price levels by category, 2025 (EU average = 100)', head: ['Category', 'Iceland', 'Norway', 'Denmark'], rows: basket((c) => [ix('IS', c), ix('NO', c), ix('DK', c)]) },
       faq: [
-        ['How much more expensive is Iceland than the UK?', `About ${n(diff(price('IS'), price('GB')))}% across everything households consume, on 2025 figures.`],
+        ['How much more expensive is Iceland than the UK?', `About ${n(diff(worldPrice('IS'), worldPrice('GB')))}% on the World Bank price level for 2025, which covers the whole economy.`],
         ['Is Iceland more expensive than Norway?', `Yes. Overall prices are ${n(diff(price('IS'), price('NO')))}% higher than in Norway and ${n(diff(price('IS'), price('DK')))}% higher than in Denmark.`],
         ['How much is rent in euros?', `${n(d.rentTypical)} krónur is about €${e(d.rentTypical)} at the late December 2026 rate of ${n(d.krPerEuro)} krónur to the euro. The rate moves, so check it on the day.`],
       ],
       links: ['/en/cost-of-living/norway/', '/en/cost-of-living/denmark/', '/en/cost-of-living/switzerland/', '/en/rankings/most-expensive-countries-to-live-in/', '/en/tools/travel-budget-calculator/', '/en/tools/how-much-rent-can-i-afford/'],
       sources: [
         ['Eurostat', EUROSTAT_PRICES, '2025', 'Eurostat, prc_ppp_ind_1, price level indices for actual individual consumption, 2025'],
+        ['World Bank', WORLD_BANK_PRICES, '2025', 'World Bank, price level ratio of the PPP conversion factor to the market exchange rate, 2025, CC BY 4.0'],
         ['Statistics Iceland', 'https://statice.is/publications/news-archive/prices/consumer-price-index-in-december-2026', '2026-12', 'Statistics Iceland (Hagstofa Íslands), wages 2025 and consumer price index December 2026. statice.is'],
         ['HMS', 'https://hms.is/frettir/dreifing-leiguverds-a-hofudborgarsvaedinu', '2026-07', 'Housing and Construction Authority (HMS), rent index July 2026 and rental contracts September 2024. hms.is'],
         ['Skatturinn', 'https://www.skatturinn.is/english/companies/value-added-tax/', '2026', 'Iceland Revenue and Customs, VAT rates. skatturinn.is'],

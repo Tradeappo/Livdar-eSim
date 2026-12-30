@@ -43,6 +43,8 @@ export function helpers(locale) {
   };
   return {
     data, n, price: priceLevel,
+    // US = 1. The United Kingdom and the United States are only on this scale.
+    worldPrice: (iso) => priceLevel(iso, 'PRICE_LEVEL'),
     // An index prints with one decimal only when it has one.
     ix: (iso, code) => { const v = priceLevel(iso, code); return n(v, Number.isInteger(v) ? 0 : 1); },
     // Signed percent difference of a against b, rounded.
