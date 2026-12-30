@@ -14,9 +14,10 @@ reintroduce it.** Existing eSIM pages are maintained as retired, non-promotional
 
 ## Stack and hosting
 
-Next.js (App Router) + React. `next.config.mjs`. Merging to `main` deploys livdar.com
-automatically through Vercel (project `livdar-site`, fronted by the Cloudflare worker
-`livdar-origin-fallback`; Atlas routes are served by the `livdar-atlas` worker).
+Next.js (App Router) + React. `next.config.mjs`. livdar.com runs on Cloudflare: Worker `livdar-site`
+(this repository) behind the Worker `livdar-origin-fallback`; Atlas routes are served by the
+`livdar-atlas` worker. Vercel is retired (2026-12-30): a merge to `main` deploys nothing, publishing
+is an explicit upload of a Worker version.
 
 **A merge to `main` is not an Atlas R2 release.** The R2 Atlas content is published separately;
 see `docs/atlas-r2-maintenance.md` and the `atlas-factory` skill in `seo-data`.
@@ -43,6 +44,14 @@ improvement of existing pages and unpublished qualified drafts - not a new cohor
 republication, and never blanket deletion, noindex or redirect. Documentation:
 `docs/atlas.md`, `docs/atlas-scale.md`, `docs/atlas-scale-limits.md`,
 `docs/atlas-private-publication-gate.md`.
+
+## FinOps and deployment guardrails
+
+@AGENTS.md
+
+Apply the FinOps and deployment guardrails before performing infrastructure or build operations.
+The mandatory portfolio rule set is `docs/finops/AGENT-GUARDRAILS.md`: read it before any database, secret or production operation.
+Read `docs/finops/TOOLKIT-CLOUDFLARE.md` before touching the Toolkit's hosting.
 
 ## Portfolio rules (do not restate them here - read them where they live)
 

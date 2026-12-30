@@ -1,0 +1,47 @@
+diff --git a/lib/tools-engine/i18n/edge-paths.js b/lib/tools-engine/i18n/edge-paths.js
+index c5c2698..b78930f 100644
+--- a/lib/tools-engine/i18n/edge-paths.js
++++ b/lib/tools-engine/i18n/edge-paths.js
+@@ -4,6 +4,7 @@
+ // lib/routing.js only where the page is routed: every one on previews, and on
+ // production only an approved localization (APPROVED_LOCALIZATIONS, empty
+ // until the owner approves; its English tool must also be APPROVED).
++import { isProductionBuild } from '../../deploy-env.js';
+ 
+ export const APPROVED_LOCALIZATIONS = [];
+ 
+@@ -24,7 +25,8 @@ export const LOCALIZED_TOOLKIT_TOOL_SLUGS = { de: ['spritkostenrechner'], pl: ['
+ // slug, so approvals are also listed here by localized slug.
+ export const APPROVED_LOCALIZED_SLUGS = [];
+ 
+-const previewOn = (env) => env.VERCEL_ENV !== 'production' && env.LIVDAR_ENGINE_PREVIEW !== '0';
++// lib/deploy-env.js has no imports, so the edge bundle stays flat.
++const previewOn = (env) => !isProductionBuild(env) && env.LIVDAR_ENGINE_PREVIEW !== '0';
+ 
+ // Languages with localized Toolkit pages. The edge checks only the language on
+ // previews (the page itself answers 404 for an unknown slug), so the
+diff --git a/lib/tools-engine/routing.js b/lib/tools-engine/routing.js
+index 15c2d96..c6ab348 100644
+--- a/lib/tools-engine/routing.js
++++ b/lib/tools-engine/routing.js
+@@ -1,6 +1,6 @@
+ // Which engine tools get a route.
+ //
+-// Production (VERCEL_ENV=production) routes only APPROVED tools; there are
++// Production (LIVDAR_DEPLOY_ENV or VERCEL_ENV = production) routes only APPROVED tools; there are
+ // none today, so the production Toolkit is unchanged byte for byte. Every
+ // other build (Vercel previews, local) also routes HOLD and BLOCKED tools so
+ // they can be reviewed, always with noindex and never in the sitemap or the
+@@ -8,7 +8,11 @@
+ 
+ import { PAGE_TOOLS } from './tools.js';
+ 
+-export const isProductionBuild = (env = process.env) => env.VERCEL_ENV === 'production';
++// Provider-neutral (lib/deploy-env.js): LIVDAR_DEPLOY_ENV, else VERCEL_ENV. On Vercel this is
++// exactly the old `VERCEL_ENV === 'production'`; on a Cloudflare/static export it is the
++// LIVDAR_DEPLOY_ENV the export sets, so APPROVED tools are indexable and HOLD/BLOCKED unrouted.
++import { isProductionBuild as isProductionDeploy } from '../deploy-env.js';
++export const isProductionBuild = (env = process.env) => isProductionDeploy(env);
+ export const previewRoutesOn = (env = process.env) => !isProductionBuild(env) && env.LIVDAR_ENGINE_PREVIEW !== '0';
+ 
+ export function routedEngineTools(env = process.env) {

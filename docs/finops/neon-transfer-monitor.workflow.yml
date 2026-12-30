@@ -1,0 +1,39 @@
+# TEMPLATE: do not enable in Tradeappo/Livdar-eSim (public repo: Actions logs are public).
+# Copy to .github/workflows/finops-neon-transfer.yml in the PRIVATE repository
+# Tradeappo/seo-data, together with scripts/finops/neon-transfer-monitor.mjs.
+#
+# What it does: reads every Neon project's public network transfer and compute (CU-hours)
+# for the current billing period (one metadata request per 400 projects; it never connects to
+# a database) and fails the run, which emails the owner, when a project has used 80 % of its
+# monthly transfer or CU-hours, or is on course to exceed either. Free plan projects are
+# suspended until the next period once they pass a limit, so the alert has to come early.
+#
+# Secrets (private repo): NEON_API_KEY, a personal API key of the owner (read access is
+# enough). Optional variable NEON_ORG_IDS: comma separated org ids, when projects live in
+# more than one Neon organization (Vercel-managed organizations included).
+# Cost: one standard-runner job of under a minute, twice a day, on the plan's included
+# Actions minutes (about 30 minutes a month).
+name: finops-neon-transfer
+on:
+  schedule: [{ cron: '41 5,17 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: finops-neon-transfer, cancel-in-progress: true }
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false, fetch-depth: 1, sparse-checkout: scripts/finops }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24 }
+      - name: Check Neon transfer (exit 2 = alert, which fails the run and emails the owner)
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_ORG_IDS: ${{ vars.NEON_ORG_IDS }}
+        run: node scripts/finops/neon-transfer-monitor.mjs ${NEON_ORG_IDS:+--org "$NEON_ORG_IDS"} --out finops
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: finops-neon-transfer, path: finops/, retention-days: 30 }

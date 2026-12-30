@@ -12,6 +12,15 @@ KIND="${1:?usage: build-livdar-site.sh staging|production}"
 case "$KIND" in staging|production) ;; *) echo "kind must be staging or production" >&2; exit 2;; esac
 cd "$(dirname "$0")/../.."
 
+# NEXT_PUBLIC_* values are inlined at build time. Vercel injects them from the project settings;
+# here they must be in the build environment, or a production Worker would ship without the
+# canonical site URL, GTM and Clarity (pages would still render, so nothing else would catch it).
+if [ "$KIND" = production ]; then
+  for v in NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GTM_ID NEXT_PUBLIC_CLARITY_ID; do
+    if [ -z "${!v:-}" ]; then echo "FAIL $v is not set for the production build" >&2; exit 2; fi
+  done
+fi
+
 OPENNEXT_VERSION=1.21.0
 WRANGLER_VERSION=4.176.0
 [ -d node_modules ] || npm ci
