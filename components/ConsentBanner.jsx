@@ -65,7 +65,9 @@ export default function ConsentBanner({ strings }) {
             {strings.consentAccept}
           </button>
         )}
-        <button type="button" className="btn btn-ghost" onClick={() => decide({ statistics: false, marketing: false })}>
+        {/* Refusing must be as easy and as visible as accepting (EDPB Guidelines 03/2022 and
+            the Cookie Banner Taskforce report): same button style as "Accept all". */}
+        <button type="button" className="btn btn-primary" onClick={() => decide({ statistics: false, marketing: false })}>
           {strings.consentReject}
         </button>
         {state === 'ask' ? (
