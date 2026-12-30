@@ -8,6 +8,7 @@ import { atlasSchema } from '../../lib/atlas/schema.js';
 import { breadcrumbTrail } from '../../lib/atlas/crumb-root.js';
 import { AtlasCtaPair } from './AtlasCta.jsx';
 import AtlasTool from './AtlasTool.jsx';
+import ClimateChart from './ClimateChart.jsx';
 import { toolUi, inputTerm, cardUi, verdictLabel } from '../../lib/atlas/content/terms.js';
 import { STATES } from '../../lib/atlas/tool-verdict.js';
 import { atlasParams } from '../../lib/analytics.js';
@@ -107,6 +108,7 @@ export default function AtlasPage({ model, alternatePaths }) {
             <section key={s.id || si} className="atlas-section">
               {s.heading ? <h2>{s.heading}</h2> : null}
               {s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+              {si === 0 ? <ClimateChart chart={model.chart} /> : null}
             </section>
           ))}
           {model.table ? (
