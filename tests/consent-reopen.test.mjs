@@ -115,7 +115,7 @@ test('the policies name the link and no longer send people to their browser sett
       for (const re of OLD[locale]) assert.doesNotMatch(text, re, locale);
     }
     assert.match(privacy, SAYS_RELOAD[locale]);
-    for (const name of ['Neon', 'Resend', 'Formspree', 'Microsoft', 'Travelpayouts', 'livdar_media', 'livdar_session']) {
+    for (const name of ['Neon', 'Resend', 'Formspree', 'Microsoft', 'livdar_media', 'livdar_session']) {
       assert.ok((privacy + cookies).includes(name), locale + ' no longer names ' + name);
     }
   }

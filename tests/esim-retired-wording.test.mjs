@@ -141,10 +141,10 @@ test('privacy and cookie policies describe strict consent loading and no future 
 });
 
 // QA of #108: Clarity ships with a configured id and loads only after statistics consent
-// (lib/clarity-consent.js), and the livdar.com Worker loads a Travelpayouts affiliate
-// script only with marketing consent. The policies must not call Clarity inactive or say
-// the marketing category is unused, and must name both recipients with their consent gate.
-test('privacy and cookie policies describe active Clarity and the Travelpayouts marketing script', async () => {
+// (lib/clarity-consent.js), and no marketing script loads since the livdar.com Worker
+// stopped adding the affiliate one. The policies must not call Clarity inactive, must name
+// it with its consent gate and must not name a marketing recipient that no longer exists.
+test('privacy and cookie policies describe active Clarity and no marketing script', async () => {
   const legalOf = async (l) => (await import('../lib/content/' + l + '/legal.js')).legal;
   const { PROCESSING } = await import('../lib/content/legal.js');
   const FALSE_CLAIMS = {
@@ -159,21 +159,21 @@ test('privacy and cookie policies describe active Clarity and the Travelpayouts 
   const REQUIRED = {
     en: [/Microsoft Clarity is active\. Its script loads only after you allow statistics cookies/,
       /Microsoft, as the provider of Clarity, only if you allow statistics cookies/,
-      /Travelpayouts, a travel affiliate partner, only if you allow marketing cookies/,
-      /Without marketing consent it does not load/, /We do not sell your data/,
+      /No marketing tool is active on this site at the moment/, /We do not sell your data/,
       /nothing about the click is sent to Google/],
     de: [/Microsoft Clarity ist aktiv\. Das Skript lädt erst, nachdem Sie Statistik erlaubt haben/,
       /Microsoft als Anbieter von Clarity, nur wenn Sie Statistik erlauben/,
-      /Travelpayouts, ein Reise-Affiliate-Partner/, /Ohne Einwilligung in Marketing lädt es nicht/,
+      /Zurzeit ist auf dieser Seite kein Marketingwerkzeug aktiv/,
       /Wir verkaufen Ihre Daten nicht/, /nichts über den Klick an Google gesendet/],
     ro: [/Microsoft Clarity este activ\. Scriptul se încarcă doar după ce permiți cookie-urile de statistică/,
       /Microsoft, ca furnizor de Clarity, doar dacă permiți cookie-urile de statistică/,
-      /Travelpayouts, un partener de afiliere pentru călătorii/, /Fără acordul tău pentru marketing nu se încarcă/,
+      /pe acest site nu este activ niciun instrument de marketing/,
       /Nu vindem datele tale/, /nu se trimite către Google nimic despre clic/, /o politică scurtă/],
   };
   for (const l of ['en', 'de', 'ro']) {
     const legal = await legalOf(l);
     const text = JSON.stringify({ privacy: legal.privacy, cookies: legal.cookies });
+    assert.doesNotMatch(text, /travelpayouts/i, l);
     for (const re of FALSE_CLAIMS[l]) assert.ok(!re.test(text), l + ' legal text still contains: ' + re);
     for (const re of REQUIRED[l]) assert.match(text, re, l + ' legal text is missing: ' + re);
   }
