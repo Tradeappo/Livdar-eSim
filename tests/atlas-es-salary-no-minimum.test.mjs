@@ -158,7 +158,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '001': '87d0374c0ec2301422df5c5ab916d9b6fa73e781a9cd2bcd3fda18bd5701af82',
+  '001': 'd14846f9d59d0fcab63090d97cbd57ada09cc729f559e00653f8aaa8e3ffa4d6',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
@@ -167,7 +167,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '002': 'fb73669153769ec7549e527f32d3b585bfe726a7509c62aa1da23f02db26f88c',
+  '002': '9bdf60c2434898f366b323679ced6d549475357b4cddfe035d3c0eaf3cee298d',
 };
 
 for (const c of ['001', '002']) {

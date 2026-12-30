@@ -60,7 +60,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '001': '78bb5fb0713860d2ffc416c8ac609fcf7ff05532f00b66c43e37c1b6ed498dc4',
+  '001': 'ba0838d41f0cf9815b42fc2d4a4b5ccf4fbe6c77266f54d3e9a5852b20692a51',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -73,7 +73,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '002': '058bf01c56a0205b5bc1fa86bb8a663048be29075a6f47c78f9899d36fb9cf9b',
+  '002': '433aecd305ab3c2807d97e81163df4cd0a0462fb39152090b7cf0b2a1b6556da',
 };
 
 for (const c of COHORTS) {

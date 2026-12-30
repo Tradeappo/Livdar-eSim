@@ -62,3 +62,14 @@ test('no other stored page changed', () => {
   for (const p of pages) if (!fixed.has(p.path)) h.update(JSON.stringify(p) + '\n');
   assert.equal(h.digest('hex'), 'f59f584580e3d45912f2cd6b92180da3409a508a49cfbb8dd9650141c2d604b6');
 });
+
+test('the country finders on the ratio open with an answer and count comfortable months', () => {
+  const finders = pages.filter((p) => fixed.has(p.path) && p.tool?.mode === 'filter' && p.tool.unit === 'ratio-us-1');
+  assert.equal(finders.length, 4);
+  for (const p of finders) {
+    const rows = p.tool.rows;
+    const level = Math.round(rows[Math.floor(rows.length / 2)].value * 20) / 20;
+    assert.ok(rows.filter((r) => r.value <= level && (r.comfortable == null || r.comfortable >= 6)).length >= 12, p.path);
+    assert.ok(new Set(rows.map((r) => r.comfortable)).size > 5, p.path + ' has the same number of months everywhere');
+  }
+});

@@ -121,5 +121,5 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  assert.equal(h.digest('hex'), 'f41e8eb35f52352aa2fee809c33b168fe7ccc4bb6578f4d1a32296e9f2b27a4c');
+  assert.equal(h.digest('hex'), '4408e97bf7992e3538f8964a870ed59d0a73b9137498a1f8be3412c424842b1b');
 });

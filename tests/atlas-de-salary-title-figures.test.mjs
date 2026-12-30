@@ -86,7 +86,7 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // table and the basket spread sentence of the country cost of living pages changed
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-const FROZEN = '8255a3ceb1cd44514924aaf47c1ad82186b28df1536fab717307b4718744054a';
+const FROZEN = '1c6595b95121e096bd012cb5a8b4c14be670af806e606dd7354da17de774d150';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

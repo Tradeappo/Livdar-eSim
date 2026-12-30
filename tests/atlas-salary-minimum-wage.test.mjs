@@ -115,7 +115,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '001': '126fc1cd2c5d19cd2160301264090ef69874ebf6f5e0ed4884e884968cb0ab70',
+  '001': '8dfcef2f7b50508f2500a46882e5b84eb41b666298bcc50b2453faed20cc3701',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
@@ -130,7 +130,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '002': '339af66f9a60bcd9adba6fefdac8a671b2aa743c5bb8f3b2f6b88c190c4380ac',
+  '002': 'c34bb1afa11e7ecdecc9dddce90768aa189b88f8aa9eeaaa63dac2431bfa6742',
 };
 
 for (const c of ['001', '002']) {
