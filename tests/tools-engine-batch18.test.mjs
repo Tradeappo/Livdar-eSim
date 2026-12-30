@@ -119,3 +119,28 @@ test('batch 18 tools: HOLD, regulated, quality gate, sources, currency, simulati
   assert.equal(late.inputs.find((f) => f.name === 'refRatePct').required, false, 'the snapshot rate can be overridden');
   assert.equal(runTool(late, { ...resolveDefaults(late, { today: '2026-12-19' }), refRatePct: 4 }).values.ratePct, 12);
 });
+
+test('late payment interest: the reference rate follows the dates (legal review, 30 December 2026)', () => {
+  // Due 31 October 2026, paid 30 December 2026: the second half 2026 rates, not the 2027 snapshot.
+  const h2 = { amount: 10000, dueDate: '2026-10-31', paidDate: '2026-12-30' };
+  const uk = v(latePaymentInterest({ regime: 'uk', ...h2 }));
+  assert.deepEqual([uk.ratePct, uk.refRatePct, uk.refUsed, uk.interest], [11.75, 3.75, 'refUkH2026', 193.15]);
+  assert.deepEqual([v(latePaymentInterest({ regime: 'eu', ...h2 })).ratePct, v(latePaymentInterest({ regime: 'deB2b', ...h2 })).ratePct], [10.4, 10.52]);
+  // Across 1 January 2027: the EU and Germany split by half year, the UK keeps the rate fixed when the interest started.
+  const across = { amount: 10000, dueDate: '2026-11-30', paidDate: '2027-02-28' };
+  const eu = v(latePaymentInterest({ regime: 'eu', ...across }));
+  assert.deepEqual([eu.refUsed, eu.ratePct, eu.interest], ['refEuSplit', 10.9, 264.52], '31 days at 10.40% plus 59 days at 10.90%');
+  assert.equal(v(latePaymentInterest({ regime: 'deB2b', ...across })).refUsed, 'refDeSplit');
+  const ukA = v(latePaymentInterest({ regime: 'uk', ...across }));
+  assert.deepEqual([ukA.ratePct, ukA.refUsed, ukA.interest], [11.75, 'refUkH2026', 289.73]);
+  // Outside 1 July 2026 to 30 June 2027: the nearest known rate, flagged next to the result and in the assumptions.
+  const out = latePaymentInterest({ regime: 'eu', amount: 10000, dueDate: '2027-05-31', paidDate: '2027-08-29' });
+  assert.equal(out.values.refUsed, 'refEuOutside');
+  assert.ok(out.assumptions.some((a) => a.includes('outside the half years the tool knows')));
+  assert.equal(v(latePaymentInterest({ regime: 'uk', amount: 1000, dueDate: '2026-01-01', paidDate: '2026-01-31' })).refUsed, 'refUkOutside');
+  // A rate the reader enters applies to the whole delay.
+  assert.equal(v(latePaymentInterest({ regime: 'eu', ...across, refRatePct: 3 })).interest, 271.23);
+  // Every reference label the engine can return has a text on the page.
+  const terms = engineToolBySlug('late-payment-interest-calculator').terms;
+  for (const k of ['refEu', 'refDe', 'refUk', 'refOwn', 'refEuH2026', 'refDeH2026', 'refUkH2026', 'refEuSplit', 'refDeSplit', 'refEuOutside', 'refDeOutside', 'refUkOutside']) assert.ok(terms[k], k);
+});
