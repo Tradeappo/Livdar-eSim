@@ -97,7 +97,8 @@ const FROZEN = {
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  '001': '35950cf154c044c2d6ada37d0c90333b8256690a4496f9a92a9486a0967b6314',
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  '001': '653b45a5b0b2ccef8b766c372e43878d676dab5ca68d9dc4c8fa209309bd956e',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
@@ -111,7 +112,8 @@ const FROZEN = {
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  '002': 'b634a3543dcda2517118fd5dff4fd38a07f39ccbbc8c4cc45a1ae6b913f18f95',
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  '002': '8a2efb8f366572d62dc284752fe69e29cc9afe4c8fae467b44de9f7201e8be10',
 };
 
 for (const c of ['001', '002']) {

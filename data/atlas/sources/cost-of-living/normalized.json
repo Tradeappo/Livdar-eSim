@@ -8,17 +8,17 @@
    "dataset": "prc_ppp_ind_1",
    "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
    "attribution": "Source: Eurostat, prc_ppp_ind_1",
-   "parsed": 510,
+   "parsed": 504,
    "unmappedGeographies": [],
    "quality": {
-    "records": 510,
-    "passed": 510,
+    "records": 504,
+    "passed": 504,
     "failed": 0,
     "byGate": {},
     "rejected": [],
     "ready": true
    },
-   "entities": 39,
+   "entities": 36,
    "measures": [
     "A01",
     "A0101",
@@ -104,8 +104,8 @@
   "countries": 199,
   "cities": 0,
   "fullBasket": 36,
-  "headlineOnly": 3,
-  "ratioOnly": 160,
+  "headlineOnly": 0,
+  "ratioOnly": 163,
   "cityLevel": "NOT_AVAILABLE",
   "cityLevelWhy": "No openly licensed city level consumer price index exists across the priority destinations. Eurostat is national. The city families stay blocked on this source until a licensed city series exists, and no value is invented to fill the gap."
  },
@@ -8434,78 +8434,6 @@
     "World Bank"
    ]
   },
-  "GB": {
-   "iso2": "GB",
-   "measures": {
-    "GDP": {
-     "value": 124.2,
-     "unit": "index-eu27-100",
-     "source": "Eurostat",
-     "sourceRef": "prc_ppp_ind_1",
-     "entity": "GB",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
-     "derivation": null,
-     "note": null,
-     "measure": "GDP",
-     "providerGeo": "UK"
-    },
-    "A01": {
-     "value": 128.2,
-     "unit": "index-eu27-100",
-     "source": "Eurostat",
-     "sourceRef": "prc_ppp_ind_1",
-     "entity": "GB",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
-     "derivation": null,
-     "note": null,
-     "measure": "A01",
-     "providerGeo": "UK"
-    },
-    "PRICE_LEVEL": {
-     "value": 0.8916,
-     "unit": "ratio-us-1",
-     "source": "World Bank",
-     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
-     "entity": "GB",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official-derived",
-     "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
-     "note": null,
-     "measure": "PRICE_LEVEL",
-     "providerGeo": "GBR"
-    }
-   },
-   "headlineMeasure": "A01",
-   "basketDepth": 0,
-   "annualInflationPercent": null,
-   "annualInflationPeriod": null,
-   "annualInflationDataset": null,
-   "drift": {
-    "years": 0.96,
-    "driftPercent": null,
-    "materiallyStale": null,
-    "note": "no inflation series for this country"
-   },
-   "coverage": "headline-only",
-   "sources": [
-    "Eurostat",
-    "World Bank"
-   ]
-  },
   "BA": {
    "iso2": "BA",
    "measures": {
@@ -10157,150 +10085,6 @@
     "note": null
    },
    "coverage": "full-basket",
-   "sources": [
-    "Eurostat",
-    "World Bank"
-   ]
-  },
-  "US": {
-   "iso2": "US",
-   "measures": {
-    "GDP": {
-     "value": 139,
-     "unit": "index-eu27-100",
-     "source": "Eurostat",
-     "sourceRef": "prc_ppp_ind_1",
-     "entity": "US",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
-     "derivation": null,
-     "note": null,
-     "measure": "GDP",
-     "providerGeo": "US"
-    },
-    "A01": {
-     "value": 143.4,
-     "unit": "index-eu27-100",
-     "source": "Eurostat",
-     "sourceRef": "prc_ppp_ind_1",
-     "entity": "US",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
-     "derivation": null,
-     "note": null,
-     "measure": "A01",
-     "providerGeo": "US"
-    },
-    "PRICE_LEVEL": {
-     "value": 1,
-     "unit": "ratio-us-1",
-     "source": "World Bank",
-     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
-     "entity": "US",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official-derived",
-     "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
-     "note": null,
-     "measure": "PRICE_LEVEL",
-     "providerGeo": "USA"
-    }
-   },
-   "headlineMeasure": "A01",
-   "basketDepth": 0,
-   "annualInflationPercent": null,
-   "annualInflationPeriod": null,
-   "annualInflationDataset": null,
-   "drift": {
-    "years": 0.96,
-    "driftPercent": null,
-    "materiallyStale": null,
-    "note": "no inflation series for this country"
-   },
-   "coverage": "headline-only",
-   "sources": [
-    "Eurostat",
-    "World Bank"
-   ]
-  },
-  "JP": {
-   "iso2": "JP",
-   "measures": {
-    "GDP": {
-     "value": 90.2,
-     "unit": "index-eu27-100",
-     "source": "Eurostat",
-     "sourceRef": "prc_ppp_ind_1",
-     "entity": "JP",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
-     "derivation": null,
-     "note": null,
-     "measure": "GDP",
-     "providerGeo": "JP"
-    },
-    "A01": {
-     "value": 88.8,
-     "unit": "index-eu27-100",
-     "source": "Eurostat",
-     "sourceRef": "prc_ppp_ind_1",
-     "entity": "JP",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
-     "derivation": null,
-     "note": null,
-     "measure": "A01",
-     "providerGeo": "JP"
-    },
-    "PRICE_LEVEL": {
-     "value": 0.6487,
-     "unit": "ratio-us-1",
-     "source": "World Bank",
-     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
-     "entity": "JP",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-15",
-     "confidence": "official-derived",
-     "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
-     "note": null,
-     "measure": "PRICE_LEVEL",
-     "providerGeo": "JPN"
-    }
-   },
-   "headlineMeasure": "A01",
-   "basketDepth": 0,
-   "annualInflationPercent": null,
-   "annualInflationPeriod": null,
-   "annualInflationDataset": null,
-   "drift": {
-    "years": 0.96,
-    "driftPercent": null,
-    "materiallyStale": null,
-    "note": "no inflation series for this country"
-   },
-   "coverage": "headline-only",
    "sources": [
     "Eurostat",
     "World Bank"
@@ -12230,6 +12014,43 @@
     "World Bank"
    ]
   },
+  "GB": {
+   "iso2": "GB",
+   "measures": {
+    "PRICE_LEVEL": {
+     "value": 0.8916,
+     "unit": "ratio-us-1",
+     "source": "World Bank",
+     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
+     "entity": "GB",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-15",
+     "confidence": "official-derived",
+     "licence": "CC BY 4.0",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
+     "note": null,
+     "measure": "PRICE_LEVEL",
+     "providerGeo": "GBR"
+    }
+   },
+   "headlineMeasure": "PRICE_LEVEL",
+   "basketDepth": 0,
+   "annualInflationPercent": null,
+   "annualInflationPeriod": null,
+   "annualInflationDataset": null,
+   "drift": {
+    "years": 0.96,
+    "driftPercent": null,
+    "materiallyStale": null,
+    "note": "no inflation series for this country"
+   },
+   "coverage": "ratio-only",
+   "sources": [
+    "World Bank"
+   ]
+  },
   "GE": {
    "iso2": "GE",
    "measures": {
@@ -12915,6 +12736,43 @@
      "note": null,
      "measure": "PRICE_LEVEL",
      "providerGeo": "JOR"
+    }
+   },
+   "headlineMeasure": "PRICE_LEVEL",
+   "basketDepth": 0,
+   "annualInflationPercent": null,
+   "annualInflationPeriod": null,
+   "annualInflationDataset": null,
+   "drift": {
+    "years": 0.96,
+    "driftPercent": null,
+    "materiallyStale": null,
+    "note": "no inflation series for this country"
+   },
+   "coverage": "ratio-only",
+   "sources": [
+    "World Bank"
+   ]
+  },
+  "JP": {
+   "iso2": "JP",
+   "measures": {
+    "PRICE_LEVEL": {
+     "value": 0.6487,
+     "unit": "ratio-us-1",
+     "source": "World Bank",
+     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
+     "entity": "JP",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-15",
+     "confidence": "official-derived",
+     "licence": "CC BY 4.0",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
+     "note": null,
+     "measure": "PRICE_LEVEL",
+     "providerGeo": "JPN"
     }
    },
    "headlineMeasure": "PRICE_LEVEL",
@@ -15801,6 +15659,43 @@
      "note": null,
      "measure": "PRICE_LEVEL",
      "providerGeo": "URY"
+    }
+   },
+   "headlineMeasure": "PRICE_LEVEL",
+   "basketDepth": 0,
+   "annualInflationPercent": null,
+   "annualInflationPeriod": null,
+   "annualInflationDataset": null,
+   "drift": {
+    "years": 0.96,
+    "driftPercent": null,
+    "materiallyStale": null,
+    "note": "no inflation series for this country"
+   },
+   "coverage": "ratio-only",
+   "sources": [
+    "World Bank"
+   ]
+  },
+  "US": {
+   "iso2": "US",
+   "measures": {
+    "PRICE_LEVEL": {
+     "value": 1,
+     "unit": "ratio-us-1",
+     "source": "World Bank",
+     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
+     "entity": "US",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-15",
+     "confidence": "official-derived",
+     "licence": "CC BY 4.0",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
+     "note": null,
+     "measure": "PRICE_LEVEL",
+     "providerGeo": "USA"
     }
    },
    "headlineMeasure": "PRICE_LEVEL",

@@ -37748,7 +37748,7 @@
    "paragraphs": [
     "Wohin auswandern rechnet hier auf Eurostat + World Bank + NASA POWER. Die Eingaben stehen offen, die Annahmen sind aufgeschrieben, und das Ergebnis ist eine Spanne statt einer einzelnen Zahl, wo die zugrunde liegenden Daten nur eine Spanne hergeben.",
     "Die Frage ist, in welches Land man gehen soll, eingegrenzt auf die zwei Dinge, für die es gemessene Daten gibt: was das tägliche Leben dort kostet und was das Wetter Monat für Monat tatsächlich tut. Das Preisniveau deckt hundertneunundneunzig Länder auf zwei veröffentlichten Skalen ab, die Monatsmittel fünfundfünfzig Städte über zwanzig Jahre, und der Filter nennt, welche der beiden er für welche Antwort benutzt hat. Was er nicht tut, ist zu entscheiden, ob Sie dürfen. Eine Visumsregel und eine Internetgeschwindigkeit würden die Auswahl stärker verändern als beide Filter hier, keiner der beiden Datensätze ist gebaut, und ein Werkzeug, das ein Land still nach einer Regel bewertet, die es nie gelesen hat, wäre schlechter als eines, das sagt, dass diese Frage offen bleibt.",
-    "Rechenbeispiel: von 39 Ländern im Bestand liegen 24 unter dem Preisniveau des EU-Durchschnitts. Genau solche Filter wendet der Abgleich an, und er gibt nie ein Land zurück, das die Quelle nicht erfasst.",
+    "Rechenbeispiel: von 36 Ländern im Bestand liegen 23 unter dem Preisniveau des EU-Durchschnitts. Genau solche Filter wendet der Abgleich an, und er gibt nie ein Land zurück, das die Quelle nicht erfasst.",
     "Erfasst werden 199 Länder, genau der Bestand der Quelle und kein Land mehr.",
     "Die Werte hinter diesem Rechner beschreiben das Jahr 2025 und ändern sich, wenn Eurostat + World Bank + NASA POWER neu veröffentlicht, nicht wenn diese Seite bearbeitet wird. Deshalb steht das Jahr neben jedem Wert und nicht im Kleingedruckten: ein Rechner, dessen Daten ein Jahr alt sind und der das sagt, ist nützlicher als einer, der aktuell aussieht und es nicht ist."
    ],
@@ -38002,13 +38002,6 @@
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "Japan",
-      "value": 88.8,
-      "net": null,
-      "comfortable": 0
-     },
-     {
       "iso2": "SI",
       "name": "Slowenien",
       "value": 91.1,
@@ -38093,13 +38086,6 @@
       "comfortable": null
      },
      {
-      "iso2": "GB",
-      "name": "Vereinigtes Königreich",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
       "iso2": "SE",
       "name": "Schweden",
       "value": 128.4,
@@ -38126,13 +38112,6 @@
       "value": 140.2,
       "net": 3786,
       "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "Vereinigte Staaten",
-      "value": 143.4,
-      "net": null,
-      "comfortable": 0
      },
      {
       "iso2": "LU",
@@ -38279,7 +38258,7 @@
      "paragraphs": [
       "Wohin auswandern rechnet hier auf Eurostat + World Bank + NASA POWER. Die Eingaben stehen offen, die Annahmen sind aufgeschrieben, und das Ergebnis ist eine Spanne statt einer einzelnen Zahl, wo die zugrunde liegenden Daten nur eine Spanne hergeben.",
       "Die Frage ist, in welches Land man gehen soll, eingegrenzt auf die zwei Dinge, für die es gemessene Daten gibt: was das tägliche Leben dort kostet und was das Wetter Monat für Monat tatsächlich tut. Das Preisniveau deckt hundertneunundneunzig Länder auf zwei veröffentlichten Skalen ab, die Monatsmittel fünfundfünfzig Städte über zwanzig Jahre, und der Filter nennt, welche der beiden er für welche Antwort benutzt hat. Was er nicht tut, ist zu entscheiden, ob Sie dürfen. Eine Visumsregel und eine Internetgeschwindigkeit würden die Auswahl stärker verändern als beide Filter hier, keiner der beiden Datensätze ist gebaut, und ein Werkzeug, das ein Land still nach einer Regel bewertet, die es nie gelesen hat, wäre schlechter als eines, das sagt, dass diese Frage offen bleibt.",
-      "Rechenbeispiel: von 39 Ländern im Bestand liegen 24 unter dem Preisniveau des EU-Durchschnitts. Genau solche Filter wendet der Abgleich an, und er gibt nie ein Land zurück, das die Quelle nicht erfasst.",
+      "Rechenbeispiel: von 36 Ländern im Bestand liegen 23 unter dem Preisniveau des EU-Durchschnitts. Genau solche Filter wendet der Abgleich an, und er gibt nie ein Land zurück, das die Quelle nicht erfasst.",
       "Erfasst werden 199 Länder, genau der Bestand der Quelle und kein Land mehr.",
       "Die Werte hinter diesem Rechner beschreiben das Jahr 2025 und ändern sich, wenn Eurostat + World Bank + NASA POWER neu veröffentlicht, nicht wenn diese Seite bearbeitet wird. Deshalb steht das Jahr neben jedem Wert und nicht im Kleingedruckten: ein Rechner, dessen Daten ein Jahr alt sind und der das sagt, ist nützlicher als einer, der aktuell aussieht und es nicht ist."
      ]
@@ -57850,11 +57829,11 @@
   {
    "h1": "Lebenshaltungskosten usa",
    "title": "Lebenshaltungskosten usa: was das Preisniveau wirklich aussagt",
-   "description": "Was Vereinigte Staaten kostet, gemessen statt geschätzt: Das Preisniveau liegt bei 143,4 für das Jahr 2025, mit allen Warengruppen und der Quelle hinter jeder Zahl.",
+   "description": "Preisniveau der USA, gemessen statt geschätzt: Deutschland liegt auf der Skala der Weltbank (USA = 1) für 2025 bei 0,8, die Preise liegen dort also rund 20 Prozent niedriger.",
    "facts": [
     {
-     "label": "Tatsächlicher Individualverbrauch (Waren und Dienstleistungen, die Haushalte nutzen, unabhängig davon, wer zahlt)",
-     "value": "143,4 Index, EU-Durchschnitt = 100"
+     "label": "Preisniveau der Gesamtwirtschaft",
+     "value": "1 Verhältnis, USA = 1"
     },
     {
      "label": "Jahr",
@@ -57862,40 +57841,26 @@
     },
     {
      "label": "Quelle",
-     "value": "Eurostat"
+     "value": "World Bank"
     }
    ],
    "paragraphs": [
-    "Die Vereinigten Staaten hat ein Preisniveau von 143,4, wobei der Durchschnitt der Europäischen Union bei 100 liegt, gemessen für 2025. Ein Warenkorb kostet dort rund 43 Prozent mehr als im Unionsdurchschnitt.",
-    "Für dieses Land wird nur das Gesamtpreisniveau veröffentlicht. Die Aufschlüsselung in zwölf Gruppen gibt es für die Mitgliedstaaten der Europäischen Union und für dieses Land nicht, und nichts hier füllt diese Lücke mit einer Schätzung.",
+    "Die Vereinigten Staaten sind der Bezugspunkt dieser Skala, ihr Preisniveau ist also 1, gemessen für 2025. Deutschland liegt auf derselben Skala bei 0,802: Waren und Dienstleistungen kosten dort etwa 20 Prozent weniger als in den Vereinigten Staaten.",
+    "Dieses Land wird über das Verhältnis der Weltbank erfasst und nicht über den europäischen Preisniveauindex. Das ist ein gröberes Maß auf einer anderen Skala und lässt sich mit einem Wert auf dem europäischen Index nicht vergleichen.",
     "Für die Vereinigten Staaten gibt es in dieser Quelle keine jährliche Inflationsreihe. Wie weit sich der Wert seit der Erhebung verschoben hat, lässt sich hier also nicht sagen.",
-    "Die Vereinigten Staaten liegt auf Platz 36 der 39 Länder, die diese Quelle auf derselben Skala misst, und damit in der teureren Hälfte dieser Gruppe.",
-    "Auf derselben Skala liegt es zwischen Dänemark mit 140,2 und Luxemburg mit 148. Das ist die Gesellschaft, in die Platz 36 von 39 es tatsächlich stellt.",
-    "Direkt vergleichbar mit 38 weiteren Ländern auf derselben Skala.",
+    "Die Vereinigten Staaten liegt auf Platz 191 der 199 Länder, die diese Quelle auf derselben Skala misst, und damit in der teureren Hälfte dieser Gruppe.",
+    "Auf derselben Skala liegt es zwischen Turks- und Caicosinseln mit 0,987 und Israel mit 1,01. Das ist die Gesellschaft, in die Platz 191 von 199 es tatsächlich stellt.",
+    "Direkt vergleichbar mit 198 weiteren Ländern auf derselben Skala.",
     "Ein Preisniveau ist kein Budget. Es vergleicht einen genormten Warenkorb zwischen Ländern und weiß nichts davon, was Sie verdienen, wie weit Hauptstadt und Kleinstadt auseinanderliegen oder was ein Zuziehender für Miete zahlt im Unterschied zu einem langjährigen Mieter. Lesen Sie es als Ausgangspunkt für einen Vergleich und nicht als Zahl, mit der sich planen lässt."
    ],
    "table": {
-    "caption": "Tatsächlicher Individualverbrauch (Waren und Dienstleistungen, die Haushalte nutzen, unabhängig davon, wer zahlt)",
+    "caption": "Preisniveau der Gesamtwirtschaft",
     "head": [
      "Kennzahl",
      "Wert",
      "Jahr"
     ],
     "rows": [
-     {
-      "cells": [
-       "Preisniveau der Gesamtwirtschaft",
-       "139",
-       "2025"
-      ]
-     },
-     {
-      "cells": [
-       "Tatsächlicher Individualverbrauch (Waren und Dienstleistungen, die Haushalte nutzen, unabhängig davon, wer zahlt)",
-       "143,4",
-       "2025"
-      ]
-     },
      {
       "cells": [
        "Preisniveau der Gesamtwirtschaft",
@@ -57908,7 +57873,7 @@
    "faq": [
     {
      "q": "die Vereinigten Staaten: ist das Leben dort teuer?",
-     "a": "Gemessen an der Bezugsgröße dieser Zahl liegt das Preisniveau bei 143,4 für 2025. Mehr lässt sich hier ehrlich nicht sagen, denn ein Preisniveau beschreibt einen Warenkorb und nicht Ihr Leben."
+     "a": "Gemessen an der Bezugsgröße dieser Zahl liegt das Preisniveau bei 1 für 2025. Mehr lässt sich hier ehrlich nicht sagen, denn ein Preisniveau beschreibt einen Warenkorb und nicht Ihr Leben."
     },
     {
      "q": "Aus welchem Jahr stammt der Wert?",
@@ -57916,18 +57881,18 @@
     },
     {
      "q": "Kann ich das mit einem anderen Land vergleichen?",
-     "a": "Nur mit Ländern auf derselben Skala. Dieser Wert ist als Index, EU-Durchschnitt = 100 angegeben, ein Land auf der anderen Skala ist damit ohne eine Umrechnung, die niemand gemessen hat, nicht vergleichbar."
+     "a": "Nur mit Ländern auf derselben Skala. Dieser Wert ist als Verhältnis, USA = 1 angegeben, ein Land auf der anderen Skala ist damit ohne eine Umrechnung, die niemand gemessen hat, nicht vergleichbar."
     }
    ],
    "sources": [
     {
-     "source": "Eurostat",
-     "dataset": "prc_ppp_ind_1",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "source": "World Bank",
+     "dataset": "PA.NUS.PPP over PA.NUS.FCRF",
+     "licence": "CC BY 4.0",
      "observedAt": "2025",
-     "confidence": "official",
-     "derivation": null,
-     "attribution": "Eurostat, prc_ppp_ind_1 (Eurostat reuse policy, commercial reuse permitted with attribution)"
+     "confidence": "official-derived",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
+     "attribution": "World Bank, PA.NUS.PPP over PA.NUS.FCRF (CC BY 4.0)"
     }
    ],
    "schemaType": "Dataset",
@@ -58024,12 +57989,12 @@
     {
      "heading": null,
      "paragraphs": [
-      "Die Vereinigten Staaten hat ein Preisniveau von 143,4, wobei der Durchschnitt der Europäischen Union bei 100 liegt, gemessen für 2025. Ein Warenkorb kostet dort rund 43 Prozent mehr als im Unionsdurchschnitt.",
-      "Für dieses Land wird nur das Gesamtpreisniveau veröffentlicht. Die Aufschlüsselung in zwölf Gruppen gibt es für die Mitgliedstaaten der Europäischen Union und für dieses Land nicht, und nichts hier füllt diese Lücke mit einer Schätzung.",
+      "Die Vereinigten Staaten sind der Bezugspunkt dieser Skala, ihr Preisniveau ist also 1, gemessen für 2025. Deutschland liegt auf derselben Skala bei 0,802: Waren und Dienstleistungen kosten dort etwa 20 Prozent weniger als in den Vereinigten Staaten.",
+      "Dieses Land wird über das Verhältnis der Weltbank erfasst und nicht über den europäischen Preisniveauindex. Das ist ein gröberes Maß auf einer anderen Skala und lässt sich mit einem Wert auf dem europäischen Index nicht vergleichen.",
       "Für die Vereinigten Staaten gibt es in dieser Quelle keine jährliche Inflationsreihe. Wie weit sich der Wert seit der Erhebung verschoben hat, lässt sich hier also nicht sagen.",
-      "Die Vereinigten Staaten liegt auf Platz 36 der 39 Länder, die diese Quelle auf derselben Skala misst, und damit in der teureren Hälfte dieser Gruppe.",
-      "Auf derselben Skala liegt es zwischen Dänemark mit 140,2 und Luxemburg mit 148. Das ist die Gesellschaft, in die Platz 36 von 39 es tatsächlich stellt.",
-      "Direkt vergleichbar mit 38 weiteren Ländern auf derselben Skala.",
+      "Die Vereinigten Staaten liegt auf Platz 191 der 199 Länder, die diese Quelle auf derselben Skala misst, und damit in der teureren Hälfte dieser Gruppe.",
+      "Auf derselben Skala liegt es zwischen Turks- und Caicosinseln mit 0,987 und Israel mit 1,01. Das ist die Gesellschaft, in die Platz 191 von 199 es tatsächlich stellt.",
+      "Direkt vergleichbar mit 198 weiteren Ländern auf derselben Skala.",
       "Ein Preisniveau ist kein Budget. Es vergleicht einen genormten Warenkorb zwischen Ländern und weiß nichts davon, was Sie verdienen, wie weit Hauptstadt und Kleinstadt auseinanderliegen oder was ein Zuziehender für Miete zahlt im Unterschied zu einem langjährigen Mieter. Lesen Sie es als Ausgangspunkt für einen Vergleich und nicht als Zahl, mit der sich planen lässt."
      ]
     }
@@ -69978,7 +69943,7 @@
    "paragraphs": [
     "Le calcul se fait ici sur Eurostat + World Bank + NASA POWER. Les entrées sont affichées, les hypothèses sont écrites, et le résultat est une fourchette plutôt qu'un nombre unique partout où les données sous-jacentes ne permettent qu'une fourchette.",
     "La question est de savoir dans quel pays partir, ramenée aux deux choses pour lesquelles il existe des données mesurées : ce que la vie courante y coûte et ce que la météo fait vraiment mois par mois. Le niveau des prix couvre cent quatre vingt dix neuf pays sur deux échelles publiées, les normales mensuelles couvrent cinquante cinq villes sur vingt ans, et le filtre indique laquelle des deux il a utilisée pour chaque réponse. Ce qu'il ne fait pas, c'est décider si vous avez le droit d'y aller. Une règle de visa et un débit internet changeraient la liste plus que les deux filtres présents ici, aucun de ces jeux de données n'est constitué, et un outil qui noterait un pays sur une règle qu'il n'a jamais lue vaudrait moins qu'un outil qui dit que la question reste ouverte.",
-    "Exemple chiffré : sur 39 pays enregistrés, 24 passent sous le niveau des prix moyen de l'Union européenne. C'est le genre de filtre qu'applique le sélecteur, et il ne renvoie jamais un pays que la source ne couvre pas.",
+    "Exemple chiffré : sur 36 pays enregistrés, 23 passent sous le niveau des prix moyen de l'Union européenne. C'est le genre de filtre qu'applique le sélecteur, et il ne renvoie jamais un pays que la source ne couvre pas.",
     "La couverture porte sur 199 pays, exactement ceux que mesure la source et pas un de plus.",
     "Les chiffres derrière cet outil décrivent 2025 et changent quand Eurostat + World Bank + NASA POWER publie, pas quand cette page est modifiée. C'est pourquoi l'année figure à côté de chaque valeur et non en bas de page : un outil dont les données ont un an et qui le dit est plus utile qu'un outil qui a l'air à jour sans l'être."
    ],
@@ -70232,13 +70197,6 @@
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "Japon",
-      "value": 88.8,
-      "net": null,
-      "comfortable": 0
-     },
-     {
       "iso2": "ES",
       "name": "Espagne",
       "value": 91.1,
@@ -70323,13 +70281,6 @@
       "comfortable": null
      },
      {
-      "iso2": "GB",
-      "name": "Royaume-Uni",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
       "iso2": "SE",
       "name": "Suède",
       "value": 128.4,
@@ -70356,13 +70307,6 @@
       "value": 140.2,
       "net": 3786,
       "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "États-Unis",
-      "value": 143.4,
-      "net": null,
-      "comfortable": 0
      },
      {
       "iso2": "LU",
@@ -70509,7 +70453,7 @@
      "paragraphs": [
       "Le calcul se fait ici sur Eurostat + World Bank + NASA POWER. Les entrées sont affichées, les hypothèses sont écrites, et le résultat est une fourchette plutôt qu'un nombre unique partout où les données sous-jacentes ne permettent qu'une fourchette.",
       "La question est de savoir dans quel pays partir, ramenée aux deux choses pour lesquelles il existe des données mesurées : ce que la vie courante y coûte et ce que la météo fait vraiment mois par mois. Le niveau des prix couvre cent quatre vingt dix neuf pays sur deux échelles publiées, les normales mensuelles couvrent cinquante cinq villes sur vingt ans, et le filtre indique laquelle des deux il a utilisée pour chaque réponse. Ce qu'il ne fait pas, c'est décider si vous avez le droit d'y aller. Une règle de visa et un débit internet changeraient la liste plus que les deux filtres présents ici, aucun de ces jeux de données n'est constitué, et un outil qui noterait un pays sur une règle qu'il n'a jamais lue vaudrait moins qu'un outil qui dit que la question reste ouverte.",
-      "Exemple chiffré : sur 39 pays enregistrés, 24 passent sous le niveau des prix moyen de l'Union européenne. C'est le genre de filtre qu'applique le sélecteur, et il ne renvoie jamais un pays que la source ne couvre pas.",
+      "Exemple chiffré : sur 36 pays enregistrés, 23 passent sous le niveau des prix moyen de l'Union européenne. C'est le genre de filtre qu'applique le sélecteur, et il ne renvoie jamais un pays que la source ne couvre pas.",
       "La couverture porte sur 199 pays, exactement ceux que mesure la source et pas un de plus.",
       "Les chiffres derrière cet outil décrivent 2025 et changent quand Eurostat + World Bank + NASA POWER publie, pas quand cette page est modifiée. C'est pourquoi l'année figure à côté de chaque valeur et non en bas de page : un outil dont les données ont un an et qui le dit est plus utile qu'un outil qui a l'air à jour sans l'être."
      ]
@@ -70559,7 +70503,7 @@
    "paragraphs": [
     "Which country should I move to here is computed against Eurostat + World Bank + NASA POWER. The inputs are shown, the assumptions are written down, and the result is a range rather than a single number wherever the underlying data supports only a range.",
     "The question here is which country to move to, narrowed by the two things there is measured data for: what daily life costs there and what the weather actually does month by month. The price level covers a hundred and ninety nine countries on two published scales, the monthly normals cover fifty five cities over twenty years, and the filter says which of the two it used for each answer. What it does not do is decide whether you may go. A visa rule and an internet speed would change the shortlist more than either filter here, neither dataset is built, and a matcher that quietly scored a country on a rule it has never read would be worse than one that tells you the question is still open.",
-    "Worked example: of 39 countries in the store, 24 come in under the European Union average price level. That is the kind of filter the matcher applies, and it never returns a country the source does not cover.",
+    "Worked example: of 36 countries in the store, 23 come in under the European Union average price level. That is the kind of filter the matcher applies, and it never returns a country the source does not cover.",
     "It covers 199 countries, which is exactly the set the source measures and no more.",
     "The figures behind this tool describe 2025 and they change when Eurostat + World Bank + NASA POWER publishes, not when this page is edited. That is why the year appears next to every value rather than in the small print: a tool whose data is a year old and says so is more useful than one that looks current and is not."
    ],
@@ -70687,282 +70631,1402 @@
     "language": "en",
     "home": "US",
     "title": "Which country should I move to",
-    "unit": "index-eu27-100",
+    "unit": "ratio-us-1",
     "scale": {
-     "at": 100,
-     "of": "the European Union average"
+     "at": 1,
+     "of": "the United States"
     },
     "rows": [
      {
+      "iso2": "SS",
+      "name": "South Sudan",
+      "value": 0.0586,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "YE",
+      "name": "Yemen",
+      "value": 0.0691,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NG",
+      "name": "Nigeria",
+      "value": 0.1284,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "EG",
+      "name": "Egypt",
+      "value": 0.1541,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AF",
+      "name": "Afghanistan",
+      "value": 0.1723,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LA",
+      "name": "Laos",
+      "value": 0.227,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BT",
+      "name": "Bhutan",
+      "value": 0.2293,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "IN",
+      "name": "India",
+      "value": 0.2305,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "value": 0.2338,
+      "net": 1204,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PK",
+      "name": "Pakistan",
+      "value": 0.2413,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SL",
+      "name": "Sierra Leone",
+      "value": 0.2421,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NP",
+      "name": "Nepal",
+      "value": 0.2437,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GM",
+      "name": "Gambia",
+      "value": 0.2496,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BD",
+      "name": "Bangladesh",
+      "value": 0.2536,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LK",
+      "name": "Sri Lanka",
+      "value": 0.2693,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RW",
+      "name": "Rwanda",
+      "value": 0.2698,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TJ",
+      "name": "Tajikistan",
+      "value": 0.2764,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TL",
+      "name": "Timor-Leste",
+      "value": 0.2788,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AZ",
+      "name": "Azerbaijan",
+      "value": 0.2838,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ID",
+      "name": "Indonesia",
+      "value": 0.2865,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TZ",
+      "name": "Tanzania",
+      "value": 0.2885,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VN",
+      "name": "Vietnam",
+      "value": 0.2893,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UZ",
+      "name": "Uzbekistan",
+      "value": 0.2918,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TN",
+      "name": "Tunisia",
+      "value": 0.2948,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BY",
+      "name": "Belarus",
+      "value": 0.2961,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ZM",
+      "name": "Zambia",
+      "value": 0.2992,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MG",
+      "name": "Madagascar",
+      "value": 0.3069,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TH",
+      "name": "Thailand",
+      "value": 0.3069,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UA",
+      "name": "Ukraine",
+      "value": 0.3103,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SR",
+      "name": "Suriname",
+      "value": 0.3121,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MR",
+      "name": "Mauritania",
+      "value": 0.3122,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MY",
+      "name": "Malaysia",
+      "value": 0.3163,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RU",
+      "name": "Russia",
+      "value": 0.32,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SY",
+      "name": "Syria",
+      "value": 0.3224,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DZ",
+      "name": "Algeria",
+      "value": 0.3256,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ER",
+      "name": "Eritrea",
+      "value": 0.3276,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SZ",
+      "name": "Eswatini",
+      "value": 0.3279,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GE",
+      "name": "Georgia",
+      "value": 0.3294,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GY",
+      "name": "Guyana",
+      "value": 0.3311,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PH",
+      "name": "Philippines",
+      "value": 0.3316,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KZ",
+      "name": "Kazakhstan",
+      "value": 0.3317,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KG",
+      "name": "Kyrgyzstan",
+      "value": 0.335,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KH",
+      "name": "Cambodia",
+      "value": 0.3362,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KE",
+      "name": "Kenya",
+      "value": 0.3368,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TG",
+      "name": "Togo",
+      "value": 0.3392,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BI",
+      "name": "Burundi",
+      "value": 0.3396,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ML",
+      "name": "Mali",
+      "value": 0.3407,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CM",
+      "name": "Cameroon",
+      "value": 0.3408,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GW",
+      "name": "Guinea-Bissau",
+      "value": 0.3412,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MN",
+      "name": "Mongolia",
+      "value": 0.3418,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NI",
+      "name": "Nicaragua",
+      "value": 0.3418,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LS",
+      "name": "Lesotho",
+      "value": 0.342,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GN",
+      "name": "Guinea",
+      "value": 0.3436,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BJ",
+      "name": "Benin",
+      "value": 0.3443,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CG",
+      "name": "Congo - Brazzaville",
+      "value": 0.3469,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PY",
+      "name": "Paraguay",
+      "value": 0.3482,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BN",
+      "name": "Brunei",
+      "value": 0.3487,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TD",
+      "name": "Chad",
+      "value": 0.3522,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UG",
+      "name": "Uganda",
+      "value": 0.3529,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AO",
+      "name": "Angola",
+      "value": 0.3541,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NE",
+      "name": "Niger",
+      "value": 0.3561,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SN",
+      "name": "Senegal",
+      "value": 0.3578,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MZ",
+      "name": "Mozambique",
+      "value": 0.3703,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CI",
+      "name": "Côte d’Ivoire",
+      "value": 0.3716,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GA",
+      "name": "Gabon",
+      "value": 0.3719,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ET",
+      "name": "Ethiopia",
+      "value": 0.3725,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BF",
+      "name": "Burkina Faso",
+      "value": 0.3736,
+      "net": null,
+      "comfortable": 0
+     },
+     {
       "iso2": "MK",
       "name": "North Macedonia",
-      "value": 49.7,
+      "value": 0.3742,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LB",
+      "name": "Lebanon",
+      "value": 0.3754,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BW",
+      "name": "Botswana",
+      "value": 0.3758,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MM",
+      "name": "Myanmar (Burma)",
+      "value": 0.3764,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CO",
+      "name": "Colombia",
+      "value": 0.3782,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GH",
+      "name": "Ghana",
+      "value": 0.3783,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "IQ",
+      "name": "Iraq",
+      "value": 0.3792,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AM",
+      "name": "Armenia",
+      "value": 0.3827,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DO",
+      "name": "Dominican Republic",
+      "value": 0.3851,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MU",
+      "name": "Mauritius",
+      "value": 0.3859,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LY",
+      "name": "Libya",
+      "value": 0.3905,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CU",
+      "name": "Cuba",
+      "value": 0.3917,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BO",
+      "name": "Bolivia",
+      "value": 0.3999,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BA",
+      "name": "Bosnia & Herzegovina",
+      "value": 0.4019,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "FJ",
+      "name": "Fiji",
+      "value": 0.4065,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NA",
+      "name": "Namibia",
+      "value": 0.4068,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SV",
+      "name": "El Salvador",
+      "value": 0.409,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "XK",
+      "name": "Kosovo",
+      "value": 0.4091,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GQ",
+      "name": "Equatorial Guinea",
+      "value": 0.41,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "TR",
       "name": "Türkiye",
-      "value": 52.2,
+      "value": 0.4107,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "BA",
-      "name": "Bosnia & Herzegovina",
-      "value": 55.7,
+      "iso2": "ZA",
+      "name": "South Africa",
+      "value": 0.4148,
       "net": null,
-      "comfortable": null
-     },
-     {
-      "iso2": "RO",
-      "name": "Romania",
-      "value": 58.9,
-      "net": 1156,
-      "comfortable": null
-     },
-     {
-      "iso2": "BG",
-      "name": "Bulgaria",
-      "value": 60,
-      "net": 1204,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "ME",
       "name": "Montenegro",
-      "value": 61,
+      "value": 0.4173,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "RS",
-      "name": "Serbia",
-      "value": 62.5,
+      "iso2": "CD",
+      "name": "Congo - Kinshasa",
+      "value": 0.4177,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "MA",
+      "name": "Morocco",
+      "value": 0.4205,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CF",
+      "name": "Central African Republic",
+      "value": 0.4233,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "JO",
+      "name": "Jordan",
+      "value": 0.4234,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "EC",
+      "name": "Ecuador",
+      "value": 0.4252,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "AL",
       "name": "Albania",
-      "value": 65.7,
+      "value": 0.4293,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "PL",
-      "name": "Poland",
-      "value": 71.1,
-      "net": 1591,
-      "comfortable": null
+      "iso2": "BH",
+      "name": "Bahrain",
+      "value": 0.431,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MD",
+      "name": "Moldova",
+      "value": 0.431,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GT",
+      "name": "Guatemala",
+      "value": 0.4342,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RO",
+      "name": "Romania",
+      "value": 0.4428,
+      "net": 1156,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RS",
+      "name": "Serbia",
+      "value": 0.4501,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PA",
+      "name": "Panama",
+      "value": 0.4508,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "HN",
+      "name": "Honduras",
+      "value": 0.4571,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AR",
+      "name": "Argentina",
+      "value": 0.4572,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BR",
+      "name": "Brazil",
+      "value": 0.4572,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DJ",
+      "name": "Djibouti",
+      "value": 0.4621,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SA",
+      "name": "Saudi Arabia",
+      "value": 0.4681,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "OM",
+      "name": "Oman",
+      "value": 0.4716,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CN",
+      "name": "China",
+      "value": 0.4726,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CL",
+      "name": "Chile",
+      "value": 0.4764,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CV",
+      "name": "Cape Verde",
+      "value": 0.4765,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DM",
+      "name": "Dominica",
+      "value": 0.4838,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KM",
+      "name": "Comoros",
+      "value": 0.4862,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TT",
+      "name": "Trinidad & Tobago",
+      "value": 0.511,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MV",
+      "name": "Maldives",
+      "value": 0.5118,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LC",
+      "name": "St. Lucia",
+      "value": 0.5143,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PE",
+      "name": "Peru",
+      "value": 0.5147,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "HU",
       "name": "Hungary",
-      "value": 71.6,
+      "value": 0.5198,
       "net": 1286,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "PL",
+      "name": "Poland",
+      "value": 0.5237,
+      "net": 1591,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SO",
+      "name": "Somalia",
+      "value": 0.5245,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BZ",
+      "name": "Belize",
+      "value": 0.5256,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "HR",
       "name": "Croatia",
-      "value": 76.3,
+      "value": 0.532,
       "net": 1408,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MW",
+      "name": "Malawi",
+      "value": 0.5331,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MX",
+      "name": "Mexico",
+      "value": 0.5369,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SC",
+      "name": "Seychelles",
+      "value": 0.5425,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VC",
+      "name": "St. Vincent & Grenadines",
+      "value": 0.551,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MO",
+      "name": "Macao SAR China",
+      "value": 0.5539,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ZW",
+      "name": "Zimbabwe",
+      "value": 0.5583,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "QA",
+      "name": "Qatar",
+      "value": 0.5627,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GD",
+      "name": "Grenada",
+      "value": 0.5672,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "LV",
       "name": "Latvia",
-      "value": 80.6,
+      "value": 0.5703,
       "net": 1586,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "LT",
-      "name": "Lithuania",
-      "value": 81.4,
-      "net": 1591,
-      "comfortable": null
+      "iso2": "KW",
+      "name": "Kuwait",
+      "value": 0.5722,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KR",
+      "name": "South Korea",
+      "value": 0.5739,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "SK",
       "name": "Slovakia",
-      "value": 81.4,
+      "value": 0.5789,
       "net": 1508,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PG",
+      "name": "Papua New Guinea",
+      "value": 0.579,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LT",
+      "name": "Lithuania",
+      "value": 0.5799,
+      "net": 1591,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CR",
+      "name": "Costa Rica",
+      "value": 0.5906,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "CZ",
       "name": "Czechia",
-      "value": 82,
+      "value": 0.5938,
       "net": 1742,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "GR",
       "name": "Greece",
-      "value": 84,
+      "value": 0.5954,
       "net": 1792,
+      "comfortable": 0
+     },
+     {
+      "iso2": "JM",
+      "name": "Jamaica",
+      "value": 0.6021,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "PT",
       "name": "Portugal",
-      "value": 85.3,
+      "value": 0.6037,
       "net": 1787,
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "Japan",
-      "value": 88.8,
+      "iso2": "SG",
+      "name": "Singapore",
+      "value": 0.6049,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ST",
+      "name": "São Tomé & Príncipe",
+      "value": 0.6124,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "WS",
+      "name": "Samoa",
+      "value": 0.6284,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "SI",
       "name": "Slovenia",
-      "value": 91.1,
+      "value": 0.6309,
       "net": 2023,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AE",
+      "name": "United Arab Emirates",
+      "value": 0.6336,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "ES",
       "name": "Spain",
-      "value": 91.1,
+      "value": 0.6452,
       "net": 2253,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "CY",
       "name": "Cyprus",
-      "value": 91.6,
+      "value": 0.6471,
       "net": 2362,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "MT",
-      "name": "Malta",
-      "value": 95.8,
-      "net": 2106,
-      "comfortable": null
+      "iso2": "JP",
+      "name": "Japan",
+      "value": 0.6487,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KI",
+      "name": "Kiribati",
+      "value": 0.65,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UY",
+      "name": "Uruguay",
+      "value": 0.6581,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "EE",
       "name": "Estonia",
-      "value": 97.8,
+      "value": 0.6605,
       "net": 1878,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "MT",
+      "name": "Malta",
+      "value": 0.6634,
+      "net": 2106,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AD",
+      "name": "Andorra",
+      "value": 0.6807,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KN",
+      "name": "St. Kitts & Nevis",
+      "value": 0.6858,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "IT",
       "name": "Italy",
-      "value": 98,
+      "value": 0.6896,
       "net": 2316,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AG",
+      "name": "Antigua & Barbuda",
+      "value": 0.6926,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CW",
+      "name": "Curaçao",
+      "value": 0.6974,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "HK",
+      "name": "Hong Kong SAR China",
+      "value": 0.7085,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AW",
+      "name": "Aruba",
+      "value": 0.7463,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SB",
+      "name": "Solomon Islands",
+      "value": 0.7484,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TO",
+      "name": "Tonga",
+      "value": 0.75,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SX",
+      "name": "Sint Maarten",
+      "value": 0.7608,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "FR",
       "name": "France",
-      "value": 106.4,
+      "value": 0.7657,
       "net": 2696,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GL",
+      "name": "Greenland",
+      "value": 0.7714,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PR",
+      "name": "Puerto Rico",
+      "value": 0.7782,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SM",
+      "name": "San Marino",
+      "value": 0.792,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "DE",
       "name": "Germany",
-      "value": 109.1,
+      "value": 0.8023,
       "net": 3045,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "BE",
       "name": "Belgium",
-      "value": 118.1,
+      "value": 0.8135,
       "net": 3035,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "AT",
       "name": "Austria",
-      "value": 119,
+      "value": 0.8196,
       "net": 3529,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "CA",
+      "name": "Canada",
+      "value": 0.8345,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "NL",
       "name": "Netherlands",
-      "value": 120.4,
+      "value": 0.8438,
       "net": 3399,
       "comfortable": 0
      },
      {
-      "iso2": "FI",
-      "name": "Finland",
-      "value": 126.1,
-      "net": 3141,
-      "comfortable": null
-     },
-     {
-      "iso2": "GB",
-      "name": "United Kingdom",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
-      "iso2": "SE",
-      "name": "Sweden",
-      "value": 128.4,
-      "net": 3246,
-      "comfortable": 0
-     },
-     {
-      "iso2": "NO",
-      "name": "Norway",
-      "value": 138.4,
+      "iso2": "PW",
+      "name": "Palau",
+      "value": 0.8473,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "IE",
       "name": "Ireland",
-      "value": 139.6,
+      "value": 0.8485,
       "net": 3919,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "FI",
+      "name": "Finland",
+      "value": 0.8522,
+      "net": 3141,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NZ",
+      "name": "New Zealand",
+      "value": 0.8563,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "HT",
+      "name": "Haiti",
+      "value": 0.8602,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SE",
+      "name": "Sweden",
+      "value": 0.8705,
+      "net": 3246,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VI",
+      "name": "U.S. Virgin Islands",
+      "value": 0.8902,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "value": 0.8916,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TV",
+      "name": "Tuvalu",
+      "value": 0.8938,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VU",
+      "name": "Vanuatu",
+      "value": 0.9012,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AU",
+      "name": "Australia",
+      "value": 0.9014,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NO",
+      "name": "Norway",
+      "value": 0.9092,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "DK",
       "name": "Denmark",
-      "value": 140.2,
+      "value": 0.9249,
       "net": 3786,
-      "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "United States",
-      "value": 143.4,
-      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "LU",
       "name": "Luxembourg",
-      "value": 148,
+      "value": 0.9407,
       "net": 4656,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "FO",
+      "name": "Faroe Islands",
+      "value": 0.9408,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MH",
+      "name": "Marshall Islands",
+      "value": 0.947,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BS",
+      "name": "Bahamas",
+      "value": 0.9563,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "FM",
+      "name": "Micronesia",
+      "value": 0.9587,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TC",
+      "name": "Turks & Caicos Islands",
+      "value": 0.9868,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "US",
+      "name": "United States",
+      "value": 1,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "IL",
+      "name": "Israel",
+      "value": 1.0104,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NR",
+      "name": "Nauru",
+      "value": 1.0263,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BB",
+      "name": "Barbados",
+      "value": 1.0954,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "CH",
       "name": "Switzerland",
-      "value": 181,
+      "value": 1.1196,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KY",
+      "name": "Cayman Islands",
+      "value": 1.1311,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "IS",
       "name": "Iceland",
-      "value": 183.7,
+      "value": 1.1785,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BM",
+      "name": "Bermuda",
+      "value": 1.1981,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SD",
+      "name": "Sudan",
+      "value": 2.1501,
       "net": null,
       "comfortable": 0
      }
@@ -71090,7 +72154,7 @@
      "paragraphs": [
       "Which country should I move to here is computed against Eurostat + World Bank + NASA POWER. The inputs are shown, the assumptions are written down, and the result is a range rather than a single number wherever the underlying data supports only a range.",
       "The question here is which country to move to, narrowed by the two things there is measured data for: what daily life costs there and what the weather actually does month by month. The price level covers a hundred and ninety nine countries on two published scales, the monthly normals cover fifty five cities over twenty years, and the filter says which of the two it used for each answer. What it does not do is decide whether you may go. A visa rule and an internet speed would change the shortlist more than either filter here, neither dataset is built, and a matcher that quietly scored a country on a rule it has never read would be worse than one that tells you the question is still open.",
-      "Worked example: of 39 countries in the store, 24 come in under the European Union average price level. That is the kind of filter the matcher applies, and it never returns a country the source does not cover.",
+      "Worked example: of 36 countries in the store, 23 come in under the European Union average price level. That is the kind of filter the matcher applies, and it never returns a country the source does not cover.",
       "It covers 199 countries, which is exactly the set the source measures and no more.",
       "The figures behind this tool describe 2025 and they change when Eurostat + World Bank + NASA POWER publishes, not when this page is edited. That is why the year appears next to every value rather than in the small print: a tool whose data is a year old and says so is more useful than one that looks current and is not."
      ]
@@ -75189,9 +76253,9 @@
     "Para este país se publican doce categorías de gasto, de modo que el desglose de abajo está medido y no deducido de la cifra general.",
     "Dentro de la cesta la distancia es mayor de lo que sugiere la cifra general. La categoría más cara es Vivienda, agua y energía, con 98,1, y la más barata Restaurantes y alojamiento, con 85,4.",
     "España: los precios subieron un 2,7 por ciento en el año hasta 2025.",
-    "España ocupa el puesto 19 de los 39 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más barata de ese grupo.",
-    "En la misma escala queda entre Japón con 88,8 y Eslovenia con 91,1, que es la compañía real que supone un puesto 19 de 39.",
-    "Directamente comparable con otros 38 países medidos en la misma escala.",
+    "España ocupa el puesto 18 de los 36 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más barata de ese grupo.",
+    "En la misma escala queda entre Portugal con 85,3 y Eslovenia con 91,1, que es la compañía real que supone un puesto 18 de 36.",
+    "Directamente comparable con otros 35 países medidos en la misma escala.",
     "Un nivel de precios no es un presupuesto. Compara una cesta normalizada entre países y no sabe nada de lo que ganas, de la distancia entre la capital y un pueblo, ni de lo que paga de alquiler quien acaba de llegar frente a quien lleva años en el piso. Léelo como punto de partida para comparar y no como una cifra con la que planificar."
    ],
    "table": {
@@ -75407,9 +76471,9 @@
       "Para este país se publican doce categorías de gasto, de modo que el desglose de abajo está medido y no deducido de la cifra general.",
       "Dentro de la cesta la distancia es mayor de lo que sugiere la cifra general. La categoría más cara es Vivienda, agua y energía, con 98,1, y la más barata Restaurantes y alojamiento, con 85,4.",
       "España: los precios subieron un 2,7 por ciento en el año hasta 2025.",
-      "España ocupa el puesto 19 de los 39 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más barata de ese grupo.",
-      "En la misma escala queda entre Japón con 88,8 y Eslovenia con 91,1, que es la compañía real que supone un puesto 19 de 39.",
-      "Directamente comparable con otros 38 países medidos en la misma escala.",
+      "España ocupa el puesto 18 de los 36 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más barata de ese grupo.",
+      "En la misma escala queda entre Portugal con 85,3 y Eslovenia con 91,1, que es la compañía real que supone un puesto 18 de 36.",
+      "Directamente comparable con otros 35 países medidos en la misma escala.",
       "Un nivel de precios no es un presupuesto. Compara una cesta normalizada entre países y no sabe nada de lo que ganas, de la distancia entre la capital y un pueblo, ni de lo que paga de alquiler quien acaba de llegar frente a quien lleva años en el piso. Léelo como punto de partida para comparar y no como una cifra con la que planificar."
      ]
     }
@@ -80173,11 +81237,6 @@
       "value": 98
      },
      {
-      "iso2": "JP",
-      "name": "Japan",
-      "value": 88.8
-     },
-     {
       "iso2": "HR",
       "name": "Kroatien",
       "value": 76.3
@@ -80286,16 +81345,6 @@
       "iso2": "HU",
       "name": "Ungarn",
       "value": 71.6
-     },
-     {
-      "iso2": "US",
-      "name": "Vereinigte Staaten",
-      "value": 143.4
-     },
-     {
-      "iso2": "GB",
-      "name": "Vereinigtes Königreich",
-      "value": 128.2
      },
      {
       "iso2": "CY",
@@ -83650,11 +84699,11 @@
   {
    "h1": "Coste de vida Estados Unidos",
    "title": "Coste de vida Estados Unidos: qué dicen de verdad los precios",
-   "description": "Estados Unidos: lo que cuesta vivir allí, medido y no estimado: el nivel de precios es de 143,4 para 2025, con el desglose por categorías y la fuente de cada cifra.",
+   "description": "Nivel de precios de Estados Unidos, medido y no estimado: España está en 0,65 en la escala del Banco Mundial (Estados Unidos = 1) para 2025, un 35 por ciento por debajo.",
    "facts": [
     {
-     "label": "Consumo individual efectivo (bienes y servicios que usan los hogares, pague quien pague)",
-     "value": "143,4 índice, media de la UE = 100"
+     "label": "Nivel de precios del conjunto de la economía",
+     "value": "1 proporción, Estados Unidos = 1"
     },
     {
      "label": "Año",
@@ -83662,40 +84711,26 @@
     },
     {
      "label": "Fuente",
-     "value": "Eurostat"
+     "value": "World Bank"
     }
    ],
    "paragraphs": [
-    "Los Estados Unidos tiene un nivel de precios de 143,4 cuando la media de la Unión Europea vale 100, medido para 2025. Una cesta de la compra cuesta allí alrededor de un 43 por ciento más que la misma cesta en el conjunto de la Unión.",
-    "De este país solo se publica el nivel de precios general. El desglose en doce categorías existe para los estados miembros de la Unión Europea y no para este, y aquí nada rellena ese hueco con una estimación.",
+    "Estados Unidos es la referencia de esta escala, así que su nivel de precios es 1, medido para 2025. En la misma escala España está en 0,645: los bienes y servicios cuestan allí alrededor de un 35 por ciento menos que en Estados Unidos.",
+    "Este país entra por la proporción del Banco Mundial y no por el índice europeo de nivel de precios. Es una medida más gruesa en otra escala y no se puede comparar con una cifra citada en el índice europeo.",
     "Esta fuente no tiene serie anual de inflación para los Estados Unidos, así que desde aquí no se puede decir cuánto se ha movido el valor desde que se recogió.",
-    "Los Estados Unidos ocupa el puesto 36 de los 39 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más cara de ese grupo.",
-    "En la misma escala queda entre Dinamarca con 140,2 y Luxemburgo con 148, que es la compañía real que supone un puesto 36 de 39.",
-    "Directamente comparable con otros 38 países medidos en la misma escala.",
+    "Los Estados Unidos ocupa el puesto 191 de los 199 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más cara de ese grupo.",
+    "En la misma escala queda entre Islas Turcas y Caicos con 0,987 y Israel con 1,01, que es la compañía real que supone un puesto 191 de 199.",
+    "Directamente comparable con otros 198 países medidos en la misma escala.",
     "Un nivel de precios no es un presupuesto. Compara una cesta normalizada entre países y no sabe nada de lo que ganas, de la distancia entre la capital y un pueblo, ni de lo que paga de alquiler quien acaba de llegar frente a quien lleva años en el piso. Léelo como punto de partida para comparar y no como una cifra con la que planificar."
    ],
    "table": {
-    "caption": "Consumo individual efectivo (bienes y servicios que usan los hogares, pague quien pague)",
+    "caption": "Nivel de precios del conjunto de la economía",
     "head": [
      "Indicador",
      "Valor",
      "Año"
     ],
     "rows": [
-     {
-      "cells": [
-       "Nivel de precios del conjunto de la economía",
-       "139",
-       "2025"
-      ]
-     },
-     {
-      "cells": [
-       "Consumo individual efectivo (bienes y servicios que usan los hogares, pague quien pague)",
-       "143,4",
-       "2025"
-      ]
-     },
      {
       "cells": [
        "Nivel de precios del conjunto de la economía",
@@ -83708,7 +84743,7 @@
    "faq": [
     {
      "q": "los Estados Unidos: ¿es caro vivir allí?",
-     "a": "Frente a la referencia que usa esta cifra, el nivel de precios es de 143,4 para 2025. Eso es todo lo que esta página puede decir con honestidad, porque un nivel de precios describe una cesta y no tu vida."
+     "a": "Frente a la referencia que usa esta cifra, el nivel de precios es de 1 para 2025. Eso es todo lo que esta página puede decir con honestidad, porque un nivel de precios describe una cesta y no tu vida."
     },
     {
      "q": "¿De qué año es la cifra?",
@@ -83716,18 +84751,18 @@
     },
     {
      "q": "¿Puedo compararlo con otro país?",
-     "a": "Solo con países medidos en la misma escala. Este valor está dado en índice, media de la UE = 100, y un país que esté en la otra escala no se compara con él sin una conversión que nadie ha medido."
+     "a": "Solo con países medidos en la misma escala. Este valor está dado en proporción, Estados Unidos = 1, y un país que esté en la otra escala no se compara con él sin una conversión que nadie ha medido."
     }
    ],
    "sources": [
     {
-     "source": "Eurostat",
-     "dataset": "prc_ppp_ind_1",
-     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "source": "World Bank",
+     "dataset": "PA.NUS.PPP over PA.NUS.FCRF",
+     "licence": "CC BY 4.0",
      "observedAt": "2025",
-     "confidence": "official",
-     "derivation": null,
-     "attribution": "Eurostat, prc_ppp_ind_1 (Eurostat reuse policy, commercial reuse permitted with attribution)"
+     "confidence": "official-derived",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
+     "attribution": "World Bank, PA.NUS.PPP over PA.NUS.FCRF (CC BY 4.0)"
     }
    ],
    "schemaType": "Dataset",
@@ -83824,12 +84859,12 @@
     {
      "heading": null,
      "paragraphs": [
-      "Los Estados Unidos tiene un nivel de precios de 143,4 cuando la media de la Unión Europea vale 100, medido para 2025. Una cesta de la compra cuesta allí alrededor de un 43 por ciento más que la misma cesta en el conjunto de la Unión.",
-      "De este país solo se publica el nivel de precios general. El desglose en doce categorías existe para los estados miembros de la Unión Europea y no para este, y aquí nada rellena ese hueco con una estimación.",
+      "Estados Unidos es la referencia de esta escala, así que su nivel de precios es 1, medido para 2025. En la misma escala España está en 0,645: los bienes y servicios cuestan allí alrededor de un 35 por ciento menos que en Estados Unidos.",
+      "Este país entra por la proporción del Banco Mundial y no por el índice europeo de nivel de precios. Es una medida más gruesa en otra escala y no se puede comparar con una cifra citada en el índice europeo.",
       "Esta fuente no tiene serie anual de inflación para los Estados Unidos, así que desde aquí no se puede decir cuánto se ha movido el valor desde que se recogió.",
-      "Los Estados Unidos ocupa el puesto 36 de los 39 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más cara de ese grupo.",
-      "En la misma escala queda entre Dinamarca con 140,2 y Luxemburgo con 148, que es la compañía real que supone un puesto 36 de 39.",
-      "Directamente comparable con otros 38 países medidos en la misma escala.",
+      "Los Estados Unidos ocupa el puesto 191 de los 199 países que esta fuente mide en la misma escala, lo que lo sitúa en la mitad más cara de ese grupo.",
+      "En la misma escala queda entre Islas Turcas y Caicos con 0,987 y Israel con 1,01, que es la compañía real que supone un puesto 191 de 199.",
+      "Directamente comparable con otros 198 países medidos en la misma escala.",
       "Un nivel de precios no es un presupuesto. Compara una cesta normalizada entre países y no sabe nada de lo que ganas, de la distancia entre la capital y un pueblo, ni de lo que paga de alquiler quien acaba de llegar frente a quien lleva años en el piso. Léelo como punto de partida para comparar y no como una cifra con la que planificar."
      ]
     }
@@ -88692,7 +89727,7 @@
    "paragraphs": [
     "Il calcolo qui si appoggia a Eurostat + World Bank + NASA POWER. Gli ingressi sono in chiaro, le ipotesi sono scritte e il risultato è un intervallo invece di un numero secco ovunque i dati di partenza reggano solo un intervallo.",
     "La domanda è in quale paese andare, ridotta alle due cose di cui esistono dati misurati: quanto costa la vita quotidiana e cosa fa davvero il tempo mese per mese. Il livello dei prezzi copre centonovantanove paesi su due scale pubblicate, le medie mensili coprono cinquantacinque città su vent'anni, e il filtro dice quale delle due ha usato per ogni risposta. Quello che non fa è decidere se puoi andarci. Una regola sui visti e una velocità di rete cambierebbero la lista più dei due filtri presenti qui, nessuno dei due insiemi di dati è costruito, e uno strumento che valutasse un paese su una regola che non ha mai letto varrebbe meno di uno che dice che la domanda resta aperta.",
-    "Esempio con i numeri: su 39 paesi in archivio, 24 stanno sotto il livello dei prezzi medio dell'Unione europea. È il tipo di filtro che applica il selettore, e non restituisce mai un paese che la fonte non copre.",
+    "Esempio con i numeri: su 36 paesi in archivio, 23 stanno sotto il livello dei prezzi medio dell'Unione europea. È il tipo di filtro che applica il selettore, e non restituisce mai un paese che la fonte non copre.",
     "Copre 199 paesi, esattamente quelli che la fonte misura e non uno di più.",
     "I numeri dietro questo strumento descrivono il 2025 e cambiano quando pubblica Eurostat + World Bank + NASA POWER, non quando si modifica questa pagina. Per questo l'anno sta accanto a ogni valore e non in fondo: uno strumento con dati vecchi di un anno che lo dichiara è più utile di uno che sembra aggiornato e non lo è."
    ],
@@ -88946,13 +89981,6 @@
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "Giappone",
-      "value": 88.8,
-      "net": null,
-      "comfortable": 0
-     },
-     {
       "iso2": "SI",
       "name": "Slovenia",
       "value": 91.1,
@@ -89037,13 +90065,6 @@
       "comfortable": null
      },
      {
-      "iso2": "GB",
-      "name": "Regno Unito",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
       "iso2": "SE",
       "name": "Svezia",
       "value": 128.4,
@@ -89070,13 +90091,6 @@
       "value": 140.2,
       "net": 3786,
       "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "Stati Uniti",
-      "value": 143.4,
-      "net": null,
-      "comfortable": 0
      },
      {
       "iso2": "LU",
@@ -89223,7 +90237,7 @@
      "paragraphs": [
       "Il calcolo qui si appoggia a Eurostat + World Bank + NASA POWER. Gli ingressi sono in chiaro, le ipotesi sono scritte e il risultato è un intervallo invece di un numero secco ovunque i dati di partenza reggano solo un intervallo.",
       "La domanda è in quale paese andare, ridotta alle due cose di cui esistono dati misurati: quanto costa la vita quotidiana e cosa fa davvero il tempo mese per mese. Il livello dei prezzi copre centonovantanove paesi su due scale pubblicate, le medie mensili coprono cinquantacinque città su vent'anni, e il filtro dice quale delle due ha usato per ogni risposta. Quello che non fa è decidere se puoi andarci. Una regola sui visti e una velocità di rete cambierebbero la lista più dei due filtri presenti qui, nessuno dei due insiemi di dati è costruito, e uno strumento che valutasse un paese su una regola che non ha mai letto varrebbe meno di uno che dice che la domanda resta aperta.",
-      "Esempio con i numeri: su 39 paesi in archivio, 24 stanno sotto il livello dei prezzi medio dell'Unione europea. È il tipo di filtro che applica il selettore, e non restituisce mai un paese che la fonte non copre.",
+      "Esempio con i numeri: su 36 paesi in archivio, 23 stanno sotto il livello dei prezzi medio dell'Unione europea. È il tipo di filtro che applica il selettore, e non restituisce mai un paese che la fonte non copre.",
       "Copre 199 paesi, esattamente quelli che la fonte misura e non uno di più.",
       "I numeri dietro questo strumento descrivono il 2025 e cambiano quando pubblica Eurostat + World Bank + NASA POWER, non quando si modifica questa pagina. Per questo l'anno sta accanto a ogni valore e non in fondo: uno strumento con dati vecchi di un anno che lo dichiara è più utile di uno che sembra aggiornato e non lo è."
      ]
@@ -94526,7 +95540,7 @@
    "paragraphs": [
     "De berekening steunt hier op Eurostat + World Bank + NASA POWER. De invoer staat in het zicht, de aannames staan opgeschreven, en de uitkomst is een bandbreedte in plaats van één getal overal waar de onderliggende data alleen een bandbreedte toelaat.",
     "De vraag is naar welk land je zou gaan, teruggebracht tot de twee dingen waarvoor gemeten gegevens bestaan: wat het dagelijks leven daar kost en wat het weer maand na maand werkelijk doet. Het prijspeil dekt honderdnegenennegentig landen op twee gepubliceerde schalen, de maandgemiddelden dekken vijfenvijftig steden over twintig jaar, en het filter noemt welke van de twee het per antwoord gebruikt heeft. Wat het niet doet, is beslissen of u mag. Een visumregel en een internetsnelheid zouden de lijst sterker veranderen dan beide filters hier, geen van die twee gegevensverzamelingen is gebouwd, en een hulpmiddel dat een land stil beoordeelt op een regel die het nooit gelezen heeft is minder waard dan een dat zegt dat die vraag open blijft.",
-    "Rekenvoorbeeld: van 39 landen in de opslag blijven er 24 onder het gemiddelde prijspeil van de Europese Unie. Zo een filter past de kiezer toe, en hij geeft nooit een land terug dat de bron niet dekt.",
+    "Rekenvoorbeeld: van 36 landen in de opslag blijven er 23 onder het gemiddelde prijspeil van de Europese Unie. Zo een filter past de kiezer toe, en hij geeft nooit een land terug dat de bron niet dekt.",
     "De dekking is 199 landen, precies de verzameling die de bron meet en geen land meer.",
     "De cijfers achter dit hulpmiddel beschrijven 2025 en veranderen wanneer Eurostat + World Bank + NASA POWER publiceert, niet wanneer deze pagina bewerkt wordt. Daarom staat het jaar naast elke waarde en niet in de kleine lettertjes: een hulpmiddel waarvan de data een jaar oud is en dat dat zegt, is nuttiger dan een dat actueel lijkt en het niet is."
    ],
@@ -94780,13 +95794,6 @@
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "Japan",
-      "value": 88.8,
-      "net": null,
-      "comfortable": 0
-     },
-     {
       "iso2": "SI",
       "name": "Slovenië",
       "value": 91.1,
@@ -94871,13 +95878,6 @@
       "comfortable": null
      },
      {
-      "iso2": "GB",
-      "name": "Verenigd Koninkrijk",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
       "iso2": "SE",
       "name": "Zweden",
       "value": 128.4,
@@ -94904,13 +95904,6 @@
       "value": 140.2,
       "net": 3786,
       "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "Verenigde Staten",
-      "value": 143.4,
-      "net": null,
-      "comfortable": 0
      },
      {
       "iso2": "LU",
@@ -95057,7 +96050,7 @@
      "paragraphs": [
       "De berekening steunt hier op Eurostat + World Bank + NASA POWER. De invoer staat in het zicht, de aannames staan opgeschreven, en de uitkomst is een bandbreedte in plaats van één getal overal waar de onderliggende data alleen een bandbreedte toelaat.",
       "De vraag is naar welk land je zou gaan, teruggebracht tot de twee dingen waarvoor gemeten gegevens bestaan: wat het dagelijks leven daar kost en wat het weer maand na maand werkelijk doet. Het prijspeil dekt honderdnegenennegentig landen op twee gepubliceerde schalen, de maandgemiddelden dekken vijfenvijftig steden over twintig jaar, en het filter noemt welke van de twee het per antwoord gebruikt heeft. Wat het niet doet, is beslissen of u mag. Een visumregel en een internetsnelheid zouden de lijst sterker veranderen dan beide filters hier, geen van die twee gegevensverzamelingen is gebouwd, en een hulpmiddel dat een land stil beoordeelt op een regel die het nooit gelezen heeft is minder waard dan een dat zegt dat die vraag open blijft.",
-      "Rekenvoorbeeld: van 39 landen in de opslag blijven er 24 onder het gemiddelde prijspeil van de Europese Unie. Zo een filter past de kiezer toe, en hij geeft nooit een land terug dat de bron niet dekt.",
+      "Rekenvoorbeeld: van 36 landen in de opslag blijven er 23 onder het gemiddelde prijspeil van de Europese Unie. Zo een filter past de kiezer toe, en hij geeft nooit een land terug dat de bron niet dekt.",
       "De dekking is 199 landen, precies de verzameling die de bron meet en geen land meer.",
       "De cijfers achter dit hulpmiddel beschrijven 2025 en veranderen wanneer Eurostat + World Bank + NASA POWER publiceert, niet wanneer deze pagina bewerkt wordt. Daarom staat het jaar naast elke waarde en niet in de kleine lettertjes: een hulpmiddel waarvan de data een jaar oud is en dat dat zegt, is nuttiger dan een dat actueel lijkt en het niet is."
      ]
@@ -95113,9 +96106,9 @@
     "Voor dit land worden twaalf bestedingscategorieën gepubliceerd, dus de uitsplitsing hieronder is gemeten en niet afgeleid uit het totaalcijfer.",
     "Binnen het mandje is het verschil groter dan het totaalcijfer doet vermoeden. De duurste categorie is Wonen, water en energie, op 166,9, en de goedkoopste Alcohol en tabak, op 118,9.",
     "Denemarken: de prijzen stegen 1,8 procent in het jaar tot 2025.",
-    "Denemarken staat op plaats 35 van de 39 landen die deze bron op dezelfde schaal meet, en zit daarmee in de duurdere helft van die groep.",
-    "Op dezelfde schaal staat het land tussen Ierland met 139,6 en Verenigde Staten met 143,4. Dat is het gezelschap waar plaats 35 van 39 feitelijk op neerkomt.",
-    "Rechtstreeks vergelijkbaar met 38 andere landen op dezelfde schaal.",
+    "Denemarken staat op plaats 33 van de 36 landen die deze bron op dezelfde schaal meet, en zit daarmee in de duurdere helft van die groep.",
+    "Op dezelfde schaal staat het land tussen Ierland met 139,6 en Luxemburg met 148. Dat is het gezelschap waar plaats 33 van 36 feitelijk op neerkomt.",
+    "Rechtstreeks vergelijkbaar met 35 andere landen op dezelfde schaal.",
     "Een prijspeil is geen budget. Het vergelijkt een gestandaardiseerd mandje tussen landen en weet niets van wat u verdient, van het verschil tussen de hoofdstad en een klein dorp, of van wat een nieuwkomer aan huur betaalt tegenover een zittende huurder. Lees het als startpunt voor een vergelijking en niet als een getal om op te plannen."
    ],
    "table": {
@@ -95331,9 +96324,9 @@
       "Voor dit land worden twaalf bestedingscategorieën gepubliceerd, dus de uitsplitsing hieronder is gemeten en niet afgeleid uit het totaalcijfer.",
       "Binnen het mandje is het verschil groter dan het totaalcijfer doet vermoeden. De duurste categorie is Wonen, water en energie, op 166,9, en de goedkoopste Alcohol en tabak, op 118,9.",
       "Denemarken: de prijzen stegen 1,8 procent in het jaar tot 2025.",
-      "Denemarken staat op plaats 35 van de 39 landen die deze bron op dezelfde schaal meet, en zit daarmee in de duurdere helft van die groep.",
-      "Op dezelfde schaal staat het land tussen Ierland met 139,6 en Verenigde Staten met 143,4. Dat is het gezelschap waar plaats 35 van 39 feitelijk op neerkomt.",
-      "Rechtstreeks vergelijkbaar met 38 andere landen op dezelfde schaal.",
+      "Denemarken staat op plaats 33 van de 36 landen die deze bron op dezelfde schaal meet, en zit daarmee in de duurdere helft van die groep.",
+      "Op dezelfde schaal staat het land tussen Ierland met 139,6 en Luxemburg met 148. Dat is het gezelschap waar plaats 33 van 36 feitelijk op neerkomt.",
+      "Rechtstreeks vergelijkbaar met 35 andere landen op dezelfde schaal.",
       "Een prijspeil is geen budget. Het vergelijkt een gestandaardiseerd mandje tussen landen en weet niets van wat u verdient, van het verschil tussen de hoofdstad en een klein dorp, of van wat een nieuwkomer aan huur betaalt tegenover een zittende huurder. Lees het als startpunt voor een vergelijking en niet als een getal om op te plannen."
      ]
     }
@@ -96237,7 +97230,7 @@
    "paragraphs": [
     "El cálculo se hace aquí sobre Eurostat + World Bank + NASA POWER. Las entradas están a la vista, los supuestos están escritos y el resultado es una horquilla en lugar de un número único siempre que los datos de base solo den para una horquilla.",
     "La pregunta es a qué país irse, reducida a las dos cosas de las que hay datos medidos: lo que cuesta la vida diaria allí y lo que hace el tiempo mes a mes. El nivel de precios cubre ciento noventa y nueve países en dos escalas publicadas, las normales mensuales cubren cincuenta y cinco ciudades a lo largo de veinte años, y el filtro dice cuál de las dos ha usado en cada respuesta. Lo que no hace es decidir si puedes ir. Una norma de visado y una velocidad de internet cambiarían la lista más que los dos filtros que hay aquí, ninguno de esos conjuntos de datos está construido, y una herramienta que puntuara un país con una norma que nunca ha leído valdría menos que una que dice que esa pregunta sigue abierta.",
-    "Ejemplo con cifras: de 39 países registrados, 24 quedan por debajo del nivel de precios medio de la Unión Europea. Ese es el tipo de filtro que aplica el buscador, y nunca devuelve un país que la fuente no cubre.",
+    "Ejemplo con cifras: de 36 países registrados, 23 quedan por debajo del nivel de precios medio de la Unión Europea. Ese es el tipo de filtro que aplica el buscador, y nunca devuelve un país que la fuente no cubre.",
     "Cubre 199 países, exactamente los que mide la fuente y ni uno más.",
     "Las cifras que hay detrás de esta herramienta describen 2025 y cambian cuando publica Eurostat + World Bank + NASA POWER, no cuando se edita esta página. Por eso el año aparece junto a cada valor y no en la letra pequeña: una herramienta cuyos datos tienen un año y lo dice es más útil que otra que parece actual y no lo está."
    ],
@@ -96491,13 +97484,6 @@
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "Japón",
-      "value": 88.8,
-      "net": null,
-      "comfortable": 0
-     },
-     {
       "iso2": "SI",
       "name": "Eslovenia",
       "value": 91.1,
@@ -96582,13 +97568,6 @@
       "comfortable": null
      },
      {
-      "iso2": "GB",
-      "name": "Reino Unido",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
       "iso2": "SE",
       "name": "Suecia",
       "value": 128.4,
@@ -96615,13 +97594,6 @@
       "value": 140.2,
       "net": 3786,
       "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "Estados Unidos",
-      "value": 143.4,
-      "net": null,
-      "comfortable": 0
      },
      {
       "iso2": "LU",
@@ -96768,7 +97740,7 @@
      "paragraphs": [
       "El cálculo se hace aquí sobre Eurostat + World Bank + NASA POWER. Las entradas están a la vista, los supuestos están escritos y el resultado es una horquilla en lugar de un número único siempre que los datos de base solo den para una horquilla.",
       "La pregunta es a qué país irse, reducida a las dos cosas de las que hay datos medidos: lo que cuesta la vida diaria allí y lo que hace el tiempo mes a mes. El nivel de precios cubre ciento noventa y nueve países en dos escalas publicadas, las normales mensuales cubren cincuenta y cinco ciudades a lo largo de veinte años, y el filtro dice cuál de las dos ha usado en cada respuesta. Lo que no hace es decidir si puedes ir. Una norma de visado y una velocidad de internet cambiarían la lista más que los dos filtros que hay aquí, ninguno de esos conjuntos de datos está construido, y una herramienta que puntuara un país con una norma que nunca ha leído valdría menos que una que dice que esa pregunta sigue abierta.",
-      "Ejemplo con cifras: de 39 países registrados, 24 quedan por debajo del nivel de precios medio de la Unión Europea. Ese es el tipo de filtro que aplica el buscador, y nunca devuelve un país que la fuente no cubre.",
+      "Ejemplo con cifras: de 36 países registrados, 23 quedan por debajo del nivel de precios medio de la Unión Europea. Ese es el tipo de filtro que aplica el buscador, y nunca devuelve un país que la fuente no cubre.",
       "Cubre 199 países, exactamente los que mide la fuente y ni uno más.",
       "Las cifras que hay detrás de esta herramienta describen 2025 y cambian cuando publica Eurostat + World Bank + NASA POWER, no cuando se edita esta página. Por eso el año aparece junto a cada valor y no en la letra pequeña: una herramienta cuyos datos tienen un año y lo dice es más útil que otra que parece actual y no lo está."
      ]
@@ -101025,7 +101997,7 @@
    "paragraphs": [
     "ここでの計算は Eurostat + World Bank + NASA POWER にもとづく。入力は表に出し、前提は文章で書き、元データが幅しか支えられないところでは結果も一つの数ではなく幅で示す。",
     "問いは、どの国へ移るかであり、計測されたデータのある二つの条件だけに絞っている。現地の日々の暮らしにかかる費用と、月ごとに天候が実際にどうなるかである。物価水準は公表された二つの尺度で百九十九か国を、月別平年値は二十年分で五十五都市を覆い、どちらを使った答えなのかを絞り込みのたびに示す。この道具がしないのは、行けるかどうかの判断である。査証の条件と回線速度は、ここにある二つの条件よりも候補を大きく変えるが、そのどちらのデータもまだ作られていない。読んだことのない規則で国に点をつける道具より、その問いは未解決だと言う道具のほうがましである。",
-    "計算例：収録している 39 か国のうち、欧州連合の平均物価水準を下回るのは 24 か国。絞り込みはこうした形で行い、出典が扱っていない国を返すことはない。",
+    "計算例：収録している 36 か国のうち、欧州連合の平均物価水準を下回るのは 23 か国。絞り込みはこうした形で行い、出典が扱っていない国を返すことはない。",
     "対象は 199 か国。出典が測定している範囲とちょうど同じで、それ以上には広げない。",
     "この計算の裏にある数値は 2025年を表しており、Eurostat + World Bank + NASA POWER が新しく公表したときに変わる。このページを書き直したときではない。だから年は小さな注記ではなく値の横に置いている。データが一年前でもそう書いてある道具のほうが、新しそうに見えて実はそうでない道具より役に立つ。"
    ],
@@ -101153,282 +102125,1402 @@
     "language": "ja",
     "home": "JP",
     "title": "海外移住 おすすめ 国",
-    "unit": "index-eu27-100",
+    "unit": "ratio-us-1",
     "scale": {
-     "at": 100,
-     "of": "the European Union average"
+     "at": 1,
+     "of": "the United States"
     },
     "rows": [
      {
+      "iso2": "SS",
+      "name": "南スーダン",
+      "value": 0.0586,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "YE",
+      "name": "イエメン",
+      "value": 0.0691,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NG",
+      "name": "ナイジェリア",
+      "value": 0.1284,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "EG",
+      "name": "エジプト",
+      "value": 0.1541,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AF",
+      "name": "アフガニスタン",
+      "value": 0.1723,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LA",
+      "name": "ラオス",
+      "value": 0.227,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BT",
+      "name": "ブータン",
+      "value": 0.2293,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "IN",
+      "name": "インド",
+      "value": 0.2305,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BG",
+      "name": "ブルガリア",
+      "value": 0.2338,
+      "net": 1204,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PK",
+      "name": "パキスタン",
+      "value": 0.2413,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SL",
+      "name": "シエラレオネ",
+      "value": 0.2421,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NP",
+      "name": "ネパール",
+      "value": 0.2437,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GM",
+      "name": "ガンビア",
+      "value": 0.2496,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BD",
+      "name": "バングラデシュ",
+      "value": 0.2536,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LK",
+      "name": "スリランカ",
+      "value": 0.2693,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RW",
+      "name": "ルワンダ",
+      "value": 0.2698,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TJ",
+      "name": "タジキスタン",
+      "value": 0.2764,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TL",
+      "name": "東ティモール",
+      "value": 0.2788,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AZ",
+      "name": "アゼルバイジャン",
+      "value": 0.2838,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ID",
+      "name": "インドネシア",
+      "value": 0.2865,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TZ",
+      "name": "タンザニア",
+      "value": 0.2885,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VN",
+      "name": "ベトナム",
+      "value": 0.2893,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UZ",
+      "name": "ウズベキスタン",
+      "value": 0.2918,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TN",
+      "name": "チュニジア",
+      "value": 0.2948,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BY",
+      "name": "ベラルーシ",
+      "value": 0.2961,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ZM",
+      "name": "ザンビア",
+      "value": 0.2992,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TH",
+      "name": "タイ",
+      "value": 0.3069,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MG",
+      "name": "マダガスカル",
+      "value": 0.3069,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UA",
+      "name": "ウクライナ",
+      "value": 0.3103,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SR",
+      "name": "スリナム",
+      "value": 0.3121,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MR",
+      "name": "モーリタニア",
+      "value": 0.3122,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MY",
+      "name": "マレーシア",
+      "value": 0.3163,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RU",
+      "name": "ロシア",
+      "value": 0.32,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SY",
+      "name": "シリア",
+      "value": 0.3224,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DZ",
+      "name": "アルジェリア",
+      "value": 0.3256,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ER",
+      "name": "エリトリア",
+      "value": 0.3276,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SZ",
+      "name": "エスワティニ",
+      "value": 0.3279,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GE",
+      "name": "ジョージア",
+      "value": 0.3294,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GY",
+      "name": "ガイアナ",
+      "value": 0.3311,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PH",
+      "name": "フィリピン",
+      "value": 0.3316,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KZ",
+      "name": "カザフスタン",
+      "value": 0.3317,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KG",
+      "name": "キルギス",
+      "value": 0.335,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KH",
+      "name": "カンボジア",
+      "value": 0.3362,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KE",
+      "name": "ケニア",
+      "value": 0.3368,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TG",
+      "name": "トーゴ",
+      "value": 0.3392,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BI",
+      "name": "ブルンジ",
+      "value": 0.3396,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ML",
+      "name": "マリ",
+      "value": 0.3407,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CM",
+      "name": "カメルーン",
+      "value": 0.3408,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GW",
+      "name": "ギニアビサウ",
+      "value": 0.3412,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NI",
+      "name": "ニカラグア",
+      "value": 0.3418,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MN",
+      "name": "モンゴル",
+      "value": 0.3418,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LS",
+      "name": "レソト",
+      "value": 0.342,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GN",
+      "name": "ギニア",
+      "value": 0.3436,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BJ",
+      "name": "ベナン",
+      "value": 0.3443,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CG",
+      "name": "コンゴ共和国(ブラザビル)",
+      "value": 0.3469,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PY",
+      "name": "パラグアイ",
+      "value": 0.3482,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BN",
+      "name": "ブルネイ",
+      "value": 0.3487,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TD",
+      "name": "チャド",
+      "value": 0.3522,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UG",
+      "name": "ウガンダ",
+      "value": 0.3529,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AO",
+      "name": "アンゴラ",
+      "value": 0.3541,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NE",
+      "name": "ニジェール",
+      "value": 0.3561,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SN",
+      "name": "セネガル",
+      "value": 0.3578,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MZ",
+      "name": "モザンビーク",
+      "value": 0.3703,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CI",
+      "name": "コートジボワール",
+      "value": 0.3716,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GA",
+      "name": "ガボン",
+      "value": 0.3719,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ET",
+      "name": "エチオピア",
+      "value": 0.3725,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BF",
+      "name": "ブルキナファソ",
+      "value": 0.3736,
+      "net": null,
+      "comfortable": 0
+     },
+     {
       "iso2": "MK",
       "name": "北マケドニア",
-      "value": 49.7,
+      "value": 0.3742,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LB",
+      "name": "レバノン",
+      "value": 0.3754,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BW",
+      "name": "ボツワナ",
+      "value": 0.3758,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MM",
+      "name": "ミャンマー (ビルマ)",
+      "value": 0.3764,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CO",
+      "name": "コロンビア",
+      "value": 0.3782,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GH",
+      "name": "ガーナ",
+      "value": 0.3783,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "IQ",
+      "name": "イラク",
+      "value": 0.3792,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AM",
+      "name": "アルメニア",
+      "value": 0.3827,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DO",
+      "name": "ドミニカ共和国",
+      "value": 0.3851,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MU",
+      "name": "モーリシャス",
+      "value": 0.3859,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LY",
+      "name": "リビア",
+      "value": 0.3905,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CU",
+      "name": "キューバ",
+      "value": 0.3917,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BO",
+      "name": "ボリビア",
+      "value": 0.3999,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BA",
+      "name": "ボスニア・ヘルツェゴビナ",
+      "value": 0.4019,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "FJ",
+      "name": "フィジー",
+      "value": 0.4065,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NA",
+      "name": "ナミビア",
+      "value": 0.4068,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SV",
+      "name": "エルサルバドル",
+      "value": 0.409,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "XK",
+      "name": "コソボ",
+      "value": 0.4091,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GQ",
+      "name": "赤道ギニア",
+      "value": 0.41,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "TR",
       "name": "トルコ",
-      "value": 52.2,
+      "value": 0.4107,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "BA",
-      "name": "ボスニア・ヘルツェゴビナ",
-      "value": 55.7,
+      "iso2": "ZA",
+      "name": "南アフリカ",
+      "value": 0.4148,
       "net": null,
-      "comfortable": null
-     },
-     {
-      "iso2": "RO",
-      "name": "ルーマニア",
-      "value": 58.9,
-      "net": 1156,
-      "comfortable": null
-     },
-     {
-      "iso2": "BG",
-      "name": "ブルガリア",
-      "value": 60,
-      "net": 1204,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "ME",
       "name": "モンテネグロ",
-      "value": 61,
+      "value": 0.4173,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "RS",
-      "name": "セルビア",
-      "value": 62.5,
+      "iso2": "CD",
+      "name": "コンゴ民主共和国(キンシャサ)",
+      "value": 0.4177,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "MA",
+      "name": "モロッコ",
+      "value": 0.4205,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CF",
+      "name": "中央アフリカ共和国",
+      "value": 0.4233,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "JO",
+      "name": "ヨルダン",
+      "value": 0.4234,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "EC",
+      "name": "エクアドル",
+      "value": 0.4252,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "AL",
       "name": "アルバニア",
-      "value": 65.7,
+      "value": 0.4293,
       "net": null,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "PL",
-      "name": "ポーランド",
-      "value": 71.1,
-      "net": 1591,
-      "comfortable": null
+      "iso2": "BH",
+      "name": "バーレーン",
+      "value": 0.431,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MD",
+      "name": "モルドバ",
+      "value": 0.431,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GT",
+      "name": "グアテマラ",
+      "value": 0.4342,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RO",
+      "name": "ルーマニア",
+      "value": 0.4428,
+      "net": 1156,
+      "comfortable": 0
+     },
+     {
+      "iso2": "RS",
+      "name": "セルビア",
+      "value": 0.4501,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PA",
+      "name": "パナマ",
+      "value": 0.4508,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "HN",
+      "name": "ホンジュラス",
+      "value": 0.4571,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AR",
+      "name": "アルゼンチン",
+      "value": 0.4572,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BR",
+      "name": "ブラジル",
+      "value": 0.4572,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DJ",
+      "name": "ジブチ",
+      "value": 0.4621,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SA",
+      "name": "サウジアラビア",
+      "value": 0.4681,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "OM",
+      "name": "オマーン",
+      "value": 0.4716,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CN",
+      "name": "中国",
+      "value": 0.4726,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CL",
+      "name": "チリ",
+      "value": 0.4764,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CV",
+      "name": "カーボベルデ",
+      "value": 0.4765,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "DM",
+      "name": "ドミニカ国",
+      "value": 0.4838,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KM",
+      "name": "コモロ",
+      "value": 0.4862,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TT",
+      "name": "トリニダード・トバゴ",
+      "value": 0.511,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MV",
+      "name": "モルディブ",
+      "value": 0.5118,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "LC",
+      "name": "セントルシア",
+      "value": 0.5143,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PE",
+      "name": "ペルー",
+      "value": 0.5147,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "HU",
       "name": "ハンガリー",
-      "value": 71.6,
+      "value": 0.5198,
       "net": 1286,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "PL",
+      "name": "ポーランド",
+      "value": 0.5237,
+      "net": 1591,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SO",
+      "name": "ソマリア",
+      "value": 0.5245,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BZ",
+      "name": "ベリーズ",
+      "value": 0.5256,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "HR",
       "name": "クロアチア",
-      "value": 76.3,
+      "value": 0.532,
       "net": 1408,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MW",
+      "name": "マラウイ",
+      "value": 0.5331,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MX",
+      "name": "メキシコ",
+      "value": 0.5369,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SC",
+      "name": "セーシェル",
+      "value": 0.5425,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VC",
+      "name": "セントビンセント及びグレナディーン諸島",
+      "value": 0.551,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MO",
+      "name": "中華人民共和国マカオ特別行政区",
+      "value": 0.5539,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ZW",
+      "name": "ジンバブエ",
+      "value": 0.5583,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "QA",
+      "name": "カタール",
+      "value": 0.5627,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GD",
+      "name": "グレナダ",
+      "value": 0.5672,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "LV",
       "name": "ラトビア",
-      "value": 80.6,
+      "value": 0.5703,
       "net": 1586,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "KW",
+      "name": "クウェート",
+      "value": 0.5722,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KR",
+      "name": "韓国",
+      "value": 0.5739,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "SK",
       "name": "スロバキア",
-      "value": 81.4,
+      "value": 0.5789,
       "net": 1508,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "PG",
+      "name": "パプアニューギニア",
+      "value": 0.579,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "LT",
       "name": "リトアニア",
-      "value": 81.4,
+      "value": 0.5799,
       "net": 1591,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CR",
+      "name": "コスタリカ",
+      "value": 0.5906,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "CZ",
       "name": "チェコ",
-      "value": 82,
+      "value": 0.5938,
       "net": 1742,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "GR",
       "name": "ギリシャ",
-      "value": 84,
+      "value": 0.5954,
       "net": 1792,
+      "comfortable": 0
+     },
+     {
+      "iso2": "JM",
+      "name": "ジャマイカ",
+      "value": 0.6021,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "PT",
       "name": "ポルトガル",
-      "value": 85.3,
+      "value": 0.6037,
       "net": 1787,
       "comfortable": 0
      },
      {
-      "iso2": "JP",
-      "name": "日本",
-      "value": 88.8,
+      "iso2": "SG",
+      "name": "シンガポール",
+      "value": 0.6049,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "ST",
+      "name": "サントメ・プリンシペ",
+      "value": 0.6124,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "WS",
+      "name": "サモア",
+      "value": 0.6284,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SI",
+      "name": "スロベニア",
+      "value": 0.6309,
+      "net": 2023,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AE",
+      "name": "アラブ首長国連邦",
+      "value": 0.6336,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "ES",
       "name": "スペイン",
-      "value": 91.1,
+      "value": 0.6452,
       "net": 2253,
       "comfortable": 0
      },
      {
-      "iso2": "SI",
-      "name": "スロベニア",
-      "value": 91.1,
-      "net": 2023,
-      "comfortable": null
-     },
-     {
       "iso2": "CY",
       "name": "キプロス",
-      "value": 91.6,
+      "value": 0.6471,
       "net": 2362,
-      "comfortable": null
+      "comfortable": 0
      },
      {
-      "iso2": "MT",
-      "name": "マルタ",
-      "value": 95.8,
-      "net": 2106,
-      "comfortable": null
+      "iso2": "JP",
+      "name": "日本",
+      "value": 0.6487,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KI",
+      "name": "キリバス",
+      "value": 0.65,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "UY",
+      "name": "ウルグアイ",
+      "value": 0.6581,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "EE",
       "name": "エストニア",
-      "value": 97.8,
+      "value": 0.6605,
       "net": 1878,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "MT",
+      "name": "マルタ",
+      "value": 0.6634,
+      "net": 2106,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AD",
+      "name": "アンドラ",
+      "value": 0.6807,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KN",
+      "name": "セントクリストファー・ネーヴィス",
+      "value": 0.6858,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "IT",
       "name": "イタリア",
-      "value": 98,
+      "value": 0.6896,
       "net": 2316,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AG",
+      "name": "アンティグア・バーブーダ",
+      "value": 0.6926,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "CW",
+      "name": "キュラソー",
+      "value": 0.6974,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "HK",
+      "name": "中華人民共和国香港特別行政区",
+      "value": 0.7085,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AW",
+      "name": "アルバ",
+      "value": 0.7463,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SB",
+      "name": "ソロモン諸島",
+      "value": 0.7484,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TO",
+      "name": "トンガ",
+      "value": 0.75,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SX",
+      "name": "シント・マールテン",
+      "value": 0.7608,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "FR",
       "name": "フランス",
-      "value": 106.4,
+      "value": 0.7657,
       "net": 2696,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GL",
+      "name": "グリーンランド",
+      "value": 0.7714,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "PR",
+      "name": "プエルトリコ",
+      "value": 0.7782,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SM",
+      "name": "サンマリノ",
+      "value": 0.792,
+      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "DE",
       "name": "ドイツ",
-      "value": 109.1,
+      "value": 0.8023,
       "net": 3045,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "BE",
       "name": "ベルギー",
-      "value": 118.1,
+      "value": 0.8135,
       "net": 3035,
-      "comfortable": null
+      "comfortable": 0
      },
      {
       "iso2": "AT",
       "name": "オーストリア",
-      "value": 119,
+      "value": 0.8196,
       "net": 3529,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "CA",
+      "name": "カナダ",
+      "value": 0.8345,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "NL",
       "name": "オランダ",
-      "value": 120.4,
+      "value": 0.8438,
       "net": 3399,
       "comfortable": 0
      },
      {
-      "iso2": "FI",
-      "name": "フィンランド",
-      "value": 126.1,
-      "net": 3141,
-      "comfortable": null
-     },
-     {
-      "iso2": "GB",
-      "name": "イギリス",
-      "value": 128.2,
-      "net": null,
-      "comfortable": null
-     },
-     {
-      "iso2": "SE",
-      "name": "スウェーデン",
-      "value": 128.4,
-      "net": 3246,
-      "comfortable": 0
-     },
-     {
-      "iso2": "NO",
-      "name": "ノルウェー",
-      "value": 138.4,
+      "iso2": "PW",
+      "name": "パラオ",
+      "value": 0.8473,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "IE",
       "name": "アイルランド",
-      "value": 139.6,
+      "value": 0.8485,
       "net": 3919,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "FI",
+      "name": "フィンランド",
+      "value": 0.8522,
+      "net": 3141,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NZ",
+      "name": "ニュージーランド",
+      "value": 0.8563,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "HT",
+      "name": "ハイチ",
+      "value": 0.8602,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SE",
+      "name": "スウェーデン",
+      "value": 0.8705,
+      "net": 3246,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VI",
+      "name": "米領ヴァージン諸島",
+      "value": 0.8902,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "GB",
+      "name": "イギリス",
+      "value": 0.8916,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TV",
+      "name": "ツバル",
+      "value": 0.8938,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "VU",
+      "name": "バヌアツ",
+      "value": 0.9012,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "AU",
+      "name": "オーストラリア",
+      "value": 0.9014,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NO",
+      "name": "ノルウェー",
+      "value": 0.9092,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "DK",
       "name": "デンマーク",
-      "value": 140.2,
+      "value": 0.9249,
       "net": 3786,
-      "comfortable": null
-     },
-     {
-      "iso2": "US",
-      "name": "アメリカ合衆国",
-      "value": 143.4,
-      "net": null,
       "comfortable": 0
      },
      {
       "iso2": "LU",
       "name": "ルクセンブルク",
-      "value": 148,
+      "value": 0.9407,
       "net": 4656,
-      "comfortable": null
+      "comfortable": 0
+     },
+     {
+      "iso2": "FO",
+      "name": "フェロー諸島",
+      "value": 0.9408,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "MH",
+      "name": "マーシャル諸島",
+      "value": 0.947,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BS",
+      "name": "バハマ",
+      "value": 0.9563,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "FM",
+      "name": "ミクロネシア連邦",
+      "value": 0.9587,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "TC",
+      "name": "タークス・カイコス諸島",
+      "value": 0.9868,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "US",
+      "name": "アメリカ合衆国",
+      "value": 1,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "IL",
+      "name": "イスラエル",
+      "value": 1.0104,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "NR",
+      "name": "ナウル",
+      "value": 1.0263,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BB",
+      "name": "バルバドス",
+      "value": 1.0954,
+      "net": null,
+      "comfortable": 0
      },
      {
       "iso2": "CH",
       "name": "スイス",
-      "value": 181,
+      "value": 1.1196,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "KY",
+      "name": "ケイマン諸島",
+      "value": 1.1311,
       "net": null,
       "comfortable": 0
      },
      {
       "iso2": "IS",
       "name": "アイスランド",
-      "value": 183.7,
+      "value": 1.1785,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "BM",
+      "name": "バミューダ",
+      "value": 1.1981,
+      "net": null,
+      "comfortable": 0
+     },
+     {
+      "iso2": "SD",
+      "name": "スーダン",
+      "value": 2.1501,
       "net": null,
       "comfortable": 0
      }
@@ -101556,7 +103648,7 @@
      "paragraphs": [
       "ここでの計算は Eurostat + World Bank + NASA POWER にもとづく。入力は表に出し、前提は文章で書き、元データが幅しか支えられないところでは結果も一つの数ではなく幅で示す。",
       "問いは、どの国へ移るかであり、計測されたデータのある二つの条件だけに絞っている。現地の日々の暮らしにかかる費用と、月ごとに天候が実際にどうなるかである。物価水準は公表された二つの尺度で百九十九か国を、月別平年値は二十年分で五十五都市を覆い、どちらを使った答えなのかを絞り込みのたびに示す。この道具がしないのは、行けるかどうかの判断である。査証の条件と回線速度は、ここにある二つの条件よりも候補を大きく変えるが、そのどちらのデータもまだ作られていない。読んだことのない規則で国に点をつける道具より、その問いは未解決だと言う道具のほうがましである。",
-      "計算例：収録している 39 か国のうち、欧州連合の平均物価水準を下回るのは 24 か国。絞り込みはこうした形で行い、出典が扱っていない国を返すことはない。",
+      "計算例：収録している 36 か国のうち、欧州連合の平均物価水準を下回るのは 23 か国。絞り込みはこうした形で行い、出典が扱っていない国を返すことはない。",
       "対象は 199 か国。出典が測定している範囲とちょうど同じで、それ以上には広げない。",
       "この計算の裏にある数値は 2025年を表しており、Eurostat + World Bank + NASA POWER が新しく公表したときに変わる。このページを書き直したときではない。だから年は小さな注記ではなく値の横に置いている。データが一年前でもそう書いてある道具のほうが、新しそうに見えて実はそうでない道具より役に立つ。"
      ]
@@ -102956,11 +105048,6 @@
       "value": 91.1
      },
      {
-      "iso2": "US",
-      "name": "Estados Unidos",
-      "value": 143.4
-     },
-     {
       "iso2": "EE",
       "name": "Estonia",
       "value": 97.8
@@ -102999,11 +105086,6 @@
       "iso2": "IT",
       "name": "Italia",
       "value": 98
-     },
-     {
-      "iso2": "JP",
-      "name": "Japón",
-      "value": 88.8
      },
      {
       "iso2": "LV",
@@ -103054,11 +105136,6 @@
       "iso2": "PT",
       "name": "Portugal",
       "value": 85.3
-     },
-     {
-      "iso2": "GB",
-      "name": "Reino Unido",
-      "value": 128.2
      },
      {
       "iso2": "RO",

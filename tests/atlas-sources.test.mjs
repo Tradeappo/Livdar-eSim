@@ -133,10 +133,9 @@ test('the Eurostat ingest maps the two codes that would silently lose two countr
 
 test('coverage is counted from the basket and not from the number of measures', () => {
   const n = read('data/atlas/sources/cost-of-living/normalized.json');
-  // Japan has the Eurostat headline and the World Bank ratio and none of the
-  // twelve categories. An earlier classifier counted three measures and
-  // called it a full basket country.
-  assert.equal(n.countries.JP.coverage, 'headline-only');
+  // Japan has the World Bank ratio only: Eurostat does not license its figure for
+  // Japan for commercial reuse, so the store does not hold it.
+  assert.equal(n.countries.JP.coverage, 'ratio-only');
   assert.equal(n.countries.JP.basketDepth, 0);
   assert.equal(n.countries.ES.coverage, 'full-basket');
   assert.ok(n.countries.ES.basketDepth >= 10);

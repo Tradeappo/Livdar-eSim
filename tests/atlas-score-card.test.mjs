@@ -23,7 +23,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { STATES, GRADIENTS, BANDS, stateForShare, stateForRatio, fillForShare, gradientFor } from '../lib/atlas/tool-verdict.js';
 import { SHARES, rentBudget } from '../lib/atlas/tools/rent-affordability.js';
 import { VERDICTS, CARD_UI, verdictLabel, cardUi } from '../lib/atlas/content/terms.js';
-import { MODES, toolSpec } from '../lib/atlas/tool-spec.js';
+import { MODES, toolSpec, unitForMarket } from '../lib/atlas/tool-spec.js';
 import { MANIFESTS } from '../lib/atlas/serve-pages.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -180,7 +180,7 @@ test('the card changes nothing about the arithmetic underneath it', () => {
   assert.equal(stateForShare(900 / 3000), 'comfortable');
   assert.equal(stateForShare(1050 / 3000), 'healthy');
   // The comparison still ships one scale with the reader's own country on it.
-  const spec = toolSpec('cost-of-living-calculator', { language: 'en', market: 'en-US', title: 'Cost of living calculator' });
+  const spec = toolSpec('cost-of-living-calculator', { language: 'en', unit: unitForMarket('en-US'), market: 'en-US', title: 'Cost of living calculator' });
   assert.equal(spec.title, 'Cost of living calculator');
   assert.ok(spec.rows.some((x) => x.iso2 === spec.home));
 });

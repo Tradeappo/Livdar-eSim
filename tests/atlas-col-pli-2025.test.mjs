@@ -25,7 +25,11 @@ const snapshot = read(DIR + 'eurostat-prc-ppp-ind-1-2025.json');
 const hicp = read(DIR + 'eurostat-hicp-2025.json');
 const normalized = read(DIR + 'normalized.json');
 const EUROSTAT_TO_ISO2 = { EL: 'GR', UK: 'GB' };
+// Outside the Eurostat reuse licence, so captured but never stored
+// (tests/atlas-eurostat-reuse.test.mjs).
+const NOT_REUSABLE = new Set(['US', 'JP', 'UK']);
 
+const CORRECTED = new Set(read('tests/fixtures/eurostat-reuse-pages.json'));
 const registry = [];
 const stored = new Map();
 for (const c of ['001', '002', '003', '004']) {
@@ -52,6 +56,7 @@ test('normalised store: every Eurostat value equals the snapshot and carries prc
   let n = 0;
   for (const [measure, row] of Object.entries(snapshot.values)) {
     for (const [geo, value] of Object.entries(row)) {
+      if (NOT_REUSABLE.has(geo)) continue;
       const iso2 = EUROSTAT_TO_ISO2[geo] || geo;
       const r = normalized.countries[iso2]?.measures?.[measure];
       assert.ok(r, iso2 + ' ' + measure);
@@ -61,7 +66,7 @@ test('normalised store: every Eurostat value equals the snapshot and carries prc
       n++;
     }
   }
-  assert.equal(n, 510);
+  assert.equal(n, 504);
   // Nothing in the store still cites the discontinued dataset.
   assert.doesNotMatch(JSON.stringify(normalized.countries), /"prc_ppp_ind"/);
   assert.equal(normalized.ingests[0].source, 'eurostat-prc-ppp-ind-1');
@@ -169,7 +174,10 @@ test('stored cost of living models: generator output, accurate label, no borrowe
     assert.ok(s, p.path);
     const m = build(p);
     if (m.refused) continue;
-    for (const k of ['title', 'description', 'h1', 'paragraphs', 'facts', 'table']) assert.deepEqual(s[k], m[k], p.path + ' ' + k);
+    // Pages outside the correction of 30 December 2026 keep the rank, the
+    // neighbours and the count of the scale as they were published.
+    const position = (x) => CORRECTED.has(p.path) ? x : { ...x, paragraphs: x.paragraphs.slice(0, -4) };
+    for (const k of ['title', 'description', 'h1', 'paragraphs', 'facts', 'table']) assert.deepEqual(position(s)[k], position(m)[k], p.path + ' ' + k);
     const text = JSON.stringify(s);
     for (const old of OLD_A01) assert.ok(!text.includes(old), p.path);
     n++;

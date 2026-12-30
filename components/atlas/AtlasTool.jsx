@@ -30,6 +30,9 @@ import { rentBudget } from '../../lib/atlas/tools/rent-affordability.js';
 import { estimate as movingEstimate } from '../../lib/atlas/tools/moving-cost.js';
 
 const nf = (language, digits = 0) => new Intl.NumberFormat(language, { maximumFractionDigits: digits });
+// The World Bank ratio runs from about 0.2 to 1.5, so its levels need two
+// decimals and small steps where the index at 100 needs one and whole ones.
+const isRatio = (spec) => spec.scale?.at === 1;
 
 
 export default function AtlasTool({ spec, labels, dims }) {
@@ -254,6 +257,7 @@ function Ratio({ spec, t, verdictOf, fmt, fmt1, box, touch, complete }) {
   // is not in the table - the earnings series is European and the market may not
   // be - the middle of the distribution stands in, because the alphabetically
   // first row is a country nobody chose and a number nobody recognises.
+  const level = isRatio(spec) ? nf(spec.language, 2) : fmt1;
   const homeAt = startAt(spec.rows, spec.home);
   const [a, setA] = useState(spec.rows[homeAt].iso2);
   const [b, setB] = useState(spec.rows[(homeAt + 1) % spec.rows.length].iso2);
@@ -287,8 +291,8 @@ function Ratio({ spec, t, verdictOf, fmt, fmt1, box, touch, complete }) {
         orbFill={ok ? Math.max(4, Math.min(100, Math.round((ratio / 2) * 100))) : 0}
         headline={ok ? { label: t('buysThere'), value: rowB.name } : null}
         kpis={ok ? [
-          { value: fmt1.format(rowA.value), label: t('priceLevelHere') },
-          { value: fmt1.format(rowB.value), label: t('priceLevelThere') },
+          { value: level.format(rowA.value), label: t('priceLevelHere') },
+          { value: level.format(rowB.value), label: t('priceLevelThere') },
           { value: (pct > 0 ? '+' : '') + fmt1.format(pct) + '%', label: t('difference') },
         ] : []}
       />
@@ -345,7 +349,10 @@ function Earn({ spec, t, fmt, box, touch, complete }) {
 }
 
 function Filter({ spec, t, fmt, fmt1, box, touch, complete }) {
-  const mid = Math.round(spec.rows[Math.floor(spec.rows.length / 2)].value);
+  const ratio = isRatio(spec);
+  const level = ratio ? nf(spec.language, 2) : fmt1;
+  const middle = spec.rows[Math.floor(spec.rows.length / 2)].value;
+  const mid = ratio ? Math.round(middle * 20) / 20 : Math.round(middle);
   const [maxLevel, setMaxLevel] = useState(String(mid));
   const [minMonths, setMinMonths] = useState('6');
   const matches = spec.rows.filter((r) => r.value <= Number(maxLevel) && (r.comfortable == null || r.comfortable >= Number(minMonths)));
@@ -358,7 +365,7 @@ function Filter({ spec, t, fmt, fmt1, box, touch, complete }) {
       <div className="atlas-tool-inputs">
         <label>
           <span>{t('maxPriceLevel')}</span>
-          <input type="number" inputMode="numeric" min="0" step="5" value={maxLevel}
+          <input type="number" inputMode="numeric" min="0" step={ratio ? '0.05' : '5'} value={maxLevel}
             onChange={(e) => { touch('maxPriceLevel'); setMaxLevel(e.target.value); }} />
         </label>
         <label>
@@ -375,7 +382,7 @@ function Filter({ spec, t, fmt, fmt1, box, touch, complete }) {
               {matches.slice(0, 12).map((r) => (
                 <li key={r.iso2}>
                   <span>{r.name}</span>
-                  <span className="muted">{fmt1.format(r.value)}{r.comfortable != null ? ' · ' + r.comfortable + '/12' : ''}{r.net != null ? ' · ' + fmt.format(r.net) : ''}</span>
+                  <span className="muted">{level.format(r.value)}{r.comfortable != null ? ' · ' + r.comfortable + '/12' : ''}{r.net != null ? ' · ' + fmt.format(r.net) : ''}</span>
                 </li>
               ))}
             </ul>

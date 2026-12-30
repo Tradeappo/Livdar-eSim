@@ -120,5 +120,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  assert.equal(h.digest('hex'), '3dc7324e039d72edd9f02db13d586462104e2ee27eead20c02a7717d10681652');
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  assert.equal(h.digest('hex'), 'f41e8eb35f52352aa2fee809c33b168fe7ccc4bb6578f4d1a32296e9f2b27a4c');
 });

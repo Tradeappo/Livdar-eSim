@@ -1,0 +1,64 @@
+// Eurostat licenses its figures for commercial reuse for EU, EFTA and candidate
+// countries only. The United States, Japan and the United Kingdom are in the same
+// table and stay out: they run on the World Bank ratio, CC BY 4.0.
+//
+// The correction covers exactly the pages in tests/fixtures/eurostat-reuse-pages.json.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { store, neighbours, LEFT_EUROSTAT } from '../lib/atlas/cost-of-living.js';
+import { compare } from '../lib/atlas/tools/cost-of-living.js';
+import { priceRows } from '../lib/atlas/tool-spec.js';
+import { EUROSTAT_REUSABLE } from '../scripts/atlas/ingest/cost-of-living.mjs';
+
+const read = (rel) => JSON.parse(readFileSync(new URL('../' + rel, import.meta.url), 'utf8'));
+const FIXED = read('tests/fixtures/eurostat-reuse-pages.json');
+const fixed = new Set(FIXED);
+const pages = ['001', '002'].flatMap((c) => read('data/atlas/cohorts/cohort-' + c + '-pages.json').pages);
+
+test('the store holds Eurostat figures for licensed countries only', () => {
+  for (const x of ['US', 'JP', 'UK', 'GB', 'CA']) assert.ok(!EUROSTAT_REUSABLE.has(x), x);
+  for (const [iso2, c] of Object.entries(store().countries)) {
+    const eurostat = Object.values(c.measures).some((r) => r.source === 'Eurostat');
+    if (eurostat) assert.ok(EUROSTAT_REUSABLE.has(iso2) || iso2 === 'GR', iso2);
+  }
+  for (const iso2 of LEFT_EUROSTAT) assert.deepEqual(Object.keys(store().countries[iso2].measures), ['PRICE_LEVEL'], iso2);
+});
+
+test('the three countries stay comparable with Europe, on the World Bank ratio', () => {
+  const m = store().countries;
+  const c = compare('US', 'DE', { income: 1000 });
+  assert.equal(c.ok, true);
+  assert.equal(c.unit, 'ratio-us-1');
+  assert.equal(c.b.value, m.DE.measures.PRICE_LEVEL.value);
+  assert.deepEqual(c.attribution, ['World Bank']);
+  assert.equal(c.widestGaps, undefined);
+  // Every country the World Bank measures is in the picker of an American page.
+  const rows = priceRows('ratio-us-1', 'en');
+  assert.equal(rows.length, 199);
+  for (const iso2 of ['US', 'JP', 'GB', 'DE', 'BR']) assert.ok(rows.some((r) => r.iso2 === iso2), iso2);
+  assert.equal(neighbours('JP').of, 199);
+});
+
+test('the corrected pages carry none of the withdrawn figures', () => {
+  assert.equal(fixed.size, 77);
+  const docs = pages.filter((p) => fixed.has(p.path));
+  assert.equal(docs.length, 77);
+  for (const p of docs) {
+    if (p.tool?.unit === 'index-eu27-100') assert.ok(!p.tool.rows.some((r) => LEFT_EUROSTAT.has(r.iso2)), p.path);
+    if (LEFT_EUROSTAT.has(p.entity)) {
+      assert.deepEqual(p.sources.map((s) => s.source), ['World Bank'], p.path);
+      assert.equal(p.table.rows.length, 1, p.path);
+    }
+    // 143.4, 128.2 and 88.8 beside the country's name, the way a neighbour is written.
+    const prose = JSON.stringify([p.paragraphs, p.sections]);
+    assert.ok(!/(128[.,]2|143[.,]4|88[.,]8)/.test(prose) || !/(United Kingdom|Reino Unido|United States|Japan|Japon|Japón|Japão|Giappone|Regno Unito|Vereinigte)/.test(prose), p.path);
+  }
+});
+
+test('no other stored page changed', () => {
+  const h = createHash('sha256');
+  for (const p of pages) if (!fixed.has(p.path)) h.update(JSON.stringify(p) + '\n');
+  assert.equal(h.digest('hex'), 'f59f584580e3d45912f2cd6b92180da3409a508a49cfbb8dd9650141c2d604b6');
+});

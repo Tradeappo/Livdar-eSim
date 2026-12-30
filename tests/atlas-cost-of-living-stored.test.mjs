@@ -59,7 +59,8 @@ const FROZEN = {
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  '001': '28c96ab9a027e9390c52fed9f6893460ecc4ada80208b0d96eb44a039ecb1386',
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  '001': '78bb5fb0713860d2ffc416c8ac609fcf7ff05532f00b66c43e37c1b6ed498dc4',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -71,7 +72,8 @@ const FROZEN = {
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  '002': '663d3211375b43f9a98a1e1ecf2979b6b5a105da8e075fd914c75af1c12f2e22',
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  '002': '058bf01c56a0205b5bc1fa86bb8a663048be29075a6f47c78f9899d36fb9cf9b',
 };
 
 for (const c of COHORTS) {

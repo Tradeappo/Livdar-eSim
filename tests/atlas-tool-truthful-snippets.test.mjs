@@ -119,11 +119,11 @@ const model2 = (path) => {
 
 const TRAVEL = {
   '/en/tools/travel-budget-calculator/': ['001', 'Travel budget calculator: what your money buys abroad',
-    'An indicative holiday budget: what an amount buys in another country, estimated from national price levels (Eurostat, 2025), not city prices.'],
+    'An indicative holiday budget: what an amount buys in another country, estimated from national price levels (Eurostat and World Bank), not city prices.'],
   '/fr/outils/budget-voyage/': ['001', "Budget voyage : ce que vaut votre argent à l'étranger",
     "Estimation indicative pour un voyage : ce qu'une somme achète dans un autre pays, selon les niveaux de prix nationaux Eurostat 2025, pas les prix des villes."],
   '/ja/tool/travel-budget/': ['001', '旅行費用計算：国の物価水準でみる予算の目安',
-    '旅行予算のおおまかな目安。ある金額がほかの国でどれだけの買い物になるかを、Eurostat の2025年の国別物価水準で見積もる。都市やホテルの価格ではない。'],
+    '旅行予算のおおまかな目安。ある金額がほかの国でどれだけの買い物になるかを、Eurostat と世界銀行の国別物価水準で見積もる。都市やホテルの価格ではない。'],
   '/es/herramientas/calcular-presupuesto-de-viaje/': ['002', 'Calcular presupuesto de viaje: cuánto rinde tu dinero fuera',
     'Estimación orientativa para un viaje: lo que compra una cantidad en otro país según los niveles de precios nacionales de Eurostat 2025, no precios de ciudades.'],
   '/pt/ferramentas/quanto-custa-viajar/': ['002', 'Quanto custa viajar: estimativa pelo nível de preços do país',
@@ -142,12 +142,12 @@ test('travel budget snippets in every other language: indicative trip budget on 
       assert.doesNotMatch(m.description, /World Bank|Banque mondiale|Banco Mundial|世界銀行/, path);
       assertEurostatYear(m);
     } else {
-      // pt-BR: Brazil is not in the Eurostat index, so the widget runs on the
-      // World Bank ratio (US = 1) with another year than the Eurostat preview
+      // Brazil, the United States and Japan are not in the Eurostat index, so the
+      // widget runs on the World Bank ratio (US = 1) beside the Eurostat preview
       // table. The snippet names both sources and no single year.
-      assert.equal(path, '/pt/ferramentas/quanto-custa-viajar/');
+      assert.ok(['/pt/ferramentas/quanto-custa-viajar/', '/en/tools/travel-budget-calculator/', '/ja/tool/travel-budget/'].includes(path), path);
       assert.equal(m.tool.unit, 'ratio-us-1', path);
-      assert.match(m.description, /Eurostat e Banco Mundial/, path);
+      assert.match(m.description, /Eurostat (e Banco Mundial|and World Bank|と世界銀行)/, path);
       assert.doesNotMatch(m.description, /\b20\d\d\b/, path);
     }
     assert.equal(m.tool.mode, 'ratio', path);
@@ -187,7 +187,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  assert.equal(h.digest('hex'), '0460fb1e0ed3e05e0a0d08db0b18a9dbdd81790d45fcf1aa419916dd1d101aab');
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  assert.equal(h.digest('hex'), 'b94e823fa8eeadd0132ba4f905409d75f38b6990e16254695778737f5cc4e9e2');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -210,5 +211,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // A0109 recreation, sport and culture, A0111 restaurants and accommodation): only the basket
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
-  assert.equal(h.digest('hex'), '9bc37b7b88b6cac29683664dc1933f419c5d289f654a4ffae414111ce9dc2eaa');
+  // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
+  assert.equal(h.digest('hex'), '6de6a78e2cea0ab8c12f1105a13ec9104df5d50ff665bc758bfbf59f7fe01b87');
 });

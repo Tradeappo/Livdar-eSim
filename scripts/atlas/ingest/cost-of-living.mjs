@@ -63,6 +63,17 @@ const ISO3_TO_ISO2 = {
   ZAF: 'ZA', ZMB: 'ZM', ZWE: 'ZW',
 };
 
+// Eurostat allows commercial reuse of its data, with one exception: data of
+// countries that are not in the EU, EFTA or a candidate country. The capture
+// also holds the United States, Japan and the United Kingdom, so those three
+// never enter the store. They keep the World Bank price level ratio, CC BY 4.0.
+// A new code in a later capture stays out until it is added here.
+export const EUROSTAT_REUSABLE = new Set([
+  'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES', 'FI', 'FR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK', // EU
+  'CH', 'IS', 'LI', 'NO', // EFTA
+  'AL', 'BA', 'GE', 'MD', 'ME', 'MK', 'RS', 'TR', 'UA', // candidates
+]);
+
 export const eurostatPli = defineAdapter({
   id: 'eurostat-prc-ppp-ind-1',
   provider: 'Eurostat',
@@ -76,6 +87,7 @@ export const eurostatPli = defineAdapter({
     const out = [];
     for (const [measure, row] of Object.entries(raw.values)) {
       for (const [geo, value] of Object.entries(row)) {
+        if (!EUROSTAT_REUSABLE.has(geo)) continue;
         out.push({ geo, value, measure, unit: 'index-eu27-100', observedAt: raw.period });
       }
     }
