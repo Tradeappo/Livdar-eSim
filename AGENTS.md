@@ -8,12 +8,12 @@ CI). Preserve existing product, SEO, security and publication requirements.
 - No paid plan activation, upgrade, new billable resource or operation with unconfirmed incremental cost without explicit owner approval.
 - Before any build/deploy, check account plan, remaining quota, expected incremental cost, and existing running jobs. If unavailable, stop the billable operation; continue offline work.
 - Batch related changes; do not deploy per edit. Prefer local tests and existing free resources. Never assume GitHub Actions or Cloudflare builds are free.
-- Keep production deployment and preview deployment separate. Verify Vercel ignore-build rules and do not bypass them for agent-generated branches.
+- Keep production deployment and preview deployment separate. Vercel builds stay off; do not re-enable them.
 - Measure project-level cost, distinguish full billing totals from sampled attribution, and preserve rollback.
 - Never alter DNS, payment webhooks, secrets, or production routing until staging parity is tested and rollback is documented. Never expose secrets.
 - Preserve APPROVED/HOLD/BLOCKED gates, canonicals, hreflang, URLs, sitemap and robots directives.
 - Record actual commit, deployment, tests, and cost delta. Do not claim completion from API acceptance alone.
-- Reuse existing Atlas Workers and R2; do not duplicate them. Do not delete the Vercel origin until production parity and rollback are confirmed.
+- Reuse existing Atlas Workers and R2; do not duplicate them. Do not delete the paused Vercel projects without the owner's approval.
 - This repository is PUBLIC, and so are its Actions logs and artifacts. Never commit or print
   billing figures, other projects' data, Search Console data, or security findings here; keep
   them in `reports/private/` (gitignored) or the private repository `Tradeappo/seo-data`.
@@ -31,13 +31,14 @@ CI). Preserve existing product, SEO, security and publication requirements.
   verification and rollback) is `docs/finops/AGENT-GUARDRAILS.md`. Each application repository
   carries a copy in its own `AGENTS.md`.
 
-## Facts verified 2026-12-17 (re-check before acting on them)
+## Facts verified 2026-12-30 (re-check before acting on them)
 
-- `livdar.com/*` → Cloudflare Worker `livdar-origin-fallback` → `https://livdar-site.vercel.app`
-  (Vercel team 3 Business, paid). **`livdar-site` is the production origin: never pause it or
-  disconnect its git.** Atlas paths → Worker `livdar-atlas` (`cloudflare/routes.production.json`).
-- Vercel project `livdar-esim` (Hobby team) builds the same repo and has `livdar.com` attached but
-  is not on the request path; its builds are not billed.
+- `livdar.com/*` → Cloudflare Worker `livdar-origin-fallback` → Worker `livdar-site` (this repository),
+  `city-pulse-app` or `livdar-toolkit` through service bindings. Atlas paths → Worker `livdar-atlas`
+  (`cloudflare/routes.production.json`).
+- **Vercel serves nothing any more.** Its projects are paused, automatic builds are off and the paid
+  plan is cancelled (2026-12-30). A merge to `main` deploys nothing: publishing is an explicit upload
+  of a Worker version. Do not resume a Vercel project; do not delete one without the owner's approval.
 - Since 2026-12-18 the Toolkit (`/en/toolkit/*`, `/toolkit-assets/*`, `/sitemap/en-toolkit.xml`) is
   served by Worker `livdar-toolkit` via a service binding in `livdar-origin-fallback`. A Toolkit change
   on `main` needs the production export and upload in `docs/finops/TOOLKIT-CLOUDFLARE.md` to go live.
@@ -48,8 +49,8 @@ CI). Preserve existing product, SEO, security and publication requirements.
 
 | Protection | Where |
 |---|---|
-| Preview deployments disabled | Vercel `livdar-site`, `meniudigital-restaurant`, `foiauto-co`; `city-pulse-app` and `livdar-walking-tour-qa` build a preview only for a commit tagged `[preview]` |
-| Ignored build step: previews skipped; production skipped for docs/tests/CI-only commits; fail-safe builds on any doubt | Vercel `livdar-site`; source of truth `scripts/finops/vercel-ignore-build.sh` |
+| Vercel projects paused, automatic and preview builds off | Vercel project settings (all former Pro projects) |
+| Vercel ignored build step (kept in case a project is ever resumed) | `scripts/finops/vercel-ignore-build.sh` |
 | Provider-neutral build kind (`LIVDAR_DEPLOY_ENV`, else `VERCEL_ENV`); staging/preview always noindex | `lib/deploy-env.js`, `lib/indexing.js` |
 | Toolkit export gate: production artifact may contain only pages in the production sitemap; soft-404 pages dropped; staging noindex + no analytics | `scripts/finops/export-toolkit.mjs` |
 | Path filters, concurrency (cancel superseded), timeouts, depth-1 sparse checkout, 7-day artifacts | `.github/workflows/toolkit-cloudflare.yml`, `atlas-ci.yml` |

@@ -14,9 +14,10 @@ reintroduce it.** Existing eSIM pages are maintained as retired, non-promotional
 
 ## Stack and hosting
 
-Next.js (App Router) + React. `next.config.mjs`. Merging to `main` deploys livdar.com
-automatically through Vercel (project `livdar-site`, fronted by the Cloudflare worker
-`livdar-origin-fallback`; Atlas routes are served by the `livdar-atlas` worker).
+Next.js (App Router) + React. `next.config.mjs`. livdar.com runs on Cloudflare: Worker `livdar-site`
+(this repository) behind the Worker `livdar-origin-fallback`; Atlas routes are served by the
+`livdar-atlas` worker. Vercel is retired (2026-12-30): a merge to `main` deploys nothing, publishing
+is an explicit upload of a Worker version.
 
 **A merge to `main` is not an Atlas R2 release.** The R2 Atlas content is published separately;
 see `docs/atlas-r2-maintenance.md` and the `atlas-factory` skill in `seo-data`.
