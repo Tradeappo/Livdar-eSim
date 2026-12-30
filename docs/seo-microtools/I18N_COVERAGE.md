@@ -10,15 +10,15 @@ Engine tools that can be localized (not BLOCKED): 976; APPROVED: 914.
 
 | Language | Localized tools | hand-written | converter generator | memory | of APPROVED tools | eligible pairs | eligible, page pending | memory holds every page string, not eligible (no page) |
 |---|---|---|---|---|---|---|---|---|
-| de | 145 | 78 | 63 | 4 | 143 of 914 | 4 | 0 | 35 |
-| es | 118 | 50 | 67 | 1 | 117 of 914 | 1 | 0 | 49 |
-| pl | 123 | 57 | 66 | 0 | 121 of 914 | 0 | 0 | 44 |
-| pt | 116 | 45 | 69 | 2 | 115 of 914 | 2 | 0 | 45 |
-| ja | 95 | 26 | 68 | 1 | 95 of 914 | 1 | 0 | 53 |
-| id | 90 | 21 | 69 | 0 | 90 of 914 | 0 | 0 | 57 |
-| ko | 81 | 12 | 69 | 0 | 81 of 914 | 0 | 0 | 65 |
-| fr | 122 | 54 | 66 | 2 | 121 of 914 | 2 | 0 | 50 |
-| it | 98 | 31 | 65 | 2 | 98 of 914 | 2 | 0 | 58 |
+| de | 145 | 78 | 63 | 4 | 143 of 914 | 4 | 0 | 29 |
+| es | 118 | 50 | 67 | 1 | 117 of 914 | 1 | 0 | 38 |
+| pl | 123 | 57 | 66 | 0 | 121 of 914 | 0 | 0 | 35 |
+| pt | 116 | 45 | 69 | 2 | 115 of 914 | 2 | 0 | 37 |
+| ja | 95 | 26 | 68 | 1 | 95 of 914 | 1 | 0 | 41 |
+| id | 90 | 22 | 68 | 0 | 90 of 914 | 0 | 0 | 45 |
+| ko | 81 | 12 | 69 | 0 | 81 of 914 | 0 | 0 | 51 |
+| fr | 122 | 54 | 66 | 2 | 121 of 914 | 2 | 0 | 39 |
+| it | 98 | 31 | 65 | 2 | 98 of 914 | 2 | 0 | 45 |
 
 Eligible pairs without a page: 0.
 

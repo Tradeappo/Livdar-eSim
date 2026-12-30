@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { EMBED_SLUGS, EMBED_BASE, EMBED_HEIGHTS, embedPath, embedSnippet, EMBED_BOOT, isEmbedSlug } from '../lib/toolkit/embeds.js';
+import { EMBED_SLUGS, EMBED_BASE, EMBED_HEIGHTS, EMBED_FIT, embedPath, embedSnippet, EMBED_BOOT, isEmbedSlug } from '../lib/toolkit/embeds.js';
 import { routedEngineTools } from '../lib/tools-engine/routing.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { toolkitSitemapEntries } from '../lib/toolkit/sitemap.js';
@@ -26,6 +26,16 @@ test('every embed is a published engine tool of low risk, outside the sensitive 
     assert.ok(!t.simulation, slug);
     assert.ok(EMBED_HEIGHTS[slug] >= 400 && EMBED_HEIGHTS[slug] <= 2000, `${slug} height`);
   }
+});
+
+test('the gallery suggests a shorter height for a wide column and a taller one for a sidebar', () => {
+  assert.deepEqual(Object.keys(EMBED_FIT).sort(), [...EMBED_SLUGS].sort());
+  for (const slug of EMBED_SLUGS) {
+    const { wide, narrow } = EMBED_FIT[slug];
+    assert.ok(wide >= 400 && wide < EMBED_HEIGHTS[slug] && EMBED_HEIGHTS[slug] < narrow, slug);
+  }
+  const gallery = readFileSync(new URL('../components/toolkit/embed/EmbedGallery.jsx', import.meta.url), 'utf8');
+  assert.match(gallery, /EMBED_FIT\[t\.slug\]\.wide\}.*EMBED_FIT\[t\.slug\]\.narrow\}/);
 });
 
 test('embed paths live under /en/toolkit/embed/ and no tool uses the slug "embed"', () => {
@@ -52,7 +62,7 @@ test('only the 12 English tool pages link to the gallery, at the tool\'s own ent
 
 test('the snippet is one lazy iframe and one visible link to the tool page, with the brand as its text', () => {
   const s = embedSnippet('tip-calculator', 'Tip <Calculator> & "more"');
-  assert.match(s, /^<iframe src="https:\/\/livdar\.com\/en\/toolkit\/embed\/tip-calculator\/" title="Tip &lt;Calculator&gt; &amp; &quot;more&quot;" width="100%" height="760" style="border:0;max-width:720px" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"><\/iframe>\n/);
+  assert.match(s, /^<iframe src="https:\/\/livdar\.com\/en\/toolkit\/embed\/tip-calculator\/" title="Tip &lt;Calculator&gt; &amp; &quot;more&quot;" width="100%" height="840" style="border:0;max-width:720px" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"><\/iframe>\n/);
   assert.match(s, /<p>Tip &lt;Calculator&gt; &amp; &quot;more&quot; by <a href="https:\/\/livdar\.com\/en\/toolkit\/tip-calculator\/">LIVDAR<\/a><\/p>$/);
   assert.ok(!/rel=|display:\s*none|font-size:\s*0/.test(s), 'no hidden or marked link');
   assert.equal((s.match(/<a /g) || []).length, 1);

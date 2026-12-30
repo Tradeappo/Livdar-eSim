@@ -136,7 +136,17 @@ function forbiddenEnglish(page) {
   add(o.headline?.label, lo.headline?.label);
   (o.stats || []).forEach((s, i) => add(s.label, lo.stats?.[i]?.label));
   (o.table?.columns || []).forEach((c, i) => add(c.label, lo.table?.columns?.[i]?.label));
+  if (o.figure) {
+    add(o.figure.label, lo.figure?.label);
+    for (const [k, v] of Object.entries(o.figure.words || {})) add(v, lo.figure?.words?.[k]);
+  }
   add(o.bars?.label, lo.bars?.label);
+  if (o.chart) {
+    add(o.chart.label, lo.chart?.label);
+    add(o.chart.x.label, lo.chart?.x?.label);
+    o.chart.series.forEach((s, i) => add(s.label, lo.chart?.series?.[i]?.label));
+    (o.chart.marks || []).forEach((m, i) => add(m.label, lo.chart?.marks?.[i]?.label));
+  }
   const ui = i18n.UI[page.lang] || {};
   for (const [k, en] of Object.entries(EN_UI)) if (typeof ui[k] === 'string') add(en, ui[k]);
   const localSet = new Set(pairs.map(([, l]) => l));

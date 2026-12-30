@@ -346,7 +346,7 @@ LF005,/en/toolkit/roast-cooking-time-calculator/,tool,HOLD,qa_passed,"noindex,fo
 LF006,/en/toolkit/clothing-size-converter/,tool,APPROVED,indexable,"index,follow",true,true,,
 SV001,/en/toolkit/livret-a-calculator/,tool,APPROVED,indexable,"index,follow",true,true,,
 SV002,/en/toolkit/cetes-calculator/,tool,APPROVED,indexable,"index,follow",true,true,,
-SV003,/en/toolkit/cdb-cdi-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,
+SV003,/en/toolkit/cdb-cdi-calculator/,tool,HOLD,generated,"noindex,follow",false,false,risk.reviewed,
 MA001,/en/toolkit/fraction-calculator/,tool,APPROVED,indexable,"index,follow",true,true,,
 MA002,/en/toolkit/quadratic-equation-solver/,tool,APPROVED,indexable,"index,follow",true,true,,
 MA003,/en/toolkit/pythagorean-theorem-calculator/,tool,HOLD,qa_passed,"noindex,follow",false,false,,

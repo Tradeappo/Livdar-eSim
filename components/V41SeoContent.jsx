@@ -109,7 +109,7 @@ export default function V41SeoContent({ locale, includeEditorial = false, direct
             <div className="section-head">
               <div><h2 id="why-livdar-heading">{c.sections.why.heading}</h2></div>
             </div>
-            <div className="seo-copy-grid">
+            <div className="seo-copy-grid" role="group" aria-labelledby="why-livdar-heading" tabIndex={0}>
               {c.sections.why.items.map((item) => (
                 <article className="seo-copy-card" key={item.title}>
                   <h3>{item.title}</h3>
@@ -123,7 +123,7 @@ export default function V41SeoContent({ locale, includeEditorial = false, direct
             <div className="section-head">
               <div><h2 id="seo-how-heading">{c.sections.howItWorks.heading}</h2></div>
             </div>
-            <div className="seo-copy-grid seo-steps">
+            <div className="seo-copy-grid seo-steps" role="group" aria-labelledby="seo-how-heading" tabIndex={0}>
               {c.sections.howItWorks.steps.map((step, index) => (
                 <article className="seo-copy-card" key={step.title}>
                   <span className="seo-step-number" aria-hidden="true">{index + 1}</span>

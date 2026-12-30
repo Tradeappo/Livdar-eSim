@@ -19,7 +19,7 @@ import ToolkitFooter from './ToolkitFooter.jsx';
 import { TOOL_UI, ART } from './catalog.js';
 import { TOOLKIT_BASE, toolPath, getTool, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
-import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
+import { toolPageJsonLd, registryToolPage } from '../../lib/toolkit/schema.js';
 import { toolVersionLinks } from '../../lib/tools-engine/i18n/index.js';
 import { formatDate } from '../../lib/toolkit/dates.js';
 
@@ -62,7 +62,7 @@ export default function ToolPage({ slug }) {
             </div>
           </header>
 
-          <section className="tk-app" aria-label={tool.name}>
+          <section className="tk-app" data-clarity-mask="true" aria-label={tool.name}>
             <ToolIsland slug={slug} />
           </section>
 
@@ -100,7 +100,7 @@ export default function ToolPage({ slug }) {
               <div className="tk-faq">
                 {tool.faq.map((f, i) => (
                   <details key={i}>
-                    <summary>{f.q}</summary>
+                    <summary><h3>{f.q}</h3></summary>
                     <p>{f.a}</p>
                   </details>
                 ))}
@@ -133,7 +133,7 @@ export default function ToolPage({ slug }) {
         <ToolkitFooter slug={slug} />
       </main>
       <AppDock slug={slug} />
-      <JsonLd data={toolPageJsonLd(tool, crumbs)} />
+      <JsonLd data={toolPageJsonLd(registryToolPage(tool), crumbs)} />
     </>
   );
 }

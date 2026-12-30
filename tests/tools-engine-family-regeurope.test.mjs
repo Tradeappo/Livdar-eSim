@@ -222,7 +222,14 @@ test('train delay: pack cases 1 to 8 (25% from 60 minutes, 50% from 120, exclusi
   assert.ok(t.limits.some((l) => /half the price/.test(l)));
   assert.ok(t.sources.some((s) => /2021\/782/.test(s.name) && /read on 20 December 2026/.test(s.name)));
   assert.ok(t.related.includes('flight-delay-compensation-calculator'));
-  for (const s of ['20 EUR', '40 EUR']) assert.ok(t.answer.includes(s), s);
+  // The answer follows no currency (the reader picks one), like the FAQ.
+  for (const s of ['A ticket of 80 that arrives 75 minutes late gives 20;', '130 minutes late, 40;']) assert.ok(t.answer.includes(s), s);
+  assert.ok(!/\bEUR\b/.test(t.answer));
+  // Article 19(10): the exemption option names extreme weather and unavoidable third parties, and the method
+  // says that strikes, the infrastructure manager and other rail companies on the same lines do not count.
+  assert.ok(t.inputs.find((i) => i.name === 'cause').options.some((o) => o.value === 'extraordinary' && /Extreme weather/.test(o.label) && /could not avoid/.test(o.label)));
+  assert.ok(t.method.some((m) => /Article 19\(10\)/.test(m) && /recital 37/.test(m) && /infrastructure or station manager/.test(m)));
+  assert.ok(!/severe weather/i.test(JSON.stringify(t)));
   assert.equal(runEx('train-delay-compensation-calculator', 'strike').amount, 30);
 });
 
@@ -252,7 +259,8 @@ test('deposit return: pack cases 1 to 8 (France 1 or 2 months and 10% per starte
   assert.equal(reStartedMonths('2027-02-15', '2027-03-16'), 2);
   assert.equal(runEx('deposit-return-deadline-calculator', 'frLate').total, 150);
   assert.equal(runEx('deposit-return-deadline-calculator', 'ew').deadline, '2027-05-13');
-  for (const s of ['15 February or 15 March', '150 EUR']) assert.ok(t.answer.includes(s), s);
+  for (const s of ['15 February or 15 March', 'returned 5 months late becomes 150.']) assert.ok(t.answer.includes(s), s);
+  assert.ok(!/\bEUR\b/.test(t.answer), 'the answer follows no currency, like the FAQ');
 });
 
 // ---- 9. International driving permit (GOV.UK table) ----------------------------------------------------------------------------

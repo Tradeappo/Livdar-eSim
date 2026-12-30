@@ -7,8 +7,9 @@
 // Automated checks per tool:
 //   gate          quality gate (metadata, engine, content, sources, CTA, links, risk, defaults run)
 //   edges         every numeric input at its minimum, maximum, zero, below the minimum, above the
-//                 maximum, empty and as text: no exception, no NaN or Infinity in a result, every
-//                 out-of-range value refused with a known error code
+//                 maximum, empty and as text, in a state where it is on the form: no exception, no
+//                 NaN or Infinity in a result, every out-of-range value refused with a known error
+//                 code (an input off the form is read as its default, lib/tools-engine/run-core.js)
 //   messages      every error code the tool can return has a message in English and in each
 //                 language the tool is localized into
 //   duplicates    title, description and H1 unique across all pages; short answer not a near copy
@@ -25,6 +26,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 import { runGate } from '../../lib/tools-engine/quality-gate.js';
 import { runTool, resolveDefaults } from '../../lib/tools-engine/run.js';
+import { whenHolds } from '../../lib/tools-engine/shown.js';
 import { placeIndex } from '../../lib/tools-engine/places.js';
 import { MESSAGES } from '../../lib/tools-engine/format.js';
 import { relatedSlugs, RELATED_SHOWN } from '../../lib/tools-engine/related.js';
@@ -43,6 +45,19 @@ const finite = (v) => {
   if (v && typeof v === 'object') return Object.values(v).every(finite);
   return true;
 };
+
+// A state where the input is on the form: the defaults, or the defaults with
+// the inputs its showWhen reads set to each of their values (one, then two).
+const choices = (c) => (c.type === 'boolean' ? [true, false] : (c.options || []).map((o) => o.value));
+const controlsOf = (w) => [...new Set([].concat(w || []).flatMap((x) => (x.any ? x.any.flatMap((g) => controlsOf(g)) : [x.field])))];
+function onFormState(tool, f, base) {
+  const on = (st) => !f.showWhen || whenHolds(f.showWhen, st);
+  if (on(base)) return base;
+  const controls = controlsOf(f.showWhen).map((n) => tool.inputs.find((i) => i.name === n)).filter(Boolean);
+  const singles = controls.flatMap((c) => choices(c).map((v) => ({ ...base, [c.name]: v, ...(c.presets?.[v] || {}) })));
+  const pairs = controls.length > 1 ? singles.flatMap((st) => controls.flatMap((c) => choices(c).map((v) => ({ ...st, [c.name]: v })))) : [];
+  return [...singles, ...pairs].find(on) || null;
+}
 
 function edges(tool) {
   const base = resolveDefaults(tool, { today: TODAY, localZone: 'Europe/Berlin' });
@@ -63,7 +78,9 @@ function edges(tool) {
   for (const f of tool.inputs) {
     if (f.type !== 'number' && f.type !== 'integer') continue;
     const min = f.min ?? f.exclusiveMin;
-    const at = (v, label, expect) => run({ ...base, [f.name]: v }, `${f.name}=${label}`, expect);
+    const st = onFormState(tool, f, base);
+    if (!st) { problems.push(`${f.name}: on the form in no state tried`); continue; }
+    const at = (v, label, expect) => run({ ...st, [f.name]: v }, `${f.name}=${label}`, expect);
     if (f.min !== undefined) at(f.min, 'min', 'any');
     if (f.max !== undefined) at(f.max, 'max', 'any');
     if (min === undefined || min <= 0) at(0, '0', f.exclusiveMin === 0 ? 'refuse' : 'any');

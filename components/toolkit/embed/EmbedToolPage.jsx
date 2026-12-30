@@ -13,13 +13,13 @@ import { absolute } from '../../../lib/routes.js';
 
 export default function EmbedToolPage({ slug }) {
   const tool = engineToolBySlug(slug);
-  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool), null);
+  const initial = resultFor(engineFunction(tool.engineId, tool.fn), tool, staticState(tool), null, 'en');
   const href = absolute(toolPath(slug));
   return (
     <main className="tk tk-embed" id="main">
       <script dangerouslySetInnerHTML={{ __html: EMBED_BOOT }} />
       <h1 className="tk-embed-title">{tool.h1}</h1>
-      <section className="tk-app" aria-label={tool.name}>
+      <section className="tk-app" data-clarity-mask="true" aria-label={tool.name}>
         <EngineIsland slug={slug} def={tool} initial={initial} />
       </section>
       <p className="tk-embed-credit">

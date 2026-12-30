@@ -70,10 +70,10 @@ test('biweekly mortgage: half the monthly payment every two weeks (OpenStax annu
   // 300,000 at 6.5% over 30 years: 1,896.20 a month; 948.10 every two weeks pays off in 628 payments.
   const r = ex('biweekly-mortgage-calculator', 'basic').values;
   assert.equal(r.monthly, 1896.2); assert.equal(r.biweekly, 948.1); assert.equal(r.payments, 628);
-  assert.equal(r.interestSaved, 88121.78); assert.equal(r.payoffYears, 24.2); assert.equal(r.yearsSaved, 5.8);
+  assert.equal(r.interestSaved, 88121.79); // 382,633.47 - 294,511.68, the totals shown assert.equal(r.payoffYears, 24.2); assert.equal(r.yearsSaved, 5.8);
   assert.equal(r.extraPerYear, 1896.2); // 26 x 948.10 - 12 x 1,896.20 = one extra monthly payment
   const s = ex('biweekly-mortgage-calculator', 'short').values;
-  assert.equal(s.monthly, 2009.69); assert.equal(s.interestSaved, 14090.61);
+  assert.equal(s.monthly, 2009.69); assert.equal(s.interestSaved, 14090.6); // 111,744.97 - 97,654.37
 });
 
 test('checkbook: register balance and bank reconciliation', () => {

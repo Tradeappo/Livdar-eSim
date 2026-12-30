@@ -1339,12 +1339,12 @@ Existing approved illustrations kept as they are: 16. New illustrations needed: 
 | `/pl/toolkit/kubki-us-na-kwarty-amerykanskie/` | cups-to-quarts | `public/toolkit/art/cups-to-quarts.webp` (to be made) |
 | `/pl/toolkit/stopnie-celsjusza-na-kelwiny/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-kwarty-amerykanskie/` | gallons-to-quarts | `public/toolkit/art/gallons-to-quarts.webp` (to be made) |
-| `/pl/toolkit/mililitry-na-lyzeczki-us/` | ml-to-teaspoons | `public/toolkit/art/ml-to-teaspoons.webp` (to be made) |
-| `/pl/toolkit/kubki-us-na-lyzki-us/` | cups-to-tablespoons | `public/toolkit/art/cups-to-tablespoons.webp` (to be made) |
+| `/pl/toolkit/mililitry-na-lyzeczki-amerykanskie/` | ml-to-teaspoons | `public/toolkit/art/ml-to-teaspoons.webp` (to be made) |
+| `/pl/toolkit/kubki-us-na-lyzki-amerykanskie/` | cups-to-tablespoons | `public/toolkit/art/cups-to-tablespoons.webp` (to be made) |
 | `/pl/toolkit/kubki-us-na-litry/` | cups-to-liters | `public/toolkit/art/cups-to-liters.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-uncje-plynu-us/` | gallons-to-ounces | `public/toolkit/art/gallons-to-ounces.webp` (to be made) |
 | `/pl/toolkit/uncje-plynu-us-na-kwarty-amerykanskie/` | ounces-to-quarts | `public/toolkit/art/ounces-to-quarts.webp` (to be made) |
-| `/pl/toolkit/uncje-plynu-us-na-lyzki-us/` | ounces-to-tablespoons | `public/toolkit/art/ounces-to-tablespoons.webp` (to be made) |
+| `/pl/toolkit/uncje-plynu-us-na-lyzki-amerykanskie/` | ounces-to-tablespoons | `public/toolkit/art/ounces-to-tablespoons.webp` (to be made) |
 | `/pl/toolkit/kubki-us-na-mililitry/` | cups-to-ml | `public/toolkit/art/cups-to-ml.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-pinty-amerykanskie/` | gallons-to-pints | `public/toolkit/art/gallons-to-pints.webp` (to be made) |
 | `/pl/toolkit/galony-amerykanskie-na-mililitry/` | gallons-to-ml | `public/toolkit/art/gallons-to-ml.webp` (to be made) |
@@ -1352,8 +1352,8 @@ Existing approved illustrations kept as they are: 16. New illustrations needed: 
 | `/pl/toolkit/kubki-us-na-galony-amerykanskie/` | cups-to-gallons | `public/toolkit/art/cups-to-gallons.webp` (to be made) |
 | `/pl/toolkit/litry-na-metry-szescienne/` | liters-to-cubic-meters | `public/toolkit/art/liters-to-cubic-meters.webp` (to be made) |
 | `/pl/toolkit/mililitry-na-kwarty-amerykanskie/` | ml-to-quarts | `public/toolkit/art/ml-to-quarts.webp` (to be made) |
-| `/pl/toolkit/uncje-plynu-us-na-lyzeczki-us/` | ounces-to-teaspoons | `public/toolkit/art/ounces-to-teaspoons.webp` (to be made) |
-| `/pl/toolkit/kubki-us-na-lyzeczki-us/` | cups-to-teaspoons | `public/toolkit/art/cups-to-teaspoons.webp` (to be made) |
+| `/pl/toolkit/uncje-plynu-us-na-lyzeczki-amerykanskie/` | ounces-to-teaspoons | `public/toolkit/art/ounces-to-teaspoons.webp` (to be made) |
+| `/pl/toolkit/kubki-us-na-lyzeczki-amerykanskie/` | cups-to-teaspoons | `public/toolkit/art/cups-to-teaspoons.webp` (to be made) |
 | `/pl/toolkit/kubki-us-na-pinty-amerykanskie/` | cups-to-pints | `public/toolkit/art/cups-to-pints.webp` (to be made) |
 | `/pl/toolkit/centylitry-na-litry/` | cl-to-liters | `public/toolkit/art/cl-to-liters.webp` (to be made) |
 | `/pl/toolkit/litry-na-mililitry/` | liters-to-ml | `public/toolkit/art/liters-to-ml.webp` (to be made) |
@@ -1634,6 +1634,7 @@ Existing approved illustrations kept as they are: 16. New illustrations needed: 
 | `/id/toolkit/kalkulator-dana-pensiun/` | retirement-savings-calculator | `public/toolkit/art/retirement-savings-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-tanggal/` | date-calculator | `public/toolkit/art/date-calculator.webp` (to be made) |
 | `/id/toolkit/kalkulator-lembur/` | overtime-calculator | `public/toolkit/art/overtime-calculator.webp` (to be made) |
+| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (to be made) |
 | `/id/toolkit/cangkir-as-ke-kuart-as/` | cups-to-quarts | `public/toolkit/art/cups-to-quarts.webp` (to be made) |
 | `/id/toolkit/derajat-celsius-ke-kelvin/` | celsius-to-kelvin | `public/toolkit/art/celsius-to-kelvin.webp` (to be made) |
 | `/id/toolkit/galon-as-ke-kuart-as/` | gallons-to-quarts | `public/toolkit/art/gallons-to-quarts.webp` (to be made) |
@@ -1672,7 +1673,6 @@ Existing approved illustrations kept as they are: 16. New illustrations needed: 
 | `/id/toolkit/galon-as-ke-meter-kubik/` | gallons-to-cubic-meters | `public/toolkit/art/gallons-to-cubic-meters.webp` (to be made) |
 | `/id/toolkit/mililiter-ke-pint-as/` | ml-to-pints | `public/toolkit/art/ml-to-pints.webp` (to be made) |
 | `/id/toolkit/kilogram-ke-ons-amerika/` | kg-to-ounces | `public/toolkit/art/kg-to-ounces.webp` (to be made) |
-| `/id/toolkit/mil-ke-milimeter/` | mils-to-mm | `public/toolkit/art/mils-to-mm.webp` (to be made) |
 | `/id/toolkit/ekar-ke-hektare/` | acres-to-hectares | `public/toolkit/art/acres-to-hectares.webp` (to be made) |
 | `/id/toolkit/sentimeter-ke-milimeter/` | cm-to-mm | `public/toolkit/art/cm-to-mm.webp` (to be made) |
 | `/id/toolkit/gram-ke-kilogram/` | grams-to-kg | `public/toolkit/art/grams-to-kg.webp` (to be made) |

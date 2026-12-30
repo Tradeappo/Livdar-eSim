@@ -11,7 +11,7 @@
       "category": "travel",
       "family": "flights",
       "engine": "GEO",
-      "function": "placeDistance",
+      "function": "ksRouteMap",
       "riskClass": "low",
       "name": "Flight Distance",
       "title": "Flight Distance Calculator: Airports and Cities | LIVDAR",
@@ -39,7 +39,8 @@
       ],
       "sourceIds": [
         "ourairports",
-        "geonames"
+        "geonames",
+        "naturalEarthLand"
       ],
       "cta": "move",
       "related": [
@@ -483,6 +484,11 @@
           "advanced": false
         },
         {
+          "name": "newPay",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -572,6 +578,11 @@
         },
         {
           "name": "change",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "newRent",
           "type": "number",
           "advanced": false
         },
@@ -759,6 +770,16 @@
           "advanced": false
         },
         {
+          "name": "usGallons",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ukGallons",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "economy",
           "type": "number",
           "advanced": false
@@ -770,6 +791,16 @@
         },
         {
           "name": "reserveLitres",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reserveUsGallons",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "reserveUkGallons",
           "type": "number",
           "advanced": true
         }
@@ -903,7 +934,22 @@
       "title": "Electricity Cost Calculator: Bill from kWh and Tariff | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "kwh",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "watts",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "hoursPerDay",
           "type": "number",
           "advanced": false
         },
@@ -1346,12 +1392,34 @@
       "title": "Weighted GPA Calculator: Grade Average by Credits | LIVDAR",
       "inputs": [
         {
+          "name": "scale",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "items",
           "type": "list",
           "advanced": false
+        },
+        {
+          "name": "letterItems",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "prevGpa",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "prevCredits",
+          "type": "number",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "gpaLetterScale"
+      ],
       "cta": "areas",
       "related": [
         "study-abroad-budget-calculator"
@@ -1555,7 +1623,17 @@
       "title": "Car Cost per km Calculator: True Cost of Driving | LIVDAR",
       "inputs": [
         {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "kmPerYear",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "milesPerYear",
           "type": "number",
           "advanced": false
         },
@@ -1565,7 +1643,17 @@
           "advanced": false
         },
         {
+          "name": "mpg",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "fuelPrice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuelPriceGallon",
           "type": "number",
           "advanced": false
         },
@@ -1600,7 +1688,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "nistUnits"
+      ],
       "cta": "move",
       "related": [
         "ev-vs-petrol-cost-calculator",
@@ -2932,7 +3022,7 @@
       "category": "transport",
       "family": "driving",
       "engine": "BUDGET",
-      "function": "presetBudget",
+      "function": "roadTripBudget",
       "riskClass": "low",
       "name": "Road Trip Budget",
       "title": "Road Trip Budget Calculator: Total and per Person | LIVDAR",
@@ -2953,7 +3043,32 @@
           "advanced": false
         },
         {
+          "name": "fuelFrom",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "fuel",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "economyUnit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "economy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "fuelPrice",
           "type": "number",
           "advanced": false
         },
@@ -2998,7 +3113,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "nistUnits"
+      ],
       "cta": "move",
       "related": [
         "road-trip-fuel-cost-calculator",
@@ -4544,7 +4661,10 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "uhaulFleet",
+        "nistUnits"
+      ],
       "cta": "areas",
       "related": [
         "quote-comparison-calculator",
@@ -4680,6 +4800,11 @@
           "advanced": true
         },
         {
+          "name": "compare",
+          "type": "list",
+          "advanced": false
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -4709,6 +4834,11 @@
       "title": "Inflation Calculator: Future Cost and Real Value | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "amount",
           "type": "number",
           "advanced": false
@@ -4729,12 +4859,37 @@
           "advanced": false
         },
         {
+          "name": "index",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "fromYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "toYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "blsCpiU",
+        "eurostatHicpAind",
+        "inseeIpc",
+        "destatisVpi",
+        "estatCpiJapan",
+        "gusCpi",
+        "ineIpc",
+        "onsCpi",
+        "worldBankCpi"
+      ],
       "cta": "work",
       "related": [
         "salary-converter",
@@ -6622,9 +6777,31 @@
           "name": "maxHours",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "economy",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "economyUnit",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "fuelPrice",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "nistUnits"
+      ],
       "cta": "move",
       "related": [
         "emergency-contact-card-generator",
@@ -7106,6 +7283,21 @@
           "name": "delayHours",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "notice",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "rerouteOffered",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
+          "name": "rerouteEarlyHours",
+          "type": "number",
+          "advanced": true
         },
         {
           "name": "rerouteDelayHours",
@@ -8780,7 +8972,17 @@
       "title": "Discount Calculator: Sale Price, % Off and Extra Discounts | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "salePrice",
           "type": "number",
           "advanced": false
         },
@@ -9058,6 +9260,21 @@
           "name": "extra",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "others",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "strategy",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "targetMonths",
+          "type": "integer",
+          "advanced": true
         },
         {
           "name": "currency",
@@ -11177,6 +11394,11 @@
           "name": "months",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "advanced": false
         }
       ],
       "sourceIds": [],
@@ -12153,7 +12375,7 @@
       "function": "tesouroDireto",
       "riskClass": "low",
       "name": "Tesouro Direto Calculator",
-      "title": "Tesouro Direto Calculator: Net Return After IR and Custody | LIVDAR",
+      "title": "Tesouro Direto Calculator: Gross Value and Yield | LIVDAR",
       "inputs": [
         {
           "name": "amount",
@@ -12181,19 +12403,13 @@
           "advanced": false
         },
         {
-          "name": "custodyPct",
-          "type": "number",
-          "advanced": true
-        },
-        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
       "sourceIds": [
-        "b3TesouroCustody",
-        "brFixedIncomeTax"
+        "b3TesouroCustody"
       ],
       "cta": "move",
       "related": [
@@ -12401,13 +12617,45 @@
           "advanced": false
         },
         {
+          "name": "pension",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "pensionPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "employerPct",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "pensionBasis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "studentPlan",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "postgrad",
+          "type": "boolean",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
       "sourceIds": [
-        "ukPaye2627"
+        "ukPaye2627",
+        "ukStudentLoans2627",
+        "ukWorkplacePension2627"
       ],
       "cta": "work",
       "related": [
@@ -14003,6 +14251,11 @@
           "name": "from",
           "type": "select",
           "advanced": false
+        },
+        {
+          "name": "plusLb",
+          "type": "number",
+          "advanced": false
         }
       ],
       "sourceIds": [
@@ -14076,6 +14329,11 @@
         {
           "name": "from",
           "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "plusIn",
+          "type": "number",
           "advanced": false
         }
       ],
@@ -14600,6 +14858,11 @@
           "advanced": false
         },
         {
+          "name": "plusIn",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "to",
           "type": "select",
           "advanced": false
@@ -14649,7 +14912,8 @@
         }
       ],
       "sourceIds": [
-        "nistUnits"
+        "nistUnits",
+        "ukImperialCapacity"
       ],
       "cta": "stay",
       "related": [
@@ -16010,12 +16274,19 @@
           "advanced": false
         },
         {
+          "name": "reference",
+          "type": "select",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "hcsfNorm"
+      ],
       "cta": "move",
       "related": [
         "home-affordability-calculator",
@@ -19726,7 +19997,7 @@
       "family": "money",
       "engine": "EVERYDAY",
       "function": "svCdbCdi",
-      "riskClass": "low",
+      "riskClass": "regulated",
       "name": "CDB Calculator (Percentage of the CDI)",
       "title": "CDB Calculator: Yield at a Percentage of the CDI | LIVDAR",
       "inputs": [
@@ -19761,7 +20032,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "brCdbNetTax"
+      ],
       "cta": "move",
       "related": [
         "cd-calculator",
@@ -20421,6 +20694,11 @@
           "name": "pct",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "shade",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -22717,6 +22995,11 @@
           "name": "days",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "firstDay",
+          "type": "date",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -22753,6 +23036,11 @@
           "name": "hours",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "rates",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -22870,6 +23158,11 @@
           "name": "price",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "rates",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -24878,7 +25171,9 @@
           "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "w3cCssColor4"
+      ],
       "cta": "work",
       "related": [
         "ohms-law-calculator",
@@ -25583,13 +25878,38 @@
       "title": "Savings Bond Calculator: I Bond and EE Bond Value | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "series",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "issueMonth",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "issueYear",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "eeForm",
           "type": "select",
           "advanced": false
         },
         {
           "name": "amount",
           "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "faceValue",
+          "type": "select",
           "advanced": false
         },
         {
@@ -25613,12 +25933,20 @@
           "advanced": false
         },
         {
+          "name": "valueDate",
+          "type": "date",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "treasurySavingsBonds",
+        "cfrSavingsBonds"
+      ],
       "cta": "move",
       "related": [
         "cd-calculator",
@@ -26983,6 +27311,11 @@
           "advanced": false
         },
         {
+          "name": "kw",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "pf",
           "type": "number",
           "advanced": false
@@ -27546,6 +27879,11 @@
       "title": "Exponential Growth Calculator: Doubling and Half Time | LIVDAR",
       "inputs": [
         {
+          "name": "solve",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "model",
           "type": "select",
           "advanced": false
@@ -27562,6 +27900,11 @@
         },
         {
           "name": "t",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "x1",
           "type": "number",
           "advanced": false
         }
@@ -27870,6 +28213,11 @@
         },
         {
           "name": "df",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "df2",
           "type": "number",
           "advanced": false
         },
@@ -28489,6 +28837,11 @@
           "name": "predict",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "plot",
+          "type": "select",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -36723,12 +37076,92 @@
       "title": "Parental Benefit Calculator Germany: Basiselterngeld | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "netto",
           "type": "number",
           "advanced": false
         },
         {
+          "name": "gross",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxClass",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "factor",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "kids",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "church",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "health",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pension",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "work",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "kvz",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "steps",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "single",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "basisMonths",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "plusMonths",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "otherBasis",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "otherPlus",
+          "type": "integer",
+          "advanced": true
+        },
+        {
+          "name": "bonus",
           "type": "select",
           "advanced": true
         },
@@ -36738,7 +37171,13 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "beegElterngeld",
+        "bmfPap2026",
+        "bmgZusatzbeitrag",
+        "bmasUebergangsbereich",
+        "familienportalElterngeld"
+      ],
       "cta": "work",
       "related": [
         "survivor-pension-calculator",
@@ -36773,6 +37212,21 @@
           "advanced": false
         },
         {
+          "name": "ageFrom",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "birth",
+          "type": "date",
+          "advanced": false
+        },
+        {
+          "name": "start",
+          "type": "date",
+          "advanced": false
+        },
+        {
           "name": "timing",
           "type": "select",
           "advanced": false
@@ -36793,12 +37247,38 @@
           "advanced": false
         },
         {
+          "name": "health",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "kvz",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "care",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "under25",
+          "type": "integer",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "drvRegelaltersgrenze",
+        "bmasRentenberechnung",
+        "bmgBeitraege",
+        "bmgPflegeFinanzierung",
+        "bmgZusatzbeitrag"
+      ],
       "cta": "work",
       "related": [
         "survivor-pension-calculator",
@@ -36844,7 +37324,17 @@
           "advanced": false
         },
         {
+          "name": "incomeType",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "income",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "grossIncome",
           "type": "number",
           "advanced": false
         },
@@ -36859,7 +37349,9 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "sgb4Paragraph18b"
+      ],
       "cta": "work",
       "related": [
         "statutory-pension-calculator",
@@ -37655,6 +38147,26 @@
           "advanced": true
         },
         {
+          "name": "view",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "firstInstalment",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "firstAmount",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "dependants",
+          "type": "integer",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -37752,7 +38264,22 @@
           "advanced": false
         },
         {
+          "name": "count",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "instalments",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "claim",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "monthsWorked",
           "type": "integer",
           "advanced": false
         },
@@ -38256,6 +38783,11 @@
           "advanced": false
         },
         {
+          "name": "rateYear",
+          "type": "select",
+          "advanced": true
+        },
+        {
           "name": "altThreshold",
           "type": "number",
           "advanced": true
@@ -38369,7 +38901,9 @@
           "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "govUkNoticeEnd"
+      ],
       "cta": "work",
       "related": [
         "sick-pay-calculator",
@@ -38568,9 +39102,16 @@
           "name": "children",
           "type": "integer",
           "advanced": false
+        },
+        {
+          "name": "parentsAlive",
+          "type": "select",
+          "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "bgbRelativesShares"
+      ],
       "cta": "move",
       "related": [
         "bike-leasing-calculator",
@@ -38631,7 +39172,32 @@
           "advanced": false
         },
         {
+          "name": "grossPay",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "taxRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
           "name": "buyout",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "insured",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "kvz",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "careShare",
           "type": "number",
           "advanced": true
         },
@@ -38641,7 +39207,18 @@
           "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "bikeDecree2020",
+        "svevParagraph3",
+        "aokDienstrad",
+        "rvBeitragssatz2027",
+        "svRechengroessen2027",
+        "baArbeitslosenversicherung",
+        "bmgBeitraege",
+        "bmgPflegeFinanzierung",
+        "bmgZusatzbeitrag",
+        "bmasUebergangsbereich"
+      ],
       "cta": "work",
       "related": [
         "company-car-tax-calculator",
@@ -40056,11 +40633,6 @@
           "name": "roePct",
           "type": "number",
           "advanced": false
-        },
-        {
-          "name": "currency",
-          "type": "select",
-          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -40331,6 +40903,16 @@
           "name": "price",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "gridRateStep",
+          "type": "number",
+          "advanced": true
+        },
+        {
+          "name": "gridGrowthStep",
+          "type": "number",
+          "advanced": true
         },
         {
           "name": "currency",
@@ -44736,6 +45318,11 @@
           "name": "hem",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "fabric",
+          "type": "number",
+          "advanced": false
         }
       ],
       "sourceIds": [],
@@ -46443,9 +47030,22 @@
           "name": "waste",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "mix",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "bag",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "bisIs10067",
+        "usArmyFm5428"
+      ],
       "cta": "areas",
       "related": [
         "concrete-block-calculator",
@@ -46905,7 +47505,9 @@
           "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "ewebGenerator"
+      ],
       "cta": "areas",
       "related": [
         "watt-hour-calculator",
@@ -48248,6 +48850,11 @@
         },
         {
           "name": "hammock",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "sit",
           "type": "number",
           "advanced": false
         }
@@ -49605,9 +50212,22 @@
           "name": "format",
           "type": "select",
           "advanced": false
+        },
+        {
+          "name": "platform",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "codec",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "youtubeLiveEncoder",
+        "twitchBroadcasting"
+      ],
       "cta": "work",
       "related": [
         "video-file-size-calculator",
@@ -49972,13 +50592,28 @@
           "advanced": false
         },
         {
+          "name": "floorMat",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "floor",
           "type": "number",
           "advanced": false
         },
         {
+          "name": "ceilingMat",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "ceiling",
           "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "wallsMat",
+          "type": "select",
           "advanced": false
         },
         {
@@ -49990,9 +50625,16 @@
           "name": "target",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "band",
+          "type": "select",
+          "advanced": true
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "ufc345001"
+      ],
       "cta": "work",
       "related": [
         "speaker-box-calculator",
@@ -50490,6 +51132,11 @@
           "name": "lossAfter",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "points",
+          "type": "list",
+          "advanced": true
         }
       ],
       "sourceIds": [],
@@ -51107,8 +51754,18 @@
       "title": "Frost Date Calculator US: Last and First Freeze Dates | LIVDAR",
       "inputs": [
         {
+          "name": "find",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "station",
           "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "zip",
+          "type": "text",
           "advanced": false
         },
         {
@@ -51128,7 +51785,9 @@
         }
       ],
       "sourceIds": [
-        "nceiNormals"
+        "nceiNormals",
+        "nceiNormalsArchive",
+        "censusGazetteerZcta"
       ],
       "cta": "atlas",
       "related": [
@@ -51457,6 +52116,11 @@
           "name": "overlap",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "advanced": true
         },
         {
           "name": "turnover",
@@ -52239,6 +52903,11 @@
       "title": "Antipode Calculator: Opposite Side of the Earth | LIVDAR",
       "inputs": [
         {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "lat",
           "type": "number",
           "advanced": false
@@ -52247,9 +52916,18 @@
           "name": "lon",
           "type": "number",
           "advanced": false
+        },
+        {
+          "name": "place",
+          "type": "place",
+          "advanced": false
         }
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "geonames",
+        "ourairports",
+        "naturalEarthLand"
+      ],
       "cta": "pulse",
       "related": [
         "flight-distance-calculator",
@@ -52564,7 +53242,22 @@
           "advanced": false
         },
         {
+          "name": "shape",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "diameter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "width",
           "type": "number",
           "advanced": false
         },
@@ -54241,6 +54934,11 @@
           "advanced": false
         },
         {
+          "name": "pack",
+          "type": "number",
+          "advanced": true
+        },
+        {
           "name": "currency",
           "type": "select",
           "advanced": true
@@ -54686,6 +55384,11 @@
       "title": "Deadweight Loss Calculator: Tax on Supply and Demand | LIVDAR",
       "inputs": [
         {
+          "name": "mode",
+          "type": "select",
+          "advanced": false
+        },
+        {
           "name": "a",
           "type": "number",
           "advanced": false
@@ -54707,6 +55410,41 @@
         },
         {
           "name": "tax",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ceiling",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "floor",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "subsidy",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "priceBefore",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qtyBefore",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "priceAfter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "qtyAfter",
           "type": "number",
           "advanced": false
         },

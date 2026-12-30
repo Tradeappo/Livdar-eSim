@@ -76,7 +76,7 @@ test('gravitational force: two people, Earth and Moon, solving for distance and 
   assert.deepEqual(em.distance, { n: 384400, u: 'km' });
   assert.equal(em.weightOf, null);
   // Earth and Sun at 1 au: about 3.54 x 10^22 N.
-  assert.deepEqual(pmGravForce({ pair: 'earthSun' }).values.result, { n: 35.4155, u: 'ZN' });
+  assert.deepEqual(pmGravForce({ pair: 'earthSun' }).values.result, { n: 35.4154542404, u: 'ZN' });
   // A 70 kg person on the equator: GM_E x 70 / R² = 685.89 N (g there 9.7984 m/s²).
   const pe = pmGravForce({ pair: 'personEarth' }).values;
   assert.deepEqual(pe.result, { n: 685.888, u: 'N' });
@@ -113,7 +113,7 @@ test('pendulum: period, length, g and the amplitude correction', () => {
   assert.equal(v.correction, 0.048);
   assert.deepEqual(v.swing, { n: 1.00368, u: 's' });
   const wide = pmPendulum({ length: 1, amplitude: 90 }).values;
-  assert.deepEqual(wide.result, { n: 2.36825, u: 's' }); // T0 x 1.180341
+  assert.deepEqual(wide.result, { n: 2.36824634629, u: 's' }); // T0 x 1.180341
   assert.equal(wide.correction, 18.034);
   close(wide.vmax.n, Math.sqrt(2 * 9.80665), 1e-5); // from 90°, v = √(2 g L)
   // Length for a 2 s period, small swing: g / π² = 0.993621 m.
@@ -360,7 +360,7 @@ test('escape velocity: named bodies, heights, custom mass and radius', () => {
   assert.deepEqual(pmEscape({ body: 'moon' }).values.result, { n: 2.3752, u: 'km/s' });
   assert.deepEqual(pmEscape({ body: 'mars' }).values.result, { n: 5.02206, u: 'km/s' });
   assert.deepEqual(pmEscape({ body: 'jupiter' }).values.result, { n: 59.5321, u: 'km/s' });
-  assert.deepEqual(pmEscape({ body: 'sun' }).values.result, { n: 617.675, u: 'km/s' });
+  assert.deepEqual(pmEscape({ body: 'sun' }).values.result, { n: 617.674700275, u: 'km/s' });
   // 400 km up: r = 6,778.1 km.
   const iss = pmEscape({ body: 'earth', altitude: 400 }).values;
   close(iss.ms.n, Math.sqrt((2 * 3.986004e14) / 6.7781e6), 1e-5);
@@ -419,12 +419,12 @@ test('terminal velocity: baseball, area input, altitude, build-up table', () => 
   const vt = Math.sqrt((2 * 0.145 * 9.80665) / (1.225 * A * 0.47));
   const v = pmTerminal({ mass: 0.145, diameter: 7.4 }).values;
   close(v.ms.n, vt, 1e-5);
-  assert.deepEqual(v.ms, { n: 33.8895, u: 'm/s' });
+  assert.deepEqual(v.ms, { n: 33.8895422652, u: 'm/s' });
   assert.deepEqual(v.result, { n: 122.002, u: 'km/h' });
   assert.equal(v.density, 1.225);
   close(v.t90.n, (vt / 9.80665) * Math.atanh(0.9), 1e-5);
   close(v.d90.n, -((vt * vt) / (2 * 9.80665)) * Math.log(1 - 0.81), 1e-5);
-  assert.deepEqual(v.rows[0], { t: { n: 1, u: 's' }, speed: { n: 34.3505, u: 'km/h' }, share: 28.2, fallen: { n: 4.83638, u: 'm' } });
+  assert.deepEqual(v.rows[0], { t: { n: 1, u: 's' }, speed: { n: 34.3504647946, u: 'km/h' }, share: 28.2, fallen: { n: 4.83638, u: 'm' } });
   assert.equal(v.rows[v.rows.length - 1].share, 99);
   // US units switch the outputs to mph and feet.
   const us = pmTerminal({ mass: 0.32, mUnit: 'lb', diameter: 2.9, dUnit: 'in' }).values;

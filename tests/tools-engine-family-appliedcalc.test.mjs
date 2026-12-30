@@ -182,7 +182,7 @@ test('bond yield: current yield, YTM by bisection, par bonds', () => {
   assert.equal(v.rows.find((r) => r.ytmPct === 5.66).price, 950);
   // A zero coupon bond: 1,000 in 10 years for 1,000 / 1.05^10 = 613.9133 yields 5% a year.
   assert.equal(acBondYield({ price: 1000 / 1.05 ** 10, face: 1000, couponPct: 0, years: 10, freq: 'annual' }).values.ytm, 5);
-  code(() => acBondYield({ price: 950, face: 1000, couponPct: 5, years: 2.5, freq: 'annual' }), 'not_an_integer', 'years');
+  code(() => acBondYield({ price: 950, face: 1000, couponPct: 5, years: 2.5, freq: 'annual' }), 'whole_coupon_periods', 'years');
   code(() => acBondYield({ price: 5, face: 1000, couponPct: 5, years: 2, freq: 'annual' }), 'below_min', 'price');
 });
 
@@ -235,7 +235,7 @@ test('kVA: single and three phase, amps from kVA, kW and kvar', () => {
 
 test('molarity: from a mass, mass to weigh out, and OpenStax dilution examples', () => {
   // 5.85 g / 58.44 g/mol / 0.5 L = 0.200205 mol/L.
-  assert.deepEqual(acMolarity({ mode: 'molarity', mass: 5.85, massUnit: 'g', molarMass: 58.44, volume: 500, vUnit: 'ml', cUnit: 'm' }).values.result, { n: 0.200205, u: 'mol/L' });
+  assert.deepEqual(acMolarity({ mode: 'molarity', mass: 5.85, massUnit: 'g', molarMass: 58.44, volume: 500, vUnit: 'ml', cUnit: 'm' }).values.result, { n: 0.200205338809, u: 'mol/L' });
   // OpenStax 3.3: 0.133 mol of sucrose (342.3 g/mol) in 355 mL is 0.375 M.
   close(acMolarity({ mode: 'molarity', mass: 0.133 * 342.3, molarMass: 342.3, volume: 355, vUnit: 'ml' }).values.molarity.n, 0.374648, 1e-5);
   assert.deepEqual(acMolarity({ mode: 'mass', conc: 0.1, molarMass: 58.44, volume: 1, vUnit: 'l', massUnit: 'g' }).values.result, { n: 5.844, u: 'g' });
@@ -272,7 +272,7 @@ test('specific heat: Q = m c ΔT both ways, with Table 1.3 values', () => {
 
 test('power factor: 80 kW / 100 kVA and the capacitor to reach 0.95', () => {
   const v = acPowerFactor({ mode: 'ps', kw: 80, kva: 100, targetPf: 0.95 }).values;
-  assert.deepEqual([v.pf, v.angle.n, v.kvar.n, v.capacitor.n, v.kvaAfter.n, v.currentCutPct], [0.8, 36.8699, 60, 33.7053, 84.2105, 15.79]);
+  assert.deepEqual([v.pf, v.angle.n, v.kvar.n, v.capacitor.n, v.kvaAfter.n, v.currentCutPct], [0.8, 36.8699, 60, 33.7053, 84.2105263158, 15.79]);
   // From the power factor: 150 kW at 0.7 is 214.286 kVA; to 0.98: 150 (1.020204 - 0.203058) = 122.572 kvar.
   const w = acPowerFactor({ mode: 'pf', kw: 150, pf: 0.7, targetPf: 0.98 }).values;
   assert.deepEqual([w.kva.n, w.capacitor.n], [214.286, 122.572]);
@@ -299,7 +299,7 @@ test('work: F d cos θ and P t', () => {
 // ---- AC015 voltage divider (OpenStax University Physics 2, 10.2) ----
 
 test('voltage divider: Vout, R2 for a voltage with E24, and a load', () => {
-  assert.deepEqual(acVoltageDivider({ find: 'vout', vin: 9, r1: 10, r2: 4.7, rUnit: 'kohm' }).values.vout, { n: 2.87755, u: 'V' });
+  assert.deepEqual(acVoltageDivider({ find: 'vout', vin: 9, r1: 10, r2: 4.7, rUnit: 'kohm' }).values.vout, { n: 2.87755102041, u: 'V' });
   const r = acVoltageDivider({ find: 'r2', vin: 5, vout: 3.3, r1: 10, rUnit: 'kohm' }).values;
   assert.deepEqual([r.r2, r.e24, r.e24Vout, r.e12], [{ n: 19.4118, u: 'kΩ' }, { n: 20, u: 'kΩ' }, { n: 3.33333, u: 'V' }, { n: 18, u: 'kΩ' }]);
   const l = acVoltageDivider({ find: 'vout', vin: 9, r1: 10, r2: 10, rUnit: 'kohm', load: 10 }).values;

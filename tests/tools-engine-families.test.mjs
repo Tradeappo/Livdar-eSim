@@ -8,6 +8,8 @@ import { ENGINE_FUNCTIONS } from '../lib/tools-engine/engines/index.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
 import { runTool, resolveDefaults } from '../lib/tools-engine/run.js';
 import { heldOrRecorded, isRecordedApproval, APPROVED_TOOL_COUNT } from './helpers/approval-state.mjs';
+import { readFileSync } from 'node:fs';
+import { placeIndex, searchPlaces } from '../lib/tools-engine/places.js';
 
 const tools = familyTools((o = {}) => ({ name: 'currency', type: 'select', label: 'Currency', default: 'USD', options: [{ value: 'USD', label: 'USD' }], ...o }));
 const registered = PAGE_TOOLS.filter((t) => tools.some((x) => x.id === t.id));
@@ -15,6 +17,11 @@ const slugs = new Set(PAGE_TOOLS.map((t) => t.slug));
 const DASH = /[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/;
 const ctx = { today: '2027-01-15', nowTime: '09:00', localZone: 'Europe/Berlin' };
 const empty = (v) => v === undefined || (typeof v === 'number' && !Number.isFinite(v)) || (typeof v === 'string' && /undefined|NaN/.test(v));
+// A tool with a place picker (needsPlaces) runs on the place index, as on its
+// page, and an example names its place as the page does (a code or a city).
+let placeIdx;
+const placesFor = (t) => (t.needsPlaces ? (placeIdx ??= placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')))) : undefined);
+const placed = (t, input, places) => Object.fromEntries(Object.entries(input).map(([k, v]) => [k, places && typeof v === 'string' && t.inputs.find((f) => f.name === k)?.type === 'place' ? places.get(v.toUpperCase()) || searchPlaces(places, v, { limit: 1, kinds: ['city'] })[0] : v]));
 
 test('families: every family tool is registered once, with a unique id and slug', () => {
   assert.equal(registered.length, tools.length);
@@ -30,7 +37,8 @@ for (const t of registered) {
     assert.ok(ENGINE_FUNCTIONS[t.engineId]?.[t.fn], `engine function ${t.engineId}.${t.fn}`);
     // risk.reviewed is the publication gate for regulated and health tools: it
     // may stay open only while the tool is HOLD or BLOCKED (approve.mjs refuses it then).
-    const open = checkTool(t).checks.filter((c) => !c.pass && !(c.id === 'risk.reviewed' && ['HOLD', 'BLOCKED'].includes(t.status)));
+    const places = placesFor(t);
+    const open = checkTool(t, places ? { places } : {}).checks.filter((c) => !c.pass && !(c.id === 'risk.reviewed' && ['HOLD', 'BLOCKED'].includes(t.status)));
     assert.deepEqual(open.map((c) => `${c.id}: ${c.detail}`), []);
     if (t.riskClass !== 'low' && t.domainReview !== true) assert.ok(['HOLD', 'BLOCKED'].includes(t.status), `${t.slug}: unreviewed ${t.riskClass} tool must stay HOLD or BLOCKED`);
     assert.ok(FAMILY_ART[t.slug], 'illustration brief');
@@ -38,10 +46,10 @@ for (const t of registered) {
     assert.ok(!DASH.test(JSON.stringify(t)), 'no dash variants');
     assert.ok((t.examples || []).length >= 1, 'at least one example');
     const d = resolveDefaults(t, ctx);
-    const r0 = runTool(t, d);
+    const r0 = runTool(t, d, { places });
     assert.equal(r0.ok, true, `defaults: ${r0.errorCode} ${r0.field}`);
     for (const e of t.examples) {
-      const r = runTool(t, { ...d, ...e.input });
+      const r = runTool(t, { ...d, ...placed(t, e.input, places) }, { places });
       assert.equal(r.ok, true, `example ${e.id}: ${r.errorCode} ${r.field}`);
       const shown = [t.output.headline, ...(t.output.stats || [])].filter(Boolean);
       for (const s of shown) assert.ok(!empty(r.values[s.path]), `example ${e.id}: ${s.path}`);

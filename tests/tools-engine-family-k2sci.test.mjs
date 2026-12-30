@@ -9,6 +9,9 @@ import { ENGINES, k2sSaturationPressure, K2S_SIEVES, K2S_ISO273, K2S_LY } from '
 import { TOOLS, ART } from '../lib/tools-engine/families/k2sci/tools.js';
 import { engineToolBySlug } from '../lib/tools-engine/tools.js';
 import { checkTool } from '../lib/tools-engine/quality-gate.js';
+import { exampleResults } from '../lib/tools-engine/examples.js';
+import { readFileSync } from 'node:fs';
+import { placeIndex } from '../lib/tools-engine/places.js';
 
 const RAW = ENGINES.EVERYDAY;
 const E = Object.fromEntries(Object.entries(RAW).map(([k, fn]) => [k, (input) => fn(input).values]));
@@ -27,6 +30,9 @@ const finite = (v) => {
   }
 };
 
+// The antipode calculator searches the place index, as on its page.
+const places = placeIndex(JSON.parse(readFileSync(new URL('../public/toolkit/data/places.json', import.meta.url), 'utf8')));
+
 test('k2sci: thirteen HOLD tools, batch 36, ids QS001 to QS013, art for each, gate passes', () => {
   const tools = TOOLS();
   assert.equal(tools.length, 13);
@@ -37,7 +43,7 @@ test('k2sci: thirteen HOLD tools, batch 36, ids QS001 to QS013, art for each, ga
     assert.equal(t.family, 'k2sci');
     assert.ok(RAW[t.fn], `${t.slug} engine`);
     assert.ok(ART[t.slug], `${t.slug} art`);
-    assert.deepEqual(checkTool(engineToolBySlug(t.slug)).failed, [], t.slug);
+    assert.deepEqual(checkTool(engineToolBySlug(t.slug), t.needsPlaces ? { places } : {}).failed, [], t.slug);
   }
 });
 
@@ -101,6 +107,22 @@ test('PSI to GPM (NFPA 291): 2.5 in, c 0.9, 20 psi = 750.4 gpm; 1/2 in at 50 psi
   near(E.ksPsiGpm({ mode: 'flow', pUnit: 'bar', pressure: 1, dUnit: 'mm', diameter: 25.4, cd: 1 }).gpm, 29.83 * Math.sqrt(100 / 6.894757293168));
 });
 
+test('the answer leads: pressure for a flow, gas volume from kWh, diameter from carats (audit of 28 December 2026)', () => {
+  // Asked for the pressure, the page used to lead with the flow typed in.
+  const need = exampleResults(engineToolBySlug('psi-to-gpm-calculator')).find((e) => e.id === 'need');
+  assert.equal(need.resultText, 'Pressure in psi: 35.52 psi');
+  // Converting 1,000 kWh back to gas, it led with the 1,000 kWh typed in.
+  const back = exampleResults(engineToolBySlug('natural-gas-converter')).find((e) => e.id === 'kwh');
+  assert.equal(back.resultText, 'Cubic feet: 3,290.4 ft³');
+  // Other modes keep their headline.
+  assert.match(exampleResults(engineToolBySlug('psi-to-gpm-calculator')).find((e) => e.id === 'hydrant').resultText, /^Flow: 750.4 gpm$/);
+  assert.match(exampleResults(engineToolBySlug('natural-gas-converter')).find((e) => e.id === 'ccf').resultText, /^Energy in kWh: 30.39 kWh$/);
+  // Diameter from a carat weight: the diameter leads (8.23 mm for 2 ct), not the 2 ct typed in.
+  const ex = exampleResults(engineToolBySlug('diamond-carat-calculator'));
+  assert.equal(ex.find((e) => e.id === 'size').resultText, 'Diameter: 8.23 mm');
+  assert.equal(ex.find((e) => e.id === 'one').resultText, 'Carat weight: 1.03 ct');
+});
+
 test('vapour pressure (IAPWS-IF97 verification): 300 K 3.536589 kPa, 500 K 2.638898 MPa, 600 K 12.34431 MPa', () => {
   near(k2sSaturationPressure(300), 0.353658941e-2, 1e-8);
   near(k2sSaturationPressure(500), 0.263889776e1, 1e-8);
@@ -130,6 +152,30 @@ test('diamond: 6.5² x 4.0 x 0.0061 = 1.0309 ct; GIA reference 6.5³ x 0.003592 
   const c = E.ksDiamond({ mode: 'carat', carat: 1 });
   near(c.diameter, (1 / 0.003592) ** (1 / 3)); near(c.diameter, 6.53, 1e-3); assert.equal(c.depthPct, null);
   near(E.ksDiamond({ mode: 'carat', carat: 2 }).diameter, (2 / 0.003592) ** (1 / 3));
+});
+
+test('diamond fancy shapes: International Gem Society factors x the SG of diamond, 3.515', () => {
+  // Hand values from the IGS formulas: length x width x depth x SG x factor (mm).
+  const sg = 3.515;
+  const cases = { pear: 0.0018, heart: 0.0021, marquise: 0.0017, triangle: 0.0018, rectStep: 0.0025, rectCutCorners: 0.0026 };
+  for (const [shape, k] of Object.entries(cases)) {
+    const v = E.ksDiamond({ mode: 'size', shape, length: 9, width: 6, depth: 3.6 });
+    near(v.carat, 9 * 6 * 3.6 * sg * k, 1e-9); near(v.grams, 9 * 6 * 3.6 * sg * k * 0.2, 1e-9);
+    assert.equal(v.points, Math.round(9 * 6 * 3.6 * sg * k * 100)); near(v.lw, 1.5);
+    assert.equal(v.diameter, null); assert.equal(v.reference, null);
+  }
+  // The rectangular cushion squares the average of length and width.
+  near(E.ksDiamond({ mode: 'size', shape: 'rectCushion', length: 7, width: 6, depth: 4.3 }).carat, 6.5 ** 2 * 4.3 * sg * 0.0022, 1e-9);
+  // The worked answer: a pear 9 x 6 x 3.6 mm is 1.23 ct.
+  near(E.ksDiamond({ mode: 'size', shape: 'pear', length: 9, width: 6, depth: 3.6 }).carat, 1.23, 0.005);
+  // The round brilliant keeps its own formula; ovals and square shapes are not offered.
+  near(E.ksDiamond({ mode: 'size', shape: 'round', diameter: 6.5, depth: 4 }).carat, 1.0309);
+  assert.deepEqual(code(RAW.ksDiamond, { mode: 'size', shape: 'oval', length: 8, width: 6, depth: 3.7 }), ['invalid_option', 'shape']);
+  assert.deepEqual(code(RAW.ksDiamond, { mode: 'size', shape: 'pear', length: 0.1, width: 6, depth: 3.6 }), ['below_min', 'length']);
+  const t = TOOLS().find((x) => x.slug === 'diamond-carat-calculator');
+  assert.deepEqual(t.inputs.find((f) => f.name === 'shape').options.map((o) => o.value), ['round', 'pear', 'heart', 'marquise', 'triangle', 'rectStep', 'rectCutCorners', 'rectCushion']);
+  assert.ok(t.sources.some((x) => x.url === 'https://www.gemsociety.org/article/estimating-gem-weight/'));
+  assert.match(t.answer, /9 x 6 x 3\.6 x 3\.515 x 0\.0018 = 1\.23 ct/);
 });
 
 test('mesh to micron: No. 200 = 75 µm, No. 4 = 4,750 µm; 100 µm is nearest No. 140 and held by No. 170', () => {

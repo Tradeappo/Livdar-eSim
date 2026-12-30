@@ -67,7 +67,7 @@ Run `npm run gsc:report -- --out reports/gsc-latest.json` after the service acco
 
 The production sitemap index is `https://livdar.com/sitemap.xml`; submit it through Google Search Console after verifying the domain property. The read-only GSC service account used by the report cannot submit a sitemap. IndexNow is a separate notification channel for participating search engines; it does not submit URLs to Google or guarantee indexing.
 
-Generate a unique key in the hosting environment and set `INDEXNOW_KEY` (8-128 allowed characters). Deploy and confirm that `https://livdar.com/indexnow-key.txt` returns exactly this key. `npm run indexnow:dry-run` prints the current 91 published URLs without printing the key. After a real content update, use `--paths` to select only changed canonical paths, for example:
+Generate a unique key in the hosting environment and set `INDEXNOW_KEY` (8-128 allowed characters). Deploy and confirm that `https://livdar.com/indexnow-key.txt` returns exactly this key. `npm run indexnow:dry-run` prints every URL the script may submit (the eSIM pages, the Atlas pages, and the Toolkit URLs that its production sitemaps list) without printing the key. After a real content update, use `--paths` to select only changed canonical paths, for example:
 
 ```bash
 INDEXNOW_CONFIRM_LIVE=true npm run indexnow:submit -- --paths /en/esim/japan/,/ro/esim/turcia/
