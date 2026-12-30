@@ -107,7 +107,9 @@ test('localized results: keys, spans and years read in the page language', async
   assert.equal(show('moon-phase', 'en', 'phase'), 'First quarter');
   assert.notEqual(show('moon-phase', 'de', 'phase'), 'First quarter');
   assert.equal(show('age-calculator', 'en', 'ymd'), '36 years, 6 months, 2 days');
-  assert.equal(show('age-calculator', 'ko', 'ymd'), '36년 6개월 2일');
+  // An age counts its years with 세 in Korean (36세), a duration with 년.
+  assert.equal(show('age-calculator', 'ko', 'ymd'), '36세 6개월 2일');
+  assert.equal(show('age-calculator', 'ja', 'ymd'), '36歳6か月2日');
   assert.equal(show('japanese-era-converter', 'ja', 'western'), '1990');
   assert.equal(show('percentage-calculator', 'en', 'headline'), '12');
 });
@@ -199,6 +201,11 @@ test('batch 10: 24 hour clock, pace and Riegel, home affordability', () => {
   const h = v(e.homeAffordability({ income: 90000, debts: 400, down: 40000, ratePct: 6.5, years: 30 }));
   close(h.payment, 2100); close(h.principalInterest + h.taxIns, 2100, 0.02); close(h.price, 310781.48, 0.05);
   assert.throws(() => e.homeAffordability({ income: 10000, debts: 2000, down: 0, ratePct: 6, years: 30 }), /below_min/);
+  // A down payment whose tax and insurance alone exceed the budget: no loan,
+  // and the price stops where tax and insurance equal the 2,100 budget.
+  const big = v(e.homeAffordability({ income: 90000, debts: 400, down: 2000000, ratePct: 6.5, years: 30 }));
+  close(big.loan, 0); close(big.price, 1680000); close(big.taxIns, 2100); close(big.payment, 2100);
+  assert.ok(big.table.every((row) => Math.abs(row.price - 1680000) < 0.01));
 });
 
 test('batch 10 tools pass the gate and run their examples', () => {

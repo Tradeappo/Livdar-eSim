@@ -25,12 +25,12 @@ const PROD = { VERCEL_ENV: 'production' };
 // is filled, so it is counted from the packs (tests/tools-engine-i18n-tm.test.mjs
 // checks those pages).
 const MEMORY = Object.values(LOCALE_PACKS).reduce((n, p) => n + Object.values(p.tools).filter((t) => t.auto === 'tm').length, 0);
-const GENERATED = 602 + MEMORY;
-test('localized pages: 374 hand-written, 602 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
-  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 374);
-  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 602);
+const GENERATED = 601 + MEMORY;
+test('localized pages: 375 hand-written, 601 converter and the memory pages in 9 languages, unique slugs per language, each for a built tool', () => {
+  assert.equal(ENGINE_PAGES.filter((p) => !p.generated).length, 375);
+  assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'convert').length, 601);
   assert.equal(ENGINE_PAGES.filter((p) => p.generated === 'tm').length, MEMORY);
-  assert.equal(LOCALIZED_PAGES.length, 381 + GENERATED);
+  assert.equal(LOCALIZED_PAGES.length, 382 + GENERATED);
   assert.deepEqual(Object.keys(LOCALE_PACKS).sort(), ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt']);
   for (const lang of Object.keys(LOCALE_PACKS)) {
     assert.ok(LOCALES.some((l) => l.code === lang), lang);
@@ -71,7 +71,31 @@ test('every translated tool is complete: page text, all inputs, options, outputs
       assert.ok(LOCALIZED_FORMATS.includes(s.format), `${where} format ${s.format}`);
     }
     if (o.table) for (const c of o.table.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    // A chart: its caption, axis, series and marks. The x axis or a series that
+    // is also a column of the table it draws may take that column's name.
+    if (o.chart) {
+      const col = (path) => (o.table && o.chart.path === o.table.path ? t.cols?.[path] : undefined);
+      assert.ok(t.chart?.label, `${where} chart label`);
+      assert.ok(t.chart?.x || col(o.chart.x.path), `${where} chart x`);
+      for (const s of o.chart.series) assert.ok(t.chart?.series?.[s.path] || col(s.path), `${where} chart series ${s.path}`);
+      for (const m of o.chart.marks || []) assert.ok(t.chart?.marks?.[m.path], `${where} chart mark ${m.path}`);
+      if (o.chart.fit) assert.ok(t.chart?.fit, `${where} chart fit`);
+    }
+    for (const tb of o.tables || []) {
+      assert.ok(t.tableLabels?.[tb.path], `${where} table ${tb.path}`);
+      for (const c of tb.columns) assert.ok(t.cols?.[c.path], `${where} column ${c.path}`);
+    }
     for (const e of base.examples || []) assert.ok(t.examples?.[e.id], `${where} example ${e.id}`);
+    for (const w of base.widgets || []) for (const k of Object.keys(w.labels || {})) assert.ok(t.widgets?.[w.kind]?.[k], `${where} control ${w.kind} ${k}`);
+    // A figure: its caption and every word its drawing writes (output.figure.words).
+    if (o.figure) {
+      assert.ok(t.figure?.label, `${where} figure label`);
+      for (const k of Object.keys(o.figure.words || {})) assert.ok(t.figure?.words?.[k], `${where} figure word ${k}`);
+    }
+    // A sound: the words of its button (output.tones).
+    if (o.tones) for (const k of ['label', 'stop']) assert.ok(t.tones?.[k], `${where} tones ${k}`);
+    // A colour picker: its label (output.picker).
+    if (o.picker) assert.ok(t.picker?.label, `${where} picker label`);
   }
 });
 
@@ -116,9 +140,10 @@ test('example text is in the language of the page', () => {
   assert.equal(de.inputText, 'Bruttolohn: 25; Pro: Stunde; Stunden pro Woche: 40; Bezahlte Wochen pro Jahr: 52; Arbeitstage pro Woche: 5');
   assert.equal(de.resultText, 'Pro Jahr: 52.000,00\u00a0€');
   const pl = exampleResults(localizeTool(engineToolBySlug('salary-converter'), 'pl'), null)[0];
-  assert.match(pl.resultText, /^Rocznie: 52\u00a0000,00\u00a0zł$/);
+  assert.match(pl.resultText, /^Rocznie: 72\u00a0800,00\u00a0zł$/);
   const es = exampleResults(localizeTool(engineToolBySlug('days-between-dates-calculator'), 'es'), null)[0];
-  assert.equal(es.inputText, 'Fecha de inicio: 2027-01-01; Fecha de fin: 2027-12-31; Contar también la fecha de fin: sí');
+  // Dates in the page's language, not ISO.
+  assert.equal(es.inputText, 'Fecha de inicio: vie, 1 de enero de 2027; Fecha de fin: vie, 31 de diciembre de 2027; Contar también la fecha de fin: sí');
   assert.equal(es.resultText, 'Días: 365 días');
 });
 
@@ -149,7 +174,7 @@ test('publication: production routes, indexes and links in hreflang exactly the 
     if (!langs.length) assert.equal(alt, null, key(p));
     else assert.deepEqual(alt.map(([l]) => l).filter((l) => l !== 'en' && l !== 'x-default').sort(), [...langs].sort(), key(p));
   }
-  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 381 + GENERATED);
+  assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview' }).length, 382 + GENERATED);
   assert.equal(routedLocalizedPages({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_LOCALIZATIONS.length);
   const alt = toolAlternates('nearest-airport-finder', '/en/toolkit/nearest-airport-finder/', { VERCEL_ENV: 'preview' });
   // In preview every localized page is linked: English first, then each language with a page.

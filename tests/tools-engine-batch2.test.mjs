@@ -63,6 +63,20 @@ test('driving: breaks are one fewer than the blocks', () => {
   assert.equal(v.total.minutes, 383);
 });
 
+test('driving: time from the distance and speed entered, and every text says so, none implies routing', () => {
+  const t = ENGINE_TOOLS.find((x) => x.slug === 'driving-time-calculator');
+  // Only numbers in: no place, address or coordinate input that a route could come from.
+  assert.deepEqual(t.inputs.map((f) => f.name), ['distance', 'unit', 'speed', 'breakEveryHours', 'breakMinutes']);
+  assert.ok(!t.needsPlaces);
+  assert.match(t.intro, /Enter the road distance/);
+  assert.match(t.method[0], /distance is the one you enter: the tool looks up no route/);
+  assert.match(t.limits[0], /this tool does not know the route/);
+  const all = [t.title, t.description, t.h1, t.line, t.intro, t.answer, ...t.method, ...t.limits].join(' ');
+  assert.doesNotMatch(all, /\b(from|between) (your )?(address|start|postcode|city)|route lookup|routing|turn by turn/i);
+  // 300 miles at 60 mph: 5 h exactly, by hand.
+  assert.equal(m.drivingTime({ distance: 300, unit: 'mi', speed: 60, breakEveryHours: 2, breakMinutes: 15 }).values.driving.minutes, 300);
+});
+
 test('car cost, rental, parking, taxi, hotel: hand-checked totals', () => {
   assert.equal(m.carCostPerKm({ kmPerYear: 12000, l100km: 6.5, fuelPrice: 1.75, maintenanceYear: 500, insuranceYear: 700, taxYear: 150, depreciationYear: 1500, parkingYear: 0 }).values.totalYear, 4215);
   assert.equal(m.carRental({ days: 7, dailyRate: 35, coverPerDay: 15, extrasPerDay: 0, oneOffFees: 40, fuel: 60, deposit: 300 }).values.cashNeeded, 750);

@@ -2,6 +2,9 @@
 // edges a reader can reach from the form.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { applyPresets } from '../lib/tools-engine/presets.js';
+import { engineToolBySlug } from '../lib/tools-engine/tools.js';
+import { runTool } from '../lib/tools-engine/run.js';
 import { unitPrice, simpleInterest, marginMarkup, tiles, dewPoint, speedDistanceTime, yearLength, gradePoints, aprApy, abiturGrade, cmFeet, litresOunces, poundsOunces, inchesMm, feetInchesPair, metresYards, gramsPounds, kmhKnots, knotsMph, kgStone, mlOunces, ouncesCups, tbspMl, feetMiles, feetYards, inchesMetres, metresMiles, hectaresSquareMetres, milesYards, litresQuarts, timeUnits } from '../lib/tools-engine/engines/batch11.js';
 
 test('unit price: per kg across units, cheapest pack and saving', () => {
@@ -64,8 +67,10 @@ test('dew point: Magnus both ways, °C and °F', () => {
 
 test('speed, distance and time', () => {
   assert.equal(speedDistanceTime({ mode: 'time', unit: 'km', distance: 450, speed: 90 }).values.minutes, 300);
-  assert.equal(speedDistanceTime({ mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 }).values.speed, 66.67);
-  assert.equal(speedDistanceTime({ mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 }).values.distance, 270);
+  const mph = speedDistanceTime({ mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 }).values.speed;
+  assert.equal(mph.u, 'mph');
+  assert.ok(Math.abs(mph.n - 300 / 4.5) < 1e-9); // 66.67 mph on the page
+  assert.deepEqual(speedDistanceTime({ mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 }).values.distance, { n: 270, u: 'km' });
   assert.throws(() => speedDistanceTime({ mode: 'time', unit: 'km', distance: 10, speed: 0 }));
 });
 
@@ -94,6 +99,18 @@ test('German grade points and the Abitur formula', () => {
   assert.equal(gradePoints({ mode: 'abitur', points: 600 }).values.grade, '2.3');
   assert.throws(() => gradePoints({ mode: 'points', points: 16 }));
   assert.throws(() => gradePoints({ mode: 'abitur', points: 299 }));
+});
+
+test('German grade points: switching to the Abitur total brings a total, not an error', () => {
+  // Choosing the Abitur mode used to keep 11 points, below the 300 minimum,
+  // so the page showed an error first (audit of 28 December 2026).
+  const t = engineToolBySlug('german-grade-points-converter');
+  const s = applyPresets(t, { mode: 'points', points: '11' }, 'mode', 'abitur');
+  assert.equal(s.points, '600');
+  assert.equal(runTool(t, s, {}).values.grade, '2.3');
+  assert.equal(applyPresets(t, s, 'mode', 'points').points, '11');
+  // A total the reader typed is kept.
+  assert.equal(applyPresets(t, { mode: 'points', points: '7' }, 'mode', 'abitur').points, '7');
 });
 
 test('APR and APY', () => {

@@ -26,6 +26,9 @@ const places = placeIndex(JSON.parse(readFileSync(new URL('public/toolkit/data/p
 const GATE = Object.fromEntries(runGate({ places, today: '2026-12-16' }).map((g) => [g.slug, g]));
 const MONEY = new Set(['money', 'money4', 'moneySigned']);
 const UNIT_FORMATS = new Set(['qty', 'km', 'km1', 'km2', 'mi', 'nmi', 'litres', 'l100', 'm3', 'ft3', 'kwh', 'kwhInt', 'unitPair']);
+// A unit choice is a select: a converter's from and to, or a select named for its unit
+// (termUnit, weightUnit, unitA). A number of units sold or a start year is not one.
+const unitChoice = (f) => f.type === 'select' && (/^(from|to)$/.test(f.name) || /unit/i.test(f.name));
 const langsOf = (slug) => ['en', ...LOCALIZED_PAGES.filter((p) => p.enSlug === slug).map((p) => p.lang)];
 
 const rows = [];
@@ -40,7 +43,7 @@ for (const t of PAGE_TOOLS) {
     id: t.id, slug: t.slug, source: 'engine', status: t.status, category: t.category || '', risk: t.riskClass || '',
     languages: langsOf(t.slug).join(' '),
     currency: money ? (inputs.some((f) => f.picker === 'currency') ? 'all ISO 4217 + ECB compare' : 'fixed') : '',
-    units: outs.some((s) => UNIT_FORMATS.has(s.format)) || inputs.some((f) => /unit|from/.test(f.name)) ? 'yes' : '',
+    units: outs.some((s) => UNIT_FORMATS.has(s.format)) || inputs.some(unitChoice) ? 'yes' : '',
     places: inputs.some((f) => f.type === 'place' || f.type === 'airport') ? 'cities and airports' : inputs.some((f) => f.geo === 'country') ? 'countries' : inputs.some((f) => f.type === 'zone') ? 'time zones' : '',
     faq: faqLangs.join(' '),
     jsonld: ['WebApplication', 'BreadcrumbList', faqLangs.length ? 'FAQPage' : null].filter(Boolean).join(' '),

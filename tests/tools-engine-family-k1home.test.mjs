@@ -91,7 +91,7 @@ test('lawn mowing: speed x width x efficiency (Iowa State field capacity)', () =
 test('roof snow load: ASCE 7-16 and EN 1991-1-3', () => {
   // 0.7 x 1.0 x 1.0 x 1.0 x 30 = 21 psf; Cs = 1 at 20 degrees; 21,000 lb on 1,000 ft².
   const h = ex('roof-snow-load-calculator', 'house').values;
-  assert.equal(h.load.n, 21); assert.equal(h.total.n, 21000); assert.equal(h.loadOther.n, 1.005); assert.equal(h.minimum, null);
+  assert.equal(h.load.n, 21); assert.equal(h.total.n, 21000); assert.equal(h.loadOther.n, 1.005485); assert.equal(h.minimum, null);
   // 0.7 x 0.9 x 1.1 x 1.1 x 50 = 38.115 psf, above the minimum 20 x 1.1 = 22 psf.
   const s = ex('roof-snow-load-calculator', 'school').values;
   assert.equal(s.load.n, 38.115); assert.equal(s.minimum.n, 22);
@@ -128,15 +128,15 @@ test('phase shift: C / B and 360 x f x delay (OpenStax 8.1)', () => {
 });
 
 test('shower cost: litres x 4.186 x ΔT / 3,600 / efficiency (OpenStax 14.2, NIST SP 811)', () => {
-  // 72 L x 4.186 x 28 / 3,600 = 2.344 kWh / 0.9 = 2.605 kWh x 0.30 = 0.78; water 0.072 m³ x 4 = 0.29.
+  // 72 L x 4.186 x 28 / 3,600 = 2.344 kWh / 0.9 = 2.6046 kWh (shown as 2.60) x 0.30 = 0.78; water 0.072 m³ x 4 = 0.29.
   const r = ex('shower-cost-calculator', 'metric').values;
-  assert.equal(r.volume.n, 72); assert.equal(r.kwh.n, 2.605); assert.equal(r.energyCost, 0.78); assert.equal(r.waterCost, 0.29);
+  assert.equal(r.volume.n, 72); assert.equal(r.kwh.n, 2.604622); assert.equal(r.energyCost, 0.78); assert.equal(r.waterCost, 0.29);
   assert.equal(r.perShower, 1.07); assert.equal(r.perYear, 780.65);
   // 24 gal = 90.85 L, 50 °F rise = 27.78 K: 90.85 x 4.186 x 27.78 / 3,600 / 0.9 = 3.26 kWh; water 24 / 1,000 x 12 = 0.29.
   const u = ex('shower-cost-calculator', 'us').values;
-  assert.equal(u.volume.n, 24); assert.equal(u.kwh.n, 3.26); assert.equal(u.waterCost, 0.29); assert.equal(u.perShower, 0.84);
-  // A heat pump at 300% and 48 L: 48 x 4.186 x 28 / 3,600 / 3 = 0.521 kWh.
-  assert.equal(ex('shower-cost-calculator', 'heatpump').values.kwh.n, 0.521);
+  assert.equal(u.volume.n, 24); assert.equal(u.kwh.n, 3.260439); assert.equal(u.waterCost, 0.29); assert.equal(u.perShower, 0.84);
+  // A heat pump at 300% and 48 L: 48 x 4.186 x 28 / 3,600 / 3 = 0.5209 kWh.
+  assert.equal(ex('shower-cost-calculator', 'heatpump').values.kwh.n, 0.520924);
   assert.deepEqual(fails('shower-cost-calculator', { target: 10 }), ['below_min', 'target']);
   assert.deepEqual(fails('shower-cost-calculator', { target: 70 }), ['above_max', 'target']);
 });

@@ -1,5 +1,10 @@
 # 1 January 2027 release candidate (prepared 2026-12-21)
 
+Update of 27 December 2026: everything on this branch that does not depend on 1 January ships earlier as
+Wave 13a (`release/toolkit-wave13-2026-12-27`, WAVE13A_RELEASE_CANDIDATE.md), with the two tools below held. On
+1 January this release is the revert of the Wave 13a hold commit (the two approvals and hub entries) on top of
+what is live by then.
+
 Status: prepared, NOT to be deployed before 1 January 2027. It releases two regulated tools whose values change on
 1 January 2027: late-payment-interest-calculator and motorway-vignette-checker. It falls under the owner's standing
 approval of 2026-12-20 (independent validation before publication, live check, rollback) and the eligibility rule of

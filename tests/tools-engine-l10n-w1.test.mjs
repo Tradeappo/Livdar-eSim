@@ -51,5 +51,5 @@ test('localized date, clock and fit formats', () => {
 
 test('sunrise assumption with a time zone and a date is translated', () => {
   const en = "Times in Europe/Warsaw, from the sun's position for 2027-06-21; accurate to about a minute away from the polar regions.";
-  assert.equal(translateAssumption('pl', en), 'Godziny w strefie Europe/Warsaw, z położenia słońca na 2027-06-21; dokładność około minuty poza obszarami polarnymi.');
+  assert.equal(translateAssumption('pl', en), 'Godziny w strefie Europe/Warsaw, obliczone z położenia słońca w dniu 21 czerwca 2027 r.; dokładność około minuty poza obszarami polarnymi.');
 });

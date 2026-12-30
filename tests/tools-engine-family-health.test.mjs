@@ -60,7 +60,8 @@ test('bmi: bad input', () => {
 test('bmr: Mifflin-St Jeor and Harris-Benedict revised', () => {
   // 650 + 1031.25 - 175 - 161 = 1345.25; 447.593 + 601.055 + 511.17 - 151.55 = 1408.27
   const w = hlBmr({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65 }).values;
-  assert.deepEqual([w.mifflin, w.harris, w.difference, w.mifflinKj, w.perHour], [1345, 1408, 63, 5627, 56]);
+  // kJ from the unrounded 1,345.25 kcal: 1,345.25 x 4.184 = 5,628.53 (not 1,345 x 4.184 = 5,627.48)
+  assert.deepEqual([w.mifflin, w.harris, w.difference, w.mifflinKj, w.perHour], [1345, 1408, 63, 5629, 56]);
   // 800 + 1125 - 200 + 5 = 1730; 88.362 + 1071.76 + 863.82 - 227.08 = 1796.86
   const m = hlBmr({ units: 'metric', sex: 'male', age: 40, height: 180, weight: 80 }).values;
   assert.deepEqual([m.mifflin, m.harris], [1730, 1797]);
@@ -71,7 +72,8 @@ test('bmr: Mifflin-St Jeor and Harris-Benedict revised', () => {
 test('tdee: BMR x FAO/WHO/UNU PAL', () => {
   const v = hlTdee({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65, activity: 'p153' }).values;
   // 1345.25 x 1.53 = 2058.2; x 1.76 = 2367.6
-  assert.deepEqual([v.tdee, v.bmr, v.pal, v.activityKcal, v.tdeeKj], [2058, 1345, 1.53, 713, 8611]);
+  // kJ from the unrounded energy (2,058.2 kcal x 4.184), as the BMR tool converts.
+  assert.deepEqual([v.tdee, v.bmr, v.pal, v.activityKcal, v.tdeeKj], [2058, 1345, 1.53, 713, 8612]);
   assert.deepEqual(v.table.map((r) => r.kcal), [1883, 2058, 2368, 2691, 3027, 3229]);
   assert.equal(hlTdee({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65, activity: 'custom', palCustom: 2 }).values.tdee, 2691);
   assert.throws(() => hlTdee({ units: 'metric', sex: 'female', age: 35, height: 165, weight: 65, activity: 'custom', palCustom: 3 }), code('above_max', 'palCustom'));
@@ -179,10 +181,10 @@ test('water: EFSA and NASEM adequate intakes, drinks share, exercise', () => {
   const w = hlWater({ sex: 'female', reference: 'efsa', exerciseMin: 0, sweat: 'moderate' }).values;
   assert.deepEqual([w.total, w.drinks, w.food, w.exercise, w.glasses, w.flOz, w.cups, w.other], [2, 1.6, 0.4, 0, 6.4, 54, 6.8, 2.7]);
   const m = hlWater({ sex: 'male', reference: 'efsa', exerciseMin: 60, sweat: 'moderate' }).values;
-  assert.deepEqual([m.total, m.drinks, m.exercise, m.glasses, m.other], [3.5, 3, 1, 12, 3.7]);
+  assert.deepEqual([m.total, m.drinks, m.exercise, m.glasses, m.other], [3.5, 3, 1, 12, 4.7]); // other: NASEM 3.7 + the same 1 L
   const n = hlWater({ sex: 'male', reference: 'nasem', exerciseMin: 30, sweat: 'light' }).values;
   // 3.7 + 0.25; drinks 2.96 + 0.25
-  assert.deepEqual([n.total, n.drinks, n.other], [3.95, 3.21, 2.5]);
+  assert.deepEqual([n.total, n.drinks, n.other], [3.95, 3.21, 2.75]);
   assert.throws(() => hlWater({ sex: 'female', reference: 'who' }), code('invalid_option', 'reference'));
   assert.throws(() => hlWater({ sex: 'female', exerciseMin: 601 }), code('above_max', 'exerciseMin'));
 });

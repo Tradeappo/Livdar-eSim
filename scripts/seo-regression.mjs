@@ -26,6 +26,12 @@ export const ALLOWED_DRIFT = [
       'Strict consent (docs/seo-microtools/CONSENT_AUDIT.md): Google Tag Manager now loads only after statistics consent, the fonts are self-hosted and the banner can be reopened from a footer link. The privacy and cookie policies in en, de and ro describe exactly that instead of the cookieless pings of the advanced Consent Mode setup and "delete the cookie" as the way to withdraw, so their body word counts change. Title, description, H1, canonical, hreflang, robots, structured data shape, sitemap membership and lastmod are unchanged.',
   },
   {
+    fields: ['description'],
+    paths: ['/en/cookies/', '/de/cookies/', '/ro/cookie-uri/'],
+    reason:
+      'Correction of 28 December 2026: the Livdar app on the same host sets two more necessary cookies of its own (livdar_session for optional accounts, livdar_media for the answer about outside videos), so the cookie policy descriptions no longer say that one cookie is necessary: "Three are necessary, the rest exist only if you allow them." (de "Drei sind notwendig, der Rest nur mit Ihrer Zustimmung.", ro "Trei sunt necesare, restul există doar dacă le permiți."). The Open Graph, Twitter and WebPage JSON-LD descriptions derive from the same field. Body word counts of the six policy pages change under the entry above. Title, H1, canonical, hreflang, robots, structured data shape and sitemap membership are unchanged; lastmod moves to the release day.',
+  },
+  {
     fields: ['title', 'description'],
     paths: [
       '/en/esim/turkey/', '/en/esim/japan/', '/en/esim/united-states/', '/en/esim/united-arab-emirates/',

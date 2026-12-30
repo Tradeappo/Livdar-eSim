@@ -43,7 +43,7 @@ export default function FuelTool({ lang = 'en', l10n = null }) {
   const pack = lang !== 'en' ? l10n : null;
   const t = pack ? { ...pack.tool, hint: (dd) => fillIn(pack.tool.hint, { dd }), explain: (country, kind, dd) => fillIn(pack.tool.explain[kind] || pack.tool.explain.petrol95, { country, dd }), noPrice: (kind) => pack.tool.noPrice[kind] } : EN;
   const locale = pack ? pack.locale : 'en-GB';
-  // Decimal comma in the boxes for languages that write it; readNumber accepts both.
+  // Decimal comma in the boxes for languages that write it; readNumber reads the page's own separators.
   const dec = (s) => (pack && new Intl.NumberFormat(locale).format(1.5).includes(',') ? String(s).replace('.', ',') : String(s));
   const regionName = useMemo(() => { try { return new Intl.DisplayNames([locale], { type: 'region' }); } catch { return null; } }, [locale]);
   const countryName = (code) => (pack && regionName ? regionName.of(code) : fuel.countries[code].name);
@@ -91,7 +91,7 @@ export default function FuelTool({ lang = 'en', l10n = null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const rd = (raw, o) => { const r = readNumber(raw, o); return pack ? { ...r, error: localError(r.error, o.label, t) } : r; };
+  const rd = (raw, o) => { const r = readNumber(raw, { ...o, lang }); return pack ? { ...r, error: localError(r.error, o.label, t) } : r; };
   const dist = rd(distance, { label: pack ? t.distance : 'Distance', min: 0, max: 100000 });
   const cons = rd(consumption, { label: pack ? t.consumption : 'Consumption', min: 0.1, max: electric ? 100 : imperial ? 200 : kmpl ? 100 : 50 });
   const pr = rd(price, { label: pack ? t.pricePerLitre : 'Price', min: 0, max: 1000 });

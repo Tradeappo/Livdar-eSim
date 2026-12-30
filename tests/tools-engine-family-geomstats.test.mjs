@@ -103,18 +103,18 @@ test('normal distribution: erf, CDF and inverse against reference values', () =>
 test('z-score: from a value and from a percentile', () => {
   const r = gsZScore({ mode: 'value', x: 130, mean: 100, sd: 15 }).values;
   assert.equal(n(r.z), 2);
-  assert.equal(r.below, 97.725);
-  assert.equal(r.above, 2.275);
+  assert.equal(r.below, 97.72); // Φ(2) = 0.97725, rounded once to the 2 decimals shown
+  assert.equal(r.above, 2.28);
   assert.equal(r.between, 95.45);
   assert.equal(n(r.pOne), 0.02275);
   assert.equal(n(r.pTwo), 0.0455);
   assert.deepEqual(r.rows.map((x) => n(x.z)), [-2.3263, -1.6449, -1.2816, -0.6745, 0, 0.6745, 1.2816, 1.6449, 1.96, 2.3263]);
   const z196 = gsZScore({ x: 1.96, mean: 0, sd: 1 }).values;
-  assert.equal(z196.below, 97.5002);
+  assert.equal(z196.below, 97.5);
   assert.equal(n(z196.pTwo), 0.049996);
   const low = gsZScore({ x: 85, mean: 100, sd: 15 }).values;
   assert.equal(n(low.z), -1);
-  assert.equal(low.below, 15.8655);
+  assert.equal(low.below, 15.87);
   assert.equal(n(low.pOne), 0.158655);
   const p = gsZScore({ mode: 'percentile', mean: 500, sd: 100, pct: 90 }).values;
   assert.equal(n(p.z), 1.2816);

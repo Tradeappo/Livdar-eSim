@@ -20,7 +20,8 @@
         "sunTimes",
         "flightEmissions",
         "prayerTimes",
-        "goldenHour"
+        "goldenHour",
+        "ksRouteMap"
       ]
     },
     {
@@ -169,6 +170,7 @@
         "powerBank",
         "bagSize",
         "presetBudget",
+        "roadTripBudget",
         "savingsGoal",
         "budgetPace",
         "heatingCost",

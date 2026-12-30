@@ -17,6 +17,8 @@ const OWNER_HOLD = [
   'dsr-calculator', 'poland-pension-calculator', 'ppk-calculator', 'capital-gains-tax-calculator', 'car-tax-calculator',
   'maternity-leave-calculator', 'sick-pay-calculator', 'bike-leasing-calculator', 'plusvalia-municipal-calculator',
   'minimum-wage-by-country', 'eu-import-vat-calculator', 'city-tourist-tax-calculator', 'holiday-entitlement-calculator', 'odds-calculator',
+  // Its net result applies the Brazilian income tax and IOF tables (package O), so it is a tax tool.
+  'cdb-cdi-calculator',
 ];
 
 // Reviewed tools released under the owner's standing approval (2026-12-20) after
@@ -28,7 +30,8 @@ const RELEASED_AFTER_REVIEW = {
   'etias-eta-checker': 'Wave 11',
   'pet-travel-document-checklist': 'Wave 12', 'deposit-return-deadline-calculator': 'Wave 12', 'cash-declaration-checker': 'Wave 12',
   'train-delay-compensation-calculator': 'Wave 12', 'inheritance-share-calculator': 'Wave 12', 'pmi-calculator': 'Wave 12',
-  'late-payment-interest-calculator': '1 January 2027', 'motorway-vignette-checker': '1 January 2027',
+  // late-payment-interest-calculator and motorway-vignette-checker: reviewed, approved on 1 January 2027 when their
+  // values come into force (held out of Wave 13a, which ships before that day).
 };
 
 test('domain reviews: every record names a regulated HOLD page tool, with date, outcome and dated sources', () => {
@@ -68,5 +71,10 @@ test('domain reviews: tools without a record keep the review gate closed', () =>
     assert.ok(checkTool(t).failed.includes('risk.reviewed'), t.slug);
   }
   for (const slug of OWNER_HOLD) assert.notEqual(engineToolBySlug(slug)?.domainReview, true, slug);
+  // A tax tool cannot pass the gate as a low risk tool: the CDB net result applies tax tables.
+  const cdb = engineToolBySlug('cdb-cdi-calculator');
+  assert.equal(cdb.riskClass, 'regulated');
+  assert.equal(cdb.status, 'HOLD');
+  assert.ok(checkTool(cdb).failed.includes('risk.reviewed'));
   for (const t of PAGE_TOOLS.filter((x) => x.riskClass === 'health')) assert.notEqual(t.domainReview, true, t.slug);
 });

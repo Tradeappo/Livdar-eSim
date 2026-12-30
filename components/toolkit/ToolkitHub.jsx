@@ -13,7 +13,7 @@ import QuickLinks from './QuickLinks.jsx';
 import AppDock from './AppDock.jsx';
 import { HUB_GROUPS, ART } from './catalog.js';
 import { TOOLKIT_BASE } from '../../lib/toolkit/registry.js';
-import { hubTool } from '../../lib/tools-engine/hub.js';
+import { hubTool, hubSummary } from '../../lib/tools-engine/hub.js';
 import { hubVersionLinks } from '../../lib/tools-engine/i18n/index.js';
 import { hubJsonLd } from '../../lib/toolkit/schema.js';
 
@@ -79,7 +79,7 @@ export default function ToolkitHub() {
         <section className="tk-hero">
           <div>
             <h1>{HUB.h1}</h1>
-            <p>Travel, relocate and explore with LIVDAR.</p>
+            <p>{hubSummary(HUB_GROUPS)}</p>
           </div>
           <img className="tk-art" src={ART.hero.src} width={ART.hero.w} height={ART.hero.h} alt="" fetchPriority="high" decoding="async" />
         </section>

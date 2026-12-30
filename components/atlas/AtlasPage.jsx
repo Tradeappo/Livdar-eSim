@@ -13,6 +13,7 @@ import { STATES } from '../../lib/atlas/tool-verdict.js';
 import { atlasParams } from '../../lib/analytics.js';
 import { isPublished } from '../../lib/markets.js';
 import { languagesServed } from '../../lib/atlas/serve-pages.js';
+import { withToolkitLink } from '../../lib/atlas/toolkit-links.js';
 
 // The words the interactive tool needs, gathered once on the server so the
 // client component ships no vocabulary of its own. Both tables already exist in
@@ -52,6 +53,9 @@ export default function AtlasPage({ model, alternatePaths }) {
   // and a table here would be a second place for the same nine strings to
   // drift apart. A model with labels wins; anything else falls back.
   const t = (key) => model.labels?.[key] || L[key]?.[l] || L[key]?.en;
+  // The related links from the model, plus one contextual Toolkit link where a
+  // published tool in this language answers the next question (toolkit-links.js).
+  const related = withToolkitLink(model);
   return (
     <>
       <Header locale={l} alternatePaths={alternatePaths} />
@@ -134,10 +138,10 @@ export default function AtlasPage({ model, alternatePaths }) {
               pages: the reader who read to the bottom is the one most likely to
               take a step, and the related links are a different offer. */}
           <AtlasCtaPair cta={model.cta} model={model} position="bottom" />
-          {model.links.length ? (
+          {related.length ? (
             <section className="atlas-section">
               <h2>{t('related')}</h2>
-              <ul className="atlas-links">{model.links.map((x, i) => <li key={i}><a href={x.href}>{x.text}</a></li>)}</ul>
+              <ul className="atlas-links">{related.map((x, i) => <li key={i}><a href={x.href}>{x.text}</a></li>)}</ul>
             </section>
           ) : null}
           {model.sources.length ? (

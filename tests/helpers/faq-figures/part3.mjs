@@ -77,6 +77,10 @@ export default function checks({ run, has, n, engineToolBySlug }) {
   const ten = run(dog, { species: 'dog', years: 10, months: 0 });
   has(dog, 0, `about ${v.human} in human years`, `10 year old dog about ${ten.human}`);
   has(dog, 1, `dog ${v.times7}`, `rule of thumb ${v.human}`, `about ${v.epigenetic}`);
+  const small9 = run(dog, { species: 'dog', years: 9, months: 0, size: 'small' });
+  const large9 = run(dog, { species: 'dog', years: 9, months: 0, size: 'large' });
+  has(dog, 2, `from ${small9.seniorFrom} years for a small breed`, `${v.seniorFrom} for a medium`, `${large9.seniorFrom} for a large one`);
+  assert.ok(large9.stage === 'senior' && small9.stage !== 'senior', 'dog-age-calculator FAQ 3: a 9 year old large dog is a senior, a small one is not');
   const cat = run(dog, { species: 'cat', years: 3, months: 0 });
   const kitten = run(dog, { species: 'cat', years: 0, months: 6 });
   const cat1 = run(dog, { species: 'cat', years: 1, months: 0 });
@@ -185,7 +189,7 @@ export default function checks({ run, has, n, engineToolBySlug }) {
   const tb = (s) => v.table.find((r) => r.speed === s).minutes;
   has(sd, 0, `= ${v.minutes / 60} hours`, `take ${hm(tb(120))} at 120`, `and ${tb(5) / 60} hours at a walking`);
   v = run(sd, { mode: 'speed', unit: 'mi', distance: 300, hours: 4, minutes: 30 });
-  has(sd, 1, `average of ${v.mph} mph`, `about ${v.kmh} km/h`, `${n(v.speed, 1)} mph`);
+  has(sd, 1, `average of ${v.mph} mph`, `about ${v.kmh} km/h`, `${n(v.speed.n, 1)} mph`);
   v = run(sd, { mode: 'distance', unit: 'km', speed: 120, hours: 2, minutes: 15 });
   has(sd, 2, `= ${v.km} km`, `about ${v.mi} miles`);
 
