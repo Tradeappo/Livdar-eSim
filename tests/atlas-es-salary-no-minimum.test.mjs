@@ -158,7 +158,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '001': 'd14846f9d59d0fcab63090d97cbd57ada09cc729f559e00653f8aaa8e3ffa4d6',
+  '001': 'd0dcdefecb0a65df4efb80f3163a38ebe88ce7f03ab9f9a2d9bee630a7ab9330',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).

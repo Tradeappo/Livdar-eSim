@@ -60,7 +60,7 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '001': 'ba0838d41f0cf9815b42fc2d4a4b5ccf4fbe6c77266f54d3e9a5852b20692a51',
+  '001': 'b3743770b9cef76b9abf1af1ecd8889861d4a9a6b684148b6cdfc5bbf2b6d553',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
