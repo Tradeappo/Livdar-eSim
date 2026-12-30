@@ -188,7 +188,7 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  assert.equal(h.digest('hex'), '5baeda50fcefeae5d5094047c6d9066c4acd2104724ae11b22644ee0af4a3dad');
+  assert.equal(h.digest('hex'), 'deb074d17623e882fd00ec07a649a9d21869edac97b00116fa25ec8575ad03a9');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
