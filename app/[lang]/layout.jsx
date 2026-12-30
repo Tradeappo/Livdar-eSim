@@ -4,9 +4,9 @@ import Script from 'next/script';
 import { contentLocales, ui } from '../../lib/content/index.js';
 import { consentStrings } from '../../lib/content/ui.js';
 import { localeDir, getLocale } from '../../lib/i18n.js';
-import { CONSENT_DEFAULT, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
-import { gtmConsentLoader } from '../../lib/gtm-consent.js';
+import { CONSENT_DEFAULT, CONSENT_COOKIE, CONSENT_VERSION, GTM_ID, CLARITY_ID } from '../../lib/analytics.js';
 import { clarityConsentLoader } from '../../lib/clarity-consent.js';
+import { gtmConsentLoader } from '../../lib/gtm-consent.js';
 import ConsentBanner from '../../components/ConsentBanner.jsx';
 import { SITE_URL } from '../../lib/routes.js';
 
@@ -47,20 +47,26 @@ export default async function LangLayout({ children, params }) {
     'window.dataLayer=window.dataLayer||[];',
     'function gtag(){dataLayer.push(arguments);}',
     'gtag("consent","default",' + JSON.stringify(CONSENT_DEFAULT) + ');',
+    // No url_passthrough: with strict consent nothing measures a visitor who
+    // has not chosen, so ad click ids are not carried through the URLs either.
     'gtag("set","ads_data_redaction",true);',
+    // No valid recorded choice: mark the document so the banner in the server
+    // HTML shows at first paint, not after the script has run (Largest
+    // Contentful Paint). Same test as readConsent(); it only shows the banner,
+    // it grants nothing.
+    'try{var m=document.cookie.split("; ").find(function(r){return r.indexOf(' + JSON.stringify(CONSENT_COOKIE + '=') + ')===0});',
+    'var c=m&&JSON.parse(decodeURIComponent(m.split("=").slice(1).join("=")));',
+    'if(!c||c.v!==' + CONSENT_VERSION + ')document.documentElement.setAttribute("data-consent","ask")}',
+    'catch(e){document.documentElement.setAttribute("data-consent","ask")}',
   ].join('');
 
   return (
     <html lang={locale} dir={localeDir(locale)}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
-        />
+        {/* The web fonts are served from this site (@font-face in app/globals.css): no
+            request to Google before a consent choice. */}
         <script dangerouslySetInnerHTML={{ __html: consentBoot }} />
       </head>
       <body>
