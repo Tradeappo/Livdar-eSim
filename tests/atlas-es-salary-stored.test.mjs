@@ -47,7 +47,7 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // table and the basket spread sentence of the country cost of living pages changed
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-const FROZEN = '33e7145f67ce690f89f4b3528626e675eb9b76fc62a52a017ca1c3ca0d01fc67';
+const FROZEN = '7db9fe2c0103788d3576fed64d79f743b54d7dee0a7f6877d5237a3b5eab50a8';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

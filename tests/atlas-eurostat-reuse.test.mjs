@@ -42,9 +42,9 @@ test('the three countries stay comparable with Europe, on the World Bank ratio',
 });
 
 test('the corrected pages carry none of the withdrawn figures', () => {
-  assert.equal(fixed.size, 88);
+  assert.equal(fixed.size, 91);
   const docs = pages.filter((p) => fixed.has(p.path));
-  assert.equal(docs.length, 88);
+  assert.equal(docs.length, 91);
   for (const p of docs) {
     if (p.tool?.unit === 'index-eu27-100') assert.ok(!p.tool.rows.some((r) => LEFT_EUROSTAT.has(r.iso2)), p.path);
     if (LEFT_EUROSTAT.has(p.entity)) {
@@ -60,12 +60,12 @@ test('the corrected pages carry none of the withdrawn figures', () => {
 test('no other stored page changed', () => {
   const h = createHash('sha256');
   for (const p of pages) if (!fixed.has(p.path)) h.update(JSON.stringify(p) + '\n');
-  assert.equal(h.digest('hex'), '992f769055420cda328760ef10f373f052f406c85299e6dc877393e691c44a3a');
+  assert.equal(h.digest('hex'), '093f19cc16e2c222b488193509ddb07f7d0623514db024d6280da2303a04bed5');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {
   const finders = pages.filter((p) => fixed.has(p.path) && p.tool?.mode === 'filter' && p.tool.unit === 'ratio-us-1');
-  assert.equal(finders.length, 4);
+  assert.equal(finders.length, 6);
   for (const p of finders) {
     const rows = p.tool.rows;
     const level = Math.round(rows[Math.floor(rows.length / 2)].value * 20) / 20;

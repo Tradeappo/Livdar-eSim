@@ -188,7 +188,7 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  assert.equal(h.digest('hex'), 'deb074d17623e882fd00ec07a649a9d21869edac97b00116fa25ec8575ad03a9');
+  assert.equal(h.digest('hex'), '2de228d6b2287a1ce1d668cbfc8bb41747c6ca89f7ccb47dbb5da17796909f83');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -212,5 +212,5 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  assert.equal(h.digest('hex'), '3de9524fe1c7f538a15ae61b4acebd76a51038141016fa461c1e4bb34a7fb6c8');
+  assert.equal(h.digest('hex'), '182b3e447fb792b64f28cc259e4f15a053a1ce04cbcfa540368b524ee2228291');
 });
