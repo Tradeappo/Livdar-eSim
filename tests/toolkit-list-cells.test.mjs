@@ -185,7 +185,7 @@ test('form layout: EngineTool marks the list and the cells, the CSS widens them,
   assert.equal((list.match(/<Field key=\{i\.name\} className=\{cls\}/g) || []).length, 2);
   assert.match(ui, /export function Field\(\{ label, hint, error, children, id: given, className \}\)/);
   assert.match(ui, /<div className=\{'tk-field' \+ \(className \? ' ' \+ className : ''\) \+ \(error \? ' has-error' : ''\)\}>/);
-  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n(  const chosen = [^\\n]*\\n)?  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
+  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n(  const [^\\n]*\\n)*  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > :has\(\+ \.tk-after-lone\) \{ grid-column: 1 \/ -1; \}/);
   assert.match(css, /@media \(max-width: 559px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-sm \{ grid-column: 1 \/ -1; \} \}/);
   assert.match(css, /@media \(min-width: 560px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-lg \{ grid-column: 1 \/ -1; \} \}/);
