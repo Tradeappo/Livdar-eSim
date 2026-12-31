@@ -190,7 +190,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), '80628a9ca1626a8e52604d75ff58b5cc5eea6ae43f4c1960ff48df51bef6e7d9');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), '2a1f4e772752b78911c6a3a9a0363aaf3ace1bab743e6ef1fe6f7c0934dbcf93');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -216,5 +217,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), 'bfb3f5ab6fde4ae5c4615e68f82efce7c1095dece5c10a1dab168fa08db49113');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), 'e76ff818ad9044e3432a1cecb8ba74b7eecacb620c3a581ca8df22eee456d48c');
 });

@@ -27,7 +27,7 @@ const normalized = read(DIR + 'normalized.json');
 const EUROSTAT_TO_ISO2 = { EL: 'GR', UK: 'GB' };
 // Outside the Eurostat reuse licence, so captured but never stored
 // (tests/atlas-eurostat-reuse.test.mjs).
-const NOT_REUSABLE = new Set(['US', 'JP', 'UK']);
+const NOT_REUSABLE = new Set(['US', 'JP', 'UK', 'XK']);
 
 const CORRECTED = new Set(read('tests/fixtures/eurostat-reuse-pages.json'));
 const registry = [];
@@ -44,7 +44,7 @@ test('snapshot: prc_ppp_ind_1, reference year 2025, from the public Eurostat API
   assert.equal(snapshot.dataset, 'prc_ppp_ind_1');
   assert.equal(snapshot.indic_ppp, 'PLI_EU27_2020');
   assert.equal(snapshot.period, '2025');
-  assert.ok(snapshot.providerUpdated.startsWith('2026-07-09'), snapshot.providerUpdated);
+  assert.ok(snapshot.providerUpdated.startsWith('2026-12-17'), snapshot.providerUpdated);
   assert.ok(snapshot.endpoint.startsWith('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?'));
   assert.equal(snapshot.categories.A01, 'Actual individual consumption');
   assert.equal(snapshot.attribution, 'Source: Eurostat, prc_ppp_ind_1');
@@ -66,7 +66,7 @@ test('normalised store: every Eurostat value equals the snapshot and carries prc
       n++;
     }
   }
-  assert.equal(n, 504);
+  assert.equal(n, 546); // 39 countries, 14 measures
   // Nothing in the store still cites the discontinued dataset.
   assert.doesNotMatch(JSON.stringify(normalized.countries), /"prc_ppp_ind"/);
   assert.equal(normalized.ingests[0].source, 'eurostat-prc-ppp-ind-1');

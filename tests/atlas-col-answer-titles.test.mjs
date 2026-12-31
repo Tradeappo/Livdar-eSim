@@ -52,13 +52,13 @@ test('Portugal states the gap to the EU average, with no budget and no Brazil', 
   const m = model(PATH);
   assert.equal(m.title, 'Custo de vida em Portugal: ' + Math.abs(pct) + '% ' + (pct > 0 ? 'acima' : 'abaixo') + ' da média da UE (' + a01.observedAt + ')');
   // As the 2025 data (Eurostat prc_ppp_ind_1) stands, so a data refresh that moves it is reviewed.
-  assert.equal(m.title, 'Custo de vida em Portugal: 15% abaixo da média da UE (2025)');
-  assert.equal(m.description, 'Os preços em Portugal estão 15% abaixo da média da União Europeia: nível de preços 85,3 (UE = 100) em 2025, segundo o Eurostat, com a fonte de cada número.');
+  assert.equal(m.title, 'Custo de vida em Portugal: 16% abaixo da média da UE (2025)');
+  assert.equal(m.description, 'Os preços em Portugal estão 16% abaixo da média da União Europeia: nível de preços 83,9 (UE = 100) em 2025, segundo o Eurostat, com a fonte de cada número.');
   assert.equal(m.h1, 'Custo de vida em Portugal');
   assert.doesNotMatch(m.title + ' ' + m.description, /€|euros?\b|por mês|mensal|Brasil|cabaz/i);
   // The body already states the same gap and year.
-  assert.match(m.paragraphs[0], /85/);
-  assert.match(m.paragraphs[0], /15 por cento a menos/);
+  assert.match(m.paragraphs[0], /83,9/);
+  assert.match(m.paragraphs[0], /16 por cento a menos/);
   assert.match(m.paragraphs[0], /2025/);
 });
 
@@ -123,5 +123,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), '1a38c8fa6c0afa9130960d64b3c5975269b375aa9f3ebccd742785a6c2e3e4ad');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), '2cdd5b68746dbe89fc108e928f4555bc4f26c139b177876ee5b5c06c9c0ecd75');
 });

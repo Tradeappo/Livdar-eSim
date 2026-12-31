@@ -63,7 +63,8 @@ test('no other stored page changed', () => {
   const h = createHash('sha256');
   for (const p of pages) if (!fixed.has(p.path) && !bulgaria.has(p.path)) h.update(JSON.stringify(p) + '\n');
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), '41e22f1e94bad27cc786c6503226da4d7063159d45a9f721a3d4300f10510594');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), '8290edb623174880c5e8bf50d488e2d6b977ff8d250497f230963594fbdcf1bb');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {
