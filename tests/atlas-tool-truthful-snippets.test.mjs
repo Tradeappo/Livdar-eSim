@@ -192,7 +192,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  assert.equal(h.digest('hex'), '9fd6b157b1b80d551e7d419679d6e61c5a7c6e8843a2564ab2b86ec3bdfd0070');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), 'cdb48cba73c2b06cdaf2092d62052140ac2602649a2da1b0ec5043b96e5d3b93');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -221,5 +222,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
-  assert.equal(h.digest('hex'), 'f9fc2a612cd843189857e82c4c314a78b6e9aafeb6f1f3415de5a401ed7019e7');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), '5982b7d0eabdf40d11daab9b6a7e3f5ec7b058732792cca7039ca057e3eea21d');
 });

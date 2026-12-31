@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T00:34:10.068Z",
+ "generatedAt": "2026-12-31T01:03:25.682Z",
  "meaning": "Country level cost of living, from two openly licensed official sources. City level is deliberately absent rather than estimated: no openly licensed city price index exists for more than a handful of places, and inventing one would be the exact failure this pipeline is built to prevent.",
  "ingests": [
   {
@@ -8,17 +8,17 @@
    "dataset": "prc_ppp_ind_1",
    "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
    "attribution": "Source: Eurostat, prc_ppp_ind_1",
-   "parsed": 504,
+   "parsed": 546,
    "unmappedGeographies": [],
    "quality": {
-    "records": 504,
-    "passed": 504,
+    "records": 546,
+    "passed": 546,
     "failed": 0,
     "byGate": {},
     "rejected": [],
     "ready": true
    },
-   "entities": 36,
+   "entities": 39,
    "measures": [
     "A01",
     "A0101",
@@ -76,9 +76,9 @@
   "level": "COUNTRY_READY",
   "countries": 185,
   "cities": 0,
-  "fullBasket": 36,
+  "fullBasket": 39,
   "headlineOnly": 0,
-  "ratioOnly": 149,
+  "ratioOnly": 146,
   "cityLevel": "NOT_AVAILABLE",
   "cityLevelWhy": "No openly licensed city level consumer price index exists across the priority destinations. Eurostat is national. The city families stay blocked on this source until a licensed city series exists, and no value is invented to fill the gap."
  },
@@ -219,7 +219,7 @@
    "iso2": "BE",
    "measures": {
     "GDP": {
-     "value": 113.1,
+     "value": 113,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -236,7 +236,7 @@
      "providerGeo": "BE"
     },
     "A01": {
-     "value": 118.1,
+     "value": 118.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -253,7 +253,7 @@
      "providerGeo": "BE"
     },
     "A0101": {
-     "value": 104.5,
+     "value": 104.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -270,7 +270,7 @@
      "providerGeo": "BE"
     },
     "A0102": {
-     "value": 128.6,
+     "value": 129,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -287,7 +287,7 @@
      "providerGeo": "BE"
     },
     "A0103": {
-     "value": 96.5,
+     "value": 96.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -304,7 +304,7 @@
      "providerGeo": "BE"
     },
     "A0104": {
-     "value": 134.7,
+     "value": 131.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -321,7 +321,7 @@
      "providerGeo": "BE"
     },
     "A0105": {
-     "value": 107.4,
+     "value": 106.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -338,7 +338,7 @@
      "providerGeo": "BE"
     },
     "A0106": {
-     "value": 116.8,
+     "value": 123.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -355,7 +355,7 @@
      "providerGeo": "BE"
     },
     "A0107": {
-     "value": 107,
+     "value": 107.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -372,7 +372,7 @@
      "providerGeo": "BE"
     },
     "A0108": {
-     "value": 146.3,
+     "value": 138.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -389,7 +389,7 @@
      "providerGeo": "BE"
     },
     "A0109": {
-     "value": 107.2,
+     "value": 106,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -406,7 +406,7 @@
      "providerGeo": "BE"
     },
     "A0110": {
-     "value": 154.6,
+     "value": 152.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -423,7 +423,7 @@
      "providerGeo": "BE"
     },
     "A0111": {
-     "value": 116.9,
+     "value": 118.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -440,7 +440,7 @@
      "providerGeo": "BE"
     },
     "A0112": {
-     "value": 111.9,
+     "value": 112.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -495,7 +495,7 @@
    "iso2": "BG",
    "measures": {
     "GDP": {
-     "value": 63.7,
+     "value": 61.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -512,7 +512,7 @@
      "providerGeo": "BG"
     },
     "A01": {
-     "value": 60,
+     "value": 60.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -529,7 +529,7 @@
      "providerGeo": "BG"
     },
     "A0101": {
-     "value": 92.6,
+     "value": 92.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -546,7 +546,7 @@
      "providerGeo": "BG"
     },
     "A0102": {
-     "value": 69.9,
+     "value": 70.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -563,7 +563,7 @@
      "providerGeo": "BG"
     },
     "A0103": {
-     "value": 78,
+     "value": 77.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -580,7 +580,7 @@
      "providerGeo": "BG"
     },
     "A0104": {
-     "value": 40.6,
+     "value": 41.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -597,7 +597,7 @@
      "providerGeo": "BG"
     },
     "A0105": {
-     "value": 77.9,
+     "value": 79.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -614,7 +614,7 @@
      "providerGeo": "BG"
     },
     "A0106": {
-     "value": 46.6,
+     "value": 45.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -631,7 +631,7 @@
      "providerGeo": "BG"
     },
     "A0107": {
-     "value": 69.7,
+     "value": 75.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -648,7 +648,7 @@
      "providerGeo": "BG"
     },
     "A0108": {
-     "value": 100.9,
+     "value": 100.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -665,7 +665,7 @@
      "providerGeo": "BG"
     },
     "A0109": {
-     "value": 66,
+     "value": 67.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -682,7 +682,7 @@
      "providerGeo": "BG"
     },
     "A0110": {
-     "value": 62.6,
+     "value": 60.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -699,7 +699,7 @@
      "providerGeo": "BG"
     },
     "A0111": {
-     "value": 55.7,
+     "value": 53.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -716,7 +716,7 @@
      "providerGeo": "BG"
     },
     "A0112": {
-     "value": 62.2,
+     "value": 62.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -771,7 +771,7 @@
    "iso2": "CZ",
    "measures": {
     "GDP": {
-     "value": 82.7,
+     "value": 83.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -788,7 +788,7 @@
      "providerGeo": "CZ"
     },
     "A01": {
-     "value": 82,
+     "value": 82.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -805,7 +805,7 @@
      "providerGeo": "CZ"
     },
     "A0101": {
-     "value": 89.8,
+     "value": 89.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -822,7 +822,7 @@
      "providerGeo": "CZ"
     },
     "A0102": {
-     "value": 92,
+     "value": 92.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -839,7 +839,7 @@
      "providerGeo": "CZ"
     },
     "A0103": {
-     "value": 94.5,
+     "value": 94.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -856,7 +856,7 @@
      "providerGeo": "CZ"
     },
     "A0104": {
-     "value": 107.1,
+     "value": 107.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -873,7 +873,7 @@
      "providerGeo": "CZ"
     },
     "A0105": {
-     "value": 92.8,
+     "value": 93.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -890,7 +890,7 @@
      "providerGeo": "CZ"
     },
     "A0106": {
-     "value": 57.6,
+     "value": 59,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -907,7 +907,7 @@
      "providerGeo": "CZ"
     },
     "A0107": {
-     "value": 83.1,
+     "value": 82.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -924,7 +924,7 @@
      "providerGeo": "CZ"
     },
     "A0108": {
-     "value": 102.3,
+     "value": 107.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -941,7 +941,7 @@
      "providerGeo": "CZ"
     },
     "A0109": {
-     "value": 82.3,
+     "value": 82.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -975,7 +975,7 @@
      "providerGeo": "CZ"
     },
     "A0111": {
-     "value": 69.5,
+     "value": 70,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -992,7 +992,7 @@
      "providerGeo": "CZ"
     },
     "A0112": {
-     "value": 77.8,
+     "value": 78.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1047,7 +1047,7 @@
    "iso2": "DK",
    "measures": {
     "GDP": {
-     "value": 128.9,
+     "value": 129.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1064,7 +1064,7 @@
      "providerGeo": "DK"
     },
     "A01": {
-     "value": 140.2,
+     "value": 142.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1081,7 +1081,7 @@
      "providerGeo": "DK"
     },
     "A0101": {
-     "value": 120.5,
+     "value": 120.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1098,7 +1098,7 @@
      "providerGeo": "DK"
     },
     "A0102": {
-     "value": 118.9,
+     "value": 119.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1115,7 +1115,7 @@
      "providerGeo": "DK"
     },
     "A0103": {
-     "value": 132,
+     "value": 131.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1132,7 +1132,7 @@
      "providerGeo": "DK"
     },
     "A0104": {
-     "value": 166.9,
+     "value": 174,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1149,7 +1149,7 @@
      "providerGeo": "DK"
     },
     "A0105": {
-     "value": 126.7,
+     "value": 119.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1166,7 +1166,7 @@
      "providerGeo": "DK"
     },
     "A0106": {
-     "value": 143,
+     "value": 146.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1183,7 +1183,7 @@
      "providerGeo": "DK"
     },
     "A0107": {
-     "value": 127.3,
+     "value": 128.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1200,7 +1200,7 @@
      "providerGeo": "DK"
     },
     "A0108": {
-     "value": 127.2,
+     "value": 131.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1217,7 +1217,7 @@
      "providerGeo": "DK"
     },
     "A0109": {
-     "value": 140.9,
+     "value": 140.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1234,7 +1234,7 @@
      "providerGeo": "DK"
     },
     "A0110": {
-     "value": 143.6,
+     "value": 148.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1251,7 +1251,7 @@
      "providerGeo": "DK"
     },
     "A0111": {
-     "value": 142,
+     "value": 141.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1268,7 +1268,7 @@
      "providerGeo": "DK"
     },
     "A0112": {
-     "value": 137.2,
+     "value": 139.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1323,7 +1323,7 @@
    "iso2": "DE",
    "measures": {
     "GDP": {
-     "value": 111.6,
+     "value": 111,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1340,7 +1340,7 @@
      "providerGeo": "DE"
     },
     "A01": {
-     "value": 109.1,
+     "value": 108.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1357,7 +1357,7 @@
      "providerGeo": "DE"
     },
     "A0101": {
-     "value": 102.4,
+     "value": 102,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1374,7 +1374,7 @@
      "providerGeo": "DE"
     },
     "A0102": {
-     "value": 98.4,
+     "value": 98.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1391,7 +1391,7 @@
      "providerGeo": "DE"
     },
     "A0103": {
-     "value": 101.8,
+     "value": 101.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1408,7 +1408,7 @@
      "providerGeo": "DE"
     },
     "A0104": {
-     "value": 113.9,
+     "value": 112.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1425,7 +1425,7 @@
      "providerGeo": "DE"
     },
     "A0105": {
-     "value": 104,
+     "value": 101.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1442,7 +1442,7 @@
      "providerGeo": "DE"
     },
     "A0106": {
-     "value": 113.5,
+     "value": 116.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1459,7 +1459,7 @@
      "providerGeo": "DE"
     },
     "A0107": {
-     "value": 110,
+     "value": 106.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1476,7 +1476,7 @@
      "providerGeo": "DE"
     },
     "A0108": {
-     "value": 122.6,
+     "value": 110.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1493,7 +1493,7 @@
      "providerGeo": "DE"
     },
     "A0109": {
-     "value": 108.2,
+     "value": 105.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1510,7 +1510,7 @@
      "providerGeo": "DE"
     },
     "A0110": {
-     "value": 121,
+     "value": 120.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1527,7 +1527,7 @@
      "providerGeo": "DE"
     },
     "A0111": {
-     "value": 108.4,
+     "value": 108.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1544,7 +1544,7 @@
      "providerGeo": "DE"
     },
     "A0112": {
-     "value": 104.5,
+     "value": 103.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1599,7 +1599,7 @@
    "iso2": "EE",
    "measures": {
     "GDP": {
-     "value": 91.8,
+     "value": 90.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1616,7 +1616,7 @@
      "providerGeo": "EE"
     },
     "A01": {
-     "value": 97.8,
+     "value": 95.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1633,7 +1633,7 @@
      "providerGeo": "EE"
     },
     "A0101": {
-     "value": 109.8,
+     "value": 109.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1650,7 +1650,7 @@
      "providerGeo": "EE"
     },
     "A0102": {
-     "value": 105.8,
+     "value": 106,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1667,7 +1667,7 @@
      "providerGeo": "EE"
     },
     "A0103": {
-     "value": 112.7,
+     "value": 112.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1684,7 +1684,7 @@
      "providerGeo": "EE"
     },
     "A0104": {
-     "value": 99.9,
+     "value": 96.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1701,7 +1701,7 @@
      "providerGeo": "EE"
     },
     "A0105": {
-     "value": 99.6,
+     "value": 102.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1718,7 +1718,7 @@
      "providerGeo": "EE"
     },
     "A0106": {
-     "value": 92.7,
+     "value": 89.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1735,7 +1735,7 @@
      "providerGeo": "EE"
     },
     "A0107": {
-     "value": 101.3,
+     "value": 87.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1752,7 +1752,7 @@
      "providerGeo": "EE"
     },
     "A0108": {
-     "value": 107.7,
+     "value": 111.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1769,7 +1769,7 @@
      "providerGeo": "EE"
     },
     "A0109": {
-     "value": 105.6,
+     "value": 105.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1786,7 +1786,7 @@
      "providerGeo": "EE"
     },
     "A0110": {
-     "value": 79,
+     "value": 79.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1803,7 +1803,7 @@
      "providerGeo": "EE"
     },
     "A0111": {
-     "value": 88.2,
+     "value": 88.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1820,7 +1820,7 @@
      "providerGeo": "EE"
     },
     "A0112": {
-     "value": 98.8,
+     "value": 96.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1875,7 +1875,7 @@
    "iso2": "IE",
    "measures": {
     "GDP": {
-     "value": 118,
+     "value": 120.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1892,7 +1892,7 @@
      "providerGeo": "IE"
     },
     "A01": {
-     "value": 139.6,
+     "value": 144.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1909,7 +1909,7 @@
      "providerGeo": "IE"
     },
     "A0101": {
-     "value": 115.5,
+     "value": 115,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1926,7 +1926,7 @@
      "providerGeo": "IE"
     },
     "A0102": {
-     "value": 202.7,
+     "value": 205.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1943,7 +1943,7 @@
      "providerGeo": "IE"
     },
     "A0103": {
-     "value": 99.1,
+     "value": 98.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1960,7 +1960,7 @@
      "providerGeo": "IE"
     },
     "A0104": {
-     "value": 189.7,
+     "value": 196.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1977,7 +1977,7 @@
      "providerGeo": "IE"
     },
     "A0105": {
-     "value": 109.7,
+     "value": 111.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -1994,7 +1994,7 @@
      "providerGeo": "IE"
     },
     "A0106": {
-     "value": 184.9,
+     "value": 197.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2011,7 +2011,7 @@
      "providerGeo": "IE"
     },
     "A0107": {
-     "value": 111.9,
+     "value": 108,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2028,7 +2028,7 @@
      "providerGeo": "IE"
     },
     "A0108": {
-     "value": 132.4,
+     "value": 116.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2045,7 +2045,7 @@
      "providerGeo": "IE"
     },
     "A0109": {
-     "value": 114.3,
+     "value": 117.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2062,7 +2062,7 @@
      "providerGeo": "IE"
     },
     "A0110": {
-     "value": 108.9,
+     "value": 139,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2079,7 +2079,7 @@
      "providerGeo": "IE"
     },
     "A0111": {
-     "value": 118.1,
+     "value": 117.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2096,7 +2096,7 @@
      "providerGeo": "IE"
     },
     "A0112": {
-     "value": 136.7,
+     "value": 140.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2151,7 +2151,7 @@
    "iso2": "GR",
    "measures": {
     "GDP": {
-     "value": 82.8,
+     "value": 81,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2168,7 +2168,7 @@
      "providerGeo": "EL"
     },
     "A01": {
-     "value": 84,
+     "value": 81.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2185,7 +2185,7 @@
      "providerGeo": "EL"
     },
     "A0101": {
-     "value": 105.3,
+     "value": 105.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2202,7 +2202,7 @@
      "providerGeo": "EL"
     },
     "A0102": {
-     "value": 93.2,
+     "value": 93.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2219,7 +2219,7 @@
      "providerGeo": "EL"
     },
     "A0103": {
-     "value": 94.4,
+     "value": 94.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2236,7 +2236,7 @@
      "providerGeo": "EL"
     },
     "A0104": {
-     "value": 76.6,
+     "value": 74.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2253,7 +2253,7 @@
      "providerGeo": "EL"
     },
     "A0105": {
-     "value": 91.8,
+     "value": 92.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2270,7 +2270,7 @@
      "providerGeo": "EL"
     },
     "A0106": {
-     "value": 83.5,
+     "value": 74.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2287,7 +2287,7 @@
      "providerGeo": "EL"
     },
     "A0107": {
-     "value": 89.3,
+     "value": 81.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2304,7 +2304,7 @@
      "providerGeo": "EL"
     },
     "A0108": {
-     "value": 126.9,
+     "value": 124.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2321,7 +2321,7 @@
      "providerGeo": "EL"
     },
     "A0109": {
-     "value": 83,
+     "value": 85.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2338,7 +2338,7 @@
      "providerGeo": "EL"
     },
     "A0110": {
-     "value": 53.1,
+     "value": 57.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2355,7 +2355,7 @@
      "providerGeo": "EL"
     },
     "A0111": {
-     "value": 86.1,
+     "value": 85.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2372,7 +2372,7 @@
      "providerGeo": "EL"
     },
     "A0112": {
-     "value": 84.2,
+     "value": 81.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2427,7 +2427,7 @@
    "iso2": "ES",
    "measures": {
     "GDP": {
-     "value": 89.7,
+     "value": 88,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2444,7 +2444,7 @@
      "providerGeo": "ES"
     },
     "A01": {
-     "value": 91.1,
+     "value": 88.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2461,7 +2461,7 @@
      "providerGeo": "ES"
     },
     "A0101": {
-     "value": 95.3,
+     "value": 95.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2478,7 +2478,7 @@
      "providerGeo": "ES"
     },
     "A0102": {
-     "value": 85.8,
+     "value": 86.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2495,7 +2495,7 @@
      "providerGeo": "ES"
     },
     "A0103": {
-     "value": 89.4,
+     "value": 89.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2512,7 +2512,7 @@
      "providerGeo": "ES"
     },
     "A0104": {
-     "value": 98.1,
+     "value": 90,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2529,7 +2529,7 @@
      "providerGeo": "ES"
     },
     "A0105": {
-     "value": 93.5,
+     "value": 93.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2546,7 +2546,7 @@
      "providerGeo": "ES"
     },
     "A0106": {
-     "value": 94.2,
+     "value": 94.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2563,7 +2563,7 @@
      "providerGeo": "ES"
     },
     "A0107": {
-     "value": 88.1,
+     "value": 87.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2580,7 +2580,7 @@
      "providerGeo": "ES"
     },
     "A0108": {
-     "value": 97.4,
+     "value": 87.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2597,7 +2597,7 @@
      "providerGeo": "ES"
     },
     "A0109": {
-     "value": 92,
+     "value": 89.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2614,7 +2614,7 @@
      "providerGeo": "ES"
     },
     "A0110": {
-     "value": 87.3,
+     "value": 85.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2631,7 +2631,7 @@
      "providerGeo": "ES"
     },
     "A0111": {
-     "value": 85.4,
+     "value": 86,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2648,7 +2648,7 @@
      "providerGeo": "ES"
     },
     "A0112": {
-     "value": 88.8,
+     "value": 87.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2703,7 +2703,7 @@
    "iso2": "FR",
    "measures": {
     "GDP": {
-     "value": 106.5,
+     "value": 107.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2720,7 +2720,7 @@
      "providerGeo": "FR"
     },
     "A01": {
-     "value": 106.4,
+     "value": 108.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2737,7 +2737,7 @@
      "providerGeo": "FR"
     },
     "A0101": {
-     "value": 106.8,
+     "value": 106.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2754,7 +2754,7 @@
      "providerGeo": "FR"
     },
     "A0102": {
-     "value": 135.7,
+     "value": 136.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2771,7 +2771,7 @@
      "providerGeo": "FR"
     },
     "A0103": {
-     "value": 97,
+     "value": 96.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2788,7 +2788,7 @@
      "providerGeo": "FR"
     },
     "A0104": {
-     "value": 120.7,
+     "value": 121,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2805,7 +2805,7 @@
      "providerGeo": "FR"
     },
     "A0105": {
-     "value": 107,
+     "value": 109.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2822,7 +2822,7 @@
      "providerGeo": "FR"
     },
     "A0106": {
-     "value": 94.3,
+     "value": 98.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2839,7 +2839,7 @@
      "providerGeo": "FR"
     },
     "A0107": {
-     "value": 108.2,
+     "value": 108.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2856,7 +2856,7 @@
      "providerGeo": "FR"
     },
     "A0108": {
-     "value": 89.7,
+     "value": 102.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2873,7 +2873,7 @@
      "providerGeo": "FR"
     },
     "A0109": {
-     "value": 102.5,
+     "value": 107.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2890,7 +2890,7 @@
      "providerGeo": "FR"
     },
     "A0110": {
-     "value": 96.8,
+     "value": 95,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2907,7 +2907,7 @@
      "providerGeo": "FR"
     },
     "A0111": {
-     "value": 116,
+     "value": 115.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2924,7 +2924,7 @@
      "providerGeo": "FR"
     },
     "A0112": {
-     "value": 101,
+     "value": 102.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2979,7 +2979,7 @@
    "iso2": "HR",
    "measures": {
     "GDP": {
-     "value": 74,
+     "value": 73.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -2996,7 +2996,7 @@
      "providerGeo": "HR"
     },
     "A01": {
-     "value": 76.3,
+     "value": 75.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3013,7 +3013,7 @@
      "providerGeo": "HR"
     },
     "A0101": {
-     "value": 105.5,
+     "value": 105.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3030,7 +3030,7 @@
      "providerGeo": "HR"
     },
     "A0102": {
-     "value": 89.4,
+     "value": 89.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3047,7 +3047,7 @@
      "providerGeo": "HR"
     },
     "A0103": {
-     "value": 95,
+     "value": 94.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3064,7 +3064,7 @@
      "providerGeo": "HR"
     },
     "A0104": {
-     "value": 48.1,
+     "value": 43.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3081,7 +3081,7 @@
      "providerGeo": "HR"
     },
     "A0105": {
-     "value": 98.6,
+     "value": 100.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3098,7 +3098,7 @@
      "providerGeo": "HR"
     },
     "A0106": {
-     "value": 75,
+     "value": 74.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3115,7 +3115,7 @@
      "providerGeo": "HR"
     },
     "A0107": {
-     "value": 84,
+     "value": 86,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3132,7 +3132,7 @@
      "providerGeo": "HR"
     },
     "A0108": {
-     "value": 108.8,
+     "value": 111.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3149,7 +3149,7 @@
      "providerGeo": "HR"
     },
     "A0109": {
-     "value": 80.5,
+     "value": 78.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3166,7 +3166,7 @@
      "providerGeo": "HR"
     },
     "A0110": {
-     "value": 65.5,
+     "value": 62.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3183,7 +3183,7 @@
      "providerGeo": "HR"
     },
     "A0111": {
-     "value": 89.6,
+     "value": 92.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3200,7 +3200,7 @@
      "providerGeo": "HR"
     },
     "A0112": {
-     "value": 79.6,
+     "value": 78.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3255,7 +3255,7 @@
    "iso2": "IT",
    "measures": {
     "GDP": {
-     "value": 95.9,
+     "value": 96,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3272,7 +3272,7 @@
      "providerGeo": "IT"
     },
     "A01": {
-     "value": 98,
+     "value": 97.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3289,7 +3289,7 @@
      "providerGeo": "IT"
     },
     "A0101": {
-     "value": 101.1,
+     "value": 100.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3306,7 +3306,7 @@
      "providerGeo": "IT"
     },
     "A0102": {
-     "value": 86,
+     "value": 86.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3323,7 +3323,7 @@
      "providerGeo": "IT"
     },
     "A0103": {
-     "value": 107.5,
+     "value": 107.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3340,7 +3340,7 @@
      "providerGeo": "IT"
     },
     "A0104": {
-     "value": 91.4,
+     "value": 92.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3357,7 +3357,7 @@
      "providerGeo": "IT"
     },
     "A0105": {
-     "value": 97.2,
+     "value": 97.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3374,7 +3374,7 @@
      "providerGeo": "IT"
     },
     "A0106": {
-     "value": 116.8,
+     "value": 108.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3391,7 +3391,7 @@
      "providerGeo": "IT"
     },
     "A0107": {
-     "value": 95.8,
+     "value": 101.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3408,7 +3408,7 @@
      "providerGeo": "IT"
     },
     "A0108": {
-     "value": 89.4,
+     "value": 81.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3425,7 +3425,7 @@
      "providerGeo": "IT"
     },
     "A0109": {
-     "value": 93,
+     "value": 95.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3442,7 +3442,7 @@
      "providerGeo": "IT"
     },
     "A0110": {
-     "value": 91.4,
+     "value": 92.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3459,7 +3459,7 @@
      "providerGeo": "IT"
     },
     "A0111": {
-     "value": 110.8,
+     "value": 112.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3476,7 +3476,7 @@
      "providerGeo": "IT"
     },
     "A0112": {
-     "value": 95.7,
+     "value": 94.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3531,7 +3531,7 @@
    "iso2": "CY",
    "measures": {
     "GDP": {
-     "value": 90,
+     "value": 90.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3548,7 +3548,7 @@
      "providerGeo": "CY"
     },
     "A01": {
-     "value": 91.6,
+     "value": 92.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3565,7 +3565,7 @@
      "providerGeo": "CY"
     },
     "A0101": {
-     "value": 100.1,
+     "value": 99.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3582,7 +3582,7 @@
      "providerGeo": "CY"
     },
     "A0102": {
-     "value": 86.1,
+     "value": 86.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3599,7 +3599,7 @@
      "providerGeo": "CY"
     },
     "A0103": {
-     "value": 91.1,
+     "value": 90.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3616,7 +3616,7 @@
      "providerGeo": "CY"
     },
     "A0104": {
-     "value": 87,
+     "value": 87.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3633,7 +3633,7 @@
      "providerGeo": "CY"
     },
     "A0105": {
-     "value": 86.8,
+     "value": 88.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3650,7 +3650,7 @@
      "providerGeo": "CY"
     },
     "A0106": {
-     "value": 94.1,
+     "value": 95.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3667,7 +3667,7 @@
      "providerGeo": "CY"
     },
     "A0107": {
-     "value": 85.9,
+     "value": 87.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3684,7 +3684,7 @@
      "providerGeo": "CY"
     },
     "A0108": {
-     "value": 104.3,
+     "value": 109.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3701,7 +3701,7 @@
      "providerGeo": "CY"
     },
     "A0109": {
-     "value": 84.3,
+     "value": 87.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3718,7 +3718,7 @@
      "providerGeo": "CY"
     },
     "A0110": {
-     "value": 137.5,
+     "value": 142.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3735,7 +3735,7 @@
      "providerGeo": "CY"
     },
     "A0111": {
-     "value": 85.2,
+     "value": 85,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3752,7 +3752,7 @@
      "providerGeo": "CY"
     },
     "A0112": {
-     "value": 86.2,
+     "value": 86.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3807,7 +3807,7 @@
    "iso2": "LV",
    "measures": {
     "GDP": {
-     "value": 79.3,
+     "value": 80.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3824,7 +3824,7 @@
      "providerGeo": "LV"
     },
     "A01": {
-     "value": 80.6,
+     "value": 80.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3841,7 +3841,7 @@
      "providerGeo": "LV"
     },
     "A0101": {
-     "value": 107.5,
+     "value": 107.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3858,7 +3858,7 @@
      "providerGeo": "LV"
     },
     "A0102": {
-     "value": 105.2,
+     "value": 104.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3875,7 +3875,7 @@
      "providerGeo": "LV"
     },
     "A0103": {
-     "value": 104.6,
+     "value": 104.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3909,7 +3909,7 @@
      "providerGeo": "LV"
     },
     "A0105": {
-     "value": 94.5,
+     "value": 96.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3926,7 +3926,7 @@
      "providerGeo": "LV"
     },
     "A0106": {
-     "value": 69.4,
+     "value": 64.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3943,7 +3943,7 @@
      "providerGeo": "LV"
     },
     "A0107": {
-     "value": 84.2,
+     "value": 84.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3960,7 +3960,7 @@
      "providerGeo": "LV"
     },
     "A0108": {
-     "value": 96.7,
+     "value": 95.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3977,7 +3977,7 @@
      "providerGeo": "LV"
     },
     "A0109": {
-     "value": 89.1,
+     "value": 91.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -3994,7 +3994,7 @@
      "providerGeo": "LV"
     },
     "A0110": {
-     "value": 80.1,
+     "value": 77.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4011,7 +4011,7 @@
      "providerGeo": "LV"
     },
     "A0111": {
-     "value": 87.4,
+     "value": 92,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4028,7 +4028,7 @@
      "providerGeo": "LV"
     },
     "A0112": {
-     "value": 81.4,
+     "value": 80.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4083,7 +4083,7 @@
    "iso2": "LT",
    "measures": {
     "GDP": {
-     "value": 80.6,
+     "value": 81.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4100,7 +4100,7 @@
      "providerGeo": "LT"
     },
     "A01": {
-     "value": 81.4,
+     "value": 82.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4117,7 +4117,7 @@
      "providerGeo": "LT"
     },
     "A0101": {
-     "value": 103,
+     "value": 102.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4134,7 +4134,7 @@
      "providerGeo": "LT"
     },
     "A0102": {
-     "value": 100.7,
+     "value": 100.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4151,7 +4151,7 @@
      "providerGeo": "LT"
     },
     "A0103": {
-     "value": 105.4,
+     "value": 105.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4168,7 +4168,7 @@
      "providerGeo": "LT"
     },
     "A0104": {
-     "value": 60.5,
+     "value": 59.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4185,7 +4185,7 @@
      "providerGeo": "LT"
     },
     "A0105": {
-     "value": 93.9,
+     "value": 95.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4202,7 +4202,7 @@
      "providerGeo": "LT"
     },
     "A0106": {
-     "value": 71.1,
+     "value": 69.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4219,7 +4219,7 @@
      "providerGeo": "LT"
     },
     "A0107": {
-     "value": 82.2,
+     "value": 82.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4236,7 +4236,7 @@
      "providerGeo": "LT"
     },
     "A0108": {
-     "value": 100.9,
+     "value": 102.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4253,7 +4253,7 @@
      "providerGeo": "LT"
     },
     "A0109": {
-     "value": 77.5,
+     "value": 93.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4270,7 +4270,7 @@
      "providerGeo": "LT"
     },
     "A0110": {
-     "value": 99.7,
+     "value": 103.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4287,7 +4287,7 @@
      "providerGeo": "LT"
     },
     "A0111": {
-     "value": 82.6,
+     "value": 84.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4304,7 +4304,7 @@
      "providerGeo": "LT"
     },
     "A0112": {
-     "value": 83.6,
+     "value": 83.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4359,7 +4359,7 @@
    "iso2": "LU",
    "measures": {
     "GDP": {
-     "value": 130.8,
+     "value": 131.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4376,7 +4376,7 @@
      "providerGeo": "LU"
     },
     "A01": {
-     "value": 148,
+     "value": 150.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4393,7 +4393,7 @@
      "providerGeo": "LU"
     },
     "A0101": {
-     "value": 122.4,
+     "value": 122.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4410,7 +4410,7 @@
      "providerGeo": "LU"
     },
     "A0102": {
-     "value": 95.7,
+     "value": 96.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4427,7 +4427,7 @@
      "providerGeo": "LU"
     },
     "A0103": {
-     "value": 112.1,
+     "value": 111.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4444,7 +4444,7 @@
      "providerGeo": "LU"
     },
     "A0104": {
-     "value": 181.9,
+     "value": 185,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4461,7 +4461,7 @@
      "providerGeo": "LU"
     },
     "A0105": {
-     "value": 124.4,
+     "value": 126.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4478,7 +4478,7 @@
      "providerGeo": "LU"
     },
     "A0106": {
-     "value": 172.5,
+     "value": 167.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4495,7 +4495,7 @@
      "providerGeo": "LU"
     },
     "A0107": {
-     "value": 99.6,
+     "value": 99.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4512,7 +4512,7 @@
      "providerGeo": "LU"
     },
     "A0108": {
-     "value": 136.4,
+     "value": 143.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4529,7 +4529,7 @@
      "providerGeo": "LU"
     },
     "A0109": {
-     "value": 120.1,
+     "value": 125.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4546,7 +4546,7 @@
      "providerGeo": "LU"
     },
     "A0110": {
-     "value": 333.6,
+     "value": 352,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4563,7 +4563,7 @@
      "providerGeo": "LU"
     },
     "A0111": {
-     "value": 118.9,
+     "value": 120.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4580,7 +4580,7 @@
      "providerGeo": "LU"
     },
     "A0112": {
-     "value": 140,
+     "value": 139.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4635,7 +4635,7 @@
    "iso2": "HU",
    "measures": {
     "GDP": {
-     "value": 72.5,
+     "value": 73.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4652,7 +4652,7 @@
      "providerGeo": "HU"
     },
     "A01": {
-     "value": 71.6,
+     "value": 72.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4669,7 +4669,7 @@
      "providerGeo": "HU"
     },
     "A0101": {
-     "value": 95.2,
+     "value": 94.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4686,7 +4686,7 @@
      "providerGeo": "HU"
     },
     "A0102": {
-     "value": 86.9,
+     "value": 87.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4703,7 +4703,7 @@
      "providerGeo": "HU"
     },
     "A0103": {
-     "value": 86.7,
+     "value": 86.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4737,7 +4737,7 @@
      "providerGeo": "HU"
     },
     "A0105": {
-     "value": 89.3,
+     "value": 93,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4754,7 +4754,7 @@
      "providerGeo": "HU"
     },
     "A0106": {
-     "value": 43.8,
+     "value": 43.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4771,7 +4771,7 @@
      "providerGeo": "HU"
     },
     "A0107": {
-     "value": 82.7,
+     "value": 85.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4788,7 +4788,7 @@
      "providerGeo": "HU"
     },
     "A0108": {
-     "value": 96,
+     "value": 109,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4805,7 +4805,7 @@
      "providerGeo": "HU"
     },
     "A0109": {
-     "value": 72.6,
+     "value": 82.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4822,7 +4822,7 @@
      "providerGeo": "HU"
     },
     "A0110": {
-     "value": 73.7,
+     "value": 70.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4839,7 +4839,7 @@
      "providerGeo": "HU"
     },
     "A0111": {
-     "value": 82.4,
+     "value": 80.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4856,7 +4856,7 @@
      "providerGeo": "HU"
     },
     "A0112": {
-     "value": 67.3,
+     "value": 67.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4911,7 +4911,7 @@
    "iso2": "MT",
    "measures": {
     "GDP": {
-     "value": 92.2,
+     "value": 94.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4928,7 +4928,7 @@
      "providerGeo": "MT"
     },
     "A01": {
-     "value": 95.8,
+     "value": 97.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4945,7 +4945,7 @@
      "providerGeo": "MT"
     },
     "A0101": {
-     "value": 112.9,
+     "value": 112.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4962,7 +4962,7 @@
      "providerGeo": "MT"
     },
     "A0102": {
-     "value": 96.7,
+     "value": 97.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4979,7 +4979,7 @@
      "providerGeo": "MT"
     },
     "A0103": {
-     "value": 101.2,
+     "value": 101,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -4996,7 +4996,7 @@
      "providerGeo": "MT"
     },
     "A0104": {
-     "value": 73,
+     "value": 75.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5013,7 +5013,7 @@
      "providerGeo": "MT"
     },
     "A0105": {
-     "value": 106.7,
+     "value": 107.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5030,7 +5030,7 @@
      "providerGeo": "MT"
     },
     "A0106": {
-     "value": 113.3,
+     "value": 117.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5047,7 +5047,7 @@
      "providerGeo": "MT"
     },
     "A0107": {
-     "value": 84.6,
+     "value": 85.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5064,7 +5064,7 @@
      "providerGeo": "MT"
     },
     "A0108": {
-     "value": 112,
+     "value": 120,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5081,7 +5081,7 @@
      "providerGeo": "MT"
     },
     "A0109": {
-     "value": 89.7,
+     "value": 90.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5098,7 +5098,7 @@
      "providerGeo": "MT"
     },
     "A0110": {
-     "value": 132.3,
+     "value": 137.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5115,7 +5115,7 @@
      "providerGeo": "MT"
     },
     "A0111": {
-     "value": 91.4,
+     "value": 90.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5132,7 +5132,7 @@
      "providerGeo": "MT"
     },
     "A0112": {
-     "value": 92,
+     "value": 93,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5187,7 +5187,7 @@
    "iso2": "NL",
    "measures": {
     "GDP": {
-     "value": 117.3,
+     "value": 117.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5204,7 +5204,7 @@
      "providerGeo": "NL"
     },
     "A01": {
-     "value": 120.4,
+     "value": 120.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5221,7 +5221,7 @@
      "providerGeo": "NL"
     },
     "A0101": {
-     "value": 99.4,
+     "value": 99,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5238,7 +5238,7 @@
      "providerGeo": "NL"
     },
     "A0102": {
-     "value": 130.3,
+     "value": 128.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5255,7 +5255,7 @@
      "providerGeo": "NL"
     },
     "A0103": {
-     "value": 92.8,
+     "value": 92.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5272,7 +5272,7 @@
      "providerGeo": "NL"
     },
     "A0104": {
-     "value": 134.2,
+     "value": 135.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5289,7 +5289,7 @@
      "providerGeo": "NL"
     },
     "A0105": {
-     "value": 98.5,
+     "value": 99.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5306,7 +5306,7 @@
      "providerGeo": "NL"
     },
     "A0106": {
-     "value": 135.2,
+     "value": 136.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5323,7 +5323,7 @@
      "providerGeo": "NL"
     },
     "A0107": {
-     "value": 112.2,
+     "value": 113.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5340,7 +5340,7 @@
      "providerGeo": "NL"
     },
     "A0108": {
-     "value": 120.3,
+     "value": 122.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5357,7 +5357,7 @@
      "providerGeo": "NL"
     },
     "A0109": {
-     "value": 112.7,
+     "value": 110.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5374,7 +5374,7 @@
      "providerGeo": "NL"
     },
     "A0110": {
-     "value": 150.3,
+     "value": 148.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5391,7 +5391,7 @@
      "providerGeo": "NL"
     },
     "A0111": {
-     "value": 119.9,
+     "value": 120.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5408,7 +5408,7 @@
      "providerGeo": "NL"
     },
     "A0112": {
-     "value": 117.9,
+     "value": 118.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5480,7 +5480,7 @@
      "providerGeo": "AT"
     },
     "A01": {
-     "value": 119,
+     "value": 119.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5497,7 +5497,7 @@
      "providerGeo": "AT"
     },
     "A0101": {
-     "value": 109.5,
+     "value": 109.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5514,7 +5514,7 @@
      "providerGeo": "AT"
     },
     "A0102": {
-     "value": 89.5,
+     "value": 90,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5531,7 +5531,7 @@
      "providerGeo": "AT"
     },
     "A0103": {
-     "value": 106.9,
+     "value": 106.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5548,7 +5548,7 @@
      "providerGeo": "AT"
     },
     "A0104": {
-     "value": 113.4,
+     "value": 110.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5565,7 +5565,7 @@
      "providerGeo": "AT"
     },
     "A0105": {
-     "value": 108.7,
+     "value": 111,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5582,7 +5582,7 @@
      "providerGeo": "AT"
     },
     "A0106": {
-     "value": 139.3,
+     "value": 145.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5599,7 +5599,7 @@
      "providerGeo": "AT"
     },
     "A0107": {
-     "value": 108.8,
+     "value": 105.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5616,7 +5616,7 @@
      "providerGeo": "AT"
     },
     "A0108": {
-     "value": 111.5,
+     "value": 120.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5633,7 +5633,7 @@
      "providerGeo": "AT"
     },
     "A0109": {
-     "value": 120.7,
+     "value": 117.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5650,7 +5650,7 @@
      "providerGeo": "AT"
     },
     "A0110": {
-     "value": 166,
+     "value": 164.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5667,7 +5667,7 @@
      "providerGeo": "AT"
     },
     "A0111": {
-     "value": 116.8,
+     "value": 118.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5684,7 +5684,7 @@
      "providerGeo": "AT"
     },
     "A0112": {
-     "value": 113.5,
+     "value": 114.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5739,7 +5739,7 @@
    "iso2": "PL",
    "measures": {
     "GDP": {
-     "value": 73,
+     "value": 74.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5756,7 +5756,7 @@
      "providerGeo": "PL"
     },
     "A01": {
-     "value": 71.1,
+     "value": 72.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5773,7 +5773,7 @@
      "providerGeo": "PL"
     },
     "A0101": {
-     "value": 89.5,
+     "value": 89.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5790,7 +5790,7 @@
      "providerGeo": "PL"
     },
     "A0102": {
-     "value": 87.7,
+     "value": 87.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5807,7 +5807,7 @@
      "providerGeo": "PL"
     },
     "A0103": {
-     "value": 101.6,
+     "value": 101.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5824,7 +5824,7 @@
      "providerGeo": "PL"
     },
     "A0104": {
-     "value": 52.2,
+     "value": 52.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5841,7 +5841,7 @@
      "providerGeo": "PL"
     },
     "A0105": {
-     "value": 87.5,
+     "value": 87.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5858,7 +5858,7 @@
      "providerGeo": "PL"
     },
     "A0106": {
-     "value": 66.8,
+     "value": 66.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5875,7 +5875,7 @@
      "providerGeo": "PL"
     },
     "A0107": {
-     "value": 81.3,
+     "value": 84.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5892,7 +5892,7 @@
      "providerGeo": "PL"
     },
     "A0108": {
-     "value": 67.6,
+     "value": 72.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5909,7 +5909,7 @@
      "providerGeo": "PL"
     },
     "A0109": {
-     "value": 73.2,
+     "value": 75.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5926,7 +5926,7 @@
      "providerGeo": "PL"
     },
     "A0110": {
-     "value": 65.9,
+     "value": 68.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5943,7 +5943,7 @@
      "providerGeo": "PL"
     },
     "A0111": {
-     "value": 80.5,
+     "value": 83.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -5960,7 +5960,7 @@
      "providerGeo": "PL"
     },
     "A0112": {
-     "value": 71.5,
+     "value": 72,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6015,7 +6015,7 @@
    "iso2": "PT",
    "measures": {
     "GDP": {
-     "value": 83.9,
+     "value": 83.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6032,7 +6032,7 @@
      "providerGeo": "PT"
     },
     "A01": {
-     "value": 85.3,
+     "value": 83.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6049,7 +6049,7 @@
      "providerGeo": "PT"
     },
     "A0101": {
-     "value": 102,
+     "value": 101.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6066,7 +6066,7 @@
      "providerGeo": "PT"
     },
     "A0102": {
-     "value": 91.7,
+     "value": 92.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6083,7 +6083,7 @@
      "providerGeo": "PT"
     },
     "A0103": {
-     "value": 91.4,
+     "value": 91.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6100,7 +6100,7 @@
      "providerGeo": "PT"
     },
     "A0104": {
-     "value": 81.1,
+     "value": 80.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6117,7 +6117,7 @@
      "providerGeo": "PT"
     },
     "A0105": {
-     "value": 97.4,
+     "value": 96.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6134,7 +6134,7 @@
      "providerGeo": "PT"
     },
     "A0106": {
-     "value": 89.2,
+     "value": 79.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6151,7 +6151,7 @@
      "providerGeo": "PT"
     },
     "A0107": {
-     "value": 87.9,
+     "value": 89.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6168,7 +6168,7 @@
      "providerGeo": "PT"
     },
     "A0108": {
-     "value": 110.4,
+     "value": 90.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6185,7 +6185,7 @@
      "providerGeo": "PT"
     },
     "A0109": {
-     "value": 82.6,
+     "value": 90.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6202,7 +6202,7 @@
      "providerGeo": "PT"
     },
     "A0110": {
-     "value": 75.7,
+     "value": 75.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6219,7 +6219,7 @@
      "providerGeo": "PT"
     },
     "A0111": {
-     "value": 73.6,
+     "value": 74,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6236,7 +6236,7 @@
      "providerGeo": "PT"
     },
     "A0112": {
-     "value": 85.6,
+     "value": 83.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6291,7 +6291,7 @@
    "iso2": "RO",
    "measures": {
     "GDP": {
-     "value": 61.7,
+     "value": 61.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6308,7 +6308,7 @@
      "providerGeo": "RO"
     },
     "A01": {
-     "value": 58.9,
+     "value": 58.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6325,7 +6325,7 @@
      "providerGeo": "RO"
     },
     "A0101": {
-     "value": 79.8,
+     "value": 80.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6342,7 +6342,7 @@
      "providerGeo": "RO"
     },
     "A0102": {
-     "value": 87.4,
+     "value": 87.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6359,7 +6359,7 @@
      "providerGeo": "RO"
     },
     "A0103": {
-     "value": 90.3,
+     "value": 90,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6376,7 +6376,7 @@
      "providerGeo": "RO"
     },
     "A0104": {
-     "value": 53.5,
+     "value": 53.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6393,7 +6393,7 @@
      "providerGeo": "RO"
     },
     "A0105": {
-     "value": 83.4,
+     "value": 83.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6410,7 +6410,7 @@
      "providerGeo": "RO"
     },
     "A0106": {
-     "value": 34.7,
+     "value": 31.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6427,7 +6427,7 @@
      "providerGeo": "RO"
     },
     "A0107": {
-     "value": 79.8,
+     "value": 81.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6444,7 +6444,7 @@
      "providerGeo": "RO"
     },
     "A0108": {
-     "value": 56.1,
+     "value": 60,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6461,7 +6461,7 @@
      "providerGeo": "RO"
     },
     "A0109": {
-     "value": 63.4,
+     "value": 64.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6478,7 +6478,7 @@
      "providerGeo": "RO"
     },
     "A0110": {
-     "value": 41.6,
+     "value": 39.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6495,7 +6495,7 @@
      "providerGeo": "RO"
     },
     "A0111": {
-     "value": 59.4,
+     "value": 61.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6512,7 +6512,7 @@
      "providerGeo": "RO"
     },
     "A0112": {
-     "value": 58.8,
+     "value": 58.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6567,7 +6567,7 @@
    "iso2": "SI",
    "measures": {
     "GDP": {
-     "value": 87.7,
+     "value": 88,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6584,7 +6584,7 @@
      "providerGeo": "SI"
     },
     "A01": {
-     "value": 91.1,
+     "value": 91.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6601,7 +6601,7 @@
      "providerGeo": "SI"
     },
     "A0101": {
-     "value": 101,
+     "value": 100.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6618,7 +6618,7 @@
      "providerGeo": "SI"
     },
     "A0102": {
-     "value": 87.5,
+     "value": 88.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6635,7 +6635,7 @@
      "providerGeo": "SI"
     },
     "A0103": {
-     "value": 99.2,
+     "value": 99,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6652,7 +6652,7 @@
      "providerGeo": "SI"
     },
     "A0104": {
-     "value": 74,
+     "value": 74.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6669,7 +6669,7 @@
      "providerGeo": "SI"
     },
     "A0105": {
-     "value": 102.4,
+     "value": 102.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6686,7 +6686,7 @@
      "providerGeo": "SI"
     },
     "A0106": {
-     "value": 106.7,
+     "value": 102,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6703,7 +6703,7 @@
      "providerGeo": "SI"
     },
     "A0107": {
-     "value": 88.1,
+     "value": 89.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6720,7 +6720,7 @@
      "providerGeo": "SI"
     },
     "A0108": {
-     "value": 110.5,
+     "value": 103.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6737,7 +6737,7 @@
      "providerGeo": "SI"
     },
     "A0109": {
-     "value": 90.6,
+     "value": 94.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6754,7 +6754,7 @@
      "providerGeo": "SI"
     },
     "A0110": {
-     "value": 98.3,
+     "value": 96.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6771,7 +6771,7 @@
      "providerGeo": "SI"
     },
     "A0111": {
-     "value": 86.6,
+     "value": 92.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6788,7 +6788,7 @@
      "providerGeo": "SI"
     },
     "A0112": {
-     "value": 92,
+     "value": 91.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6843,7 +6843,7 @@
    "iso2": "SK",
    "measures": {
     "GDP": {
-     "value": 80.5,
+     "value": 81.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6860,7 +6860,7 @@
      "providerGeo": "SK"
     },
     "A01": {
-     "value": 81.4,
+     "value": 81.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6877,7 +6877,7 @@
      "providerGeo": "SK"
     },
     "A0101": {
-     "value": 83.2,
+     "value": 83,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6894,7 +6894,7 @@
      "providerGeo": "SK"
     },
     "A0102": {
-     "value": 84.7,
+     "value": 85,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6911,7 +6911,7 @@
      "providerGeo": "SK"
     },
     "A0103": {
-     "value": 101.9,
+     "value": 101.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6928,7 +6928,7 @@
      "providerGeo": "SK"
     },
     "A0104": {
-     "value": 80.4,
+     "value": 79.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6945,7 +6945,7 @@
      "providerGeo": "SK"
     },
     "A0105": {
-     "value": 95.3,
+     "value": 96.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6962,7 +6962,7 @@
      "providerGeo": "SK"
     },
     "A0106": {
-     "value": 74.9,
+     "value": 76.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6979,7 +6979,7 @@
      "providerGeo": "SK"
     },
     "A0107": {
-     "value": 87.6,
+     "value": 87.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -6996,7 +6996,7 @@
      "providerGeo": "SK"
     },
     "A0108": {
-     "value": 102.6,
+     "value": 113.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7013,7 +7013,7 @@
      "providerGeo": "SK"
     },
     "A0109": {
-     "value": 94.9,
+     "value": 87.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7030,7 +7030,7 @@
      "providerGeo": "SK"
     },
     "A0110": {
-     "value": 55.6,
+     "value": 60.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7047,7 +7047,7 @@
      "providerGeo": "SK"
     },
     "A0111": {
-     "value": 84.6,
+     "value": 84.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7064,7 +7064,7 @@
      "providerGeo": "SK"
     },
     "A0112": {
-     "value": 85.8,
+     "value": 85.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7119,7 +7119,7 @@
    "iso2": "FI",
    "measures": {
     "GDP": {
-     "value": 118.5,
+     "value": 117.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7136,7 +7136,7 @@
      "providerGeo": "FI"
     },
     "A01": {
-     "value": 126.1,
+     "value": 124,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7153,7 +7153,7 @@
      "providerGeo": "FI"
     },
     "A0101": {
-     "value": 107.5,
+     "value": 107.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7170,7 +7170,7 @@
      "providerGeo": "FI"
     },
     "A0102": {
-     "value": 174.1,
+     "value": 174.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7187,7 +7187,7 @@
      "providerGeo": "FI"
     },
     "A0103": {
-     "value": 121.8,
+     "value": 121.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7204,7 +7204,7 @@
      "providerGeo": "FI"
     },
     "A0104": {
-     "value": 123.9,
+     "value": 122.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7221,7 +7221,7 @@
      "providerGeo": "FI"
     },
     "A0105": {
-     "value": 105.5,
+     "value": 109.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7238,7 +7238,7 @@
      "providerGeo": "FI"
     },
     "A0106": {
-     "value": 165.4,
+     "value": 156.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7255,7 +7255,7 @@
      "providerGeo": "FI"
     },
     "A0107": {
-     "value": 112.4,
+     "value": 111.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7272,7 +7272,7 @@
      "providerGeo": "FI"
     },
     "A0108": {
-     "value": 108.4,
+     "value": 111.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7289,7 +7289,7 @@
      "providerGeo": "FI"
     },
     "A0109": {
-     "value": 126.8,
+     "value": 124.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7306,7 +7306,7 @@
      "providerGeo": "FI"
     },
     "A0110": {
-     "value": 117.2,
+     "value": 113.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7323,7 +7323,7 @@
      "providerGeo": "FI"
     },
     "A0111": {
-     "value": 121.7,
+     "value": 119.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7340,7 +7340,7 @@
      "providerGeo": "FI"
     },
     "A0112": {
-     "value": 129,
+     "value": 126.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7395,7 +7395,7 @@
    "iso2": "SE",
    "measures": {
     "GDP": {
-     "value": 121.4,
+     "value": 122,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7412,7 +7412,7 @@
      "providerGeo": "SE"
     },
     "A01": {
-     "value": 128.4,
+     "value": 129.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7429,7 +7429,7 @@
      "providerGeo": "SE"
     },
     "A0101": {
-     "value": 109.9,
+     "value": 109.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7446,7 +7446,7 @@
      "providerGeo": "SE"
     },
     "A0102": {
-     "value": 123.4,
+     "value": 123.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7463,7 +7463,7 @@
      "providerGeo": "SE"
     },
     "A0103": {
-     "value": 129.6,
+     "value": 129.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7480,7 +7480,7 @@
      "providerGeo": "SE"
     },
     "A0104": {
-     "value": 121.7,
+     "value": 124.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7497,7 +7497,7 @@
      "providerGeo": "SE"
     },
     "A0105": {
-     "value": 113.8,
+     "value": 114.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7531,7 +7531,7 @@
      "providerGeo": "SE"
     },
     "A0107": {
-     "value": 115.1,
+     "value": 118.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7548,7 +7548,7 @@
      "providerGeo": "SE"
     },
     "A0108": {
-     "value": 137.5,
+     "value": 140.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7565,7 +7565,7 @@
      "providerGeo": "SE"
     },
     "A0109": {
-     "value": 127.2,
+     "value": 129.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7582,7 +7582,7 @@
      "providerGeo": "SE"
     },
     "A0110": {
-     "value": 159.3,
+     "value": 155.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7599,7 +7599,7 @@
      "providerGeo": "SE"
     },
     "A0111": {
-     "value": 123.4,
+     "value": 120.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7616,7 +7616,7 @@
      "providerGeo": "SE"
     },
     "A0112": {
-     "value": 126.7,
+     "value": 127,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7671,7 +7671,7 @@
    "iso2": "IS",
    "measures": {
     "GDP": {
-     "value": 164.4,
+     "value": 164.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7688,7 +7688,7 @@
      "providerGeo": "IS"
     },
     "A01": {
-     "value": 183.7,
+     "value": 180.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7705,7 +7705,7 @@
      "providerGeo": "IS"
     },
     "A0101": {
-     "value": 155.8,
+     "value": 155.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7722,7 +7722,7 @@
      "providerGeo": "IS"
     },
     "A0102": {
-     "value": 230.6,
+     "value": 230.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7739,7 +7739,7 @@
      "providerGeo": "IS"
     },
     "A0103": {
-     "value": 149.6,
+     "value": 148.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7756,7 +7756,7 @@
      "providerGeo": "IS"
     },
     "A0104": {
-     "value": 178,
+     "value": 159.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7773,7 +7773,7 @@
      "providerGeo": "IS"
     },
     "A0105": {
-     "value": 133.7,
+     "value": 132.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7790,7 +7790,7 @@
      "providerGeo": "IS"
     },
     "A0106": {
-     "value": 236.2,
+     "value": 242.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7807,7 +7807,7 @@
      "providerGeo": "IS"
     },
     "A0107": {
-     "value": 147.5,
+     "value": 139.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7824,7 +7824,7 @@
      "providerGeo": "IS"
     },
     "A0108": {
-     "value": 151.6,
+     "value": 180.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7841,7 +7841,7 @@
      "providerGeo": "IS"
     },
     "A0109": {
-     "value": 168.6,
+     "value": 166.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7858,7 +7858,7 @@
      "providerGeo": "IS"
     },
     "A0110": {
-     "value": 221.1,
+     "value": 222.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7875,7 +7875,7 @@
      "providerGeo": "IS"
     },
     "A0111": {
-     "value": 173.2,
+     "value": 170.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7892,7 +7892,7 @@
      "providerGeo": "IS"
     },
     "A0112": {
-     "value": 181.7,
+     "value": 185.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7947,7 +7947,7 @@
    "iso2": "NO",
    "measures": {
     "GDP": {
-     "value": 126.7,
+     "value": 131.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7964,7 +7964,7 @@
      "providerGeo": "NO"
     },
     "A01": {
-     "value": 138.4,
+     "value": 144.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7981,7 +7981,7 @@
      "providerGeo": "NO"
     },
     "A0101": {
-     "value": 133.1,
+     "value": 135.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -7998,7 +7998,7 @@
      "providerGeo": "NO"
     },
     "A0102": {
-     "value": 203.8,
+     "value": 204.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8015,7 +8015,7 @@
      "providerGeo": "NO"
     },
     "A0103": {
-     "value": 113.8,
+     "value": 113.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8032,7 +8032,7 @@
      "providerGeo": "NO"
     },
     "A0104": {
-     "value": 107.5,
+     "value": 138.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8049,7 +8049,7 @@
      "providerGeo": "NO"
     },
     "A0105": {
-     "value": 112.4,
+     "value": 115.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8066,7 +8066,7 @@
      "providerGeo": "NO"
     },
     "A0106": {
-     "value": 178,
+     "value": 177.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8083,7 +8083,7 @@
      "providerGeo": "NO"
     },
     "A0107": {
-     "value": 132.1,
+     "value": 127.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8100,7 +8100,7 @@
      "providerGeo": "NO"
     },
     "A0108": {
-     "value": 164.1,
+     "value": 171.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8117,7 +8117,7 @@
      "providerGeo": "NO"
     },
     "A0109": {
-     "value": 148.3,
+     "value": 131.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8134,7 +8134,7 @@
      "providerGeo": "NO"
     },
     "A0110": {
-     "value": 173.2,
+     "value": 172.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8151,7 +8151,7 @@
      "providerGeo": "NO"
     },
     "A0111": {
-     "value": 139.7,
+     "value": 137.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8168,7 +8168,7 @@
      "providerGeo": "NO"
     },
     "A0112": {
-     "value": 146.3,
+     "value": 150.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8223,7 +8223,7 @@
    "iso2": "CH",
    "measures": {
     "GDP": {
-     "value": 156.1,
+     "value": 158.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8240,7 +8240,7 @@
      "providerGeo": "CH"
     },
     "A01": {
-     "value": 181,
+     "value": 185.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8257,7 +8257,7 @@
      "providerGeo": "CH"
     },
     "A0101": {
-     "value": 155.9,
+     "value": 154.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8274,7 +8274,7 @@
      "providerGeo": "CH"
     },
     "A0102": {
-     "value": 139.3,
+     "value": 140.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8291,7 +8291,7 @@
      "providerGeo": "CH"
     },
     "A0103": {
-     "value": 139.9,
+     "value": 139.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8308,7 +8308,7 @@
      "providerGeo": "CH"
     },
     "A0104": {
-     "value": 213.1,
+     "value": 212,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8325,7 +8325,7 @@
      "providerGeo": "CH"
     },
     "A0105": {
-     "value": 132.6,
+     "value": 140.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8342,7 +8342,7 @@
      "providerGeo": "CH"
     },
     "A0106": {
-     "value": 209.5,
+     "value": 229.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8359,7 +8359,7 @@
      "providerGeo": "CH"
     },
     "A0107": {
-     "value": 126.5,
+     "value": 131.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8376,7 +8376,7 @@
      "providerGeo": "CH"
     },
     "A0108": {
-     "value": 167,
+     "value": 166.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8393,7 +8393,7 @@
      "providerGeo": "CH"
     },
     "A0109": {
-     "value": 169.5,
+     "value": 170.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8410,7 +8410,7 @@
      "providerGeo": "CH"
     },
     "A0110": {
-     "value": 272.2,
+     "value": 270.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8427,7 +8427,7 @@
      "providerGeo": "CH"
     },
     "A0111": {
-     "value": 163.1,
+     "value": 160.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8444,7 +8444,7 @@
      "providerGeo": "CH"
     },
     "A0112": {
-     "value": 179.5,
+     "value": 184.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8499,7 +8499,7 @@
    "iso2": "BA",
    "measures": {
     "GDP": {
-     "value": 56,
+     "value": 57.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8516,7 +8516,7 @@
      "providerGeo": "BA"
     },
     "A01": {
-     "value": 55.7,
+     "value": 57.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8533,7 +8533,7 @@
      "providerGeo": "BA"
     },
     "A0101": {
-     "value": 85.8,
+     "value": 85.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8550,7 +8550,7 @@
      "providerGeo": "BA"
     },
     "A0102": {
-     "value": 63.6,
+     "value": 64.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8567,7 +8567,7 @@
      "providerGeo": "BA"
     },
     "A0103": {
-     "value": 90.8,
+     "value": 90.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8584,7 +8584,7 @@
      "providerGeo": "BA"
     },
     "A0104": {
-     "value": 29.5,
+     "value": 30.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8601,7 +8601,7 @@
      "providerGeo": "BA"
     },
     "A0105": {
-     "value": 72,
+     "value": 72.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8618,7 +8618,7 @@
      "providerGeo": "BA"
     },
     "A0106": {
-     "value": 52.2,
+     "value": 59.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8635,7 +8635,7 @@
      "providerGeo": "BA"
     },
     "A0107": {
-     "value": 73.9,
+     "value": 73,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8652,7 +8652,7 @@
      "providerGeo": "BA"
     },
     "A0108": {
-     "value": 99.9,
+     "value": 114.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8669,7 +8669,7 @@
      "providerGeo": "BA"
     },
     "A0109": {
-     "value": 62.8,
+     "value": 62.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8686,7 +8686,7 @@
      "providerGeo": "BA"
     },
     "A0110": {
-     "value": 32.8,
+     "value": 34.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8703,7 +8703,7 @@
      "providerGeo": "BA"
     },
     "A0111": {
-     "value": 59.2,
+     "value": 59,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8720,7 +8720,7 @@
      "providerGeo": "BA"
     },
     "A0112": {
-     "value": 58.8,
+     "value": 60.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8792,7 +8792,7 @@
      "providerGeo": "ME"
     },
     "A01": {
-     "value": 61,
+     "value": 59.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8809,7 +8809,7 @@
      "providerGeo": "ME"
     },
     "A0101": {
-     "value": 86.5,
+     "value": 86.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8826,7 +8826,7 @@
      "providerGeo": "ME"
     },
     "A0102": {
-     "value": 69.7,
+     "value": 70.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8843,7 +8843,7 @@
      "providerGeo": "ME"
     },
     "A0103": {
-     "value": 94.4,
+     "value": 94.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8860,7 +8860,7 @@
      "providerGeo": "ME"
     },
     "A0104": {
-     "value": 45.7,
+     "value": 41.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8877,7 +8877,7 @@
      "providerGeo": "ME"
     },
     "A0105": {
-     "value": 82.7,
+     "value": 85.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8894,7 +8894,7 @@
      "providerGeo": "ME"
     },
     "A0106": {
-     "value": 43.3,
+     "value": 37,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8911,7 +8911,7 @@
      "providerGeo": "ME"
     },
     "A0107": {
-     "value": 76.5,
+     "value": 79.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8928,7 +8928,7 @@
      "providerGeo": "ME"
     },
     "A0108": {
-     "value": 106.1,
+     "value": 105.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8945,7 +8945,7 @@
      "providerGeo": "ME"
     },
     "A0109": {
-     "value": 66.5,
+     "value": 69.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8962,7 +8962,7 @@
      "providerGeo": "ME"
     },
     "A0110": {
-     "value": 37.9,
+     "value": 36.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8979,7 +8979,7 @@
      "providerGeo": "ME"
     },
     "A0111": {
-     "value": 66.6,
+     "value": 70.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -8996,7 +8996,7 @@
      "providerGeo": "ME"
     },
     "A0112": {
-     "value": 62.2,
+     "value": 60.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9051,7 +9051,7 @@
    "iso2": "MK",
    "measures": {
     "GDP": {
-     "value": 52.2,
+     "value": 53,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9068,7 +9068,7 @@
      "providerGeo": "MK"
     },
     "A01": {
-     "value": 49.7,
+     "value": 50.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9085,7 +9085,7 @@
      "providerGeo": "MK"
     },
     "A0101": {
-     "value": 74.8,
+     "value": 74.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9102,7 +9102,7 @@
      "providerGeo": "MK"
     },
     "A0102": {
-     "value": 58.5,
+     "value": 59.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9119,7 +9119,7 @@
      "providerGeo": "MK"
     },
     "A0103": {
-     "value": 82.5,
+     "value": 82.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9136,7 +9136,7 @@
      "providerGeo": "MK"
     },
     "A0104": {
-     "value": 36.5,
+     "value": 37.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9153,7 +9153,7 @@
      "providerGeo": "MK"
     },
     "A0105": {
-     "value": 72.8,
+     "value": 75.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9170,7 +9170,7 @@
      "providerGeo": "MK"
     },
     "A0106": {
-     "value": 34.8,
+     "value": 33.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9187,7 +9187,7 @@
      "providerGeo": "MK"
     },
     "A0107": {
-     "value": 66.4,
+     "value": 69.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9204,7 +9204,7 @@
      "providerGeo": "MK"
     },
     "A0108": {
-     "value": 84.9,
+     "value": 81.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9221,7 +9221,7 @@
      "providerGeo": "MK"
     },
     "A0109": {
-     "value": 52.2,
+     "value": 55.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9238,7 +9238,7 @@
      "providerGeo": "MK"
     },
     "A0110": {
-     "value": 25.6,
+     "value": 24.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9255,7 +9255,7 @@
      "providerGeo": "MK"
     },
     "A0111": {
-     "value": 48.3,
+     "value": 48.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9272,7 +9272,7 @@
      "providerGeo": "MK"
     },
     "A0112": {
-     "value": 50.1,
+     "value": 50.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9327,7 +9327,7 @@
    "iso2": "AL",
    "measures": {
     "GDP": {
-     "value": 64.2,
+     "value": 63.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9344,7 +9344,7 @@
      "providerGeo": "AL"
     },
     "A01": {
-     "value": 65.7,
+     "value": 64.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9361,7 +9361,7 @@
      "providerGeo": "AL"
     },
     "A0101": {
-     "value": 103.8,
+     "value": 103.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9395,7 +9395,7 @@
      "providerGeo": "AL"
     },
     "A0103": {
-     "value": 88.8,
+     "value": 90.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9412,7 +9412,7 @@
      "providerGeo": "AL"
     },
     "A0104": {
-     "value": 64.5,
+     "value": 62.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9429,7 +9429,7 @@
      "providerGeo": "AL"
     },
     "A0105": {
-     "value": 103,
+     "value": 104.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9446,7 +9446,7 @@
      "providerGeo": "AL"
     },
     "A0106": {
-     "value": 44.6,
+     "value": 45.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9463,7 +9463,7 @@
      "providerGeo": "AL"
     },
     "A0107": {
-     "value": 78.5,
+     "value": 78.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9480,7 +9480,7 @@
      "providerGeo": "AL"
     },
     "A0108": {
-     "value": 107.6,
+     "value": 97.3,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9497,7 +9497,7 @@
      "providerGeo": "AL"
     },
     "A0109": {
-     "value": 64.6,
+     "value": 63.4,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9514,7 +9514,7 @@
      "providerGeo": "AL"
     },
     "A0110": {
-     "value": 20.5,
+     "value": 21.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9531,7 +9531,7 @@
      "providerGeo": "AL"
     },
     "A0111": {
-     "value": 53.3,
+     "value": 52.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9548,7 +9548,7 @@
      "providerGeo": "AL"
     },
     "A0112": {
-     "value": 56.7,
+     "value": 57.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9603,7 +9603,7 @@
    "iso2": "RS",
    "measures": {
     "GDP": {
-     "value": 62.7,
+     "value": 63.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9620,7 +9620,7 @@
      "providerGeo": "RS"
     },
     "A01": {
-     "value": 62.5,
+     "value": 63.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9637,7 +9637,7 @@
      "providerGeo": "RS"
     },
     "A0101": {
-     "value": 97.1,
+     "value": 96.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9654,7 +9654,7 @@
      "providerGeo": "RS"
     },
     "A0102": {
-     "value": 72.5,
+     "value": 73.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9671,7 +9671,7 @@
      "providerGeo": "RS"
     },
     "A0103": {
-     "value": 94.1,
+     "value": 93.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9688,7 +9688,7 @@
      "providerGeo": "RS"
     },
     "A0104": {
-     "value": 38.8,
+     "value": 38.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9705,7 +9705,7 @@
      "providerGeo": "RS"
     },
     "A0105": {
-     "value": 94.9,
+     "value": 95.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9722,7 +9722,7 @@
      "providerGeo": "RS"
     },
     "A0106": {
-     "value": 50.2,
+     "value": 53.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9739,7 +9739,7 @@
      "providerGeo": "RS"
     },
     "A0107": {
-     "value": 83.6,
+     "value": 84.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9756,7 +9756,7 @@
      "providerGeo": "RS"
     },
     "A0108": {
-     "value": 102.7,
+     "value": 119.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9773,7 +9773,7 @@
      "providerGeo": "RS"
     },
     "A0109": {
-     "value": 70,
+     "value": 72.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9790,7 +9790,7 @@
      "providerGeo": "RS"
     },
     "A0110": {
-     "value": 33.9,
+     "value": 34.2,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9807,7 +9807,7 @@
      "providerGeo": "RS"
     },
     "A0111": {
-     "value": 65.5,
+     "value": 67.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9824,7 +9824,7 @@
      "providerGeo": "RS"
     },
     "A0112": {
-     "value": 67.2,
+     "value": 68.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9879,7 +9879,7 @@
    "iso2": "TR",
    "measures": {
     "GDP": {
-     "value": 56.8,
+     "value": 56.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9896,7 +9896,7 @@
      "providerGeo": "TR"
     },
     "A01": {
-     "value": 52.2,
+     "value": 53,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9913,7 +9913,7 @@
      "providerGeo": "TR"
     },
     "A0101": {
-     "value": 77,
+     "value": 76.9,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9930,7 +9930,7 @@
      "providerGeo": "TR"
     },
     "A0102": {
-     "value": 58.7,
+     "value": 59.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9964,7 +9964,7 @@
      "providerGeo": "TR"
     },
     "A0104": {
-     "value": 38.7,
+     "value": 38.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9981,7 +9981,7 @@
      "providerGeo": "TR"
     },
     "A0105": {
-     "value": 78.5,
+     "value": 80,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -9998,7 +9998,7 @@
      "providerGeo": "TR"
     },
     "A0106": {
-     "value": 32.8,
+     "value": 36.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10015,7 +10015,7 @@
      "providerGeo": "TR"
     },
     "A0107": {
-     "value": 82.4,
+     "value": 77.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10032,7 +10032,7 @@
      "providerGeo": "TR"
     },
     "A0108": {
-     "value": 70.2,
+     "value": 81.1,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10049,7 +10049,7 @@
      "providerGeo": "TR"
     },
     "A0109": {
-     "value": 67.9,
+     "value": 69.8,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10066,7 +10066,7 @@
      "providerGeo": "TR"
     },
     "A0110": {
-     "value": 13,
+     "value": 14.5,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10083,7 +10083,7 @@
      "providerGeo": "TR"
     },
     "A0111": {
-     "value": 78.3,
+     "value": 79.7,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10100,7 +10100,7 @@
      "providerGeo": "TR"
     },
     "A0112": {
-     "value": 50.7,
+     "value": 52.6,
      "unit": "index-eu27-100",
      "source": "Eurostat",
      "sourceRef": "prc_ppp_ind_1",
@@ -10144,6 +10144,834 @@
     "driftPercent": 34.9,
     "materiallyStale": true,
     "note": null
+   },
+   "coverage": "full-basket",
+   "sources": [
+    "Eurostat",
+    "World Bank"
+   ]
+  },
+  "MD": {
+   "iso2": "MD",
+   "measures": {
+    "GDP": {
+     "value": 53.7,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "GDP",
+     "providerGeo": "MD"
+    },
+    "A01": {
+     "value": 54.1,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A01",
+     "providerGeo": "MD"
+    },
+    "A0101": {
+     "value": 82.4,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0101",
+     "providerGeo": "MD"
+    },
+    "A0102": {
+     "value": 65.1,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0102",
+     "providerGeo": "MD"
+    },
+    "A0103": {
+     "value": 114.4,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0103",
+     "providerGeo": "MD"
+    },
+    "A0104": {
+     "value": 36.8,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0104",
+     "providerGeo": "MD"
+    },
+    "A0105": {
+     "value": 92,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0105",
+     "providerGeo": "MD"
+    },
+    "A0106": {
+     "value": 39.9,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0106",
+     "providerGeo": "MD"
+    },
+    "A0107": {
+     "value": 66.3,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0107",
+     "providerGeo": "MD"
+    },
+    "A0108": {
+     "value": 61.4,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0108",
+     "providerGeo": "MD"
+    },
+    "A0109": {
+     "value": 67.9,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0109",
+     "providerGeo": "MD"
+    },
+    "A0110": {
+     "value": 24.3,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0110",
+     "providerGeo": "MD"
+    },
+    "A0111": {
+     "value": 61.5,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0111",
+     "providerGeo": "MD"
+    },
+    "A0112": {
+     "value": 56.7,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0112",
+     "providerGeo": "MD"
+    },
+    "PRICE_LEVEL": {
+     "value": 0.431,
+     "unit": "ratio-us-1",
+     "source": "World Bank",
+     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
+     "entity": "MD",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official-derived",
+     "licence": "CC BY 4.0",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025",
+     "note": null,
+     "measure": "PRICE_LEVEL",
+     "providerGeo": "MDA"
+    }
+   },
+   "headlineMeasure": "A01",
+   "basketDepth": 12,
+   "annualInflationPercent": null,
+   "annualInflationPeriod": null,
+   "annualInflationDataset": null,
+   "drift": {
+    "years": 1,
+    "driftPercent": null,
+    "materiallyStale": null,
+    "note": "no inflation series for this country"
+   },
+   "coverage": "full-basket",
+   "sources": [
+    "Eurostat",
+    "World Bank"
+   ]
+  },
+  "UA": {
+   "iso2": "UA",
+   "measures": {
+    "GDP": {
+     "value": 35.5,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "GDP",
+     "providerGeo": "UA"
+    },
+    "A01": {
+     "value": 40.5,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A01",
+     "providerGeo": "UA"
+    },
+    "A0101": {
+     "value": 76.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0101",
+     "providerGeo": "UA"
+    },
+    "A0102": {
+     "value": 51.4,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0102",
+     "providerGeo": "UA"
+    },
+    "A0103": {
+     "value": 79.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0103",
+     "providerGeo": "UA"
+    },
+    "A0104": {
+     "value": 22.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0104",
+     "providerGeo": "UA"
+    },
+    "A0105": {
+     "value": 67.8,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0105",
+     "providerGeo": "UA"
+    },
+    "A0106": {
+     "value": 25.7,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0106",
+     "providerGeo": "UA"
+    },
+    "A0107": {
+     "value": 62.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0107",
+     "providerGeo": "UA"
+    },
+    "A0108": {
+     "value": 54.3,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0108",
+     "providerGeo": "UA"
+    },
+    "A0109": {
+     "value": 56.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0109",
+     "providerGeo": "UA"
+    },
+    "A0110": {
+     "value": 16.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0110",
+     "providerGeo": "UA"
+    },
+    "A0111": {
+     "value": 35.6,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0111",
+     "providerGeo": "UA"
+    },
+    "A0112": {
+     "value": 39.8,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0112",
+     "providerGeo": "UA"
+    },
+    "PRICE_LEVEL": {
+     "value": 0.3103,
+     "unit": "ratio-us-1",
+     "source": "World Bank",
+     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
+     "entity": "UA",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official-derived",
+     "licence": "CC BY 4.0",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025",
+     "note": null,
+     "measure": "PRICE_LEVEL",
+     "providerGeo": "UKR"
+    }
+   },
+   "headlineMeasure": "A01",
+   "basketDepth": 12,
+   "annualInflationPercent": null,
+   "annualInflationPeriod": null,
+   "annualInflationDataset": null,
+   "drift": {
+    "years": 1,
+    "driftPercent": null,
+    "materiallyStale": null,
+    "note": "no inflation series for this country"
+   },
+   "coverage": "full-basket",
+   "sources": [
+    "Eurostat",
+    "World Bank"
+   ]
+  },
+  "GE": {
+   "iso2": "GE",
+   "measures": {
+    "GDP": {
+     "value": 50.9,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "GDP",
+     "providerGeo": "GE"
+    },
+    "A01": {
+     "value": 52.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A01",
+     "providerGeo": "GE"
+    },
+    "A0101": {
+     "value": 91.3,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0101",
+     "providerGeo": "GE"
+    },
+    "A0102": {
+     "value": 68.9,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0102",
+     "providerGeo": "GE"
+    },
+    "A0103": {
+     "value": 88.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0103",
+     "providerGeo": "GE"
+    },
+    "A0104": {
+     "value": 38.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0104",
+     "providerGeo": "GE"
+    },
+    "A0105": {
+     "value": 91.1,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0105",
+     "providerGeo": "GE"
+    },
+    "A0106": {
+     "value": 33.1,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0106",
+     "providerGeo": "GE"
+    },
+    "A0107": {
+     "value": 57.5,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0107",
+     "providerGeo": "GE"
+    },
+    "A0108": {
+     "value": 84.1,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0108",
+     "providerGeo": "GE"
+    },
+    "A0109": {
+     "value": 52.4,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0109",
+     "providerGeo": "GE"
+    },
+    "A0110": {
+     "value": 24.2,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0110",
+     "providerGeo": "GE"
+    },
+    "A0111": {
+     "value": 57.8,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0111",
+     "providerGeo": "GE"
+    },
+    "A0112": {
+     "value": 56.3,
+     "unit": "index-eu27-100",
+     "source": "Eurostat",
+     "sourceRef": "prc_ppp_ind_1",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official",
+     "licence": "Eurostat reuse policy, commercial reuse permitted with attribution",
+     "derivation": null,
+     "note": null,
+     "measure": "A0112",
+     "providerGeo": "GE"
+    },
+    "PRICE_LEVEL": {
+     "value": 0.3384,
+     "unit": "ratio-us-1",
+     "source": "World Bank",
+     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
+     "entity": "GE",
+     "observedAt": "2025",
+     "validFrom": "2025",
+     "validTo": null,
+     "ingestedAt": "2026-12-31",
+     "confidence": "official-derived",
+     "licence": "CC BY 4.0",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025",
+     "note": null,
+     "measure": "PRICE_LEVEL",
+     "providerGeo": "GEO"
+    }
+   },
+   "headlineMeasure": "A01",
+   "basketDepth": 12,
+   "annualInflationPercent": null,
+   "annualInflationPeriod": null,
+   "annualInflationDataset": null,
+   "drift": {
+    "years": 1,
+    "driftPercent": null,
+    "materiallyStale": null,
+    "note": "no inflation series for this country"
    },
    "coverage": "full-basket",
    "sources": [
@@ -11927,43 +12755,6 @@
     "World Bank"
    ]
   },
-  "GE": {
-   "iso2": "GE",
-   "measures": {
-    "PRICE_LEVEL": {
-     "value": 0.3384,
-     "unit": "ratio-us-1",
-     "source": "World Bank",
-     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
-     "entity": "GE",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-31",
-     "confidence": "official-derived",
-     "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025",
-     "note": null,
-     "measure": "PRICE_LEVEL",
-     "providerGeo": "GEO"
-    }
-   },
-   "headlineMeasure": "PRICE_LEVEL",
-   "basketDepth": 0,
-   "annualInflationPercent": null,
-   "annualInflationPeriod": null,
-   "annualInflationDataset": null,
-   "drift": {
-    "years": 1,
-    "driftPercent": null,
-    "materiallyStale": null,
-    "note": "no inflation series for this country"
-   },
-   "coverage": "ratio-only",
-   "sources": [
-    "World Bank"
-   ]
-  },
   "GH": {
    "iso2": "GH",
    "measures": {
@@ -13204,43 +13995,6 @@
      "note": null,
      "measure": "PRICE_LEVEL",
      "providerGeo": "MAR"
-    }
-   },
-   "headlineMeasure": "PRICE_LEVEL",
-   "basketDepth": 0,
-   "annualInflationPercent": null,
-   "annualInflationPeriod": null,
-   "annualInflationDataset": null,
-   "drift": {
-    "years": 1,
-    "driftPercent": null,
-    "materiallyStale": null,
-    "note": "no inflation series for this country"
-   },
-   "coverage": "ratio-only",
-   "sources": [
-    "World Bank"
-   ]
-  },
-  "MD": {
-   "iso2": "MD",
-   "measures": {
-    "PRICE_LEVEL": {
-     "value": 0.431,
-     "unit": "ratio-us-1",
-     "source": "World Bank",
-     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
-     "entity": "MD",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-31",
-     "confidence": "official-derived",
-     "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025",
-     "note": null,
-     "measure": "PRICE_LEVEL",
-     "providerGeo": "MDA"
     }
    },
    "headlineMeasure": "PRICE_LEVEL",
@@ -15239,43 +15993,6 @@
      "note": null,
      "measure": "PRICE_LEVEL",
      "providerGeo": "UGA"
-    }
-   },
-   "headlineMeasure": "PRICE_LEVEL",
-   "basketDepth": 0,
-   "annualInflationPercent": null,
-   "annualInflationPeriod": null,
-   "annualInflationDataset": null,
-   "drift": {
-    "years": 1,
-    "driftPercent": null,
-    "materiallyStale": null,
-    "note": "no inflation series for this country"
-   },
-   "coverage": "ratio-only",
-   "sources": [
-    "World Bank"
-   ]
-  },
-  "UA": {
-   "iso2": "UA",
-   "measures": {
-    "PRICE_LEVEL": {
-     "value": 0.3103,
-     "unit": "ratio-us-1",
-     "source": "World Bank",
-     "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
-     "entity": "UA",
-     "observedAt": "2025",
-     "validFrom": "2025",
-     "validTo": null,
-     "ingestedAt": "2026-12-31",
-     "confidence": "official-derived",
-     "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025",
-     "note": null,
-     "measure": "PRICE_LEVEL",
-     "providerGeo": "UKR"
     }
    },
    "headlineMeasure": "PRICE_LEVEL",

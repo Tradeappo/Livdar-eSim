@@ -91,7 +91,8 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // Re-pinned for the worldwide price level rule (2026-12-31).
 // Re-pinned for the French spelling fixes (2026-12-31).
 // Re-pinned for the districts inside each city (2026-12-31).
-const FROZEN = '792839e60884dfe64ad0a6745b1d4cf61999dc759e53739fbc781fbbb6c4ef60';
+// Re-pinned for the Eurostat price levels revised on 2026-12-17.
+const FROZEN = '408191fd0444933e916150ab8c8fb4c181fc097e24c1587de0385cbf6c9278cd';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

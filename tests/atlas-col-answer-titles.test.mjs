@@ -52,13 +52,13 @@ test('Portugal states the gap to the EU average, with no budget and no Brazil', 
   const m = model(PATH);
   assert.equal(m.title, 'Custo de vida em Portugal: ' + Math.abs(pct) + '% ' + (pct > 0 ? 'acima' : 'abaixo') + ' da média da UE (' + a01.observedAt + ')');
   // As the 2025 data (Eurostat prc_ppp_ind_1) stands, so a data refresh that moves it is reviewed.
-  assert.equal(m.title, 'Custo de vida em Portugal: 15% abaixo da média da UE (2025)');
-  assert.equal(m.description, 'Os preços em Portugal estão 15% abaixo da média da União Europeia: nível de preços 85,3 (UE = 100) em 2025, segundo o Eurostat, com a fonte de cada número.');
+  assert.equal(m.title, 'Custo de vida em Portugal: 16% abaixo da média da UE (2025)');
+  assert.equal(m.description, 'Os preços em Portugal estão 16% abaixo da média da União Europeia: nível de preços 83,9 (UE = 100) em 2025, segundo o Eurostat, com a fonte de cada número.');
   assert.equal(m.h1, 'Custo de vida em Portugal');
   assert.doesNotMatch(m.title + ' ' + m.description, /€|euros?\b|por mês|mensal|Brasil|cabaz/i);
   // The body already states the same gap and year.
-  assert.match(m.paragraphs[0], /85/);
-  assert.match(m.paragraphs[0], /15 por cento a menos/);
+  assert.match(m.paragraphs[0], /83,9/);
+  assert.match(m.paragraphs[0], /16 por cento a menos/);
   assert.match(m.paragraphs[0], /2025/);
 });
 
@@ -125,5 +125,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  assert.equal(h.digest('hex'), 'd96a14345e239034703823c6ea2a09a98c907a16c2235fb81ef184f118834794');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), '7a926394edf9249be94576b9de8a2b2e7a0ace7e68f3d898f97fe729740bde00');
 });

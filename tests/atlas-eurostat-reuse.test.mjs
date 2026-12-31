@@ -66,7 +66,8 @@ test('no other stored page changed', () => {
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
-  assert.equal(h.digest('hex'), '1ea9f78026426d2245023b0321aa49c25dd7afbaeb8bbb21017a127a793496c1');
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  assert.equal(h.digest('hex'), 'b67c94184dd031c7c38e032bbf789fa72cf77e4412dfc43274f7e3785f1329ce');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

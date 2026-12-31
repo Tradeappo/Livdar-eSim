@@ -76,7 +76,8 @@ test('claims that rank or compare hold in the data', () => {
   assert.equal(data.PL.medianSmall, data.PL.minimum2026);
   const all = JSON.parse(readFileSync(new URL('../data/atlas/sources/cost-of-living/normalized.json', import.meta.url), 'utf8')).countries;
   const ranked = Object.entries(all).filter(([, x]) => x.measures.A01?.unit === 'index-eu27-100').sort((a, b) => b[1].measures.A01.value - a[1].measures.A01.value);
-  assert.deepEqual(ranked.slice(0, 2).map(([k]) => k), ['IS', 'CH']);
+  assert.deepEqual(ranked.slice(0, 2).map(([k]) => k), ['CH', 'IS']);
+  assert.ok(priceLevel('IT', 'A0104') > priceLevel('ES', 'A0104'), 'housing is dearer in Italy than in Spain');
   const basket = Array.from({ length: 12 }, (_, i) => 'A01' + String(i + 1).padStart(2, '0'));
   assert.ok(basket.every((k) => priceLevel('NL', k) > priceLevel('ES', k)), 'nothing is cheaper in the Netherlands than in Spain');
   assert.deepEqual(basket.filter((k) => priceLevel('CY', k) > priceLevel('DE', k)), ['A0110'], 'only education is dearer in Cyprus than in Germany');

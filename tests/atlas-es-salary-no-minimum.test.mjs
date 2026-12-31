@@ -162,7 +162,8 @@ const FROZEN = {
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  '001': 'a37ee75331aa6a5896753b3bf5997a094ad628e7635b1ffef735caacb59f3de5',
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  '001': '579cf2468b7685e00444c0ea5b42be831450b8e4367c99aee7572e4f18691170',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
@@ -176,7 +177,8 @@ const FROZEN = {
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
-  '002': '83dce6682dbfb610cb2f13d5afdfcb319629bb56531d16135759642698f21ea9',
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  '002': '731212dedc39814635fc640832636d0302d26804adff301f9465954fd102fa3f',
 };
 
 for (const c of ['001', '002']) {

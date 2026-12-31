@@ -119,7 +119,8 @@ const FROZEN = {
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  '001': '3a94391c1bc22d8b11e13b6a35732e326c1db02dba465864959e902543f5815a',
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  '001': '1dd648f79e1cbd993f3c1c30b9a69c8346bff31d8a415e8e5d36874ecc92b741',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
@@ -139,7 +140,8 @@ const FROZEN = {
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
-  '002': '7617a0858d70c01b4870c81b7e4f2eb3f02705d7a25c15d67ac4506973b9a663',
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  '002': '68647d1c04564b4eac82fa910e5f2981ee428c397f0bdb7f93822599c3cb9e6c',
 };
 
 for (const c of ['001', '002']) {

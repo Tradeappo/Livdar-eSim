@@ -33,6 +33,7 @@ test('a page edited after its launch carries the day of the edit, in the sitemap
   const rows = sitemapIds().filter((x) => isPagesSitemap(x.id)).flatMap(({ id }) => sitemapEntries(id, opts));
   const day = (path) => rows.find((e) => e.url === path).lastModified.toISOString().slice(0, 10);
   assert.equal(day('/de/feiertage/deutschland/'), '2026-12-31');
-  assert.equal(day('/en/cost-of-living/norway/'), COHORT_LIVE_AT['001'].slice(0, 10));
+  assert.equal(day('/en/cost-of-living/norway/'), '2026-12-31');
+  assert.equal(day('/en/salaries/italy/'), COHORT_LIVE_AT['001'].slice(0, 10));
   for (const u of CONTENT_UPDATES) assert.ok(u.at > COHORT_LIVE_AT['004'].slice(0, 10) && (u.families || u.paths).length);
 });

@@ -292,7 +292,7 @@ export const COPY = {
         ['Typical market rent, Reykjavík area, 2024', `about ${n(d.rentTypical)} ISK a month`],
         ['Median full-time salary, before tax, 2025', `${n(d.payMedian)} ISK a month`],
       ],
-      lead: `Iceland had the highest prices of any country in Eurostat's 2025 comparison, ${n(diff(price('IS'), 100))}% above the EU average and just ahead of Switzerland. Wages are high as well, so the answer to "can I afford it?" is different for a visitor, who pays Icelandic prices with foreign money, and for someone with an Icelandic job.`,
+      lead: `Iceland had the second highest prices in Eurostat's 2025 comparison, ${n(diff(price('IS'), 100))}% above the EU average and just behind Switzerland. Wages are high as well, so the answer to "can I afford it?" is different for a visitor, who pays Icelandic prices with foreign money, and for someone with an Icelandic job.`,
       sections: [
         ['If you are moving for work',
           `The median full-time salary was ${n(d.payMedian)} krónur a month in 2025 and the average ${n(d.payMean)}, both before tax. In the housing agency's 2024 data most market rents in the Reykjavík area fell between ${n(d.rentLow)} and ${n(d.rentHigh)} krónur, with ${n(d.rentTypical)} typical. Paying that from one median salary takes about ${n((100 * d.rentTypical) / d.payMedian)}% of gross pay. For two earners sharing a flat the share halves.`,
@@ -338,7 +338,7 @@ export const COPY = {
           `Los inquilinos pagan de media ${n(d.rent)} euros, ${n(d.rentCities)} en los centros de las áreas metropolitanas y ${n(d.rentTowns)} en los municipios de hasta 50.000 habitantes. Es lo que pagan todos los inquilinos, no solo quienes firman ahora. Antes de mudarte a Milán, Roma o Bolonia compara con anuncios actuales. Solo el ${n(d.tenants, 1)} % de los hogares vive de alquiler, y las cuotas de hipoteca rondan los ${n(d.mortgage)} euros.`],
         ['En qué se va el dinero',
           `Vivienda, agua y energía suman ${n(d.housing)} euros al mes en el hogar medio, la comida ${n(d.food)} y el transporte ${n(d.transport)}. De la partida de vivienda, unos ${n(d.imputedRent)} euros no salen de ningún bolsillo: es lo que pagarían los propietarios si alquilaran su propia casa. Para hacer tu presupuesto, sustituye esa cantidad por tu alquiler real.`,
-          `Frente a España, la ropa es un ${n(diff(price('IT', 'A0103'), price('ES', 'A0103')))} % más cara y comer fuera o dormir en un hotel un ${n(diff(price('IT', 'A0111'), price('ES', 'A0111')))} %. La vivienda y la energía, en cambio, salen un ${n(abs(diff(price('IT', 'A0104'), price('ES', 'A0104'))))} % más baratas en el promedio nacional.`],
+          `Frente a España, la ropa es un ${n(diff(price('IT', 'A0103'), price('ES', 'A0103')))} % más cara y comer fuera o dormir en un hotel un ${n(diff(price('IT', 'A0111'), price('ES', 'A0111')))} %. La vivienda y la energía cuestan casi lo mismo en el promedio nacional, un ${n(diff(price('IT', 'A0104'), price('ES', 'A0104')))} % más.`],
       ],
       table: { caption: 'Italia y España por categorías, 2025 (media de la UE = 100)', head: ['Categoría', 'Italia', 'España', 'Dif.'],
         rows: basket((c) => { const p = diff(price('IT', c), price('ES', c)); return [ix('IT', c), ix('ES', c), (p > 0 ? '+' : '') + n(p) + ' %']; }) },

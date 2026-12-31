@@ -64,7 +64,8 @@ const FROZEN = {
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  '001': '6b21c61daa1add384d67c42a99b95a8ac4b476fc3a1618882edf10df0e06d3e9',
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  '001': 'c8b078660d1a4653c2c3fa689b7bcabab1f71d4e545d0877944405fe386bbcc1',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -82,7 +83,8 @@ const FROZEN = {
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
-  '002': '0dd4340dbebaee6c51b58af7219dbc98f0d913dcde4835a2975d6c6b62140932',
+  // Re-pinned for the Eurostat price levels revised on 2026-12-17.
+  '002': '7f1b8108a07dfd544781b95937de6a3c0929104ebe81b69c8fa352fb45352aba',
 };
 
 for (const c of COHORTS) {

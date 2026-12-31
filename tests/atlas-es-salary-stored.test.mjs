@@ -52,7 +52,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the worldwide price level rule (2026-12-31).
 // Re-pinned for the French spelling fixes (2026-12-31).
 // Re-pinned for the districts inside each city (2026-12-31).
-const FROZEN = '2a8594421569401d9b81a816c9cb8df1e471ff0df015dedb69a9cc9a2ba253e2';
+// Re-pinned for the Eurostat price levels revised on 2026-12-17.
+const FROZEN = '0a672a58ffd88ec19da172b34756c7301646df3bbd95cba21a06c2872786992b';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
