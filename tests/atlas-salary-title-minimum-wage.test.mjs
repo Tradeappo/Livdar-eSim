@@ -121,7 +121,8 @@ const FROZEN = {
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  '002': 'b595bb4908d18125d50487f98ca4ef85b75741ea3422357a25733e32f0a78599',
+  // Re-pinned for the districts inside each city (2026-12-31).
+  '002': '3982f4179eea70f07acf6aefdcb7dea4a9d9b6ab05f0de90770dcab690ff8f0f',
 };
 
 for (const c of ['001', '002']) {

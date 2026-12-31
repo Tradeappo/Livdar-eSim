@@ -90,7 +90,8 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
 // Re-pinned for the worldwide price level rule (2026-12-31).
 // Re-pinned for the French spelling fixes (2026-12-31).
-const FROZEN = 'd93e895ebc1e124d398ffdda59f8181b536ab502c01d5cb812f413349c1eb3cd';
+// Re-pinned for the districts inside each city (2026-12-31).
+const FROZEN = '792839e60884dfe64ad0a6745b1d4cf61999dc759e53739fbc781fbbb6c4ef60';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

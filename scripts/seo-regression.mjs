@@ -20,6 +20,24 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
+    fields: ['description'],
+    paths: [
+      '/de/stadtteile/berlin/', '/de/stadtteile/hamburg/', '/de/stadtteile/koeln/', '/de/stadtteile/london/',
+      '/de/stadtteile/new-york/', '/en/where-to-stay/amsterdam/', '/en/where-to-stay/bangkok/',
+      '/en/where-to-stay/barcelona/', '/en/where-to-stay/chicago/', '/en/where-to-stay/london/',
+      '/en/where-to-stay/madrid/', '/en/where-to-stay/montreal/', '/en/where-to-stay/new-york/',
+      '/en/where-to-stay/paris/', '/en/where-to-stay/tokyo/', '/es/zonas/barcelona/', '/es/zonas/londres/',
+      '/es/zonas/madrid/', '/es/zonas/nueva-york/', '/es/zonas/paris/', '/fr/ou-loger/barcelone/',
+      '/fr/ou-loger/londres/', '/fr/ou-loger/new-york/', '/fr/ou-loger/paris/', '/it/zone/londra/',
+      '/it/zone/napoli/', '/it/zone/new-york/', '/it/zone/parigi/', '/nl/stadsdelen/amsterdam/',
+      '/nl/stadsdelen/barcelona/', '/nl/stadsdelen/londen/', '/nl/stadsdelen/parijs/', '/pl/dzielnice-miasta/gdansk/',
+      '/pl/dzielnice-miasta/nowy-jork/', '/pl/dzielnice-miasta/paryz/', '/pl/dzielnice-miasta/wroclaw/',
+      '/pt/onde-ficar/londres/', '/pt/onde-ficar/nova-york/', '/pt/onde-ficar/paris/', '/pt/onde-ficar/sao-paulo/',
+    ],
+    reason:
+      'Where to stay pages: the description named "neighbouring places" (Bonn on the Köln page). It now gives the nearest districts with their distance, and the count of districts that are in the city.',
+  },
+  {
     fields: ['title'],
     paths: [
       '/fr/ou-loger/barcelone/', '/fr/ou-loger/londres/', '/fr/ou-loger/new-york/', '/fr/ou-loger/paris/',

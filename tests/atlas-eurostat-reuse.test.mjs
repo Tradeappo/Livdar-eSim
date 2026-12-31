@@ -65,7 +65,8 @@ test('no other stored page changed', () => {
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  assert.equal(h.digest('hex'), '7503258693a7938da6ac1f686623b6f4f372ed439df4c03d0b4dd51e07a3ed7f');
+  // Re-pinned for the districts inside each city (2026-12-31).
+  assert.equal(h.digest('hex'), '1ea9f78026426d2245023b0321aa49c25dd7afbaeb8bbb21017a127a793496c1');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

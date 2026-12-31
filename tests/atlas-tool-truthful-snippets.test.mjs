@@ -220,5 +220,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
-  assert.equal(h.digest('hex'), 'f731782ae372438713c34449a885e519f2c48a681a91ce93173b07c0d225633b');
+  // Re-pinned for the districts inside each city (2026-12-31).
+  assert.equal(h.digest('hex'), 'f9fc2a612cd843189857e82c4c314a78b6e9aafeb6f1f3415de5a401ed7019e7');
 });

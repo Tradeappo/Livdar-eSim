@@ -51,7 +51,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
 // Re-pinned for the worldwide price level rule (2026-12-31).
 // Re-pinned for the French spelling fixes (2026-12-31).
-const FROZEN = '771e744d9e0e03e3bef65e74a3e803c9702f94e34a8017e1c05d589ab4b6a8d2';
+// Re-pinned for the districts inside each city (2026-12-31).
+const FROZEN = '2a8594421569401d9b81a816c9cb8df1e471ff0df015dedb69a9cc9a2ba253e2';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
