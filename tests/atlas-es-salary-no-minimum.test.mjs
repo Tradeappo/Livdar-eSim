@@ -118,7 +118,7 @@ test('countries with a minimum wage and other languages keep the old copy', () =
 // (atlas-cta.js). Those derived labels are materialised too: seven related
 // links in cohort 002 and one call to action in cohort 001.
 const DERIVED = {
-  '001': { cta: ['/es/coste-de-vida/italia/'], links: [] },
+  '001': { cta: ['/es/coste-de-vida/italia/'], links: ['/es/coste-de-vida/italia/'] },
   '002': {
     cta: [],
     links: ['/es/salarios/espana/', '/es/salarios/alemania/', '/es/salarios/francia/', '/es/salarios/polonia/',
@@ -163,7 +163,8 @@ const FROZEN = {
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  '001': '579cf2468b7685e00444c0ea5b42be831450b8e4367c99aee7572e4f18691170',
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  '001': '14f67609e83dabe18f67d32708e69148b5b812078a999650bf009186faeaf10e',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
@@ -178,7 +179,8 @@ const FROZEN = {
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  '002': '731212dedc39814635fc640832636d0302d26804adff301f9465954fd102fa3f',
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  '002': 'fd2ccd8384625c6fd6e7534b905bfa072173abfc9dee318e5e5b2f683a59c747',
 };
 
 for (const c of ['001', '002']) {

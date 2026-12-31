@@ -126,5 +126,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  assert.equal(h.digest('hex'), '7a926394edf9249be94576b9de8a2b2e7a0ace7e68f3d898f97fe729740bde00');
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  assert.equal(h.digest('hex'), '602d6bc7583a24d6946ce535d4ed060ecbd2afb225a745b90f3f032b82912a16');
 });

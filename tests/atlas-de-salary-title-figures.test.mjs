@@ -92,7 +92,8 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // Re-pinned for the French spelling fixes (2026-12-31).
 // Re-pinned for the districts inside each city (2026-12-31).
 // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-const FROZEN = '408191fd0444933e916150ab8c8fb4c181fc097e24c1587de0385cbf6c9278cd';
+// 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+const FROZEN = '44afafc475e08108b335265fd1e1ab23ae3ee816d08c83d1e888b47b8a0620e1';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

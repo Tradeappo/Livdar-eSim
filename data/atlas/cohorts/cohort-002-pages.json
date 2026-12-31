@@ -553,6 +553,24 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/france/",
+     "text": "Coût de la vie en France",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/salaires/france/",
+     "text": "Salaire moyen France",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/augmentation-des-loyers/france/",
+     "text": "Augmentation des loyers 2025 : France",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/jours-feries/luxembourg/",
      "text": "Luxembourg : jours fériés 2027",
      "family": "events.country-holidays",
@@ -563,18 +581,6 @@
      "text": "Belgique : jours fériés 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/fr/salaires/france/",
-     "text": "Salaire moyen France",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/fr/augmentation-des-loyers/france/",
-     "text": "Augmentation des loyers 2025 : France",
-     "family": "rents.country-inflation",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/fr/outils/calculer-son-loyer-maximum/",
@@ -592,12 +598,6 @@
      "href": "/fr/jours-feries/guadeloupe/",
      "text": "Guadeloupe : jours fériés 2027",
      "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/ou-loger/barcelone/",
-     "text": "Quartiers de Barcelone",
-     "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
    ],
@@ -1130,6 +1130,18 @@
    },
    "links": [
     {
+     "href": "/nl/salarissen/nederland/",
+     "text": "Gemiddeld salaris Nederland",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/nl/huurverhoging/nederland/",
+     "text": "Huurverhoging in Nederland in 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/nl/feestdagen/belgie/",
      "text": "België: feestdagen 2027",
      "family": "events.country-holidays",
@@ -1140,18 +1152,6 @@
      "text": "Duitsland: feestdagen 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/nl/salarissen/nederland/",
-     "text": "Gemiddeld salaris Nederland",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/nl/huurverhoging/nederland/",
-     "text": "Huurverhoging in Nederland in 2025",
-     "family": "rents.country-inflation",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/nl/tools/hoeveel-huur-kan-ik-betalen/",
@@ -1503,6 +1503,24 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/deutschland/",
+     "text": "Lebenshaltungskosten Deutschland",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/gehaelter/deutschland/",
+     "text": "Durchschnittsgehalt Deutschland",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/mietpreisentwicklung/deutschland/",
+     "text": "Mietpreisentwicklung in Deutschland 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/feiertage/frankreich/",
      "text": "Frankreich: Feiertage 2027",
      "family": "events.country-holidays",
@@ -1531,24 +1549,6 @@
      "text": "Schweiz: Feiertage 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/de/gehaelter/deutschland/",
-     "text": "Durchschnittsgehalt Deutschland",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/de/feiertage/saarland/",
-     "text": "Saarland: Feiertage 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/de/rechner/laendervergleich/",
-     "text": "Ländervergleich",
-     "family": "tools.cost-comparison",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -2360,16 +2360,22 @@
    },
    "links": [
     {
-     "href": "/pl/dni-wolne-od-pracy/niemcy/",
-     "text": "Niemcy: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "sibling-entities"
+     "href": "/pl/koszty-zycia/polska/",
+     "text": "Koszty życia w Polsce",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
     },
     {
      "href": "/pl/wynagrodzenia/polska/",
      "text": "Średnie zarobki w Polsce",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/pl/dni-wolne-od-pracy/niemcy/",
+     "text": "Niemcy: dni wolne od pracy 2027",
+     "family": "events.country-holidays",
+     "reason": "sibling-entities"
     },
     {
      "href": "/pl/kalkulatory/gdzie-sie-zatrzymac/",
@@ -2399,12 +2405,6 @@
      "href": "/pl/dzielnice-miasta/wroclaw/",
      "text": "Dzielnice w mieście Wrocław",
      "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
-    },
-    {
-     "href": "/pl/kalkulatory/koszt-przeprowadzki/",
-     "text": "Koszt przeprowadzki",
-     "family": "tools.calculator",
      "reason": "fill"
     }
    ],
@@ -2645,6 +2645,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/japan/",
+     "text": "Cost of living in Japan",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/peru/",
      "text": "Best time to visit Peru",
      "family": "weather.country-best-time",
@@ -2685,12 +2691,6 @@
      "text": "Best time to visit Türkiye",
      "family": "weather.country-best-time",
      "reason": "fill"
-    },
-    {
-     "href": "/en/best-time-to-visit/vietnam/",
-     "text": "Best time to visit Vietnam",
-     "family": "weather.country-best-time",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -2710,15 +2710,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Japan",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/japan/",
+     "kind": "cost",
+     "label": "Cost of living in Japan",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/japan/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "JP",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -3211,6 +3211,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/niederlande/",
+     "text": "Lebenshaltungskosten Niederlande",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/feiertage/oesterreich/",
      "text": "Österreich: Feiertage 2027",
      "family": "events.country-holidays",
@@ -3249,12 +3255,6 @@
     {
      "href": "/de/feiertage/niedersachsen/",
      "text": "Niedersachsen: Feiertage 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/feiertage/nordrhein-westfalen/",
-     "text": "Nordrhein-Westfalen: Feiertage 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }
@@ -3973,10 +3973,22 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/france/",
+     "text": "Coût de la vie en France",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/jours-feries/france/",
      "text": "France : jours fériés 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/augmentation-des-loyers/france/",
+     "text": "Augmentation des loyers 2025 : France",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/fr/salaires/italie/",
@@ -4007,18 +4019,6 @@
      "text": "Calculer son loyer maximum",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/ou-dormir/",
-     "text": "Ou dormir",
-     "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/salaires/roumanie/",
-     "text": "Salaire moyen Roumanie",
-     "family": "work.country-salaries",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -4205,10 +4205,22 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/deutschland/",
+     "text": "Lebenshaltungskosten Deutschland",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/feiertage/deutschland/",
      "text": "Deutschland: Feiertage 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/mietpreisentwicklung/deutschland/",
+     "text": "Mietpreisentwicklung in Deutschland 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/de/gehaelter/polen/",
@@ -4239,18 +4251,6 @@
      "text": "Ländervergleich",
      "family": "tools.cost-comparison",
      "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/wie-viel-miete-kann-ich-mir-leisten/",
-     "text": "Wie viel miete kann ich mir leisten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/australien/",
-     "text": "Lebenshaltungskosten Australien",
-     "family": "cost-of-living.country",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -4695,10 +4695,22 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/italia/",
+     "text": "Costo della vita in Italia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/giorni-festivi/italia/",
      "text": "Italia: giorni festivi 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/aumento-affitti/italia/",
+     "text": "Aumento degli affitti in Italia nel 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/it/stipendi/polonia/",
@@ -4729,18 +4741,6 @@
      "text": "Dove alloggiare",
      "family": "tools.matcher",
      "reason": "tools"
-    },
-    {
-     "href": "/it/strumenti/dove-trasferirsi-allestero/",
-     "text": "Dove trasferirsi all'estero",
-     "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/it/classifiche/paesi-dove-si-vive-con-poco/",
-     "text": "I paesi più economici in cui vivere",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -4927,10 +4927,22 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/espana/",
+     "text": "Coste de vida en España",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/dias-festivos/espana/",
      "text": "España: días festivos 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/subida-del-alquiler/espana/",
+     "text": "Subida del alquiler en España en 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/es/salarios/francia/",
@@ -4961,18 +4973,6 @@
      "text": "Calcular presupuesto de viaje",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/es/herramientas/donde-alojarse/",
-     "text": "Donde alojarse",
-     "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/es/subida-del-alquiler/espana/",
-     "text": "Subida del alquiler en España en 2025",
-     "family": "rents.country-inflation",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -5500,6 +5500,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/costa-rica/",
+     "text": "Cost of living in Costa Rica",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/croatia/",
      "text": "Best time to visit Croatia",
      "family": "weather.country-best-time",
@@ -5528,12 +5534,6 @@
      "text": "Best time to visit Japan",
      "family": "weather.country-best-time",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/cost-of-living/costa-rica/",
-     "text": "Cost of living in Costa Rica",
-     "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/en/tools/how-much-rent-can-i-afford/",
@@ -5777,6 +5777,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/iceland/",
+     "text": "Cost of living in Iceland",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/croatia/",
      "text": "Best time to visit Croatia",
      "family": "weather.country-best-time",
@@ -5815,12 +5821,6 @@
     {
      "href": "/en/best-time-to-visit/switzerland/",
      "text": "Best time to visit Switzerland",
-     "family": "weather.country-best-time",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/best-time-to-visit/thailand/",
-     "text": "Best time to visit Thailand",
      "family": "weather.country-best-time",
      "reason": "fill"
     }
@@ -6782,6 +6782,24 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/espana/",
+     "text": "Coste de vida en España",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/salarios/espana/",
+     "text": "Salario medio España",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/subida-del-alquiler/espana/",
+     "text": "Subida del alquiler en España en 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/dias-festivos/francia/",
      "text": "Francia: días festivos 2027",
      "family": "events.country-holidays",
@@ -6792,18 +6810,6 @@
      "text": "México: días festivos 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/es/salarios/espana/",
-     "text": "Salario medio España",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/es/subida-del-alquiler/espana/",
-     "text": "Subida del alquiler en España en 2025",
-     "family": "rents.country-inflation",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/es/herramientas/calcular-presupuesto-de-viaje/",
@@ -6820,12 +6826,6 @@
     {
      "href": "/es/dias-festivos/galicia/",
      "text": "Galicia: días festivos 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/dias-festivos/illes-balears/",
-     "text": "Illes Balears: días festivos 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }
@@ -7060,6 +7060,18 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/greece/",
+     "text": "Cost of living in Greece",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/greece/",
+     "text": "Average salary in Greece",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/croatia/",
      "text": "Best time to visit Croatia",
      "family": "weather.country-best-time",
@@ -7094,18 +7106,6 @@
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/salaries/greece/",
-     "text": "Average salary in Greece",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/best-time-to-visit/switzerland/",
-     "text": "Best time to visit Switzerland",
-     "family": "weather.country-best-time",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -7125,15 +7125,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Greece",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/greece/",
+     "kind": "cost",
+     "label": "Cost of living in Greece",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/greece/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "GR",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -7625,6 +7625,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/thailand/",
+     "text": "Lebenshaltungskosten Thailand",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/beste-reisezeit/vietnam/",
      "text": "Beste Reisezeit für Vietnam",
      "family": "weather.country-best-time",
@@ -7647,12 +7653,6 @@
      "text": "Beste Reisezeit für Mexiko",
      "family": "weather.country-best-time",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/thailand/",
-     "text": "Lebenshaltungskosten Thailand",
-     "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/de/rechner/laendervergleich/",
@@ -7690,15 +7690,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Datentarife für Thailand",
-     "note": "Netze, Abdeckung und was ein Tarif kostet.",
-     "href": "/de/esim/thailand/",
+     "kind": "cost",
+     "label": "Lebenshaltungskosten Thailand",
+     "note": "Das Preisniveau und der Warenkorb dahinter.",
+     "href": "/de/lebenshaltungskosten/thailand/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "TH",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -9103,6 +9103,18 @@
    },
    "links": [
     {
+     "href": "/es/deporte/correr-en-madrid/",
+     "text": "Correr en Madrid",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/deporte/rutas-de-senderismo-madrid/",
+     "text": "Senderismo en Madrid",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/zonas/nueva-york/",
      "text": "Barrios de Nueva York",
      "family": "neighbourhoods.city-where-to-stay",
@@ -9135,18 +9147,6 @@
     {
      "href": "/es/coste-de-vida/australia/",
      "text": "Coste de vida en Australia",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/coste-de-vida/espana/",
-     "text": "Coste de vida en España",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/coste-de-vida/estados-unidos/",
-     "text": "Coste de vida Estados Unidos",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -9388,6 +9388,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/thailand/",
+     "text": "Cost of living in Thailand",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/tuerkiye/",
      "text": "Best time to visit Türkiye",
      "family": "weather.country-best-time",
@@ -9416,12 +9422,6 @@
      "text": "Best time to visit Greece",
      "family": "weather.country-best-time",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/cost-of-living/thailand/",
-     "text": "Cost of living in Thailand",
-     "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/en/tools/how-much-rent-can-i-afford/",
@@ -9453,15 +9453,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Thailand",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/thailand/",
+     "kind": "cost",
+     "label": "Cost of living in Thailand",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/thailand/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "TH",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -9607,7 +9607,13 @@
      "href": "/nl/feestdagen/nederland/",
      "text": "Nederland: feestdagen 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/nl/huurverhoging/nederland/",
+     "text": "Huurverhoging in Nederland in 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/nl/salarissen/spanje/",
@@ -9643,12 +9649,6 @@
      "href": "/nl/sport/wandelen-in-amsterdam/",
      "text": "Wandelen in Amsterdam",
      "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/nl/stadsdelen/amsterdam/",
-     "text": "Wijken in Amsterdam",
-     "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
    ],
@@ -9883,6 +9883,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/switzerland/",
+     "text": "Cost of living in Switzerland",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/thailand/",
      "text": "Best time to visit Thailand",
      "family": "weather.country-best-time",
@@ -9923,12 +9929,6 @@
      "text": "Cost of living in Australia",
      "family": "cost-of-living.country",
      "reason": "fill"
-    },
-    {
-     "href": "/en/cost-of-living/canada/",
-     "text": "Cost of living in Canada",
-     "family": "cost-of-living.country",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -9948,15 +9948,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Switzerland",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/switzerland/",
+     "kind": "cost",
+     "label": "Cost of living in Switzerland",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/switzerland/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "CH",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -10894,6 +10894,18 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/italy/",
+     "text": "Cost of living in Italy",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/italy/",
+     "text": "Average salary in Italy",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/japan/",
      "text": "Best time to visit Japan",
      "family": "weather.country-best-time",
@@ -10928,18 +10940,6 @@
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/salaries/italy/",
-     "text": "Average salary in Italy",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/cost-of-living/italy/",
-     "text": "Cost of living in Italy",
-     "family": "cost-of-living.country",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -10959,15 +10959,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Italy",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/italy/",
+     "kind": "cost",
+     "label": "Cost of living in Italy",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/italy/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "IT",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -11460,6 +11460,18 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/portugal/",
+     "text": "Cost of living in Portugal",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/portugal/",
+     "text": "Average salary in Portugal",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/peru/",
      "text": "Best time to visit Peru",
      "family": "weather.country-best-time",
@@ -11494,18 +11506,6 @@
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/salaries/portugal/",
-     "text": "Average salary in Portugal",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/cost-of-living/canada/",
-     "text": "Cost of living in Canada",
-     "family": "cost-of-living.country",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -12038,6 +12038,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/vietnam/",
+     "text": "Cost of living in Vietnam",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/costa-rica/",
      "text": "Best time to visit Costa Rica",
      "family": "weather.country-best-time",
@@ -12066,12 +12072,6 @@
      "text": "Best time to visit Italy",
      "family": "weather.country-best-time",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/cost-of-living/vietnam/",
-     "text": "Cost of living in Vietnam",
-     "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/en/tools/how-much-rent-can-i-afford/",
@@ -12103,15 +12103,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Vietnam",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/vietnam/",
+     "kind": "cost",
+     "label": "Cost of living in Vietnam",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/vietnam/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "VN",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -12325,6 +12325,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/japan/",
+     "text": "Lebenshaltungskosten Japan",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/beste-reisezeit/mexiko/",
      "text": "Beste Reisezeit für Mexiko",
      "family": "weather.country-best-time",
@@ -12365,12 +12371,6 @@
      "text": "Bayern: Feiertage 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
-    },
-    {
-     "href": "/de/feiertage/berlin/",
-     "text": "Berlin: Feiertage 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -12390,15 +12390,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Datentarife für Japan",
-     "note": "Netze, Abdeckung und was ein Tarif kostet.",
-     "href": "/de/esim/japan/",
+     "kind": "cost",
+     "label": "Lebenshaltungskosten Japan",
+     "note": "Das Preisniveau und der Warenkorb dahinter.",
+     "href": "/de/lebenshaltungskosten/japan/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "JP",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -13462,6 +13462,24 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/italia/",
+     "text": "Costo della vita in Italia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/stipendi/italia/",
+     "text": "Stipendio medio Italia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/aumento-affitti/italia/",
+     "text": "Aumento degli affitti in Italia nel 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/giorni-festivi/svizzera/",
      "text": "Svizzera: giorni festivi 2027",
      "family": "events.country-holidays",
@@ -13472,18 +13490,6 @@
      "text": "Francia: giorni festivi 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/it/stipendi/italia/",
-     "text": "Stipendio medio Italia",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/it/aumento-affitti/italia/",
-     "text": "Aumento degli affitti in Italia nel 2025",
-     "family": "rents.country-inflation",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/it/strumenti/dove-alloggiare/",
@@ -13501,12 +13507,6 @@
      "href": "/it/quando-andare/vietnam/",
      "text": "Quando andare in Vietnam",
      "family": "weather.country-best-time",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/sport/bici-a-milano/",
-     "text": "Bici a Milano",
-     "family": "sport.city-season",
      "reason": "fill"
     }
    ],
@@ -14955,6 +14955,24 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/spain/",
+     "text": "Cost of living in Spain",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/spain/",
+     "text": "Average salary in Spain",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/public-holidays/spain/",
+     "text": "Spain: public holidays in 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/peru/",
      "text": "Best time to visit Peru",
      "family": "weather.country-best-time",
@@ -14983,24 +15001,6 @@
      "text": "Best time to visit Costa Rica",
      "family": "weather.country-best-time",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/public-holidays/spain/",
-     "text": "Spain: public holidays in 2027",
-     "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/en/tools/how-much-rent-can-i-afford/",
-     "text": "How much rent can I afford",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/en/salaries/spain/",
-     "text": "Average salary in Spain",
-     "family": "work.country-salaries",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -15020,15 +15020,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Spain",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/spain/",
+     "kind": "cost",
+     "label": "Cost of living in Spain",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/spain/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "ES",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -15626,16 +15626,16 @@
    },
    "links": [
     {
-     "href": "/nl/feestdagen/nederland/",
-     "text": "Nederland: feestdagen 2027",
-     "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
-    },
-    {
      "href": "/nl/salarissen/nederland/",
      "text": "Gemiddeld salaris Nederland",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/nl/feestdagen/nederland/",
+     "text": "Nederland: feestdagen 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
     },
     {
      "href": "/nl/tools/hoeveel-huur-kan-ik-betalen/",
@@ -16554,15 +16554,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Datentarife für Vietnam",
-     "note": "Netze, Abdeckung und was ein Tarif kostet.",
-     "href": "/de/esim/vietnam/",
+     "kind": "sibling",
+     "label": "Beste Reisezeit für Costa Rica",
+     "note": "Gleiche Daten, gleiche Methode, anderer Ort.",
+     "href": "/de/beste-reisezeit/costa-rica/",
      "position": "mid",
-     "ctaType": "esim",
-     "destination": "VN",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "ctaType": "weather",
+     "destination": "CR",
+     "destinationFamily": "weather.country-best-time",
+     "destinationSurface": "climate",
      "anchor": false
     },
     "secondary": {
@@ -17339,6 +17339,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/oesterreich/",
+     "text": "Lebenshaltungskosten Österreich",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/feiertage/schweiz/",
      "text": "Schweiz: Feiertage 2027",
      "family": "events.country-holidays",
@@ -17378,12 +17384,6 @@
      "href": "/de/feiertage/saarland/",
      "text": "Saarland: Feiertage 2027",
      "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/oesterreich/",
-     "text": "Lebenshaltungskosten Österreich",
-     "family": "cost-of-living.country",
      "reason": "fill"
     }
    ],
@@ -19144,16 +19144,22 @@
    },
    "links": [
     {
-     "href": "/fr/jours-feries/france/",
-     "text": "France : jours fériés 2027",
-     "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "href": "/fr/cout-de-la-vie/france/",
+     "text": "Coût de la vie en France",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
     },
     {
      "href": "/fr/salaires/france/",
      "text": "Salaire moyen France",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/jours-feries/france/",
+     "text": "France : jours fériés 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
     },
     {
      "href": "/fr/outils/calculer-son-loyer-maximum/",
@@ -19183,12 +19189,6 @@
      "href": "/fr/cout-de-la-vie/maurice/",
      "text": "Cout de la vie ile Maurice",
      "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/jours-feries/belgique/",
-     "text": "Belgique : jours fériés 2027",
-     "family": "events.country-holidays",
      "reason": "fill"
     }
    ],
@@ -19428,6 +19428,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/japon/",
+     "text": "Coût de la vie au Japon",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/quand-partir/mexique/",
      "text": "Quand partir au Mexique",
      "family": "weather.country-best-time",
@@ -19466,12 +19472,6 @@
     {
      "href": "/fr/salaires/danemark/",
      "text": "Salaire moyen Danemark",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/salaires/espagne/",
-     "text": "Salaire moyen Espagne",
      "family": "work.country-salaries",
      "reason": "fill"
     }
@@ -19707,6 +19707,18 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/croatia/",
+     "text": "Cost of living in Croatia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/croatia/",
+     "text": "Average salary in Croatia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/greece/",
      "text": "Best time to visit Greece",
      "family": "weather.country-best-time",
@@ -19741,18 +19753,6 @@
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/best-time-to-visit/portugal/",
-     "text": "Best time to visit Portugal",
-     "family": "weather.country-best-time",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/best-time-to-visit/spain/",
-     "text": "Best time to visit Spain",
-     "family": "weather.country-best-time",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -20330,15 +20330,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Datentarife für Mexiko",
-     "note": "Netze, Abdeckung und was ein Tarif kostet.",
-     "href": "/de/esim/mexiko/",
+     "kind": "sibling",
+     "label": "Beste Reisezeit für Thailand",
+     "note": "Gleiche Daten, gleiche Methode, anderer Ort.",
+     "href": "/de/beste-reisezeit/thailand/",
      "position": "mid",
-     "ctaType": "esim",
-     "destination": "MX",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "ctaType": "weather",
+     "destination": "TH",
+     "destinationFamily": "weather.country-best-time",
+     "destinationSurface": "climate",
      "anchor": false
     },
     "secondary": {
@@ -21403,6 +21403,12 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/tuerkiye/",
+     "text": "Cost of living in Turkey",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/best-time-to-visit/vietnam/",
      "text": "Best time to visit Vietnam",
      "family": "weather.country-best-time",
@@ -21443,12 +21449,6 @@
      "text": "Cost of living in Australia",
      "family": "cost-of-living.country",
      "reason": "fill"
-    },
-    {
-     "href": "/en/cost-of-living/canada/",
-     "text": "Cost of living in Canada",
-     "family": "cost-of-living.country",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -21468,15 +21468,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Türkiye",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/turkey/",
+     "kind": "cost",
+     "label": "Cost of living in Turkey",
+     "note": "The price level and the basket behind it.",
+     "href": "/en/cost-of-living/tuerkiye/",
      "position": "mid",
-     "ctaType": "esim",
+     "ctaType": "cost-of-living",
      "destination": "TR",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -21635,10 +21635,16 @@
    },
    "links": [
     {
+     "href": "/pl/koszty-zycia/polska/",
+     "text": "Koszty życia w Polsce",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/dni-wolne-od-pracy/polska/",
      "text": "Polska: dni wolne od pracy 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/pl/wynagrodzenia/szwecja/",
@@ -21675,12 +21681,6 @@
      "text": "Koszt przeprowadzki",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/pl/dni-wolne-od-pracy/niemcy/",
-     "text": "Niemcy: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -22284,6 +22284,18 @@
    },
    "links": [
     {
+     "href": "/es/deporte/correr-en-barcelona/",
+     "text": "Correr en Barcelona",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/deporte/senderismo-barcelona/",
+     "text": "Senderismo en Barcelona",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/zonas/londres/",
      "text": "Barrios de Londres",
      "family": "neighbourhoods.city-where-to-stay",
@@ -22316,18 +22328,6 @@
     {
      "href": "/es/coste-de-vida/australia/",
      "text": "Coste de vida en Australia",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/deporte/senderismo-barcelona/",
-     "text": "Senderismo en Barcelona",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/coste-de-vida/estados-unidos/",
-     "text": "Coste de vida Estados Unidos",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -23328,6 +23328,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/italien/",
+     "text": "Lebenshaltungskosten Italien",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/feiertage/niederlande/",
      "text": "Niederlande: Feiertage 2027",
      "family": "events.country-holidays",
@@ -23366,12 +23372,6 @@
     {
      "href": "/de/feiertage/niedersachsen/",
      "text": "Niedersachsen: Feiertage 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/feiertage/nordrhein-westfalen/",
-     "text": "Nordrhein-Westfalen: Feiertage 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }
@@ -23814,6 +23814,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/schweiz/",
+     "text": "Lebenshaltungskosten Schweiz",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/feiertage/deutschland/",
      "text": "Deutschland: Feiertage 2027",
      "family": "events.country-holidays",
@@ -23853,12 +23859,6 @@
      "href": "/de/feiertage/thueringen/",
      "text": "Thüringen: Feiertage 2027",
      "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/gehaelter/daenemark/",
-     "text": "Durchschnittsgehalt Dänemark",
-     "family": "work.country-salaries",
      "reason": "fill"
     }
    ],
@@ -26425,7 +26425,7 @@
      "href": "/en/best-time-to-visit/thailand/",
      "text": "Best time to visit Thailand",
      "family": "weather.country-best-time",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/vietnam/",
@@ -26488,7 +26488,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Thailand",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/thailand/",
      "position": "mid",
      "ctaType": "weather",
@@ -28464,15 +28464,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Canada",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/canada/",
+     "kind": "sibling",
+     "label": "Cost of living in China",
+     "note": "Same data, same method, different place.",
+     "href": "/en/cost-of-living/china/",
      "position": "mid",
-     "ctaType": "esim",
-     "destination": "CA",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "ctaType": "cost-of-living",
+     "destination": "CN",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -28657,6 +28657,12 @@
    },
    "links": [
     {
+     "href": "/pl/klimat/wroclaw/",
+     "text": "Klimat: Wrocław, miesiąc po miesiącu",
+     "family": "weather.city-month",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/dzielnice-miasta/gdansk/",
      "text": "Dzielnice w mieście Gdańsk",
      "family": "neighbourhoods.city-where-to-stay",
@@ -28695,12 +28701,6 @@
     {
      "href": "/pl/koszty-zycia/australia/",
      "text": "Koszty życia w Australii",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/pl/koszty-zycia/tajlandia/",
-     "text": "Koszty życia w Tajlandii",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -28859,7 +28859,7 @@
      "href": "/en/best-time-to-visit/costa-rica/",
      "text": "Best time to visit Costa Rica",
      "family": "weather.country-best-time",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/sweden/",
@@ -28922,7 +28922,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Costa Rica",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/costa-rica/",
      "position": "mid",
      "ctaType": "weather",
@@ -31101,6 +31101,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/portugal/",
+     "text": "Coût de la vie au Portugal",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/luxembourg/",
      "text": "Salaire moyen Luxembourg",
      "family": "work.country-salaries",
@@ -31139,12 +31145,6 @@
     {
      "href": "/fr/sport/courir-a-lyon/",
      "text": "Courir à Lyon",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/sport/courir-a-paris/",
-     "text": "Courir à Paris",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -31877,7 +31877,19 @@
      "href": "/de/gehaelter/deutschland/",
      "text": "Durchschnittsgehalt Deutschland",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/feiertage/deutschland/",
+     "text": "Deutschland: Feiertage 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/mietpreisentwicklung/deutschland/",
+     "text": "Mietpreisentwicklung in Deutschland 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/de/lebenshaltungskosten/thailand/",
@@ -31908,18 +31920,6 @@
      "text": "Umzugskosten rechner",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/de/mietpreisentwicklung/deutschland/",
-     "text": "Mietpreisentwicklung in Deutschland 2025",
-     "family": "rents.country-inflation",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/rechner/wo-uebernachten/",
-     "text": "Wo übernachten",
-     "family": "tools.matcher",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -33734,7 +33734,7 @@
      "href": "/en/best-time-to-visit/vietnam/",
      "text": "Best time to visit Vietnam",
      "family": "weather.country-best-time",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/australia/",
@@ -33797,7 +33797,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Vietnam",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/vietnam/",
      "position": "mid",
      "ctaType": "weather",
@@ -36056,6 +36056,24 @@
    },
    "links": [
     {
+     "href": "/en/sport/cycling-in-new-york/",
+     "text": "Cycling in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/hiking-near-new-york/",
+     "text": "Hiking in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/running-in-new-york/",
+     "text": "Running in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/where-to-stay/paris/",
      "text": "Where to stay in Paris",
      "family": "neighbourhoods.city-where-to-stay",
@@ -36084,24 +36102,6 @@
      "text": "Where to stay in Barcelona",
      "family": "neighbourhoods.city-where-to-stay",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/where-to-stay/chicago/",
-     "text": "Where to stay in Chicago",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/tools/how-much-rent-can-i-afford/",
-     "text": "How much rent can I afford",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/en/best-time-to-visit/costa-rica/",
-     "text": "Best time to visit Costa Rica",
-     "family": "weather.country-best-time",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -39920,6 +39920,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/allemagne/",
+     "text": "Coût de la vie en Allemagne",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/danemark/",
      "text": "Salaire moyen Danemark",
      "family": "work.country-salaries",
@@ -39958,12 +39964,6 @@
     {
      "href": "/fr/salaires/luxembourg/",
      "text": "Salaire moyen Luxembourg",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/salaires/pologne/",
-     "text": "Salaire moyen Pologne",
      "family": "work.country-salaries",
      "reason": "fill"
     }
@@ -40295,6 +40295,12 @@
    },
    "links": [
     {
+     "href": "/ja/seikatsuhi/germany/",
+     "text": "ドイツの生活費",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/ja/holidays/france/",
      "text": "フランスの祝日2027年",
      "family": "events.country-holidays",
@@ -40333,12 +40339,6 @@
     {
      "href": "/ja/sport/hiking-sapporo/",
      "text": "札幌のハイキング",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/ja/sport/hiking-tokyo/",
-     "text": "東京のハイキング",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -40669,16 +40669,22 @@
    },
    "links": [
     {
-     "href": "/pl/dni-wolne-od-pracy/polska/",
-     "text": "Polska: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "sibling-entities"
+     "href": "/pl/koszty-zycia/niemcy/",
+     "text": "Koszty życia w Niemczech",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
     },
     {
      "href": "/pl/wynagrodzenia/niemcy/",
      "text": "Zarobki w Niemczech",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/pl/dni-wolne-od-pracy/polska/",
+     "text": "Polska: dni wolne od pracy 2027",
+     "family": "events.country-holidays",
+     "reason": "sibling-entities"
     },
     {
      "href": "/pl/kalkulatory/gdzie-sie-zatrzymac/",
@@ -40708,12 +40714,6 @@
      "href": "/pl/dzielnice-miasta/wroclaw/",
      "text": "Dzielnice w mieście Wrocław",
      "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
-    },
-    {
-     "href": "/pl/kalkulatory/koszt-przeprowadzki/",
-     "text": "Koszt przeprowadzki",
-     "family": "tools.calculator",
      "reason": "fill"
     }
    ],
@@ -42037,6 +42037,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/espagne/",
+     "text": "Coût de la vie en Espagne",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/france/",
      "text": "Salaire moyen France",
      "family": "work.country-salaries",
@@ -42075,12 +42081,6 @@
     {
      "href": "/fr/salaires/portugal/",
      "text": "Salaire moyen Portugal",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/salaires/roumanie/",
-     "text": "Salaire moyen Roumanie",
      "family": "work.country-salaries",
      "reason": "fill"
     }
@@ -46017,7 +46017,7 @@
      "href": "/fr/jours-feries/luxembourg/",
      "text": "Luxembourg : jours fériés 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/fr/salaires/pologne/",
@@ -46246,6 +46246,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/pologne/",
+     "text": "Coût de la vie en Pologne",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/luxembourg/",
      "text": "Salaire moyen Luxembourg",
      "family": "work.country-salaries",
@@ -46284,12 +46290,6 @@
     {
      "href": "/fr/sport/courir-a-lyon/",
      "text": "Courir à Lyon",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/sport/courir-a-paris/",
-     "text": "Courir à Paris",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -47826,6 +47826,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/italie/",
+     "text": "Coût de la vie en Italie",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/luxembourg/",
      "text": "Salaire moyen Luxembourg",
      "family": "work.country-salaries",
@@ -47864,12 +47870,6 @@
     {
      "href": "/fr/sport/courir-a-lyon/",
      "text": "Courir à Lyon",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/sport/courir-a-paris/",
-     "text": "Courir à Paris",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -48058,6 +48058,12 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/germania/",
+     "text": "Costo della vita in Germania",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/stipendi/italia/",
      "text": "Stipendio medio Italia",
      "family": "work.country-salaries",
@@ -48098,12 +48104,6 @@
      "text": "I paesi più economici in cui vivere",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/it/zone/londra/",
-     "text": "Quartieri di Londra",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -48290,6 +48290,12 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/polonia/",
+     "text": "Costo della vita in Polonia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/stipendi/romania/",
      "text": "Stipendio medio Romania",
      "family": "work.country-salaries",
@@ -48330,12 +48336,6 @@
      "text": "I paesi più economici in cui vivere",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/it/zone/londra/",
-     "text": "Quartieri di Londra",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -48510,6 +48510,12 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/romania/",
+     "text": "Costo della vita in Romania",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/stipendi/spagna/",
      "text": "Stipendio medio Spagna",
      "family": "work.country-salaries",
@@ -48550,12 +48556,6 @@
      "text": "I paesi più economici in cui vivere",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/it/zone/londra/",
-     "text": "Quartieri di Londra",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -49796,6 +49796,24 @@
    },
    "links": [
     {
+     "href": "/nl/sport/fietsen-in-amsterdam/",
+     "text": "Fietsen in Amsterdam",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/nl/sport/hardlopen-in-amsterdam/",
+     "text": "Hardlopen in Amsterdam",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/nl/sport/wandelen-in-amsterdam/",
+     "text": "Wandelen in Amsterdam",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/nl/stadsdelen/barcelona/",
      "text": "Wijken in Barcelona",
      "family": "neighbourhoods.city-where-to-stay",
@@ -49823,24 +49841,6 @@
      "href": "/nl/tools/naar-welk-land-emigreren/",
      "text": "Naar welk land emigreren",
      "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/nl/tools/waar-overnachten/",
-     "text": "Waar overnachten",
-     "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/nl/feestdagen/belgie/",
-     "text": "België: feestdagen 2027",
-     "family": "events.country-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/nl/feestdagen/duitsland/",
-     "text": "Duitsland: feestdagen 2027",
-     "family": "events.country-holidays",
      "reason": "fill"
     }
    ],
@@ -50284,7 +50284,7 @@
      "href": "/de/beste-reisezeit/thailand/",
      "text": "Beste Reisezeit für Thailand",
      "family": "weather.country-best-time",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/de/lebenshaltungskosten/vereinigte-staaten/",
@@ -50347,7 +50347,7 @@
     "primary": {
      "kind": "season",
      "label": "Beste Reisezeit für Thailand",
-     "note": "Monat für Monat, aus dreißig Jahren Normalwerten.",
+     "note": "Monat für Monat, aus zwanzig Jahren Normalwerten.",
      "href": "/de/beste-reisezeit/thailand/",
      "position": "mid",
      "ctaType": "weather",
@@ -50643,6 +50643,12 @@
    },
    "links": [
     {
+     "href": "/ja/seikatsuhi/france/",
+     "text": "フランスの生活費",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/ja/holidays/germany/",
      "text": "ドイツの祝日2027年",
      "family": "events.country-holidays",
@@ -50681,12 +50687,6 @@
     {
      "href": "/ja/sport/hiking-sapporo/",
      "text": "札幌のハイキング",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/ja/sport/hiking-tokyo/",
-     "text": "東京のハイキング",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -50874,6 +50874,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/polen/",
+     "text": "Lebenshaltungskosten Polen",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/gehaelter/spanien/",
      "text": "Durchschnittsgehalt Spanien",
      "family": "work.country-salaries",
@@ -50912,12 +50918,6 @@
     {
      "href": "/de/lebenshaltungskosten/australien/",
      "text": "Lebenshaltungskosten Australien",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/deutschland/",
-     "text": "Lebenshaltungskosten Deutschland",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -51094,6 +51094,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/roumanie/",
+     "text": "Coût de la vie en Roumanie",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/allemagne/",
      "text": "Salaire moyen Allemagne",
      "family": "work.country-salaries",
@@ -51132,12 +51138,6 @@
     {
      "href": "/fr/sport/courir-a-lyon/",
      "text": "Courir à Lyon",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/sport/courir-a-paris/",
-     "text": "Courir à Paris",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -51326,6 +51326,12 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/spagna/",
+     "text": "Costo della vita in Spagna",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/stipendi/austria/",
      "text": "Stipendio medio Austria",
      "family": "work.country-salaries",
@@ -51366,12 +51372,6 @@
      "text": "I paesi più economici in cui vivere",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/it/zone/londra/",
-     "text": "Quartieri di Londra",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -51558,10 +51558,16 @@
    },
    "links": [
     {
+     "href": "/pl/koszty-zycia/niemcy/",
+     "text": "Koszty życia w Niemczech",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/dni-wolne-od-pracy/niemcy/",
      "text": "Niemcy: dni wolne od pracy 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/pl/wynagrodzenia/polska/",
@@ -51598,12 +51604,6 @@
      "text": "Koszt przeprowadzki",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/pl/dni-wolne-od-pracy/polska/",
-     "text": "Polska: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -53741,20 +53741,20 @@
    },
    "links": [
     {
-     "href": "/ja/sport/running-osaka/",
-     "text": "大阪のランニング",
+     "href": "/ja/sport/cycling-tokyo/",
+     "text": "東京のサイクリング",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/ja/sport/running-tokyo/",
      "text": "東京のランニング",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
-     "href": "/ja/sport/cycling-tokyo/",
-     "text": "東京のサイクリング",
+     "href": "/ja/sport/running-osaka/",
+     "text": "大阪のランニング",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -53971,6 +53971,12 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/alemania/",
+     "text": "Coste de vida en Alemania",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/salarios/espana/",
      "text": "Salario medio España",
      "family": "work.country-salaries",
@@ -54010,12 +54016,6 @@
      "href": "/es/subida-del-alquiler/espana/",
      "text": "Subida del alquiler en España en 2025",
      "family": "rents.country-inflation",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/zonas/barcelona/",
-     "text": "Barrios de Barcelona",
-     "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
    ],
@@ -54352,6 +54352,18 @@
    },
    "links": [
     {
+     "href": "/fr/sport/courir-a-paris/",
+     "text": "Courir à Paris",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/sport/velo-a-paris/",
+     "text": "Vélo à Paris",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/ou-loger/barcelone/",
      "text": "Quartiers de Barcelone",
      "family": "neighbourhoods.city-where-to-stay",
@@ -54385,18 +54397,6 @@
      "href": "/fr/outils/ou-sexpatrier/",
      "text": "Ou s'expatrier",
      "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/quand-partir/costa-rica/",
-     "text": "Quand partir au Costa Rica",
-     "family": "weather.country-best-time",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/quand-partir/japon/",
-     "text": "Quand partir au Japon",
-     "family": "weather.country-best-time",
      "reason": "fill"
     }
    ],
@@ -54639,10 +54639,16 @@
    },
    "links": [
     {
+     "href": "/es/zonas/barcelona/",
+     "text": "Barrios de Barcelona",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/deporte/correr-en-barcelona/",
      "text": "Correr en Barcelona",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/es/deporte/correr-en-madrid/",
@@ -54677,12 +54683,6 @@
     {
      "href": "/es/dias-festivos/canarias/",
      "text": "Canarias: días festivos 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/dias-festivos/cantabria/",
-     "text": "Cantabria: días festivos 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }
@@ -54853,6 +54853,12 @@
    },
    "links": [
     {
+     "href": "/fr/cout-de-la-vie/danemark/",
+     "text": "Coût de la vie au Danemark",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/salaires/espagne/",
      "text": "Salaire moyen Espagne",
      "family": "work.country-salaries",
@@ -54891,12 +54897,6 @@
     {
      "href": "/fr/salaires/pologne/",
      "text": "Salaire moyen Pologne",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/salaires/portugal/",
-     "text": "Salaire moyen Portugal",
      "family": "work.country-salaries",
      "reason": "fill"
     }
@@ -55069,6 +55069,12 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/danimarca/",
+     "text": "Costo della vita in Danimarca",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/stipendi/francia/",
      "text": "Stipendio medio Francia",
      "family": "work.country-salaries",
@@ -55109,12 +55115,6 @@
      "text": "I paesi più economici in cui vivere",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/it/stipendi/romania/",
-     "text": "Stipendio medio Romania",
-     "family": "work.country-salaries",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -55929,26 +55929,26 @@
    },
    "links": [
     {
+     "href": "/ja/sport/hiking-tokyo/",
+     "text": "東京のハイキング",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/ja/sport/running-tokyo/",
+     "text": "東京のランニング",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/ja/sport/hiking-sapporo/",
      "text": "札幌のハイキング",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
     {
-     "href": "/ja/sport/hiking-tokyo/",
-     "text": "東京のハイキング",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
      "href": "/ja/sport/running-osaka/",
      "text": "大阪のランニング",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/ja/sport/running-tokyo/",
-     "text": "東京のランニング",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -56155,7 +56155,7 @@
      "href": "/it/giorni-festivi/francia/",
      "text": "Francia: giorni festivi 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/it/stipendi/germania/",
@@ -60323,13 +60323,13 @@
      "href": "/it/sport/bici-a-milano/",
      "text": "Bici a Milano",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/it/sport/correre-a-milano/",
      "text": "Correre a Milano",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/it/sport/correre-a-roma/",
@@ -60742,6 +60742,12 @@
    },
    "links": [
     {
+     "href": "/pl/koszty-zycia/czechy/",
+     "text": "Koszty życia w Czechach",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/wynagrodzenia/dania/",
      "text": "Zarobki w Danii",
      "family": "work.country-salaries",
@@ -60780,12 +60786,6 @@
     {
      "href": "/pl/dni-wolne-od-pracy/niemcy/",
      "text": "Niemcy: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/pl/dni-wolne-od-pracy/polska/",
-     "text": "Polska: dni wolne od pracy 2027",
      "family": "events.country-holidays",
      "reason": "fill"
     }
@@ -60946,6 +60946,12 @@
    },
    "links": [
     {
+     "href": "/pl/koszty-zycia/szwecja/",
+     "text": "Koszty życia w Szwecji",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/wynagrodzenia/czechy/",
      "text": "Zarobki w Czechach",
      "family": "work.country-salaries",
@@ -60984,12 +60990,6 @@
     {
      "href": "/pl/dni-wolne-od-pracy/niemcy/",
      "text": "Niemcy: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/pl/dni-wolne-od-pracy/polska/",
-     "text": "Polska: dni wolne od pracy 2027",
      "family": "events.country-holidays",
      "reason": "fill"
     }
@@ -61178,6 +61178,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/spanien/",
+     "text": "Lebenshaltungskosten Spanien",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/gehaelter/tschechien/",
      "text": "Durchschnittsgehalt Tschechien",
      "family": "work.country-salaries",
@@ -61216,12 +61222,6 @@
     {
      "href": "/de/lebenshaltungskosten/australien/",
      "text": "Lebenshaltungskosten Australien",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/deutschland/",
-     "text": "Lebenshaltungskosten Deutschland",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -61954,6 +61954,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/tschechien/",
+     "text": "Lebenshaltungskosten Tschechien",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/gehaelter/daenemark/",
      "text": "Durchschnittsgehalt Dänemark",
      "family": "work.country-salaries",
@@ -61992,12 +61998,6 @@
     {
      "href": "/de/lebenshaltungskosten/australien/",
      "text": "Lebenshaltungskosten Australien",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/tschechien/",
-     "text": "Lebenshaltungskosten Tschechien",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -62170,6 +62170,12 @@
    },
    "links": [
     {
+     "href": "/pl/koszty-zycia/dania/",
+     "text": "Koszty życia w Danii",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/wynagrodzenia/niemcy/",
      "text": "Zarobki w Niemczech",
      "family": "work.country-salaries",
@@ -62208,12 +62214,6 @@
     {
      "href": "/pl/dni-wolne-od-pracy/niemcy/",
      "text": "Niemcy: dni wolne od pracy 2027",
-     "family": "events.country-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/pl/dni-wolne-od-pracy/polska/",
-     "text": "Polska: dni wolne od pracy 2027",
      "family": "events.country-holidays",
      "reason": "fill"
     }
@@ -62631,15 +62631,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Datentarife für die Vereinigten Staaten",
-     "note": "Netze, Abdeckung und was ein Tarif kostet.",
-     "href": "/de/esim/usa/",
+     "kind": "sibling",
+     "label": "Lebenshaltungskosten Zypern",
+     "note": "Gleiche Daten, gleiche Methode, anderer Ort.",
+     "href": "/de/lebenshaltungskosten/zypern/",
      "position": "mid",
-     "ctaType": "esim",
-     "destination": "US",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "ctaType": "cost-of-living",
+     "destination": "CY",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -63891,6 +63891,12 @@
    },
    "links": [
     {
+     "href": "/de/lebenshaltungskosten/daenemark/",
+     "text": "Lebenshaltungskosten Dänemark",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/gehaelter/deutschland/",
      "text": "Durchschnittsgehalt Deutschland",
      "family": "work.country-salaries",
@@ -63929,12 +63935,6 @@
     {
      "href": "/de/lebenshaltungskosten/australien/",
      "text": "Lebenshaltungskosten Australien",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/lebenshaltungskosten/deutschland/",
-     "text": "Lebenshaltungskosten Deutschland",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -64115,10 +64115,16 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/francia/",
+     "text": "Coste de vida en Francia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/dias-festivos/francia/",
      "text": "Francia: días festivos 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/es/salarios/italia/",
@@ -64155,12 +64161,6 @@
      "text": "Donde alojarse",
      "family": "tools.matcher",
      "reason": "tools"
-    },
-    {
-     "href": "/es/subida-del-alquiler/espana/",
-     "text": "Subida del alquiler en España en 2025",
-     "family": "rents.country-inflation",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -64405,6 +64405,18 @@
    },
    "links": [
     {
+     "href": "/es/zonas/madrid/",
+     "text": "Barrios de Madrid",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/deporte/correr-en-madrid/",
+     "text": "Correr en Madrid",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/deporte/senderismo-barcelona/",
      "text": "Senderismo en Barcelona",
      "family": "sport.city-season",
@@ -64413,12 +64425,6 @@
     {
      "href": "/es/deporte/correr-en-barcelona/",
      "text": "Correr en Barcelona",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/es/deporte/correr-en-madrid/",
-     "text": "Correr en Madrid",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -64443,12 +64449,6 @@
     {
      "href": "/es/dias-festivos/canarias/",
      "text": "Canarias: días festivos 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/dias-festivos/cantabria/",
-     "text": "Cantabria: días festivos 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }
@@ -64697,16 +64697,22 @@
    },
    "links": [
     {
-     "href": "/pt/feriados/mexico/",
-     "text": "México: feriados 2027",
-     "family": "events.country-holidays",
-     "reason": "sibling-entities"
+     "href": "/pt/custo-de-vida/portugal/",
+     "text": "Custo de vida em Portugal",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
     },
     {
      "href": "/pt/salarios/portugal/",
      "text": "Salario medio Portugal",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/pt/feriados/mexico/",
+     "text": "México: feriados 2027",
+     "family": "events.country-holidays",
+     "reason": "sibling-entities"
     },
     {
      "href": "/pt/ferramentas/melhor-pais-para-morar/",
@@ -64735,12 +64741,6 @@
     {
      "href": "/pt/onde-ficar/londres/",
      "text": "Bairros de Londres",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
-    },
-    {
-     "href": "/pt/onde-ficar/nova-york/",
-     "text": "Bairros de Nova York",
      "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
@@ -65855,6 +65855,18 @@
    },
    "links": [
     {
+     "href": "/it/clima/roma/",
+     "text": "Clima a Roma, mese per mese",
+     "family": "weather.city-month",
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/sport/correre-a-roma/",
+     "text": "Correre a Roma",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/sport/trekking-vicino-milano/",
      "text": "Trekking a Milano",
      "family": "sport.city-season",
@@ -65873,12 +65885,6 @@
      "reason": "sibling-entities"
     },
     {
-     "href": "/it/sport/correre-a-roma/",
-     "text": "Correre a Roma",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
      "href": "/it/strumenti/dove-alloggiare/",
      "text": "Dove alloggiare",
      "family": "tools.matcher",
@@ -65893,12 +65899,6 @@
     {
      "href": "/it/stipendi/austria/",
      "text": "Stipendio medio Austria",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/stipendi/danimarca/",
-     "text": "Stipendio medio Danimarca",
      "family": "work.country-salaries",
      "reason": "fill"
     }
@@ -69377,10 +69377,16 @@
    },
    "links": [
     {
+     "href": "/pt/custo-de-vida/portugal/",
+     "text": "Custo de vida em Portugal",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/pt/feriados/portugal/",
      "text": "Portugal: feriados 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/pt/ferramentas/melhor-pais-para-morar/",
@@ -69416,12 +69422,6 @@
      "href": "/pt/feriados/mexico/",
      "text": "México: feriados 2027",
      "family": "events.country-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/pt/ferramentas/quanto-custa-morar-fora/",
-     "text": "Quanto custa morar fora",
-     "family": "tools.calculator",
      "reason": "fill"
     }
    ],
@@ -69671,6 +69671,12 @@
    },
    "links": [
     {
+     "href": "/en/sport/running-in-san-francisco/",
+     "text": "Running in San Francisco",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/running-in-miami/",
      "text": "Running in Miami",
      "family": "sport.city-season",
@@ -69679,12 +69685,6 @@
     {
      "href": "/en/sport/running-in-new-york/",
      "text": "Running in New York",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/running-in-san-francisco/",
-     "text": "Running in San Francisco",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -71297,22 +71297,22 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/espana/",
+     "text": "Coste de vida en España",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/salarios/espana/",
      "text": "Salario medio España",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/es/dias-festivos/espana/",
      "text": "España: días festivos 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
-    },
-    {
-     "href": "/es/coste-de-vida/espana/",
-     "text": "Coste de vida en España",
-     "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/es/herramientas/calcular-presupuesto-de-viaje/",
@@ -71611,16 +71611,22 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/italia/",
+     "text": "Costo della vita in Italia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/stipendi/italia/",
      "text": "Stipendio medio Italia",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/it/giorni-festivi/italia/",
      "text": "Italia: giorni festivi 2027",
      "family": "events.country-holidays",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/it/strumenti/dove-alloggiare/",
@@ -71649,12 +71655,6 @@
     {
      "href": "/it/costo-della-vita/australia/",
      "text": "Costo della vita in Australia",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/costo-della-vita/cina/",
-     "text": "Costo della vita in Cina",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -71836,6 +71836,12 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/italia/",
+     "text": "Coste de vida en Italia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/salarios/polonia/",
      "text": "Salario medio Polonia",
      "family": "work.country-salaries",
@@ -71875,12 +71881,6 @@
      "href": "/es/subida-del-alquiler/espana/",
      "text": "Subida del alquiler en España en 2025",
      "family": "rents.country-inflation",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/zonas/barcelona/",
-     "text": "Barrios de Barcelona",
-     "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
    ],
@@ -72067,6 +72067,12 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/polonia/",
+     "text": "Coste de vida en Polonia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/salarios/alemania/",
      "text": "Salario medio Alemania",
      "family": "work.country-salaries",
@@ -72106,12 +72112,6 @@
      "href": "/es/subida-del-alquiler/espana/",
      "text": "Subida del alquiler en España en 2025",
      "family": "rents.country-inflation",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/zonas/barcelona/",
-     "text": "Barrios de Barcelona",
-     "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
    ],
@@ -72299,6 +72299,12 @@
    },
    "links": [
     {
+     "href": "/nl/kosten-van-levensonderhoud/spanje/",
+     "text": "Levensonderhoud Spanje",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/nl/salarissen/nederland/",
      "text": "Gemiddeld salaris Nederland",
      "family": "work.country-salaries",
@@ -72337,12 +72343,6 @@
     {
      "href": "/nl/stadsdelen/amsterdam/",
      "text": "Wijken in Amsterdam",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
-    },
-    {
-     "href": "/nl/stadsdelen/barcelona/",
-     "text": "Wijken in Barcelona",
      "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
@@ -72589,28 +72589,28 @@
    },
    "links": [
     {
+     "href": "/nl/stadsdelen/amsterdam/",
+     "text": "Wijken in Amsterdam",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
      "href": "/nl/sport/fietsen-in-amsterdam/",
      "text": "Fietsen in Amsterdam",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/nl/sport/hardlopen-in-amsterdam/",
      "text": "Hardlopen in Amsterdam",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/nl/tools/hoeveel-huur-kan-ik-betalen/",
      "text": "Hoeveel huur kan ik betalen",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/nl/stadsdelen/amsterdam/",
-     "text": "Wijken in Amsterdam",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     },
     {
      "href": "/nl/stadsdelen/barcelona/",
@@ -72904,15 +72904,27 @@
    },
    "links": [
     {
-     "href": "/de/feiertage/hessen/",
-     "text": "Hessen: Feiertage 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "same-entity-other-family"
+     "href": "/de/lebenshaltungskosten/deutschland/",
+     "text": "Lebenshaltungskosten Deutschland",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
     },
     {
      "href": "/de/gehaelter/deutschland/",
      "text": "Durchschnittsgehalt Deutschland",
      "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/feiertage/deutschland/",
+     "text": "Deutschland: Feiertage 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
+     "href": "/de/feiertage/hessen/",
+     "text": "Hessen: Feiertage 2027",
+     "family": "events.subdivision-holidays",
      "reason": "same-entity-other-family"
     },
     {
@@ -72937,18 +72949,6 @@
      "href": "/de/rechner/wo-uebernachten/",
      "text": "Wo übernachten",
      "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/rechner/wohin-auswandern/",
-     "text": "Wohin auswandern",
-     "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/de/stadtteile/berlin/",
-     "text": "Stadtteile in Berlin",
-     "family": "neighbourhoods.city-where-to-stay",
      "reason": "fill"
     }
    ],
@@ -73625,6 +73625,12 @@
    },
    "links": [
     {
+     "href": "/it/costo-della-vita/svizzera/",
+     "text": "Costo della vita in Svizzera",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/giorni-festivi/francia/",
      "text": "Francia: giorni festivi 2027",
      "family": "events.country-holidays",
@@ -73663,12 +73669,6 @@
     {
      "href": "/it/sport/correre-a-roma/",
      "text": "Correre a Roma",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/sport/escursioni-vicino-roma/",
-     "text": "Trekking a Roma",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -74159,6 +74159,12 @@
    },
    "links": [
     {
+     "href": "/fr/meteo/nice/",
+     "text": "Météo à Nice, mois par mois",
+     "family": "weather.city-month",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/sport/randonnee-pres-de-lyon/",
      "text": "Randonnée à Lyon",
      "family": "sport.city-season",
@@ -74197,12 +74203,6 @@
     {
      "href": "/fr/cout-de-la-vie/albanie/",
      "text": "Cout de la vie Albanie",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/cout-de-la-vie/australie/",
-     "text": "Cout de la vie en Australie",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -76956,28 +76956,28 @@
    },
    "links": [
     {
+     "href": "/nl/stadsdelen/amsterdam/",
+     "text": "Wijken in Amsterdam",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
      "href": "/nl/sport/hardlopen-in-amsterdam/",
      "text": "Hardlopen in Amsterdam",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/nl/sport/wandelen-in-amsterdam/",
      "text": "Wandelen in Amsterdam",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/nl/tools/hoeveel-huur-kan-ik-betalen/",
      "text": "Hoeveel huur kan ik betalen",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/nl/stadsdelen/amsterdam/",
-     "text": "Wijken in Amsterdam",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     },
     {
      "href": "/nl/stadsdelen/barcelona/",
@@ -77330,6 +77330,18 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/germany/",
+     "text": "Cost of living in Germany",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/germany/",
+     "text": "Average salary in Germany",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/public-holidays/south-africa/",
      "text": "South Africa: public holidays in 2027",
      "family": "events.country-holidays",
@@ -77348,12 +77360,6 @@
      "reason": "tools"
     },
     {
-     "href": "/en/salaries/germany/",
-     "text": "Average salary in Germany",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
      "href": "/en/sport/hiking-near-new-york/",
      "text": "Hiking in New York",
      "family": "sport.city-season",
@@ -77368,12 +77374,6 @@
     {
      "href": "/en/sport/running-in-miami/",
      "text": "Running in Miami",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/sport/running-in-new-york/",
-     "text": "Running in New York",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -80911,7 +80911,19 @@
      "href": "/es/salarios/espana/",
      "text": "Salario medio España",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/dias-festivos/espana/",
+     "text": "España: días festivos 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/subida-del-alquiler/espana/",
+     "text": "Subida del alquiler en España en 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
     },
     {
      "href": "/es/coste-de-vida/estados-unidos/",
@@ -80940,18 +80952,6 @@
     {
      "href": "/es/deporte/correr-en-barcelona/",
      "text": "Correr en Barcelona",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/deporte/correr-en-madrid/",
-     "text": "Correr en Madrid",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/deporte/rutas-de-senderismo-madrid/",
-     "text": "Senderismo en Madrid",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -81198,6 +81198,12 @@
    },
    "links": [
     {
+     "href": "/fr/sport/randonnee-pres-de-lyon/",
+     "text": "Randonnée à Lyon",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/sport/courir-a-paris/",
      "text": "Courir à Paris",
      "family": "sport.city-season",
@@ -81206,12 +81212,6 @@
     {
      "href": "/fr/sport/randonnee-nice/",
      "text": "Randonnée à Nice",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/fr/sport/randonnee-pres-de-lyon/",
-     "text": "Randonnée à Lyon",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -84794,6 +84794,24 @@
    },
    "links": [
     {
+     "href": "/en/where-to-stay/new-york/",
+     "text": "Where to stay in New York",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/cycling-in-new-york/",
+     "text": "Cycling in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/hiking-near-new-york/",
+     "text": "Hiking in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/running-in-san-francisco/",
      "text": "Running in San Francisco",
      "family": "sport.city-season",
@@ -84802,18 +84820,6 @@
     {
      "href": "/en/sport/swimming-in-miami/",
      "text": "Swimming in Miami",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/cycling-in-new-york/",
-     "text": "Cycling in New York",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/hiking-near-new-york/",
-     "text": "Hiking in New York",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -84834,12 +84840,6 @@
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/where-should-i-stay/",
-     "text": "Where should I stay",
-     "family": "tools.matcher",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -85368,17 +85368,17 @@
      "href": "/ja/sport/cycling-tokyo/",
      "text": "東京のサイクリング",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/ja/sport/hiking-sapporo/",
-     "text": "札幌のハイキング",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/ja/sport/hiking-tokyo/",
      "text": "東京のハイキング",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/ja/sport/hiking-sapporo/",
+     "text": "札幌のハイキング",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -86365,6 +86365,24 @@
    },
    "links": [
     {
+     "href": "/en/cost-of-living/spain/",
+     "text": "Cost of living in Spain",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/salaries/spain/",
+     "text": "Average salary in Spain",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/spain/",
+     "text": "Best time to visit Spain",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/public-holidays/germany/",
      "text": "Germany: public holidays in 2027",
      "family": "events.country-holidays",
@@ -86375,12 +86393,6 @@
      "text": "South Africa: public holidays in 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/best-time-to-visit/spain/",
-     "text": "Best time to visit Spain",
-     "family": "weather.country-best-time",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/en/tools/how-much-rent-can-i-afford/",
@@ -86397,18 +86409,6 @@
     {
      "href": "/en/sport/hiking-near-new-york/",
      "text": "Hiking in New York",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/sport/hiking-near-san-francisco/",
-     "text": "Hiking in San Francisco",
-     "family": "sport.city-season",
-     "reason": "fill"
-    },
-    {
-     "href": "/en/sport/running-in-miami/",
-     "text": "Running in Miami",
      "family": "sport.city-season",
      "reason": "fill"
     }
@@ -86431,7 +86431,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Spain",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/spain/",
      "position": "mid",
      "ctaType": "weather",
@@ -86951,6 +86951,18 @@
    },
    "links": [
     {
+     "href": "/es/coste-de-vida/francia/",
+     "text": "Coste de vida en Francia",
+     "family": "cost-of-living.country",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/salarios/francia/",
+     "text": "Salario medio Francia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/dias-festivos/mexico/",
      "text": "México: días festivos 2027",
      "family": "events.country-holidays",
@@ -86961,12 +86973,6 @@
      "text": "España: días festivos 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/es/salarios/francia/",
-     "text": "Salario medio Francia",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/es/herramientas/calcular-presupuesto-de-viaje/",
@@ -86990,12 +86996,6 @@
      "href": "/es/dias-festivos/region-de-murcia/",
      "text": "Región de Murcia: días festivos 2027",
      "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/herramientas/donde-alojarse/",
-     "text": "Donde alojarse",
-     "family": "tools.matcher",
      "reason": "fill"
     }
    ],
@@ -87313,6 +87313,12 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/francia/",
+     "text": "Stipendio medio Francia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/giorni-festivi/italia/",
      "text": "Italia: giorni festivi 2027",
      "family": "events.country-holidays",
@@ -87323,12 +87329,6 @@
      "text": "Svizzera: giorni festivi 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/it/stipendi/francia/",
-     "text": "Stipendio medio Francia",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/it/strumenti/dove-alloggiare/",
@@ -87862,6 +87862,12 @@
    },
    "links": [
     {
+     "href": "/ja/tenki/sapporo/",
+     "text": "札幌の天気、月ごとの平年値",
+     "family": "weather.city-month",
+     "reason": "same-place"
+    },
+    {
      "href": "/ja/sport/hiking-tokyo/",
      "text": "東京のハイキング",
      "family": "sport.city-season",
@@ -87900,12 +87906,6 @@
     {
      "href": "/ja/holidays/france/",
      "text": "フランスの祝日2027年",
-     "family": "events.country-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/ja/holidays/germany/",
-     "text": "ドイツの祝日2027年",
      "family": "events.country-holidays",
      "reason": "fill"
     }
@@ -88140,6 +88140,12 @@
    },
    "links": [
     {
+     "href": "/en/sport/running-in-miami/",
+     "text": "Running in Miami",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/cycling-in-new-york/",
      "text": "Cycling in New York",
      "family": "sport.city-season",
@@ -88154,12 +88160,6 @@
     {
      "href": "/en/sport/hiking-near-san-francisco/",
      "text": "Hiking in San Francisco",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/running-in-miami/",
-     "text": "Running in Miami",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -88441,14 +88441,20 @@
    },
    "links": [
     {
-     "href": "/fr/sport/courir-a-lyon/",
-     "text": "Courir à Lyon",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "href": "/fr/ou-loger/paris/",
+     "text": "Quartiers de Paris",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
     },
     {
      "href": "/fr/sport/courir-a-paris/",
      "text": "Courir à Paris",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/sport/courir-a-lyon/",
+     "text": "Courir à Lyon",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -88479,12 +88485,6 @@
     {
      "href": "/fr/cout-de-la-vie/albanie/",
      "text": "Cout de la vie Albanie",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/cout-de-la-vie/australie/",
-     "text": "Cout de la vie en Australie",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -88718,6 +88718,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/luxembourg/",
+     "text": "Salaire moyen Luxembourg",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/jours-feries/belgique/",
      "text": "Belgique : jours fériés 2027",
      "family": "events.country-holidays",
@@ -88728,12 +88734,6 @@
      "text": "France : jours fériés 2027",
      "family": "events.country-holidays",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/fr/salaires/luxembourg/",
-     "text": "Salaire moyen Luxembourg",
-     "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
     },
     {
      "href": "/fr/outils/calculer-son-loyer-maximum/",
@@ -89430,14 +89430,14 @@
    },
    "links": [
     {
-     "href": "/fr/sport/velo-a-paris/",
-     "text": "Vélo à Paris",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
      "href": "/fr/sport/courir-a-lyon/",
      "text": "Courir à Lyon",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/sport/velo-a-paris/",
+     "text": "Vélo à Paris",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -89718,6 +89718,18 @@
    },
    "links": [
     {
+     "href": "/it/sport/bici-a-milano/",
+     "text": "Bici a Milano",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/sport/trekking-vicino-milano/",
+     "text": "Trekking a Milano",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/sport/correre-a-roma/",
      "text": "Correre a Roma",
      "family": "sport.city-season",
@@ -89726,18 +89738,6 @@
     {
      "href": "/it/sport/escursioni-vicino-roma/",
      "text": "Trekking a Roma",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/it/sport/trekking-vicino-milano/",
-     "text": "Trekking a Milano",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/it/sport/bici-a-milano/",
-     "text": "Bici a Milano",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -93602,6 +93602,12 @@
    },
    "links": [
     {
+     "href": "/en/sport/swimming-in-miami/",
+     "text": "Swimming in Miami",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/running-in-new-york/",
      "text": "Running in New York",
      "family": "sport.city-season",
@@ -93610,12 +93616,6 @@
     {
      "href": "/en/sport/running-in-san-francisco/",
      "text": "Running in San Francisco",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/swimming-in-miami/",
-     "text": "Swimming in Miami",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -93894,6 +93894,12 @@
    },
    "links": [
     {
+     "href": "/en/sport/hiking-near-san-francisco/",
+     "text": "Hiking in San Francisco",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/swimming-in-miami/",
      "text": "Swimming in Miami",
      "family": "sport.city-season",
@@ -93908,12 +93914,6 @@
     {
      "href": "/en/sport/hiking-near-new-york/",
      "text": "Hiking in New York",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/hiking-near-san-francisco/",
-     "text": "Hiking in San Francisco",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -95289,6 +95289,18 @@
    },
    "links": [
     {
+     "href": "/fr/ou-loger/paris/",
+     "text": "Quartiers de Paris",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/sport/velo-a-paris/",
+     "text": "Vélo à Paris",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/sport/randonnee-nice/",
      "text": "Randonnée à Nice",
      "family": "sport.city-season",
@@ -95297,12 +95309,6 @@
     {
      "href": "/fr/sport/randonnee-pres-de-lyon/",
      "text": "Randonnée à Lyon",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/fr/sport/velo-a-paris/",
-     "text": "Vélo à Paris",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -95327,12 +95333,6 @@
     {
      "href": "/fr/cout-de-la-vie/albanie/",
      "text": "Cout de la vie Albanie",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/fr/cout-de-la-vie/australie/",
-     "text": "Cout de la vie en Australie",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -95773,10 +95773,16 @@
    },
    "links": [
     {
+     "href": "/es/zonas/madrid/",
+     "text": "Barrios de Madrid",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/deporte/rutas-de-senderismo-madrid/",
      "text": "Senderismo en Madrid",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/es/deporte/senderismo-barcelona/",
@@ -95811,12 +95817,6 @@
     {
      "href": "/es/dias-festivos/canarias/",
      "text": "Canarias: días festivos 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/dias-festivos/cantabria/",
-     "text": "Cantabria: días festivos 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }
@@ -96061,10 +96061,16 @@
    },
    "links": [
     {
+     "href": "/it/clima/roma/",
+     "text": "Clima a Roma, mese per mese",
+     "family": "weather.city-month",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/sport/escursioni-vicino-roma/",
      "text": "Trekking a Roma",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
     },
     {
      "href": "/it/sport/trekking-vicino-milano/",
@@ -96099,12 +96105,6 @@
     {
      "href": "/it/stipendi/austria/",
      "text": "Stipendio medio Austria",
-     "family": "work.country-salaries",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/stipendi/danimarca/",
-     "text": "Stipendio medio Danimarca",
      "family": "work.country-salaries",
      "reason": "fill"
     }
@@ -96366,7 +96366,13 @@
      "href": "/it/sport/correre-a-milano/",
      "text": "Correre a Milano",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/sport/trekking-vicino-milano/",
+     "text": "Trekking a Milano",
+     "family": "sport.city-season",
+     "reason": "same-place"
     },
     {
      "href": "/it/sport/correre-a-roma/",
@@ -96377,12 +96383,6 @@
     {
      "href": "/it/sport/escursioni-vicino-roma/",
      "text": "Trekking a Roma",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/it/sport/trekking-vicino-milano/",
-     "text": "Trekking a Milano",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -103592,10 +103592,22 @@
    },
    "links": [
     {
+     "href": "/en/where-to-stay/new-york/",
+     "text": "Where to stay in New York",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/hiking-near-new-york/",
      "text": "Hiking in New York",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/running-in-new-york/",
+     "text": "Running in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
     },
     {
      "href": "/en/sport/hiking-near-san-francisco/",
@@ -103606,12 +103618,6 @@
     {
      "href": "/en/sport/running-in-miami/",
      "text": "Running in Miami",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/running-in-new-york/",
-     "text": "Running in New York",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -103632,12 +103638,6 @@
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/where-should-i-stay/",
-     "text": "Where should I stay",
-     "family": "tools.matcher",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -107185,28 +107185,28 @@
    },
    "links": [
     {
-     "href": "/nl/sport/wandelen-in-amsterdam/",
-     "text": "Wandelen in Amsterdam",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "href": "/nl/stadsdelen/amsterdam/",
+     "text": "Wijken in Amsterdam",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
     },
     {
      "href": "/nl/sport/fietsen-in-amsterdam/",
      "text": "Fietsen in Amsterdam",
      "family": "sport.city-season",
-     "reason": "sibling-entities"
+     "reason": "same-place"
+    },
+    {
+     "href": "/nl/sport/wandelen-in-amsterdam/",
+     "text": "Wandelen in Amsterdam",
+     "family": "sport.city-season",
+     "reason": "same-place"
     },
     {
      "href": "/nl/tools/hoeveel-huur-kan-ik-betalen/",
      "text": "Hoeveel huur kan ik betalen",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/nl/stadsdelen/amsterdam/",
-     "text": "Wijken in Amsterdam",
-     "family": "neighbourhoods.city-where-to-stay",
-     "reason": "fill"
     },
     {
      "href": "/nl/stadsdelen/barcelona/",
@@ -109080,6 +109080,24 @@
    },
    "links": [
     {
+     "href": "/en/where-to-stay/new-york/",
+     "text": "Where to stay in New York",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/cycling-in-new-york/",
+     "text": "Cycling in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/sport/running-in-new-york/",
+     "text": "Running in New York",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/sport/hiking-near-san-francisco/",
      "text": "Hiking in San Francisco",
      "family": "sport.city-season",
@@ -109088,12 +109106,6 @@
     {
      "href": "/en/sport/running-in-miami/",
      "text": "Running in Miami",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/en/sport/running-in-new-york/",
-     "text": "Running in New York",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -109110,22 +109122,10 @@
      "reason": "sibling-entities"
     },
     {
-     "href": "/en/sport/cycling-in-new-york/",
-     "text": "Cycling in New York",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
      "href": "/en/tools/how-much-rent-can-i-afford/",
      "text": "How much rent can I afford",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/where-should-i-stay/",
-     "text": "Where should I stay",
-     "family": "tools.matcher",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -109368,6 +109368,18 @@
    },
    "links": [
     {
+     "href": "/es/zonas/barcelona/",
+     "text": "Barrios de Barcelona",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/deporte/senderismo-barcelona/",
+     "text": "Senderismo en Barcelona",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/deporte/correr-en-madrid/",
      "text": "Correr en Madrid",
      "family": "sport.city-season",
@@ -109376,12 +109388,6 @@
     {
      "href": "/es/deporte/rutas-de-senderismo-madrid/",
      "text": "Senderismo en Madrid",
-     "family": "sport.city-season",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/es/deporte/senderismo-barcelona/",
-     "text": "Senderismo en Barcelona",
      "family": "sport.city-season",
      "reason": "sibling-entities"
     },
@@ -109406,12 +109412,6 @@
     {
      "href": "/es/dias-festivos/canarias/",
      "text": "Canarias: días festivos 2027",
-     "family": "events.subdivision-holidays",
-     "reason": "fill"
-    },
-    {
-     "href": "/es/dias-festivos/cantabria/",
-     "text": "Cantabria: días festivos 2027",
      "family": "events.subdivision-holidays",
      "reason": "fill"
     }

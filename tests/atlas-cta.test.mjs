@@ -148,18 +148,10 @@ test('nothing promises what Livdar cannot do', () => {
   assert.deepEqual(missingCtaCopy(), [], 'a call to action kind has no copy in some language');
   assert.equal(ctaLanguages().length, 9);
 
-  // The eSIM call to action appears only where that destination is published in
-  // that locale, which is nineteen countries in English, sixteen in German and
-  // none in the other seven.
-  const locales = new Set();
-  for (const p of pages) for (const c of both(p)) if (c.kind === 'esim') locales.add(p.locale);
-  assert.deepEqual([...locales].sort(), ['de', 'en'], 'an eSIM call to action appeared in a locale with no eSIM market');
-  for (const p of pages) {
-    for (const c of both(p)) {
-      if (c.kind !== 'esim') continue;
-      assert.ok(esim.published.get(p.locale + '|' + p.entity), p.path + ' offers an eSIM page that locale never published');
-    }
-  }
+  // The eSIM pages stay for the people who hold a plan, but nothing sends a new reader
+  // there: LIVDAR does not sell that product any more.
+  for (const [family, chain] of Object.entries(CHAINS)) assert.ok(![...chain.primary, ...chain.secondary].includes('esim'), family + ' offers the eSIM pages');
+  for (const p of pages) for (const c of both(p)) assert.notEqual(c.kind, 'esim', p.path + ' offers the retired eSIM');
 });
 
 test('every family says where it sends a reader, and a new one still works', () => {

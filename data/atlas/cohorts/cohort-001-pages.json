@@ -6658,6 +6658,12 @@
    },
    "links": [
     {
+     "href": "/en/best-time-to-visit/japan/",
+     "text": "Best time to visit Japan",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/cost-of-living/malta/",
      "text": "Cost of living in Malta",
      "family": "cost-of-living.country",
@@ -6698,12 +6704,6 @@
      "text": "Salary calculator",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/travel-budget-calculator/",
-     "text": "Travel budget calculator",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -6724,7 +6724,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Japan",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/japan/",
      "position": "mid",
      "ctaType": "weather",
@@ -6968,6 +6968,18 @@
    },
    "links": [
     {
+     "href": "/pt/salarios/portugal/",
+     "text": "Salario medio Portugal",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/pt/feriados/portugal/",
+     "text": "Portugal: feriados 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/pt/custo-de-vida/reino-unido/",
      "text": "Custo de vida na Inglaterra",
      "family": "cost-of-living.country",
@@ -7002,18 +7014,6 @@
      "text": "Os países mais baratos para viver",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/pt/ferramentas/melhor-pais-para-morar/",
-     "text": "Melhor pais para morar",
-     "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/pt/ferramentas/calculadora-de-salario/",
-     "text": "Calculadora de salario",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -7275,6 +7275,12 @@
    },
    "links": [
     {
+     "href": "/en/best-time-to-visit/switzerland/",
+     "text": "Best time to visit Switzerland",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/cost-of-living/tuerkiye/",
      "text": "Cost of living in Turkey",
      "family": "cost-of-living.country",
@@ -7315,12 +7321,6 @@
      "text": "Where should I stay",
      "family": "tools.matcher",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/how-much-rent-can-i-afford/",
-     "text": "How much rent can I afford",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -7342,7 +7342,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Switzerland",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/switzerland/",
      "position": "mid",
      "ctaType": "weather",
@@ -7585,7 +7585,19 @@
      "href": "/en/salaries/spain/",
      "text": "Average salary in Spain",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/spain/",
+     "text": "Best time to visit Spain",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/public-holidays/spain/",
+     "text": "Spain: public holidays in 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/sweden/",
@@ -7616,18 +7628,6 @@
      "text": "Cheapest countries in Europe",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-to-live-in/",
-     "text": "Cheapest countries to live in",
-     "family": "rankings.index",
-     "reason": "rankings"
-    },
-    {
-     "href": "/en/tools/travel-budget-calculator/",
-     "text": "Travel budget calculator",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -8384,7 +8384,7 @@
      "href": "/en/salaries/ireland/",
      "text": "Average salary in Ireland",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/italy/",
@@ -8695,7 +8695,13 @@
      "href": "/en/salaries/portugal/",
      "text": "Average salary in Portugal",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/portugal/",
+     "text": "Best time to visit Portugal",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/spain/",
@@ -8732,12 +8738,6 @@
      "text": "Cheapest countries to live in",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/en/tools/salary-calculator/",
-     "text": "Salary calculator",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -9002,7 +9002,13 @@
      "href": "/en/salaries/italy/",
      "text": "Average salary in Italy",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/italy/",
+     "text": "Best time to visit Italy",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/japan/",
@@ -9039,12 +9045,6 @@
      "text": "Cheapest countries to live in",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/en/tools/compare-cities/",
-     "text": "Compare cities",
-     "family": "tools.cost-comparison",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -9549,7 +9549,13 @@
      "href": "/en/cost-of-living/italy/",
      "text": "Cost of living in Italy",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/italy/",
+     "text": "Best time to visit Italy",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/luxembourg/",
@@ -9586,12 +9592,6 @@
      "text": "Cost of living calculator",
      "family": "tools.cost-calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-in-europe/",
-     "text": "Cheapest countries in Europe",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -9769,7 +9769,19 @@
      "href": "/en/cost-of-living/spain/",
      "text": "Cost of living in Spain",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/spain/",
+     "text": "Best time to visit Spain",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/public-holidays/spain/",
+     "text": "Spain: public holidays in 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/sweden/",
@@ -9800,18 +9812,6 @@
      "text": "Compare cities",
      "family": "tools.cost-comparison",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/cost-of-living-calculator/",
-     "text": "Cost of living calculator",
-     "family": "tools.cost-calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-in-europe/",
-     "text": "Cheapest countries in Europe",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -13763,7 +13763,13 @@
      "href": "/en/salaries/greece/",
      "text": "Average salary in Greece",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/greece/",
+     "text": "Best time to visit Greece",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/iceland/",
@@ -13800,12 +13806,6 @@
      "text": "Cheapest countries to live in",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/en/tools/where-should-i-live/",
-     "text": "Where should I live",
-     "family": "tools.matcher",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -14844,7 +14844,7 @@
      "href": "/en/salaries/france/",
      "text": "Average salary in France",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/germany/",
@@ -16980,7 +16980,7 @@
      "href": "/en/cost-of-living/france/",
      "text": "Cost of living in France",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/germany/",
@@ -17283,7 +17283,13 @@
      "href": "/en/salaries/germany/",
      "text": "Average salary in Germany",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/public-holidays/germany/",
+     "text": "Germany: public holidays in 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/greece/",
@@ -17320,12 +17326,6 @@
      "text": "Cheapest countries to live in",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/en/tools/compare-cities/",
-     "text": "Compare cities",
-     "family": "tools.cost-comparison",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -17571,6 +17571,12 @@
    },
    "links": [
     {
+     "href": "/en/best-time-to-visit/iceland/",
+     "text": "Best time to visit Iceland",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/cost-of-living/ireland/",
      "text": "Cost of living in Ireland",
      "family": "cost-of-living.country",
@@ -17611,12 +17617,6 @@
      "text": "Cost of living comparison",
      "family": "tools.cost-comparison",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/cost-of-moving-abroad/",
-     "text": "Cost of moving abroad",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -17638,7 +17638,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Iceland",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/iceland/",
      "position": "mid",
      "ctaType": "weather",
@@ -17915,15 +17915,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Data plans for Albania",
-     "note": "Coverage, networks and what a plan would cost.",
-     "href": "/en/esim/albania/",
+     "kind": "sibling",
+     "label": "Cost of living in Australia",
+     "note": "Same data, same method, different place.",
+     "href": "/en/cost-of-living/australia/",
      "position": "mid",
-     "ctaType": "esim",
-     "destination": "AL",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "ctaType": "cost-of-living",
+     "destination": "AU",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -18152,7 +18152,13 @@
      "href": "/en/salaries/croatia/",
      "text": "Average salary in Croatia",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/croatia/",
+     "text": "Best time to visit Croatia",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/cyprus/",
@@ -18189,12 +18195,6 @@
      "text": "Cheapest countries to live in",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/en/tools/compare-cities/",
-     "text": "Compare cities",
-     "family": "tools.cost-comparison",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -18463,7 +18463,7 @@
      "href": "/en/salaries/malta/",
      "text": "Average salary in Malta",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/netherlands/",
@@ -18766,7 +18766,7 @@
      "href": "/en/salaries/sweden/",
      "text": "Average salary in Sweden",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/switzerland/",
@@ -19405,6 +19405,12 @@
    },
    "links": [
     {
+     "href": "/en/best-time-to-visit/tuerkiye/",
+     "text": "Best time to visit Türkiye",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/en/cost-of-living/albania/",
      "text": "Cost of living in Albania",
      "family": "cost-of-living.country",
@@ -19445,12 +19451,6 @@
      "text": "Where should I stay",
      "family": "tools.matcher",
      "reason": "tools"
-    },
-    {
-     "href": "/en/tools/how-much-rent-can-i-afford/",
-     "text": "How much rent can I afford",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -19472,7 +19472,7 @@
     "primary": {
      "kind": "season",
      "label": "Best time to visit Türkiye",
-     "note": "Month by month, from thirty years of normals.",
+     "note": "Month by month, from twenty years of normals.",
      "href": "/en/best-time-to-visit/tuerkiye/",
      "position": "mid",
      "ctaType": "weather",
@@ -20631,7 +20631,13 @@
      "href": "/en/cost-of-living/germany/",
      "text": "Cost of living in Germany",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/public-holidays/germany/",
+     "text": "Germany: public holidays in 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/greece/",
@@ -20668,12 +20674,6 @@
      "text": "Cost of living calculator",
      "family": "tools.cost-calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-in-europe/",
-     "text": "Cheapest countries in Europe",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -21761,7 +21761,7 @@
      "href": "/en/salaries/denmark/",
      "text": "Average salary in Denmark",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/puerto-rico/",
@@ -22065,6 +22065,12 @@
    },
    "links": [
     {
+     "href": "/de/feiertage/schweiz/",
+     "text": "Schweiz: Feiertage 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/australien/",
      "text": "Lebenshaltungskosten Australien",
      "family": "cost-of-living.country",
@@ -22103,12 +22109,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -22359,7 +22359,7 @@
      "href": "/en/salaries/cyprus/",
      "text": "Average salary in Cyprus",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/denmark/",
@@ -22662,7 +22662,7 @@
      "href": "/en/salaries/poland/",
      "text": "Average salary in Poland",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/portugal/",
@@ -22882,7 +22882,13 @@
      "href": "/en/cost-of-living/greece/",
      "text": "Cost of living in Greece",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/greece/",
+     "text": "Best time to visit Greece",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/hungary/",
@@ -22919,12 +22925,6 @@
      "text": "Cost of living calculator",
      "family": "tools.cost-calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-in-europe/",
-     "text": "Cheapest countries in Europe",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -23102,7 +23102,7 @@
      "href": "/en/cost-of-living/poland/",
      "text": "Cost of living in Poland",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/portugal/",
@@ -23712,7 +23712,7 @@
      "href": "/en/salaries/netherlands/",
      "text": "Average salary in the Netherlands",
      "family": "work.country-salaries",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/cost-of-living/norway/",
@@ -24016,6 +24016,24 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/italia/",
+     "text": "Stipendio medio Italia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/giorni-festivi/italia/",
+     "text": "Italia: giorni festivi 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
+     "href": "/it/aumento-affitti/italia/",
+     "text": "Aumento degli affitti in Italia nel 2025",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/malta/",
      "text": "Costo della vita a Malta",
      "family": "cost-of-living.country",
@@ -24044,24 +24062,6 @@
      "text": "Calcolo stipendio",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/it/strumenti/confronto-costo-della-vita/",
-     "text": "Confronto costo della vita",
-     "family": "tools.cost-comparison",
-     "reason": "tools"
-    },
-    {
-     "href": "/it/costo-della-vita/romania/",
-     "text": "Costo della vita in Romania",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/costo-della-vita/spagna/",
-     "text": "Costo della vita in Spagna",
-     "family": "cost-of-living.country",
-     "reason": "fill"
     }
    ],
    "sections": [
@@ -25536,7 +25536,7 @@
      "href": "/en/cost-of-living/denmark/",
      "text": "Cost of living in Denmark",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/estonia/",
@@ -25744,7 +25744,7 @@
      "href": "/en/cost-of-living/sweden/",
      "text": "Cost of living in Sweden",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/austria/",
@@ -26048,6 +26048,12 @@
    },
    "links": [
     {
+     "href": "/de/gehaelter/daenemark/",
+     "text": "Durchschnittsgehalt Dänemark",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/australien/",
      "text": "Lebenshaltungskosten Australien",
      "family": "cost-of-living.country",
@@ -26086,12 +26092,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -27849,7 +27849,7 @@
      "href": "/en/cost-of-living/ireland/",
      "text": "Cost of living in Ireland",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/italy/",
@@ -28069,7 +28069,13 @@
      "href": "/en/cost-of-living/portugal/",
      "text": "Cost of living in Portugal",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/portugal/",
+     "text": "Best time to visit Portugal",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/romania/",
@@ -28106,12 +28112,6 @@
      "text": "Cost of living calculator",
      "family": "tools.cost-calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-in-europe/",
-     "text": "Cheapest countries in Europe",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -29246,6 +29246,12 @@
    },
    "links": [
     {
+     "href": "/de/feiertage/italien/",
+     "text": "Italien: Feiertage 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/thailand/",
      "text": "Lebenshaltungskosten Thailand",
      "family": "cost-of-living.country",
@@ -29284,12 +29290,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -29860,6 +29860,12 @@
    },
    "links": [
     {
+     "href": "/it/giorni-festivi/svizzera/",
+     "text": "Svizzera: giorni festivi 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/turchia/",
      "text": "Costo della vita in Turchia",
      "family": "cost-of-living.country",
@@ -29899,12 +29905,6 @@
      "href": "/it/strumenti/dove-vivere/",
      "text": "Dove vivere",
      "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/strumenti/preventivo-trasloco/",
-     "text": "Preventivo trasloco",
-     "family": "tools.calculator",
      "reason": "fill"
     }
    ],
@@ -30699,6 +30699,12 @@
    },
    "links": [
     {
+     "href": "/de/beste-reisezeit/japan/",
+     "text": "Beste Reisezeit für Japan",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/kroatien/",
      "text": "Lebenshaltungskosten Kroatien",
      "family": "cost-of-living.country",
@@ -30739,12 +30745,6 @@
      "text": "Auswandern kosten",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -30765,7 +30765,7 @@
     "primary": {
      "kind": "season",
      "label": "Beste Reisezeit für Japan",
-     "note": "Monat für Monat, aus dreißig Jahren Normalwerten.",
+     "note": "Monat für Monat, aus zwanzig Jahren Normalwerten.",
      "href": "/de/beste-reisezeit/japan/",
      "position": "mid",
      "ctaType": "weather",
@@ -31225,6 +31225,12 @@
    },
    "links": [
     {
+     "href": "/de/gehaelter/spanien/",
+     "text": "Durchschnittsgehalt Spanien",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/tschechien/",
      "text": "Lebenshaltungskosten Tschechien",
      "family": "cost-of-living.country",
@@ -31264,12 +31270,6 @@
      "href": "/de/rechner/wohin-auswandern/",
      "text": "Wohin auswandern",
      "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/lebenshaltungskosten-vergleich/",
-     "text": "Lebenshaltungskosten vergleich",
-     "family": "tools.cost-comparison",
      "reason": "tools"
     }
    ],
@@ -32441,6 +32441,12 @@
    },
    "links": [
     {
+     "href": "/de/gehaelter/polen/",
+     "text": "Durchschnittsgehalt Polen",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/portugal/",
      "text": "Lebenshaltungskosten Portugal",
      "family": "cost-of-living.country",
@@ -32479,12 +32485,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -32809,15 +32809,15 @@
    ],
    "cta": {
     "primary": {
-     "kind": "esim",
-     "label": "Datentarife für die Türkei",
-     "note": "Netze, Abdeckung und was ein Tarif kostet.",
-     "href": "/de/esim/tuerkei/",
+     "kind": "sibling",
+     "label": "Lebenshaltungskosten Ungarn",
+     "note": "Gleiche Daten, gleiche Methode, anderer Ort.",
+     "href": "/de/lebenshaltungskosten/ungarn/",
      "position": "mid",
-     "ctaType": "esim",
-     "destination": "TR",
-     "destinationFamily": "esim.destination",
-     "destinationSurface": "esim",
+     "ctaType": "cost-of-living",
+     "destination": "HU",
+     "destinationFamily": "cost-of-living.country",
+     "destinationSurface": "move",
      "anchor": false
     },
     "secondary": {
@@ -32969,6 +32969,12 @@
    },
    "links": [
     {
+     "href": "/fr/quand-partir/japon/",
+     "text": "Quand partir au Japon",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/allemagne/",
      "text": "Coût de la vie en Allemagne",
      "family": "cost-of-living.country",
@@ -33009,12 +33015,6 @@
      "text": "Budget voyage",
      "family": "tools.calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -33035,7 +33035,7 @@
     "primary": {
      "kind": "season",
      "label": "Quand partir au Japon",
-     "note": "Mois par mois, sur trente ans de normales.",
+     "note": "Mois par mois, sur vingt ans de normales.",
      "href": "/fr/quand-partir/japon/",
      "position": "mid",
      "ctaType": "weather",
@@ -33271,6 +33271,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/pologne/",
+     "text": "Salaire moyen Pologne",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/portugal/",
      "text": "Coût de la vie au Portugal",
      "family": "cost-of-living.country",
@@ -33309,12 +33315,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -33574,6 +33574,12 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/germania/",
+     "text": "Stipendio medio Germania",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/giappone/",
      "text": "Costo della vita in Giappone",
      "family": "cost-of-living.country",
@@ -33612,12 +33618,6 @@
     {
      "href": "/it/costo-della-vita/malta/",
      "text": "Costo della vita a Malta",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/costo-della-vita/norvegia/",
-     "text": "Costo della vita in Norvegia",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -33881,6 +33881,12 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/danimarca/",
+     "text": "Stipendio medio Danimarca",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/germania/",
      "text": "Costo della vita in Germania",
      "family": "cost-of-living.country",
@@ -33919,12 +33925,6 @@
     {
      "href": "/it/costo-della-vita/italia/",
      "text": "Costo della vita in Italia",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/costo-della-vita/malta/",
-     "text": "Costo della vita a Malta",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -34487,6 +34487,12 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/polonia/",
+     "text": "Stipendio medio Polonia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/portogallo/",
      "text": "Costo della vita in Portogallo",
      "family": "cost-of-living.country",
@@ -34525,12 +34531,6 @@
     {
      "href": "/it/costo-della-vita/svizzera/",
      "text": "Costo della vita in Svizzera",
-     "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/costo-della-vita/turchia/",
-     "text": "Costo della vita in Turchia",
      "family": "cost-of-living.country",
      "reason": "fill"
     }
@@ -45721,7 +45721,13 @@
      "href": "/en/cost-of-living/croatia/",
      "text": "Cost of living in Croatia",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
+    },
+    {
+     "href": "/en/best-time-to-visit/croatia/",
+     "text": "Best time to visit Croatia",
+     "family": "weather.country-best-time",
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/cyprus/",
@@ -45758,12 +45764,6 @@
      "text": "Cost of living calculator",
      "family": "tools.cost-calculator",
      "reason": "tools"
-    },
-    {
-     "href": "/en/rankings/cheapest-countries-in-europe/",
-     "text": "Cheapest countries in Europe",
-     "family": "rankings.index",
-     "reason": "rankings"
     }
    ],
    "sections": [
@@ -49325,6 +49325,12 @@
    },
    "links": [
     {
+     "href": "/de/feiertage/niederlande/",
+     "text": "Niederlande: Feiertage 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/norwegen/",
      "text": "Lebenshaltungskosten Norwegen",
      "family": "cost-of-living.country",
@@ -49363,12 +49369,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -50840,6 +50840,18 @@
    },
    "links": [
     {
+     "href": "/pl/wynagrodzenia/polska/",
+     "text": "Średnie zarobki w Polsce",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/pl/dni-wolne-od-pracy/polska/",
+     "text": "Polska: dni wolne od pracy 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/koszty-zycia/portugalia/",
      "text": "Koszty życia w Portugalii",
      "family": "cost-of-living.country",
@@ -50874,18 +50886,6 @@
      "text": "Najtańsze kraje do życia",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/pl/kalkulatory/gdzie-mieszkac/",
-     "text": "Gdzie mieszkać",
-     "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/pl/kalkulatory/kalkulator-kosztow-zycia/",
-     "text": "Kalkulator kosztów życia",
-     "family": "tools.cost-calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -55638,6 +55638,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/espagne/",
+     "text": "Salaire moyen Espagne",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/croatie/",
      "text": "Coût de la vie en Croatie",
      "family": "cost-of-living.country",
@@ -55676,12 +55682,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -56507,6 +56507,12 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/romania/",
+     "text": "Stipendio medio Romania",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/spagna/",
      "text": "Costo della vita in Spagna",
      "family": "cost-of-living.country",
@@ -56546,12 +56552,6 @@
      "href": "/it/costo-della-vita/ungheria/",
      "text": "Costo della vita in Ungheria",
      "family": "cost-of-living.country",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/strumenti/dove-vivere/",
-     "text": "Dove vivere",
-     "family": "tools.matcher",
      "reason": "fill"
     }
    ],
@@ -58728,6 +58728,12 @@
    },
    "links": [
     {
+     "href": "/de/feiertage/oesterreich/",
+     "text": "Österreich: Feiertage 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/polen/",
      "text": "Lebenshaltungskosten Polen",
      "family": "cost-of-living.country",
@@ -58766,12 +58772,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -59498,6 +59498,12 @@
    },
    "links": [
     {
+     "href": "/de/gehaelter/tschechien/",
+     "text": "Durchschnittsgehalt Tschechien",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/de/lebenshaltungskosten/tuerkei/",
      "text": "Lebenshaltungskosten Türkei",
      "family": "cost-of-living.country",
@@ -59536,12 +59542,6 @@
     {
      "href": "/de/rechner/auswandern-kosten/",
      "text": "Auswandern kosten",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/de/rechner/gehaltsrechner/",
-     "text": "Gehaltsrechner",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -60096,6 +60096,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/portugal/",
+     "text": "Salaire moyen Portugal",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/roumanie/",
      "text": "Coût de la vie en Roumanie",
      "family": "cost-of-living.country",
@@ -60134,12 +60140,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -64992,7 +64992,7 @@
      "href": "/en/cost-of-living/netherlands/",
      "text": "Cost of living in the Netherlands",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/poland/",
@@ -65288,6 +65288,24 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/france/",
+     "text": "Salaire moyen France",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/jours-feries/france/",
+     "text": "France : jours fériés 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
+     "href": "/fr/augmentation-des-loyers/france/",
+     "text": "Augmentation des loyers 2025 : France",
+     "family": "rents.country-inflation",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/pologne/",
      "text": "Coût de la vie en Pologne",
      "family": "cost-of-living.country",
@@ -65316,24 +65334,6 @@
      "text": "Les pays les moins chers d'Europe",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/fr/classements/pays-les-moins-chers-pour-vivre/",
-     "text": "Les pays les moins chers pour vivre",
-     "family": "rankings.index",
-     "reason": "rankings"
-    },
-    {
-     "href": "/fr/outils/budget-voyage/",
-     "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -66488,6 +66488,12 @@
    },
    "links": [
     {
+     "href": "/it/stipendi/spagna/",
+     "text": "Stipendio medio Spagna",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/it/costo-della-vita/svezia/",
      "text": "Costo della vita in Svezia",
      "family": "cost-of-living.country",
@@ -66527,12 +66533,6 @@
      "href": "/it/strumenti/dove-vivere/",
      "text": "Dove vivere",
      "family": "tools.matcher",
-     "reason": "fill"
-    },
-    {
-     "href": "/it/strumenti/preventivo-trasloco/",
-     "text": "Preventivo trasloco",
-     "family": "tools.calculator",
      "reason": "fill"
     }
    ],
@@ -69138,7 +69138,7 @@
      "href": "/en/cost-of-living/cyprus/",
      "text": "Cost of living in Cyprus",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/czechia/",
@@ -69358,7 +69358,7 @@
      "href": "/en/cost-of-living/malta/",
      "text": "Cost of living in Malta",
      "family": "cost-of-living.country",
-     "reason": "same-entity-other-family"
+     "reason": "same-place"
     },
     {
      "href": "/en/salaries/netherlands/",
@@ -70496,6 +70496,12 @@
    },
    "links": [
     {
+     "href": "/ja/holidays/germany/",
+     "text": "ドイツの祝日2027年",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/ja/seikatsuhi/hungary/",
      "text": "ハンガリーの生活費",
      "family": "cost-of-living.country",
@@ -70535,12 +70541,6 @@
      "href": "/ja/tool/cost-of-living-calculator/",
      "text": "生活費 計算",
      "family": "tools.cost-calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/ja/tool/moving-cost/",
-     "text": "引越し 費用 見積もり",
-     "family": "tools.calculator",
      "reason": "tools"
     }
    ],
@@ -71094,6 +71094,18 @@
    },
    "links": [
     {
+     "href": "/pl/wynagrodzenia/niemcy/",
+     "text": "Zarobki w Niemczech",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/pl/dni-wolne-od-pracy/niemcy/",
+     "text": "Niemcy: dni wolne od pracy 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/koszty-zycia/norwegia/",
      "text": "Koszty życia w Norwegii",
      "family": "cost-of-living.country",
@@ -71128,18 +71140,6 @@
      "text": "Najtańsze kraje do życia",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/pl/kalkulatory/gdzie-mieszkac/",
-     "text": "Gdzie mieszkać",
-     "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/pl/kalkulatory/kalkulator-kosztow-zycia/",
-     "text": "Kalkulator kosztów życia",
-     "family": "tools.cost-calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -74611,6 +74611,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/italie/",
+     "text": "Salaire moyen Italie",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/hongrie/",
      "text": "Coût de la vie en Hongrie",
      "family": "cost-of-living.country",
@@ -74649,12 +74655,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -74894,6 +74894,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/roumanie/",
+     "text": "Salaire moyen Roumanie",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/suisse/",
      "text": "Coût de la vie en Suisse",
      "family": "cost-of-living.country",
@@ -74932,12 +74938,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -78626,6 +78626,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/allemagne/",
+     "text": "Salaire moyen Allemagne",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/autriche/",
      "text": "Coût de la vie en Autriche",
      "family": "cost-of-living.country",
@@ -78664,12 +78670,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -78933,6 +78933,12 @@
    },
    "links": [
     {
+     "href": "/fr/salaires/danemark/",
+     "text": "Salaire moyen Danemark",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/cout-de-la-vie/islande/",
      "text": "Coût de la vie en Islande",
      "family": "cost-of-living.country",
@@ -78971,12 +78977,6 @@
     {
      "href": "/fr/outils/budget-voyage/",
      "text": "Budget voyage",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/fr/outils/calculateur-de-salaire/",
-     "text": "Calculateur de salaire",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -79232,6 +79232,12 @@
    },
    "links": [
     {
+     "href": "/ja/holidays/france/",
+     "text": "フランスの祝日2027年",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/ja/seikatsuhi/germany/",
      "text": "ドイツの生活費",
      "family": "cost-of-living.country",
@@ -79271,12 +79277,6 @@
      "href": "/ja/tool/cost-of-living-calculator/",
      "text": "生活費 計算",
      "family": "tools.cost-calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/ja/tool/moving-cost/",
-     "text": "引越し 費用 見積もり",
-     "family": "tools.calculator",
      "reason": "tools"
     }
    ],
@@ -79850,6 +79850,12 @@
    },
    "links": [
     {
+     "href": "/pl/wynagrodzenia/dania/",
+     "text": "Zarobki w Danii",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/koszty-zycia/francja/",
      "text": "Koszty życia we Francji",
      "family": "cost-of-living.country",
@@ -79889,12 +79895,6 @@
      "href": "/pl/kalkulatory/gdzie-mieszkac/",
      "text": "Gdzie mieszkać",
      "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/pl/kalkulatory/kalkulator-kosztow-zycia/",
-     "text": "Kalkulator kosztów życia",
-     "family": "tools.cost-calculator",
      "reason": "tools"
     }
    ],
@@ -82390,6 +82390,12 @@
    },
    "links": [
     {
+     "href": "/es/salarios/alemania/",
+     "text": "Salario medio Alemania",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/coste-de-vida/bulgaria/",
      "text": "Coste de vida en Bulgaria",
      "family": "cost-of-living.country",
@@ -82428,12 +82434,6 @@
     {
      "href": "/es/herramientas/calculadora-de-salario/",
      "text": "Calculadora de salario",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/es/herramientas/calcular-precio-mudanza/",
-     "text": "Calcular precio mudanza",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -84204,6 +84204,12 @@
    },
    "links": [
     {
+     "href": "/pl/wynagrodzenia/czechy/",
+     "text": "Zarobki w Czechach",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/koszty-zycia/dania/",
      "text": "Koszty życia w Danii",
      "family": "cost-of-living.country",
@@ -84243,12 +84249,6 @@
      "href": "/pl/kalkulatory/gdzie-mieszkac/",
      "text": "Gdzie mieszkać",
      "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/pl/kalkulatory/kalkulator-kosztow-zycia/",
-     "text": "Kalkulator kosztów życia",
-     "family": "tools.cost-calculator",
      "reason": "tools"
     }
    ],
@@ -84507,6 +84507,12 @@
    },
    "links": [
     {
+     "href": "/pl/wynagrodzenia/szwecja/",
+     "text": "Zarobki w Szwecji",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/koszty-zycia/turcja/",
      "text": "Koszty życia w Turcji",
      "family": "cost-of-living.country",
@@ -84546,12 +84552,6 @@
      "href": "/pl/kalkulatory/gdzie-mieszkac/",
      "text": "Gdzie mieszkać",
      "family": "tools.matcher",
-     "reason": "tools"
-    },
-    {
-     "href": "/pl/kalkulatory/kalkulator-kosztow-zycia/",
-     "text": "Kalkulator kosztów życia",
-     "family": "tools.cost-calculator",
      "reason": "tools"
     }
    ],
@@ -93946,6 +93946,12 @@
    },
    "links": [
     {
+     "href": "/nl/salarissen/spanje/",
+     "text": "Gemiddeld salaris Spanje",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/nl/kosten-van-levensonderhoud/malta/",
      "text": "Kosten van levensonderhoud Malta",
      "family": "cost-of-living.country",
@@ -98187,6 +98193,12 @@
    },
    "links": [
     {
+     "href": "/es/salarios/polonia/",
+     "text": "Salario medio Polonia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/coste-de-vida/portugal/",
      "text": "Coste de vida en Portugal",
      "family": "cost-of-living.country",
@@ -98225,12 +98237,6 @@
     {
      "href": "/es/herramientas/calculadora-de-salario/",
      "text": "Calculadora de salario",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/es/herramientas/calcular-precio-mudanza/",
-     "text": "Calcular precio mudanza",
      "family": "tools.calculator",
      "reason": "tools"
     }
@@ -106393,6 +106399,18 @@
    },
    "links": [
     {
+     "href": "/es/salarios/francia/",
+     "text": "Salario medio Francia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
+     "href": "/es/dias-festivos/francia/",
+     "text": "Francia: días festivos 2027",
+     "family": "events.country-holidays",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/coste-de-vida/alemania/",
      "text": "Coste de vida en Alemania",
      "family": "cost-of-living.country",
@@ -106427,18 +106445,6 @@
      "text": "Los países más baratos para vivir",
      "family": "rankings.index",
      "reason": "rankings"
-    },
-    {
-     "href": "/es/herramientas/calculadora-de-salario/",
-     "text": "Calculadora de salario",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/es/herramientas/calcular-precio-mudanza/",
-     "text": "Calcular precio mudanza",
-     "family": "tools.calculator",
-     "reason": "tools"
     }
    ],
    "sections": [
@@ -107302,6 +107308,12 @@
    },
    "links": [
     {
+     "href": "/es/salarios/italia/",
+     "text": "Salario medio y salario mínimo en Italia",
+     "family": "work.country-salaries",
+     "reason": "same-place"
+    },
+    {
      "href": "/es/coste-de-vida/japon/",
      "text": "Coste de vida en Japon",
      "family": "cost-of-living.country",
@@ -107340,12 +107352,6 @@
     {
      "href": "/es/herramientas/calculadora-de-salario/",
      "text": "Calculadora de salario",
-     "family": "tools.calculator",
-     "reason": "tools"
-    },
-    {
-     "href": "/es/herramientas/calcular-precio-mudanza/",
-     "text": "Calcular precio mudanza",
      "family": "tools.calculator",
      "reason": "tools"
     }

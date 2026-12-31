@@ -67,7 +67,8 @@ test('no other stored page changed', () => {
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  assert.equal(h.digest('hex'), 'b67c94184dd031c7c38e032bbf789fa72cf77e4412dfc43274f7e3785f1329ce');
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  assert.equal(h.digest('hex'), '248d0a6dd7913b3275fb769293fb037ce04688af264e043a36538097b1676d34');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

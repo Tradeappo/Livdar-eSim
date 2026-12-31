@@ -65,7 +65,8 @@ const FROZEN = {
   // Re-pinned for the worldwide price level rule (2026-12-31).
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  '001': 'c8b078660d1a4653c2c3fa689b7bcabab1f71d4e545d0877944405fe386bbcc1',
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  '001': '26def297b591e999c507346db97f270308afad26cc6093f4f76775a8c1afe0d1',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -84,7 +85,8 @@ const FROZEN = {
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  '002': '7f1b8108a07dfd544781b95937de6a3c0929104ebe81b69c8fa352fb45352aba',
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  '002': 'b38de6a097168c49aa8e3762fffb75b94444698dd5985ed6addd88905d670c09',
 };
 
 for (const c of COHORTS) {

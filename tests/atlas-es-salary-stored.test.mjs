@@ -53,7 +53,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the French spelling fixes (2026-12-31).
 // Re-pinned for the districts inside each city (2026-12-31).
 // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-const FROZEN = '0a672a58ffd88ec19da172b34756c7301646df3bbd95cba21a06c2872786992b';
+// 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+const FROZEN = '26d12b4449ad373a6f3f60237ce5ec0f3f48b4dbad5fd7da025b79816752ed72';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

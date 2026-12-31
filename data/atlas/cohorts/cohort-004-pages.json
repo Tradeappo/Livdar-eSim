@@ -234821,6 +234821,12 @@
    },
    "links": [
     {
+     "href": "/fr/sport/randonnee-nice/",
+     "text": "Randonnée à Nice",
+     "family": "sport.city-season",
+     "reason": "same-place"
+    },
+    {
      "href": "/fr/meteo/niort/",
      "text": "Météo à Niort, mois par mois",
      "family": "weather.city-month",
@@ -234859,12 +234865,6 @@
     {
      "href": "/fr/meteo/nigde/",
      "text": "Météo à Niğde, mois par mois",
-     "family": "weather.city-month",
-     "reason": "sibling-entities"
-    },
-    {
-     "href": "/fr/meteo/niigata/",
-     "text": "Météo à Niigata, mois par mois",
      "family": "weather.city-month",
      "reason": "sibling-entities"
     }
@@ -344252,6 +344252,12 @@
    },
    "links": [
     {
+     "href": "/pl/dzielnice-miasta/wroclaw/",
+     "text": "Dzielnice w mieście Wrocław",
+     "family": "neighbourhoods.city-where-to-stay",
+     "reason": "same-place"
+    },
+    {
      "href": "/pl/klimat/bialystok/",
      "text": "Klimat: Białystok, miesiąc po miesiącu",
      "family": "weather.city-month",
@@ -344292,12 +344298,6 @@
      "text": "Klimat: Yamuna Nagar, miesiąc po miesiącu",
      "family": "weather.city-month",
      "reason": "sibling-entities"
-    },
-    {
-     "href": "/pl/koszty-zycia/polska/",
-     "text": "Koszty życia w Polsce",
-     "family": "cost-of-living.country",
-     "reason": "same-country-older-cohort"
     }
    ],
    "sections": [
