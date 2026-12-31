@@ -159,7 +159,8 @@ const FROZEN = {
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  '001': '7256e6217b32b0afab5b22ba6ad4551bee4a515f3b2aab8df5e9f4cf39cf4603',
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  '001': 'a0deee99d534b0d17ddfc8db7f0d48371aaefadf5ad5c3992f61c1c34062706f',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
@@ -169,7 +170,8 @@ const FROZEN = {
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  '002': '019f5a12f05f6fa14bc3438c10292631eca668616bd9d0efe5cc4fcbf256ad36',
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  '002': 'f64ecdf33967e1686c887f2fe574d294e03098eacc7a456eaaf4e132f8a4d13c',
 };
 
 for (const c of ['001', '002']) {

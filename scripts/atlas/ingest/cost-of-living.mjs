@@ -3,7 +3,8 @@
 //   node scripts/atlas/ingest/cost-of-living.mjs
 //   node scripts/atlas/ingest/cost-of-living.mjs --write
 //
-// Two adapters over three captured payloads. Eurostat's price level index is
+// Two adapters over three captured payloads. The World Bank one is refreshed by
+// worldbank-price-level.mjs --write, before this runs. Eurostat's price level index is
 // the primary series and wins wherever it reaches; the World Bank price level
 // ratio is the fallback that reaches the five priority destinations Eurostat
 // does not. Both are openly licensed for commercial reuse with attribution,
@@ -30,6 +31,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { defineAdapter, ingest, coverageOf } from '../../../lib/atlas/sources/adapter.js';
 import { pick } from '../../../lib/atlas/sources/provenance.js';
 import { priceDrift } from '../../../lib/atlas/sources/freshness.js';
+import { priceLevels, MAX_AGE, CAPTURE as WORLD_BANK } from './worldbank-price-level.mjs';
 
 const ROOT = new URL('../../../', import.meta.url);
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
@@ -39,7 +41,7 @@ const read = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
 // priority destination.
 const EUROSTAT_TO_ISO2 = { EL: 'GR', UK: 'GB' };
 
-const ISO3_TO_ISO2 = {
+export const ISO3_TO_ISO2 = {
   ABW: 'AW', AFG: 'AF', AGO: 'AO', ALB: 'AL', AND: 'AD', ARE: 'AE', ARG: 'AR', ARM: 'AM', ATG: 'AG', AUS: 'AU',
   AUT: 'AT', AZE: 'AZ', BDI: 'BI', BEL: 'BE', BEN: 'BJ', BFA: 'BF', BGD: 'BD', BGR: 'BG', BHR: 'BH', BHS: 'BS',
   BIH: 'BA', BLR: 'BY', BLZ: 'BZ', BMU: 'BM', BOL: 'BO', BRA: 'BR', BRB: 'BB', BRN: 'BN', BTN: 'BT', BWA: 'BW',
@@ -104,15 +106,13 @@ export const worldBankRatio = defineAdapter({
   attribution: 'World Bank, International Comparison Program, CC BY 4.0',
   freshnessClass: 'prices',
   confidence: 'official-derived',
-  derivation: 'PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country',
+  derivation: 'PPP conversion factor divided by the official exchange rate, both from the World Bank and for the same year',
   unlocks: ['cost-of-living-verified'],
-  // `corrections` in the payload documents a value that had to be put right by
-  // hand (the World Bank publishes the two series of one country in two
-  // currencies). The record then carries that derivation instead of the general one.
+  // Which countries have a figure, for which year and why the others have none is decided by
+  // one rule for all of them, in worldbank-price-level.mjs.
   parse(raw) {
-    return Object.entries(raw.values).map(([iso3, [value, year]]) => ({
-      geo: iso3, value, measure: 'PRICE_LEVEL', unit: 'ratio-us-1', observedAt: year,
-      ...(raw.corrections?.[iso3] ? { derivation: raw.corrections[iso3].derivation } : {}),
+    return Object.entries(priceLevels(raw).values).map(([iso3, r]) => ({
+      geo: iso3, value: r.value, measure: 'PRICE_LEVEL', unit: 'ratio-us-1', observedAt: String(r.year), derivation: r.derivation,
     }));
   },
   mapEntity: (iso3) => ISO3_TO_ISO2[iso3] || null,
@@ -122,7 +122,7 @@ export const worldBankRatio = defineAdapter({
 // (for example an HICP payload without a period); the CLI never passes it.
 export function run({ now = new Date(), payloads = {} } = {}) {
   const eu = payloads.eurostat ?? read('data/atlas/sources/cost-of-living/eurostat-prc-ppp-ind-1-2025.json');
-  const wb = payloads.worldBank ?? read('data/atlas/sources/cost-of-living/worldbank-price-level-2025.json');
+  const wb = payloads.worldBank ?? read(WORLD_BANK);
   const hicp = payloads.hicp ?? read('data/atlas/sources/cost-of-living/eurostat-hicp-2025.json');
 
   const a = ingest(eurostatPli, eu, { now });
@@ -204,6 +204,10 @@ export function run({ now = new Date(), payloads = {} } = {}) {
       cityLevel: 'NOT_AVAILABLE',
       cityLevelWhy: 'No openly licensed city level consumer price index exists across the priority destinations. Eurostat is national. The city families stay blocked on this source until a licensed city series exists, and no value is invented to fill the gap.',
     },
+    priceLevelFrom: priceLevels(wb).newest - MAX_AGE,
+    // Countries the World Bank covers and this store has no price level for, with the reason.
+    withoutPriceLevel: Object.fromEntries(Object.entries(priceLevels(wb).excluded)
+      .map(([iso3, x]) => [ISO3_TO_ISO2[iso3], x]).sort(([p], [q]) => p.localeCompare(q))),
     inflation,
     inflationSource,
     countries,

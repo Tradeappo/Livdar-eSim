@@ -48,7 +48,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-const FROZEN = '132e31a86c3c4589e3b928812841fb90f3b9fe51bde200d1a3461be602782885';
+// Re-pinned for the worldwide price level rule (2026-12-31).
+const FROZEN = 'b9af56d8d74a99a6ac9d7f21e29a27d023a70b6a9882e7d04c1a116a8cca4cf8';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

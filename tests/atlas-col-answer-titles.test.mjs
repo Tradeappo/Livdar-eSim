@@ -122,5 +122,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  assert.equal(h.digest('hex'), '86b0f94b9a9f5296d808bf267805bc5e8aa886060d7d1a92f2db1ab10c230338');
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  assert.equal(h.digest('hex'), '1a38c8fa6c0afa9130960d64b3c5975269b375aa9f3ebccd742785a6c2e3e4ad');
 });

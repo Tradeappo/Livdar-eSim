@@ -83,10 +83,9 @@ test('how old is too old depends on the kind of fact', () => {
 });
 
 test('the impossible value gate rejects the values that are really in the data', () => {
-  const wb = read('data/atlas/sources/cost-of-living/worldbank-price-level-2025.json');
+  const wb = read('data/atlas/sources/cost-of-living/worldbank-price-level-series.json');
   // Not hypothetical. These are in the capture.
-  assert.ok(wb.values.LBR[0] < 0.01, 'the Liberia artifact is gone from the fixture, so this test is not testing anything');
-  assert.equal(wb.values.VEN[0], 0);
+  assert.ok(wb.countries.LBR.years['2024'].ppp / wb.countries.LBR.years['2024'].rate < 0.01, 'the Liberia artifact is gone from the fixture, so this test is not testing anything');
   const mk = (entity, value) => make({ value, unit: 'ratio-us-1', source: 'World Bank', sourceRef: 'x', entity, observedAt: '2025', confidence: 'official-derived', licence: 'CC BY 4.0', derivation: 'ppp over fx' });
   assert.equal(checkValue(mk('LR', 0.0024)).pass, false);
   assert.equal(checkValue(mk('VE', 0)).pass, false);

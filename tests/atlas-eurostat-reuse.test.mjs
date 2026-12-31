@@ -38,9 +38,9 @@ test('the three countries stay comparable with Europe, on the World Bank ratio',
   assert.equal(c.widestGaps, undefined);
   // Every country the World Bank measures is in the picker of an American page.
   const rows = priceRows('ratio-us-1', 'en');
-  assert.equal(rows.length, 199);
+  assert.equal(rows.length, 185);
   for (const iso2 of ['US', 'JP', 'GB', 'DE', 'BR']) assert.ok(rows.some((r) => r.iso2 === iso2), iso2);
-  assert.equal(neighbours('JP').of, 199);
+  assert.equal(neighbours('JP').of, 185);
 });
 
 test('the corrected pages carry none of the withdrawn figures', () => {
@@ -62,7 +62,8 @@ test('the corrected pages carry none of the withdrawn figures', () => {
 test('no other stored page changed', () => {
   const h = createHash('sha256');
   for (const p of pages) if (!fixed.has(p.path) && !bulgaria.has(p.path)) h.update(JSON.stringify(p) + '\n');
-  assert.equal(h.digest('hex'), '21e3ab6a00681e3414cb26ee48694931e471ff71ad73a9393b819d1c09c8184d');
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  assert.equal(h.digest('hex'), '41e22f1e94bad27cc786c6503226da4d7063159d45a9f721a3d4300f10510594');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

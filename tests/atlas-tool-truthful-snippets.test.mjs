@@ -189,7 +189,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  assert.equal(h.digest('hex'), '9a6660b832f2b4ce38445cce1685f5a9bddd9164e10e2f47e110e4920e8863c8');
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  assert.equal(h.digest('hex'), '80628a9ca1626a8e52604d75ff58b5cc5eea6ae43f4c1960ff48df51bef6e7d9');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -214,5 +215,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  assert.equal(h.digest('hex'), '0f0886952bf153fc16276636db61ba3ced854597a7d7aa95efb20829ab05e871');
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  assert.equal(h.digest('hex'), 'bfb3f5ab6fde4ae5c4615e68f82efce7c1095dece5c10a1dab168fa08db49113');
 });
