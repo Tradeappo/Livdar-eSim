@@ -4,7 +4,7 @@
  "url": "https://github.com/openpotato/openholidaysapi.data",
  "licence": "ODbL 1.0",
  "attribution": "Public holiday dates from the OpenHolidays data set, ODbL 1.0, compiled from official national sources",
- "builtOn": "2026-09-24",
+ "builtOn": "2026-12-31",
  "window": [
   2026,
   2027
@@ -18,7 +18,7 @@
  "staleBeforeWindow": [
   "BR: nothing dated 2026"
  ],
- "holidaysInWindow": 1068,
+ "holidaysInWindow": 1112,
  "subdivisionsWithOwnDays": 82,
  "store": {
   "AD": {
@@ -1539,9 +1539,9 @@
       "legislatedNationally": true,
       "subdivisions": [],
       "names": {
-       "bg": "Гергьовден%2C Ден на храбростта и Българската армия",
-       "de": "St. Georgstag%2C Tag der bulgarischen Armee",
-       "en": "St. George's Day%2C and the Bulgarian Army’s Day"
+       "bg": "Гергьовден, Ден на храбростта и Българската армия",
+       "de": "St. Georgstag, Tag der bulgarischen Armee",
+       "en": "St. George's Day, and the Bulgarian Army’s Day"
       }
      },
      {
@@ -1552,8 +1552,8 @@
       "subdivisions": [],
       "names": {
        "bg": "Ден на Българската просвета и култура и на славянската писменост",
-       "de": "Tag der bulgarischen Aufklärung und Kultur%2C Tag der slawischen Literatur",
-       "en": "Bulgarian Education and Culture%2C and Slavic Script Day"
+       "de": "Tag der bulgarischen Aufklärung und Kultur, Tag der slawischen Literatur",
+       "en": "Bulgarian Education and Culture, and Slavic Script Day"
       }
      },
      {
@@ -1564,8 +1564,8 @@
       "subdivisions": [],
       "names": {
        "bg": "Ден на Българската просвета и култура и на славянската писменост",
-       "de": "Tag der bulgarischen Aufklärung und Kultur%2C Tag der slawischen Literatur",
-       "en": "Bulgarian Education and Culture%2C and Slavic Script Day (Observed)"
+       "de": "Tag der bulgarischen Aufklärung und Kultur, Tag der slawischen Literatur",
+       "en": "Bulgarian Education and Culture, and Slavic Script Day (Observed)"
       }
      },
      {
@@ -1745,9 +1745,9 @@
       "legislatedNationally": true,
       "subdivisions": [],
       "names": {
-       "bg": "Гергьовден%2C Ден на храбростта и Българската армия",
-       "de": "St. Georgstag%2C Tag der bulgarischen Armee",
-       "en": "St. George's Day%2C and the Bulgarian Army’s Day"
+       "bg": "Гергьовден, Ден на храбростта и Българската армия",
+       "de": "St. Georgstag, Tag der bulgarischen Armee",
+       "en": "St. George's Day, and the Bulgarian Army’s Day"
       }
      },
      {
@@ -1758,8 +1758,8 @@
       "subdivisions": [],
       "names": {
        "bg": "Ден на Българската просвета и култура и на славянската писменост",
-       "de": "Tag der bulgarischen Aufklärung und Kultur%2C Tag der slawischen Literatur",
-       "en": "Bulgarian Education and Culture%2C and Slavic Script Day"
+       "de": "Tag der bulgarischen Aufklärung und Kultur, Tag der slawischen Literatur",
+       "en": "Bulgarian Education and Culture, and Slavic Script Day"
       }
      },
      {
@@ -2749,10 +2749,10 @@
        "ZH"
       ],
       "names": {
-       "de": "Eidgenössischer Dank-%2C Buss- und Bettag",
+       "de": "Eidgenössischer Dank-, Buss- und Bettag",
        "fr": "Jeûne fédéral",
        "it": "Festa federale di ringraziamento",
-       "en": "Federal Day of Thanksgiving%2C Repentance and Prayer"
+       "en": "Federal Day of Thanksgiving, Repentance and Prayer"
       }
      },
      {
@@ -3606,10 +3606,10 @@
        "ZH"
       ],
       "names": {
-       "de": "Eidgenössischer Dank-%2C Buss- und Bettag",
+       "de": "Eidgenössischer Dank-, Buss- und Bettag",
        "fr": "Jeûne fédéral",
        "it": "Festa federale di ringraziamento",
-       "en": "Federal Day of Thanksgiving%2C Repentance and Prayer"
+       "en": "Federal Day of Thanksgiving, Repentance and Prayer"
       }
      },
      {
@@ -6078,8 +6078,18 @@
    "iso2": "ES",
    "file": "es/holidays/holidays.public.csv",
    "years": [
-    2026
+    2026,
+    2027
    ],
+   "official": {
+    "2027": {
+     "mode": "year",
+     "authority": "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2027 (BOE-A-2026-21254)",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+     "retrieved": "2026-12-31",
+     "days": 41
+    }
+   },
    "holidays": {
     "2026": [
      {
@@ -6133,7 +6143,7 @@
       "names": {
        "ca": "Dimarts de Carnaval",
        "en": "Shrove Tuesday",
-       "de": "Faschingsdienstag\"\"\""
+       "de": "Faschingsdienstag"
       }
      },
      {
@@ -6896,6 +6906,605 @@
        "ca": "Sant Esteve",
        "en": "St Stephen's Day",
        "de": "Stefanstag"
+      }
+     }
+    ],
+    "2027": [
+     {
+      "date": "2027-01-01",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Año Nuevo",
+       "en": "New Year's Day",
+       "de": "Neujahr",
+       "ca": "Any Nou"
+      }
+     },
+     {
+      "date": "2027-01-06",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": false,
+      "subdivisions": [],
+      "names": {
+       "es": "Epifanía del Señor",
+       "en": "Epiphany",
+       "de": "Dreikönigstag",
+       "ca": "Epifania del Senyor"
+      }
+     },
+     {
+      "date": "2027-02-02",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-SC-TE"
+      ],
+      "names": {
+       "es": "Virgen de la Candelaria",
+       "en": "Our Lady of Candelaria",
+       "de": "Fest der Jungfrau von Candelaria"
+      }
+     },
+     {
+      "date": "2027-03-01",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "AN"
+      ],
+      "names": {
+       "es": "Día de Andalucía",
+       "en": "Andalusia Day",
+       "de": "Andalusien-Tag"
+      }
+     },
+     {
+      "date": "2027-03-01",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "IB"
+      ],
+      "names": {
+       "es": "Día de les Illes Balears",
+       "en": "Day of the Balearic Islands",
+       "de": "Tag der Balearischen Inseln"
+      }
+     },
+     {
+      "date": "2027-03-10",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "ML"
+      ],
+      "names": {
+       "es": "Fiesta del Eid Fitr",
+       "en": "End of Ramadan (Eid al-Fitr)",
+       "de": "Ende des Ramadan (Eid al-Fitr)"
+      }
+     },
+     {
+      "date": "2027-03-19",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "GA",
+       "MC",
+       "MD",
+       "NC",
+       "VC"
+      ],
+      "names": {
+       "es": "San José",
+       "en": "St Joseph's Day",
+       "de": "Josefstag"
+      }
+     },
+     {
+      "date": "2027-03-25",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "AN",
+       "AR",
+       "AS",
+       "CB",
+       "CE",
+       "CL",
+       "CM",
+       "CN",
+       "EX",
+       "GA",
+       "IB",
+       "MC",
+       "MD",
+       "ML",
+       "NC",
+       "PV",
+       "RI"
+      ],
+      "names": {
+       "es": "Jueves Santo",
+       "en": "Maundy Thursday",
+       "de": "Gründonnerstag"
+      }
+     },
+     {
+      "date": "2027-03-26",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Viernes Santo",
+       "en": "Good Friday",
+       "de": "Karfreitag",
+       "ca": "Divendres Sant"
+      }
+     },
+     {
+      "date": "2027-03-29",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CT",
+       "IB",
+       "NC",
+       "PV",
+       "RI",
+       "VC"
+      ],
+      "names": {
+       "es": "Lunes de Pascua",
+       "en": "Easter Monday",
+       "de": "Ostermontag"
+      }
+     },
+     {
+      "date": "2027-04-23",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "AR"
+      ],
+      "names": {
+       "es": "San Jorge, Día de Aragón",
+       "en": "Aragon Day",
+       "de": "Aragonien-Tag"
+      }
+     },
+     {
+      "date": "2027-04-23",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CL"
+      ],
+      "names": {
+       "es": "Fiesta de Castilla y León",
+       "en": "Castile and León Day",
+       "de": "Tag von Kastilien und León"
+      }
+     },
+     {
+      "date": "2027-05-01",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Fiesta del Trabajo",
+       "en": "Labour Day",
+       "de": "Tag der Arbeit",
+       "ca": "Festa del Treball"
+      }
+     },
+     {
+      "date": "2027-05-17",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "GA"
+      ],
+      "names": {
+       "es": "Día de las Letras Gallegas",
+       "en": "Galician Literature Day",
+       "de": "Tag der galicischen Literatur"
+      }
+     },
+     {
+      "date": "2027-05-17",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CE",
+       "ML"
+      ],
+      "names": {
+       "es": "Fiesta del Sacrificio (Eid al-Adha)",
+       "en": "Feast of Sacrifice (Eid al-Adha)",
+       "de": "Opferfest (Eid al-Adha)"
+      }
+     },
+     {
+      "date": "2027-05-27",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CM"
+      ],
+      "names": {
+       "es": "Corpus Christi",
+       "en": "Corpus Christi",
+       "de": "Fronleichnam"
+      }
+     },
+     {
+      "date": "2027-05-31",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CM"
+      ],
+      "names": {
+       "es": "Día de Castilla-La Mancha",
+       "en": "Castilla-La Mancha Day",
+       "de": "Tag von Kastilien-La Mancha"
+      }
+     },
+     {
+      "date": "2027-06-09",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "MC"
+      ],
+      "names": {
+       "es": "Día de la Región de Murcia",
+       "en": "Murcia Region Day",
+       "de": "Tag der Region Murcia"
+      }
+     },
+     {
+      "date": "2027-06-09",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "RI"
+      ],
+      "names": {
+       "es": "Día de La Rioja",
+       "en": "La Rioja Day",
+       "de": "Tag von La Rioja"
+      }
+     },
+     {
+      "date": "2027-06-24",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CT"
+      ],
+      "names": {
+       "es": "San Juan",
+       "en": "St John's Day",
+       "de": "Johannistag"
+      }
+     },
+     {
+      "date": "2027-07-28",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CB"
+      ],
+      "names": {
+       "es": "Día de las Instituciones de Cantabria",
+       "en": "Cantabrian Institutions Day",
+       "de": "Tag der Institutionen Kantabriens"
+      }
+     },
+     {
+      "date": "2027-08-05",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CE"
+      ],
+      "names": {
+       "es": "Nuestra Señora de África",
+       "en": "Our Lady of Africa",
+       "de": "Unsere Liebe Frau von Afrika"
+      }
+     },
+     {
+      "date": "2027-08-05",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-SC-LP"
+      ],
+      "names": {
+       "es": "Nuestra Señora de Las Nieves",
+       "en": "Our Lady of the Snows",
+       "de": "Unsere Liebe Frau vom Schnee"
+      }
+     },
+     {
+      "date": "2027-08-16",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "AN",
+       "AR",
+       "AS",
+       "CL",
+       "CN",
+       "MD"
+      ],
+      "names": {
+       "es": "Lunes siguiente a la Asunción de la Virgen",
+       "en": "Monday after Assumption Day",
+       "de": "Montag nach Mariä Himmelfahrt"
+      }
+     },
+     {
+      "date": "2027-09-08",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "AS"
+      ],
+      "names": {
+       "es": "Día de Asturias",
+       "en": "Asturias Day",
+       "de": "Asturien-Tag"
+      }
+     },
+     {
+      "date": "2027-09-08",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "EX"
+      ],
+      "names": {
+       "es": "Día de Extremadura",
+       "en": "Extremadura Day",
+       "de": "Extremadura-Tag"
+      }
+     },
+     {
+      "date": "2027-09-08",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-LP-GC"
+      ],
+      "names": {
+       "es": "Nuestra Señora del Pino",
+       "en": "Our Lady of the Pine",
+       "de": "Unsere Liebe Frau von der Kiefer"
+      }
+     },
+     {
+      "date": "2027-09-11",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CT"
+      ],
+      "names": {
+       "es": "Fiesta Nacional de Cataluña",
+       "en": "National Day of Catalonia",
+       "de": "Nationalfeiertag Kataloniens",
+       "ca": "Diada Nacional de Catalunya"
+      }
+     },
+     {
+      "date": "2027-09-15",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CB"
+      ],
+      "names": {
+       "es": "La Bien Aparecida",
+       "en": "Our Lady of Bien Aparecida",
+       "de": "Fest der Bien Aparecida"
+      }
+     },
+     {
+      "date": "2027-09-15",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-LP-LA"
+      ],
+      "names": {
+       "es": "Nuestra Señora de los Volcanes",
+       "en": "Our Lady of the Volcanoes",
+       "de": "Unsere Liebe Frau der Vulkane"
+      }
+     },
+     {
+      "date": "2027-09-17",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-LP-FV"
+      ],
+      "names": {
+       "es": "Nuestra Señora de la Peña",
+       "en": "Our Lady of the Rock",
+       "de": "Unsere Liebe Frau vom Felsen"
+      }
+     },
+     {
+      "date": "2027-09-24",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-SC-EH"
+      ],
+      "names": {
+       "es": "Nuestra Señora de los Reyes",
+       "en": "Our Lady of the Kings",
+       "de": "Unsere Liebe Frau der Könige"
+      }
+     },
+     {
+      "date": "2027-10-04",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "CN-SC-LG"
+      ],
+      "names": {
+       "es": "Nuestra Señora de Guadalupe",
+       "en": "Our Lady of Guadalupe",
+       "de": "Unsere Liebe Frau von Guadalupe"
+      }
+     },
+     {
+      "date": "2027-10-07",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "PV"
+      ],
+      "names": {
+       "es": "Aniversario del primer Gobierno de Euskadi",
+       "en": "Anniversary of the first Basque Government",
+       "de": "Jahrestag der ersten baskischen Regierung"
+      }
+     },
+     {
+      "date": "2027-10-09",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "VC"
+      ],
+      "names": {
+       "es": "Día de la Comunitat Valenciana",
+       "en": "Valencian Community Day",
+       "de": "Tag der Valencianischen Gemeinschaft"
+      }
+     },
+     {
+      "date": "2027-10-11",
+      "endDate": null,
+      "everywhere": false,
+      "legislatedNationally": false,
+      "subdivisions": [
+       "EX"
+      ],
+      "names": {
+       "es": "Sustitución del 15 de agosto",
+       "en": "Day in place of 15 August",
+       "de": "Ersatztag für den 15. August"
+      }
+     },
+     {
+      "date": "2027-10-12",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Fiesta Nacional de España",
+       "en": "Spanish National Day",
+       "de": "Spanischer Nationalfeiertag",
+       "ca": "Festa Nacional d'Espanya"
+      }
+     },
+     {
+      "date": "2027-11-01",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Todos los Santos",
+       "en": "All Saints' Day",
+       "de": "Allerheiligen",
+       "ca": "Tots Sants"
+      }
+     },
+     {
+      "date": "2027-12-06",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Día de la Constitución Española",
+       "en": "Constitution Day",
+       "de": "Tag der Verfassung",
+       "ca": "Dia de la Constitució"
+      }
+     },
+     {
+      "date": "2027-12-08",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Inmaculada Concepción",
+       "en": "Immaculate Conception",
+       "de": "Mariä Empfängnis",
+       "ca": "Immaculada Concepció"
+      }
+     },
+     {
+      "date": "2027-12-25",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "es": "Natividad del Señor",
+       "en": "Christmas Day",
+       "de": "Weihnachten",
+       "ca": "Nadal"
       }
      }
     ]
@@ -8843,6 +9452,22 @@
     2026,
     2027
    ],
+   "official": {
+    "2026": {
+     "mode": "add",
+     "authority": "Legge 8 ottobre 2025, n. 151 (Gazzetta Ufficiale n. 236, 10 ottobre 2025)",
+     "url": "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL",
+     "retrieved": "2026-12-31",
+     "days": 1
+    },
+    "2027": {
+     "mode": "add",
+     "authority": "Legge 8 ottobre 2025, n. 151 (Gazzetta Ufficiale n. 236, 10 ottobre 2025)",
+     "url": "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL",
+     "retrieved": "2026-12-31",
+     "days": 1
+    }
+   },
    "holidays": {
     "2026": [
      {
@@ -9041,6 +9666,18 @@
        "it": "San Petronio",
        "en": "St. Petronius",
        "de": "Heiliger Petronius"
+      }
+     },
+     {
+      "date": "2026-10-04",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "it": "San Francesco d'Assisi",
+       "en": "St Francis of Assisi",
+       "de": "Franz von Assisi"
       }
      },
      {
@@ -9348,6 +9985,18 @@
       }
      },
      {
+      "date": "2027-10-04",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "it": "San Francesco d'Assisi",
+       "en": "St Francis of Assisi",
+       "de": "Franz von Assisi"
+      }
+     },
+     {
       "date": "2027-10-30",
       "endDate": null,
       "everywhere": false,
@@ -9453,7 +10102,7 @@
      }
     ]
    },
-   "everywhere": 11,
+   "everywhere": 12,
    "regional": 12,
    "languages": [
     "de",
@@ -11572,7 +12221,7 @@
       "subdivisions": [],
       "names": {
        "de": "Nationaler Tag der Sprache",
-       "en": "National Language Day\""
+       "en": "National Language Day"
       }
      },
      {
@@ -11729,7 +12378,7 @@
       "subdivisions": [],
       "names": {
        "de": "Nationaler Tag der Sprache",
-       "en": "National Language Day\""
+       "en": "National Language Day"
       }
      },
      {
@@ -15230,8 +15879,8 @@
       "subdivisions": [],
       "names": {
        "it": "Maria Santissima Madre di Dio",
-       "de": "Maria%2C heiligste Mutter Gottes",
-       "en": "Solemnity of Mary%2C the Holy Mother of God"
+       "de": "Maria, heiligste Mutter Gottes",
+       "en": "Solemnity of Mary, the Holy Mother of God"
       }
      },
      {
@@ -15448,8 +16097,8 @@
       "subdivisions": [],
       "names": {
        "it": "Maria Santissima Madre di Dio",
-       "de": "Maria%2C heiligste Mutter Gottes",
-       "en": "Solemnity of Mary%2C the Holy Mother of God"
+       "de": "Maria, heiligste Mutter Gottes",
+       "en": "Solemnity of Mary, the Holy Mother of God"
       }
      },
      {
@@ -15684,8 +16333,8 @@
       "subdivisions": [],
       "names": {
        "it": "Maria Santissima Madre di Dio",
-       "en": "Solemnity of Mary%2C Mother of God",
-       "de": "Heilige Maria%2C Mutter Gottes"
+       "en": "Solemnity of Mary, Mother of God",
+       "de": "Heilige Maria, Mutter Gottes"
       }
      },
      {
@@ -15899,7 +16548,7 @@
       "legislatedNationally": true,
       "subdivisions": [],
       "names": {
-       "it": "Tutti i santi%2C Ognissanti",
+       "it": "Tutti i santi, Ognissanti",
        "en": "All Saints’ Day",
        "de": "Allerheiligen"
       }
@@ -15998,8 +16647,8 @@
       "subdivisions": [],
       "names": {
        "it": "Maria Santissima Madre di Dio",
-       "en": "Solemnity of Mary%2C Mother of God",
-       "de": "Heilige Maria%2C Mutter Gottes"
+       "en": "Solemnity of Mary, Mother of God",
+       "de": "Heilige Maria, Mutter Gottes"
       }
      },
      {
@@ -16213,7 +16862,7 @@
       "legislatedNationally": true,
       "subdivisions": [],
       "names": {
-       "it": "Tutti i santi%2C Ognissanti",
+       "it": "Tutti i santi, Ognissanti",
        "en": "All Saints’ Day",
        "de": "Allerheiligen"
       }
@@ -16320,6 +16969,15 @@
     2026,
     2027
    ],
+   "official": {
+    "2027": {
+     "mode": "add",
+     "authority": "Public Holidays Act 36 of 1994",
+     "url": "https://www.gov.za/about-sa/public-holidays",
+     "retrieved": "2026-12-31",
+     "days": 1
+    }
+   },
    "holidays": {
     "2026": [
      {
@@ -16608,6 +17266,16 @@
       "names": {
        "en": "Day of Goodwill",
        "de": "Tag des gegenseitigen Verständnisses"
+      }
+     },
+     {
+      "date": "2027-12-27",
+      "endDate": null,
+      "everywhere": true,
+      "legislatedNationally": true,
+      "subdivisions": [],
+      "names": {
+       "en": "Day of Goodwill observed"
       }
      }
     ]

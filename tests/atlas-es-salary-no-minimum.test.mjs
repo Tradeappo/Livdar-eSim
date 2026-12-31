@@ -118,7 +118,7 @@ test('countries with a minimum wage and other languages keep the old copy', () =
 // (atlas-cta.js). Those derived labels are materialised too: seven related
 // links in cohort 002 and one call to action in cohort 001.
 const DERIVED = {
-  '001': { cta: ['/es/coste-de-vida/italia/'], links: [] },
+  '001': { cta: ['/es/coste-de-vida/italia/'], links: ['/es/coste-de-vida/italia/'] },
   '002': {
     cta: [],
     links: ['/es/salarios/espana/', '/es/salarios/alemania/', '/es/salarios/francia/', '/es/salarios/polonia/',
@@ -159,9 +159,13 @@ const FROZEN = {
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
+  // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  '001': 'bfbc1c214b98ee65351dcf7ff224d17a8947757c4d272fea3e8acab72ac3c2f6',
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  '001': '6aed78fcd55bd6bcb433bd412747a4d8e3440c3d950ec75ae64538fb7a3023b2',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
@@ -171,9 +175,14 @@ const FROZEN = {
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  '002': '5ad1ed26fea163d551b22c441cbdc829a3a8fae32a48dab6c177f91720e83f24',
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  '002': 'b807581de5fdc15b14f0240a0664f4d70a67d5aea68b44949eecf3e17f213d30',
 };
 
 for (const c of ['001', '002']) {

@@ -189,9 +189,13 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
+  // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  assert.equal(h.digest('hex'), '2a1f4e772752b78911c6a3a9a0363aaf3ace1bab743e6ef1fe6f7c0934dbcf93');
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '10ba300cf21670e43b29a1246df87aa1e796fa18bd0524b843db2f74956586f9');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -216,7 +220,12 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  assert.equal(h.digest('hex'), 'e76ff818ad9044e3432a1cecb8ba74b7eecacb620c3a581ca8df22eee456d48c');
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '6d7032893a02cfaddc7fde1ec732f2038900bccab0e242c7cf1ab45789e2c835');
 });

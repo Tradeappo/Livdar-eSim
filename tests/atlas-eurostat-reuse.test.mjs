@@ -62,9 +62,14 @@ test('the corrected pages carry none of the withdrawn figures', () => {
 test('no other stored page changed', () => {
   const h = createHash('sha256');
   for (const p of pages) if (!fixed.has(p.path) && !bulgaria.has(p.path)) h.update(JSON.stringify(p) + '\n');
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  assert.equal(h.digest('hex'), '8290edb623174880c5e8bf50d488e2d6b977ff8d250497f230963594fbdcf1bb');
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '0ec183e95b8edd1737f3812d99176da222cb7b791e3e2090537baf60672f141b');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

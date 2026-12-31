@@ -5,7 +5,7 @@ import { build, words, PACKS } from '../lib/atlas/atlas-model.js';
 import { atlasPath, ATLAS_SEGMENTS, FAMILY_SEGMENT } from '../lib/atlas/atlas-urls.js';
 import { travelTo, subject, plain } from '../lib/atlas/content/country-forms.js';
 import { monthName, monthIn, joinList } from '../lib/atlas/content/terms.js';
-import { countriesWithClimate, resetClimateCache } from '../lib/atlas/climate.js';
+import { countriesWithClimate, forCountry, resetClimateCache } from '../lib/atlas/climate.js';
 import { FAMILIES } from '../lib/atlas/verticals.js';
 
 const FAMILY = 'weather.country-best-time';
@@ -97,10 +97,10 @@ test('the heading is built from the country, not from the measured keyword', () 
 test('the disagreement is named, with two real cities and a real gap', () => {
   const m = build({ family: FAMILY, surface: 'climate', entity: 'JP', language: 'en', market: 'en-US', keyword: 'best time to visit japan' });
   const body = m.paragraphs.join(' ');
-  // Japan runs from Sapporo to Naha. This is the sentence the family exists
+  // Japan runs from Hokkaido to Okinawa. This is the sentence the family exists
   // for, and a page that averages it away is the incumbent page.
-  assert.match(body, /Naha/);
-  assert.match(body, /Sapporo/);
+  const { bestCity, worstCity } = forCountry('JP').mostDivided;
+  assert.ok(body.includes(bestCity.name) && body.includes(worstCity.name));
   assert.match(body, /points apart/);
   // The page must not claim a typical daytime high, because the source has no
   // mean daily maximum.

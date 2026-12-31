@@ -87,9 +87,14 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+// Re-pinned for the public holiday pages of 2027 and the text of the links to them.
 // Re-pinned for the worldwide price level rule (2026-12-31).
+// Re-pinned for the French spelling fixes (2026-12-31).
+// Re-pinned for the districts inside each city (2026-12-31).
 // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-const FROZEN = '72e84e16c419c5c4c46fe4688cb1f5147c049542d89cadceac2275f0f307e511';
+// 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+// 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+const FROZEN = '8800c70a4969070d335e78b5c684ea86fb9c64dca5eaa974b269c051155e5258';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

@@ -61,7 +61,7 @@ test('salary titles in other languages are unchanged', () => {
     '/it/stipendi/polonia/': 'Stipendio medio Polonia: lordo, netto e salario minimo',
     '/pl/wynagrodzenia/polska/': 'Średnie zarobki w Polsce: brutto, netto i płaca minimalna',
     '/nl/salarissen/spanje/': 'Gemiddeld salaris Spanje: bruto, netto en het minimumloon',
-    '/pt/salarios/portugal/': 'Salario medio Portugal: bruto, líquido e salário mínimo',
+    '/pt/salarios/portugal/': 'Salário médio Portugal: bruto, líquido e salário mínimo',
   };
   for (const [path, title] of Object.entries(expected)) assert.equal(model(path).title, title, path);
 });

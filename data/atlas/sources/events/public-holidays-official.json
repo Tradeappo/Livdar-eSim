@@ -1,0 +1,592 @@
+{
+ "about": "Public holidays read from the official text where the OpenHolidays file does not have them yet. Applied by scripts/atlas/ingest/public-holidays.mjs on every ingest. mode \"year\" is a complete year and is used only while the provider has no row for that year; mode \"add\" adds single days and is skipped when the provider has the day.",
+ "entries": [
+  {
+   "country": "ES",
+   "year": 2027,
+   "mode": "year",
+   "authority": "Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2027 (BOE-A-2026-21254)",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "retrieved": "2026-12-31",
+   "note": "Dates and names from the annex; the region of each mark was read from the printed annex table. The island days come from note 1 (Decreto 115/2026, Canarias). Note 2: in Arán, 17 June replaces 29 March. Each municipality adds up to two local days that are not listed there.",
+   "holidays": [
+    {
+     "date": "2027-01-01",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Año Nuevo",
+      "en": "New Year's Day",
+      "de": "Neujahr",
+      "ca": "Any Nou"
+     }
+    },
+    {
+     "date": "2027-01-06",
+     "subdivisions": [],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Epifanía del Señor",
+      "en": "Epiphany",
+      "de": "Dreikönigstag",
+      "ca": "Epifania del Senyor"
+     }
+    },
+    {
+     "date": "2027-02-02",
+     "subdivisions": [
+      "CN-SC-TE"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Virgen de la Candelaria",
+      "en": "Our Lady of Candelaria",
+      "de": "Fest der Jungfrau von Candelaria"
+     }
+    },
+    {
+     "date": "2027-03-01",
+     "subdivisions": [
+      "AN"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de Andalucía",
+      "en": "Andalusia Day",
+      "de": "Andalusien-Tag"
+     }
+    },
+    {
+     "date": "2027-03-01",
+     "subdivisions": [
+      "IB"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de les Illes Balears",
+      "en": "Day of the Balearic Islands",
+      "de": "Tag der Balearischen Inseln"
+     }
+    },
+    {
+     "date": "2027-03-10",
+     "subdivisions": [
+      "ML"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Fiesta del Eid Fitr",
+      "en": "End of Ramadan (Eid al-Fitr)",
+      "de": "Ende des Ramadan (Eid al-Fitr)"
+     }
+    },
+    {
+     "date": "2027-03-19",
+     "subdivisions": [
+      "GA",
+      "MC",
+      "MD",
+      "NC",
+      "VC"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "San José",
+      "en": "St Joseph's Day",
+      "de": "Josefstag"
+     }
+    },
+    {
+     "date": "2027-03-25",
+     "subdivisions": [
+      "AN",
+      "AR",
+      "AS",
+      "CB",
+      "CE",
+      "CL",
+      "CM",
+      "CN",
+      "EX",
+      "GA",
+      "IB",
+      "MC",
+      "MD",
+      "ML",
+      "NC",
+      "PV",
+      "RI"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Jueves Santo",
+      "en": "Maundy Thursday",
+      "de": "Gründonnerstag"
+     }
+    },
+    {
+     "date": "2027-03-26",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Viernes Santo",
+      "en": "Good Friday",
+      "de": "Karfreitag",
+      "ca": "Divendres Sant"
+     }
+    },
+    {
+     "date": "2027-03-29",
+     "subdivisions": [
+      "CT",
+      "IB",
+      "NC",
+      "PV",
+      "RI",
+      "VC"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Lunes de Pascua",
+      "en": "Easter Monday",
+      "de": "Ostermontag"
+     }
+    },
+    {
+     "date": "2027-04-23",
+     "subdivisions": [
+      "AR"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "San Jorge, Día de Aragón",
+      "en": "Aragon Day",
+      "de": "Aragonien-Tag"
+     }
+    },
+    {
+     "date": "2027-04-23",
+     "subdivisions": [
+      "CL"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Fiesta de Castilla y León",
+      "en": "Castile and León Day",
+      "de": "Tag von Kastilien und León"
+     }
+    },
+    {
+     "date": "2027-05-01",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Fiesta del Trabajo",
+      "en": "Labour Day",
+      "de": "Tag der Arbeit",
+      "ca": "Festa del Treball"
+     }
+    },
+    {
+     "date": "2027-05-17",
+     "subdivisions": [
+      "GA"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de las Letras Gallegas",
+      "en": "Galician Literature Day",
+      "de": "Tag der galicischen Literatur"
+     }
+    },
+    {
+     "date": "2027-05-17",
+     "subdivisions": [
+      "CE",
+      "ML"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Fiesta del Sacrificio (Eid al-Adha)",
+      "en": "Feast of Sacrifice (Eid al-Adha)",
+      "de": "Opferfest (Eid al-Adha)"
+     }
+    },
+    {
+     "date": "2027-05-27",
+     "subdivisions": [
+      "CM"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Corpus Christi",
+      "en": "Corpus Christi",
+      "de": "Fronleichnam"
+     }
+    },
+    {
+     "date": "2027-05-31",
+     "subdivisions": [
+      "CM"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de Castilla-La Mancha",
+      "en": "Castilla-La Mancha Day",
+      "de": "Tag von Kastilien-La Mancha"
+     }
+    },
+    {
+     "date": "2027-06-09",
+     "subdivisions": [
+      "MC"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de la Región de Murcia",
+      "en": "Murcia Region Day",
+      "de": "Tag der Region Murcia"
+     }
+    },
+    {
+     "date": "2027-06-09",
+     "subdivisions": [
+      "RI"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de La Rioja",
+      "en": "La Rioja Day",
+      "de": "Tag von La Rioja"
+     }
+    },
+    {
+     "date": "2027-06-24",
+     "subdivisions": [
+      "CT"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "San Juan",
+      "en": "St John's Day",
+      "de": "Johannistag"
+     }
+    },
+    {
+     "date": "2027-07-28",
+     "subdivisions": [
+      "CB"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de las Instituciones de Cantabria",
+      "en": "Cantabrian Institutions Day",
+      "de": "Tag der Institutionen Kantabriens"
+     }
+    },
+    {
+     "date": "2027-08-05",
+     "subdivisions": [
+      "CE"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora de África",
+      "en": "Our Lady of Africa",
+      "de": "Unsere Liebe Frau von Afrika"
+     }
+    },
+    {
+     "date": "2027-08-05",
+     "subdivisions": [
+      "CN-SC-LP"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora de Las Nieves",
+      "en": "Our Lady of the Snows",
+      "de": "Unsere Liebe Frau vom Schnee"
+     }
+    },
+    {
+     "date": "2027-08-16",
+     "subdivisions": [
+      "AN",
+      "AR",
+      "AS",
+      "CL",
+      "CN",
+      "MD"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Lunes siguiente a la Asunción de la Virgen",
+      "en": "Monday after Assumption Day",
+      "de": "Montag nach Mariä Himmelfahrt"
+     }
+    },
+    {
+     "date": "2027-09-08",
+     "subdivisions": [
+      "AS"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de Asturias",
+      "en": "Asturias Day",
+      "de": "Asturien-Tag"
+     }
+    },
+    {
+     "date": "2027-09-08",
+     "subdivisions": [
+      "EX"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de Extremadura",
+      "en": "Extremadura Day",
+      "de": "Extremadura-Tag"
+     }
+    },
+    {
+     "date": "2027-09-08",
+     "subdivisions": [
+      "CN-LP-GC"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora del Pino",
+      "en": "Our Lady of the Pine",
+      "de": "Unsere Liebe Frau von der Kiefer"
+     }
+    },
+    {
+     "date": "2027-09-11",
+     "subdivisions": [
+      "CT"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Fiesta Nacional de Cataluña",
+      "en": "National Day of Catalonia",
+      "de": "Nationalfeiertag Kataloniens",
+      "ca": "Diada Nacional de Catalunya"
+     }
+    },
+    {
+     "date": "2027-09-15",
+     "subdivisions": [
+      "CB"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "La Bien Aparecida",
+      "en": "Our Lady of Bien Aparecida",
+      "de": "Fest der Bien Aparecida"
+     }
+    },
+    {
+     "date": "2027-09-15",
+     "subdivisions": [
+      "CN-LP-LA"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora de los Volcanes",
+      "en": "Our Lady of the Volcanoes",
+      "de": "Unsere Liebe Frau der Vulkane"
+     }
+    },
+    {
+     "date": "2027-09-17",
+     "subdivisions": [
+      "CN-LP-FV"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora de la Peña",
+      "en": "Our Lady of the Rock",
+      "de": "Unsere Liebe Frau vom Felsen"
+     }
+    },
+    {
+     "date": "2027-09-24",
+     "subdivisions": [
+      "CN-SC-EH"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora de los Reyes",
+      "en": "Our Lady of the Kings",
+      "de": "Unsere Liebe Frau der Könige"
+     }
+    },
+    {
+     "date": "2027-10-04",
+     "subdivisions": [
+      "CN-SC-LG"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Nuestra Señora de Guadalupe",
+      "en": "Our Lady of Guadalupe",
+      "de": "Unsere Liebe Frau von Guadalupe"
+     }
+    },
+    {
+     "date": "2027-10-07",
+     "subdivisions": [
+      "PV"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Aniversario del primer Gobierno de Euskadi",
+      "en": "Anniversary of the first Basque Government",
+      "de": "Jahrestag der ersten baskischen Regierung"
+     }
+    },
+    {
+     "date": "2027-10-09",
+     "subdivisions": [
+      "VC"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Día de la Comunitat Valenciana",
+      "en": "Valencian Community Day",
+      "de": "Tag der Valencianischen Gemeinschaft"
+     }
+    },
+    {
+     "date": "2027-10-11",
+     "subdivisions": [
+      "EX"
+     ],
+     "legislatedNationally": false,
+     "names": {
+      "es": "Sustitución del 15 de agosto",
+      "en": "Day in place of 15 August",
+      "de": "Ersatztag für den 15. August"
+     }
+    },
+    {
+     "date": "2027-10-12",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Fiesta Nacional de España",
+      "en": "Spanish National Day",
+      "de": "Spanischer Nationalfeiertag",
+      "ca": "Festa Nacional d'Espanya"
+     }
+    },
+    {
+     "date": "2027-11-01",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Todos los Santos",
+      "en": "All Saints' Day",
+      "de": "Allerheiligen",
+      "ca": "Tots Sants"
+     }
+    },
+    {
+     "date": "2027-12-06",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Día de la Constitución Española",
+      "en": "Constitution Day",
+      "de": "Tag der Verfassung",
+      "ca": "Dia de la Constitució"
+     }
+    },
+    {
+     "date": "2027-12-08",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Inmaculada Concepción",
+      "en": "Immaculate Conception",
+      "de": "Mariä Empfängnis",
+      "ca": "Immaculada Concepció"
+     }
+    },
+    {
+     "date": "2027-12-25",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "es": "Natividad del Señor",
+      "en": "Christmas Day",
+      "de": "Weihnachten",
+      "ca": "Nadal"
+     }
+    }
+   ]
+  },
+  {
+   "country": "IT",
+   "year": 2026,
+   "mode": "add",
+   "authority": "Legge 8 ottobre 2025, n. 151 (Gazzetta Ufficiale n. 236, 10 ottobre 2025)",
+   "note": "In force from 1 January 2026; adds 4 October to article 2 of Legge 260/1949.",
+   "url": "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL",
+   "retrieved": "2026-12-31",
+   "holidays": [
+    {
+     "date": "2026-10-04",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "it": "San Francesco d'Assisi",
+      "en": "St Francis of Assisi",
+      "de": "Franz von Assisi"
+     }
+    }
+   ]
+  },
+  {
+   "country": "IT",
+   "year": 2027,
+   "mode": "add",
+   "authority": "Legge 8 ottobre 2025, n. 151 (Gazzetta Ufficiale n. 236, 10 ottobre 2025)",
+   "note": "In force from 1 January 2026; adds 4 October to article 2 of Legge 260/1949.",
+   "url": "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL",
+   "retrieved": "2026-12-31",
+   "holidays": [
+    {
+     "date": "2027-10-04",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "it": "San Francesco d'Assisi",
+      "en": "St Francis of Assisi",
+      "de": "Franz von Assisi"
+     }
+    }
+   ]
+  },
+  {
+   "country": "ZA",
+   "year": 2027,
+   "mode": "add",
+   "authority": "Public Holidays Act 36 of 1994",
+   "note": "As stated by gov.za: when a public holiday falls on a Sunday, the Monday following it is a public holiday. 26 December 2027 is a Sunday.",
+   "url": "https://www.gov.za/about-sa/public-holidays",
+   "retrieved": "2026-12-31",
+   "holidays": [
+    {
+     "date": "2027-12-27",
+     "subdivisions": [],
+     "legislatedNationally": true,
+     "names": {
+      "en": "Day of Goodwill observed"
+     }
+    }
+   ]
+  }
+ ]
+}

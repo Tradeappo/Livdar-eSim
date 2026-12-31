@@ -48,9 +48,14 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+// Re-pinned for the public holiday pages of 2027 and the text of the links to them.
 // Re-pinned for the worldwide price level rule (2026-12-31).
+// Re-pinned for the French spelling fixes (2026-12-31).
+// Re-pinned for the districts inside each city (2026-12-31).
 // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-const FROZEN = 'bfa21b57e85f6630578f161e62e942f0378eb85072f1134e109c0dbc4e4cabc3';
+// 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+// 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+const FROZEN = '468406481726c740c6e45024530221982661ec599a33ad270f606effa3a0fd55';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { build, colGap, COL_ANSWER_SNIPPETS, PACKS } from '../lib/atlas/atlas-model.js';
-import { store as colStore } from '../lib/atlas/cost-of-living.js';
+import { forCountry, store as colStore } from '../lib/atlas/cost-of-living.js';
 import pt from '../lib/atlas/content/lang/pt.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -58,7 +58,7 @@ test('Portugal states the gap to the EU average, with no budget and no Brazil', 
   assert.doesNotMatch(m.title + ' ' + m.description, /€|euros?\b|por mês|mensal|Brasil|cabaz/i);
   // The body already states the same gap and year.
   assert.match(m.paragraphs[0], /83,9/);
-  assert.match(m.paragraphs[0], /16 por cento a menos/);
+  assert.match(m.paragraphs[0], /16 por cento abaixo da média/);
   assert.match(m.paragraphs[0], /2025/);
 });
 
@@ -78,14 +78,17 @@ test('the Portuguese answer pack refuses anything but a gap on the EU index', ()
   assert.deepEqual(colGap(0.9014, 'ratio-us-1', '2025'), { ref: 'us', pct: -10, year: '2025' });
 });
 
-test('every other Polish and Portuguese cost of living page keeps its regular snippet', () => {
+test('every other Polish and Portuguese cost of living page states its own gap', () => {
   const pages = [...cohorts['001'].pages, ...cohorts['002'].pages]
     .filter((p) => /^\/(pl\/koszty-zycia|pt\/custo-de-vida)\//.test(p.path) && p.path !== PATH);
   assert.ok(pages.length >= 30, 'found ' + pages.length);
   for (const p of pages) {
     const m = model(p.path);
-    const regular = p.path.startsWith('/pl/') ? ': co naprawdę mówi poziom cen' : ': o que o nível de preços diz de facto';
-    assert.equal(m.title, m.h1 + regular, p.path);
+    const x = forCountry(p.entity).headline;
+    const gap = colGap(x.value, x.unit, forCountry(p.entity).asOf);
+    assert.ok(gap, p.path);
+    const own = m.h1 + ': ' + PACKS[p.path.slice(1, 3)].col.gap(gap);
+    assert.ok([own, own + ' (' + gap.year + ')'].includes(m.title), p.path + ': ' + m.title);
     assert.equal(byPath.get(p.path)?.title ?? m.title, m.title, p.path + ' stored');
   }
 });
@@ -122,7 +125,11 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
+  // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
-  assert.equal(h.digest('hex'), '2cdd5b68746dbe89fc108e928f4555bc4f26c139b177876ee5b5c06c9c0ecd75');
+  // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '6b5ed9cf1c1aeb43f658f8b8424977eda7e0620650b0307c78260714e68d6a3c');
 });

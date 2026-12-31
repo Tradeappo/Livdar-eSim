@@ -3,15 +3,15 @@
  "provider": "GeoNames",
  "licence": "CC BY 4.0",
  "attribution": "Place names, coordinates and populations from GeoNames, CC BY 4.0",
- "builtOn": "2026-09-24",
- "method": "Populated places below city level from the GeoNames entity store, linked to the nearest city in the same country within 25 km. The parent city must have at least 250,000 inhabitants and at least 8 districts, and a place the city store already carries is excluded so that a district cannot become a hub over its neighbours.",
+ "builtOn": "2026-12-31",
+ "method": "Populated places below city level from the GeoNames entity store, linked to the nearest city in the same country within 25 km and kept when its administrative codes are those of the city. The parent city must have at least 250,000 inhabitants and at least 7 districts, and a place the city store already carries is excluded so that a district cannot become a hub over its neighbours.",
  "confidence": "official-derived",
- "derivation": "Parent city assigned by nearest centre within 25 km. GeoNames records no parent city for these places.",
+ "derivation": "Parent city assigned by nearest centre within 25 km and by administrative code. GeoNames records no parent city for these places.",
  "caution": "A district list is not an administrative boundary list. GeoNames coverage below city level is uneven between countries, so a city with eight districts here may have thirty in reality, and the page says how many it is naming rather than claiming to name them all.",
  "gates": {
   "maxKm": 25,
   "minCityPopulation": 250000,
-  "minNeighbourhoods": 8,
+  "minNeighbourhoods": 7,
   "minCentral": 5,
   "centralKm": 5
  },
@@ -562,54 +562,141 @@
   "noParentInRange": 277,
   "parentTooSmall": 16,
   "isItselfACity": 0,
-  "duplicateName": 0
+  "duplicateName": 0,
+  "outsideTheCity": 543
  },
- "citiesShortOfMinimum": 309,
+ "outside": {
+  "Vancouver": [
+   "Seafair",
+   "Brighouse-City Centre",
+   "Broadmoor",
+   "Lower Lonsdale",
+   "Metrotown",
+   "Edmonds",
+   "Ladner",
+   "Blundell",
+   "University Endowment Lands",
+   "Maywood",
+   "Steveston",
+   "Lougheed",
+   "Central Lonsdale"
+  ],
+  "Montréal": [
+   "Saint-Hubert",
+   "Duvernay",
+   "Le Vieux-Longueuil",
+   "Chomedey",
+   "Laval"
+  ],
+  "Tokyo": [
+   "Tanashichō",
+   "Inokashira",
+   "Akitsu",
+   "Kamirenjaku",
+   "Ichikawa",
+   "Sakai",
+   "Tokorozawa",
+   "Matsudo",
+   "Kawaguchi",
+   "Koshigaya",
+   "Saitama",
+   "Fuchū",
+   "Kawasaki"
+  ],
+  "Stockholm": [
+   "Råsunda",
+   "Boo"
+  ],
+  "Donetsk": [
+   "Tsentralno-Miskyi",
+   "Hruzkyi",
+   "Hirnytskyi",
+   "Berestovskyi",
+   "Khanzhonkove",
+   "Makiyivka"
+  ],
+  "Zürich": [
+   "Oberwinterthur (Kreis 2)"
+  ],
+  "London": [
+   "Ewell"
+  ],
+  "Doha": [
+   "Farīj al Amīr",
+   "Ar Rayyān"
+  ],
+  "Wrocław": [
+   "Jelcz"
+  ],
+  "Bangkok": [
+   "Bang O",
+   "Mueang Nonthaburi",
+   "Samut Prakan"
+  ],
+  "São Paulo": [
+   "São Bernardo do Campo",
+   "Barueri",
+   "Taboão da Serra",
+   "Guarulhos",
+   "Osasco",
+   "Diadema",
+   "Santo André",
+   "Mauá",
+   "Embu das Artes",
+   "Carapicuíba"
+  ],
+  "Toronto": [
+   "Vaughan",
+   "Markham"
+  ],
+  "Köln": [
+   "Bonn"
+  ],
+  "Gdańsk": [
+   "Gdynia"
+  ],
+  "New York City": [
+   "Newark",
+   "Jersey City"
+  ],
+  "Barcelona": [
+   "L'Hospitalet de Llobregat"
+  ]
+ },
+ "citiesShortOfMinimum": 193,
  "citiesWithSuburbsOnly": [
   "Dubai (14 places, 0 central)",
-  "Moscow (85 places, 4 central)",
+  "Moscow (78 places, 4 central)",
   "Gold Coast (9 places, 2 central)",
   "Calgary (13 places, 2 central)",
-  "Cairo (8 places, 3 central)",
-  "Surrey (17 places, 1 central)",
   "Sydney (46 places, 3 central)",
   "Los Angeles (22 places, 3 central)",
   "Ho Chi Minh City (10 places, 1 central)",
-  "Brisbane (14 places, 1 central)",
+  "Brisbane (8 places, 1 central)",
   "Anaheim (9 places, 0 central)",
-  "Yangon (16 places, 3 central)",
-  "Dortmund (9 places, 3 central)",
-  "Mexico City (26 places, 4 central)",
-  "Helsinki (23 places, 4 central)",
-  "Perth (11 places, 0 central)",
+  "Mexico City (18 places, 4 central)",
+  "Helsinki (17 places, 4 central)",
+  "Rome (7 places, 2 central)",
   "Dakar (8 places, 1 central)",
   "Auckland (11 places, 1 central)",
-  "Dhaka (8 places, 2 central)",
-  "Delhi (12 places, 3 central)",
-  "Panama City (8 places, 1 central)",
-  "Sharjah (20 places, 1 central)",
-  "Quezon City (25 places, 0 central)",
-  "Buenos Aires (12 places, 4 central)",
+  "Delhi (8 places, 3 central)",
+  "Halifax (7 places, 4 central)",
+  "Surrey (9 places, 1 central)",
+  "Buenos Aires (10 places, 4 central)",
   "İzmir (10 places, 2 central)",
-  "Kharkiv (15 places, 4 central)",
-  "Kuala Lumpur (13 places, 0 central)",
-  "Düsseldorf (9 places, 2 central)",
+  "Johor Bahru (7 places, 1 central)",
+  "Kharkiv (10 places, 3 central)",
   "Istanbul (19 places, 3 central)",
-  "Chennai (12 places, 1 central)",
-  "Tallinn (8 places, 3 central)",
+  "Saskatoon (7 places, 4 central)",
   "Lagos (9 places, 2 central)",
-  "Zapopan (8 places, 0 central)",
   "Yerevan (10 places, 4 central)",
   "Hong Kong (16 places, 3 central)",
-  "Kolkata (8 places, 1 central)",
   "Hanoi (9 places, 4 central)",
-  "Osaka (11 places, 0 central)",
-  "Seoul (9 places, 0 central)",
   "Luanda (13 places, 2 central)"
  ],
  "cities": 39,
  "countries": 25,
- "neighbourhoods": 1403,
+ "neighbourhoods": 1343,
  "byCountry": {
   "QA": 1,
   "RU": 1,
@@ -779,19 +866,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 12242742,
-     "name": "Farīj al Amīr",
-     "dashNormalised": false,
-     "lat": 25.28733,
-     "lon": 51.47136,
-     "population": 33263,
-     "elevation": null,
-     "distanceKm": 6,
-     "bearingDegrees": 272,
-     "compass": "west",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 12242644,
      "name": "Ath Thumāmah Sab‘ah wa Arba‘ūn",
      "dashNormalised": false,
@@ -855,19 +929,6 @@
      "bearingDegrees": 316,
      "compass": "north west",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 289888,
-     "name": "Ar Rayyān",
-     "dashNormalised": false,
-     "lat": 25.29194,
-     "lon": 51.42444,
-     "population": 272465,
-     "elevation": null,
-     "distanceKm": 10.7,
-     "bearingDegrees": 274,
-     "compass": "west",
-     "kind": "absorbed city"
     }
    ]
   },
@@ -2166,19 +2227,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 13607658,
-     "name": "Berestovskyi",
-     "dashNormalised": false,
-     "lat": 48.04426,
-     "lon": 37.87654,
-     "population": 80671,
-     "elevation": null,
-     "distanceKm": 6,
-     "bearingDegrees": 67,
-     "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 13561149,
      "name": "Oleksandrivskyi",
      "dashNormalised": false,
@@ -2231,32 +2279,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 702320,
-     "name": "Makiyivka",
-     "dashNormalised": false,
-     "lat": 48.04782,
-     "lon": 37.92576,
-     "population": 338968,
-     "elevation": null,
-     "distanceKm": 9.6,
-     "bearingDegrees": 73,
-     "compass": "east",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 13607656,
-     "name": "Hruzkyi",
-     "dashNormalised": false,
-     "lat": 48.0651,
-     "lon": 37.93619,
-     "population": 52265,
-     "elevation": null,
-     "distanceKm": 11,
-     "bearingDegrees": 65,
-     "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 13561228,
      "name": "Tekstylnyk",
      "dashNormalised": false,
@@ -2270,19 +2292,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 13607657,
-     "name": "Hirnytskyi",
-     "dashNormalised": false,
-     "lat": 48.0211,
-     "lon": 37.96914,
-     "population": 107216,
-     "elevation": null,
-     "distanceKm": 12.4,
-     "bearingDegrees": 91,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 13561150,
      "name": "Chumakivskyi",
      "dashNormalised": false,
@@ -2293,19 +2302,6 @@
      "distanceKm": 12.7,
      "bearingDegrees": 125,
      "compass": "south east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13607654,
-     "name": "Tsentralno-Miskyi",
-     "dashNormalised": false,
-     "lat": 48.06167,
-     "lon": 37.97157,
-     "population": 94417,
-     "elevation": null,
-     "distanceKm": 13.3,
-     "bearingDegrees": 71,
-     "compass": "east",
      "kind": "neighbourhood"
     },
     {
@@ -2332,19 +2328,6 @@
      "distanceKm": 20,
      "bearingDegrees": 245,
      "compass": "south west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 706488,
-     "name": "Khanzhonkove",
-     "dashNormalised": false,
-     "lat": 48.0945,
-     "lon": 38.07553,
-     "population": 40007,
-     "elevation": null,
-     "distanceKm": 21.8,
-     "bearingDegrees": 69,
-     "compass": "east",
      "kind": "neighbourhood"
     }
    ]
@@ -2568,19 +2551,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 13494078,
-     "name": "Bang O",
-     "dashNormalised": false,
-     "lat": 13.83576,
-     "lon": 100.46001,
-     "population": 24225,
-     "elevation": null,
-     "distanceKm": 10.1,
-     "bearingDegrees": 334,
-     "compass": "north west",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 13494067,
      "name": "Chan Kasem",
      "dashNormalised": false,
@@ -2592,19 +2562,6 @@
      "bearingDegrees": 50,
      "compass": "north east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 1608133,
-     "name": "Mueang Nonthaburi",
-     "dashNormalised": false,
-     "lat": 13.86075,
-     "lon": 100.51477,
-     "population": 254375,
-     "elevation": null,
-     "distanceKm": 12,
-     "bearingDegrees": 7,
-     "compass": "north",
-     "kind": "absorbed city"
     },
     {
      "id": 13494092,
@@ -2774,19 +2731,6 @@
      "bearingDegrees": 51,
      "compass": "north east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 1606590,
-     "name": "Samut Prakan",
-     "dashNormalised": false,
-     "lat": 13.5976,
-     "lon": 100.5972,
-     "population": 388920,
-     "elevation": null,
-     "distanceKm": 20.2,
-     "bearingDegrees": 149,
-     "compass": "south east",
-     "kind": "absorbed city"
     }
    ]
   },
@@ -3567,19 +3511,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 10867078,
-     "name": "Inokashira",
-     "dashNormalised": false,
-     "lat": 35.69313,
-     "lon": 139.5834,
-     "population": 15853,
-     "elevation": null,
-     "distanceKm": 9.8,
-     "bearingDegrees": 272,
-     "compass": "west",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 1865047,
      "name": "Asakusa",
      "dashNormalised": false,
@@ -3671,19 +3602,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 1860437,
-     "name": "Kamirenjaku",
-     "dashNormalised": false,
-     "lat": 35.69423,
-     "lon": 139.55495,
-     "population": 195391,
-     "elevation": null,
-     "distanceKm": 12.4,
-     "bearingDegrees": 272,
-     "compass": "west",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 8576507,
      "name": "Ikegami",
      "dashNormalised": false,
@@ -3723,19 +3641,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 1859730,
-     "name": "Kawaguchi",
-     "dashNormalised": false,
-     "lat": 35.80521,
-     "lon": 139.71072,
-     "population": 607373,
-     "elevation": null,
-     "distanceKm": 13,
-     "bearingDegrees": 8,
-     "compass": "north",
-     "kind": "absorbed city"
-    },
-    {
      "id": 1855349,
      "name": "Nishiarai",
      "dashNormalised": false,
@@ -3759,19 +3664,6 @@
      "distanceKm": 13.3,
      "bearingDegrees": 52,
      "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 8572855,
-     "name": "Sakai",
-     "dashNormalised": false,
-     "lat": 35.70571,
-     "lon": 139.54381,
-     "population": 15594,
-     "elevation": null,
-     "distanceKm": 13.5,
-     "bearingDegrees": 278,
-     "compass": "west",
      "kind": "neighbourhood"
     },
     {
@@ -3825,19 +3717,6 @@
      "bearingDegrees": 171,
      "compass": "south",
      "kind": "absorbed city"
-    },
-    {
-     "id": 1850693,
-     "name": "Tanashichō",
-     "dashNormalised": false,
-     "lat": 35.72922,
-     "lon": 139.53813,
-     "population": 82112,
-     "elevation": null,
-     "distanceKm": 14.6,
-     "bearingDegrees": 288,
-     "compass": "west",
-     "kind": "neighbourhood"
     },
     {
      "id": 8469284,
@@ -3929,110 +3808,6 @@
      "bearingDegrees": 62,
      "compass": "north east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 1859642,
-     "name": "Kawasaki",
-     "dashNormalised": false,
-     "lat": 35.52056,
-     "lon": 139.71722,
-     "population": 1538262,
-     "elevation": null,
-     "distanceKm": 18.9,
-     "bearingDegrees": 173,
-     "compass": "south",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 11611632,
-     "name": "Fuchū",
-     "dashNormalised": false,
-     "lat": 35.67452,
-     "lon": 139.48216,
-     "population": 262790,
-     "elevation": null,
-     "distanceKm": 19,
-     "bearingDegrees": 265,
-     "compass": "west",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 11837657,
-     "name": "Ichikawa",
-     "dashNormalised": false,
-     "lat": 35.73413,
-     "lon": 139.9065,
-     "population": 496676,
-     "elevation": null,
-     "distanceKm": 20,
-     "bearingDegrees": 76,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13192008,
-     "name": "Akitsu",
-     "dashNormalised": false,
-     "lat": 35.77419,
-     "lon": 139.49052,
-     "population": 17695,
-     "elevation": null,
-     "distanceKm": 20.5,
-     "bearingDegrees": 297,
-     "compass": "north west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 1857553,
-     "name": "Matsudo",
-     "dashNormalised": false,
-     "lat": 35.77995,
-     "lon": 139.90144,
-     "population": 498575,
-     "elevation": null,
-     "distanceKm": 21.4,
-     "bearingDegrees": 62,
-     "compass": "north east",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 1850181,
-     "name": "Tokorozawa",
-     "dashNormalised": false,
-     "lat": 35.79916,
-     "lon": 139.46903,
-     "population": 344194,
-     "elevation": null,
-     "distanceKm": 23.5,
-     "bearingDegrees": 301,
-     "compass": "north west",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 1858729,
-     "name": "Koshigaya",
-     "dashNormalised": false,
-     "lat": 35.89035,
-     "lon": 139.78916,
-     "population": 345353,
-     "elevation": null,
-     "distanceKm": 24,
-     "bearingDegrees": 21,
-     "compass": "north",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 6940394,
-     "name": "Saitama",
-     "dashNormalised": false,
-     "lat": 35.90807,
-     "lon": 139.65657,
-     "population": 1324854,
-     "elevation": null,
-     "distanceKm": 24.5,
-     "bearingDegrees": 353,
-     "compass": "north",
-     "kind": "absorbed city"
     }
    ]
   },
@@ -6060,19 +5835,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 6690867,
-     "name": "Ewell",
-     "dashNormalised": false,
-     "lat": 51.34948,
-     "lon": -0.2494,
-     "population": 39994,
-     "elevation": null,
-     "distanceKm": 19.7,
-     "bearingDegrees": 206,
-     "compass": "south west",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 12048027,
      "name": "South Ruislip",
      "dashNormalised": false,
@@ -6369,19 +6131,6 @@
      "bearingDegrees": 341,
      "compass": "north",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 6295536,
-     "name": "Oberwinterthur (Kreis 2)",
-     "dashNormalised": false,
-     "lat": 47.51692,
-     "lon": 8.76863,
-     "population": 16356,
-     "elevation": null,
-     "distanceKm": 23.4,
-     "bearingDegrees": 44,
-     "compass": "north east",
-     "kind": "neighbourhood"
     }
    ]
   },
@@ -6461,19 +6210,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 2683034,
-     "name": "Råsunda",
-     "dashNormalised": false,
-     "lat": 59.36588,
-     "lon": 17.99569,
-     "population": 16877,
-     "elevation": null,
-     "distanceKm": 5.8,
-     "bearingDegrees": 314,
-     "compass": "north west",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 2719111,
      "name": "Bromma",
      "dashNormalised": false,
@@ -6497,19 +6233,6 @@
      "distanceKm": 11.9,
      "bearingDegrees": 307,
      "compass": "north west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 2721259,
-     "name": "Boo",
-     "dashNormalised": false,
-     "lat": 59.33333,
-     "lon": 18.28333,
-     "population": 24052,
-     "elevation": null,
-     "distanceKm": 12.2,
-     "bearingDegrees": 88,
-     "compass": "east",
      "kind": "neighbourhood"
     },
     {
@@ -7261,19 +6984,6 @@
      "bearingDegrees": 124,
      "compass": "south east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 2946447,
-     "name": "Bonn",
-     "dashNormalised": false,
-     "lat": 50.73438,
-     "lon": 7.09549,
-     "population": 330579,
-     "elevation": null,
-     "distanceKm": 24.4,
-     "bearingDegrees": 155,
-     "compass": "south east",
-     "kind": "absorbed city"
     }
    ]
   },
@@ -8781,212 +8491,264 @@
    "timezone": "Europe/Paris",
    "neighbourhoods": [
     {
-     "id": 12808656,
-     "name": "Porte Saint-Martin",
+     "id": 6618607,
+     "name": "1er arrondissement",
      "dashNormalised": false,
-     "lat": 48.87153,
-     "lon": 2.36015,
-     "population": 21154,
+     "lat": 48.8592,
+     "lon": 2.3417,
+     "population": 15114,
      "elevation": null,
-     "distanceKm": 2.2,
-     "bearingDegrees": 22,
+     "distanceKm": 0.8,
+     "bearingDegrees": 321,
+     "compass": "north west",
+     "kind": "official district"
+    },
+    {
+     "id": 6618610,
+     "name": "4e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8601,
+     "lon": 2.3507,
+     "population": 27332,
+     "elevation": null,
+     "distanceKm": 0.8,
+     "bearingDegrees": 11,
      "compass": "north",
-     "kind": "neighbourhood"
+     "kind": "official district"
     },
     {
-     "id": 12808659,
-     "name": "Folie Méricourt",
+     "id": 6618611,
+     "name": "5e arrondissement",
      "dashNormalised": false,
-     "lat": 48.86625,
-     "lon": 2.37142,
-     "population": 31299,
+     "lat": 48.8448,
+     "lon": 2.3471,
+     "population": 55252,
      "elevation": null,
-     "distanceKm": 2.2,
-     "bearingDegrees": 49,
-     "compass": "north east",
-     "kind": "neighbourhood"
+     "distanceKm": 1,
+     "bearingDegrees": 187,
+     "compass": "south",
+     "kind": "official district"
     },
     {
-     "id": 12808661,
-     "name": "Saint-Ambroise",
+     "id": 6618612,
+     "name": "6e arrondissement",
      "dashNormalised": false,
-     "lat": 48.86174,
-     "lon": 2.37538,
-     "population": 30802,
+     "lat": 48.8493,
+     "lon": 2.33,
+     "population": 40389,
      "elevation": null,
-     "distanceKm": 2.2,
-     "bearingDegrees": 65,
-     "compass": "north east",
-     "kind": "neighbourhood"
+     "distanceKm": 1.4,
+     "bearingDegrees": 252,
+     "compass": "west",
+     "kind": "official district"
     },
     {
-     "id": 12808655,
-     "name": "Porte Saint-Denis",
+     "id": 6618609,
+     "name": "3e arrondissement",
      "dashNormalised": false,
-     "lat": 48.87363,
-     "lon": 2.35197,
-     "population": 15063,
+     "lat": 48.8637,
+     "lon": 2.3615,
+     "population": 32179,
+     "elevation": null,
+     "distanceKm": 1.5,
+     "bearingDegrees": 39,
+     "compass": "north east",
+     "kind": "official district"
+    },
+    {
+     "id": 6618608,
+     "name": "2e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8679,
+     "lon": 2.34411,
+     "population": 19847,
+     "elevation": null,
+     "distanceKm": 1.6,
+     "bearingDegrees": 348,
+     "compass": "north",
+     "kind": "official district"
+    },
+    {
+     "id": 6618616,
+     "name": "10e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8709,
+     "lon": 2.3561,
+     "population": 83873,
+     "elevation": null,
+     "distanceKm": 2,
+     "bearingDegrees": 15,
+     "compass": "north",
+     "kind": "official district"
+    },
+    {
+     "id": 6618613,
+     "name": "7e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8565,
+     "lon": 2.321,
+     "population": 48015,
+     "elevation": null,
+     "distanceKm": 2.1,
+     "bearingDegrees": 280,
+     "compass": "west",
+     "kind": "official district"
+    },
+    {
+     "id": 6618617,
+     "name": "11e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8574,
+     "lon": 2.3795,
+     "population": 138170,
      "elevation": null,
      "distanceKm": 2.3,
-     "bearingDegrees": 6,
-     "compass": "north",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808658,
-     "name": "Paris 11e Arrondissement",
-     "dashNormalised": false,
-     "lat": 48.85834,
-     "lon": 2.37952,
-     "population": 144292,
-     "elevation": null,
-     "distanceKm": 2.3,
-     "bearingDegrees": 76,
+     "bearingDegrees": 79,
      "compass": "east",
-     "kind": "neighbourhood"
+     "kind": "official district"
     },
     {
-     "id": 12808660,
-     "name": "Roquette",
+     "id": 6618619,
+     "name": "13e arrondissement",
      "dashNormalised": false,
-     "lat": 48.858,
-     "lon": 2.38147,
-     "population": 45842,
+     "lat": 48.8322,
+     "lon": 2.3561,
+     "population": 181271,
      "elevation": null,
      "distanceKm": 2.4,
-     "bearingDegrees": 78,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808653,
-     "name": "Paris 10e Arrondissement",
-     "dashNormalised": false,
-     "lat": 48.87668,
-     "lon": 2.35904,
-     "population": 83459,
-     "elevation": null,
-     "distanceKm": 2.7,
-     "bearingDegrees": 16,
-     "compass": "north",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808654,
-     "name": "Hôpital Saint-Louis",
-     "dashNormalised": false,
-     "lat": 48.8772,
-     "lon": 2.36689,
-     "population": 26926,
-     "elevation": null,
-     "distanceKm": 3,
-     "bearingDegrees": 27,
-     "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808662,
-     "name": "Sainte-Marguerite",
-     "dashNormalised": false,
-     "lat": 48.85232,
-     "lon": 2.38932,
-     "population": 36345,
-     "elevation": null,
-     "distanceKm": 3,
-     "bearingDegrees": 92,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808657,
-     "name": "Saint-Vincent de Paul",
-     "dashNormalised": false,
-     "lat": 48.88075,
-     "lon": 2.35513,
-     "population": 20336,
-     "elevation": null,
-     "distanceKm": 3.1,
-     "bearingDegrees": 9,
-     "compass": "north",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808673,
-     "name": "Paris 13e Arrondissement",
-     "dashNormalised": false,
-     "lat": 48.8262,
-     "lon": 2.35986,
-     "population": 177833,
-     "elevation": null,
-     "distanceKm": 3.1,
-     "bearingDegrees": 165,
+     "bearingDegrees": 167,
      "compass": "south",
-     "kind": "neighbourhood"
+     "kind": "official district"
     },
     {
-     "id": 12547038,
-     "name": "Picpus",
+     "id": 6618615,
+     "name": "9e arrondissement",
      "dashNormalised": false,
-     "lat": 48.84258,
-     "lon": 2.40014,
-     "population": 61920,
+     "lat": 48.8757,
+     "lon": 2.33813,
+     "population": 57271,
+     "elevation": null,
+     "distanceKm": 2.6,
+     "bearingDegrees": 343,
+     "compass": "north",
+     "kind": "official district"
+    },
+    {
+     "id": 6618620,
+     "name": "14e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8331,
+     "lon": 2.3264,
+     "population": 136455,
+     "elevation": null,
+     "distanceKm": 2.8,
+     "bearingDegrees": 216,
+     "compass": "south west",
+     "kind": "official district"
+    },
+    {
+     "id": 6618618,
+     "name": "12e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8412,
+     "lon": 2.3876,
+     "population": 138024,
+     "elevation": null,
+     "distanceKm": 3.1,
+     "bearingDegrees": 116,
+     "compass": "south east",
+     "kind": "official district"
+    },
+    {
+     "id": 6618614,
+     "name": "8e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8763,
+     "lon": 2.3183,
+     "population": 35317,
+     "elevation": null,
+     "distanceKm": 3.4,
+     "bearingDegrees": 319,
+     "compass": "north west",
+     "kind": "official district"
+    },
+    {
+     "id": 6618621,
+     "name": "15e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8412,
+     "lon": 2.3003,
+     "population": 229713,
+     "elevation": null,
+     "distanceKm": 3.8,
+     "bearingDegrees": 249,
+     "compass": "west",
+     "kind": "official district"
+    },
+    {
+     "id": 6618626,
+     "name": "20e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8646,
+     "lon": 2.3984,
+     "population": 185140,
+     "elevation": null,
+     "distanceKm": 3.8,
+     "bearingDegrees": 71,
+     "compass": "east",
+     "kind": "official district"
+    },
+    {
+     "id": 6618623,
+     "name": "17e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8835,
+     "lon": 2.3219,
+     "population": 159212,
      "elevation": null,
      "distanceKm": 3.9,
-     "bearingDegrees": 108,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808664,
-     "name": "Bel-Air",
-     "dashNormalised": false,
-     "lat": 48.84169,
-     "lon": 2.40489,
-     "population": 36279,
-     "elevation": null,
-     "distanceKm": 4.3,
-     "bearingDegrees": 108,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 12808663,
-     "name": "Paris 12e Arrondissement",
-     "dashNormalised": false,
-     "lat": 48.83523,
-     "lon": 2.43505,
-     "population": 140311,
-     "elevation": null,
-     "distanceKm": 6.6,
-     "bearingDegrees": 108,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 8504417,
-     "name": "La Defense",
-     "dashNormalised": false,
-     "lat": 48.89198,
-     "lon": 2.23881,
-     "population": 20000,
-     "elevation": null,
-     "distanceKm": 9.1,
-     "bearingDegrees": 298,
+     "bearingDegrees": 330,
      "compass": "north west",
-     "kind": "neighbourhood"
+     "kind": "official district"
     },
     {
-     "id": 12278193,
-     "name": "Marne La Vallée",
+     "id": 6618625,
+     "name": "19e arrondissement",
      "dashNormalised": false,
-     "lat": 48.83584,
-     "lon": 2.64241,
-     "population": 318325,
+     "lat": 48.8817,
+     "lon": 2.3822,
+     "population": 178691,
      "elevation": null,
-     "distanceKm": 21.6,
-     "bearingDegrees": 95,
-     "compass": "east",
-     "kind": "absorbed city"
+     "distanceKm": 4,
+     "bearingDegrees": 38,
+     "compass": "north east",
+     "kind": "official district"
+    },
+    {
+     "id": 6618624,
+     "name": "18e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8925,
+     "lon": 2.3444,
+     "population": 183127,
+     "elevation": null,
+     "distanceKm": 4.4,
+     "bearingDegrees": 356,
+     "compass": "north",
+     "kind": "official district"
+    },
+    {
+     "id": 6618622,
+     "name": "16e arrondissement",
+     "dashNormalised": false,
+     "lat": 48.8637,
+     "lon": 2.2769,
+     "population": 159386,
+     "elevation": null,
+     "distanceKm": 5.4,
+     "bearingDegrees": 282,
+     "compass": "west",
+     "kind": "official district"
     }
    ]
   },
@@ -10360,19 +10122,6 @@
      "bearingDegrees": 318,
      "compass": "north west",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 3097271,
-     "name": "Jelcz",
-     "dashNormalised": false,
-     "lat": 51.02102,
-     "lon": 17.32095,
-     "population": 15308,
-     "elevation": null,
-     "distanceKm": 22.3,
-     "bearingDegrees": 114,
-     "compass": "south east",
-     "kind": "neighbourhood"
     }
    ]
   },
@@ -10476,19 +10225,6 @@
      "bearingDegrees": 311,
      "compass": "north west",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 3099424,
-     "name": "Gdynia",
-     "dashNormalised": false,
-     "lat": 54.51889,
-     "lon": 18.53188,
-     "population": 257000,
-     "elevation": null,
-     "distanceKm": 20,
-     "bearingDegrees": 338,
-     "compass": "north",
-     "kind": "absorbed city"
     }
    ]
   },
@@ -12790,19 +12526,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 3120619,
-     "name": "L'Hospitalet de Llobregat",
-     "dashNormalised": false,
-     "lat": 41.35967,
-     "lon": 2.10028,
-     "population": 257038,
-     "elevation": null,
-     "distanceKm": 5.9,
-     "bearingDegrees": 237,
-     "compass": "south west",
-     "kind": "absorbed city"
-    },
-    {
      "id": 11549820,
      "name": "Barri de Sant Andreu",
      "dashNormalised": false,
@@ -14243,19 +13966,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 3461786,
-     "name": "Guarulhos",
-     "dashNormalised": false,
-     "lat": -23.46278,
-     "lon": -46.53333,
-     "population": 1345364,
-     "elevation": null,
-     "distanceKm": 14.1,
-     "bearingDegrees": 48,
-     "compass": "north east",
-     "kind": "absorbed city"
-    },
-    {
      "id": 11962392,
      "name": "Cidade Ademar",
      "dashNormalised": false,
@@ -14321,19 +14031,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 3464739,
-     "name": "Diadema",
-     "dashNormalised": false,
-     "lat": -23.68611,
-     "lon": -46.62278,
-     "population": 403579,
-     "elevation": null,
-     "distanceKm": 15.5,
-     "bearingDegrees": 175,
-     "compass": "south",
-     "kind": "absorbed city"
-    },
-    {
      "id": 3460103,
      "name": "Jaraguá",
      "dashNormalised": false,
@@ -14347,19 +14044,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 3455775,
-     "name": "Osasco",
-     "dashNormalised": false,
-     "lat": -23.5325,
-     "lon": -46.79167,
-     "population": 728615,
-     "elevation": null,
-     "distanceKm": 15.9,
-     "bearingDegrees": 276,
-     "compass": "west",
-     "kind": "absorbed city"
-    },
-    {
      "id": 11962419,
      "name": "Raposo Tavares",
      "dashNormalised": false,
@@ -14371,19 +14055,6 @@
      "bearingDegrees": 252,
      "compass": "west",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 3449701,
-     "name": "Santo André",
-     "dashNormalised": false,
-     "lat": -23.66389,
-     "lon": -46.53833,
-     "population": 662373,
-     "elevation": null,
-     "distanceKm": 16.3,
-     "bearingDegrees": 142,
-     "compass": "south east",
-     "kind": "absorbed city"
     },
     {
      "id": 3467722,
@@ -14451,19 +14122,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 3449344,
-     "name": "São Bernardo do Campo",
-     "dashNormalised": false,
-     "lat": -23.69389,
-     "lon": -46.565,
-     "population": 840499,
-     "elevation": null,
-     "distanceKm": 17.8,
-     "bearingDegrees": 156,
-     "compass": "south east",
-     "kind": "absorbed city"
-    },
-    {
      "id": 11962416,
      "name": "Parque Do Carmo",
      "dashNormalised": false,
@@ -14475,19 +14133,6 @@
      "bearingDegrees": 100,
      "compass": "east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 3447186,
-     "name": "Taboão da Serra",
-     "dashNormalised": false,
-     "lat": -23.62611,
-     "lon": -46.79167,
-     "population": 273542,
-     "elevation": null,
-     "distanceKm": 18.1,
-     "bearingDegrees": 241,
-     "compass": "south west",
-     "kind": "absorbed city"
     },
     {
      "id": 11962427,
@@ -14555,19 +14200,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 3466998,
-     "name": "Carapicuíba",
-     "dashNormalised": false,
-     "lat": -23.52272,
-     "lon": -46.835,
-     "population": 386984,
-     "elevation": null,
-     "distanceKm": 20.5,
-     "bearingDegrees": 278,
-     "compass": "west",
-     "kind": "absorbed city"
-    },
-    {
      "id": 11962374,
      "name": "Anhanguera",
      "dashNormalised": false,
@@ -14631,19 +14263,6 @@
      "bearingDegrees": 74,
      "compass": "east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 3457381,
-     "name": "Mauá",
-     "dashNormalised": false,
-     "lat": -23.66778,
-     "lon": -46.46139,
-     "population": 418261,
-     "elevation": null,
-     "distanceKm": 22.3,
-     "bearingDegrees": 127,
-     "compass": "south east",
-     "kind": "absorbed city"
     },
     {
      "id": 11962378,
@@ -14735,32 +14354,6 @@
      "bearingDegrees": 100,
      "compass": "east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 3464305,
-     "name": "Embu das Artes",
-     "dashNormalised": false,
-     "lat": -23.64889,
-     "lon": -46.85222,
-     "population": 259788,
-     "elevation": null,
-     "distanceKm": 24.7,
-     "bearingDegrees": 243,
-     "compass": "south west",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 3470353,
-     "name": "Barueri",
-     "dashNormalised": false,
-     "lat": -23.51056,
-     "lon": -46.87611,
-     "population": 316473,
-     "elevation": null,
-     "distanceKm": 24.8,
-     "bearingDegrees": 279,
-     "compass": "west",
-     "kind": "absorbed city"
     },
     {
      "id": 11962371,
@@ -16241,19 +15834,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 5099836,
-     "name": "Jersey City",
-     "dashNormalised": false,
-     "lat": 40.72816,
-     "lon": -74.07764,
-     "population": 264290,
-     "elevation": 9,
-     "distanceKm": 6.2,
-     "bearingDegrees": 284,
-     "compass": "west",
-     "kind": "absorbed city"
-    },
-    {
      "id": 5140221,
      "name": "Sunnyside",
      "dashNormalised": false,
@@ -16772,19 +16352,6 @@
      "bearingDegrees": 231,
      "compass": "south west",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 5101798,
-     "name": "Newark",
-     "dashNormalised": false,
-     "lat": 40.73566,
-     "lon": -74.17237,
-     "population": 281944,
-     "elevation": 9,
-     "distanceKm": 14.2,
-     "bearingDegrees": 280,
-     "compass": "west",
-     "kind": "absorbed city"
     },
     {
      "id": 5130334,
@@ -17695,19 +17262,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 13546325,
-     "name": "Le Vieux-Longueuil",
-     "dashNormalised": false,
-     "lat": 45.53721,
-     "lon": -73.50773,
-     "population": 135218,
-     "elevation": null,
-     "distanceKm": 7,
-     "bearingDegrees": 63,
-     "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
      "id": 12626175,
      "name": "Desmarchais-Crawford",
      "dashNormalised": false,
@@ -17744,58 +17298,6 @@
      "distanceKm": 8.9,
      "bearingDegrees": 316,
      "compass": "north west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 5944526,
-     "name": "Duvernay",
-     "dashNormalised": false,
-     "lat": 45.58333,
-     "lon": -73.66667,
-     "population": 37460,
-     "elevation": null,
-     "distanceKm": 10.3,
-     "bearingDegrees": 323,
-     "compass": "north west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 6050610,
-     "name": "Laval",
-     "dashNormalised": false,
-     "lat": 45.56995,
-     "lon": -73.692,
-     "population": 438366,
-     "elevation": null,
-     "distanceKm": 10.6,
-     "bearingDegrees": 310,
-     "compass": "north west",
-     "kind": "absorbed city"
-    },
-    {
-     "id": 5921719,
-     "name": "Chomedey",
-     "dashNormalised": false,
-     "lat": 45.53333,
-     "lon": -73.75,
-     "population": 94030,
-     "elevation": null,
-     "distanceKm": 12.9,
-     "bearingDegrees": 282,
-     "compass": "west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 6138369,
-     "name": "Saint-Hubert",
-     "dashNormalised": false,
-     "lat": 45.50008,
-     "lon": -73.41583,
-     "population": 82548,
-     "elevation": null,
-     "distanceKm": 13.4,
-     "bearingDegrees": 94,
-     "compass": "east",
      "kind": "neighbourhood"
     }
    ]
@@ -18825,19 +18327,6 @@
      "kind": "neighbourhood"
     },
     {
-     "id": 6173577,
-     "name": "Vaughan",
-     "dashNormalised": false,
-     "lat": 43.8361,
-     "lon": -79.49827,
-     "population": 323103,
-     "elevation": null,
-     "distanceKm": 16.5,
-     "bearingDegrees": 331,
-     "compass": "north west",
-     "kind": "absorbed city"
-    },
-    {
      "id": 7871306,
      "name": "Morningside",
      "dashNormalised": false,
@@ -18875,19 +18364,6 @@
      "bearingDegrees": 69,
      "compass": "east",
      "kind": "neighbourhood"
-    },
-    {
-     "id": 6066513,
-     "name": "Markham",
-     "dashNormalised": false,
-     "lat": 43.86682,
-     "lon": -79.2663,
-     "population": 338503,
-     "elevation": null,
-     "distanceKm": 20.8,
-     "bearingDegrees": 31,
-     "compass": "north east",
-     "kind": "absorbed city"
     },
     {
      "id": 6128081,
@@ -19172,175 +18648,6 @@
      "distanceKm": 7.3,
      "bearingDegrees": 59,
      "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 6061334,
-     "name": "Lower Lonsdale",
-     "dashNormalised": false,
-     "lat": 49.31406,
-     "lon": -123.0725,
-     "population": 19718,
-     "elevation": null,
-     "distanceKm": 7.9,
-     "bearingDegrees": 25,
-     "compass": "north east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13512547,
-     "name": "University Endowment Lands",
-     "dashNormalised": false,
-     "lat": 49.26418,
-     "lon": -123.239,
-     "population": 16920,
-     "elevation": null,
-     "distanceKm": 8.8,
-     "bearingDegrees": 281,
-     "compass": "west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13512548,
-     "name": "Maywood",
-     "dashNormalised": false,
-     "lat": 49.22219,
-     "lon": -123.00588,
-     "population": 19650,
-     "elevation": null,
-     "distanceKm": 8.8,
-     "bearingDegrees": 110,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 6072539,
-     "name": "Metrotown",
-     "dashNormalised": false,
-     "lat": 49.225,
-     "lon": -123,
-     "population": 52355,
-     "elevation": null,
-     "distanceKm": 9.1,
-     "bearingDegrees": 108,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13512383,
-     "name": "Central Lonsdale",
-     "dashNormalised": false,
-     "lat": 49.32574,
-     "lon": -123.07234,
-     "population": 18485,
-     "elevation": null,
-     "distanceKm": 9.1,
-     "bearingDegrees": 22,
-     "compass": "north",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 5908809,
-     "name": "Brighouse-City Centre",
-     "dashNormalised": false,
-     "lat": 49.16667,
-     "lon": -123.13333,
-     "population": 62855,
-     "elevation": null,
-     "distanceKm": 9.3,
-     "bearingDegrees": 186,
-     "compass": "south",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13495394,
-     "name": "Blundell",
-     "dashNormalised": false,
-     "lat": 49.15531,
-     "lon": -123.15706,
-     "population": 18065,
-     "elevation": null,
-     "distanceKm": 10.8,
-     "bearingDegrees": 195,
-     "compass": "south",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 5909204,
-     "name": "Broadmoor",
-     "dashNormalised": false,
-     "lat": 49.15,
-     "lon": -123.13333,
-     "population": 23050,
-     "elevation": null,
-     "distanceKm": 11.1,
-     "bearingDegrees": 185,
-     "compass": "south",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 6142912,
-     "name": "Seafair",
-     "dashNormalised": false,
-     "lat": 49.15,
-     "lon": -123.18333,
-     "population": 16070,
-     "elevation": null,
-     "distanceKm": 12,
-     "bearingDegrees": 203,
-     "compass": "south west",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13495388,
-     "name": "Edmonds",
-     "dashNormalised": false,
-     "lat": 49.21392,
-     "lon": -122.93992,
-     "population": 22318,
-     "elevation": null,
-     "distanceKm": 13.6,
-     "bearingDegrees": 107,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 7602285,
-     "name": "Steveston",
-     "dashNormalised": false,
-     "lat": 49.12714,
-     "lon": -123.18137,
-     "population": 25220,
-     "elevation": null,
-     "distanceKm": 14.4,
-     "bearingDegrees": 198,
-     "compass": "south",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 13512377,
-     "name": "Lougheed",
-     "dashNormalised": false,
-     "lat": 49.2481,
-     "lon": -122.89236,
-     "population": 15300,
-     "elevation": null,
-     "distanceKm": 16.5,
-     "bearingDegrees": 91,
-     "compass": "east",
-     "kind": "neighbourhood"
-    },
-    {
-     "id": 7602078,
-     "name": "Ladner",
-     "dashNormalised": false,
-     "lat": 49.08938,
-     "lon": -123.08241,
-     "population": 23016,
-     "elevation": 1,
-     "distanceKm": 18,
-     "bearingDegrees": 171,
-     "compass": "south",
      "kind": "neighbourhood"
     }
    ]
