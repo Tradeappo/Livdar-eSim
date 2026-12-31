@@ -315,11 +315,21 @@ export default {
   // sitemap publishes (APPROVED registry entries), never a HOLD/BLOCKED/preview-only page.
   if (TARGET === 'production') {
     // Embed pages are the one exception: noindex, never in a sitemap, each one checked above.
+    // Approved tools held out of the index (lib/tools-engine/routing.js, INDEX_HOLD) are the
+    // other: published and linked, but noindex and out of the sitemap, checked here.
+    const { INDEX_HOLD } = await import(pathToFileURL(join(root, 'lib/tools-engine/routing.js')).href);
+    const { toolPath } = await import(pathToFileURL(join(root, 'lib/toolkit/registry.js')).href);
+    const held = new Set([...INDEX_HOLD].map(toolPath));
     const published = new Set([...entries.map((e) => new URL(e.url).pathname), ...EMBED_SLUGS.map(embedPath)]);
     for (const f of htmlFiles) {
       const rel = '/' + relative(out, f).split(sep).join('/');
       if (!/^\/[^/]+\/toolkit\//.test(rel) || !rel.endsWith('/index.html')) continue;
       const page = rel.slice(0, -'index.html'.length);
+      if (held.has(page)) {
+        if (published.has(page)) problems.push('index-held page in the sitemap: ' + page);
+        if (!/<meta name="robots" content="noindex, follow"\/?>/.test(await readFile(f, 'utf8'))) problems.push('index-held page without noindex, follow: ' + page);
+        continue;
+      }
       if (!published.has(page)) problems.push('page not in the production sitemap (unapproved?): ' + page);
     }
   }

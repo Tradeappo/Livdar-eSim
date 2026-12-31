@@ -16,6 +16,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { pages as atlasPages } from '../lib/atlas/serve-pages.js';
 import { toolkitSitemapUrls } from '../lib/toolkit/sitemap.js';
+import { INDEX_HOLD } from '../lib/tools-engine/routing.js';
 import { TOOLS, toolPath } from '../lib/toolkit/registry.js';
 import { PAGE_TOOLS } from '../lib/tools-engine/tools.js';
 import { LOCALIZED_PAGES, isLocalizationApproved, localizedPath, localizedHubPath, publishedLocalizedLangs } from '../lib/tools-engine/i18n/index.js';
@@ -111,7 +112,7 @@ test('the Toolkit URLs submittable are exactly the ones its production sitemaps 
   assert.ok(urls.has(at('/en/toolkit/')), 'the English hub');
   assert.ok(urls.has(at('/en/toolkit/embed/')), 'the embed gallery');
   for (const t of TOOLS) assert.ok(urls.has(at(toolPath(t.slug))), t.slug);
-  for (const t of PAGE_TOOLS) assert.equal(urls.has(at(toolPath(t.slug))), t.status === 'APPROVED', t.slug);
+  for (const t of PAGE_TOOLS) assert.equal(urls.has(at(toolPath(t.slug))), t.status === 'APPROVED' && !INDEX_HOLD.has(t.slug), t.slug);
   const langs = publishedLocalizedLangs(PRODUCTION);
   assert.ok(langs.length > 0);
   for (const lang of langs) assert.ok(urls.has(at(localizedHubPath(lang))), lang + ' hub');

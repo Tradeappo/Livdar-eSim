@@ -8,7 +8,8 @@ import { existsSync, readFileSync } from 'node:fs';
 
 import { TOOLS, TOOL_SLUGS, TOOLKIT_BASE, toolPath, getTool, LIVDAR, CATEGORIES, REVIEWED } from '../lib/toolkit/registry.js';
 import { examplesFor } from '../lib/toolkit/examples.js';
-import { toolkitSitemapEntries, TOOLKIT_SITEMAP_ID, approvedEngineTools } from '../lib/toolkit/sitemap.js';
+import { toolkitSitemapEntries, TOOLKIT_SITEMAP_ID, approvedEngineTools, sitemapEngineTools } from '../lib/toolkit/sitemap.js';
+import { INDEX_HOLD, engineRobots } from '../lib/tools-engine/routing.js';
 import { decide } from '../lib/routing.js';
 
 const COMPONENTS = readFileSync(new URL('../components/toolkit/ToolIsland.jsx', import.meta.url), 'utf8');
@@ -89,9 +90,9 @@ test('middleware passes /en/toolkit/ through to the Next app', () => {
   }
 });
 
-test('sitemap entries are ready: hub, ten tools, the approved engine tools and the embed gallery, absolute, unique', () => {
+test('sitemap entries are ready: hub, ten tools, the approved engine tools not held out of the index and the embed gallery, absolute, unique', () => {
   const e = toolkitSitemapEntries();
-  const n = 11 + approvedEngineTools().length + 1;
+  const n = 11 + sitemapEngineTools().length + 1;
   assert.equal(TOOLKIT_SITEMAP_ID, 'en-toolkit');
   assert.equal(e.length, n);
   assert.equal(new Set(e.map((x) => x.url)).size, n);
@@ -137,4 +138,19 @@ test('approved shared-file change: footer links the Toolkit hub of each publishe
   const routing = readFileSync(new URL('../lib/routing.js', import.meta.url), 'utf8');
   const lines = routing.split('\n').filter((l) => /toolkit/i.test(l));
   assert.deepEqual(lines.filter((l) => !/isLocalizedToolkitPath|edge-paths\.js|localized toolkit page/.test(l)), [], 'lib/routing.js');
+});
+
+test('index hold: the held tools are approved and routed, noindex, follow, and left out of the sitemap', () => {
+  const urls = new Set(toolkitSitemapEntries().map((x) => x.url));
+  const prod = { VERCEL_ENV: 'production' };
+  assert.ok(INDEX_HOLD.size >= 1);
+  for (const slug of INDEX_HOLD) {
+    const t = approvedEngineTools().find((x) => x.slug === slug);
+    assert.ok(t, `${slug} is approved`);
+    assert.deepEqual(engineRobots(t, prod), { index: false, follow: true });
+    assert.ok(![...urls].some((u) => u.endsWith(`/toolkit/${slug}/`)), `${slug} not in the sitemap`);
+  }
+  const other = approvedEngineTools().find((x) => !INDEX_HOLD.has(x.slug));
+  assert.deepEqual(engineRobots(other, prod), { index: true, follow: true });
+  assert.equal(sitemapEngineTools().length, approvedEngineTools().length - INDEX_HOLD.size);
 });

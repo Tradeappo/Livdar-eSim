@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { PAGE_TOOLS, ENGINE_TOOLS } from '../lib/tools-engine/tools.js';
 import { runGate, checkTool, checkRegistry } from '../lib/tools-engine/quality-gate.js';
 import { buildManifest, productionSlugs } from '../lib/tools-engine/manifest.js';
-import { routedEngineTools, engineRobots, isRoutedEngineSlug } from '../lib/tools-engine/routing.js';
+import { routedEngineTools, engineRobots, isRoutedEngineSlug, INDEX_HOLD } from '../lib/tools-engine/routing.js';
 import { formatValue, pick, MESSAGES } from '../lib/tools-engine/format.js';
 import { exampleResults } from '../lib/tools-engine/examples.js';
 import { placeIndex } from '../lib/tools-engine/places.js';
@@ -62,8 +62,9 @@ test('manifest: approved tools are indexable and routed; the others are not', ()
   assert.equal(tools.length, PAGE_TOOLS.length);
   for (const r of tools) {
     const approved = r.status === 'APPROVED';
-    assert.equal(r.sitemap, approved, r.url);
-    assert.equal(r.robots, approved ? 'index,follow' : 'noindex,follow', r.url);
+    const indexed = approved && !INDEX_HOLD.has(r.slug); // approved tools held out of the index stay noindex and out of the sitemap
+    assert.equal(r.sitemap, indexed, r.url);
+    assert.equal(r.robots, indexed ? 'index,follow' : 'noindex,follow', r.url);
     assert.equal(r.productionRoute, approved, r.url);
     assert.equal(r.state, approved ? 'indexable' : r.state, r.url);
     if (!approved) assert.ok(['generated', 'qa_passed', 'blocked'].includes(r.state), `${r.url} ${r.state}`);
@@ -85,15 +86,15 @@ test('routing: production routes the approved tools only; previews add the held 
   assert.equal(routedEngineTools({ VERCEL_ENV: 'preview', LIVDAR_ENGINE_PREVIEW: '0' }).length, APPROVED_TOOL_COUNT);
   for (const t of PAGE_TOOLS) {
     assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'preview' }), { index: false, follow: true });
-    assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'production' }), t.status === 'APPROVED' ? { index: true, follow: true } : { index: false, follow: true });
+    assert.deepEqual(engineRobots(t, { VERCEL_ENV: 'production' }), t.status === 'APPROVED' && !INDEX_HOLD.has(t.slug) ? { index: true, follow: true } : { index: false, follow: true });
   }
 });
 
 test('routing: the Toolkit sitemap lists the hub, the 10 tools, only the approved engine tools and the embed gallery', () => {
   const urls = toolkitSitemapEntries().map((e) => e.url);
-  assert.equal(urls.length, 1 + TOOL_SLUGS.length + APPROVED_TOOL_COUNT + 1);
+  assert.equal(urls.length, 1 + TOOL_SLUGS.length + APPROVED_TOOL_COUNT - INDEX_HOLD.size + 1);
   assert.ok(urls.some((u) => u.endsWith('/en/toolkit/embed/')));
-  for (const t of PAGE_TOOLS) assert.equal(urls.some((u) => u.endsWith(`/${t.slug}/`)), t.status === 'APPROVED', t.slug);
+  for (const t of PAGE_TOOLS) assert.equal(urls.some((u) => u.endsWith(`/${t.slug}/`)), t.status === 'APPROVED' && !INDEX_HOLD.has(t.slug), t.slug);
 });
 
 // The hub's groups are curated ahead of approval: a held tool may have its
