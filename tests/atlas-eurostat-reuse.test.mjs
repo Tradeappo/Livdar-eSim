@@ -64,7 +64,8 @@ test('no other stored page changed', () => {
   for (const p of pages) if (!fixed.has(p.path) && !bulgaria.has(p.path)) h.update(JSON.stringify(p) + '\n');
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), 'b6f36c1cc5992e3a1326413f50c500496b921a6017804b8356a344af71f0788f');
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  assert.equal(h.digest('hex'), '7503258693a7938da6ac1f686623b6f4f372ed439df4c03d0b4dd51e07a3ed7f');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

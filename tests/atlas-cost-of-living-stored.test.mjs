@@ -63,7 +63,8 @@ const FROZEN = {
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  '001': '18cd81bcbd71a17dc76fe37b08f4756ce9eed149aaa3e893723e3f99f0c607ff',
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  '001': '6b21c61daa1add384d67c42a99b95a8ac4b476fc3a1618882edf10df0e06d3e9',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -79,7 +80,8 @@ const FROZEN = {
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  '002': '370e3615afbb1cb1f26cefac2dff6c0d06a99002c002c631cb3a10681e4b0d07',
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  '002': '0180a9d1b6c18366c566a1e6d133ac4becc06b91716b3851f69d9201946ebbeb',
 };
 
 for (const c of COHORTS) {

@@ -20,6 +20,14 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
+    fields: ['title'],
+    paths: [
+      '/fr/ou-loger/barcelone/', '/fr/ou-loger/londres/', '/fr/ou-loger/new-york/', '/fr/ou-loger/paris/',
+    ],
+    reason:
+      'French district pages: a spelling error in the title (quelle distance).',
+  },
+  {
     fields: ['title', 'description'],
     paths: [
       '/de/rangliste/guenstigste-laender-zum-leben/', '/de/rangliste/teuerste-laender-der-welt/',

@@ -191,7 +191,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), 'f0f10f11906b6039e2388f7a1e11b7cf6cdd4cedd877fdd90af23ab481fb7cc2');
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  assert.equal(h.digest('hex'), '9fd6b157b1b80d551e7d419679d6e61c5a7c6e8843a2564ab2b86ec3bdfd0070');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -218,5 +219,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
   // Re-pinned for the worldwide price level rule (2026-12-31).
-  assert.equal(h.digest('hex'), '06cad299828fd8f8dcb165b1845108f29d9bfa90252cd84d801248aece1daf09');
+  // Re-pinned for the French spelling fixes (2026-12-31).
+  assert.equal(h.digest('hex'), 'f731782ae372438713c34449a885e519f2c48a681a91ce93173b07c0d225633b');
 });
