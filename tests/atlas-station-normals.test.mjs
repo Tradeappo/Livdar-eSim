@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { parseStations, longEnough, averages, choose, difference, report } from '../scripts/atlas/ingest/station-normals.mjs';
 
 // Daily rows in the GHCN-Daily layout, made up for the test: 1991 to 1991 + years - 1.
@@ -106,7 +107,7 @@ test('rebuilding a published page is faithful: without a station it reproduces i
   const { setStations } = await import('../lib/atlas/climate-stations.js');
   const { build } = await import('../lib/atlas/atlas-model.js');
   const { rebuilt, FIELDS } = await import('../scripts/atlas/apply-station-weather.mjs');
-  const rows = JSON.parse(readFileSync(new URL('../data/atlas/cohorts/cohort-004-pages.json', import.meta.url), 'utf8')).pages.filter((p) => p.family === 'weather.city-month');
+  const rows = JSON.parse(readFileSync(new URL('../data/atlas/cohorts/cohort-004-pages.json', import.meta.url), 'utf8')).pages.filter((p) => p.family === 'weather.city-month' && !JSON.stringify(p.sources).includes('GHCN'));
   setStations({ cities: {} });
   for (const row of rows.filter((_, i) => i % 97 === 0)) {
     const m = JSON.parse(JSON.stringify(build({ ...row, language: row.locale })));
@@ -122,4 +123,18 @@ test('rebuilding a published page is faithful: without a station it reproduces i
     assert.ok(n.title.length <= 75 && n.description.length <= 175, n.path + ' ' + n.title.length + ' ' + n.description.length);
     assert.doesNotMatch(JSON.stringify(n.paragraphs), /undefined|NaN/);
   }
+});
+
+test('every published city page agrees with the station near the city, where there is one', async () => {
+  const { isFarOff } = await import('../scripts/atlas/apply-station-weather.mjs');
+  const { stationFor } = await import('../lib/atlas/climate-stations.js');
+  let n = 0;
+  for (const c of ['001', '002', '003', '004']) {
+    for (const p of JSON.parse(readFileSync(new URL('../data/atlas/cohorts/cohort-' + c + '-pages.json', import.meta.url), 'utf8')).pages) {
+      if (p.family !== 'weather.city-month' || !stationFor(p.entity) || !isFarOff(p)) continue;
+      n++;
+      assert.match(JSON.stringify(p.sources), /GHCN-Daily/, p.path);
+    }
+  }
+  assert.equal(n, 678);
 });
