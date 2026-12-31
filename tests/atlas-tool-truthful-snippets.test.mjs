@@ -194,7 +194,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
-  assert.equal(h.digest('hex'), '4fd8c962d9f26780988bdbe4d0e262a544379613b77b09129ee35eb82bdaec04');
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '10ba300cf21670e43b29a1246df87aa1e796fa18bd0524b843db2f74956586f9');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -225,5 +226,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
-  assert.equal(h.digest('hex'), 'a7b6c62ece93c9cd6ee5195f8caeb3d43cf3af0f169b16b41bae3856cb6bcb3f');
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '6d7032893a02cfaddc7fde1ec732f2038900bccab0e242c7cf1ab45789e2c835');
 });

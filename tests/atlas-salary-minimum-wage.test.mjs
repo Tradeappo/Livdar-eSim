@@ -121,7 +121,8 @@ const FROZEN = {
   // Re-pinned for the French spelling fixes (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
-  '001': 'e5afe90766707886e896aafa982596b551cccb38d8b41ead316da8095319906d',
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  '001': 'cf4fa3a85237c00a9e4aa902b15c3af78941926f995be297da5cdc2d53b38a46',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
@@ -143,7 +144,8 @@ const FROZEN = {
   // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
-  '002': 'd84dc1b2c34ad56b6edb4643cf136262f9a331c0560dca2abf53575e78dcfe25',
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  '002': '1ed5233ca652a08a1bb48d48a4a16e3229908c53df53a096c54a2e2e3fb0fffc',
 };
 
 for (const c of ['001', '002']) {

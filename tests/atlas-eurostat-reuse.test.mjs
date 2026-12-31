@@ -68,7 +68,8 @@ test('no other stored page changed', () => {
   // Re-pinned for the districts inside each city (2026-12-31).
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
-  assert.equal(h.digest('hex'), '248d0a6dd7913b3275fb769293fb037ce04688af264e043a36538097b1676d34');
+  // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+  assert.equal(h.digest('hex'), '0ec183e95b8edd1737f3812d99176da222cb7b791e3e2090537baf60672f141b');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

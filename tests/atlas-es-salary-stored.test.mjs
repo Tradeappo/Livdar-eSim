@@ -54,7 +54,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the districts inside each city (2026-12-31).
 // Re-pinned for the Eurostat price levels revised on 2026-12-17.
 // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
-const FROZEN = '26d12b4449ad373a6f3f60237ce5ec0f3f48b4dbad5fd7da025b79816752ed72';
+// 31 December 2026: titles and first sentences with figure, year and source; best time on every city
+const FROZEN = '468406481726c740c6e45024530221982661ec599a33ad270f606effa3a0fd55';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;
