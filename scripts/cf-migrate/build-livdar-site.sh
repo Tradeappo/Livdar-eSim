@@ -21,6 +21,10 @@ if [ "$KIND" = production ]; then
   done
 fi
 
+# The legal operator shown on the privacy pages. The record is private: the app repository writes
+# this git-ignored file with frontend/scripts/ops/operator-env.js.
+[ -s .env.production.local ] || { echo "FAIL .env.production.local with LIVDAR_OPERATOR is missing" >&2; exit 2; }
+
 OPENNEXT_VERSION=1.21.0
 WRANGLER_VERSION=4.176.0
 [ -d node_modules ] || npm ci
@@ -33,6 +37,7 @@ trap 'rm -f wrangler.jsonc open-next.config.ts' EXIT
 # The build kind decides noindex, analytics and the publication gates (lib/deploy-env.js);
 # the Worker states it again at runtime through its vars (wrangler.jsonc).
 LIVDAR_DEPLOY_ENV="$KIND" npx opennextjs-cloudflare build
+node --env-file=.env.production.local scripts/operator-check.mjs .next/server/app
 
 # Data that server-rendered routes read at request time. The 50 MiB city-weather shard is only
 # reachable from fully prerendered child sitemaps, so it stays out of the bundle (an invented
