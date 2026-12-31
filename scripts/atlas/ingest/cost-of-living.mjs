@@ -106,9 +106,13 @@ export const worldBankRatio = defineAdapter({
   confidence: 'official-derived',
   derivation: 'PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country',
   unlocks: ['cost-of-living-verified'],
+  // `corrections` in the payload documents a value that had to be put right by
+  // hand (the World Bank publishes the two series of one country in two
+  // currencies). The record then carries that derivation instead of the general one.
   parse(raw) {
     return Object.entries(raw.values).map(([iso3, [value, year]]) => ({
       geo: iso3, value, measure: 'PRICE_LEVEL', unit: 'ratio-us-1', observedAt: year,
+      ...(raw.corrections?.[iso3] ? { derivation: raw.corrections[iso3].derivation } : {}),
     }));
   },
   mapEntity: (iso3) => ISO3_TO_ISO2[iso3] || null,

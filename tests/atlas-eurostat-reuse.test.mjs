@@ -15,6 +15,8 @@ import { EUROSTAT_REUSABLE } from '../scripts/atlas/ingest/cost-of-living.mjs';
 const read = (rel) => JSON.parse(readFileSync(new URL('../' + rel, import.meta.url), 'utf8'));
 const FIXED = read('tests/fixtures/eurostat-reuse-pages.json');
 const fixed = new Set(FIXED);
+// Corrected later, for the lev and euro mix-up in the World Bank ratio of Bulgaria.
+const bulgaria = new Set(read('tests/fixtures/bulgaria-price-level-pages.json'));
 const pages = ['001', '002'].flatMap((c) => read('data/atlas/cohorts/cohort-' + c + '-pages.json').pages);
 
 test('the store holds Eurostat figures for licensed countries only', () => {
@@ -59,8 +61,8 @@ test('the corrected pages carry none of the withdrawn figures', () => {
 
 test('no other stored page changed', () => {
   const h = createHash('sha256');
-  for (const p of pages) if (!fixed.has(p.path)) h.update(JSON.stringify(p) + '\n');
-  assert.equal(h.digest('hex'), '093f19cc16e2c222b488193509ddb07f7d0623514db024d6280da2303a04bed5');
+  for (const p of pages) if (!fixed.has(p.path) && !bulgaria.has(p.path)) h.update(JSON.stringify(p) + '\n');
+  assert.equal(h.digest('hex'), '21e3ab6a00681e3414cb26ee48694931e471ff71ad73a9393b819d1c09c8184d');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

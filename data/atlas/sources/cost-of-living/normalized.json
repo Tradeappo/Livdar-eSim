@@ -672,7 +672,7 @@
      "providerGeo": "BG"
     },
     "PRICE_LEVEL": {
-     "value": 0.2338,
+     "value": 0.4573,
      "unit": "ratio-us-1",
      "source": "World Bank",
      "sourceRef": "PA.NUS.PPP over PA.NUS.FCRF",
@@ -683,7 +683,7 @@
      "ingestedAt": "2026-12-15",
      "confidence": "official-derived",
      "licence": "CC BY 4.0",
-     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, most recent non empty value for each country",
+     "derivation": "PPP conversion factor divided by the official exchange rate, both from the World Bank, for 2025. The first is in euros and the second in leva, so the ratio is multiplied by the fixed conversion rate of 1.95583 leva per euro: 0.2338 x 1.95583 = 0.4573",
      "note": null,
      "measure": "PRICE_LEVEL",
      "providerGeo": "BGR"

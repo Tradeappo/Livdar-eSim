@@ -60,7 +60,8 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '001': '132e81beb29418bacb219d97d8d810fe28bca0e9a1aa65682bdeabd4d6f014b2',
+  // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  '001': '639c58018954f9286fbbee58babf94b912ba2fe18092b8e7f39159e41a2d9591',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -73,7 +74,8 @@ const FROZEN = {
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  '002': '8aacfa2b247c164ee78c196edebbd3415ea32f576fcad707a3f198f1e61e7b09',
+  // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  '002': '2c3f0f5c512a0af7fe48a48d787c4c87c282e19062f8694b105da60dc4b4a15e',
 };
 
 for (const c of COHORTS) {

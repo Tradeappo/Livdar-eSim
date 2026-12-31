@@ -188,7 +188,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  assert.equal(h.digest('hex'), '3dbe5ab8f9a216b5f147435e356579848171e42789dd8079c2cdb8769a3146af');
+  // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  assert.equal(h.digest('hex'), '9a6660b832f2b4ce38445cce1685f5a9bddd9164e10e2f47e110e4920e8863c8');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -212,5 +213,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // table and the basket spread sentence of the country cost of living pages changed
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
-  assert.equal(h.digest('hex'), 'ea57700322b8066cd7530d34c163754c3fab68e79fc6f8cf80e6ea766ab9b61d');
+  // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
+  assert.equal(h.digest('hex'), '0f0886952bf153fc16276636db61ba3ced854597a7d7aa95efb20829ab05e871');
 });
