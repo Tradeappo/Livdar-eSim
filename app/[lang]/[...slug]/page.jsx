@@ -413,7 +413,7 @@ function Section({ data }) {
   if (!data) return null;
   return (
     <>
-      <h2>{data.heading}</h2>
+      <h2 id={data.id}>{data.heading}</h2>
       {(data.body || []).map((p, i) => (
         <p key={i}>{p}</p>
       ))}

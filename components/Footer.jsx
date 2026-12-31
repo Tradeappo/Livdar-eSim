@@ -67,6 +67,7 @@ export default function Footer({ locale }) {
               <h2>{notices.title}</h2>
               <ul>
                 <li><a href={routes.privacy('en')} hrefLang="en">{notices.privacy}</a></li>
+                <li><a href={routes.legalNotice('en')} hrefLang="en">{notices.notice}</a></li>
                 <li><a href={routes.cookies('en')} hrefLang="en">{notices.cookies}</a></li>
               </ul>
             </div>
@@ -82,7 +83,10 @@ export default function Footer({ locale }) {
               <h2>{t.footerLegal}</h2>
               <ul>
                 {legalContent(locale, 'privacy') ? (
-                  <li><a href={routes.privacy(locale)}>{t.privacy}</a></li>
+                  <>
+                    <li><a href={routes.privacy(locale)}>{t.privacy}</a></li>
+                    <li><a href={routes.legalNotice(locale)}>{t.legalNotice}</a></li>
+                  </>
                 ) : null}
                 {legalContent(locale, 'cookies') ? (
                   <li><a href={routes.cookies(locale)}>{t.cookies}</a></li>

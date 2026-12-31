@@ -44,3 +44,17 @@ test('only the policies read the record', () => {
   assert.deepEqual(users, ['lib/content/legal.js', 'scripts/operator-check.mjs']);
   assert.match(readFileSync('.gitignore', 'utf8'), /\.env\*\.local/);
 });
+
+test('every footer links the operator quietly, without naming the company', async () => {
+  const { ui, englishNotices } = await import('../lib/content/ui.js');
+  const { routes } = await import('../lib/routes.js');
+  assert.equal(routes.legalNotice('de'), routes.privacy('de') + '#operator');
+  for (const l of ['en', 'de', 'ro']) assert.ok(ui(l).legalNotice, l);
+  for (const l of ['es', 'fr', 'it', 'ja', 'nl', 'pl', 'pt']) assert.ok(englishNotices(l).notice, l);
+  const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  assert.match(read('components/Footer.jsx'), /routes\.legalNotice\(locale\)/);
+  assert.match(read('components/Footer.jsx'), /routes\.legalNotice\('en'\)/);
+  assert.match(read('components/V41Marketplace.jsx'), /routes\.legalNotice\(locale\)/);
+  assert.match(read('app/[lang]/[...slug]/page.jsx'), /<h2 id=\{data\.id\}>/);
+  for (const l of ['en', 'de', 'ro']) assert.equal(read(`lib/content/${l}/legal.js`).split("id: 'operator',\n        body: CONTROLLER." + l).length, 2, l);
+});

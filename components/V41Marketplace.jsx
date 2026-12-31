@@ -14,7 +14,7 @@ import {
   enhanceV41Markup,
 } from '../lib/v41-source.js';
 import { languagesServed } from '../lib/atlas/serve-pages.js';
-import { consentStrings } from '../lib/content/ui.js';
+import { consentStrings, ui } from '../lib/content/ui.js';
 import { CONSENT_OPEN_HASH } from '../lib/analytics.js';
 
 // Exact pinned file and its SRI hash. The hash was computed from dist/jsQR.js in the
@@ -54,7 +54,7 @@ function localize(markup, locale) {
     .replace('<a data-i18n="compatibility" href="#">', `<a data-i18n="compatibility" href="${routes.compatibility(locale)}">`)
     .replace('<a data-i18n="navGuides" href="#">', `<a data-i18n="navGuides" href="${routes.guidesHub(locale)}">`)
     .replace('<a data-i18n="privacy" href="#">', `<a data-i18n="privacy" href="${routes.privacy(locale)}">`)
-    .replace('<a data-i18n="cookies" href="#">', `<a data-i18n="cookies" href="${routes.cookies(locale)}">`);
+    .replace('<a data-i18n="cookies" href="#">', `<a href="${routes.legalNotice(locale)}">${ui(locale).legalNotice}</a><a data-i18n="cookies" href="${routes.cookies(locale)}">`);
 }
 
 // The footer the locale home pages and the eSIM hubs actually render. It is the V41
