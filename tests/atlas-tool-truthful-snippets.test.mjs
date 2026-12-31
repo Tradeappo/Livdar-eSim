@@ -189,7 +189,8 @@ test('cohort 001: only the title and description of the six tool pages changed',
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  assert.equal(h.digest('hex'), '9a6660b832f2b4ce38445cce1685f5a9bddd9164e10e2f47e110e4920e8863c8');
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+  assert.equal(h.digest('hex'), 'd6a4b15da0e15a5beacec2e4649d821dad2a141baed9bc9801c96e47d1dd08f0');
 });
 
 test('cohort 002: only the title and description of the es and pt travel budget pages changed', () => {
@@ -214,5 +215,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  assert.equal(h.digest('hex'), '0f0886952bf153fc16276636db61ba3ced854597a7d7aa95efb20829ab05e871');
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+  assert.equal(h.digest('hex'), '687c686bd462341327d585a92afb96a3db6864b83f6cc69dd33797d9cd779b73');
 });

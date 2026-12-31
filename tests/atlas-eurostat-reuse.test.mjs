@@ -62,7 +62,8 @@ test('the corrected pages carry none of the withdrawn figures', () => {
 test('no other stored page changed', () => {
   const h = createHash('sha256');
   for (const p of pages) if (!fixed.has(p.path) && !bulgaria.has(p.path)) h.update(JSON.stringify(p) + '\n');
-  assert.equal(h.digest('hex'), '21e3ab6a00681e3414cb26ee48694931e471ff71ad73a9393b819d1c09c8184d');
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+  assert.equal(h.digest('hex'), '8ae694ec874c17822146a1a1a8d2490283a6fab7cd97dc39d89528634171c954');
 });
 
 test('the country finders on the ratio open with an answer and count comfortable months', () => {

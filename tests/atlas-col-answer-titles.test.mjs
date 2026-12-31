@@ -122,5 +122,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  assert.equal(h.digest('hex'), '86b0f94b9a9f5296d808bf267805bc5e8aa886060d7d1a92f2db1ab10c230338');
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+  assert.equal(h.digest('hex'), 'dc0dce8f00f29f46f72b8f0806205b190c198d80921ac99aec89a6be6c303157');
 });

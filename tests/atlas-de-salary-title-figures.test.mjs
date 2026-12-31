@@ -87,7 +87,8 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-const FROZEN = 'b432d4766c904e8a3cf3d0d4694b117d729ab20bb46790cff21d7296f67cec58';
+// Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+const FROZEN = '0b4b03af33a247b9bec88b4c932f3658a151eba27efaa7e05ef538b0b8a13495';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

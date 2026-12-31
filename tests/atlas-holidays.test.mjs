@@ -8,8 +8,11 @@ import { build, words, PACKS } from '../lib/atlas/atlas-model.js';
 import { FAMILIES } from '../lib/atlas/verticals.js';
 
 const LANGS = ['en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ja'];
-const country = (entity, language) => build({ family: 'events.country-holidays', surface: 'pulse', entity, language, market: 'en-US', keyword: 'x' });
-const region = (entity, language) => build({ family: 'events.subdivision-holidays', surface: 'pulse', entity, language, market: 'en-US', keyword: 'x' });
+// These cases were written on the 2026 calendar, so they ask for it. The turn of the year is
+// tested in atlas-holiday-year.test.mjs.
+const IN_2026 = { now: new Date('2026-06-01T00:00:00Z') };
+const country = (entity, language) => build({ family: 'events.country-holidays', surface: 'pulse', entity, language, market: 'en-US', keyword: 'x' }, IN_2026);
+const region = (entity, language) => build({ family: 'events.subdivision-holidays', surface: 'pulse', entity, language, market: 'en-US', keyword: 'x' }, IN_2026);
 
 test('the parser reads by header name and keeps only public days', () => {
   // The column order differs between countries: some carry Subdivisions
@@ -34,7 +37,7 @@ test('a day everyone gets is told apart from a day the region sets', () => {
   // German public holidays are state law, so the source marks New Year's Day
   // `Regional`. All sixteen states keep it. Reading that field instead of the
   // subdivision list produced a German page with one public holiday on it.
-  const de = forCountry('DE');
+  const de = forCountry('DE', IN_2026);
   assert.equal(de.everywhere.length, 9, 'Germany has ' + de.everywhere.length + ' days that apply everywhere');
   const newYear = de.days.find((h) => h.date.endsWith('-01-01'));
   assert.ok(newYear.everywhere, 'New Year is not marked as applying everywhere');
@@ -44,7 +47,7 @@ test('a day everyone gets is told apart from a day the region sets', () => {
   assert.deepEqual(epiphany.subdivisions, ['BW', 'BY', 'ST']);
 
   // Switzerland is the other end of the same rule.
-  const ch = forCountry('CH');
+  const ch = forCountry('CH', IN_2026);
   assert.ok(ch.everywhere.length <= 5, 'Switzerland should have almost nothing nationwide, has ' + ch.everywhere.length);
   assert.ok(ch.regional.length > 20);
 });
@@ -55,10 +58,10 @@ test('a country whose dates stop before this year is left out', () => {
   // searches a month and publishing last year's dates against it would be
   // worse than publishing nothing.
   assert.ok(s.staleBeforeWindow.some((x) => x.startsWith('BR:')), 'Brazil is not recorded as stale');
-  assert.equal(forCountry('BR'), null);
+  assert.equal(forCountry('BR', IN_2026), null);
   assert.ok(!countries().includes('BR'));
   for (const iso of countries()) {
-    const d = forCountry(iso);
+    const d = forCountry(iso, IN_2026);
     assert.equal(d.year, s.window[0], iso + ' is not on the current year');
     assert.ok(d.days.length > 0);
   }
@@ -69,13 +72,13 @@ test('the weekday comes from the date and not from a time zone', () => {
   // moves it across a day boundary for half the world.
   assert.equal(weekdayOf('2026-01-01'), 'thursday');
   assert.equal(weekdayOf('2026-10-03'), 'saturday');
-  const de = forCountry('DE');
+  const de = forCountry('DE', IN_2026);
   for (const h of de.days) assert.equal(h.weekday, weekdayOf(h.date));
 });
 
 test('a region page is the country list plus its own, and says how many more', () => {
-  const by = forSubdivision('DE', 'BY');
-  const de = forCountry('DE');
+  const by = forSubdivision('DE', 'BY', IN_2026);
+  const de = forCountry('DE', IN_2026);
   assert.equal(by.countryDays, de.everywhere.length);
   assert.equal(by.days.length, de.everywhere.length + by.own.length);
   assert.equal(by.moreThanCountry, by.own.length);
@@ -115,7 +118,7 @@ test('both pages build in every language and no two read alike', () => {
 
 test('the numbers in the sentences agree with the numbers in the table', () => {
   const m = country('DE', 'de');
-  const d = forCountry('DE');
+  const d = forCountry('DE', IN_2026);
   assert.equal(m.table.rows.length, Math.min(60, d.days.length));
   const everywhereRows = m.table.rows.filter((r) => r.cells[3] === PACKS.de.holidays.table.everywhere);
   assert.equal(everywhereRows.length, d.everywhere.length);
@@ -135,7 +138,7 @@ test('Polish counts in three and a count of one is its own sentence', () => {
   assert.equal(pl.nForm(22, 'a', 'b', 'c'), 'b');
   // Switzerland has exactly one nationwide day on a weekend and one that makes
   // a long weekend, which is the case the singular sentences exist for.
-  const ch = forCountry('CH');
+  const ch = forCountry('CH', IN_2026);
   assert.equal(ch.lostToWeekend.length, 1);
   for (const l of LANGS) {
     const m = country('CH', l);

@@ -34,7 +34,7 @@
 //   only some people get is the subdivision list, not that field, and reading
 //   the field instead produced a German page with one public holiday on it.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { rootFrom } from '../../../lib/atlas/repo-root.js';
 
 const ROOT = rootFrom(import.meta.url, '../../..');
@@ -74,9 +74,34 @@ export function parseNames(cell) {
   const parts = String(cell).split(/,(?=[A-Z]{2} )/);
   for (const p of parts) {
     const m = /^([A-Z]{2})\s+(.*)$/.exec(p.trim());
-    if (m) out[m[1].toLowerCase()] = m[2].trim();
+    // A comma inside a name is written %2C in the file, and one German name ends in stray quotes.
+    if (m) out[m[1].toLowerCase()] = m[2].replace(/%2C/gi, ',').replace(/"+$/, '').trim();
   }
   return out;
+}
+
+// THE OFFICIAL TEXT, where the data set is behind it. The provider had no Spanish day for
+// 2027 while the state gazette had published the whole list on 13 October 2026, and it did
+// not carry the Italian day a law created from 2026. Each entry names the text it was read
+// from. The provider wins as soon as it has the year or the day.
+export const OFFICIAL = 'data/atlas/sources/events/public-holidays-official.json';
+export const officialEntries = () => JSON.parse(readFileSync(new URL(OFFICIAL, ROOT), 'utf8')).entries;
+
+/** Adds the official days to one country's years, and returns the texts used, by year. */
+export function withOfficial(iso2, byYear, window, entries) {
+  const used = {};
+  for (const e of entries) {
+    if (e.country !== iso2 || !window.includes(e.year)) continue;
+    const have = byYear[e.year] || [];
+    if (e.mode === 'year' && have.length) continue;
+    const days = e.holidays
+      .filter((h) => !have.some((x) => x.date === h.date && !x.subdivisions.length))
+      .map((h) => ({ date: h.date, endDate: null, everywhere: !h.subdivisions.length, legislatedNationally: h.legislatedNationally, subdivisions: h.subdivisions, names: h.names }));
+    if (!days.length) continue;
+    byYear[e.year] = [...have, ...days];
+    used[e.year] = { mode: e.mode, authority: e.authority, url: e.url, retrieved: e.retrieved, days: days.length };
+  }
+  return used;
 }
 
 // The subdivisions of a country, with their names in each language the
@@ -108,7 +133,7 @@ async function fetchFirst(code) {
   return null;
 }
 
-export async function build({ years = null, fetchImpl = fetchFirst, withSubdivisions = true, subdivisionsImpl = fetchSubdivisions } = {}) {
+export async function build({ years = null, fetchImpl = fetchFirst, withSubdivisions = true, subdivisionsImpl = fetchSubdivisions, official = officialEntries() } = {}) {
   const now = new Date();
   const window = years || [now.getUTCFullYear(), now.getUTCFullYear() + 1];
   const store = {};
@@ -143,6 +168,7 @@ export async function build({ years = null, fetchImpl = fetchFirst, withSubdivis
         names: parseNames(r.Name),
       });
     }
+    const fromOfficial = withOfficial(iso2, byYear, window, official);
     for (const y of Object.keys(byYear)) byYear[y].sort((a, b) => a.date.localeCompare(b.date));
     const current = byYear[window[0]] || [];
     if (!current.length) { stale.push(iso2 + ': nothing dated ' + window[0]); continue; }
@@ -186,6 +212,7 @@ export async function build({ years = null, fetchImpl = fetchFirst, withSubdivis
       iso2,
       file: got.url.slice(BASE.length),
       years: Object.keys(byYear).map(Number).sort(),
+      ...(Object.keys(fromOfficial).length ? { official: fromOfficial } : {}),
       holidays: byYear,
       everywhere: current.filter((h) => h.everywhere).length,
       regional: current.filter((h) => !h.everywhere).length,

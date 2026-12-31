@@ -61,7 +61,8 @@ const FROZEN = {
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  '001': '639c58018954f9286fbbee58babf94b912ba2fe18092b8e7f39159e41a2d9591',
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+  '001': '82970bc5cbb06ac5e365ae87102f99884ab2ad2799fd887d6b804a6c84771260',
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
   // title, description, h1, paragraphs, faq, sources, sections and breadcrumbs changed,
   // plus the text of links and calls to action pointing at it
@@ -75,7 +76,8 @@ const FROZEN = {
   // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-  '002': '2c3f0f5c512a0af7fe48a48d787c4c87c282e19062f8694b105da60dc4b4a15e',
+  // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+  '002': 'a5c946828abb3b6495012c434dcfd7085e29f9699dafb28c4d2af8908870987e',
 };
 
 for (const c of COHORTS) {

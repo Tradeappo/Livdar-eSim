@@ -20,6 +20,31 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
+    fields: ['title', 'description', 'h1'],
+    paths: [
+      '/de/feiertage/baden-wuerttemberg/', '/de/feiertage/bayern/', '/de/feiertage/berlin/',
+      '/de/feiertage/brandenburg/', '/de/feiertage/deutschland/', '/de/feiertage/frankreich/',
+      '/de/feiertage/hessen/', '/de/feiertage/italien/', '/de/feiertage/niederlande/', '/de/feiertage/niedersachsen/',
+      '/de/feiertage/nordrhein-westfalen/', '/de/feiertage/oesterreich/', '/de/feiertage/saarland/',
+      '/de/feiertage/sachsen-anhalt/', '/de/feiertage/sachsen/', '/de/feiertage/schweiz/',
+      '/de/feiertage/thueringen/', '/en/public-holidays/germany/', '/en/public-holidays/south-africa/',
+      '/en/public-holidays/spain/', '/es/dias-festivos/andalucia/', '/es/dias-festivos/asturias/',
+      '/es/dias-festivos/canarias/', '/es/dias-festivos/cantabria/', '/es/dias-festivos/castilla-la-mancha/',
+      '/es/dias-festivos/castilla-y-leon/', '/es/dias-festivos/catalunya/', '/es/dias-festivos/comunidad-de-madrid/',
+      '/es/dias-festivos/comunidad-foral-de-navarra/', '/es/dias-festivos/comunidad-valenciana/',
+      '/es/dias-festivos/espana/', '/es/dias-festivos/extremadura/', '/es/dias-festivos/francia/',
+      '/es/dias-festivos/galicia/', '/es/dias-festivos/illes-balears/', '/es/dias-festivos/mexico/',
+      '/es/dias-festivos/region-de-murcia/', '/fr/jours-feries/belgique/', '/fr/jours-feries/france/',
+      '/fr/jours-feries/geneve/', '/fr/jours-feries/guadeloupe/', '/fr/jours-feries/luxembourg/',
+      '/it/giorni-festivi/francia/', '/it/giorni-festivi/italia/', '/it/giorni-festivi/lombardia/',
+      '/it/giorni-festivi/svizzera/', '/ja/holidays/france/', '/ja/holidays/germany/', '/nl/feestdagen/belgie/',
+      '/nl/feestdagen/duitsland/', '/nl/feestdagen/nederland/', '/pl/dni-wolne-od-pracy/niemcy/',
+      '/pl/dni-wolne-od-pracy/polska/', '/pt/feriados/mexico/', '/pt/feriados/portugal/',
+    ],
+    reason:
+      'The public holiday pages turn from 2026 to 2027: the year in the title, description, H1, table, breadcrumb, FAQ and structured data, with the dates of 2027 (OpenHolidays; Spain from BOE-A-2026-21254; one day each for Italy and South Africa from the official text). The region titles and descriptions compare with the days kept nationwide, not with "the rest of the country", which was wrong wherever other regions have days of their own. URL, canonical, robots, hreflang and sitemap membership are unchanged; lastmod is the day of the edit (lib/atlas/page-updates.js). Atlas pages are served from R2 models, so this reaches production only through the regular R2 export and sitemap release.',
+  },
+  {
     fields: ['editorialWords'],
     paths: ['/en/privacy/', '/en/cookies/', '/de/datenschutz/', '/de/cookies/', '/ro/confidentialitate/', '/ro/cookie-uri/'],
     reason:

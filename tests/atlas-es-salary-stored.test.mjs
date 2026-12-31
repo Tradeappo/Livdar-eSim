@@ -48,7 +48,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // (tests/atlas-col-coicop2018.test.mjs and tests/atlas-col-pli-2025.test.mjs check stored == generator).
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
-const FROZEN = '132e31a86c3c4589e3b928812841fb90f3b9fe51bde200d1a3461be602782885';
+// Re-pinned for the public holiday pages of 2027 and the text of the links to them.
+const FROZEN = 'fdb1641365e5daf9e082c2a0e5380582aa4e12066906e9718c1539b9308d598d';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

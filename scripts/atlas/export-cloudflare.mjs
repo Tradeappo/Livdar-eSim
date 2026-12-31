@@ -39,6 +39,7 @@ import { publishedPages as legacyPublished } from '../../lib/atlas/sitemap.js';
 import { pathFor as legacyPathFor } from '../../lib/atlas/taxonomy.js';
 import { atlasModel as legacyModel, atlasAlternates as legacyAlternates } from '../../lib/atlas/serve.js';
 import { SEGMENTS as LEGACY_SEGMENT_NAMES } from '../../lib/atlas/i18n.js';
+import { updatedAt } from '../../lib/atlas/page-updates.js';
 import { COHORT_LIVE_AT, sitemapIds as pageSitemapIds, sitemapEntries as pageSitemapEntries, isDirectorySitemap, isPagesSitemap, directoryEntries, hubEntries } from '../../lib/atlas/sitemap-pages.js';
 import { rewrittenModels, REWRITTEN_AT } from './climate-pilot/build.mjs';
 import { buildPilot } from './pay-pilot/build.mjs';
@@ -126,7 +127,7 @@ for (const source of cohortPages()) {
     family: model.family,
     surface: model.surface,
     cohort: String(model.cohort),
-    lastmod: model !== source ? REWRITTEN_AT.slice(0, 10) : liveAt(model.cohort),
+    lastmod: model !== source ? REWRITTEN_AT.slice(0, 10) : updatedAt(source) || liveAt(model.cohort),
     head: head({ title: model.title, description: model.description, path: model.path, locale: model.locale, hreflang }),
     alternatePaths: alternatePathsFor(source),
     jsonld: atlasSchema(model),
