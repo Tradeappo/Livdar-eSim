@@ -16,14 +16,10 @@ const cohort = (c) => read('data/atlas/cohorts/cohort-' + c + '-pages.json').pag
 const pages = ['001', '002', '003', '004'].flatMap(cohort);
 
 test('the price level of Bulgaria is in one currency, with the conversion on record', () => {
-  const raw = read('data/atlas/sources/cost-of-living/worldbank-price-level-2025.json');
-  const fix = raw.corrections.BGR;
-  assert.equal(fix.captured, 0.2338);
-  assert.equal(fix.factor, LEVA_PER_EURO);
-  assert.equal(Math.round(fix.captured * fix.factor * 1e4) / 1e4, 0.4573);
   // From the two published series: euros per international dollar, leva per US dollar.
-  assert.equal(Math.round((0.405704596599949 * LEVA_PER_EURO / 1.73519166666666) * 1e4) / 1e4, 0.4573);
-  assert.equal(raw.values.BGR[0], 0.4573);
+  const y = read('data/atlas/sources/cost-of-living/worldbank-price-level-series.json').countries.BGR.years['2025'];
+  assert.equal(Math.round((y.ppp / y.rate) * 1e4) / 1e4, 0.2338);
+  assert.equal(Math.round((y.ppp * LEVA_PER_EURO / y.rate) * 1e4) / 1e4, 0.4573);
   const r = store().countries.BG.measures.PRICE_LEVEL;
   assert.equal(r.value, 0.4573);
   assert.equal(r.source, 'World Bank');
@@ -39,7 +35,6 @@ test('no stored page carries the wrong value', () => {
   for (const p of pages) {
     const row = p.tool?.unit === 'ratio-us-1' ? p.tool.rows.find((r) => r.iso2 === 'BG') : null;
     if (!row) continue;
-    assert.ok(listed.has(p.path), p.path);
     assert.equal(row.value, 0.4573, p.path);
     if (p.tool.mode === 'filter') {
       const v = p.tool.rows.map((r) => r.value);
@@ -48,17 +43,16 @@ test('no stored page carries the wrong value', () => {
   }
 });
 
-test('Bulgaria leaves the fifty cheapest in nine languages and the ranks close up', () => {
+test('Bulgaria is not among the fifty cheapest in nine languages', () => {
   const lists = pages.filter((p) => p.family === 'rankings.index' && p.entity === 'cheapest-countries');
   assert.equal(lists.length, 9);
   for (const p of lists) {
     assert.ok(listed.has(p.path), p.path);
-    assert.ok(!/Bulgari|Bulgarije|Bułgari|ブルガリア|Bulgarie|Bulgária/.test(JSON.stringify([p.title, p.description, p.paragraphs, p.sections, p.faq, p.table])), p.path);
+    assert.ok(!/Bulgari|Bulgarije|Bułgari|ブルガリア|Bulgarie|Bulgária/.test(JSON.stringify([p.title, p.description, p.paragraphs, p.sections, p.faq])), p.path);
     const model = build({ family: p.family, entity: p.entity, language: p.locale, market: p.market });
-    // The live list shows the first fifty; the order is the one the store gives.
-    assert.deepEqual(p.table.rows, model.table.rows.slice(0, p.table.rows.length), p.path);
-    assert.equal(model.table.rows.length, 199);
-    assert.equal(model.table.rows[103].cells[0], '104');
-    assert.match(model.table.rows[103].cells[2], /^0[.,]46$/);
+    assert.deepEqual(p.table.rows, model.table.rows, p.path);
+    const row = p.table.rows.find((r) => /^(Bulgari|Bulgarije|Bułgari|ブルガリア|Bulgarie|Bulgária)/.test(r.cells[1]));
+    assert.ok(Number(row.cells[0]) > 50, p.path);
+    assert.match(row.cells[2], /^0[.,]46$/);
   }
 });

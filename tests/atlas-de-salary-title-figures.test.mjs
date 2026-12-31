@@ -88,7 +88,8 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
 // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-const FROZEN = '0b4b03af33a247b9bec88b4c932f3658a151eba27efaa7e05ef538b0b8a13495';
+// Re-pinned for the worldwide price level rule (2026-12-31).
+const FROZEN = 'c82f0eb23159fe962be1e125733d90378b465c7678d10c8e05e703e787ef3416';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

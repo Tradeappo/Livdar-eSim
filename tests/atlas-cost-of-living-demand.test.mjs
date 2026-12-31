@@ -168,6 +168,5 @@ test('two countries at the same price level no longer read as the same page', ()
   const arBody = ar.paragraphs.join(' ');
   assert.notEqual(brBody, arBody);
   // Each names its own neighbours, which is measured data rather than padding.
-  assert.ok(brBody.includes(plain('DJ', 'pt')) || brBody.includes(plain('AR', 'pt')), 'Brazil does not name a neighbour');
-  assert.ok(arBody.includes(plain('HN', 'pt')) || arBody.includes(plain('BR', 'pt')), 'Argentina does not name a neighbour');
+  for (const [iso2, body] of [['BR', brBody], ['AR', arBody]]) assert.ok(body.includes(plain(neighbours(iso2).cheaper.iso2, 'pt')) && body.includes(plain(neighbours(iso2).dearer.iso2, 'pt')), iso2 + ' does not name its neighbours');
 });

@@ -49,7 +49,8 @@ const PATHS = ['espana', 'alemania', 'francia', 'italia', 'polonia'].map((s) => 
 // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
 // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
 // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-const FROZEN = 'fdb1641365e5daf9e082c2a0e5380582aa4e12066906e9718c1539b9308d598d';
+// Re-pinned for the worldwide price level rule (2026-12-31).
+const FROZEN = '0b2ea8a41fb683f3623c7ebab13a057c3cc987495ced95d89cead3fb15bbcc85';
 
 const cohort = read('data/atlas/cohorts/cohort-002.json');
 const stored = read('data/atlas/cohorts/cohort-002-pages.json').pages;

@@ -123,5 +123,6 @@ test('cohort 001: only the title and description of the Portugal page changed', 
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-  assert.equal(h.digest('hex'), 'dc0dce8f00f29f46f72b8f0806205b190c198d80921ac99aec89a6be6c303157');
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  assert.equal(h.digest('hex'), '3aecf7afe376862fccca586f024b236060e5730eb1d438a85985c3538bffa659');
 });

@@ -20,6 +20,23 @@ const BASELINE_PATH = new URL('../reports/seo-baseline.json', import.meta.url);
 // be invisible to a crawler, which is the goal.
 export const ALLOWED_DRIFT = [
   {
+    fields: ['title', 'description'],
+    paths: [
+      '/de/rangliste/guenstigste-laender-zum-leben/', '/de/rangliste/teuerste-laender-der-welt/',
+      '/en/cost-of-living/vietnam/', '/en/rankings/cheapest-countries-to-live-in/',
+      '/en/rankings/most-expensive-countries-to-live-in/', '/es/clasificaciones/paises-mas-baratos-para-vivir/',
+      '/es/clasificaciones/paises-mas-caros-del-mundo/', '/fr/classements/pays-les-moins-chers-pour-vivre/',
+      '/fr/classements/pays-les-plus-chers-du-monde/', '/it/classifiche/paesi-dove-si-vive-con-poco/',
+      '/ja/ranking/cheapest-countries/', '/ja/ranking/most-expensive-countries/',
+      '/nl/kosten-van-levensonderhoud/curacao/', '/nl/ranglijsten/duurste-landen-ter-wereld/',
+      '/nl/ranglijsten/goedkoopste-landen-om-te-wonen/', '/pl/rankingi/najdrozsze-kraje-swiata/',
+      '/pl/rankingi/najtansze-kraje-do-zycia/', '/pt/rankings/paises-mais-baratos-para-morar/',
+      '/pt/rankings/paises-mais-caros-do-mundo/',
+    ],
+    reason:
+      'The two world price lists: their descriptions now carry the top three figures and the real number of countries and territories (the old text said Sudan came first and 199 countries for 2025). Vietnam and Curacao: the year or value of their own figure changed with the new World Bank read.',
+  },
+  {
     fields: ['title', 'description', 'h1'],
     paths: [
       '/de/feiertage/baden-wuerttemberg/', '/de/feiertage/bayern/', '/de/feiertage/berlin/',

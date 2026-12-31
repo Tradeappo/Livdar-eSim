@@ -117,7 +117,8 @@ const FROZEN = {
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-  '001': 'ad5ab2dcf83eca73eb0a6e911ac33d092b5337b02abca2ea88dd0232b73a798f',
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  '001': '3d5f69d51dfe798ab1e63191d165e9f770495ab023431daccb2909df43b3e82e',
   // Re-pinned for the travel budget tool snippets (en, fr, ja, es, pt): only their
   // title and description changed (tests/atlas-tool-truthful-snippets.test.mjs pins the rest).
   // Re-pinned for the answer-first no-minimum-wage copy of /es/salarios/italia/: only its
@@ -134,7 +135,8 @@ const FROZEN = {
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-  '002': 'ca1c9791488521fbd1238133491c89b86855ef031b60adac0b5033c73c808321',
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  '002': 'a4d1d998e1b15ad7105895c6635e9a976df65c1b18105f1bbd60247b8286b994',
 };
 
 for (const c of ['001', '002']) {

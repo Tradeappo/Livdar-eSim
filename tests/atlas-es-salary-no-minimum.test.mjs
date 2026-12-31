@@ -160,7 +160,8 @@ const FROZEN = {
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-  '001': '3cdc04dcdab0596867ef6c36c17dc55a4e0cec63e5ee8596b52efde68893a811',
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  '001': 'be7bd0f7c108893ba59736d45b6e190a239db85a615c789d5409a484edd2119c',
   // Re-pinned for the Eurostat prc_ppp_ind_1 (2025) price level refresh, the HICP period fix in the
   // inflation sentence and the accurate A01 label: only generator fields of the 300 pages listed by
   // tests/atlas-col-pli-2025.test.mjs changed (that test checks stored == generator for them).
@@ -171,7 +172,8 @@ const FROZEN = {
   // Re-pinned for the pages of tests/atlas-eurostat-reuse.test.mjs, which pins every other page.
   // Re-pinned for the pages of tests/atlas-bulgaria-price-level.test.mjs; tests/atlas-eurostat-reuse.test.mjs pins every other page.
   // Re-pinned for the public holiday pages of 2027 and the text of the links to them.
-  '002': 'c6daf336c1247033bef877f76415de2a699aed74ee9929cad24c4669706dda6e',
+  // Re-pinned for the worldwide price level rule (2026-12-31).
+  '002': 'e3f5f3a0f4378308a3199b7e83472d330a53c4134b3ebc5c9e82acb735f8d863',
 };
 
 for (const c of ['001', '002']) {
