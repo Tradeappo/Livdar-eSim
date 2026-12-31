@@ -317,3 +317,9 @@ test('the country is resolved by subtraction, so a city keeps its own page', asy
     seen.add(key);
   }
 });
+
+test('the rainy season never ranks among the best months of Japan', () => {
+  const japan = forCountry('JP');
+  assert.ok(!japan.best.includes(6), 'June, 200 mm on average, is back among the best months');
+  assert.deepEqual(japan.best, [5, 4, 10]);
+});

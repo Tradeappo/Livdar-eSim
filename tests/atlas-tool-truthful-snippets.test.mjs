@@ -227,5 +227,6 @@ test('cohort 002: only the title and description of the es and pt travel budget 
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
   // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
-  assert.equal(h.digest('hex'), '6d7032893a02cfaddc7fde1ec732f2038900bccab0e242c7cf1ab45789e2c835');
+  // 31 December 2026: best-time pages on the longer rain scale, one Swiss holiday name.
+  assert.equal(h.digest('hex'), '2ec31085620fec6328b74b9c5a450e095b5fd40e612c35a61d368625ddd3812b');
 });

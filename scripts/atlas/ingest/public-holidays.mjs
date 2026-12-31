@@ -80,6 +80,11 @@ export function parseNames(cell) {
   return out;
 }
 
+// A translation the provider has wrong. "Quaresima" is Lent, which is in spring: the Swiss
+// day is the Monday after the federal fast (Digiuno federale) of September.
+const WRONG_NAMES = { 'Lunedì di Quaresima': 'Lunedì del Digiuno federale' };
+export const correctNames = (names) => Object.fromEntries(Object.entries(names).map(([l, n]) => [l, WRONG_NAMES[n] || n]));
+
 // THE OFFICIAL TEXT, where the data set is behind it. The provider had no Spanish day for
 // 2027 while the state gazette had published the whole list on 13 October 2026, and it did
 // not carry the Italian day a law created from 2026. Each entry names the text it was read
@@ -165,7 +170,7 @@ export async function build({ years = null, fetchImpl = fetchFirst, withSubdivis
         everywhere: !subdivisions.length,
         legislatedNationally: (r.RegionalScope || '') === 'National',
         subdivisions,
-        names: parseNames(r.Name),
+        names: correctNames(parseNames(r.Name)),
       });
     }
     const fromOfficial = withOfficial(iso2, byYear, window, official);

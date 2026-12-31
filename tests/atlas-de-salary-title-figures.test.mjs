@@ -94,7 +94,8 @@ test('cohort 002: stored German salary titles match the generator', () => {
 // Re-pinned for the Eurostat price levels revised on 2026-12-17.
 // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
 // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
-const FROZEN = '8800c70a4969070d335e78b5c684ea86fb9c64dca5eaa974b269c051155e5258';
+// 31 December 2026: best-time pages on the longer rain scale, one Swiss holiday name.
+const FROZEN = 'b44eac3f8b78c25b3ee4a0ac60e352b7721fcb4b3853a376c0dc1784d6a6ff4b';
 
 test('cohort 002: nothing but the German salary titles changed in the stored models', () => {
   const changed = new Set(CHANGED);

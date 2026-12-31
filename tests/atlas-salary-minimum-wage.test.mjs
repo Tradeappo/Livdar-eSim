@@ -145,7 +145,8 @@ const FROZEN = {
   // Re-pinned for the Eurostat price levels revised on 2026-12-17.
   // 31 December 2026: pages about one country or city link to each other, no eSIM call to action
   // 31 December 2026: titles and first sentences with figure, year and source; best time on every city
-  '002': '1ed5233ca652a08a1bb48d48a4a16e3229908c53df53a096c54a2e2e3fb0fffc',
+  // 31 December 2026: best-time pages on the longer rain scale, one Swiss holiday name.
+  '002': '730a66b48baa1111691dacc67b9d7b9836d2a0954ec869c1790098d3f1aa4fea',
 };
 
 for (const c of ['001', '002']) {
