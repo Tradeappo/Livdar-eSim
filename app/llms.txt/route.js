@@ -155,7 +155,7 @@ export function buildLlmsText({ full = false } = {}) {
 
   out += line('## Contact');
   out += line();
-  out += line('livdarlive@gmail.com');
+  out += line('hello@livdar.com');
   out += line();
   out += line('Sitemap: ' + SITE_URL + '/sitemap.xml');
 

@@ -278,7 +278,6 @@ contentLocales().forEach((locale) => {
   } else {
     notes.push(
       'Legal: controller ' + IDENTITY.publicName +
-        (IDENTITY.incorporated ? ', incorporated' : ', project not incorporated, stated as such') +
         ', contact ' + IDENTITY.contactEmail
     );
   }
