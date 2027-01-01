@@ -11,11 +11,13 @@
 // group. Sharding by group therefore keeps alternatesFor() complete. This script
 // moves NO page out of a cluster and drops none: it asserts the output count
 // equals the input count. The original cohort-*-pages.json are left untouched
-// (build-time QA and ingestion still read them); the shards are additive.
+// (build-time QA and ingestion still read them); the shards are additive. Weather rows whose
+// figures were far from a nearby station are corrected on the way (apply-station-weather.mjs).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { ATLAS_SEGMENTS, FAMILY_SEGMENT } from '../../lib/atlas/atlas-urls.js';
 import { destinationAtlasLinks } from '../../lib/atlas/destination-links.js';
 import { cityById } from '../../lib/atlas/cities.js';
+import { corrected } from './apply-station-weather.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const COHORTS = ['001', '002', '003', '004'].map((c) => 'data/atlas/cohorts/cohort-' + c + '-pages.json');
@@ -30,7 +32,7 @@ for (const rel of COHORTS) {
     total += 1;
     const g = FAMILY_SEGMENT[p.family];
     if (!g) { unmapped.push(p.family); continue; }
-    byGroup[g].push(p);
+    byGroup[g].push(corrected(p));
   }
 }
 if (unmapped.length) {
