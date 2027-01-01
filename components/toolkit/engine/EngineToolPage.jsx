@@ -17,6 +17,7 @@ import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
 import EngineIsland, { EngineCtaIsland } from './EngineIsland.jsx';
 import { TOOLKIT_BASE, getTool, toolPath } from '../../../lib/toolkit/registry.js';
+import { ART } from '../catalog.js';
 import { engineToolBySlug, ENGINE_TOOLKIT_REVIEWED } from '../../../lib/tools-engine/tools.js';
 import { isRoutedEngineSlug } from '../../../lib/tools-engine/routing.js';
 import { exampleResults } from '../../../lib/tools-engine/examples.js';
@@ -28,20 +29,11 @@ import { withAirportNames } from '../../../lib/tools-engine/airport-names.js';
 import LanguageLinks from '../LanguageLinks.jsx';
 import { toolPageJsonLd } from '../../../lib/toolkit/schema.js';
 import { faqFor } from '../../../lib/tools-engine/faq.js';
-import { secondaryCta } from '../../../lib/tools-engine/ctas.js';
+import { ctaView, primaryCta, secondaryCta } from '../../../lib/tools-engine/ctas.js';
 import { after, relatedSlugs, RELATED_SHOWN } from '../../../lib/tools-engine/related.js';
 import { formatDate } from '../../../lib/toolkit/dates.js';
 import { clientL10n, localizeTool, localizedCard, localizedPath, localizedHubPath, toolVersionLinks, routedLocalizedPages, localizedRobots, localizedPage, memoryFaq, UI, TOOL_LOCALES } from '../../../lib/tools-engine/i18n/index.js';
 import { isEmbedSlug, EMBED_BASE } from '../../../lib/toolkit/embeds.js';
-
-const CTA = {
-  pulse: { path: '/#pulse', label: 'Open Pulse', line: 'What is happening in your city now.' },
-  areas: { path: '/#areas', label: 'Explore areas', line: 'Neighbourhoods and what they are like to live in.' },
-  work: { path: '/#work', label: 'Find work', line: 'Live job listings by city.' },
-  stay: { path: '/#stay', label: 'Find a stay', line: 'Places to stay, by neighbourhood.' },
-  move: { path: '/#move', label: 'Plan getting around', line: 'Airports, rail and metro, with line status.' },
-  walkingTour: { path: '/walking-tour', label: 'Watch walking tours', line: 'Street-level video of the cities in LIVDAR.' },
-};
 
 // The place index, with the airport names of the page's language for a tool
 // that lists it in `placeNames` (as the browser loads it, EngineTool.jsx).
@@ -97,13 +89,16 @@ export default function EngineToolPage({ slug, lang }) {
   const related = local ? [] : relatedSlugs(base).map((s) => getTool(s) || (isRoutedEngineSlug(s) ? engineToolBySlug(s) : null)).filter(Boolean).slice(0, RELATED_SHOWN);
   const relatedLocal = local ? localizedRelated(lang, base) : [];
   const versions = toolVersionLinks(slug, toolPath(slug), local ? lang : 'en');
-  const ctaBase = CTA[tool.cta];
-  const cta = ctaBase && local && UI[lang].cta[tool.cta] ? { ...ctaBase, label: UI[lang].cta[tool.cta][0], line: UI[lang].cta[tool.cta][1] } : ctaBase;
+  const first = primaryCta(base);
   const second = secondaryCta(base);
-  const cta2 = CTA[second] ? (local && UI[lang].cta[second] ? { ...CTA[second], label: UI[lang].cta[second][0], line: UI[lang].cta[second][1] } : CTA[second]) : null;
+  const words = local ? UI[lang].cta : null;
+  const cta = ctaView(first, local ? lang : 'en', words);
+  const cta2 = ctaView(second, local ? lang : 'en', words);
   // A localized page is a preview until its localization is approved and this is the production build.
   const preview = local ? !localizedRobots(localizedPage(lang, tool.slug)).index : tool.status !== 'APPROVED';
-  const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(ENGINE_TOOLKIT_REVIEWED + 'T00:00:00Z')) : formatDate(ENGINE_TOOLKIT_REVIEWED);
+  const art = ART[base.slug];
+  const reviewedOn = base.reviewed || ENGINE_TOOLKIT_REVIEWED; // a tool added later carries its own date
+  const reviewedText = local ? new Intl.DateTimeFormat(TOOL_LOCALES[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(reviewedOn + 'T00:00:00Z')) : formatDate(reviewedOn);
 
   return (
     <>
@@ -124,6 +119,7 @@ export default function EngineToolPage({ slug, lang }) {
             )
           ) : null}
           <header className="tk-tool-hero">
+            {art ? <img className="tk-art" src={art.src} width={art.w} height={art.h} alt="" fetchPriority="high" decoding="async" /> : null}
             <div>
               <h1>{tool.h1}</h1>
               <p className="tk-intro">{tool.intro}</p>
@@ -141,7 +137,7 @@ export default function EngineToolPage({ slug, lang }) {
             <h2 id="tk-continue">{L.continueIn}</h2>
             {cta ? <EngineCtaIsland slug={slug} path={cta.path} label={cta.label} line={cta.line} {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
             {cta2 ? <EngineCtaIsland slug={slug} path={cta2.path} label={cta2.label} line={cta2.line} secondary {...(local ? { pagePath, inCity: UI[lang].inCity } : {})} /> : null}
-            <QuickLinks slug={slug} exclude={[tool.cta, second]} {...(local ? { lang, pagePath } : {})} />
+            <QuickLinks slug={slug} exclude={[first, second]} {...(local ? { lang, pagePath } : {})} />
           </section>
 
           <div className="tk-folds">
@@ -189,7 +185,7 @@ export default function EngineToolPage({ slug, lang }) {
                 <p>{L.noSources}</p>
               )}
               {/* Japanese writes a label and its date as 方法の確認日：2026年12月16日, without a Latin full stop. */}
-              <p className="tk-reviewed">{L.reviewed}{lang === 'ja' ? '：' : ' '}<time dateTime={ENGINE_TOOLKIT_REVIEWED}>{reviewedText}</time>{lang === 'ja' ? '' : '.'}</p>
+              <p className="tk-reviewed">{L.reviewed}{lang === 'ja' ? '：' : ' '}<time dateTime={reviewedOn}>{reviewedText}</time>{lang === 'ja' ? '' : '.'}</p>
             </Fold>
           </div>
 
@@ -218,7 +214,7 @@ export default function EngineToolPage({ slug, lang }) {
         <ToolkitFooter slug={slug} {...(local ? { lang, pagePath } : {})} />
       </main>
       <AppDock slug={slug} {...(local ? { lang, pagePath } : {})} />
-      <JsonLd data={toolPageJsonLd({ path: pagePath, lang: local ? lang : 'en', locale: local ? TOOL_LOCALES[lang].intl : 'en', h1: tool.h1, name: tool.name, title: tool.title, description: tool.description, category: base.category, sources: tool.sources, faq, dateModified: ENGINE_TOOLKIT_REVIEWED }, crumbs)} />
+      <JsonLd data={toolPageJsonLd({ path: pagePath, lang: local ? lang : 'en', locale: local ? TOOL_LOCALES[lang].intl : 'en', h1: tool.h1, name: tool.name, title: tool.title, description: tool.description, category: base.category, sources: tool.sources, faq, dateModified: reviewedOn }, crumbs)} />
     </>
   );
 }

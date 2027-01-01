@@ -188,7 +188,7 @@ test('interface strings are complete in every language and carry no dash variant
   const keys = Object.keys(UI.de);
   for (const lang of Object.keys(UI)) {
     assert.deepEqual(Object.keys(UI[lang]).sort(), [...keys].sort(), lang);
-    assert.deepEqual(Object.keys(UI[lang].cta).sort(), ['areas', 'move', 'pulse', 'stay', 'walkingTour', 'work'], lang);
+    assert.deepEqual(Object.keys(UI[lang].cta).sort(), ['areas', 'atlas', 'move', 'plan', 'pulse', 'stay', 'walkingTour', 'work'], lang);
     assert.ok(TOOL_LOCALES[lang], lang);
   }
   const all = JSON.stringify([UI, MESSAGES_L10N, Object.fromEntries(Object.entries(LOCALE_PACKS).map(([k, v]) => [k, { a: v.assumptions, t: v.tools }]))]);

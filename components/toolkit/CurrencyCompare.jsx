@@ -8,8 +8,11 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { compareIn, hasRate, FX, POPULAR, currencyLabel, isCurrencyCode, PREFERENCE_KEY } from '../../lib/tools-engine/currencies.js';
-import { formatMoney } from '../../lib/toolkit/money.js';
+import { formatMoney as formatAmount } from '../../lib/toolkit/money.js';
 import { StandIn } from './ui.jsx';
+
+// Rupees on the English pages are grouped in lakh and crore, as in the tools' own results (format.js).
+const formatMoney = (value, currency, { locale }) => formatAmount(value, currency, { locale: currency === 'INR' && locale === 'en-GB' ? 'en-IN' : locale });
 
 const WORDS = {
   en: { ecb: 'ECB', title: 'In other currencies', note: (src, date) => `At the European Central Bank reference rates of ${date}. Reference rates are for information; banks and card schemes apply their own rates and fees.`, none: 'No reference rate is published for this currency, so it is not converted.', add: 'Add a currency', rate: 'rate', remove: 'Remove' },

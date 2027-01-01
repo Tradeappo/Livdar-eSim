@@ -35,6 +35,7 @@ probably are). Without it the events count but cannot be split by tool.
 | Completion rate | `tool_complete` users / `tool_view` users, per `tool_id` |
 | Start rate | `tool_start` users / `tool_view` users |
 | Clicks into LIVDAR | `internal_cta_click` per `tool_id` and `cta_target` |
+| Arrivals in the app | GA4 `page_view` on `/`, `/plan`, `/walking-tour`, `/discover` with a page referrer under `/toolkit/`. Counted once city-pulse-app ships `frontend/src/lib/analyticsGate.js`; before that the app sends nothing, so an empty report is missing data, not zero |
 | Onward conversions | GA4 key events in the same session after an `internal_cta_click` |
 | Mobile and desktop performance | the existing daily Lighthouse run, once the URLs are in its list |
 
