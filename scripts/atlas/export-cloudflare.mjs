@@ -114,8 +114,10 @@ let rewrittenCount = 0;
 
 for (const source of cohortPages()) {
   if (payPilot.has(source.path)) { add(payPilot.get(source.path)); continue; }
-  const model = rewritten.get(source.path) || source;
-  if (model !== source) rewrittenCount += 1;
+  const pilot = rewritten.get(source.path);
+  if (pilot) rewrittenCount += 1;
+  // revisedAt dates the record; it is not part of the page.
+  const { revisedAt, ...model } = pilot || source;
   const hreflang = Object.fromEntries(
     Object.entries(hreflangMapFor(source)).map(([k, v]) => [k, v.startsWith('http') ? v : absolute(v)]),
   );
@@ -126,7 +128,7 @@ for (const source of cohortPages()) {
     family: model.family,
     surface: model.surface,
     cohort: String(model.cohort),
-    lastmod: model !== source ? REWRITTEN_AT.slice(0, 10) : liveAt(model.cohort),
+    lastmod: (pilot ? REWRITTEN_AT : revisedAt || '').slice(0, 10) || liveAt(model.cohort),
     head: head({ title: model.title, description: model.description, path: model.path, locale: model.locale, hreflang }),
     alternatePaths: alternatePathsFor(source),
     jsonld: atlasSchema(model),

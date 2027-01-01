@@ -157,3 +157,21 @@ verification failure where no concurrent change occurred. It is not a transactio
 a runner crash or concurrent writer can require manual recovery from the backups and the step summary.
 A verified real release and credential probe are still necessary before declaring autonomous release
 complete. No new credentials, paid services, Worker deploy, DNS, retirement or cohort expansion.
+
+## Replacing a reviewed list of whole objects
+
+`scripts/atlas/r2-release.mjs` replaces exactly the objects of a list in
+`data/atlas/r2-maintenance/lists/` (key, md5 of the live object, sha256 of the new one). It
+compares by default and writes only with `--backup`, `--apply` or `--restore`. Each list needs
+its own approval. In a checkout of the release commit:
+
+```
+npm ci --ignore-scripts
+node scripts/atlas/shard-manifests.mjs && node scripts/atlas/export-cloudflare.mjs
+node scripts/atlas/r2-release.mjs --list LIST --commit SHA --base VERSION             # compare
+node scripts/atlas/r2-release.mjs --list LIST --commit SHA --base VERSION --backup    # then --apply
+```
+
+VERSION is the live manifest version; after one list is applied, the next one uses the new
+version. For the weather list, first set `REVISED_AT` in `apply-station-weather.mjs` to the
+release time, export, run with `--refresh`, and commit both files: that commit is SHA.
