@@ -241,6 +241,13 @@ test('production on livdar.com is indexable, carries HSTS and the tag container,
   assert.equal(r['/de/wetter/no-such-city/'].status, 404);
 });
 
+test('one page can be held out of the index without touching its neighbours', () => {
+  const render = readFileSync(new URL('cloudflare/src/render.jsx', ROOT), 'utf8');
+  const worker = readFileSync(new URL('cloudflare/src/worker.js', ROOT), 'utf8');
+  assert.match(render, /noindex \? 'noindex, nofollow' : h\.noindex === true \? 'noindex, follow' : 'index, follow'/);
+  assert.match(worker, /if \(cfg\.indexable && record\.head\.noindex === true\) headers\['x-robots-tag'\] = 'noindex, follow'/);
+});
+
 test('staging, and production on any other host, stay noindex', { skip: gateSkip }, () => {
   for (const [env, host] of [['staging', 'livdar.com'], ['staging', 'livdar-atlas-staging.reee4603.workers.dev'], ['production', 'livdar-atlas.reee4603.workers.dev']]) {
     const r = simulate(env, host, ['/de/wetter/muenchen/', '/robots.txt']);

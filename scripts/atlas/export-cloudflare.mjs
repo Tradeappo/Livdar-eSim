@@ -41,6 +41,7 @@ import { atlasModel as legacyModel, atlasAlternates as legacyAlternates } from '
 import { SEGMENTS as LEGACY_SEGMENT_NAMES } from '../../lib/atlas/i18n.js';
 import { COHORT_LIVE_AT, sitemapIds as pageSitemapIds, sitemapEntries as pageSitemapEntries, isDirectorySitemap, isPagesSitemap, directoryEntries, hubEntries } from '../../lib/atlas/sitemap-pages.js';
 import { rewrittenModels, REWRITTEN_AT } from './climate-pilot/build.mjs';
+import { buildPilot } from './pay-pilot/build.mjs';
 import { atlasSitemapIds as legacySitemapIds, atlasSitemapEntries as legacySitemapEntries } from '../../lib/atlas/sitemap.js';
 
 const argOf = (name, fallback) => {
@@ -105,9 +106,14 @@ const liveAt = (cohort) => (COHORT_LIVE_AT[String(cohort)] || '').slice(0, 10) |
 // Climate pages rewritten on station records (scripts/atlas/climate-pilot/). Same URL, same
 // hreflang cluster, new body, and their own lastmod in the record and in the sitemap.
 const rewritten = rewrittenModels();
+// Pay and cost of living pages on trial (scripts/atlas/pay-pilot/): the record is built there,
+// carries head.noindex, and its URL leaves the sitemap for as long as it does.
+const payPilot = new Map(buildPilot().map((r) => [r.path, r.after]));
+const heldOut = new Set([...payPilot.values()].filter((r) => r.head.noindex === true).map((r) => absolute(r.path)));
 let rewrittenCount = 0;
 
 for (const source of cohortPages()) {
+  if (payPilot.has(source.path)) { add(payPilot.get(source.path)); continue; }
   const model = rewritten.get(source.path) || source;
   if (model !== source) rewrittenCount += 1;
   const hreflang = Object.fromEntries(
@@ -328,6 +334,7 @@ for (const { id } of pageSitemapIds()) {
   let entries;
   if (isDirectorySitemap(id)) entries = [...directoryEntries(sitemapDeps), ...hubEntries(sitemapDeps)];
   else if (isPagesSitemap(id)) entries = pageSitemapEntries(id, sitemapDeps)
+    .filter((e) => !heldOut.has(e.url))
     .map((e) => (rewritten.has(e.url.replace(SITE_URL, '')) ? { ...e, lastModified: REWRITTEN_AT } : e));
   else entries = [];
   pushSitemap(id, entries);

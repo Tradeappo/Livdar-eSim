@@ -118,7 +118,7 @@ export default function ConsentBanner({ strings }) {
             {strings.consentAccept}
           </button>
         )}
-        <button type="button" className="btn btn-ghost" onClick={() => decide({ statistics: false, marketing: false })}>
+        <button type="button" className="btn btn-primary" onClick={() => decide({ statistics: false, marketing: false })}>
           {strings.consentReject}
         </button>
         {state === 'ask' || state === 'ssr' ? (
