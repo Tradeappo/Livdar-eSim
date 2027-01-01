@@ -83,7 +83,9 @@ function headHtml(record, { noindex }) {
   for (const [hreflang, href] of Object.entries(h.hreflang || {})) {
     out.push('<link rel="alternate" hreflang="' + esc(hreflang) + '" href="' + esc(href) + '"/>');
   }
-  out.push('<meta name="robots" content="' + (noindex ? 'noindex, nofollow' : 'index, follow') + '"/>');
+  // Two reasons not to index: the whole environment (staging), or this one page, which the
+  // dataset marks with head.noindex while it is published on trial. Links stay followed there.
+  out.push('<meta name="robots" content="' + (noindex ? 'noindex, nofollow' : h.noindex === true ? 'noindex, follow' : 'index, follow') + '"/>');
   const og = h.og || {};
   out.push('<meta property="og:title" content="' + esc(og.title) + '"/>');
   out.push('<meta property="og:description" content="' + esc(og.description) + '"/>');

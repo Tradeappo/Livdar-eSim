@@ -40,6 +40,8 @@ import { pathFor as legacyPathFor } from '../../lib/atlas/taxonomy.js';
 import { atlasModel as legacyModel, atlasAlternates as legacyAlternates } from '../../lib/atlas/serve.js';
 import { SEGMENTS as LEGACY_SEGMENT_NAMES } from '../../lib/atlas/i18n.js';
 import { COHORT_LIVE_AT, sitemapIds as pageSitemapIds, sitemapEntries as pageSitemapEntries, isDirectorySitemap, isPagesSitemap, directoryEntries, hubEntries } from '../../lib/atlas/sitemap-pages.js';
+import { rewrittenModels, REWRITTEN_AT } from './climate-pilot/build.mjs';
+import { buildPilot } from './pay-pilot/build.mjs';
 import { atlasSitemapIds as legacySitemapIds, atlasSitemapEntries as legacySitemapEntries } from '../../lib/atlas/sitemap.js';
 
 const argOf = (name, fallback) => {
@@ -101,9 +103,21 @@ function add(record) {
 // ---------------------------------------------------------------------------
 const liveAt = (cohort) => (COHORT_LIVE_AT[String(cohort)] || '').slice(0, 10) || null;
 
-for (const model of cohortPages()) {
+// Climate pages rewritten on station records (scripts/atlas/climate-pilot/). Same URL, same
+// hreflang cluster, new body, and their own lastmod in the record and in the sitemap.
+const rewritten = rewrittenModels();
+// Pay and cost of living pages on trial (scripts/atlas/pay-pilot/): the record is built there,
+// carries head.noindex, and its URL leaves the sitemap for as long as it does.
+const payPilot = new Map(buildPilot().map((r) => [r.path, r.after]));
+const heldOut = new Set([...payPilot.values()].filter((r) => r.head.noindex === true).map((r) => absolute(r.path)));
+let rewrittenCount = 0;
+
+for (const source of cohortPages()) {
+  if (payPilot.has(source.path)) { add(payPilot.get(source.path)); continue; }
+  const model = rewritten.get(source.path) || source;
+  if (model !== source) rewrittenCount += 1;
   const hreflang = Object.fromEntries(
-    Object.entries(hreflangMapFor(model)).map(([k, v]) => [k, v.startsWith('http') ? v : absolute(v)]),
+    Object.entries(hreflangMapFor(source)).map(([k, v]) => [k, v.startsWith('http') ? v : absolute(v)]),
   );
   add({
     kind: 'data',
@@ -112,14 +126,15 @@ for (const model of cohortPages()) {
     family: model.family,
     surface: model.surface,
     cohort: String(model.cohort),
-    lastmod: liveAt(model.cohort),
+    lastmod: model !== source ? REWRITTEN_AT.slice(0, 10) : liveAt(model.cohort),
     head: head({ title: model.title, description: model.description, path: model.path, locale: model.locale, hreflang }),
-    alternatePaths: alternatePathsFor(model),
+    alternatePaths: alternatePathsFor(source),
     jsonld: atlasSchema(model),
     model,
   });
 }
 const cohortCount = records.length;
+if (rewrittenCount !== rewritten.size) throw new Error('export: ' + rewrittenCount + ' of ' + rewritten.size + ' rewritten climate pages found');
 
 // ---------------------------------------------------------------------------
 // 2. The 123 published legacy pages (/{lang}/cities|staedte/{city}/{month}/). A second,
@@ -318,7 +333,9 @@ function pushSitemap(id, entries) {
 for (const { id } of pageSitemapIds()) {
   let entries;
   if (isDirectorySitemap(id)) entries = [...directoryEntries(sitemapDeps), ...hubEntries(sitemapDeps)];
-  else if (isPagesSitemap(id)) entries = pageSitemapEntries(id, sitemapDeps);
+  else if (isPagesSitemap(id)) entries = pageSitemapEntries(id, sitemapDeps)
+    .filter((e) => !heldOut.has(e.url))
+    .map((e) => (rewritten.has(e.url.replace(SITE_URL, '')) ? { ...e, lastModified: REWRITTEN_AT } : e));
   else entries = [];
   pushSitemap(id, entries);
 }
