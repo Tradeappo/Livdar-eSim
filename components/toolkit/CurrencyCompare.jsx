@@ -39,6 +39,7 @@ function savedTargets() {
 export default function CurrencyCompare({ amount, from, lang = 'en', hidden = false, blank = false }) {
   const w = WORDS[lang] || WORDS.en;
   const locale = INTL[lang] || 'en-GB';
+  const localeOf = (currency) => (currency === 'INR' && lang === 'en' ? 'en-IN' : locale); // rupees in lakh and crore, as money() writes them
   // The server and the first render in the browser show the same default list (no hydration mismatch);
   // the reader's saved list replaces it once the page is running.
   const [targets, setTargets] = useState(() => targetsFrom(DEFAULT_TARGETS, from));
@@ -68,7 +69,7 @@ export default function CurrencyCompare({ amount, from, lang = 'en', hidden = fa
                 <li key={r.currency}>
                   <span title={currencyLabel(r.currency, lang)}>{r.currency}</span>
                   <span className="tk-fx-value">
-                    <strong>{blank ? <StandIn text={formatMoney(r.value, r.currency, { locale })} /> : formatMoney(r.value, r.currency, { locale })}</strong>
+                    <strong>{blank ? <StandIn text={formatMoney(r.value, r.currency, { locale: localeOf(r.currency) })} /> : formatMoney(r.value, r.currency, { locale: localeOf(r.currency) })}</strong>
                     <button type="button" className="tk-fx-remove" aria-label={`${w.remove} ${r.currency}`} title={`${w.remove} ${r.currency}`} onClick={() => remove(r.currency)}>×</button>
                   </span>
                 </li>

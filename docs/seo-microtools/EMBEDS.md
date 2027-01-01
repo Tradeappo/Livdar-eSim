@@ -79,6 +79,11 @@ On 28.12.2026 long amounts (they wrap onto more lines) raised three snippet heig
 840, currency exchange cost 760 to 900, rent increase 840 to 900. Suggested heights went up for
 jet lag, clothing size, tip, currency exchange cost and rent increase.
 
+The design after 1 January (sliders, segmented choices, headline result) changes the layout, so all
+heights were measured again on 28.12.2026 on its local export, with the same states and widths, from
+London and New York. The same script gives, on the 1 January export, heights that the published
+values cover.
+
 Measure with a visitor time zone that changes its clocks, not UTC. The daylight saving tool opens on
 the visitor's zone: 652 px of content in UTC, 1711 px in London, at a 340 px frame. Its height was
 680 until 26.12.2026 and is now 1740; jet lag went from 1540 to 1620.

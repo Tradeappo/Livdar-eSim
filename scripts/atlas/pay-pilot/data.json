@@ -1,0 +1,66 @@
+{
+ "note": "National figures behind the pay and cost pilot. Every value is copied from the source named next to it. Money is in the local currency unless the key says otherwise. Eurostat pay and price levels are not repeated here: build.mjs reads them from the Atlas stores.",
+ "retrievedAt": "2026-12-28",
+ "ratesPerEuro2025": { "SEK": 11.0671, "DKK": 7.4634, "PLN": 4.2397, "CZK": 24.686 },
+ "SE": {
+  "columns": ["p10", "p25", "median", "p75", "p90", "mean"],
+  "all": [28000, 32000, 38300, 48000, 61700, 42900],
+  "women": [27400, 31000, 36800, 45500, 57000, 40600],
+  "men": [28800, 33200, 39900, 50600, 66100, 45100],
+  "manual": [26400, 29400, 33300, 38200, 43300, 34200],
+  "office": [33100, 39500, 48400, 60600, 78000, 53600],
+  "public": [28400, 32300, 37900, 45900, 55700, 41000],
+  "mean2024": 41600,
+  "jobs": { "doctor": 98000, "cleaner": 28600, "kitchen": 28300, "homecare": 29600, "driver": 30300 },
+  "agreementCoverage": 88
+ },
+ "FR": {
+  "meanGross": 3693, "meanNet": 2797, "median": 2238,
+  "deciles": { "10": 1519, "20": 1702, "30": 1861, "40": 2034, "50": 2238, "60": 2497, "70": 2850, "80": 3386, "90": 4441, "95": 5730, "99": 10552 },
+  "womenMedian": 2128, "menMedian": 2328, "managersNet": 4711, "manualNet": 2092, "clericalNet": 1979,
+  "minimumHour": 12.51, "minimumMonth": 1897.35,
+  "departments2024": { "france": 2733, "hautsDeSeine": 4217, "paris": 3836, "rhone": 2867, "creuse": 2142 }
+ },
+ "IE": {
+  "median": 759.21, "mean": 974.08, "medianYear": 46305, "meanYear": 58127, "p10": 271.41, "p25": 491.15, "p75": 1187.16, "p90": 1798.47, "median2024": 730.89,
+  "men": 832.71, "women": 681.01, "age4049": 925.54,
+  "sectors": { "ict": 1515.67, "finance": 1086.76, "public": 1033.04, "education": 922.28, "health": 813.22, "construction": 796.28, "retail": 573.77, "hospitality": 409.00 },
+  "hourly2026Q1": { "all": 33.14, "ict": 48.92, "hospitality": 18.21, "hours": 32.5 },
+  "minimum2026": 14.15, "minimum2027": 14.94,
+  "counties": { "Carlow": 707.54, "Cavan": 722.47, "Clare": 746.46, "Cork": 795.81, "Donegal": 635.29, "Dublin": 848.06, "Galway": 764.59, "Kerry": 662.39, "Kildare": 831.42, "Kilkenny": 755.68, "Laois": 755.83, "Leitrim": 693.97, "Limerick": 773.01, "Longford": 690.15, "Louth": 728.06, "Mayo": 700.00, "Meath": 799.89, "Monaghan": 679.84, "Offaly": 728.44, "Roscommon": 726.94, "Sligo": 730.97, "Tipperary": 727.14, "Waterford": 730.77, "Westmeath": 748.76, "Wexford": 682.64, "Wicklow": 783.25 }
+ },
+ "PL": {
+  "mean2025": 8903.56, "meanJune2026": 9247.52, "medianJune2026": 7574.76, "d1June2026": 4806, "d9June2026": 14442.86,
+  "medianLarge": 8700, "medianSmall": 4806, "shareAtMinimum": 11.8,
+  "minimum2026": 4806, "minimum2027": 4950, "minimumHour2027": 32.30,
+  "voivodeships": { "dolnośląskie": 9043.24, "kujawsko-pomorskie": 8004.42, "lubelskie": 8072.89, "lubuskie": 8030.65, "łódzkie": 8333.66, "małopolskie": 9008.35, "mazowieckie": 10330.45, "opolskie": 8263.53, "podkarpackie": 7842.06, "podlaskie": 8155.68, "pomorskie": 8820.60, "śląskie": 8749.32, "świętokrzyskie": 7922.43, "warmińsko-mazurskie": 7799.41, "wielkopolskie": 7989.34, "zachodniopomorskie": 8211.95 }
+ },
+ "CZ": {
+  "mean2025": 52202, "median2025": 44337, "menMedian": 47648, "womenMedian": 41068,
+  "occupations": { "managers": [113226, 87713], "specialists": [74208, 60737], "technicians": [55209, 50239], "craft": [43658, 41551], "operators": [42028, 40116], "clerks": [41820, 38875], "services": [36452, 33856], "elementary": [30667, 28154] },
+  "q3": { "mean": 50463, "real": 3.7, "praha": 64140, "stredocesky": 50123, "jihomoravsky": 49896, "moravskoslezsky": 45733, "karlovarsky": 44119 },
+  "minimum2026": 22400, "minimum2027": 24900, "minimumHour2027": 148.30
+ },
+ "DK": { "mean": 53916, "median": 48700, "private": 56053, "state": 53759, "regions": 53559, "municipalities": 46320, "men": 57204, "women": 50189 },
+ "NL": {
+  "rentRise2026": 4.4, "rentRiseSameTenant": 3.8, "socialRentRise": 4.3, "privateRentRise": 4.5, "rotterdamRise": 4.7, "amsterdamRise": 4.3,
+  "housingShare2024": { "social": 24.6, "private": 30.0, "starters": 35.1, "owners": 16.3 },
+  "premium2026": 1884, "premium2027": 2038, "excess2026": 385, "excess2027": 400, "minimumHour2027": 15.29
+ },
+ "IS": { "krPerEuro": 135.80, "cpiDec2026": 5.2, "cpiExHousing": 4.8, "rentRise": 4.7, "rentLow": 200000, "rentHigh": 350000, "rentTypical": 290000, "payMedian": 826000, "payMean": 913000, "vat": 24, "vatFood": 11 },
+ "IT": {
+  "mean": 2782, "median": 2338, "single": 2070, "coupleOneChild": 3431, "coupleTwoChildren": 3618, "food": 552, "housing": 1001, "imputedRent": 611, "transport": 294,
+  "rent": 438, "rentCities": 480, "rentTowns": 406, "tenants": 18.1, "mortgage": 565,
+  "northEast": 3087, "centre": 3052, "northWest": 2974, "islands": 2338, "south": 2215, "trentino": 3444, "calabria": 2042, "puglia": 1975
+ },
+ "CY": {
+  "household2023": 43263, "urban": 44548, "rural": 40505, "housingShare": 27.5, "foodShare": 14.5, "transportShare": 11.6,
+  "hicpNov2026": 4.6, "hicpEnergy": 13.5, "hicpTransport": 14.7, "hicpFood": 7.6, "electricity": 0.26, "electricityEU": 0.28,
+  "payQ2": 2548, "under1500": 33.6, "minimum": 1088
+ },
+ "BG": {
+  "incomeBGN": 14403, "spendingBGN": 12661, "consumerBGN": 10177, "foodBGN": 3713, "housingBGN": 1361, "transportBGN": 877, "healthBGN": 707, "bgnPerEuro": 1.95583,
+  "pay": 1444, "paySofia": 1943, "payVarna": 1360, "payVidin": 1025, "payBlagoevgrad": 1012, "payIct": 3079, "payHospitality": 918,
+  "hicpJuly2026": 4.4, "hicpFood": 1.2, "hicpHousing": 5.0, "hicpTransport": 9.4, "hicpRestaurants": 6.7, "minimum2026": 620.20, "minimum2027": 660
+ }
+}

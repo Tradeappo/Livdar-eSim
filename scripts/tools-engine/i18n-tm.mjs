@@ -31,8 +31,9 @@ const arg = (k) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : un
 const DASHES = /[\u2010-\u2015\u2212]/;
 
 const { PAGE_TOOLS } = await import(path.join(ROOT, 'lib/tools-engine/tools.js'));
-const { toolStrings, writesEnglishText, faqStrings, choiceRuns } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/tm.js'));
-const { ELIGIBLE, isEligible, FAQ_SKIP, EXTRA_RUNTIME } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/eligible.js'));
+const { formulaText, textKey } = await import(path.join(ROOT, 'lib/tools-engine/i18n/result-text.js'));
+const { toolStrings, writesEnglishText, faqStrings, choiceRuns, resultRuns, textValues } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/tm.js'));
+const { ELIGIBLE, isEligible, FAQ_SKIP, EXTRA_RUNTIME, RESULT_TEXT } = await import(path.join(ROOT, 'lib/tools-engine/i18n/auto/eligible.js'));
 const ELIGIBLE_SLUGS = new Set(Object.values(ELIGIBLE).flatMap((o) => Object.keys(o)));
 
 function writeTm(lang, tm) {
@@ -57,8 +58,12 @@ async function runtimeTexts() {
     const d = resolveDefaults(t, { today: '2026-12-16', localZone: 'Europe/Berlin', nowTime: '09:00' });
     // ... every worked example (scripts/tools-engine/i18n-audit.mjs runs them)
     // and every choice of the select inputs.
-    const runs = [d, ...(t.examples || []).map((e) => ({ ...d, ...e.input })), ...choiceRuns(t, d)].map((v) => runTool(t, v, { places }));
-    const a = [...new Set([...runs.flatMap((r) => (r.ok && r.assumptions) || []), ...(EXTRA_RUNTIME[t.slug] || [])])];
+    const base = [d, ...(t.examples || []).map((e) => ({ ...d, ...e.input })), ...choiceRuns(t, d)];
+    const safe = (v) => { try { return runTool(t, v, { places }); } catch { return { ok: false }; } };
+    const runs = [...base.map((v) => runTool(t, v, { places })), ...resultRuns(t, d, base).map(safe)];
+    // The texts of the result, by template (i18n/result-text.js).
+    const texts = RESULT_TEXT.includes(t.slug) ? runs.flatMap((r) => (r.ok ? textValues(t, r.values) : [])).map(([, v]) => v).filter((v) => !formulaText(v)).map(textKey) : [];
+    const a = [...new Set([...runs.flatMap((r) => (r.ok && r.assumptions) || []), ...texts, ...(EXTRA_RUNTIME[t.slug] || [])])];
     if (a.length) out[t.slug] = a;
   }
   return out;

@@ -41,9 +41,9 @@ test('text and date-time cells are text and date-time inputs, numbers keep their
   assert.match(list, /t\.msg\(i\.type === 'time' \? 'invalid_time' : 'invalid_datetime'\)/);
 });
 
-test('the six approved tools whose lists hold a text or date-time cell', () => {
+test('the seven tools whose lists hold a text or date-time cell', () => {
   const slugs = ENGINE_TOOLS.filter((t) => t.slug && (t.inputs || []).some((f) => f.type === 'list' && (f.item || []).some((i) => ['text', 'datetime-local', 'time'].includes(i.type)))).map((t) => t.slug).sort();
-  assert.deepEqual(slugs, ['adding-machine', 'generator-wattage-calculator', 'heat-loss-calculator', 'itinerary-overlap-checker', 'pert-calculator', 'portfolio-beta-calculator']);
+  assert.deepEqual(slugs, ['adding-machine', 'generator-wattage-calculator', 'heat-loss-calculator', 'itinerary-overlap-checker', 'pert-calculator', 'portfolio-beta-calculator', 'time-card-calculator']);
 });
 
 test('a list takes the whole width of the form, a date-time cell the whole row of its card', () => {
@@ -177,7 +177,7 @@ test('form layout: EngineTool marks the list and the cells, the CSS widens them,
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > \.tk-wide \{ grid-column: 1 \/ -1; \}/);
   assert.match(src, /<ListInput [^>]*afterLone=\{afterLone\.has\(f\.name\)\} \/>/);
   assert.match(src, /<div className="tk-grid-2" key=\{formKey\}>\{basic\.map\(render\)\}<\/div>/);
-  assert.match(list, /<fieldset className=\{afterLone \? 'tk-list tk-after-lone' : 'tk-list'\}>/);
+  assert.match(list, /<fieldset className=\{`tk-list\$\{field\.wide \? ' tk-list-wide' : ''\}\$\{afterLone \? ' tk-after-lone' : ''\}`\}>/);
   assert.match(src, /const SPAN_CLASS = \{ all: 'tk-span', phone: 'tk-span-sm', wide: 'tk-span-lg' \};/);
   assert.match(list, /const spans = rowSpans\(field\.item\);/);
   // Every kind of cell carries its class: select, date, text, date-time, number.
@@ -185,7 +185,7 @@ test('form layout: EngineTool marks the list and the cells, the CSS widens them,
   assert.equal((list.match(/<Field key=\{i\.name\} className=\{cls\}/g) || []).length, 2);
   assert.match(ui, /export function Field\(\{ label, hint, error, children, id: given, className \}\)/);
   assert.match(ui, /<div className=\{'tk-field' \+ \(className \? ' ' \+ className : ''\) \+ \(error \? ' has-error' : ''\)\}>/);
-  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n(  const chosen = [^\\n]*\\n)?  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
+  for (const c of ['NumberInput', 'DateInput', 'Select']) assert.match(ui, new RegExp(`export function ${c}\\(\\{[^}]*className \\}\\) \\{\\n(  const [^\\n]*\\n)*  return \\(\\n    <Field label=\\{label\\} hint=\\{hint\\} error=\\{error\\} className=\\{className\\}>`));
   assert.match(css, /\.tk-inputs > \.tk-grid-2 > :has\(\+ \.tk-after-lone\) \{ grid-column: 1 \/ -1; \}/);
   assert.match(css, /@media \(max-width: 559px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-sm \{ grid-column: 1 \/ -1; \} \}/);
   assert.match(css, /@media \(min-width: 560px\) \{ \.tk-engine-row \.tk-keep-2 > \.tk-span-lg \{ grid-column: 1 \/ -1; \} \}/);

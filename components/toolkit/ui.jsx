@@ -29,10 +29,23 @@ export function Field({ label, hint, error, children, id: given, className }) {
   );
 }
 
-export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal', className }) {
+// `range` ({ min, max, step }) adds a slider under the box for a field with a
+// sensible span: the box stays the input of record (typed values outside the
+// span are kept), the slider is a quicker way to the same value. `decimal` is
+// the page's decimal mark, used for the values the slider writes.
+const rangeText = (n, step, decimal) => {
+  const places = String(step).includes('.') ? String(step).split('.')[1].length : 0;
+  const t = String(Number(n.toFixed(places)));
+  return decimal === ',' ? t.replace('.', ',') : t;
+};
+
+export function NumberInput({ label, value, onChange, error, hint, suffix, min, max, step = 'any', name, inputMode = 'decimal', range, decimal = '.', className }) {
+  const n = typeof value === 'number' ? value : Number(String(value ?? '').trim().replace(/\s/g, '').replace(/^(-?\d+),(\d+)$/, '$1.$2'));
+  const at = range ? Math.min(range.max, Math.max(range.min, Number.isFinite(n) ? n : range.min)) : 0;
   return (
     <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy, invalid }) => (
+        <>
         <div className="tk-input-wrap">
           <input
             id={id}
@@ -50,6 +63,21 @@ export function NumberInput({ label, value, onChange, error, hint, suffix, min, 
           />
           {suffix ? <span className="tk-suffix" aria-hidden="true">{suffix}</span> : null}
         </div>
+        {range ? (
+          <input
+            className="tk-range"
+            type="range"
+            min={range.min}
+            max={range.max}
+            step={range.step}
+            value={at}
+            aria-label={label}
+            aria-valuetext={suffix ? `${value} ${suffix}` : String(value)}
+            style={{ '--tk-range-pct': `${((at - range.min) / (range.max - range.min)) * 100}%` }}
+            onChange={(e) => onChange(rangeText(Number(e.target.value), range.step, decimal))}
+          />
+        ) : null}
+        </>
       )}
     </Field>
   );
@@ -65,11 +93,11 @@ export function TextInput({ label, value, onChange, error, hint, name, type = 't
   );
 }
 
-export function DateInput({ label, value, onChange, error, hint, name, min, max, className }) {
+export function DateInput({ label, value, onChange, error, hint, name, min, max, type = 'date', className }) {
   return (
     <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy, invalid }) => (
-        <input id={id} name={name} type="date" value={value} min={min} max={max} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />
+        <input id={id} name={name} type={type} value={value} min={min} max={max} aria-invalid={invalid || undefined} aria-describedby={describedBy} onChange={(e) => onChange(e.target.value)} />
       )}
     </Field>
   );
@@ -99,10 +127,10 @@ export function Select({ label, value, onChange, options, hint, error, name, cla
 }
 
 // A row of mutually exclusive choices, as radio buttons styled as a segmented control.
-export function Segmented({ label, value, onChange, options, name }) {
+export function Segmented({ label, value, onChange, options, name, className }) {
   const auto = useId();
   return (
-    <fieldset className="tk-segmented">
+    <fieldset className={className ? `tk-segmented ${className}` : 'tk-segmented'}>
       <legend>{label}</legend>
       <div className="tk-segments">
         {options.map((o) => (

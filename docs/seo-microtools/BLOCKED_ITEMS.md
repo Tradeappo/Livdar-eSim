@@ -18,7 +18,7 @@
 | Item | Why it is blocked | What unblocks it |
 |---|---|---|
 | Batch 5 unit converters (7) | HOLD by the publication rule | Owner approval per tool, and an illustration |
-| Currency converter | Needs a LIVE FX provider; demo rates must never be shown as real | Provider choice, cost approval, LIVE engine |
+| Currency converter with live rates | Needs a LIVE FX provider; demo rates must never be shown as real | Provider choice, cost approval, LIVE engine. A converter on the dated ECB reference rates (`currency-converter`) is built and on HOLD; the owner decides whether dated rates are enough |
 | Shoe, clothing and bra size converters | No cross-brand standard, so results would be wrong | Not planned |
 | Jet lag calculator | Health advice outside the risk policy | Not planned |
 | Fuel economy converter page (mpg and l/100km) | The registry keeps it as a MODE of fuel range | Owner decision on a page of its own |

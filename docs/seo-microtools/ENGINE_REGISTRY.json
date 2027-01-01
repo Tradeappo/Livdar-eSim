@@ -560,6 +560,8 @@
         "nfSavingsBond",
         "nfPpf",
         "nfE8Points",
+        "nfEmi",
+        "nfFd",
         "rdCoin",
         "rdNumbers",
         "rdDice",
@@ -1000,6 +1002,7 @@
         "ecWilks",
         "ecWhip",
         "ecTriathlon",
+        "odCurrency",
         "odSelic",
         "odSeaTemperature",
         "odFrostDates",
@@ -1080,7 +1083,16 @@
         "khLawnMowing",
         "khSnowLoad",
         "khPhaseShift",
-        "khShowerCost"
+        "khShowerCost",
+        "l1OldCurrency",
+        "l1EarlyPayment",
+        "l1FreightClass",
+        "l1TimeUntil",
+        "l1TimeCard",
+        "m1Iban",
+        "m1Phone",
+        "m1Roaming",
+        "m1Ppp"
       ]
     },
     {

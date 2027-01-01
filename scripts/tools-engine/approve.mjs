@@ -17,7 +17,11 @@
 // status change alone routes the page in production, indexes it and adds it
 // to the hub and the sitemap. Localized pages built by the generator
 // (i18n/auto) are left out unless --include-generated is given: the owner
-// approves generated text explicitly, never as a side effect.
+// approves generated text explicitly, never as a side effect. Generated
+// converter pages also need --include-unmeasured: a pair whose local need was
+// measured has a hand-written page (i18n/families/convert-local.js), so the
+// generated ones left are those nobody was seen searching for, or whose
+// question a published page of the language already answers.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { PAGE_TOOLS, engineToolBySlug } from '../../lib/tools-engine/tools.js';
@@ -47,7 +51,7 @@ function check(slug) {
   const failed = (gate[slug]?.failed || []).filter((f) => f !== 'risk.reviewed');
   if (failed.length) why.push(`quality gate: ${failed.join(', ')}`);
   const art = existsSync(new URL(`public/toolkit/art/${slug}.webp`, root));
-  const local = LOCALIZED_PAGES.filter((p) => p.kind === 'engine' && p.enSlug === slug && (!p.generated || has('--include-generated')));
+  const local = LOCALIZED_PAGES.filter((p) => p.kind === 'engine' && p.enSlug === slug && (!p.generated || (has('--include-generated') && (p.generated !== 'convert' || has('--include-unmeasured')))));
   return { slug, t, ok: why.length === 0, why, art, local, localOnly };
 }
 

@@ -4,6 +4,7 @@
 //   URL_MANIFEST.csv, VALIDATED_TOOLS_INVENTORY.csv
 // `--check` fails when a committed file differs from what the code produces.
 // Engineering facts only: no search volumes, difficulty or traffic figures.
+import { primaryCta } from '../../lib/tools-engine/ctas.js';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { ENGINE_TOOLS, REUSED_OR_HELD, ENGINE_TOOLKIT_REVIEWED } from '../../lib/tools-engine/tools.js';
 import { TRIAGE } from '../../lib/tools-engine/tools-batch4.js';
@@ -34,7 +35,7 @@ const toolRegistry = {
     id: t.id, slug: t.slug, status: t.status, parent: t.parent || null, researchDecision: t.researchDecision,
     category: t.category, family: t.family, engine: t.engineId, function: t.fn, riskClass: t.riskClass || null,
     name: t.name, title: t.title || null, inputs: (t.inputs || []).map((i) => ({ name: i.name, type: i.type, advanced: !!i.advanced })),
-    sourceIds: t.sourceIds || [], cta: t.cta || null, related: t.related || [], blocked: t.blocked || null, note: t.note || null,
+    sourceIds: t.sourceIds || [], cta: primaryCta(t) || null, related: t.related || [], blocked: t.blocked || null, note: t.note || null,
   })),
   reusedOrHeld: REUSED_OR_HELD,
   triage: TRIAGE,

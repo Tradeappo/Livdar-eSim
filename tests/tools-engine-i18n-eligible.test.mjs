@@ -41,9 +41,10 @@ test('eligible: every listed pair has a complete page (hand-written or memory) a
     assert.ok(tool, enSlug);
     assert.ok(LOCALE_PACKS[lang]?.tools[enSlug], `${lang}:${enSlug} has no page`);
     // (a) live in English or a member of a planned wave.
-    assert.ok(['live', 'wave3a', 'wave4', 'wave5'].includes(scope), `${lang}:${enSlug} scope ${scope}`);
+    assert.ok(['live', 'wave3a', 'wave4', 'wave5', 'batch40'].includes(scope), `${lang}:${enSlug} scope ${scope}`);
     if (scope === 'live') assert.equal(tool.status, 'APPROVED', `${enSlug} is not live`);
     if (scope === 'wave3a') assert.ok(WAVE3A.has(enSlug), `${enSlug} is not in WAVE3_CANDIDATE.md`);
+    if (scope === 'batch40') assert.equal(tool.batch, 40, `${enSlug} is not a batch 40 tool`);
     // (c) never a health, regulated, gambling or BLOCKED tool.
     assert.notEqual(tool.status, 'BLOCKED', enSlug);
     assert.ok(!['health', 'regulated'].includes(tool.riskClass), `${enSlug} riskClass ${tool.riskClass}`);
@@ -136,4 +137,14 @@ test('eligible: market defaults and language neutral results', () => {
   }
   assert.ok(neutralText('US 8 = UK 12 = EU 38') && neutralText('UTC+09:00') && neutralText('XXL') && neutralText('22:30'));
   assert.ok(!neutralText('Go to bed') && !neutralText('Size 8'));
+});
+
+test('a label shared by two tools keeps the meaning of its own tool', () => {
+  const page = (lang, slug) => LOCALE_PACKS[lang].tools[slug];
+  // "Base b" is a side of a trapezoid and the base of a logarithm.
+  for (const lang of ['es', 'pt', 'pl', 'ja']) {
+    assert.doesNotMatch(page(lang, 'log-calculator').labels.base, /\(|（/, lang);
+    assert.match(Object.values(page(lang, 'trapezoid-area-calculator').out).join('|'), /\(|（/, lang);
+  }
+  assert.doesNotMatch(JSON.stringify(page('fr', 'sphere-volume-calculator').out), /boîte/);
 });

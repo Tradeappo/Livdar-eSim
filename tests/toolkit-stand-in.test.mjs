@@ -50,7 +50,7 @@ test('every value of a result goes through StandIn while the box waits', () => {
   assert.equal((view.match(/<ResultTable /g) || []).length, (view.match(/<ResultTable [^>]*show=\{show\}/g) || []).length);
   assert.match(view, /<Notice key=\{w\} tone="warn">\{show\(/);
   assert.match(view, /<li key=\{a\}>\{show\(t\.asm\(a\)\)\}<\/li>/);
-  assert.match(compare, /\{blank \? <StandIn text=\{formatMoney\(r\.value, r\.currency, \{ locale \}\)\} \/> : formatMoney\(r\.value, r\.currency, \{ locale \}\)\}/);
+  assert.match(compare, /\{blank \? <StandIn text=\{formatMoney\(r\.value, r\.currency, \{ locale: localeOf\(r\.currency\) \}\)\} \/> : formatMoney\(r\.value, r\.currency, \{ locale: localeOf\(r\.currency\) \}\)\}/);
 });
 
 test('the moving checklist draws its stand-in dates too', () => {

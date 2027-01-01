@@ -71,7 +71,7 @@ test('no non-page route of the Next.js app is routed to the Worker', () => {
   for (const path of [
     '/', '/en/', '/de/', '/ro/', '/es/', '/esim', '/guides',
     '/robots.txt', '/sitemap.xml', '/sitemap/en-core.xml', '/sitemap/de-destinations.xml',
-    '/llms.txt', '/llms-full.txt', '/indexnow-key.txt', '/v41.css', '/v41-runtime.js',
+    '/llms.txt', '/llms-full.txt', '/indexnow-key.txt', '/v41.css', '/v41-dark.css', '/v41-runtime.js',
     '/api/runtime', '/api/programmatic/eligibility', '/_next/static/chunks/main.js',
     '/img/og-default.png', '/favicon.ico',
   ]) {

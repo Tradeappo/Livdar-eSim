@@ -2,7 +2,7 @@
 // or examples only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nfSavingsBond, nfPpf, nfE8Points, iBondComposite, ppfMonthsCounted } from '../lib/tools-engine/families/natfin/engines.js';
+import { nfSavingsBond, nfPpf, nfE8Points, nfEmi, nfFd, iBondComposite, ppfMonthsCounted } from '../lib/tools-engine/families/natfin/engines.js';
 import { TOOLS } from '../lib/tools-engine/families/natfin/tools.js';
 
 const code = (fn, c, field) => assert.throws(fn, (e) => e.code === c && e.field === field);
@@ -142,6 +142,53 @@ test('E8 points: bad input codes', () => {
   code(() => nfE8Points({ ...E, examMode: 'other' }), 'invalid_option', 'examMode');
 });
 
+// ---- EMI and FD (India) ----
+
+test('EMI: published example, 0%, yearly table and limits', () => {
+  // Wikipedia, Equated monthly installment: 10,000,000 at 10.5% for 10 years = 134,935.
+  const v = nfEmi({ amount: 1e7, ratePct: 10.5, years: 10 }).values;
+  assert.equal(v.emi, 134935);
+  assert.equal(v.perLakh, 1349.35);
+  assert.equal(v.yearly.length, 10);
+  assert.equal(v.yearly.at(-1).balance, 0);
+  assert.ok(Math.abs(v.yearly.reduce((t, y) => t + y.interest, 0) - v.interest) < 0.1);
+  assert.ok(Math.abs(v.yearly.reduce((t, y) => t + y.principal, 0) - 1e7) < 0.1);
+  const z = nfEmi({ amount: 120000, ratePct: 0, years: 1, months: 3, feePct: 1 }).values;
+  assert.deepEqual([z.emi, z.interest, z.instalments, z.fee, z.totalWithFee, z.yearly.length], [8000, 0, 15, 1200, 121200, 2]);
+  assert.equal(v.fee, null);
+  assert.equal(nfEmi({ amount: 1e9, ratePct: 0.0001, years: 0, months: 1 }).values.total, 1000000083.33);
+  code(() => nfEmi({ amount: 1000, ratePct: 9, years: 0, months: 0 }), 'below_min', 'months');
+  code(() => nfEmi({ amount: 1000, ratePct: 9, years: 40, months: 1 }), 'above_max', 'months');
+  code(() => nfEmi({ amount: 0, ratePct: 9, years: 1 }), 'below_min', 'amount');
+});
+
+test('FD: quarterly compounding, broken period, payouts and limits', () => {
+  const FD = { deposit: 100000, ratePct: 7, years: 5 };
+  const c = nfFd(FD).values;
+  assert.equal(c.total, 141477.82); // 100,000 x 1.0175^20
+  assert.equal(c.yieldPct, 7.19);
+  assert.equal(c.payoutEach, null);
+  assert.deepEqual(c.rows.map((r) => r.after), ['1 year', '2 years', '3 years', '4 years', 'Maturity']);
+  // 4 quarters compounded, then 1/12 year and 14/365 year of simple interest.
+  assert.equal(nfFd({ ...FD, years: 1, months: 1, days: 14 }).values.total, 108098.94);
+  const q = nfFd({ ...FD, payout: 'quarterly' }).values;
+  assert.deepEqual([q.payoutEach, q.interest, q.yieldPct], [1750, 35000, null]);
+  // Three monthly payouts are worth one quarterly payout: x (1 + r/12) = quarterly / 3.
+  const mo = nfFd({ ...FD, payout: 'monthly' }).values;
+  assert.equal(mo.payoutEach, 579.95);
+  assert.ok(Math.abs(mo.payoutEach * (1 + 0.07 / 12) * 3 - 1750) < 0.02);
+  assert.equal(nfFd({ ...FD, years: 0, days: 7 }).values.interest, 134.25);
+  // No full period, no periodic amount; no effective yearly rate below 1 year.
+  assert.equal(nfFd({ ...FD, years: 0, months: 2, payout: 'quarterly' }).values.payoutEach, null);
+  assert.equal(nfFd({ ...FD, years: 0, days: 10, payout: 'monthly' }).values.payoutEach, null);
+  assert.equal(nfFd({ ...FD, years: 0, months: 1, payout: 'monthly' }).values.payoutEach, 579.95);
+  assert.equal(nfFd({ ...FD, years: 0, days: 7 }).values.yieldPct, null);
+  assert.equal(nfFd({ ...FD, ratePct: 6.5, extraPct: 0.5 }).values.total, c.total);
+  code(() => nfFd({ ...FD, years: 0, days: 6 }), 'below_min', 'days');
+  code(() => nfFd({ ...FD, years: 10, days: 1 }), 'above_max', 'years');
+  code(() => nfFd({ ...FD, payout: 'yearly' }), 'invalid_option', 'payout');
+});
+
 // ---- Definitions ----
 
 test('natfin tools: national products keep their product currency; answers match the engines', () => {
@@ -159,4 +206,6 @@ test('natfin tools: national products keep their product currency; answers match
   assert.ok(by['savings-bond-calculator'].answer.includes('11,612.25'));
   assert.ok(by['ppf-calculator'].answer.includes('40,68,209.22'));
   assert.ok(by['poland-e8-points-calculator'].answer.includes('132.2'));
+  for (const x of ['21,695.58', '52,06,939.40', '27,06,939.40', '867.82']) assert.ok(by['emi-calculator'].answer.includes(x), x);
+  for (const x of ['1,41,477.82', '41,477.82', '1,750', '579.95']) assert.ok(by['fd-calculator'].answer.includes(x), x);
 });

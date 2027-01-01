@@ -8,6 +8,7 @@ import ToolkitHeader from '../ToolkitHeader.jsx';
 import ToolkitFooter from '../ToolkitFooter.jsx';
 import LanguageLinks from '../LanguageLinks.jsx';
 import JsonLd from '../../JsonLd.jsx';
+import { ToolArt } from '../ToolCard.jsx';
 import { routedLocalizedPages, localizedCard, localizedHubPath, hubUi, hubVersionLinks, publishedLocalizedLangs } from '../../../lib/tools-engine/i18n/index.js';
 import { TOOLKIT_BASE } from '../../../lib/toolkit/registry.js';
 import { localizedHubJsonLd } from '../../../lib/toolkit/schema.js';
@@ -33,7 +34,7 @@ export default function LocalizedHub({ lang }) {
             <ul className="tk-cards">
               {tools.map((t) => (
                 <li key={t.slug} className="tk-card-li">
-                  <a className="tk-tool-card" href={t.href}><span className="tk-copy"><strong>{t.name}</strong><small>{t.line}</small></span></a>
+                  <a className="tk-tool-card" href={t.href}><ToolArt slug={t.enSlug} /><span className="tk-copy"><strong>{t.name}</strong><small>{t.line}</small></span></a>
                 </li>
               ))}
             </ul>

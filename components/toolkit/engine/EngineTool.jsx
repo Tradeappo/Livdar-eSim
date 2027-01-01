@@ -20,9 +20,10 @@ import { withAirportNames } from '../../../lib/tools-engine/airport-names.js';
 import { formatValue, pick, nullHeadline, MESSAGES } from '../../../lib/tools-engine/format.js';
 import { chartModel, VB } from '../../../lib/tools-engine/chart.js';
 import { pushEvent } from '../../../lib/analytics.js';
-import { appDestinationFor } from '../../../lib/tools-engine/destinations.js';
+import { appDestinationFor, appDestinationForOption } from '../../../lib/tools-engine/destinations.js';
 import { prefillFromQuery } from '../../../lib/tools-engine/prefill.js';
 import { assumptionIn, messageIn, fill } from '../../../lib/tools-engine/i18n/browser.js';
+import { resultTextIn } from '../../../lib/tools-engine/i18n/result-text.js';
 import { numberFormatOf, readAsText } from '../../../lib/tools-engine/core.js';
 
 // Tells the page's LIVDAR button which app destination this result is about.
@@ -31,7 +32,7 @@ import CurrencyPicker from '../CurrencyPicker.jsx';
 import CurrencyCompare from '../CurrencyCompare.jsx';
 import { storedCurrency, detectCurrency, initialCurrency, currencyLabel } from '../../../lib/tools-engine/currencies.js';
 import { languageOf } from '../../../lib/tools-engine/i18n/locales.js';
-import { NumberInput, DateInput, Select, Check, Field, Result, Stat, StandIn, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
+import { NumberInput, DateInput, Select, Segmented, Check, Field, Result, Stat, StandIn, Meter, Notice, RemoveButton, AddButton, useToolAnalytics } from '../ui.jsx';
 import { applyPresets } from '../../../lib/tools-engine/presets.js';
 import { labelInState } from '../../../lib/tools-engine/mode-labels.js';
 import { ENGINE_WIDGETS } from './widgets.jsx';
@@ -54,7 +55,7 @@ const EN = {
 function strings(l10n) {
   if (!l10n) return { ...EN, lang: undefined, msg: (c) => MESSAGES[c], asm: (a) => a };
   const u = l10n.ui;
-  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), readAs: u.readAs ? (n) => fill(u.readAs, n) : EN.readAs, lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a) };
+  return { ...EN, ...u, removeRow: (n) => `${u.removeRow} ${n}`, resultOf: (n) => fill(u.resultOf, n), readAs: u.readAs ? (n) => fill(u.readAs, n) : EN.readAs, lang: l10n.lang, msg: (c) => messageIn(l10n, c, MESSAGES[c]), asm: (a) => assumptionIn(l10n, a), txt: (v) => resultTextIn(l10n.assumptions, l10n.lang, v) };
 }
 
 // The place file is fetched once per page, only by tools that need it; a
@@ -238,7 +239,7 @@ function ListInput({ field, rows, onChange, errorField, t, afterLone = false }) 
   const min = field.minItems || 0;
   const spans = rowSpans(field.item);
   return (
-    <fieldset className={afterLone ? 'tk-list tk-after-lone' : 'tk-list'}>
+    <fieldset className={`tk-list${field.wide ? ' tk-list-wide' : ''}${afterLone ? ' tk-after-lone' : ''}`}>
       <legend>{field.label}</legend>
       {rows.map((row, idx) => (
         <div className="tk-card tk-engine-row" key={idx}>
@@ -333,6 +334,27 @@ function KeypadText({ field, value, onChange, error, t }) {
   );
 }
 
+// A slider goes with a numeric field whose bounds make a sensible span around
+// its default (a rate, a percentage, a term in years, an angle); not with
+// open-ended amounts, whose max is only a sanity bound.
+const niceStep = (span) => {
+  const raw = span / 200;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw);
+};
+export function sliderRange(field) {
+  if ((field.type !== 'number' && field.type !== 'integer') || field.min == null || field.max == null || typeof field.default !== 'number') return null;
+  const span = field.max - field.min;
+  if (!(span > 0) || field.default < field.min || field.default > field.max) return null;
+  if (!(span <= 120 || (span <= 1000 && field.default >= span / 40))) return null;
+  const step = field.step || (field.type === 'integer' ? 1 : niceStep(span));
+  return { min: field.min, max: field.max, step };
+}
+
+// A select of two to four short choices reads better as a segmented control.
+export const segmentedSelect = (field) => field.type === 'select' && !field.picker && field.options.length >= 2 && field.options.length <= 4
+  && field.options.reduce((a, o) => a + String(o.label).length, 0) <= 26;
+
 // `wide`: the field takes the whole row of the form (takesWholeRow in
 // form-layout.js); `afterLone`: the field before it is alone in its row and is
 // widened too (app/toolkit.css).
@@ -343,7 +365,7 @@ function Input({ field, value, onChange, error, ctx, wide = false, afterLone = f
   switch (field.type) {
     case 'number':
     case 'integer':
-      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={numberHint(t, value, field.hint)} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} />;
+      return <NumberInput {...common} value={value} onChange={onChange} suffix={field.suffix} hint={numberHint(t, value, field.hint)} inputMode={field.type === 'integer' ? 'numeric' : 'decimal'} range={sliderRange(field)} decimal={decimalOf(t.lang)} />;
     case 'date':
       return <DateInput {...common} value={value || ''} onChange={onChange} />;
     case 'datetime-local':
@@ -381,6 +403,7 @@ function Input({ field, value, onChange, error, ctx, wide = false, afterLone = f
         );
       }
       if (field.picker === 'currency') return <CurrencyPicker label={field.label} value={value} onChange={onChange} lang={ctx.t.lang || 'en'} error={error} pageCurrency={field.default} />;
+      if (segmentedSelect(field)) return <Segmented label={field.label} value={String(value)} options={field.options.map((o) => ({ ...o, value: String(o.value) }))} onChange={(v) => onChange(field.options.find((o) => String(o.value) === v)?.value ?? v)} name={field.name} className={rowClass} />;
       return <Select {...common} value={value} options={field.options} onChange={onChange} className={rowClass} />;
     case 'boolean':
       return <Check label={field.label} checked={!!value} onChange={onChange} name={field.name} />;
@@ -650,11 +673,14 @@ function ResultView({ tool, result, t, hidden = false, blank = false, onInput = 
   // of the inflation calculator are in the currency of the index's country).
   const opts = { currency: (o.currencyPath && pick(values, o.currencyPath)) || result.input.currency || 'EUR', locale: t.lang };
   // 'term' values are keys the tool names in its own words (tool.terms).
-  const fv = (format, v) => formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
+  // A 'text' result of a memory page is translated by its template (i18n/result-text.js).
+  const fv = (format, v) => (format === 'text' && tool.resultText && t.txt && v != null) ? t.txt(v) : formatValue(format, format === 'term' ? (tool.terms?.[v] ?? v) : v, opts);
   return (
     <Result title={t.resultOf(tool.name)} hidden={hidden}>
       <div className="tk-stats">
         {o.headline ? <Stat big tone="brand" blank={blank} label={o.headline.label} value={pick(values, o.headline.path) == null && o.headline.format !== 'isoDateOrNone' ? nullHeadline(o.headline, values, fv, t.notMeaningful) : fv(o.headline.format, pick(values, o.headline.path))} /> : null}
+        {o.headline?.format === 'pct' && typeof pick(values, o.headline.path) === 'number' && pick(values, o.headline.path) >= 0 && pick(values, o.headline.path) <= 100
+          ? <div className="tk-stat-meter"><Meter value={blank ? 0 : pick(values, o.headline.path)} max={100} /></div> : null}
         {(o.stats || []).filter((s) => pick(values, s.path) != null).map((s) => <Stat key={String(s.path)} blank={blank} label={s.label} value={fv(s.format, pick(values, s.path))} />)}
       </div>
       {o.lines && Array.isArray(values[o.lines]) ? (
@@ -792,7 +818,8 @@ export default function EngineTool({ slug, lang, def, l10n = null, initial = nul
     if (result.ok) {
       lastError.current = '';
       const placeField = [...tool.inputs].reverse().find((f) => f.type === 'place');
-      const dest = placeField ? appDestinationFor(state[placeField.name]) : null;
+      const cityField = placeField ? null : tool.inputs.find((f) => f.type === 'select' && f.name === 'city');
+      const dest = placeField ? appDestinationFor(state[placeField.name]) : cityField ? appDestinationForOption(cityField, state.city) : null;
       window.dispatchEvent(new CustomEvent(TOOL_DESTINATION_EVENT, { detail: { destination: dest ? dest.name : null } }));
       complete(JSON.stringify(result.values).slice(0, 200));
     } else if (lastError.current !== result.errorCode + result.field) {

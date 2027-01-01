@@ -1143,7 +1143,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "gpa-calculator",
         "moving-checklist-generator",
@@ -2092,7 +2092,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "plan",
       "related": [
         "commute-cost-calculator",
         "hotel-cost-calculator"
@@ -2138,6 +2138,7 @@
       "sourceIds": [],
       "cta": "pulse",
       "related": [
+        "currency-converter",
         "money-transfer-comparison",
         "tip-calculator"
       ],
@@ -2170,7 +2171,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "atlas",
       "related": [
         "currency-exchange-cost-calculator",
         "salary-converter"
@@ -2226,6 +2227,7 @@
       "sourceIds": [],
       "cta": "areas",
       "related": [
+        "mortgage-payoff-calculator",
         "rental-yield-calculator",
         "rent-increase-calculator",
         "move-in-cost-calculator"
@@ -2515,7 +2517,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "fire-calculator",
         "salary-converter"
@@ -2616,6 +2618,7 @@
       "cta": "work",
       "related": [
         "days-between-dates-calculator",
+        "age-calculator",
         "business-days-calculator"
       ],
       "blocked": null,
@@ -3386,7 +3389,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "heating-cost-calculator",
         "moving-checklist-generator",
@@ -3870,7 +3873,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "stay",
       "related": [
         "per-diem-calculator",
         "team-retreat-budget-calculator"
@@ -3954,7 +3957,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "stay",
       "related": [
         "conference-trip-budget-calculator",
         "accommodation-cost-comparison"
@@ -4157,7 +4160,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "walkingTour",
+      "cta": "plan",
       "related": [
         "walking-time-calculator",
         "sunrise-sunset-calculator"
@@ -4201,7 +4204,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "atlas",
       "related": [
         "schengen-calculator",
         "days-between-dates-calculator"
@@ -4532,7 +4535,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "pulse",
+      "cta": "plan",
       "related": [
         "savings-goal-calculator",
         "trip-expense-splitter"
@@ -4620,7 +4623,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "where-to-go-by-weather",
         "relocation-budget-calculator"
@@ -6968,7 +6971,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "stay",
       "related": [
         "per-diem-calculator",
         "conference-trip-budget-calculator",
@@ -7037,7 +7040,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "stay",
+      "cta": "plan",
       "related": [
         "layover-calculator",
         "date-calculator"
@@ -7372,7 +7375,7 @@
       "sourceIds": [
         "schengenCode"
       ],
-      "cta": "move",
+      "cta": "plan",
       "related": [
         "schengen-calculator",
         "days-between-dates-calculator"
@@ -16215,7 +16218,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "home-affordability-calculator",
         "debt-to-income-ratio-calculator",
@@ -16911,7 +16914,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "areas",
       "related": [
         "rent-affordability-calculator",
         "debt-to-income-ratio-calculator",
@@ -18660,7 +18663,7 @@
       "sourceIds": [
         "iana-tz"
       ],
-      "cta": "pulse",
+      "cta": "plan",
       "related": [
         "time-zone-converter",
         "flight-arrival-time-calculator",
@@ -23041,7 +23044,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "work",
+      "cta": "atlas",
       "related": [
         "salary-converter",
         "part-time-salary-calculator",
@@ -26107,6 +26110,130 @@
         "gpa-calculator",
         "final-grade-calculator",
         "international-school-cost-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF004",
+      "slug": "emi-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "GROWTH_PLAN_2026_12_22",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfEmi",
+      "riskClass": "low",
+      "name": "EMI Calculator",
+      "title": "EMI Calculator: Home, Car and Personal Loan EMI | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "feePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "loan-calculator",
+        "mortgage-calculator",
+        "fd-calculator",
+        "auto-loan-calculator",
+        "sip-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "NF005",
+      "slug": "fd-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "GROWTH_PLAN_2026_12_22",
+      "category": "finance",
+      "family": "money",
+      "engine": "EVERYDAY",
+      "function": "nfFd",
+      "riskClass": "low",
+      "name": "FD Calculator",
+      "title": "FD Calculator: Fixed Deposit Maturity and Interest | LIVDAR",
+      "inputs": [
+        {
+          "name": "deposit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "ratePct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "extraPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "months",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "payout",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "recurring-deposit-calculator",
+        "cd-calculator",
+        "ppf-calculator",
+        "emi-calculator",
+        "sip-calculator"
       ],
       "blocked": null,
       "note": null
@@ -38926,7 +39053,7 @@
         }
       ],
       "sourceIds": [],
-      "cta": "move",
+      "cta": "plan",
       "related": [
         "passport-validity-checker",
         "international-driving-permit-checker",
@@ -51601,7 +51728,7 @@
         "noaaOisst",
         "geonames"
       ],
-      "cta": "stay",
+      "cta": "atlas",
       "related": [
         "feels-like-temperature-calculator",
         "sunrise-sunset-calculator",
@@ -51662,7 +51789,7 @@
         "nceiNormalsArchive",
         "censusGazetteerZcta"
       ],
-      "cta": "areas",
+      "cta": "atlas",
       "related": [
         "soil-calculator",
         "grass-seed-calculator",
@@ -51741,7 +51868,7 @@
       "sourceIds": [
         "openHolidaysSchool"
       ],
-      "cta": "stay",
+      "cta": "plan",
       "related": [
         "holiday-entitlement-calculator",
         "school-year-by-birthday-calculator",
@@ -51782,7 +51909,8 @@
         "travel-adapter-checker",
         "driving-side-by-country",
         "school-holidays-by-country",
-        "selic-monetary-correction-calculator"
+        "selic-monetary-correction-calculator",
+        "currency-converter"
       ],
       "blocked": null,
       "note": null
@@ -51840,6 +51968,57 @@
         "jet-lag-calculator",
         "sea-temperature-by-month",
         "frost-date-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "OD007",
+      "slug": "currency-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "UNBLOCK_PLAN_2026_12_19",
+      "category": "travel",
+      "family": "open-data",
+      "engine": "EVERYDAY",
+      "function": "odCurrency",
+      "riskClass": "low",
+      "name": "Currency Converter",
+      "title": "Currency Converter: ECB Reference Exchange Rates | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "markupPct",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [
+        "ecbFxRates"
+      ],
+      "cta": "stay",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "money-transfer-comparison",
+        "cash-declaration-checker",
+        "vat-refund-calculator",
+        "tip-calculator",
+        "travel-budget-pace-calculator",
+        "embassy-finder"
       ],
       "blocked": null,
       "note": null
@@ -55907,6 +56086,406 @@
         "water-heating-calculator",
         "electricity-cost-calculator",
         "water-density-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA001",
+      "slug": "old-currency-to-euro-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "finance",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1OldCurrency",
+      "riskClass": "low",
+      "name": "Old Currency to Euro Converter",
+      "title": "Old Currency to Euro Converter: Marks, Francs, Lire | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "oldCurrency",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "direction",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "currency-exchange-cost-calculator",
+        "inflation-calculator",
+        "money-counter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA002",
+      "slug": "early-payment-discount-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "finance",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1EarlyPayment",
+      "riskClass": "low",
+      "name": "Early Payment Discount Calculator",
+      "title": "Early Payment Discount Calculator: 2/10 Net 30 | LIVDAR",
+      "inputs": [
+        {
+          "name": "invoice",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "discount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "discountDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "netDays",
+          "type": "integer",
+          "advanced": false
+        },
+        {
+          "name": "loanRate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "basis",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "discount-calculator",
+        "late-payment-interest-calculator",
+        "apr-apy-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA003",
+      "slug": "freight-class-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "work",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1FreightClass",
+      "riskClass": "low",
+      "name": "Freight Class Calculator",
+      "title": "Freight Class Calculator: Density and NMFC Class | LIVDAR",
+      "inputs": [
+        {
+          "name": "unit",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "pieces",
+          "type": "list",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "dimensional-weight-calculator",
+        "pallet-calculator",
+        "container-loading-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA004",
+      "slug": "time-until-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "everyday",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1TimeUntil",
+      "riskClass": "low",
+      "name": "Time Until Calculator",
+      "title": "Time Until Calculator: How Long Until or Since | LIVDAR",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "datetime-local",
+          "advanced": false
+        },
+        {
+          "name": "zone",
+          "type": "zone",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "areas",
+      "related": [
+        "days-between-dates-calculator",
+        "time-calculator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "LA005",
+      "slug": "time-card-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_L_2026_12_26_MEASURED",
+      "category": "work",
+      "family": "l1work",
+      "engine": "EVERYDAY",
+      "function": "l1TimeCard",
+      "riskClass": "low",
+      "name": "Time Card Calculator",
+      "title": "Time Card Calculator: Weekly Hours, Breaks and Pay | LIVDAR",
+      "inputs": [
+        {
+          "name": "shifts",
+          "type": "list",
+          "advanced": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "overtimeAfter",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "rounding",
+          "type": "select",
+          "advanced": true
+        },
+        {
+          "name": "currency",
+          "type": "select",
+          "advanced": true
+        }
+      ],
+      "sourceIds": [],
+      "cta": "work",
+      "related": [
+        "work-hours-calculator",
+        "overtime-calculator",
+        "decimal-hours-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD001",
+      "slug": "iban-checker",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "finance",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Iban",
+      "riskClass": "low",
+      "name": "IBAN Checker",
+      "title": "IBAN Checker: Validate an IBAN Before You Pay | LIVDAR",
+      "inputs": [
+        {
+          "name": "iban",
+          "type": "text",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "money-transfer-comparison",
+        "currency-exchange-cost-calculator",
+        "relocation-budget-calculator"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD002",
+      "slug": "international-phone-number-converter",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "travel",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Phone",
+      "riskClass": "low",
+      "name": "International Phone Number Converter",
+      "title": "International Phone Number Converter: How to Dial | LIVDAR",
+      "inputs": [
+        {
+          "name": "number",
+          "type": "text",
+          "advanced": false
+        },
+        {
+          "name": "country",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "world-clock",
+        "emergency-contact-card-generator",
+        "time-zone-converter"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD003",
+      "slug": "eu-roaming-data-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "travel",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Roaming",
+      "riskClass": "low",
+      "name": "EU Roaming Data Calculator",
+      "title": "EU Roaming Data Calculator: Your Fair Use Limit | LIVDAR",
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "gb",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "credit",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "pricePerGb",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "vatPct",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "need",
+          "type": "number",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "stay",
+      "related": [
+        "travel-data-usage-calculator",
+        "power-bank-wh-calculator",
+        "etias-eta-checker"
+      ],
+      "blocked": null,
+      "note": null
+    },
+    {
+      "id": "MD004",
+      "slug": "purchasing-power-parity-calculator",
+      "status": "HOLD",
+      "parent": null,
+      "researchDecision": "ROUND_M_2026_12_28_ABROAD",
+      "category": "finance",
+      "family": "m1abroad",
+      "engine": "EVERYDAY",
+      "function": "m1Ppp",
+      "riskClass": "low",
+      "name": "Purchasing Power Parity Calculator",
+      "title": "Purchasing Power Parity (PPP) Calculator for Salaries | LIVDAR",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "number",
+          "advanced": false
+        },
+        {
+          "name": "from",
+          "type": "select",
+          "advanced": false
+        },
+        {
+          "name": "to",
+          "type": "select",
+          "advanced": false
+        }
+      ],
+      "sourceIds": [],
+      "cta": "move",
+      "related": [
+        "job-offer-comparison",
+        "relocation-budget-calculator",
+        "city-comparison-scorecard"
       ],
       "blocked": null,
       "note": null

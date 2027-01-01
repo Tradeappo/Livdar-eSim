@@ -5,7 +5,11 @@
 import { writeFileSync } from 'node:fs';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
 import { FAMILY_ART } from '../../lib/tools-engine/families/index.js';
-import { ART } from '../../components/toolkit/catalog.js';
+import { ART as PAGE_ART } from '../../components/toolkit/catalog.js';
+import { toolArt, ART_SLUGS } from '../../lib/toolkit/art.js';
+
+// Every approved image, page images and tool illustrations, by key.
+const ART = { ...PAGE_ART, ...Object.fromEntries(ART_SLUGS.map((s) => [s, toolArt(s)])) };
 import { LOCALIZED_PAGES, localizedPath } from '../../lib/tools-engine/i18n/index.js';
 
 // Localized pages reuse the image of their English tool, by English slug.
@@ -222,7 +226,7 @@ const C = {
 };
 
 const rows = [];
-for (const [slug, a] of Object.entries(ART)) if (!PAGE_TOOLS.some((t) => t.slug === slug)) rows.push({ id: '', slug, name: slug, status: 'EXISTING', concept: 'Approved illustration, keep as is', description: '', file: a.src.replace(/^\//, 'public/'), size: `${a.w}x${a.h} WebP (existing)`, display: `w: ${a.w}, h: ${a.h}`, integration: 'Already in ART (components/toolkit/catalog.js)', reuse: reuseNote(slug, 'yes') });
+for (const [slug, a] of Object.entries(ART)) if (!PAGE_TOOLS.some((t) => t.slug === slug)) rows.push({ id: '', slug, name: slug, status: 'EXISTING', concept: 'Approved illustration, keep as is', description: '', file: a.src.replace(/^\//, 'public/').replace(/\?.*$/, ''), size: `${a.w}x${a.h} WebP (existing)`, display: `w: ${a.w}, h: ${a.h}`, integration: 'Already in lib/toolkit/art-manifest.json', reuse: reuseNote(slug, 'yes') });
 for (const t of PAGE_TOOLS) {
   const c = C[t.slug] || FAMILY_ART[t.slug] || t.art;
   if (!c) throw new Error(`no concept for ${t.slug}`);
@@ -230,7 +234,7 @@ for (const t of PAGE_TOOLS) {
     id: t.id, slug: t.slug, name: t.name, status: t.status, concept: c[0],
     description: `${STYLE}. Subject: ${c[1]}. Compose the objects in a 4:3 frame, centred, filling about 80% of the width, with 8% clear margin.`,
     file: `public/toolkit/art/${t.slug}.webp`, size: `master ${SIZE.master}; web ${SIZE.web}`, display: SIZE.display,
-    integration: `components/toolkit/catalog.js ART: '${t.slug}': { src: '/toolkit/art/${t.slug}.webp', w: 200, h: 150 } (used by ToolCard and ToolPage)`,
+    integration: `node scripts/tools-engine/import-art.mjs <folder with ${t.slug}.png> (writes public/toolkit/art/${t.slug}.webp and lib/toolkit/art-manifest.json)`,
     reuse: reuseNote(t.slug, 'yes: one image for every geographic and language variant of the tool'),
   });
 }
@@ -249,7 +253,7 @@ const md = [
   '',
   `- Style: ${STYLE}.`,
   `- Master: ${SIZE.master}. Web file: ${SIZE.web}. Display box: ${SIZE.display}.`,
-  '- File: `public/toolkit/art/<slug>.webp`. Integration: add the line given per tool to `ART` in `components/toolkit/catalog.js`; ToolCard and ToolPage pick it up by slug. A tool without art keeps the current text-only card.',
+  '- File: `public/toolkit/art/<slug>.webp`. Integration: `node scripts/tools-engine/import-art.mjs <folder>` converts the masters and rewrites `lib/toolkit/art-manifest.json`; every card, tool page and hub picks the image up by slug (see ILLUSTRATIONS.md). A tool without art keeps the current text-only card.',
   '- Alt text: empty (decorative); the card and page carry the tool name.',
   '- No text, digits, flags, brands, logos, real places or faces in any image, so one image works in every language and for every place.',
   '',
@@ -265,7 +269,7 @@ const md = [
   '',
   '| Localized page | English tool | Image |',
   '|---|---|---|',
-  ...LOCALIZED_PAGES.map((p) => `| \`${localizedPath(p.lang, p.slug)}\` | ${p.enSlug} | ${ART[p.enSlug] ? `\`${ART[p.enSlug].src.replace(/^\//, 'public/')}\` (existing)` : `\`public/toolkit/art/${p.enSlug}.webp\` (to be made)`} |`),
+  ...LOCALIZED_PAGES.map((p) => `| \`${localizedPath(p.lang, p.slug)}\` | ${p.enSlug} | ${ART[p.enSlug] ? `\`${ART[p.enSlug].src.replace(/^\//, 'public/').replace(/\?.*$/, '')}\` (existing)` : `\`public/toolkit/art/${p.enSlug}.webp\` (to be made)`} |`),
   '',
 ];
 writeFileSync(new URL('docs/seo-microtools/ILLUSTRATION_MANIFEST.md', root), md.join('\n'));

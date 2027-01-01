@@ -8,13 +8,16 @@
 
 import JsonLd from '../JsonLd.jsx';
 import QuickLinks from './QuickLinks.jsx';
+import ContinueButtons from './ContinueButtons.jsx';
+import { CTA_BY_SLUG } from '../../lib/tools-engine/ctas.js';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import ToolCard from './ToolCard.jsx';
 import LanguageLinks from './LanguageLinks.jsx';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
-import { TOOL_UI, ART } from './catalog.js';
+import { TOOL_UI } from './catalog.js';
+import { toolArt } from '../../lib/toolkit/art.js';
 import { TOOLKIT_BASE, toolPath, getTool, REVIEWED } from '../../lib/toolkit/registry.js';
 import { examplesFor } from '../../lib/toolkit/examples.js';
 import { toolPageJsonLd, registryToolPage } from '../../lib/toolkit/schema.js';
@@ -41,7 +44,7 @@ export default function ToolPage({ slug }) {
     { name: tool.name, path },
   ];
   const related = tool.related.map(getTool).filter(Boolean);
-  const art = ART[slug];
+  const art = toolArt(slug);
 
   return (
     <>
@@ -66,7 +69,8 @@ export default function ToolPage({ slug }) {
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">Continue in LIVDAR</h2>
-            <QuickLinks slug={slug} />
+            <ContinueButtons slug={slug} />
+            <QuickLinks slug={slug} exclude={CTA_BY_SLUG[slug]} />
           </section>
 
           <div className="tk-folds">

@@ -16,6 +16,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { loadStations, stationFor, withStation } from '../../lib/atlas/climate-stations.js';
 import { usFederalHolidays } from '../../lib/toolkit/calc/us-holidays.js';
 
 const root = new URL('../../', import.meta.url);
@@ -120,6 +121,8 @@ function buildClimate() {
     const ent = population.get(String(r.cityId));
     if (!ent || !Array.isArray(r.months) || r.months.length !== 12) continue;
     if (r.months.some((m) => typeof m.tmean !== 'number' || typeof m.precipMm !== 'number')) continue;
+    const station = stationFor(r.cityId);
+    const months = withStation(r.months, station);
     cities.push({
       id: String(r.cityId),
       name: ent.name,
@@ -128,8 +131,9 @@ function buildClimate() {
       continent: continents.get(r.iso2) || null,
       pop: ent.population || 0,
       path,
-      t: r.months.map((m) => Math.round(m.tmean * 10) / 10),
-      p: r.months.map((m) => Math.round(m.precipMm)),
+      t: months.map((m) => Math.round(m.tmean * 10) / 10),
+      p: months.map((m) => Math.round(m.precipMm)),
+      ...(station ? { stn: station.name, km: station.km } : {}),
     });
   }
   // The largest published cities, capped per country so one country cannot
@@ -145,10 +149,13 @@ function buildClimate() {
     if (kept.length >= 320) break;
   }
   const meta = readJson('data/atlas/sources/climate/normals.json');
+  const measured = kept.filter((c) => c.stn).length;
+  const wmo = loadStations();
   return {
     builtFrom: 'scripts/toolkit/build-data.mjs',
     source: { name: 'NASA POWER climatology', url: 'https://power.larc.nasa.gov/', licence: meta.licence, attribution: meta.attribution, period: meta.period },
-    meaning: 'Monthly mean temperature (C) and monthly precipitation (mm) for the model grid cell of each city, averaged over ' + meta.period + '. A climate normal, not a forecast.',
+    ...(measured ? { stations: { count: measured, name: wmo.source, url: wmo.url, licence: wmo.licence, period: wmo.period } } : {}),
+    meaning: 'Monthly mean temperature (C) and monthly precipitation (mm)' + (measured ? '. Cities with stn: measured at that weather station, ' + wmo.period + '. Other cities:' : '') + ' for the model grid cell of each city, averaged over ' + meta.period + '. A climate normal, not a forecast.',
     cities: kept.map(({ pop, ...rest }) => rest),
   };
 }

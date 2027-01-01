@@ -9,12 +9,15 @@ import JsonLd from '../JsonLd.jsx';
 import LanguageLinks from './LanguageLinks.jsx';
 import { after } from '../../lib/tools-engine/related.js';
 import QuickLinks from './QuickLinks.jsx';
+import ContinueButtons from './ContinueButtons.jsx';
+import { CTA_BY_SLUG } from '../../lib/tools-engine/ctas.js';
 import AppDock from './AppDock.jsx';
 import ToolIsland from './ToolIsland.jsx';
 import { fuelClientL10n, FUEL_EN_SLUG } from '../../lib/tools-engine/i18n/toolkit-fuel.js';
 import ToolkitHeader from './ToolkitHeader.jsx';
 import ToolkitFooter from './ToolkitFooter.jsx';
-import { TOOL_UI, ART } from './catalog.js';
+import { TOOL_UI } from './catalog.js';
+import { toolArt } from '../../lib/toolkit/art.js';
 import { getTool, toolPath, REVIEWED } from '../../lib/toolkit/registry.js';
 import { TOOLKIT_L10N, localizedPath, localizedHubPath, localizedVersions, toolVersionLinks, routedLocalizedPages, localizedCard, localizedRobots } from '../../lib/tools-engine/i18n/index.js';
 import { toolPageJsonLd } from '../../lib/toolkit/schema.js';
@@ -36,7 +39,7 @@ export default function LocalizedToolPage({ enSlug, lang }) {
   const page = localizedVersions(enSlug).find((p) => p.lang === lang);
   const published = !!page && localizedRobots(page).index;
   const ui = TOOL_UI[enSlug] || {};
-  const art = ART[enSlug];
+  const art = toolArt(enSlug);
   const path = localizedPath(lang, t.slug);
   const routed = routedLocalizedPages();
   const crumbs = [{ name: 'LIVDAR', path: '/' }, { name: U.tools, path: localizedHubPath(lang) }, { name: t.name, path }];
@@ -69,7 +72,8 @@ export default function LocalizedToolPage({ enSlug, lang }) {
 
           <section className="tk-continue" aria-labelledby="tk-continue">
             <h2 id="tk-continue">{U.continueIn}</h2>
-            <QuickLinks slug={enSlug} lang={lang} pagePath={path} />
+            <ContinueButtons slug={enSlug} lang={lang} pagePath={path} />
+            <QuickLinks slug={enSlug} lang={lang} pagePath={path} exclude={CTA_BY_SLUG[enSlug]} />
           </section>
 
           <div className="tk-folds">

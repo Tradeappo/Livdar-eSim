@@ -209,6 +209,17 @@ export default {
   if (existsSync(join(root, 'public', 'toolkit'))) await cp(join(root, 'public', 'toolkit'), join(out, 'toolkit-assets', 'toolkit'), { recursive: true });
   // Other public files: copy exactly the ones the HTML references.
   const htmlFiles = (await walk(out)).filter((f) => f.endsWith('.html'));
+  // Tool illustrations (one per tool, public/toolkit/art/<slug>.webp, see lib/toolkit/art.js)
+  // ship only for the pages this export holds: an image that no exported page or script
+  // references is removed, so HOLD tools add nothing to the artifact.
+  const artDir = join(out, 'toolkit-assets', 'toolkit', 'art');
+  if (existsSync(artDir)) {
+    const usedArt = new Set();
+    for (const f of (await walk(out)).filter((x) => /\.(html|js|css|rsc|txt|json)$/.test(x) && !x.startsWith(artDir))) {
+      for (const m of (await readFile(f, 'utf8')).matchAll(/\/toolkit\/art\/([\w-]+\.webp)/g)) usedArt.add(m[1]);
+    }
+    for (const f of await readdir(artDir)) if (!usedArt.has(f)) await rm(join(artDir, f));
+  }
   const referenced = new Set();
   const missing = [];
   for (const f of htmlFiles) {
