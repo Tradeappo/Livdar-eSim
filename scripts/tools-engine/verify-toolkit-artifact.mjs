@@ -9,11 +9,13 @@
 // artifact (a link to a HOLD tool would be a 404 in production). The page set must be the
 // published tools: the original Toolkit tools, the hub, the APPROVED engine tools and, only
 // with --expect-localized, their approved localized pages. The embed pages (lib/toolkit/embeds.js)
-// are the one exception: each must exist, be noindex and have its tool page as canonical.
+// are an exception: each must exist, be noindex and have its tool page as canonical. The other is
+// an approved tool held out of the index (lib/tools-engine/routing.js, INDEX_HOLD): published, noindex.
 // Exit 1 on any finding.
 import fs from 'node:fs';
 import path from 'node:path';
 import { PAGE_TOOLS } from '../../lib/tools-engine/tools.js';
+import { isIndexHeld } from '../../lib/tools-engine/routing.js';
 import { EMBED_BASE, EMBED_SLUGS, embedPath } from '../../lib/toolkit/embeds.js';
 
 const args = process.argv.slice(2);
@@ -46,6 +48,8 @@ const embeds = new Map(EMBED_SLUGS.map((s) => [embedPath(s), `/en/toolkit/${s}/`
 for (const u of [EMBED_BASE, ...embeds.keys()]) if (!present.has(u)) bad(u, 'embed page missing from the artifact');
 for (const p of pages) if (p.startsWith(EMBED_BASE) && p !== EMBED_BASE && !embeds.has(p)) bad(p, 'embed page not in EMBED_SLUGS');
 
+const held = new Set(PAGE_TOOLS.filter((t) => isIndexHeld(t.slug)).map((t) => `/en/toolkit/${t.slug}/`));
+
 const attr = (tag, name) => { const m = tag.match(new RegExp(name + '="([^"]*)"')); return m ? m[1] : null; };
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dir, p, 'index.html'), 'utf8');
@@ -53,7 +57,7 @@ for (const p of pages) {
   const canon = links.filter((l) => /rel="canonical"/.test(l)).map((l) => attr(l, 'href'));
   if (canon.length !== 1 || canon[0] !== SITE + (embeds.get(p) || p)) bad(p, `canonical ${JSON.stringify(canon)}`);
   const robots = (html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
-  if (/noindex/.test(robots) !== (staging || embeds.has(p))) bad(p, `robots ${robots || 'missing'}`);
+  if (/noindex/.test(robots) !== (staging || embeds.has(p) || held.has(p))) bad(p, `robots ${robots || 'missing'}`);
   for (const l of links.filter((x) => /rel="alternate"/.test(x) && /hreflang=/.test(x))) {
     const href = attr(l, 'href') || '';
     const rel = href.replace(SITE, '');
